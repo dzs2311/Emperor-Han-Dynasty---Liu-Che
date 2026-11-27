@@ -20,7 +20,7 @@ local g_Marks = {}          -- { {anchor=control, x=gridX, y=gridY}, ... }
 
 -- 徽记：45 档（格 45 / 内容 30 = 2/3），可见宽约 30
 local g_MarkSize = 30
-local g_MarkGap = 6
+local g_MarkGap = 12
 
 -- 城旗锚点比地面格点高 35 世界单位：
 -- CityBannerManager.lua 里 WorldPositionOffset = { x = 0, y = 0, z = 35 }
@@ -110,6 +110,8 @@ local function LocalDuhuCap(iMinorPlayer)
 end
 
 local function LocalDuhuSliceNames(tPick, n)
+	-- 只有一家管辖时不加“道”前缀
+	if n <= 1 then return {} end
 	local xs, ys = {}, {}
 	local maxDx, maxDy = 0, 0
 	for k = 1, n do
@@ -196,7 +198,9 @@ local function LocalDuhuClaims(iPlayer)
 							slice = tNames[k], sliceCount = n, cap = iCap,
 						})
 					end
-					out.byMinor[iMinor] = { n = n, cap = iCap }
+					local tCityIDs = {}
+					for k = 1, n do tCityIDs[k] = tPick[k].city.id end
+					out.byMinor[iMinor] = { n = n, cap = iCap, cities = tCityIDs }
 				end
 			end
 		end
@@ -222,7 +226,10 @@ local function bannerWidthForCity(pCity)
 	end
 	local okRel, iReligion = pcall(function() return pCity:GetReligiousMajority() end)
 	if okRel and iReligion and iReligion > 0 then iW = iW + 32 end
-	return iW + 4 + 60
+	-- DoResizeBanner: 宽度 = NameStack + 60；但城旗底板基础宽 160，短名不会更窄
+	iW = iW + 4 + 60
+	if iW < 160 then iW = 160 end
+	return iW
 end
 
 local function markOffsetX(pCity)
@@ -298,13 +305,13 @@ local tRelText = {
 	hostile = "TXT_KEY_HAN_DUHU_CS_HOSTILE",
 }
 
-local function addRow(cs, bPlain, cl)
+local function addRow(cs, bPlain, cl, sAdmin)
 	local t = {}
 	ContextPtr:BuildInstanceForControl("DuhuRow", t, Controls.DuhuList)
 	if not cs then return end
 
-	if cl then
-		-- 本城管辖的一份：显示分道名
+	if cl and cl.slice then
+		-- 多家管辖：加「南道·」前缀
 		t.Name:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SLICE_FMT",
 			Locale.ConvertTextKey(cl.slice), cs.name or ""))
 	else
@@ -323,6 +330,8 @@ local function addRow(cs, bPlain, cl)
 		if t.State then
 			if cs.rel ~= "ally" then
 				t.State:SetText(Locale.ConvertTextKey(tRelText[cs.rel or "neutral"]))
+			elseif sAdmin then
+				t.State:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_ADMIN_BY", sAdmin))
 			else
 				t.State:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_ADMIN"))
 			end
@@ -386,6 +395,24 @@ local function rebuild()
 		if (cl.sliceCount or 1) > 1 then iSlices = iSlices + 1 end
 	end
 
+	-- 每个城邦由哪座城管辖（给灰行用）
+	local tAdminByMinor = {}
+	local tAllClaims = nil
+	if type(LocalDuhuClaims) == "function" then
+		local ok2, all = pcall(LocalDuhuClaims, iPlayer)
+		if ok2 then tAllClaims = all end
+	end
+	if tAllClaims and tAllClaims.byMinor then
+		for iMinor, info in pairs(tAllClaims.byMinor) do
+			if info.cities and info.cities[1] then
+				local pOwner = Players[iPlayer]:GetCityByID(info.cities[1])
+				if pOwner then
+					tAdminByMinor[iMinor] = Locale.ConvertTextKey(pOwner:GetName())
+				end
+			end
+		end
+	end
+
 	-- 库内城市显示所属郡国；自定义名/征服城市仍显示城名
 	local sRawName = pCity:GetName()
 	local sCityName = Locale.ConvertTextKey(sRawName)
@@ -403,7 +430,7 @@ local function rebuild()
 			if cl then addRow(cs, false, cl) end
 		end
 		for _, cs in ipairs(tCS) do
-			if not tClaimByMinor[cs.minor] then addRow(cs, true) end
+			if not tClaimByMinor[cs.minor] then addRow(cs, true, nil, tAdminByMinor[cs.minor]) end
 		end
 	end
 
