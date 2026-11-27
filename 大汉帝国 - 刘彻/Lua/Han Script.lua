@@ -297,7 +297,7 @@ function HanPlayerCompletedMinorCivQuest(iMajor, iMinor, iQuestType, iStartTurn,
 			local plotX = capCity:GetX()
 			local plotY = capCity:GetY()
 			
-			local NewUnit = pPlayer:InitUnit(unitType, plotX, plotY, UNITAI_ATTACK)
+			local NewUnit = pPlayer:InitUnit(unitType, plotX, plotY, GameInfoTypes.UNITAI_ATTACK)
 			NewUnit:JumpToNearestValidPlot()
 			local domainLandID = GameInfoTypes["DOMAIN_LAND"]
 			local LANDTotal =  capCity:GetFreeExperience() + capCity:GetDomainFreeExperience(domainLandID)
@@ -326,7 +326,7 @@ function OnHanSakaCanRangeAttackAt(iPlayer, iUnit, iX, iY, bNeedWar)
 		if Range > 0 and unitCount > 0 and pPlot ~= pUnit:GetPlot() then
 			local pFoundUnit = pPlot:GetUnit(0)
 			ePlayer = Players[pFoundUnit:GetOwner()]
-			if ePlayer and not PlayersAtWar(ePlayer, pPlayer)
+			if ePlayer and not ePlayer:IsAtWar(pPlayer:GetID())
 			then
 				if pFoundUnit:GetOwner() ~= iPlayer then
 					return true
@@ -732,6 +732,33 @@ function SetEliteUnitName( iPlayerID, iUnitID )
 
 end
 Events.SerialEventUnitCreated.Add(SetEliteUnitName)
+
+--==========================================================================================================================
+-- 都护府：管辖范围（v1 无状态；面板与建造判定共用）
+--==========================================================================================================================
+g_DuhuCfg = {
+	baseRange            = 8,   -- 基础范围（格）
+	rangePatronage       = 1,   -- 赞助开门 +1
+	rangePatronageDone   = 1,   -- 赞助完成 +1
+	-- rangeYumenPass   = 1,    -- TODO 玉门关（国家奇观）建成后 +1：等奇观做好再启用
+	-- rangeYear        = 1,    -- TODO 公元前 60 年（汉宣帝设西域都护府）+1：等大汉编年系统做完再接
+}
+
+-- 返回该都护府城当前的管辖距离
+function HanDuhuRange(iPlayer, iCity)
+	local cfg = g_DuhuCfg
+	local player = Players[iPlayer]
+	local iRange = cfg.baseRange
+	if player == nil then return iRange end
+	if player:HasPolicy(GameInfoTypes.POLICY_PATRONAGE) then
+		iRange = iRange + cfg.rangePatronage
+	end
+	if player:HasPolicy(GameInfoTypes.POLICY_PATRONAGE_FINISHER) then
+		iRange = iRange + cfg.rangePatronageDone
+	end
+	return iRange
+end
+
 --==========================================================================================================================
 -- UB：都护府
 --==========================================================================================================================
@@ -819,27 +846,86 @@ function HanCountCityStatesData(iPlayer)
 
 	return g_Allies
 end
+-- 都护府：按“本城管辖的份”结算一次（文化/食物/产能各按份累加）
+function HanDuhuCityYields(iPlayer, iCity)
+	local player = Players[iPlayer]
+	local iEra = player:GetCurrentEra()
+	local iCulture, iFood, iProd = 0, 0, 0
+	local tClaims = HanDuhuClaims(iPlayer)
+	local tMine = (tClaims.byCity[iCity]) or {}
+	for k = 1, #tMine do
+		local iMinor = tMine[k].minor
+		local pCapCity = Players[iMinor]:GetCapitalCity()
+		local iPop = pCapCity and pCapCity:GetPopulation() or 1
+		local iUnits = Players[iMinor]:GetNumUnits()
+		iCulture = iCulture + (1 + iEra)
+		iFood = iFood + math.ceil(math.log(iPop + 1)) * (1 + iEra)
+		iProd = iProd + math.ceil(math.log(iUnits + 1)) * (1 + iEra)
+	end
+	return iCulture, iFood, iProd, #tMine
+end
+
+-- 都护府：维护费（每份 = 名次(1/2/3) + 5×时代）
+function HanDuhuUpkeep(iPlayer)
+	local iEra = Players[iPlayer]:GetCurrentEra()
+	local iSum = 0
+	local tClaims = HanDuhuClaims(iPlayer)
+	for _, tMine in pairs(tClaims.byCity) do
+		for k = 1, #tMine do
+			local iRank = tMine[k].rank or 1
+			if iRank > 3 then iRank = 3 end
+			iSum = iSum + iRank + 5 * iEra
+		end
+	end
+	return iSum
+end
+
 function HanCityDoInstantYieldFromCityState(iPlayer, iCity)
 	local player = Players[iPlayer]
 	local city = player:GetCityByID(iCity)
-	local g_Allies = HanCountCityStatesData(iPlayer)
-	local iEraID = player:GetCurrentEra()
-	-- local totalCultureBonus = 0
+	if city == nil then return end
 
-	local cultureBonus = g_Allies[1] * (1 + iEraID)
-	local foodBonus = math.ceil(math.log(g_Allies[2]+1)) * (1 + iEraID)
-	local productionBonus = math.ceil(math.log(g_Allies[3]+1)) * (1 + iEraID)
+	local iCulture, iFood, iProd, iSlices = HanDuhuCityYields(iPlayer, iCity)
+	if iSlices == 0 then return end
 
-	player:ChangeJONSCulture(cultureBonus)
-	city:ChangeFood(foodBonus)
-	city:SetOverflowProduction(city:GetOverflowProduction() + productionBonus)
+	player:ChangeJONSCulture(iCulture)
+	city:ChangeFood(iFood)
+	city:SetOverflowProduction(city:GetOverflowProduction() + iProd)
 	if player:IsHuman() then
-        local hex = ToHexFromGrid(Vector2(city:GetX(), city:GetY()));
-        Events.AddPopupTextEvent(HexToWorld(hex), 
-            Locale.ConvertTextKey(
-				"[COLOR_MAGENTA]+{1_Num}[ENDCOLOR][ICON_CULTURE][NEWLINE][COLOR_YIELD_FOOD]+{2_Num}[ENDCOLOR][ICON_FOOD][NEWLINE][COLOR_CITY_BROWN]+{3_Num}[ENDCOLOR][ICON_PRODUCTION]", 
-				cultureBonus, foodBonus, productionBonus))
+		local hex = ToHexFromGrid(Vector2(city:GetX(), city:GetY()))
+		Events.AddPopupTextEvent(HexToWorld(hex),
+			Locale.ConvertTextKey(
+				"[COLOR_MAGENTA]+{1_Num}[ENDCOLOR][ICON_CULTURE][NEWLINE][COLOR_YIELD_FOOD]+{2_Num}[ENDCOLOR][ICON_FOOD][NEWLINE][COLOR_CITY_BROWN]+{3_Num}[ENDCOLOR][ICON_PRODUCTION]",
+				iCulture, iFood, iProd))
 	end
+end
+
+-- 维护费：隐藏建筑 BUILDING_HAN_DUHU_UPKEEP（每座 1 金/回合），按该城应付金额挂数量
+function HanDuhuRefreshUpkeep(iPlayer)
+	local player = Players[iPlayer]
+	if player == nil or not player:IsAlive() then return end
+	local iUpkeepB = GameInfoTypes.BUILDING_HAN_DUHU_UPKEEP
+	local iDuhuB = GameInfoTypes.BUILDING_DUHU
+	if iUpkeepB == nil or iDuhuB == nil then return end
+
+	local tClaims = HanDuhuClaims(iPlayer)
+	local iEra = player:GetCurrentEra()
+	for pCity in player:Cities() do
+		local iN = 0
+		if pCity:IsHasBuilding(iDuhuB) then
+			local tMine = (tClaims.byCity[pCity:GetID()]) or {}
+			for k = 1, #tMine do
+				local iRank = tMine[k].rank or 1
+				if iRank > 3 then iRank = 3 end
+				iN = iN + iRank + 5 * iEra
+			end
+		end
+		pCity:SetNumRealBuilding(iUpkeepB, iN)
+	end
+end
+
+function HanDuhuDoTurn(iPlayer)
+	HanDuhuRefreshUpkeep(iPlayer)
 end
 
 function HanCityProcessCompleted(iPlayer, iCity)
@@ -853,6 +939,122 @@ function HanCityProcessCompleted(iPlayer, iCity)
 		HanCityDoInstantYieldFromCityState(iPlayer, iCity)
 	end
 end
--- GameEvents.CityTrained.Add(HanCityProcessCompleted)
+GameEvents.CityTrained.Add(HanCityProcessCompleted)
 GameEvents.CityConstructed.Add(HanCityProcessCompleted)
 GameEvents.CityBoughtPlot.Add(HanCityProcessCompleted)
+
+
+--==========================================================================================================================
+-- 都护府：城邦归属（v1 无状态，每次现算）
+--==========================================================================================================================
+-- 城邦可被几家都护府管辖：1-4 人口 1 家，5-9 人口 2 家，10+ 人口 3 家
+function HanDuhuCap(iMinorPlayer)
+	local pMinor = Players[iMinorPlayer]
+	if pMinor == nil then return 1 end
+	local pCapCity = pMinor:GetCapitalCity()
+	local iPop = 1
+	if pCapCity ~= nil then iPop = pCapCity:GetPopulation() end
+	local iCap = 1 + math.floor((iPop - 1) / 5)
+	if iCap > 3 then iCap = 3 end
+	if iCap < 1 then iCap = 1 end
+	return iCap
+end
+
+-- 同一个城邦的多家都护府分道名：南北 / 东西 / 近远
+function HanDuhuSliceNames(tPick, n)
+	local xs, ys = {}, {}
+	local maxDx, maxDy = 0, 0
+	for k = 1, n do
+		xs[k] = tPick[k].city.x
+		ys[k] = tPick[k].city.y
+	end
+	for k = 2, n do
+		for j = 1, k - 1 do
+			local dx = math.abs(xs[k] - xs[j])
+			local dy = math.abs(ys[k] - ys[j])
+			if dx > maxDx then maxDx = dx end
+			if dy > maxDy then maxDy = dy end
+		end
+	end
+	local order = {}
+	for k = 1, n do order[k] = k end
+	local names
+	if maxDy >= 1 and maxDy >= maxDx then
+		names = (n == 2)
+			and { "TXT_KEY_HAN_DUHU_SLICE_N", "TXT_KEY_HAN_DUHU_SLICE_S" }
+			or  { "TXT_KEY_HAN_DUHU_SLICE_N", "TXT_KEY_HAN_DUHU_SLICE_M", "TXT_KEY_HAN_DUHU_SLICE_S" }
+		table.sort(order, function(a, b) return ys[a] > ys[b] end)
+	elseif maxDx >= 1 then
+		names = (n == 2)
+			and { "TXT_KEY_HAN_DUHU_SLICE_W", "TXT_KEY_HAN_DUHU_SLICE_E" }
+			or  { "TXT_KEY_HAN_DUHU_SLICE_W", "TXT_KEY_HAN_DUHU_SLICE_M", "TXT_KEY_HAN_DUHU_SLICE_E" }
+		table.sort(order, function(a, b) return xs[a] < xs[b] end)
+	else
+		names = (n == 2)
+			and { "TXT_KEY_HAN_DUHU_SLICE_NEAR", "TXT_KEY_HAN_DUHU_SLICE_FAR" }
+			or  { "TXT_KEY_HAN_DUHU_SLICE_NEAR", "TXT_KEY_HAN_DUHU_SLICE_M", "TXT_KEY_HAN_DUHU_SLICE_FAR" }
+		table.sort(order, function(a, b) return tPick[a].dist < tPick[b].dist end)
+	end
+	local out = {}
+	for rank = 1, n do out[order[rank]] = names[rank] end
+	return out
+end
+
+-- 归属：返回 { byCity = { [cityID] = { {minor=, dist=, slice=键, sliceCount=, cap=}, ... } } }
+function HanDuhuClaims(iPlayer)
+	local out = { byCity = {}, byMinor = {} }
+	local player = Players[iPlayer]
+	if player == nil then return out end
+
+	local tMine = {}
+	for pCity in player:Cities() do
+		if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) then
+			tMine[#tMine + 1] = {
+				id = pCity:GetID(), x = pCity:GetX(), y = pCity:GetY(),
+				range = HanDuhuRange(iPlayer, pCity:GetID()),
+			}
+		end
+	end
+	if #tMine == 0 then return out end
+
+	for iMinor = GameDefines.MAX_MAJOR_CIVS, GameDefines.MAX_PLAYERS - 2 do
+		local pMinor = Players[iMinor]
+		if pMinor ~= nil and pMinor:IsAlive() and pMinor:IsMinorCiv() and pMinor:GetAlly() == iPlayer then
+			local pCapCity = pMinor:GetCapitalCity()
+			if pCapCity ~= nil then
+				local iCap = HanDuhuCap(iMinor)
+				local tCand = {}
+				for k = 1, #tMine do
+					local c = tMine[k]
+					local d = Map.PlotDistance(c.x, c.y, pCapCity:GetX(), pCapCity:GetY())
+					if d <= c.range then
+						tCand[#tCand + 1] = { city = c, dist = d }
+					end
+				end
+				table.sort(tCand, function(a, b)
+					if a.dist ~= b.dist then return a.dist < b.dist end
+					return a.city.id < b.city.id
+				end)
+				local n = #tCand
+				if n > iCap then n = iCap end
+				if n > 0 then
+					local tPick = {}
+					for k = 1, n do tPick[k] = tCand[k] end
+					local tNames = HanDuhuSliceNames(tPick, n)
+					for k = 1, n do
+						local cid = tPick[k].city.id
+						out.byCity[cid] = out.byCity[cid] or {}
+						table.insert(out.byCity[cid], {
+							minor = iMinor, dist = tPick[k].dist, rank = k,
+							slice = tNames[k], sliceCount = n, cap = iCap,
+						})
+					end
+					out.byMinor[iMinor] = { n = n, cap = iCap }
+				end
+			end
+		end
+	end
+	return out
+end
+
+GameEvents.PlayerDoTurn.Add(HanDuhuDoTurn)

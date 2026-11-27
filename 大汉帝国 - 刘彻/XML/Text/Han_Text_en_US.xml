@@ -973,7 +973,7 @@
 			<Text>[ICON_CITIZEN] {1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_HINT2">
-			<Text>Settles once per turn with allied City-States within range. Bonuses end if a City-State is captured or the alliance ends.</Text>
+			<Text>Settles once when a building is completed, a unit is trained, or a tile is purchased, counting only allied City-States within range. Bonuses end if a City-State is captured or the alliance ends.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_CITY_TITLE">
@@ -1230,7 +1230,7 @@
 			<Text>[ICON_CAPITAL] {1_Name} ({2_Name})</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_CS">
-			<Text>[ICON_INFLUENCE] City-states {1_Num}  allied {2_Num}</Text>
+			<Text>[ICON_INFLUENCE] Administered {1_Num}  Allied {2_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_REWARD">
 			<Text>Ally yield: Culture +{1_Num}[ICON_CULTURE]  Food +{2_Num}[ICON_FOOD]  Production +{3_Num}[ICON_PRODUCTION]</Text>
@@ -1288,6 +1288,21 @@
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_CS_HOSTILE">
 			<Text>[ICON_INFLUENCE] Hostile</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_ADMIN_BY">
+			<Text>[ICON_INFLUENCE] Administered by {1_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_UPKEEP">
+			<Text>Upkeep: -{1_Num} Gold per turn</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_DESC">
+			<Text>Protectorate Upkeep</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_HELP">
+			<Text>Running cost of the Protectorate. Each entry represents 1 Gold per turn; more administered City-States and later eras raise the cost.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_PEDIA">
+			<Text>Administering client City-States requires roads, envoys and garrisons. This entry tracks the resulting expenditure, which grows with the number of administered City-States and with the era.</Text>
 		</Row>
 </Language_en_US>
 

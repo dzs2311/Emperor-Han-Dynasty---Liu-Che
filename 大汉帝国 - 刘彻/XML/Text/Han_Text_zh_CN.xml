@@ -973,7 +973,7 @@
 			<Text>[ICON_CITIZEN] {1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_HINT2">
-			<Text>每回合结算一次，仅计入管辖范围内的同盟城邦。城邦被占领或失去同盟时，加成失效。</Text>
+			<Text>建成建筑、训练单位或购买地块时结算一次，仅计入管辖范围内的同盟城邦。城邦被占领或失去同盟时，加成失效。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_CITY_TITLE">
@@ -1230,7 +1230,7 @@
 			<Text>[ICON_CAPITAL] {1_Name}　（{2_Name}）</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_CS">
-			<Text>[ICON_INFLUENCE] 覆盖城邦 {1_Num}　同盟 {2_Num}</Text>
+			<Text>[ICON_INFLUENCE] 管辖 {1_Num} 份　同盟 {2_Num} 家</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_REWARD">
 			<Text>同盟收益：文化 +{1_Num}[ICON_CULTURE]　食物 +{2_Num}[ICON_FOOD]　生产 +{3_Num}[ICON_PRODUCTION]</Text>
@@ -1288,6 +1288,21 @@
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_CS_HOSTILE">
 			<Text>[ICON_INFLUENCE] 敌对</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_ADMIN_BY">
+			<Text>[ICON_INFLUENCE] 已由{1_Str}管辖</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_UPKEEP">
+			<Text>维护费：−{1_Num} 金/回合</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_DESC">
+			<Text>都护府维护费</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_HELP">
+			<Text>都护府的日常开支。每一座代表每回合 1 金；份数越多、时代越晚，开支越大。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_PEDIA">
+			<Text>都护府统辖城外诸城邦，须置驿、遣吏、通使，皆需度支。此条目计列其日常开支，随所辖城邦与时代递增。</Text>
 		</Row>
 </Language_zh_CN>
 

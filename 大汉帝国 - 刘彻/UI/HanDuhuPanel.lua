@@ -194,7 +194,7 @@ local function LocalDuhuClaims(iPlayer)
 						local cid = tPick[k].city.id
 						out.byCity[cid] = out.byCity[cid] or {}
 						table.insert(out.byCity[cid], {
-							minor = iMinor, dist = tPick[k].dist,
+							minor = iMinor, dist = tPick[k].dist, rank = k,
 							slice = tNames[k], sliceCount = n, cap = iCap,
 						})
 					end
@@ -304,6 +304,38 @@ local tRelText = {
 	neutral = "TXT_KEY_HAN_DUHU_CS_NONE",
 	hostile = "TXT_KEY_HAN_DUHU_CS_HOSTILE",
 }
+
+
+-- 与引擎同一套公式：按本城的管辖份结算 / 维护费
+local function LocalDuhuCityYields(iPlayer, iCity, tByCity)
+	local player = Players[iPlayer]
+	local iEra = player:GetCurrentEra()
+	local iCulture, iFood, iProd = 0, 0, 0
+	local tMine = (tByCity and tByCity[iCity]) or {}
+	for k = 1, #tMine do
+		local iMinor = tMine[k].minor
+		local pCapCity = Players[iMinor]:GetCapitalCity()
+		local iPop = pCapCity and pCapCity:GetPopulation() or 1
+		local iUnits = Players[iMinor]:GetNumUnits()
+		iCulture = iCulture + (1 + iEra)
+		iFood = iFood + math.ceil(math.log(iPop + 1)) * (1 + iEra)
+		iProd = iProd + math.ceil(math.log(iUnits + 1)) * (1 + iEra)
+	end
+	return iCulture, iFood, iProd
+end
+
+local function LocalDuhuUpkeep(iPlayer, tByCity)
+	local iEra = Players[iPlayer]:GetCurrentEra()
+	local iSum = 0
+	for _, tMine in pairs(tByCity or {}) do
+		for k = 1, #tMine do
+			local iRank = tMine[k].rank or 1
+			if iRank > 3 then iRank = 3 end
+			iSum = iSum + iRank + 5 * iEra
+		end
+	end
+	return iSum
+end
 
 local function addRow(cs, bPlain, cl, sAdmin)
 	local t = {}
@@ -434,7 +466,7 @@ local function rebuild()
 		end
 	end
 
-	local iNum, iCulture, iFood, iProd = getRewards(iPlayer)
+	local iCulture, iFood, iProd = LocalDuhuCityYields(iPlayer, g_iCityID, tAllClaims and tAllClaims.byCity)
 	Controls.DuhuSummary:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUMMARY3",
 		sCityName, pCity:GetPopulation(), #tClaims, iSlices))
 
@@ -450,6 +482,14 @@ local function rebuild()
 		Controls.ProdV:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_LINE_PRODUCTION", iProd))
 	end
 
+	if Controls.DuhuUpkeep then
+		local iUpkeep = 0
+		if tAllClaims and tAllClaims.byCity then
+			iUpkeep = LocalDuhuUpkeep(iPlayer, tAllClaims.byCity)
+		end
+		Controls.DuhuUpkeep:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_UPKEEP", iUpkeep))
+	end
+
 	if Controls.DuhuRange then
 		local iRange = 8
 		if type(LocalDuhuRange) == "function" then
@@ -460,7 +500,7 @@ local function rebuild()
 	end
 
 	if Controls.DuhuHint then
-		if iNum > 0 then
+		if #tClaims > 0 then
 			Controls.DuhuHint:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_HINT2"))
 		else
 			Controls.DuhuHint:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_NO_ALLY"))
@@ -493,21 +533,32 @@ local function markTooltip(pCity)
 	local sCity = Locale.ConvertTextKey(sRaw)
 	local sJunKey = g_JunByCity[sRaw] or g_JunByCity[sCity]
 	local sJun = sJunKey and Locale.ConvertTextKey(sJunKey) or sCity
-	local tCS = getNearbyCityStates(pCity)
+
+	-- 与面板/结算同源：按本城的管辖份算
+	local tAll = nil
+	if type(LocalDuhuClaims) == "function" then
+		local ok0, cl = pcall(LocalDuhuClaims, iPlayer)
+		if ok0 then tAll = cl end
+	end
+	local tMine = (tAll and tAll.byCity and tAll.byCity[pCity:GetID()]) or {}
+	local iCulture, iFood, iProd = 0, 0, 0
+	if type(LocalDuhuCityYields) == "function" then
+		local ok1, c, f, p = pcall(LocalDuhuCityYields, iPlayer, pCity:GetID(), tAll and tAll.byCity)
+		if ok1 then iCulture, iFood, iProd = c, f, p end
+	end
 	local iAlly = 0
-	for _, cs in ipairs(tCS) do
+	for _, cs in ipairs(getNearbyCityStates(pCity)) do
 		if cs.ally then iAlly = iAlly + 1 end
 	end
-	local iNum, iCulture, iFood, iProd = getRewards(iPlayer)
+
 	local t = {}
 	t[#t + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_TT_HEAD", sJun, sCity)
-	t[#t + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_TT_CS", #tCS, iAlly)
+	t[#t + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_TT_CS", #tMine, iAlly)
 	t[#t + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_TT_REWARD", iCulture, iFood, iProd)
 	t[#t + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_TT_HINT")
 	return table.concat(t, "[NEWLINE]")
 end
 
--- 标记中心 = 旗心 + 旗宽/2 + 缝隙 + 徽记半宽
 function RefreshMarks()
 	g_MarkIM:ResetInstances()
 	g_Marks = {}
