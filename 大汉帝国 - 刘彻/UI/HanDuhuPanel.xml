@@ -6,6 +6,14 @@
 -->
 <Context>
 	<Box ID="DuhuMarkers"/>
+	<Box ID="DuhuCsMarks"/>
+
+	<!-- 城邦管辖徽章：白底座双阙，挂在城邦旗上方 -->
+	<Instance Name="DuhuCsMark">
+		<WorldAnchor ID="Anchor">
+			<Button ID="CsButton" Size="45,45" Anchor="C,C" Offset="0,0" Texture="Han_DuhuCsMark.dds" ToolTip="TXT_KEY_HAN_DUHU_CS_MARK_TIP"/>
+		</WorldAnchor>
+	</Instance>
 
 	<!-- 隐藏测量尺：Stack(可 CalculateSize) + CityName 同字体 Label，摆在屏外 -->
 	<Stack ID="DuhuMeasure" Anchor="L,B" Offset="0,-2000" StackGrowth="Right" Padding="0" Hidden="0">

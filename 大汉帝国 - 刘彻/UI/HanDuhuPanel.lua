@@ -337,6 +337,57 @@ local function LocalDuhuUpkeep(iPlayer, tByCity)
 	return iSum
 end
 
+
+--==========================================================================================================================
+-- 城邦地块高亮（引擎原生：Events.SerialEventHexHighlight）
+--==========================================================================================================================
+local g_HlHexes = {}          -- 已点亮的 hex
+local g_HlColor = nil
+local g_HlFill = "DuhuClaimFill"
+local g_HlOutline = "DuhuClaimOutline"
+
+local function ClearClaimHighlight()
+	for i = 1, #g_HlHexes do
+		Events.SerialEventHexHighlight(g_HlHexes[i], false, g_HlColor, g_HlFill)
+		Events.SerialEventHexHighlight(g_HlHexes[i], false, g_HlColor, g_HlOutline)
+	end
+	g_HlHexes = {}
+	pcall(function()
+		Events.ClearHexHighlightStyle(g_HlFill)
+		Events.ClearHexHighlightStyle(g_HlOutline)
+	end)
+end
+
+local function UpdateClaimHighlight(iCityID)
+	ClearClaimHighlight()
+	if iCityID == nil or iCityID < 0 then return end
+	local iPlayer = Game.GetActivePlayer()
+	local player = Players[iPlayer]
+	if player == nil then return end
+	local iTeam = player:GetTeam()
+
+	if type(LocalDuhuClaims) ~= "function" then return end
+	local ok, claims = pcall(LocalDuhuClaims, iPlayer)
+	if not ok or not claims or not claims.byCity then return end
+	local tMine = claims.byCity[iCityID] or {}
+
+	for k = 1, #tMine do
+		local pMinor = Players[tMine[k].minor]
+		if pMinor ~= nil and pMinor:IsAlive() then
+			local pCapCity = pMinor:GetCapitalCity()
+			if pCapCity ~= nil then
+				local pPlot = Map.GetPlot(pCapCity:GetX(), pCapCity:GetY())
+				if pPlot ~= nil and pPlot:IsVisible(iTeam) then
+					local hex = ToHexFromGrid(Vector2(pPlot:GetX(), pPlot:GetY()))
+					Events.SerialEventHexHighlight(hex, true, g_HlColor, g_HlFill)
+					Events.SerialEventHexHighlight(hex, true, g_HlColor, g_HlOutline)
+					g_HlHexes[#g_HlHexes + 1] = hex
+				end
+			end
+		end
+	end
+end
+
 local function addRow(cs, bPlain, cl, sAdmin)
 	local t = {}
 	ContextPtr:BuildInstanceForControl("DuhuRow", t, Controls.DuhuList)
@@ -517,11 +568,13 @@ local function show(iCityID)
 	g_bOpen = true
 	rebuild()
 	Controls.DuhuFrame:SetHide(false)
+	UpdateClaimHighlight(iCityID)
 end
 
 function hide()
 	g_bOpen = false
 	Controls.DuhuFrame:SetHide(true)
+	ClearClaimHighlight()
 end
 
 -- ---------------- 地图标记 ----------------
@@ -563,6 +616,93 @@ local function markTooltip(pCity)
 	return table.concat(t, "[NEWLINE]")
 end
 
+
+--==========================================================================================================================
+-- 城邦管辖徽章（每个被管辖城邦一枚，挂在城邦旗上方）
+--==========================================================================================================================
+local g_CsIM = InstanceManager:new("DuhuCsMark", "Anchor", Controls.DuhuCsMarks)
+
+function RefreshCsMarks()
+	if not g_CsIM then return end
+	g_CsIM:ResetInstances()
+	local iPlayer = Game.GetActivePlayer()
+	local player = Players[iPlayer]
+	if player == nil then return end
+	local iTeam = player:GetTeam()
+	if type(LocalDuhuClaims) ~= "function" then return end
+	local ok, claims = pcall(LocalDuhuClaims, iPlayer)
+	if not ok or not claims or not claims.byCity then return end
+
+	-- 城邦 -> { {city=, slice=}, ... }
+	local tByMinor = {}
+	local tOrder = {}
+	for iCityID, tMine in pairs(claims.byCity) do
+		for k = 1, #tMine do
+			local iMinor = tMine[k].minor
+			if tByMinor[iMinor] == nil then
+				tByMinor[iMinor] = {}
+				tOrder[#tOrder + 1] = iMinor
+			end
+			tByMinor[iMinor][#tByMinor[iMinor] + 1] = { city = iCityID, slice = tMine[k].slice }
+		end
+	end
+
+	for k = 1, #tOrder do
+		local iMinor = tOrder[k]
+		local pMinor = Players[iMinor]
+		if pMinor ~= nil and pMinor:IsAlive() then
+			local pCapCity = pMinor:GetCapitalCity()
+			if pCapCity ~= nil then
+				local pPlot = Map.GetPlot(pCapCity:GetX(), pCapCity:GetY())
+				if pPlot ~= nil and pPlot:IsVisible(iTeam) then
+					local m = g_CsIM:GetInstance()
+					local hex = ToHexFromGrid(Vector2(pPlot:GetX(), pPlot:GetY()))
+					m.Anchor:SetWorldPosition(VecAdd(HexToWorld(hex), g_WorldOffset))
+
+					-- 与都护府徽章同一套旗宽估算：贴到城邦旗右侧
+					local iW = 108
+					if Controls.DuhuMeasure and Controls.DuhuMeasureText then
+						local okM, mw = pcall(function()
+							Controls.DuhuMeasureText:SetText(Locale.ConvertTextKey(pMinor:GetName()))
+							Controls.DuhuMeasure:CalculateSize()
+							return Controls.DuhuMeasure:GetSizeX()
+						end)
+						if okM and mw and mw > 0 then iW = mw end
+					end
+					iW = iW + 32 + 4 + 60          -- 宗教图标位 + 内边距 + 底板
+					if iW < 160 then iW = 160 end
+					local iOffX = math.floor(iW / 2 + g_MarkGap + 45 / 2)
+					if m.CsButton and m.CsButton.SetOffsetVal then
+						m.CsButton:SetOffsetVal(iOffX, 0)
+					end
+
+					-- tooltip：列出管辖方
+					local tLines = { Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_CS_MARK_TIP") }
+					local tFirst = tByMinor[iMinor]
+					for j = 1, #tFirst do
+						local pOwner = player:GetCityByID(tFirst[j].city)
+						if pOwner ~= nil then
+							local sCity = Locale.ConvertTextKey(pOwner:GetName())
+							if tFirst[j].slice then
+								sCity = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SLICE_FMT",
+									Locale.ConvertTextKey(tFirst[j].slice), sCity)
+							end
+							tLines[#tLines + 1] = sCity
+						end
+					end
+					if m.CsButton and m.CsButton.SetToolTipString then
+						m.CsButton:SetToolTipString(table.concat(tLines, "[NEWLINE]"))
+					end
+					local iOpen = tFirst[1] and tFirst[1].city or -1
+					m.CsButton:RegisterCallback(Mouse.eLClick, function()
+						if iOpen >= 0 then show(iOpen) end
+					end)
+				end
+			end
+		end
+	end
+end
+
 function RefreshMarks()
 	g_MarkIM:ResetInstances()
 	g_Marks = {}
@@ -580,6 +720,12 @@ function RefreshMarks()
 			if m.MarkButton.SetToolTipString then
 				m.MarkButton:SetToolTipString(markTooltip(pCity))
 			end
+			m.MarkButton:RegisterCallback(Mouse.eMouseEnter, function()
+				UpdateClaimHighlight(iCid)
+			end)
+			m.MarkButton:RegisterCallback(Mouse.eMouseExit, function()
+				if not g_bOpen then ClearClaimHighlight() end
+			end)
 			m.MarkButton:RegisterCallback(Mouse.eLClick, function()
 				if g_bOpen then hide() else show(iCid) end
 			end)
@@ -587,6 +733,7 @@ function RefreshMarks()
 		end
 	end
 	UpdateMarkPositions()
+	RefreshCsMarks()
 end
 
 
@@ -616,8 +763,15 @@ Controls.DuhuClose:RegisterCallback(Mouse.eLClick, hide)
 -- 不再每帧刷新：WorldAnchor 自带跟随
 
 -- 教程 6：进城市界面时隐藏世界层控件
-Events.SerialEventEnterCityScreen.Add(function() Controls.DuhuMarkers:SetHide(true) end)
-Events.SerialEventExitCityScreen.Add(function() Controls.DuhuMarkers:SetHide(false); RefreshMarks() end)
+Events.SerialEventEnterCityScreen.Add(function()
+	Controls.DuhuMarkers:SetHide(true)
+	Controls.DuhuCsMarks:SetHide(true)
+end)
+Events.SerialEventExitCityScreen.Add(function()
+	Controls.DuhuMarkers:SetHide(false)
+	Controls.DuhuCsMarks:SetHide(false)
+	RefreshMarks()
+end)
 Events.LoadScreenClose.Add(RefreshMarks)
 Events.ActivePlayerTurnStart.Add(RefreshMarks)
 Events.SerialEventCityInfoDirty.Add(RefreshMarks)

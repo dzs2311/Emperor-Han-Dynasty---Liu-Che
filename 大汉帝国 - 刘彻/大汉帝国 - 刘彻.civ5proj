@@ -169,6 +169,12 @@
         <Description>HanMerit</Description>
         <FileName>UI/HanMerit.xml</FileName>
       </Content>
+      <Content>
+        <Type>UnitPanelAddin</Type>
+        <Name>HanMeritPlaque</Name>
+        <Description>HanMeritPlaque</Description>
+        <FileName>UI/HanMeritPlaque.xml</FileName>
+      </Content>
     </ModContent>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Default' ">
@@ -210,6 +216,14 @@
     <Folder Include="XML\Text" />
   </ItemGroup>
   <ItemGroup>
+  <Content Include="Overlays\Highlights.xml">
+    <SubType>Lua</SubType>
+    <ImportIntoVFS>True</ImportIntoVFS>
+  </Content>
+  <Content Include="UI\Han_DuhuCsMark.dds">
+    <SubType>Lua</SubType>
+    <ImportIntoVFS>True</ImportIntoVFS>
+  </Content>
   <Content Include="UI\Han_DuhuMark.dds">
     <SubType>Lua</SubType>
     <ImportIntoVFS>True</ImportIntoVFS>
@@ -801,6 +815,14 @@
     <Content Include="UI\HanMerit.xml">
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\HanMeritPlaque.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\HanMeritPlaque.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
     <Content Include="Art\Icons\Han_Merit_16.dds">
       <SubType>Lua</SubType>
