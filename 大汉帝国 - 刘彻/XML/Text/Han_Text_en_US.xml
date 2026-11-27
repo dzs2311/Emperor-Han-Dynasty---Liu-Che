@@ -939,7 +939,7 @@
 			<Text>Each completion: Culture +{1_Num} · Food +{2_Num} · Production +{3_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_NO_ALLY">
-			<Text>No allied city-state: protectorates yield nothing yet</Text>
+			<Text>No allied City-States. No yields are generated.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_BUTTON">
 			<Text>Offices</Text>
@@ -952,7 +952,7 @@
 			<Text>[ICON_INFLUENCE] Neutral</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_NO_CS_NEAR">
-			<Text>No city-state within 8 tiles</Text>
+			<Text>No City-States within range.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_REWARD_TITLE">
 			<Text>Duhu Rewards</Text>
@@ -973,7 +973,7 @@
 			<Text>[ICON_CITIZEN] {1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_HINT2">
-			<Text>Settled each turn from nearby allied city-states; lost if captured or the alliance ends.</Text>
+			<Text>Settles once per turn with allied City-States within range. Bonuses end if a City-State is captured or the alliance ends.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_CITY_TITLE">
@@ -983,7 +983,7 @@
 			<Text>{1_Name}  [ICON_CITIZEN] Pop {2_Num}  [ICON_INFLUENCE] City-states {3_Num}  Allied {4_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_NO_CITY">
-			<Text>Select a city with a protectorate on the map first</Text>
+			<Text>Select a city with a Protectorate first.</Text>
 		</Row>
 		<!-- Protectorate: commandery of each city (used by the panel title) -->
 		<Row Tag="TXT_KEY_HAN_JUN_00">
@@ -1236,7 +1236,7 @@
 			<Text>Ally yield: Culture +{1_Num}[ICON_CULTURE]  Food +{2_Num}[ICON_FOOD]  Production +{3_Num}[ICON_PRODUCTION]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_HINT">
-			<Text>Click to open the Protectorate panel</Text>
+			<Text>Click to view the Protectorate.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_LINE_CULTURE">
 			<Text>Culture +{1_Num}[ICON_CULTURE]</Text>
@@ -1246,6 +1246,48 @@
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_LINE_PRODUCTION">
 			<Text>Production +{1_Num}[ICON_PRODUCTION]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_RANGE">
+			<Text>Administration Range: {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_N">
+			<Text>North Route</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_M">
+			<Text>Middle Route</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_S">
+			<Text>South Route</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_W">
+			<Text>West Route</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_E">
+			<Text>East Route</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_NEAR">
+			<Text>Near Route</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_FAR">
+			<Text>Far Route</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_FMT">
+			<Text>{1_Str} · {2_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_ADMIN">
+			<Text>[ICON_INFLUENCE] Administered</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_NO_ALLY">
+			<Text>[ICON_INFLUENCE] No Alliance</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY3">
+			<Text>{1_Name}  [ICON_CITIZEN] {2_Num}  Administered {3_Num}  Shared {4_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_FRIEND">
+			<Text>[ICON_INFLUENCE] Friend</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_HOSTILE">
+			<Text>[ICON_INFLUENCE] Hostile</Text>
 		</Row>
 </Language_en_US>
 

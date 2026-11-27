@@ -83,61 +83,151 @@ for k, v in pairs(tJunAdd) do g_JunByCity[k] = v end
 
 local g_MarkIM = InstanceManager:new("DuhuMark", "Anchor", Controls.DuhuMarkers)
 
--- ---------------- 旗宽：直接问 CityBannerManager ----------------
--- 自己量名字宽度不可靠（长名、宗教图标、名字重复都会让旗比“名宽+60”更宽）。
--- CityBannerManager.lua 里的 DoResizeBanner 是**全局函数**，钩住它就能拿到每面旗的真实宽度。
-local g_BannerW = {}          -- [旗上显示的城市名] = 旗宽
-local g_BannerInst = {}       -- [旗上显示的城市名] = BannerInstance
-local g_BannerHooked = false
-local placeMark                -- 前置声明：钩子里要回调
-
-local function hookBannerResize()
-	if g_BannerHooked then return end
-	-- Civ5 的 Lua 沙箱没有 rawget/rawset，直接读全局名即可
-	local orig = DoResizeBanner
-	if type(orig) ~= "function" then return end
-	DoResizeBanner = function(inst)
-		orig(inst)
-		pcall(function()
-			local w = inst.BannerButton and inst.BannerButton:GetSizeX()
-			-- 用 playerID:cityID 做键，和城市名/显示名无关（长名、改名都不影响）
-			local key = tostring(inst.playerID or -1) .. ":" .. tostring(inst.cityID or -1)
-			if w and w > 0 then
-				local nm = inst.CityName and inst.CityName:GetText() or nil
-				local keys = { key }
-				if nm and nm ~= "" then keys[2] = nm end   -- 双键：cityID 键 + 显示名键
-				for _, k in ipairs(keys) do
-					g_BannerInst[k] = inst
-					local old = g_BannerW[k]
-					g_BannerW[k] = w
-					if old ~= w then placeMark(k) end
-				end
-			end
-		end)
-	end
-	g_BannerHooked = true
-	print("[Han] DoResizeBanner hooked")
+--==========================================================================================================================
+-- 说明：Civ5 的每个 InGameUIAddin 各自一个 Lua 状态，
+--       本面板看不到 Lua/Han Script.lua 里的全局函数，所以这里自带一份（与引擎同算法）。
+--==========================================================================================================================
+local function LocalDuhuRange(iPlayer, iCity)
+	local player = Players[iPlayer]
+	local iRange = 8
+	if player == nil then return iRange end
+	if player:HasPolicy(GameInfoTypes.POLICY_PATRONAGE) then iRange = iRange + 1 end
+	if player:HasPolicy(GameInfoTypes.POLICY_PATRONAGE_FINISHER) then iRange = iRange + 1 end
+	-- TODO 玉门关 +1、公元前 60 年 +1：等奇观与编年系统
+	return iRange
 end
 
+local function LocalDuhuCap(iMinorPlayer)
+	local pMinor = Players[iMinorPlayer]
+	if pMinor == nil then return 1 end
+	local pCapCity = pMinor:GetCapitalCity()
+	local iPop = 1
+	if pCapCity ~= nil then iPop = pCapCity:GetPopulation() end
+	local iCap = 1 + math.floor((iPop - 1) / 5)
+	if iCap > 3 then iCap = 3 end
+	if iCap < 1 then iCap = 1 end
+	return iCap
+end
 
-local function bannerWidthFor(key)
-	-- 直接问实例要实时宽度
-	local inst = g_BannerInst[key]
-	if inst and inst.BannerButton then
-		local ok, w = pcall(function() return inst.BannerButton:GetSizeX() end)
-		if ok and w and w >= 100 then
-			g_BannerW[key] = w
-			return w
+local function LocalDuhuSliceNames(tPick, n)
+	local xs, ys = {}, {}
+	local maxDx, maxDy = 0, 0
+	for k = 1, n do
+		xs[k] = tPick[k].city.x
+		ys[k] = tPick[k].city.y
+	end
+	for k = 2, n do
+		for j = 1, k - 1 do
+			local dx = math.abs(xs[k] - xs[j])
+			local dy = math.abs(ys[k] - ys[j])
+			if dx > maxDx then maxDx = dx end
+			if dy > maxDy then maxDy = dy end
 		end
 	end
-	local w = g_BannerW[key]
-	if w and w >= 100 then return w end
-	return 168
+	local order = {}
+	for k = 1, n do order[k] = k end
+	local names
+	if maxDy >= 1 and maxDy >= maxDx then
+		names = (n == 2)
+			and { "TXT_KEY_HAN_DUHU_SLICE_N", "TXT_KEY_HAN_DUHU_SLICE_S" }
+			or  { "TXT_KEY_HAN_DUHU_SLICE_N", "TXT_KEY_HAN_DUHU_SLICE_M", "TXT_KEY_HAN_DUHU_SLICE_S" }
+		table.sort(order, function(a, b) return ys[a] > ys[b] end)
+	elseif maxDx >= 1 then
+		names = (n == 2)
+			and { "TXT_KEY_HAN_DUHU_SLICE_W", "TXT_KEY_HAN_DUHU_SLICE_E" }
+			or  { "TXT_KEY_HAN_DUHU_SLICE_W", "TXT_KEY_HAN_DUHU_SLICE_M", "TXT_KEY_HAN_DUHU_SLICE_E" }
+		table.sort(order, function(a, b) return xs[a] < xs[b] end)
+	else
+		names = (n == 2)
+			and { "TXT_KEY_HAN_DUHU_SLICE_NEAR", "TXT_KEY_HAN_DUHU_SLICE_FAR" }
+			or  { "TXT_KEY_HAN_DUHU_SLICE_NEAR", "TXT_KEY_HAN_DUHU_SLICE_M", "TXT_KEY_HAN_DUHU_SLICE_FAR" }
+		table.sort(order, function(a, b) return tPick[a].dist < tPick[b].dist end)
+	end
+	local out = {}
+	for rank = 1, n do out[order[rank]] = names[rank] end
+	return out
 end
 
-local function markOffsetX(key)
-	local iBannerW = bannerWidthFor(key)
-	if iBannerW < 100 or iBannerW > 900 then iBannerW = 168 end
+local function LocalDuhuClaims(iPlayer)
+	local out = { byCity = {}, byMinor = {} }
+	local player = Players[iPlayer]
+	if player == nil then return out end
+
+	local tMine = {}
+	for pCity in player:Cities() do
+		if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) then
+			tMine[#tMine + 1] = {
+				id = pCity:GetID(), x = pCity:GetX(), y = pCity:GetY(),
+				range = LocalDuhuRange(iPlayer, pCity:GetID()),
+			}
+		end
+	end
+	if #tMine == 0 then return out end
+
+	for iMinor = GameDefines.MAX_MAJOR_CIVS, GameDefines.MAX_PLAYERS - 2 do
+		local pMinor = Players[iMinor]
+		if pMinor ~= nil and pMinor:IsAlive() and pMinor:IsMinorCiv() and pMinor:GetAlly() == iPlayer then
+			local pCapCity = pMinor:GetCapitalCity()
+			if pCapCity ~= nil then
+				local iCap = LocalDuhuCap(iMinor)
+				local tCand = {}
+				for k = 1, #tMine do
+					local c = tMine[k]
+					local d = Map.PlotDistance(c.x, c.y, pCapCity:GetX(), pCapCity:GetY())
+					if d <= c.range then
+						tCand[#tCand + 1] = { city = c, dist = d }
+					end
+				end
+				table.sort(tCand, function(a, b)
+					if a.dist ~= b.dist then return a.dist < b.dist end
+					return a.city.id < b.city.id
+				end)
+				local n = #tCand
+				if n > iCap then n = iCap end
+				if n > 0 then
+					local tPick = {}
+					for k = 1, n do tPick[k] = tCand[k] end
+					local tNames = LocalDuhuSliceNames(tPick, n)
+					for k = 1, n do
+						local cid = tPick[k].city.id
+						out.byCity[cid] = out.byCity[cid] or {}
+						table.insert(out.byCity[cid], {
+							minor = iMinor, dist = tPick[k].dist,
+							slice = tNames[k], sliceCount = n, cap = iCap,
+						})
+					end
+					out.byMinor[iMinor] = { n = n, cap = iCap }
+				end
+			end
+		end
+	end
+	return out
+end
+
+
+
+-- ---------------- 城旗宽度 ----------------
+-- 各 InGameUIAddin 是独立 Lua 状态，拿不到 CityBannerManager 的实例，
+-- 因此本地按它的公式复算：NameStack = 城名(TwCenMT18) + [宗教图标 32] + Padding 4，再加 60。
+local function bannerWidthForCity(pCity)
+	local iW = 108
+	local sName = Locale.ConvertTextKey(pCity:GetName())
+	if Controls.DuhuMeasure and Controls.DuhuMeasureText then
+		local ok, m = pcall(function()
+			Controls.DuhuMeasureText:SetText(sName)
+			Controls.DuhuMeasure:CalculateSize()
+			return Controls.DuhuMeasure:GetSizeX()
+		end)
+		if ok and m and m > 0 then iW = m end
+	end
+	local okRel, iReligion = pcall(function() return pCity:GetReligiousMajority() end)
+	if okRel and iReligion and iReligion > 0 then iW = iW + 32 end
+	return iW + 4 + 60
+end
+
+local function markOffsetX(pCity)
+	local iBannerW = bannerWidthForCity(pCity)
+	if iBannerW < 100 or iBannerW > 1000 then iBannerW = 168 end
 	return math.floor(iBannerW / 2 + g_MarkGap + g_MarkSize / 2)
 end
 
@@ -151,14 +241,18 @@ local function getNearbyCityStates(pCity)
 			local pCap = pMinor:GetCapitalCity()
 			if pCap then
 				local d = Map.PlotDistance(pCity:GetX(), pCity:GetY(), pCap:GetX(), pCap:GetY())
-				if d <= 8 then
+				if d <= LocalDuhuRange(iPlayer, -1) then
 					table.insert(t, {
 						name = Locale.ConvertTextKey(pMinor:GetName()),
 						dist = d,
 						ally = (pMinor:GetAlly() == iPlayer),
+						rel = (pMinor:GetAlly() == iPlayer) and "ally"
+							or ((pMinor:GetMinorCivFriendshipWithMajor(iPlayer) >= 30) and "friend"
+							or ((pMinor:GetMinorCivFriendshipWithMajor(iPlayer) < 0) and "hostile" or "neutral")),
 						pop = pCap:GetPopulation(),
 						units = pMinor:GetNumMilitaryUnits(),
 						-- 城邦图标：用 CivInfo 的 AlphaIconAtlas（与 CityBannerManager 一致）
+						minor = i,
 						civ = GameInfo.Civilizations[pMinor:GetCivilizationType()],
 						player = pMinor,
 					})
@@ -189,40 +283,83 @@ end
 
 -- ---------------- 面板 ----------------
 -- 行：名称 / 距离·兵力 / 人口 / 同盟状态 + 城邦图标 + 左侧状态条
-local function addRow(cs, bPlain)
+
+-- Civ5 惯例配色：盟友蓝 / 朋友绿 / 中立灰 / 敌对红
+local tRelColor = {
+	ally    = Vector4(0.36, 0.66, 0.96, 1),
+	friend  = Vector4(0.56, 0.83, 0.29, 1),
+	neutral = Vector4(0.78, 0.78, 0.78, 1),
+	hostile = Vector4(0.86, 0.36, 0.30, 1),
+}
+local tRelText = {
+	ally    = "TXT_KEY_HAN_DUHU_CS_ALLY",
+	friend  = "TXT_KEY_HAN_DUHU_CS_FRIEND",
+	neutral = "TXT_KEY_HAN_DUHU_CS_NONE",
+	hostile = "TXT_KEY_HAN_DUHU_CS_HOSTILE",
+}
+
+local function addRow(cs, bPlain, cl)
 	local t = {}
 	ContextPtr:BuildInstanceForControl("DuhuRow", t, Controls.DuhuList)
 	if not cs then return end
-	if t.Name then t.Name:SetText(cs.name or "") end
+
+	if cl then
+		-- 本城管辖的一份：显示分道名
+		t.Name:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SLICE_FMT",
+			Locale.ConvertTextKey(cl.slice), cs.name or ""))
+	else
+		t.Name:SetText(cs.name or "")
+	end
+
 	if bPlain then
-		if t.Dist then t.Dist:SetText("") end
-		if t.Pop then t.Pop:SetText("") end
-		if t.State then t.State:SetText("") end
-		return
+		-- 范围内但不归本城管：数值照给，状态注明原因，整体压暗
+		if t.Dist then
+			t.Dist:SetText(cs.dist and Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_DIST", cs.dist, cs.units or 0) or "")
+		end
+		if t.Pop then
+			t.Pop:SetText(cs.pop and Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_POP", cs.pop) or "")
+		end
+		local vRel = tRelColor[cs.rel or "neutral"] or tRelColor.neutral
+		if t.State then
+			if cs.rel ~= "ally" then
+				t.State:SetText(Locale.ConvertTextKey(tRelText[cs.rel or "neutral"]))
+			else
+				t.State:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_ADMIN"))
+			end
+			t.State:SetColor(vRel, 0)
+		end
+		local vDim = Vector4(0.58, 0.58, 0.58, 1)
+		if t.Name then t.Name:SetColor(vDim, 0) end
+		if t.Dist then t.Dist:SetColor(vDim, 0) end
+		if t.Pop then t.Pop:SetColor(vDim, 0) end
+		if t.Accent then t.Accent:SetColor(vRel) end
+	else
+		if t.Dist then
+			t.Dist:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_DIST", cs.dist or 0, cs.units or 0))
+		end
+		if t.Pop then
+			t.Pop:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_POP", cs.pop or 0))
+		end
+		local vRel = tRelColor[cs.rel or "neutral"] or tRelColor.neutral
+		if t.State then
+			t.State:SetText(Locale.ConvertTextKey(tRelText[cs.rel or "neutral"]))
+			t.State:SetColor(vRel, 0)
+		end
+		if t.Accent then t.Accent:SetColor(vRel) end
 	end
-	if t.Dist then
-		t.Dist:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_DIST", cs.dist or 0, cs.units or 0))
-	end
-	if t.Pop then
-		t.Pop:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_POP", cs.pop or 0))
-	end
-	if t.State then
-		t.State:SetText(cs.ally and Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_CS_ALLY")
-		                        or Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_CS_NONE"))
-	end
-	if t.Accent then
-		if cs.ally then t.Accent:SetColor(Vector4(0.56, 0.83, 0.29, 1))
-		else t.Accent:SetColor(Vector4(0.49, 0.53, 0.58, 1)) end
-	end
+
 	if t.Icon and cs.civ then
 		IconHookup(cs.civ.PortraitIndex, 32, cs.civ.AlphaIconAtlas, t.Icon)
-		-- 城邦图标按城邦本国颜色着色（与 CityBannerManager 同一套取色规则）
 		if cs.player then
 			local c1, c2 = cs.player:GetPlayerColors()
 			if cs.player:IsMinorCiv() then c1, c2 = c2, c1 end
 			local vCol = Vector4(c1.x, c1.y, c1.z, 1)
 			pcall(function() t.Icon:SetColor(vCol) end)
-			if t.Name then pcall(function() t.Name:SetColor(vCol, 0) end) end
+			if t.Name and not bPlain then
+				-- 名字用关系色，图标保留城邦本国色
+				local vRel = tRelColor[cs.rel or "neutral"] or tRelColor.neutral
+				pcall(function() t.Name:SetColor(vRel, 0) end)
+			end
 		end
 	end
 end
@@ -235,6 +372,20 @@ local function rebuild()
 
 	local tCS = getNearbyCityStates(pCity)
 
+	-- v1 无状态：每次按距离现算归属（谁近谁管）
+	local tClaims, iSlices = {}, 0
+	if type(LocalDuhuClaims) == "function" then
+		local ok, cl = pcall(LocalDuhuClaims, iPlayer)
+		if ok and cl and cl.byCity and cl.byCity[g_iCityID] then
+			tClaims = cl.byCity[g_iCityID]
+		end
+	end
+	local tClaimByMinor = {}
+	for _, cl in ipairs(tClaims) do
+		tClaimByMinor[cl.minor] = cl
+		if (cl.sliceCount or 1) > 1 then iSlices = iSlices + 1 end
+	end
+
 	-- 库内城市显示所属郡国；自定义名/征服城市仍显示城名
 	local sRawName = pCity:GetName()
 	local sCityName = Locale.ConvertTextKey(sRawName)
@@ -246,14 +397,19 @@ local function rebuild()
 	if #tCS == 0 then
 		addRow({ name = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_NO_CS_NEAR") }, true)
 	else
+		-- 先列本城管辖的份，再列范围内其余城邦（灰）
 		for _, cs in ipairs(tCS) do
-			addRow(cs)
+			local cl = tClaimByMinor[cs.minor]
+			if cl then addRow(cs, false, cl) end
+		end
+		for _, cs in ipairs(tCS) do
+			if not tClaimByMinor[cs.minor] then addRow(cs, true) end
 		end
 	end
 
 	local iNum, iCulture, iFood, iProd = getRewards(iPlayer)
-	Controls.DuhuSummary:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_CITY_SUMMARY",
-		sCityName, pCity:GetPopulation(), #tCS, iNum))
+	Controls.DuhuSummary:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUMMARY3",
+		sCityName, pCity:GetPopulation(), #tClaims, iSlices))
 
 	-- 右栏收益
 	-- 右栏收益：数值 + 图标（与 TXT_KEY_HAN_DUHU_REWARD 同一套 ICON 写法）
@@ -265,6 +421,15 @@ local function rebuild()
 	end
 	if Controls.ProdV then
 		Controls.ProdV:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_LINE_PRODUCTION", iProd))
+	end
+
+	if Controls.DuhuRange then
+		local iRange = 8
+		if type(LocalDuhuRange) == "function" then
+			local ok, r = pcall(LocalDuhuRange, iPlayer, g_iCityID)
+			if ok and r then iRange = r end
+		end
+		Controls.DuhuRange:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_RANGE", iRange))
 	end
 
 	if Controls.DuhuHint then
@@ -317,7 +482,6 @@ end
 
 -- 标记中心 = 旗心 + 旗宽/2 + 缝隙 + 徽记半宽
 function RefreshMarks()
-	hookBannerResize()
 	g_MarkIM:ResetInstances()
 	g_Marks = {}
 
@@ -327,12 +491,9 @@ function RefreshMarks()
 			local m = g_MarkIM:GetInstance()
 			local iCid = pCity:GetID()
 			local sName = Locale.ConvertTextKey(pCity:GetName())
-			local sKey = iPlayer .. ":" .. iCid
-			-- cityID 键没采到时退回显示名键（兼容钩子晚挂的情况）
-			if not g_BannerW[sKey] then sKey = sName end
 			-- 按该城旗的真实宽度贴到右侧（宽旗不会压旗）
 			if m.MarkButton and m.MarkButton.SetOffsetVal then
-				m.MarkButton:SetOffsetVal(markOffsetX(sKey), 0)
+				m.MarkButton:SetOffsetVal(markOffsetX(pCity), 0)
 			end
 			if m.MarkButton.SetToolTipString then
 				m.MarkButton:SetToolTipString(markTooltip(pCity))
@@ -340,21 +501,13 @@ function RefreshMarks()
 			m.MarkButton:RegisterCallback(Mouse.eLClick, function()
 				if g_bOpen then hide() else show(iCid) end
 			end)
-			table.insert(g_Marks, { anchor = m.Anchor, x = pCity:GetX(), y = pCity:GetY(),
-			                        key = sKey, button = m.MarkButton })
+			table.insert(g_Marks, { anchor = m.Anchor, x = pCity:GetX(), y = pCity:GetY() })
 		end
 	end
 	UpdateMarkPositions()
 end
 
--- 旗宽变化时（DoResizeBanner 钩子回调）只挪对应城市的徽记，不重建整层
-placeMark = function(sKey)
-	for _, mk in ipairs(g_Marks) do
-		if mk.key == sKey and mk.button and mk.button.SetOffsetVal then
-			mk.button:SetOffsetVal(markOffsetX(sKey), 0)
-		end
-	end
-end
+
 
 -- 教程 6 的写法：世界坐标只设一次，WorldAnchor 自己跟随镜头
 -- 注意：要和城旗同高，必须带上 z=35（否则标记掉在城砖上，不会贴着旗）
@@ -378,8 +531,6 @@ end)
 
 Controls.DuhuClose:RegisterCallback(Mouse.eLClick, hide)
 
--- 立刻尝试挂钩（CityBannerManager 通常先于本 Addin 加载；若没挂上，RefreshMarks 里还会再试）
-hookBannerResize()
 -- 不再每帧刷新：WorldAnchor 自带跟随
 
 -- 教程 6：进城市界面时隐藏世界层控件

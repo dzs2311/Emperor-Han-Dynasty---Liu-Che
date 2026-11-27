@@ -939,7 +939,7 @@
 			<Text>每次结算：文化 +{1_Num}[ICON_CULTURE] · 食物 +{2_Num}[ICON_FOOD] · 产能 +{3_Num}[ICON_PRODUCTION]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_NO_ALLY">
-			<Text>尚无同盟城邦，都护府暂不产出</Text>
+			<Text>无同盟城邦，都护府暂无产出。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_BUTTON">
 			<Text>都护府</Text>
@@ -952,7 +952,7 @@
 			<Text>[ICON_INFLUENCE] 中立</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_NO_CS_NEAR">
-			<Text>附近 8 格内无城邦</Text>
+			<Text>管辖范围内没有城邦。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_REWARD_TITLE">
 			<Text>都护收益</Text>
@@ -973,7 +973,7 @@
 			<Text>[ICON_CITIZEN] {1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_HINT2">
-			<Text>按邻近同盟城邦逐回合结算；城邦被攻占或解除同盟后，收益立即失效。</Text>
+			<Text>每回合结算一次，仅计入管辖范围内的同盟城邦。城邦被占领或失去同盟时，加成失效。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_CITY_TITLE">
@@ -983,7 +983,7 @@
 			<Text>{1_Name}　[ICON_CITIZEN] 人口 {2_Num}　[ICON_INFLUENCE] 覆盖城邦 {3_Num}　同盟 {4_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_NO_CITY">
-			<Text>请先在大地图选中一座有都护府的城市</Text>
+			<Text>请先选择一座拥有都护府的城市。</Text>
 		</Row>
 		<!-- 都护府：城市所属郡国（标题用） -->
 		<Row Tag="TXT_KEY_HAN_JUN_00">
@@ -1236,7 +1236,7 @@
 			<Text>同盟收益：文化 +{1_Num}[ICON_CULTURE]　食物 +{2_Num}[ICON_FOOD]　生产 +{3_Num}[ICON_PRODUCTION]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_HINT">
-			<Text>点击打开都护府面板</Text>
+			<Text>点击查看都护府。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_LINE_CULTURE">
 			<Text>文化　+{1_Num}[ICON_CULTURE]</Text>
@@ -1246,6 +1246,48 @@
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_LINE_PRODUCTION">
 			<Text>生产　+{1_Num}[ICON_PRODUCTION]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_RANGE">
+			<Text>管辖范围：{1_Num} 格</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_N">
+			<Text>北道</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_M">
+			<Text>中道</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_S">
+			<Text>南道</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_W">
+			<Text>西道</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_E">
+			<Text>东道</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_NEAR">
+			<Text>近道</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_FAR">
+			<Text>远道</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_FMT">
+			<Text>{1_Str}·{2_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_ADMIN">
+			<Text>[ICON_INFLUENCE] 已管辖</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_NO_ALLY">
+			<Text>[ICON_INFLUENCE] 未同盟</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY3">
+			<Text>{1_Name}　[ICON_CITIZEN] 人口 {2_Num}　管辖 {3_Num} 处　分治 {4_Num} 处</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_FRIEND">
+			<Text>[ICON_INFLUENCE] 朋友</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_HOSTILE">
+			<Text>[ICON_INFLUENCE] 敌对</Text>
 		</Row>
 </Language_zh_CN>
 
