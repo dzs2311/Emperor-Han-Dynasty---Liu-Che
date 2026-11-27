@@ -220,6 +220,10 @@
     <SubType>Lua</SubType>
     <ImportIntoVFS>True</ImportIntoVFS>
   </Content>
+  <Content Include="UI\Han_DuhuHlRing.dds">
+    <SubType>Lua</SubType>
+    <ImportIntoVFS>True</ImportIntoVFS>
+  </Content>
   <Content Include="UI\Han_DuhuCsMark.dds">
     <SubType>Lua</SubType>
     <ImportIntoVFS>True</ImportIntoVFS>
@@ -837,6 +841,18 @@
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
     <Content Include="Art\Icons\Han_Merit_64.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="Art\Icons\Han_Merit_52.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="Art\Icons\Han_Merit_80.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="Art\Icons\Han_Merit_96.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>

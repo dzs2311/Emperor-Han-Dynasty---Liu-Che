@@ -7,6 +7,14 @@
 <Context>
 	<Box ID="DuhuMarkers"/>
 	<Box ID="DuhuCsMarks"/>
+	<Box ID="DuhuRings"/>
+
+	<!-- 高亮环：悬停都护府徽章 / 打开面板时，套在被管辖城邦首都上 -->
+	<Instance Name="DuhuHlRing">
+		<WorldAnchor ID="Anchor">
+			<Image ID="Ring" Anchor="C,C" Offset="0,0" Size="96,96" Texture="Han_DuhuHlRing.dds"/>
+		</WorldAnchor>
+	</Instance>
 
 	<!-- 城邦管辖徽章：白底座双阙，挂在城邦旗上方 -->
 	<Instance Name="DuhuCsMark">

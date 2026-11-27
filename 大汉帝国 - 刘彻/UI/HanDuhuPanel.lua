@@ -343,13 +343,22 @@ end
 --==========================================================================================================================
 local g_HlHexes = {}          -- 已点亮的 hex
 local g_HlColor = Vector4(0.95, 0.34, 0.28, 0.95)   -- 地块边缘染色（引擎默认样式）
+local g_RingIM = InstanceManager:new("DuhuHlRing", "Anchor", Controls.DuhuRings)
+local g_RingList = {}
+local g_RingPhase = 0
 
 local function ClearClaimHighlight()
 	for i = 1, #g_HlHexes do
 		Events.SerialEventHexHighlight(g_HlHexes[i], false, g_HlColor)
 	end
 	g_HlHexes = {}
+	if g_RingIM then g_RingIM:ResetInstances() end
+	g_RingList = {}
 end
+
+local g_CsExtra = 42        -- 城邦徽章：旗半宽之外再偏这么多（含右圆片/间隙/徽章半宽）
+local g_HlEdge = false       -- 是否给地块边缘染色（现在只留呼吸金环）
+local g_HlMode = "border"    -- 若开启："border" = 领地边界一圈；"capital" = 只亮首都格
 
 local function UpdateClaimHighlight(iCityID)
 	ClearClaimHighlight()
@@ -364,16 +373,59 @@ local function UpdateClaimHighlight(iCityID)
 	if not ok or not claims or not claims.byCity then return end
 	local tMine = claims.byCity[iCityID] or {}
 
+	local tHex = {}          -- 去重
+	local function AddPlot(pPlot)
+		if pPlot == nil then return end
+		if not pPlot:IsVisible(iTeam) then return end
+		local key = pPlot:GetX() .. "," .. pPlot:GetY()
+		if tHex[key] ~= nil then return end
+		tHex[key] = true
+		if g_HlEdge then
+			local hex = ToHexFromGrid(Vector2(pPlot:GetX(), pPlot:GetY()))
+			Events.SerialEventHexHighlight(hex, true, g_HlColor)
+			g_HlHexes[#g_HlHexes + 1] = hex
+		end
+	end
+
 	for k = 1, #tMine do
-		local pMinor = Players[tMine[k].minor]
+		local iMinor = tMine[k].minor
+		local pMinor = Players[iMinor]
 		if pMinor ~= nil and pMinor:IsAlive() then
+			-- 高亮环套在城邦首都
 			local pCapCity = pMinor:GetCapitalCity()
-			if pCapCity ~= nil then
-				local pPlot = Map.GetPlot(pCapCity:GetX(), pCapCity:GetY())
-				if pPlot ~= nil and pPlot:IsVisible(iTeam) then
-					local hex = ToHexFromGrid(Vector2(pPlot:GetX(), pPlot:GetY()))
-					Events.SerialEventHexHighlight(hex, true, g_HlColor)
-					g_HlHexes[#g_HlHexes + 1] = hex
+			if pCapCity ~= nil and g_RingIM then
+				local pCapPlot = Map.GetPlot(pCapCity:GetX(), pCapCity:GetY())
+				if pCapPlot ~= nil and pCapPlot:IsVisible(iTeam) then
+					local m = g_RingIM:GetInstance()
+					m.Anchor:SetWorldPosition(
+						VecAdd(HexToWorld(ToHexFromGrid(Vector2(pCapCity:GetX(), pCapCity:GetY()))),
+							{ x = 0, y = 0, z = 1 }))
+					if m.Ring then g_RingList[#g_RingList + 1] = m.Ring end
+				end
+			end
+			if g_HlMode == "capital" then
+				local pCap = pMinor:GetCapitalCity()
+				if pCap ~= nil then
+					AddPlot(Map.GetPlot(pCap:GetX(), pCap:GetY()))
+				end
+			else
+				-- 领地边界一圈：只挑“有邻居不属于该城邦”的地块
+				for pCity in pMinor:Cities() do
+					local iNum = pCity:GetNumCityPlots()
+					for i = 0, iNum - 1 do
+						local pPlot = pCity:GetCityIndexPlot(i)
+						if pPlot ~= nil and pPlot:GetOwner() == iMinor then
+							local bEdge = false
+							for d = 0, 5 do
+								local pNb = Map.PlotDirection(pPlot:GetX(), pPlot:GetY(), d)
+								if pNb == nil or pNb:GetOwner() ~= iMinor then
+									bEdge = true
+									break
+								end
+							end
+							if bEdge then AddPlot(pPlot) end
+						end
+					end
 				end
 			end
 		end
@@ -651,19 +703,22 @@ function RefreshCsMarks()
 					local hex = ToHexFromGrid(Vector2(pPlot:GetX(), pPlot:GetY()))
 					m.Anchor:SetWorldPosition(VecAdd(HexToWorld(hex), g_WorldOffset))
 
-					-- 与都护府徽章同一套旗宽估算：贴到城邦旗右侧
-					local iW = 108
+					-- 按 SP 城邦旗结构算：NameStack = MinorIndicator(32) + Padding(2) + 城名 [+ 宗教图标(32)]
+					-- 旗宽 iWidth = NameStack + 10（非本方城旗），按钮居中于格心
+					-- 徽章贴按钮右缘：iWidth/2 + 间隙(8) + 徽章半宽(22.5)
+					local iNameW = 86        -- 兜底：32 + 2 + 约 52 的名字宽
 					if Controls.DuhuMeasure and Controls.DuhuMeasureText then
 						local okM, mw = pcall(function()
 							Controls.DuhuMeasureText:SetText(Locale.ConvertTextKey(pMinor:GetName()))
 							Controls.DuhuMeasure:CalculateSize()
 							return Controls.DuhuMeasure:GetSizeX()
 						end)
-						if okM and mw and mw > 0 then iW = mw end
+						if okM and mw and mw > 0 then iNameW = mw + 34 end   -- + MinorIndicator 与 Padding
 					end
-					iW = iW + 32 + 4 + 60          -- 宗教图标位 + 内边距 + 底板
-					if iW < 160 then iW = 160 end
-					local iOffX = math.floor(iW / 2 + g_MarkGap + 45 / 2)
+					local okRel, iReligion = pcall(function() return pCapCity:GetReligiousMajority() end)
+					if okRel and iReligion and iReligion > 0 then iNameW = iNameW + 32 end
+					-- 右圆片（城邦类型/关系）与间隙合计用一个常量，方便一行调准
+					local iOffX = math.floor((iNameW + 10) / 2 + g_CsExtra)
 					if m.CsButton and m.CsButton.SetOffsetVal then
 						m.CsButton:SetOffsetVal(iOffX, 0)
 					end
@@ -739,6 +794,19 @@ function UpdateMarkPositions()
 		end
 	end
 end
+
+-- 金环呼吸：每帧按正弦改 alpha（AlphaAnim 在动态实例上不生效，改 Lua 驱动）
+local function UpdateRingPulse()
+	if #g_RingList == 0 then return end
+	g_RingPhase = g_RingPhase + 0.06
+	if g_RingPhase > 6.2832 then g_RingPhase = g_RingPhase - 6.2832 end
+	local a = 0.55 + 0.45 * (0.5 + 0.5 * math.sin(g_RingPhase))
+	for i = 1, #g_RingList do
+		local c = g_RingList[i]
+		if c ~= nil and c.SetAlpha ~= nil then c:SetAlpha(a) end
+	end
+end
+ContextPtr:SetUpdate(UpdateRingPulse)
 
 -- ---------------- 生命周期 ----------------
 Controls.DuhuFrame:SetHide(true)
