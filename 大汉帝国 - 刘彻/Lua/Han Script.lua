@@ -901,6 +901,9 @@ function HanCityDoInstantYieldFromCityState(iPlayer, iCity)
 end
 
 -- 维护费：隐藏建筑 BUILDING_HAN_DUHU_UPKEEP（每座 1 金/回合），按该城应付金额挂数量
+-- 维护费签名缓存：同一玩家份数/金额没变时直接跳过
+g_DuhuUpkeepSig = g_DuhuUpkeepSig or {}
+
 function HanDuhuRefreshUpkeep(iPlayer)
 	local player = Players[iPlayer]
 	if player == nil or not player:IsAlive() then return end
@@ -910,6 +913,11 @@ function HanDuhuRefreshUpkeep(iPlayer)
 
 	local tClaims = HanDuhuClaims(iPlayer)
 	local iEra = player:GetCurrentEra()
+
+	-- 先算每城应付金额与签名
+	local tNeed = {}
+	local tSig = {}
+	local bAny = false
 	for pCity in player:Cities() do
 		local iN = 0
 		if pCity:IsHasBuilding(iDuhuB) then
@@ -919,7 +927,23 @@ function HanDuhuRefreshUpkeep(iPlayer)
 				if iRank > 3 then iRank = 3 end
 				iN = iN + iRank + 5 * iEra
 			end
+			bAny = true
 		end
+		tNeed[pCity:GetID()] = iN
+		tSig[#tSig + 1] = pCity:GetID() .. ":" .. iN
+	end
+	if not bAny then
+		g_DuhuUpkeepSig[iPlayer] = nil
+		return
+	end
+
+	table.sort(tSig)
+	local sig = table.concat(tSig, ",")
+	if g_DuhuUpkeepSig[iPlayer] == sig then return end
+	g_DuhuUpkeepSig[iPlayer] = sig
+
+	for pCity in player:Cities() do
+		local iN = tNeed[pCity:GetID()] or 0
 		pCity:SetNumRealBuilding(iUpkeepB, iN)
 	end
 end
@@ -927,6 +951,31 @@ end
 function HanDuhuDoTurn(iPlayer)
 	HanDuhuRefreshUpkeep(iPlayer)
 end
+
+-- 维护费建筑要跟得上变化：建成都护府、占领城市、拿政策、进时代、读盘、回合开始都刷新
+function HanDuhuRefreshHooks()
+	HanDuhuRefreshUpkeep(Game.GetActivePlayer())
+end
+
+GameEvents.CityConstructed.Add(function(iPlayer, iCity, iBuilding)
+	HanDuhuRefreshUpkeep(iPlayer)
+end)
+GameEvents.CityCaptureComplete.Add(function(iPlayer, iCity)
+	HanDuhuRefreshUpkeep(iPlayer)
+end)
+GameEvents.PlayerAdoptPolicy.Add(function(iPlayer, iPolicy)
+	HanDuhuRefreshUpkeep(iPlayer)
+end)
+Events.ActivePlayerTurnStart.Add(function()
+	HanDuhuRefreshUpkeep(Game.GetActivePlayer())
+end)
+Events.LoadScreenClose.Add(function()
+	for i = 0, GameDefines.MAX_PLAYERS - 1 do
+		if Players[i] ~= nil and Players[i]:IsAlive() and Players[i]:IsMajorCiv() then
+			HanDuhuRefreshUpkeep(i)
+		end
+	end
+end)
 
 function HanCityProcessCompleted(iPlayer, iCity)
 	local player = Players[iPlayer]

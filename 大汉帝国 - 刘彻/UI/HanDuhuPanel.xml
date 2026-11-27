@@ -47,7 +47,12 @@
 
 			<!-- 左栏：城邦列表（行模板在 Context 顶层） -->
 			<Box Anchor="L,T" Size="336,1" Offset="30,175" Color="230,206,150,90"/>
-			<Stack ID="DuhuList" Anchor="L,T" Offset="30,181" Size="336,232" StackGrowth="Bottom" Padding="4"/>
+			<ScrollPanel ID="DuhuListScroll" Anchor="L,T" Offset="30,181" Size="336,232" Vertical="1">
+				<ScrollBar Style="VertSlider" Length="210" Offset="0.0" Anchor="R,T" AnchorSide="O,I" />
+				<UpButton Offset="0.0" Style="ScrollBarUp" Anchor="R,T" AnchorSide="O,I" />
+				<DownButton Offset="0.0" Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I" />
+				<Stack ID="DuhuList" Anchor="L,T" Offset="0,0" Size="320,232" StackGrowth="Bottom" Padding="4"/>
+			</ScrollPanel>
 
 			<!-- 右栏：都护收益（单行 = 名称 + 数值 + ICON） -->
 			<Box Anchor="L,T" Size="300,1" Offset="392,175" Color="230,206,150,90"/>

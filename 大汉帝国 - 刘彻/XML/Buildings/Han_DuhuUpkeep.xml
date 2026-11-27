@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 都护府维护费：隐藏建筑，Cost=-1 不可建、Maintenance=1；由 Lua 按应付金额挂数量 -->
+<GameData>
+	<BuildingClasses>
+		<Row>
+			<Type>BUILDINGCLASS_HAN_DUHU_UPKEEP</Type>
+			<DefaultBuilding>BUILDING_HAN_DUHU_UPKEEP</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_DESC</Description>
+		</Row>
+	</BuildingClasses>
+	<Buildings>
+		<Row>
+			<Type>BUILDING_HAN_DUHU_UPKEEP</Type>
+			<BuildingClass>BUILDINGCLASS_HAN_DUHU_UPKEEP</BuildingClass>
+			<Cost>-1</Cost>
+			<GoldMaintenance>1</GoldMaintenance>
+			<Description>TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_DESC</Description>
+			<Civilopedia>TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_PEDIA</Civilopedia>
+			<Help>TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_HELP</Help>
+			<ArtDefineTag>ART_DEF_BUILDING_CARAVANSARY</ArtDefineTag>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>0</ConquestProb>
+			<IconAtlas>SP_HAN_ATLAS</IconAtlas>
+			<PortraitIndex>17</PortraitIndex>
+		</Row>
+	</Buildings>
+</GameData>

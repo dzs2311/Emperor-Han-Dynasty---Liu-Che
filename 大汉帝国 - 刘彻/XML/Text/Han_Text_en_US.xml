@@ -1248,7 +1248,7 @@
 			<Text>Production +{1_Num}[ICON_PRODUCTION]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_RANGE">
-			<Text>Administration Range: {1_Num}</Text>
+			<Text>[ICON_MOVES] Administration Range: {1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_N">
 			<Text>North Route</Text>
@@ -1293,7 +1293,7 @@
 			<Text>[ICON_INFLUENCE] Administered by {1_Str}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_UPKEEP">
-			<Text>Upkeep: -{1_Num} Gold per turn</Text>
+			<Text>Upkeep: -{1_Num}[ICON_GOLD]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_DESC">
 			<Text>Protectorate Upkeep</Text>

@@ -1248,7 +1248,7 @@
 			<Text>生产　+{1_Num}[ICON_PRODUCTION]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_RANGE">
-			<Text>管辖范围：{1_Num} 格</Text>
+			<Text>[ICON_MOVES] 管辖范围：{1_Num} 格</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_N">
 			<Text>北道</Text>
@@ -1293,7 +1293,7 @@
 			<Text>[ICON_INFLUENCE] 已由{1_Str}管辖</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_UPKEEP">
-			<Text>维护费：−{1_Num} 金/回合</Text>
+			<Text>维护费：−{1_Num}[ICON_GOLD]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_DESC">
 			<Text>都护府维护费</Text>

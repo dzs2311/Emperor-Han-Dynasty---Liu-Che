@@ -499,6 +499,10 @@ local function rebuild()
 		Controls.DuhuRange:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_RANGE", iRange))
 	end
 
+	if Controls.DuhuListScroll and Controls.DuhuListScroll.CalculateInternalSize then
+		Controls.DuhuListScroll:CalculateInternalSize()
+	end
+
 	if Controls.DuhuHint then
 		if #tClaims > 0 then
 			Controls.DuhuHint:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_HINT2"))
