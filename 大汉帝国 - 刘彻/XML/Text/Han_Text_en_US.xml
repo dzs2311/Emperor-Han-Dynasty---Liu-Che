@@ -1304,6 +1304,9 @@
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_PEDIA">
 			<Text>Administering client City-States requires roads, envoys and garrisons. This entry tracks the resulting expenditure, which grows with the number of administered City-States and with the era.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_MARK_TIP">
+			<Text>Administered by the Protectorate</Text>
+		</Row>
 </Language_en_US>
 
 </GameData>

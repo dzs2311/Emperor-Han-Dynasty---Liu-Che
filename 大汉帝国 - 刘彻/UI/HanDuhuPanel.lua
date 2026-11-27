@@ -342,20 +342,13 @@ end
 -- 城邦地块高亮（引擎原生：Events.SerialEventHexHighlight）
 --==========================================================================================================================
 local g_HlHexes = {}          -- 已点亮的 hex
-local g_HlColor = nil
-local g_HlFill = "DuhuClaimFill"
-local g_HlOutline = "DuhuClaimOutline"
+local g_HlColor = Vector4(0.95, 0.34, 0.28, 0.95)   -- 地块边缘染色（引擎默认样式）
 
 local function ClearClaimHighlight()
 	for i = 1, #g_HlHexes do
-		Events.SerialEventHexHighlight(g_HlHexes[i], false, g_HlColor, g_HlFill)
-		Events.SerialEventHexHighlight(g_HlHexes[i], false, g_HlColor, g_HlOutline)
+		Events.SerialEventHexHighlight(g_HlHexes[i], false, g_HlColor)
 	end
 	g_HlHexes = {}
-	pcall(function()
-		Events.ClearHexHighlightStyle(g_HlFill)
-		Events.ClearHexHighlightStyle(g_HlOutline)
-	end)
 end
 
 local function UpdateClaimHighlight(iCityID)
@@ -379,8 +372,7 @@ local function UpdateClaimHighlight(iCityID)
 				local pPlot = Map.GetPlot(pCapCity:GetX(), pCapCity:GetY())
 				if pPlot ~= nil and pPlot:IsVisible(iTeam) then
 					local hex = ToHexFromGrid(Vector2(pPlot:GetX(), pPlot:GetY()))
-					Events.SerialEventHexHighlight(hex, true, g_HlColor, g_HlFill)
-					Events.SerialEventHexHighlight(hex, true, g_HlColor, g_HlOutline)
+					Events.SerialEventHexHighlight(hex, true, g_HlColor)
 					g_HlHexes[#g_HlHexes + 1] = hex
 				end
 			end

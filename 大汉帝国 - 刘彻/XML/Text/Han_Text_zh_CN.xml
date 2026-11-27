@@ -1304,6 +1304,9 @@
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_PEDIA">
 			<Text>都护府统辖城外诸城邦，须置驿、遣吏、通使，皆需度支。此条目计列其日常开支，随所辖城邦与时代递增。</Text>
 		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_MARK_TIP">
+			<Text>都护府管辖</Text>
+		</Row>
 </Language_zh_CN>
 
 </GameData>
