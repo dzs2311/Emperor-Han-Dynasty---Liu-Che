@@ -955,7 +955,7 @@
 			<Text>管辖范围内没有城邦。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_REWARD_TITLE">
-			<Text>都护收益</Text>
+			<Text>都护所得</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_CULTURE">
 			<Text>[ICON_CULTURE]文化</Text>
@@ -967,13 +967,13 @@
 			<Text>[ICON_PRODUCTION]生产</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST">
-			<Text>[ICON_MOVES] {1_Num}　[ICON_STRENGTH] {2_Num}</Text>
+			<Text>[ICON_MOVES] 距 {1_Num} 格</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_ROW_POP">
-			<Text>[ICON_CITIZEN] {1_Num}</Text>
+			<Text>[ICON_CITIZEN] 人口 {1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_HINT2">
-			<Text>建成建筑、训练单位或购买地块时结算一次，仅计入管辖范围内的同盟城邦。城邦被占领或失去同盟时，加成失效。</Text>
+			<Text>建成建筑、训练单位或购买地块时结算一次，仅计入管辖范围内的同盟城邦与内属之城；城邦被占领或失去同盟时，该项收益失效。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_CITY_TITLE">
@@ -1239,16 +1239,16 @@
 			<Text>点击查看都护府。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_LINE_CULTURE">
-			<Text>文化　+{1_Num}[ICON_CULTURE]</Text>
+			<Text>[ICON_CULTURE] 文化　+{1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_LINE_FOOD">
-			<Text>食物　+{1_Num}[ICON_FOOD]</Text>
+			<Text>[ICON_FOOD] 食物　+{1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_LINE_PRODUCTION">
-			<Text>生产　+{1_Num}[ICON_PRODUCTION]</Text>
+			<Text>[ICON_PRODUCTION] 生产　+{1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_RANGE">
-			<Text>[ICON_MOVES] 管辖范围：{1_Num} 格</Text>
+			<Text>[ICON_MOVES] 管辖范围 {1_Num} 格</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_N">
 			<Text>北道</Text>
@@ -1293,7 +1293,7 @@
 			<Text>[ICON_INFLUENCE] 已由{1_Str}管辖</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_UPKEEP">
-			<Text>维护费：−{1_Num}[ICON_GOLD]</Text>
+			<Text>[ICON_GOLD] 维护费 −{1_Num} 金/回合</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_DESC">
 			<Text>都护府维护费</Text>
@@ -1305,7 +1305,37 @@
 			<Text>都护府统辖城外诸城邦，须置驿、遣吏、通使，皆需度支。此条目计列其日常开支，随所辖城邦与时代递增。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_CS_MARK_TIP">
-			<Text>都护府管辖</Text>
+			<Text>都护府管辖之城邦</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_MAX_REACHED">
+			<Text>都护府已达上限（{1_Num} 座）：管辖范围扩大后可增建。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_NO_NEAR_CS">
+			<Text>此地无藩属可护：{1_Num} 格内没有城邦首都，都护府已撤销并退还造价。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SEC_CS">
+			<Text>[ICON_INFLUENCE] 藩　属</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SEC_SUBJ">
+			<Text>[ICON_PUPPET] 属　国</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_META">
+			<Text>[ICON_MOVES] 距 {1_Num} 格　[ICON_CITIZEN] 人口 {2_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_STATE">
+			<Text>[ICON_PUPPET] 内属</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_LINE">
+			<Text>[ICON_PUPPET] 属国 {1_Num}　+{2_Num}[ICON_RESEARCH]　+{3_Num}[ICON_GOLD]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_NONE">
+			<Text>[ICON_PUPPET] 属国　无</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_TIP2">
+			<Text>都护府领护之属国：纳贡科研与金币，并受都护府庇护。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY4">
+			<Text>{1_Name}　[ICON_CITIZEN] 人口 {2_Num}　[ICON_INFLUENCE] 藩属 {3_Num}（分治 {4_Num}）　[ICON_PUPPET] 属国 {5_Num}</Text>
 		</Row>
 </Language_zh_CN>
 

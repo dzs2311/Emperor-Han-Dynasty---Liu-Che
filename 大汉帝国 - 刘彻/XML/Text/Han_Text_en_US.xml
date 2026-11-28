@@ -918,7 +918,7 @@
 
 		<!--*********************************** 都护府 ***********************************-->
 		<Row Tag="TXT_KEY_HAN_DUHU_TITLE">
-			<Text>Protectorate Offices</Text>
+			<Text>Western Regions Protectorate</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY">
 			<Text>[COLOR_YELLOW]Protectorates[ENDCOLOR]</Text>
@@ -942,7 +942,7 @@
 			<Text>No allied City-States. No yields are generated.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_BUTTON">
-			<Text>Offices</Text>
+			<Text>Protectorate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_CS_ALLY">
@@ -955,7 +955,7 @@
 			<Text>No City-States within range.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_REWARD_TITLE">
-			<Text>Duhu Rewards</Text>
+			<Text>Protectorate Yields</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_CULTURE">
 			<Text>Culture</Text>
@@ -967,13 +967,13 @@
 			<Text>Production</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST">
-			<Text>[ICON_MOVES] {1_Num}  [ICON_STRENGTH] {2_Num}</Text>
+			<Text>[ICON_MOVES] {1_Num} tiles</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_ROW_POP">
-			<Text>[ICON_CITIZEN] {1_Num}</Text>
+			<Text>[ICON_CITIZEN] Pop {1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_HINT2">
-			<Text>Settles once when a building is completed, a unit is trained, or a tile is purchased, counting only allied City-States within range. Bonuses end if a City-State is captured or the alliance ends.</Text>
+			<Text>Settles once when a building is completed, a unit is trained or a tile is bought, counting only allied City-States and client cities within range; that yield lapses if a City-State is captured or loses its alliance.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_CITY_TITLE">
@@ -1239,16 +1239,16 @@
 			<Text>Click to view the Protectorate.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_LINE_CULTURE">
-			<Text>Culture +{1_Num}[ICON_CULTURE]</Text>
+			<Text>[ICON_CULTURE] Culture　+{1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_LINE_FOOD">
-			<Text>Food +{1_Num}[ICON_FOOD]</Text>
+			<Text>[ICON_FOOD] Food　+{1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_LINE_PRODUCTION">
-			<Text>Production +{1_Num}[ICON_PRODUCTION]</Text>
+			<Text>[ICON_PRODUCTION] Production　+{1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_RANGE">
-			<Text>[ICON_MOVES] Administration Range: {1_Num}</Text>
+			<Text>[ICON_MOVES] Administration Range {1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_N">
 			<Text>North Route</Text>
@@ -1293,7 +1293,7 @@
 			<Text>[ICON_INFLUENCE] Administered by {1_Str}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_UPKEEP">
-			<Text>Upkeep: -{1_Num}[ICON_GOLD]</Text>
+			<Text>[ICON_GOLD] Upkeep −{1_Num} per turn</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_DESC">
 			<Text>Protectorate Upkeep</Text>
@@ -1305,7 +1305,37 @@
 			<Text>Administering client City-States requires roads, envoys and garrisons. This entry tracks the resulting expenditure, which grows with the number of administered City-States and with the era.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_CS_MARK_TIP">
-			<Text>Administered by the Protectorate</Text>
+			<Text>Administered City-State</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_MAX_REACHED">
+			<Text>Protectorate limit reached ({1_Num}): widen the administration range to raise it.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_NO_NEAR_CS">
+			<Text>Nothing to administer: no City-State capital within {1_Num} tiles. The Protectorate was cancelled and refunded.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SEC_CS">
+			<Text>[ICON_INFLUENCE] Dependencies</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SEC_SUBJ">
+			<Text>[ICON_PUPPET] Client Cities</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_META">
+			<Text>[ICON_MOVES] {1_Num} tiles　[ICON_CITIZEN] Pop {2_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_STATE">
+			<Text>[ICON_PUPPET] Client</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_LINE">
+			<Text>[ICON_PUPPET] Clients {1_Num}　+{2_Num}[ICON_RESEARCH]　+{3_Num}[ICON_GOLD]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_NONE">
+			<Text>[ICON_PUPPET] Clients　none</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_TIP2">
+			<Text>Administered client city: pays tribute in Science and Gold, and is shielded by the Protectorate.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY4">
+			<Text>{1_Name}　[ICON_CITIZEN] Pop {2_Num}　[ICON_INFLUENCE] Dependencies {3_Num} (shared {4_Num})　[ICON_PUPPET] Clients {5_Num}</Text>
 		</Row>
 </Language_en_US>
 

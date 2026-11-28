@@ -7,6 +7,15 @@
 <Context>
 	<Box ID="DuhuMarkers"/>
 	<Box ID="DuhuCsMarks"/>
+	<Box ID="DuhuSubjMarks"/>
+
+	<!-- 属国徽章：铜印黄绶 -->
+	<Instance Name="DuhuSubjMark">
+		<WorldAnchor ID="Anchor">
+			<Button ID="SubjButton" Size="45,45" Anchor="C,C" Offset="0,0"
+			        Texture="Han_DuhuSubjMark.dds" ConsumeMouse="1" ToolTip="TXT_KEY_HAN_DUHU_SUBJ_TIP2"/>
+		</WorldAnchor>
+	</Instance>
 	<Box ID="DuhuRings"/>
 
 	<!-- 高亮环：悬停都护府徽章 / 打开面板时，套在被管辖城邦首都上 -->
@@ -32,6 +41,25 @@
 	<Instance Name="DuhuRow">
 		<Box ID="Anchor" Size="336,54" Color="0,0,0,0">
 			<Box ID="Accent" Anchor="L,C" Size="3,38" Color="120,140,120,255"/>
+			<Image ID="Icon" Anchor="L,C" Offset="10,0" Size="32,32"/>
+			<Label ID="Name" Anchor="L,T" Offset="50,6" Font="TwCenMT18" ColorSet="Beige_Black" FontStyle="Shadow"/>
+			<Label ID="Dist" Anchor="L,T" Offset="50,29" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+			<Label ID="Pop" Anchor="R,T" Offset="12,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+			<Label ID="State" Anchor="R,T" Offset="12,29" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+		</Box>
+	</Instance>
+
+	<!-- 分区标题（藩属 / 属国） -->
+	<Instance Name="DuhuSection">
+		<Box ID="Anchor" Size="336,22" Color="0,0,0,0">
+			<Label ID="Label" Anchor="L,T" Offset="8,4" Font="TwCenMT14" ColorSet="Beige_Black" FontStyle="Shadow"/>
+		</Box>
+	</Instance>
+
+	<!-- 属国（内属傀儡）行模板 -->
+	<Instance Name="DuhuSubjectRow">
+		<Box ID="Anchor" Size="336,54" Color="0,0,0,0">
+			<Box ID="Accent" Anchor="L,C" Size="3,38" Color="200,170,110,255"/>
 			<Image ID="Icon" Anchor="L,C" Offset="10,0" Size="32,32"/>
 			<Label ID="Name" Anchor="L,T" Offset="50,6" Font="TwCenMT18" ColorSet="Beige_Black" FontStyle="Shadow"/>
 			<Label ID="Dist" Anchor="L,T" Offset="50,29" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
@@ -78,13 +106,14 @@
 			<Label ID="CulV" Anchor="L,T" Offset="392,215" Font="TwCenMT16" ColorSet="Beige_Black" FontStyle="Shadow"/>
 			<Label ID="FoodV" Anchor="L,T" Offset="392,245" Font="TwCenMT16" ColorSet="Beige_Black" FontStyle="Shadow"/>
 			<Label ID="ProdV" Anchor="L,T" Offset="392,275" Font="TwCenMT16" ColorSet="Beige_Black" FontStyle="Shadow"/>
+			<Label ID="DuhuSubjV" Anchor="L,T" Offset="392,303" Font="TwCenMT16" ColorSet="Beige_Black" FontStyle="Shadow"/>
 
-			<Box Anchor="L,T" Size="300,1" Offset="392,307" Color="230,206,150,90"/>
-			<Label ID="DuhuRange" Anchor="L,T" Offset="392,315" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"
+			<Box Anchor="L,T" Size="300,1" Offset="392,333" Color="230,206,150,90"/>
+			<Label ID="DuhuRange" Anchor="L,T" Offset="392,341" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"
 			       FontStyle="Shadow"/>
-			<Label ID="DuhuUpkeep" Anchor="L,T" Offset="392,333" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"
+			<Label ID="DuhuUpkeep" Anchor="L,T" Offset="392,359" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"
 			       FontStyle="Shadow"/>
-			<Label ID="DuhuHint" Anchor="L,T" Offset="392,355" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"
+			<Label ID="DuhuHint" Anchor="L,T" Offset="392,379" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"
 			       FontStyle="Shadow" String="TXT_KEY_HAN_DUHU_HINT2" WrapWidth="298"/>
 
 			<GridButton ID="DuhuClose" Size="180,30" Anchor="C,B" Offset="0,-26" Style="BaseButton">

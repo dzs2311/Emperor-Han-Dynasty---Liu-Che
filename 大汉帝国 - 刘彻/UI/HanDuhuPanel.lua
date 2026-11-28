@@ -82,6 +82,9 @@ for k, v in pairs(tJunAdd) do g_JunByCity[k] = v end
 
 
 local g_MarkIM = InstanceManager:new("DuhuMark", "Anchor", Controls.DuhuMarkers)
+local g_SubjMarkIM = InstanceManager:new("DuhuSubjMark", "Anchor", Controls.DuhuSubjMarks)
+local g_SectionIM = InstanceManager:new("DuhuSection", "Anchor", Controls.DuhuList)
+local g_SubjIM = InstanceManager:new("DuhuSubjectRow", "Anchor", Controls.DuhuList)
 
 --==========================================================================================================================
 -- 说明：Civ5 的每个 InGameUIAddin 各自一个 Lua 状态，
@@ -213,6 +216,54 @@ end
 -- ---------------- 城旗宽度 ----------------
 -- 各 InGameUIAddin 是独立 Lua 状态，拿不到 CityBannerManager 的实例，
 -- 因此本地按它的公式复算：NameStack = 城名(TwCenMT18) + [宗教图标 32] + Padding 4，再加 60。
+--==========================================================================================================================
+-- 属国（内属傀儡）：面板侧归属与收益（与引擎同一套规则）
+--==========================================================================================================================
+function LocalDuhuPuppetClaims(iPlayer)
+	local out = {}
+	local player = Players[iPlayer]
+	if player == nil then return out end
+
+	local tDuhu = {}
+	for pCity in player:Cities() do
+		if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) then
+			tDuhu[#tDuhu + 1] = { id = pCity:GetID(), x = pCity:GetX(), y = pCity:GetY(),
+			                       range = LocalDuhuRange(iPlayer, pCity:GetID()) }
+		end
+	end
+	if #tDuhu == 0 then return out end
+
+	local tUsed = {}
+	for pCity in player:Cities() do
+		if pCity:IsPuppet() and not pCity:IsCapital() then
+			local iBest, iBestId = 999, -1
+			for k = 1, #tDuhu do
+				local d = Map.PlotDistance(tDuhu[k].x, tDuhu[k].y, pCity:GetX(), pCity:GetY())
+				if d <= tDuhu[k].range and d < iBest then iBest, iBestId = d, tDuhu[k].id end
+			end
+			if iBestId >= 0 then
+				tUsed[iBestId] = tUsed[iBestId] or 0
+				if tUsed[iBestId] < 5 then
+					tUsed[iBestId] = tUsed[iBestId] + 1
+					out[iBestId] = out[iBestId] or {}
+					local t = out[iBestId]
+					t[#t + 1] = { city = pCity:GetID(), pop = pCity:GetPopulation(), dist = iBest }
+				end
+			end
+		end
+	end
+	return out
+end
+
+function LocalDuhuPuppetYields(iPlayer, iCityID)
+	local iEra = Players[iPlayer]:GetCurrentEra()
+	local t = LocalDuhuPuppetClaims(iPlayer)[iCityID] or {}
+	local iN, iPop = #t, 0
+	for k = 1, iN do iPop = iPop + (t[k].pop or 0) end
+	if iN == 0 then return 0, 0, 0, 0 end
+	return 3 * iN * (1 + iEra), 3 * math.ceil(math.log(iPop + 1)) * (1 + iEra), iN, iPop
+end
+
 local function bannerWidthForCity(pCity)
 	local iW = 108
 	local sName = Locale.ConvertTextKey(pCity:GetName())
@@ -317,9 +368,9 @@ local function LocalDuhuCityYields(iPlayer, iCity, tByCity)
 		local pCapCity = Players[iMinor]:GetCapitalCity()
 		local iPop = pCapCity and pCapCity:GetPopulation() or 1
 		local iUnits = Players[iMinor]:GetNumUnits()
-		iCulture = iCulture + (1 + iEra)
-		iFood = iFood + math.ceil(math.log(iPop + 1)) * (1 + iEra)
-		iProd = iProd + math.ceil(math.log(iUnits + 1)) * (1 + iEra)
+		iCulture = iCulture + 3 * (1 + iEra)
+		iFood = iFood + 3 * math.ceil(math.log(iPop + 1)) * (1 + iEra)
+		iProd = iProd + 3 * math.ceil(math.log(iUnits + 1)) * (1 + iEra)
 	end
 	return iCulture, iFood, iProd
 end
@@ -356,7 +407,7 @@ local function ClearClaimHighlight()
 	g_RingList = {}
 end
 
-local g_CsExtra = 42        -- 城邦徽章：旗半宽之外再偏这么多（含右圆片/间隙/徽章半宽）
+local g_CsExtra = 48        -- 城邦徽章：旗半宽之外再偏这么多（含右圆片/间隙/徽章半宽）
 local g_HlEdge = false       -- 是否给地块边缘染色（现在只留呼吸金环）
 local g_HlMode = "border"    -- 若开启："border" = 领地边界一圈；"capital" = 只亮首都格
 
@@ -372,6 +423,28 @@ local function UpdateClaimHighlight(iCityID)
 	local ok, claims = pcall(LocalDuhuClaims, iPlayer)
 	if not ok or not claims or not claims.byCity then return end
 	local tMine = claims.byCity[iCityID] or {}
+	-- puppet ring：属国城也套金环
+	if type(LocalDuhuPuppetClaims) == "function" then
+		local okP, tPupAll = pcall(LocalDuhuPuppetClaims, iPlayer)
+		if okP and tPupAll then
+			for _cid, tPups in pairs(tPupAll) do
+				for k = 1, #tPups do
+					local pPup = player:GetCityByID(tPups[k].city)
+					if pPup ~= nil then
+						local pPupPlot = Map.GetPlot(pPup:GetX(), pPup:GetY())
+						if pPupPlot ~= nil and pPupPlot:IsVisible(iTeam) and g_RingIM then
+							local m = g_RingIM:GetInstance()
+							m.Anchor:SetWorldPosition(VecAdd(
+								HexToWorld(ToHexFromGrid(Vector2(pPup:GetX(), pPup:GetY()))),
+								{ x = 0, y = 0, z = 1 }))
+							if m.Ring then g_RingList[#g_RingList + 1] = m.Ring end
+						end
+					end
+				end
+			end
+		end
+	end
+
 
 	local tHex = {}          -- 去重
 	local function AddPlot(pPlot)
@@ -448,7 +521,7 @@ local function addRow(cs, bPlain, cl, sAdmin)
 	if bPlain then
 		-- 范围内但不归本城管：数值照给，状态注明原因，整体压暗
 		if t.Dist then
-			t.Dist:SetText(cs.dist and Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_DIST", cs.dist, cs.units or 0) or "")
+			t.Dist:SetText(cs.dist and Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_DIST", cs.dist) or "")
 		end
 		if t.Pop then
 			t.Pop:SetText(cs.pop and Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_POP", cs.pop) or "")
@@ -471,7 +544,7 @@ local function addRow(cs, bPlain, cl, sAdmin)
 		if t.Accent then t.Accent:SetColor(vRel) end
 	else
 		if t.Dist then
-			t.Dist:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_DIST", cs.dist or 0, cs.units or 0))
+			t.Dist:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_DIST", cs.dist or 0))
 		end
 		if t.Pop then
 			t.Pop:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_POP", cs.pop or 0))
@@ -548,6 +621,12 @@ local function rebuild()
 	local sHead = sJunKey and Locale.ConvertTextKey(sJunKey) or sCityName
 	Controls.DuhuTitle:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_CITY_TITLE", sHead))
 
+	-- 分区标题：藩属（有城邦时才显示）
+	if #tCS > 0 and g_SectionIM then
+		local hdr = g_SectionIM:GetInstance()
+		hdr.Label:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SEC_CS"))
+	end
+
 	if #tCS == 0 then
 		addRow({ name = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_NO_CS_NEAR") }, true)
 	else
@@ -561,9 +640,28 @@ local function rebuild()
 		end
 	end
 
+	-- 分区标题：属国（本城领护的傀儡城）
+	local tPup = LocalDuhuPuppetClaims(iPlayer)[g_iCityID] or {}
+	if #tPup > 0 and g_SectionIM and g_SubjIM then
+		local hdr = g_SectionIM:GetInstance()
+		hdr.Label:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SEC_SUBJ"))
+		for k = 1, #tPup do
+			local pSubj = Players[iPlayer]:GetCityByID(tPup[k].city)
+			if pSubj ~= nil then
+				local r = g_SubjIM:GetInstance()
+				if r.Icon and r.Icon.SetTexture then r.Icon:SetTexture("Han_DuhuSubjIcon.dds") end
+				r.Name:SetText(Locale.ConvertTextKey(pSubj:GetName()))
+				r.Dist:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_DIST", tPup[k].dist))
+				r.Pop:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_POP", tPup[k].pop))
+				r.State:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUBJ_STATE"))
+			end
+		end
+	end
+
 	local iCulture, iFood, iProd = LocalDuhuCityYields(iPlayer, g_iCityID, tAllClaims and tAllClaims.byCity)
-	Controls.DuhuSummary:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUMMARY3",
-		sCityName, pCity:GetPopulation(), #tClaims, iSlices))
+	local iPupN = #tPup
+	Controls.DuhuSummary:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUMMARY4",
+		sCityName, pCity:GetPopulation(), #tClaims, iSlices, iPupN))
 
 	-- 右栏收益
 	-- 右栏收益：数值 + 图标（与 TXT_KEY_HAN_DUHU_REWARD 同一套 ICON 写法）
@@ -575,6 +673,14 @@ local function rebuild()
 	end
 	if Controls.ProdV then
 		Controls.ProdV:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_LINE_PRODUCTION", iProd))
+	end
+	if Controls.DuhuSubjV then
+		local iSci, iGold, iPups = LocalDuhuPuppetYields(iPlayer, g_iCityID)
+		if iPups > 0 then
+			Controls.DuhuSubjV:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUBJ_LINE", iPups, iSci, iGold))
+		else
+			Controls.DuhuSubjV:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUBJ_NONE"))
+		end
 	end
 
 	if Controls.DuhuUpkeep then
@@ -669,6 +775,7 @@ local g_CsIM = InstanceManager:new("DuhuCsMark", "Anchor", Controls.DuhuCsMarks)
 function RefreshCsMarks()
 	if not g_CsIM then return end
 	g_CsIM:ResetInstances()
+	if UI.IsCityScreenUp() then return end
 	local iPlayer = Game.GetActivePlayer()
 	local player = Players[iPlayer]
 	if player == nil then return end
@@ -750,6 +857,42 @@ function RefreshCsMarks()
 	end
 end
 
+-- 属国徽章：本方被领护的傀儡城，挂铜印黄绶
+function RefreshSubjMarks()
+	if not g_SubjMarkIM then return end
+	g_SubjMarkIM:ResetInstances()
+	if UI.IsCityScreenUp() then return end
+
+	local iPlayer = Game.GetActivePlayer()
+	local player = Players[iPlayer]
+	if player == nil then return end
+	local iTeam = player:GetTeam()
+	local tAll = LocalDuhuPuppetClaims(iPlayer)
+	for iDuhuCity, t in pairs(tAll) do
+		for k = 1, #t do
+			local pSubj = player:GetCityByID(t[k].city)
+			local pPlot = pSubj and Map.GetPlot(pSubj:GetX(), pSubj:GetY()) or nil
+			if pSubj ~= nil and pPlot ~= nil and pPlot:IsVisible(iTeam) then
+				local m = g_SubjMarkIM:GetInstance()
+				m.Anchor:SetWorldPosition(VecAdd(
+					HexToWorld(ToHexFromGrid(Vector2(pSubj:GetX(), pSubj:GetY()))), g_WorldOffset))
+				if m.SubjButton and m.SubjButton.SetOffsetVal then
+					m.SubjButton:SetOffsetVal(markOffsetX(pSubj), 0)
+				end
+				-- 点击属国徽章：打开领护它的都护府面板
+				local iOpenCity = iDuhuCity
+				if m.SubjButton and m.SubjButton.RegisterCallback then
+					m.SubjButton:RegisterCallback(Mouse.eLClick, function()
+						if iOpenCity ~= nil and iOpenCity >= 0 then
+							if g_bOpen and g_iCityID == iOpenCity then hide() else show(iOpenCity) end
+						end
+					end)
+				end
+			end
+		end
+	end
+end
+
 function RefreshMarks()
 	g_MarkIM:ResetInstances()
 	g_Marks = {}
@@ -757,6 +900,8 @@ function RefreshMarks()
 	local iPlayer = Game.GetActivePlayer()
 	for pCity in Players[iPlayer]:Cities() do
 		if pCity:IsHasBuilding(g_DuhuID) then
+			local pPlotMk = Map.GetPlot(pCity:GetX(), pCity:GetY())
+			if pPlotMk ~= nil and pPlotMk:IsVisible(Players[iPlayer]:GetTeam()) then
 			local m = g_MarkIM:GetInstance()
 			local iCid = pCity:GetID()
 			local sName = Locale.ConvertTextKey(pCity:GetName())
@@ -777,10 +922,12 @@ function RefreshMarks()
 				if g_bOpen then hide() else show(iCid) end
 			end)
 			table.insert(g_Marks, { anchor = m.Anchor, x = pCity:GetX(), y = pCity:GetY() })
+			end
 		end
 	end
 	UpdateMarkPositions()
 	RefreshCsMarks()
+	RefreshSubjMarks()
 end
 
 
@@ -826,10 +973,12 @@ Controls.DuhuClose:RegisterCallback(Mouse.eLClick, hide)
 Events.SerialEventEnterCityScreen.Add(function()
 	Controls.DuhuMarkers:SetHide(true)
 	Controls.DuhuCsMarks:SetHide(true)
+	Controls.DuhuSubjMarks:SetHide(true)
 end)
 Events.SerialEventExitCityScreen.Add(function()
 	Controls.DuhuMarkers:SetHide(false)
 	Controls.DuhuCsMarks:SetHide(false)
+	Controls.DuhuSubjMarks:SetHide(false)
 	RefreshMarks()
 end)
 Events.LoadScreenClose.Add(RefreshMarks)

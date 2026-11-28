@@ -170,6 +170,18 @@
         <FileName>UI/HanMerit.xml</FileName>
       </Content>
       <Content>
+        <Type>InGameUIAddin</Type>
+        <Name>HanMeritScreen</Name>
+        <Description>HanMeritScreen</Description>
+        <FileName>UI/HanMeritScreen.xml</FileName>
+      </Content>
+      <Content>
+        <Type>InGameUIAddin</Type>
+        <Name>HanMeritCard</Name>
+        <Description>HanMeritCard</Description>
+        <FileName>UI/HanMeritCard.xml</FileName>
+      </Content>
+      <Content>
         <Type>UnitPanelAddin</Type>
         <Name>HanMeritPlaque</Name>
         <Description>HanMeritPlaque</Description>
@@ -221,6 +233,14 @@
     <ImportIntoVFS>True</ImportIntoVFS>
   </Content>
   <Content Include="UI\Han_DuhuHlRing.dds">
+    <SubType>Lua</SubType>
+    <ImportIntoVFS>True</ImportIntoVFS>
+  </Content>
+  <Content Include="UI\Han_DuhuSubjIcon.dds">
+    <SubType>Lua</SubType>
+    <ImportIntoVFS>True</ImportIntoVFS>
+  </Content>
+  <Content Include="UI\Han_DuhuSubjMark.dds">
     <SubType>Lua</SubType>
     <ImportIntoVFS>True</ImportIntoVFS>
   </Content>
@@ -820,6 +840,30 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
+    <Content Include="UI\HanMeritCard.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Han_Effects.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Han_MeritNav.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\HanMeritCard.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\HanMeritScreen.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\HanMeritScreen.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
     <Content Include="UI\HanMeritPlaque.xml">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
@@ -853,6 +897,26 @@
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
     <Content Include="Art\Icons\Han_Merit_96.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="Art\Icons\Han_Merit_fill_160.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="Art\Icons\Han_Merit_fill_96.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="Art\Icons\Han_Merit_fill_80.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="Art\Icons\Han_Merit_fill_64.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="Art\Icons\Han_Merit_fill_32.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>

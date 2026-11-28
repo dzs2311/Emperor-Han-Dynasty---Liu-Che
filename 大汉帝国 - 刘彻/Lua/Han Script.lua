@@ -798,28 +798,30 @@ end
 -- 都护府建造城市限制
 --------------------------------------------------------------
 function HanUB(iPlayer, iCity, iBuilding)
-	if (iBuilding == GameInfoTypes.BUILDING_DUHU) then
-		-- 都护府不能在首都建造，且附近需要有城邦
-		local pPlayer = Players[iPlayer]
-		local pCity = pPlayer:GetCityByID(iCity)
-		local bNearCityState = false
-		if not pCity:IsCapital() then
-			for iCS = GameDefines.MAX_MAJOR_CIVS, GameDefines.MAX_PLAYERS-2, 1 do
-				if  Players[iCS]:IsAlive() and Players[iCS]:IsMinorCiv()
-				then
-					local csPlot = Map.GetPlot(Players[iCS]:GetCapitalCity():GetX(),Players[iCS]:GetCapitalCity():GetY())
-					local distanceToCity = Map.PlotDistance(pCity:GetX(), pCity:GetY(), csPlot:GetX(), csPlot:GetY())
-					if distanceToCity <= 8 then
-						-- 城邦首都处于该城市8格内
-						bNearCityState = true
-						break
-					end
+	if iBuilding ~= GameInfoTypes.BUILDING_DUHU then return true end
+
+	local pPlayer = Players[iPlayer]
+	local pCity = pPlayer and pPlayer:GetCityByID(iCity)
+	if pCity == nil then return true end
+
+	-- 首都不设都护府
+	if pCity:IsCapital() then return false end
+
+	-- 本城管辖范围内必须有城邦首都（范围随政策/奇观/纪年变化）
+	local iRange = HanDuhuRange(iPlayer, iCity)
+	for iCS = GameDefines.MAX_MAJOR_CIVS, GameDefines.MAX_PLAYERS - 2, 1 do
+		local pCS = Players[iCS]
+		if pCS ~= nil and pCS:IsAlive() and pCS:IsMinorCiv() then
+			local pCap = pCS:GetCapitalCity()
+			if pCap ~= nil then
+				local d = Map.PlotDistance(pCity:GetX(), pCity:GetY(), pCap:GetX(), pCap:GetY())
+				if d <= iRange then
+					return true
 				end
 			end
 		end
-		return bNearCityState
 	end
-	return true
+	return false
 end
 GameEvents.CityCanConstruct.Add(HanUB)
 --------------------------------------------------------------
@@ -858,9 +860,9 @@ function HanDuhuCityYields(iPlayer, iCity)
 		local pCapCity = Players[iMinor]:GetCapitalCity()
 		local iPop = pCapCity and pCapCity:GetPopulation() or 1
 		local iUnits = Players[iMinor]:GetNumUnits()
-		iCulture = iCulture + (1 + iEra)
-		iFood = iFood + math.ceil(math.log(iPop + 1)) * (1 + iEra)
-		iProd = iProd + math.ceil(math.log(iUnits + 1)) * (1 + iEra)
+		iCulture = iCulture + 3 * (1 + iEra)
+		iFood = iFood + 3 * math.ceil(math.log(iPop + 1)) * (1 + iEra)
+		iProd = iProd + 3 * math.ceil(math.log(iUnits + 1)) * (1 + iEra)
 	end
 	return iCulture, iFood, iProd, #tMine
 end
@@ -880,28 +882,108 @@ function HanDuhuUpkeep(iPlayer)
 	return iSum
 end
 
+--==========================================================================================================================
+-- 属国（内属傀儡）：归属与收益
+--==========================================================================================================================
+local g_iPuppetCapPerDuhu = 5    -- 每座都护府最多领护 5 座傀儡城
+
+function HanDuhuPuppetClaims(iPlayer)
+	local out = {}
+	local player = Players[iPlayer]
+	if player == nil then return out end
+
+	local tDuhu = {}
+	for pCity in player:Cities() do
+		if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) then
+			tDuhu[#tDuhu + 1] = {
+				id = pCity:GetID(), x = pCity:GetX(), y = pCity:GetY(),
+				range = HanDuhuRange(iPlayer, pCity:GetID()),
+			}
+		end
+	end
+	if #tDuhu == 0 then return out end
+
+	local tUsed = {}
+	for pCity in player:Cities() do
+		if pCity:IsPuppet() and not pCity:IsCapital() then
+			local iBest, iBestId = 999, -1
+			for k = 1, #tDuhu do
+				local d = Map.PlotDistance(tDuhu[k].x, tDuhu[k].y, pCity:GetX(), pCity:GetY())
+				if d <= tDuhu[k].range and d < iBest then
+					iBest, iBestId = d, tDuhu[k].id
+				end
+			end
+			if iBestId >= 0 then
+				tUsed[iBestId] = tUsed[iBestId] or 0
+				if tUsed[iBestId] < g_iPuppetCapPerDuhu then
+					tUsed[iBestId] = tUsed[iBestId] + 1
+					out[iBestId] = out[iBestId] or {}
+					local t = out[iBestId]
+					t[#t + 1] = { city = pCity:GetID(), pop = pCity:GetPopulation(), dist = iBest }
+				end
+			end
+		end
+	end
+	return out
+end
+
+function HanDuhuPuppetYields(iPlayer, iCity)
+	local player = Players[iPlayer]
+	local iEra = player:GetCurrentEra()
+	local t = HanDuhuPuppetClaims(iPlayer)[iCity] or {}
+	local iN, iPop = #t, 0
+	for k = 1, iN do iPop = iPop + (t[k].pop or 0) end
+	if iN == 0 then return 0, 0, 0, 0 end
+	local iScience = 3 * iN * (1 + iEra)
+	local iGold = 3 * math.ceil(math.log(iPop + 1)) * (1 + iEra)
+	return iScience, iGold, iN, iPop
+end
+
 function HanCityDoInstantYieldFromCityState(iPlayer, iCity)
 	local player = Players[iPlayer]
 	local city = player:GetCityByID(iCity)
 	if city == nil then return end
 
 	local iCulture, iFood, iProd, iSlices = HanDuhuCityYields(iPlayer, iCity)
-	if iSlices == 0 then return end
+	local iSci, iGold, iPups = HanDuhuPuppetYields(iPlayer, iCity)
+	if iSlices == 0 and iPups == 0 then return end
 
-	player:ChangeJONSCulture(iCulture)
-	city:ChangeFood(iFood)
-	city:SetOverflowProduction(city:GetOverflowProduction() + iProd)
+	-- 藩属（城邦）：文化 / 食物 / 产能
+	if iSlices > 0 then
+		player:ChangeJONSCulture(iCulture)
+		city:ChangeFood(iFood)
+		city:SetOverflowProduction(city:GetOverflowProduction() + iProd)
+	end
+
+	-- 属国（傀儡）：科研 / 金
+	if iPups > 0 then
+		player:ChangeGold(iGold)
+		local iTech = player:GetCurrentResearch()
+		if iTech ~= nil and iTech >= 0 and iSci > 0 then
+			pcall(function()
+				Teams[player:GetTeam()]:ChangeResearchProgress(iTech, iSci, iPlayer)
+			end)
+		end
+	end
+
+	-- 弹字
 	if player:IsHuman() then
+		local parts = {}
+		if iSlices > 0 then
+			parts[#parts + 1] = "[COLOR_MAGENTA]+" .. iCulture .. "[ENDCOLOR][ICON_CULTURE]"
+			parts[#parts + 1] = "[COLOR_YIELD_FOOD]+" .. iFood .. "[ENDCOLOR][ICON_FOOD]"
+			parts[#parts + 1] = "[COLOR_CITY_BROWN]+" .. iProd .. "[ENDCOLOR][ICON_PRODUCTION]"
+		end
+		if iPups > 0 then
+			parts[#parts + 1] = "[COLOR_YIELD_SCIENCE]+" .. iSci .. "[ENDCOLOR][ICON_RESEARCH]"
+			parts[#parts + 1] = "[COLOR_YIELD_GOLD]+" .. iGold .. "[ENDCOLOR][ICON_GOLD]"
+		end
 		local hex = ToHexFromGrid(Vector2(city:GetX(), city:GetY()))
-		Events.AddPopupTextEvent(HexToWorld(hex),
-			Locale.ConvertTextKey(
-				"[COLOR_MAGENTA]+{1_Num}[ENDCOLOR][ICON_CULTURE][NEWLINE][COLOR_YIELD_FOOD]+{2_Num}[ENDCOLOR][ICON_FOOD][NEWLINE][COLOR_CITY_BROWN]+{3_Num}[ENDCOLOR][ICON_PRODUCTION]",
-				iCulture, iFood, iProd))
+		Events.AddPopupTextEvent(HexToWorld(hex), table.concat(parts, "[NEWLINE]"))
 	end
 end
 
--- 维护费：隐藏建筑 BUILDING_HAN_DUHU_UPKEEP（每座 1 金/回合），按该城应付金额挂数量
--- 维护费签名缓存：同一玩家份数/金额没变时直接跳过
+-- 维护费签名缓存：份数/金额没变就跳过
 g_DuhuUpkeepSig = g_DuhuUpkeepSig or {}
 
 function HanDuhuRefreshUpkeep(iPlayer)
@@ -948,6 +1030,9 @@ function HanDuhuRefreshUpkeep(iPlayer)
 	end
 end
 
+--==========================================================================================================================
+-- 都护府建造限制：数量随范围涨；且本城范围内必须有城邦首都
+--==========================================================================================================================
 function HanDuhuDoTurn(iPlayer)
 	HanDuhuRefreshUpkeep(iPlayer)
 end
@@ -984,7 +1069,7 @@ function HanCityProcessCompleted(iPlayer, iCity)
 	end
 	local city = player:GetCityByID(iCity)
 
-	if city:IsHasBuilding(GameInfoTypes["BUILDING_DUHU"]) and player:GetMinorAllyCount() > 0 then
+	if city:IsHasBuilding(GameInfoTypes["BUILDING_DUHU"]) then
 		HanCityDoInstantYieldFromCityState(iPlayer, iCity)
 	end
 end
