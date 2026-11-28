@@ -19,9 +19,9 @@
 			</Image>
 		</Container>
 
-		<Label ID="CardName" Anchor="L,T" Offset="186,13" Font="TwCenMT18" ColorSet="Beige_Black"/>
-		<Label ID="CardSub" Anchor="L,T" Offset="186,44" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="CardType" Anchor="R,T" Offset="42,13" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="CardName" Anchor="L,T" Offset="186,17" Font="TwCenMT18" ColorSet="Beige_Black"/>
+		<Label ID="CardSub" Anchor="L,T" Offset="186,48" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="CardType" Anchor="R,T" Offset="42,17" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
 		<Grid ID="Stat1" Anchor="L,T" Offset="186,78" Size="100,24" Style="Grid9FrameTurns" ConsumeMouse="0">
 			<Label ID="StatVal1" Anchor="L,T" Offset="6,3" Font="TwCenMT14" ColorSet="Beige_Black"/>

@@ -329,18 +329,14 @@ local function Render(u)
 		ERA_INDUSTRIAL = 5, ERA_MODERN = 6, ERA_WORLDWAR = 7, ERA_POSTMODERN = 8,
 		ERA_INFORMATION = 9, ERA_FUTURE = 10,
 	}
-	local eraIdx, eraType = 1, "?"
-	local okEra, eraID = pcall(function() return Game.GetEra() end)
-	if okEra and eraID ~= nil then
+	local pEra = Players[Game.GetActivePlayer()]
+	local eraID, eraType, eraIdx = 0, "?", 1
+	if pEra then
+		local okE, e = pcall(function() return pEra:GetCurrentEra() end)
+		if okE and e then eraID = e end
 		local okRow, eraRow = pcall(function() return GameInfo.Eras[eraID] end)
-		if okRow and eraRow then
-			eraType = eraRow.Type or "?"
-			if ERA_INDEX[eraType] then
-				eraIdx = ERA_INDEX[eraType]
-			elseif tonumber(eraID) then
-				eraIdx = math.max(1, math.min(10, tonumber(eraID) + 1))
-			end
-		end
+		if okRow and eraRow and eraRow.Type then eraType = eraRow.Type end
+		eraIdx = ERA_INDEX[eraType] or math.max(1, math.min(10, eraID + 1))
 	end
 	if Controls.EraBanner then
 		pcall(function()
