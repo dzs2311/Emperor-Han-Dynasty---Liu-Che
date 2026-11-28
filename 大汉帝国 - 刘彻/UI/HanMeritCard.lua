@@ -159,8 +159,18 @@ local function Render(u)
 	Controls.CardName:SetText(nm or "")
 	Controls.CardType:SetText(IsEliteType(u:GetUnitType()) and "精英" or "")
 	local uinfo=GameInfo.Units[u:GetUnitType()]
-	local uctype = uinfo and uinfo.Combat and GameInfo.UnitCombatInfos[uinfo.Combat]
-	local tname = (uctype and uctype.Description) and Locale.ConvertTextKey(uctype.Description) or ""
+	-- 单位类型：优先用运行期 UnitCombatType，再兜底远近战
+	local tname = ""
+	local okc, uct = pcall(function() return u:GetUnitCombatType() end)
+	if okc and uct ~= nil then
+		local uctype = GameInfo.UnitCombatInfos[uct]
+		if uctype and uctype.Description then
+			tname = Locale.ConvertTextKey(uctype.Description)
+		end
+	end
+	if tname == "" then
+		tname = u:IsRanged() and "远程单位" or "近战单位"
+	end
 	Controls.CardSub:SetText("大汉 · "..tname)
 
 	-- 属性行
