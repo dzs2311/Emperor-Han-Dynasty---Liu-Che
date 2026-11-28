@@ -103,17 +103,20 @@
 			<Label ID="ActionLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</GridButton>
 
-		<!-- 展开详情：玉璧双箭头（4 帧贴图，圆形按钮，不带方形底板） -->
-		<Button ID="CardDetails" Anchor="L,T" Offset="450,566" Size="44,44"
-		        Texture="Han_MeritOpen.dds" ConsumeMouse="1"/>
 
 		<AlphaAnim ID="CardLevelUpGlow" Anchor="C,C" Size="520,620" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="1" AlphaEnd="0.15" Hidden="True">
 			<Grid Size="520,620" Style="Grid9FrameTurns"/>
 		</AlphaAnim>
 		<Label ID="CardLevelUpText" Anchor="C,T" Offset="0,72" Font="TwCenMT18" ColorSet="Beige_Black" Hidden="True"/>
 
-		<GridButton ID="CardClose" Anchor="L,T" Offset="160,566" Size="200,40" Style="BaseButton" ConsumeMouse="1">
+	</Grid>
+
+	<!-- 卡片外的按钮行：关闭 + 玉璧展开（随 Context 显隐） -->
+	<Grid ID="BtnRow" Anchor="C,C" Offset="0,352" Size="320,44" ConsumeMouse="0">
+		<GridButton ID="CardClose" Anchor="C,C" Offset="-60,0" Size="200,40" Style="BaseButton" ConsumeMouse="1">
 			<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_MERIT_CLOSE" Font="TwCenMT18" ColorSet="Beige_Black"/>
 		</GridButton>
+		<Button ID="CardDetails" Anchor="C,C" Offset="150,0" Size="44,44"
+		        Texture="Han_MeritOpen.dds" ConsumeMouse="1"/>
 	</Grid>
 </Context>

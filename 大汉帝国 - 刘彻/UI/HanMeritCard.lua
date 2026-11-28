@@ -159,7 +159,8 @@ local function Render(u)
 	Controls.CardName:SetText(nm or "")
 	Controls.CardType:SetText(IsEliteType(u:GetUnitType()) and "精英" or "")
 	local uinfo=GameInfo.Units[u:GetUnitType()]
-	Controls.CardSub:SetText((uinfo and uinfo.Description) and Locale.ConvertTextKey(uinfo.Description) or "")
+	local ucls = uinfo and uinfo.Class and GameInfo.UnitClasses[uinfo.Class]
+	Controls.CardSub:SetText((ucls and ucls.Description) and Locale.ConvertTextKey(ucls.Description) or "")
 
 	-- 属性行
 	local str=u:GetBaseCombatStrength() or 0
@@ -230,20 +231,21 @@ local function Render(u)
 			Controls.SecName:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU").." · "..Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_UNBOUGHT"))
 			Controls.SecSub:SetText("造士 100 金起")
 		end
-		local show=false; local label=""
+		local show=false; local label=""; local tip=""
 		if d.MIL>0 then
-			Controls.SecState:SetText("军功路线不可购")
-			Controls.SecWarn:SetText("军功与购爵互斥")
+			tip="已走军功路线：军功与购爵互斥，不可再买爵"
 		elseif d.WU==7 and d.CONV==0 then
-			Controls.SecState:SetText("可折算"); Controls.SecWarn:SetText("千夫可折算一次")
+			tip="千夫可折算为军功爵大夫，仅一次"
 			show=true; label="折算"
 		elseif d.WU<11 then
-			Controls.SecState:SetText((d.WU==0) and "未购" or "可购下一级")
-			Controls.SecWarn:SetText("购爵后停止累积战功")
+			tip="购爵后战功冻结，不再累积；可与军功二选一"
 			show=true; label="购爵"
 		else
-			Controls.SecState:SetText("已满"); Controls.SecWarn:SetText("")
+			tip="武功爵已满级（军卫）"
 		end
+		Controls.SecState:SetText("")
+		Controls.SecWarn:SetText("")
+		Controls.ActionBtn:SetToolTipString(tip)
 		Controls.ActionBtn:SetOffsetVal(24,476)
 		Controls.ActionBtn:SetHide(not show)
 		Controls.ActionLabel:SetText(label)
