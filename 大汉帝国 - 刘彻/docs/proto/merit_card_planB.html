@@ -33,14 +33,15 @@ body{background:#0a0f0c;color:var(--txt);font-family:"Microsoft YaHei",sans-seri
 #next{position:absolute;left:330px;top:192px;font-size:13px;color:var(--dim)}
 #strip{position:absolute;left:30px;top:244px;display:flex;align-items:flex-end}
 .slot{position:relative;width:32px;height:32px;margin-right:4px;display:flex;
-      align-items:center;justify-content:center;border-radius:50%}
+      align-items:center;justify-content:center;border-radius:4px}
 .slot.g1{margin-left:10px}.slot.g2{margin-left:10px}
 .slot.hou{margin-left:6px}
 .slot img{width:32px;height:32px;display:block}
-.slot .base{position:absolute;inset:-2px;border-radius:50%}
+.slot .base{position:absolute;inset:-2px;border-radius:4px;border:1px solid transparent}
 .slot.lock img{opacity:.38}
+.slot.lock .base{background:#0d1712 !important;border-color:#3a4638 !important}
 .slot.nextd img{opacity:.72}
-.slot.cur::after,.slot.nextd::after{content:"";position:absolute;inset:-4px;border-radius:50%}
+.slot.cur::after,.slot.nextd::after{content:"";position:absolute;inset:-4px;border-radius:5px;pointer-events:none}
 .slot.cur::after{border:2px solid #f2dca6}
 .slot.nextd::after{border:2px solid #9fb6c4}
 #curname{position:absolute;top:280px;font-size:11px;color:var(--txt);transform:translateX(-50%);white-space:nowrap}
@@ -123,13 +124,14 @@ function render() {
       (i === 4 || i === 8 ? " g1" : "") + (i === 11 ? " hou" : "") +
       (i < lv ? "" : (i === lv ? " nextd" : " lock")) +
       (i === lv - 1 ? " cur" : "");
-    // 底色（只对已取得 / 当前）
-    if (baseChk.checked && i < lv) {
-      const b = document.createElement("div");
-      b.className = "base";
-      b.style.background = BCOL[BAND[i]] + "2e";
-      d.appendChild(b);
+    // 方形底座：已得 = 阶色淡染；未得 = 暗底（由 .lock .base 覆盖）
+    const b = document.createElement("div");
+    b.className = "base";
+    if (i < lv) {
+      b.style.background = baseChk.checked ? (BCOL[BAND[i]] + "33") : "transparent";
+      b.style.borderColor = baseChk.checked ? (BCOL[BAND[i]] + "66") : "transparent";
     }
+    d.appendChild(b);
     const im = document.createElement("img");
     im.src = ICONS[i];
     d.appendChild(im);
