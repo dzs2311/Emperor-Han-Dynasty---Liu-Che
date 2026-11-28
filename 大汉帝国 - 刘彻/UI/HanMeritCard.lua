@@ -118,14 +118,6 @@ local function WUItems(lv)
 end
 
 
-local function JoinEffects(t)
-	local out = {}
-	for i = 1, #t do
-		if t[i] and t[i] ~= "" then out[#out + 1] = t[i] end
-	end
-	if #out == 0 then return "暂无" end
-	return table.concat(out, "　")
-end
 local function ShowPromos(route, lv)
 	for i = 1, 11 do
 		local row = Controls["PromoRow" .. i]
@@ -180,10 +172,7 @@ local function Render(u)
 		Controls.PrimNext:SetText(nxt and (WuName(d.WU+1).." · "..nxt.." 金") or "MAX")
 		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(274*d.WU/11)),8)
 		Controls.PrimSrc:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_GOLD").." "..p:GetGold().." · "..Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_WEI").." "..GetWei().." / 11")
-		Controls.EffTitle:SetHide(false)
-		Controls.EffTitle:SetText("当前效果")
 		Controls.WuEffText:SetHide(true)
-		Controls.EffText:SetText(JoinEffects(WUItems(d.WU)))
 		ShowPromos("WU", d.WU)
 		local helpWU=Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_"..(d.WU>0 and d.WU or 1).."_HELP")
 		Controls.PrimIcon:SetToolTipString(helpWU)
@@ -214,10 +203,7 @@ local function Render(u)
 		local pct=nxt and math.min(1,d.PTS/nxt) or 1
 		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(274*pct)),8)
 		Controls.PrimSrc:SetText("累计战功 "..d.PTS)
-		Controls.EffTitle:SetHide(false)
-		Controls.EffTitle:SetText("当前效果")
 		Controls.WuEffText:SetHide(true)
-		Controls.EffText:SetText(JoinEffects(MilEffects(d.MIL)))
 		ShowPromos("MIL", d.MIL)
 		local helpMIL=Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_"..(d.MIL>0 and d.MIL or 1).."_HELP")
 		Controls.PrimIcon:SetToolTipString(helpMIL)
