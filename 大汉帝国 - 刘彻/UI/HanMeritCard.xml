@@ -58,11 +58,6 @@
 		<Stack ID="PromoStackHou" Anchor="L,T" Offset="452,336" Padding="4" StackGrowth="Right"/>
 
 		<!-- 模板：白底 + 白框，运行时 SetColor 染色 -->
-		<Instance Name="PromoCell">
-			<Image ID="PromoRing" Anchor="L,T" Offset="-4,-4" Size="40,40" Texture="Han_MeritRing.dds" Hidden="True"/>
-			<Image ID="PromoBase" Anchor="L,T" Offset="0,0" Size="32,32" Texture="Han_MeritCell.dds"/>
-			<Image ID="PromoIcon" Anchor="L,T" Offset="0,0" Size="32,32"/>
-		</Instance>
 
 		<Label ID="CurName" Anchor="L,T" Offset="30,374" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
@@ -79,6 +74,13 @@
 		</AlphaAnim>
 		<Label ID="CardLevelUpText" Anchor="C,T" Offset="0,512" Font="TwCenMT14" ColorSet="Beige_Black" Hidden="True"/>
 	</Grid>
+
+	<!-- 晋升格模板：必须是 Context 的直接子元素，InstanceManager 才找得到 -->
+	<Instance Name="PromoCell">
+		<Image ID="PromoRing" Anchor="L,T" Offset="-4,-4" Size="40,40" Texture="Han_MeritRing.dds" Hidden="True"/>
+		<Image ID="PromoBase" Anchor="L,T" Offset="0,0" Size="32,32" Texture="Han_MeritCell.dds"/>
+		<Image ID="PromoIcon" Anchor="L,T" Offset="0,0" Size="32,32"/>
+	</Instance>
 
 	<GridButton ID="CardClose" Anchor="C,C" Offset="-60,322" Size="200,40" Style="BaseButton" ConsumeMouse="1">
 		<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_MERIT_CLOSE" Font="TwCenMT18" ColorSet="Beige_Black"/>

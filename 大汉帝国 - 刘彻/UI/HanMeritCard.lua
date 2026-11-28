@@ -421,16 +421,5 @@ LuaEvents.HanMerit_Refresh.Add(function() if g_Open and g_Unit then Render(g_Uni
 Events.UnitSelectionChanged.Add(function(playerID,unitID,x,y,z,isSelected)
 	if g_Open and (not isSelected or unitID~=g_UnitID) then Close() end
 end)
-local EFFECT_PROMOS={
-	"PROMOTION_MOBILITY","PROMOTION_SHOCK_1","PROMOTION_DRILL_1","PROMOTION_MARCH",
-	"PROMOTION_BARRAGE_1","PROMOTION_MEDIC","PROMOTION_SENTRY","PROMOTION_MARCH",
-	"PROMOTION_MARCH","PROMOTION_COVER_1","PROMOTION_WOODSMAN","PROMOTION_ALTITUDE_TRAINING"
-}
-for i,pid in ipairs(EFFECT_PROMOS) do
-	local info=GameInfo.UnitPromotions[pid]
-	local ctl=Controls["EffIcon"..i]
-	if info and ctl then IconHookup(info.PortraitIndex,32,info.IconAtlas,ctl) end
-end
-
 ContextPtr:SetHide(true)
 print("[Han] MeritCard loaded")
