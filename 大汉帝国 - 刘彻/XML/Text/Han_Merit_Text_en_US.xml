@@ -88,7 +88,7 @@
 			<Text>效果</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_GOLD">
-			<Text>金币</Text>
+			<Text>[ICON_GOLD]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_LV">
 			<Text>级</Text>
@@ -97,7 +97,7 @@
 			<Text>爵名</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_PRICE">
-			<Text>金币</Text>
+			<Text>[ICON_GOLD]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_STATE">
 			<Text>状态</Text>

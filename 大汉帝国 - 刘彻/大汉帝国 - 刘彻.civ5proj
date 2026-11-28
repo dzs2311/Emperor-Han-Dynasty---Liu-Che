@@ -232,31 +232,27 @@
     <SubType>Lua</SubType>
     <ImportIntoVFS>True</ImportIntoVFS>
   </Content>
-  <Content Include="UI\Han_DuhuHlRing.dds">
+  <Content Include="UI\Art\Duhu\Han_DuhuHlRing.dds">
     <SubType>Lua</SubType>
     <ImportIntoVFS>True</ImportIntoVFS>
   </Content>
-  <Content Include="UI\Han_DuhuSubjIcon.dds">
+  <Content Include="UI\Art\Duhu\Han_DuhuSubjIcon.dds">
     <SubType>Lua</SubType>
     <ImportIntoVFS>True</ImportIntoVFS>
   </Content>
-  <Content Include="UI\Han_DuhuSubjMark.dds">
+  <Content Include="UI\Art\Duhu\Han_DuhuSubjMark.dds">
     <SubType>Lua</SubType>
     <ImportIntoVFS>True</ImportIntoVFS>
   </Content>
-  <Content Include="UI\Han_DuhuCsMark.dds">
+  <Content Include="UI\Art\Duhu\Han_DuhuCsMark.dds">
     <SubType>Lua</SubType>
     <ImportIntoVFS>True</ImportIntoVFS>
   </Content>
-  <Content Include="UI\Han_DuhuMark.dds">
+  <Content Include="UI\Art\Duhu\Han_DuhuMark.dds">
     <SubType>Lua</SubType>
     <ImportIntoVFS>True</ImportIntoVFS>
   </Content>
-  <Content Include="UI\Han_DuhuBand.dds">
-    <SubType>Lua</SubType>
-    <ImportIntoVFS>True</ImportIntoVFS>
-  </Content>
-  <Content Include="UI\Han_DuhuBanner.dds">
+  <Content Include="UI\Art\Duhu\Han_DuhuBanner.dds">
     <SubType>Lua</SubType>
     <ImportIntoVFS>True</ImportIntoVFS>
   </Content>
@@ -768,19 +764,19 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_HistEvents1.dds">
+    <Content Include="UI\Art\Hist\Han_HistEvents1.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_HistEvents2.dds">
+    <Content Include="UI\Art\Hist\Han_HistEvents2.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_HistEvents3.dds">
+    <Content Include="UI\Art\Hist\Han_HistEvents3.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_HistEvents4.dds">
+    <Content Include="UI\Art\Hist\Han_HistEvents4.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
@@ -844,31 +840,23 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_Effects.dds">
+    <Content Include="UI\Art\Merit\Han_MeritRing.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_MeritCell.dds">
+    <Content Include="UI\Art\Merit\Han_MeritOpen.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_MeritRing.dds">
+    <Content Include="UI\Art\Merit\Han_MeritNav.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_MeritOpen.dds">
+    <Content Include="UI\Art\Merit\Han_MeritSlot.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_MeritNav.dds">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="UI\Han_MeritSlot.dds">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="UI\Han_Blank.dds">
+    <Content Include="UI\Art\Misc\Han_Blank.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
@@ -952,27 +940,27 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_MeritNone256.dds">
+    <Content Include="UI\Art\Merit\Han_MeritNone256.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_MeritNone128.dds">
+    <Content Include="UI\Art\Merit\Han_MeritNone128.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_MeritNone64.dds">
+    <Content Include="UI\Art\Merit\Han_MeritNone64.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_MeritNone45.dds">
+    <Content Include="UI\Art\Merit\Han_MeritNone45.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_MeritNone32.dds">
+    <Content Include="UI\Art\Merit\Han_MeritNone32.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_MeritNone16.dds">
+    <Content Include="UI\Art\Merit\Han_MeritNone16.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
@@ -980,7 +968,47 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Han_MeritNone52.dds">
+    <Content Include="UI\Art\Merit\Han_MeritNone52.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Era\Han_MeritEra1.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Era\Han_MeritEra2.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Era\Han_MeritEra3.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Era\Han_MeritEra4.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Era\Han_MeritEra5.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Era\Han_MeritEra6.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Era\Han_MeritEra7.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Era\Han_MeritEra8.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Era\Han_MeritEra9.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Era\Han_MeritEra10.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>

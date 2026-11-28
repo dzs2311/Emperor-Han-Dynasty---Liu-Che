@@ -197,6 +197,18 @@ local function PaintStageBar(route, lv)
 	end
 end
 
+
+-- 单行爵位效果：超长按 "；" 截断（中文 14pt 在 460 宽约 22 字）
+local function ShortEffect(key)
+	local txt = Locale.ConvertTextKey(key)
+	if not txt or txt == key or txt == "" then return "" end
+	if #txt <= 22 then return txt end
+	local cut = txt:sub(1, 24)
+	local p = cut:match("^(.+)[；;]")
+	if p then return p end
+	return txt:sub(1, 22) .. "…"
+end
+
 local function ShowPromosInner(route, lv)
 	if not g_PromoIM then
 		g_PromoIM = InstanceManager:new("PromoCell", "PromoRoot", Controls.PromoStack)
@@ -248,7 +260,8 @@ local function ShowPromosInner(route, lv)
 	PaintStageBar(route, lv)
 
 	if lv >= 1 and lv <= 12 then
-		Controls.CurName:SetOffsetVal(-38, 386)
+		-- 当前爵名跟随对应格子的横向中心（卡片中心 260）
+		Controls.CurName:SetOffsetVal(X0 + (lv - 1) * STEP + 16 - 260, 386)
 		Controls.CurName:SetText((route == "MIL" or lv == 12) and MilName(lv) or WuName(lv))
 		Controls.CurName:SetHide(false)
 		-- 淡色圆点的位置保持默认（不显示）
@@ -310,6 +323,15 @@ local function Render(u)
 	Controls.StatVal2:SetText("移动 [ICON_MOVES] "..mov)
 	Controls.StatVal3:SetText("射程 [ICON_RANGE_STRENGTH] "..(rng>0 and rng or "—"))
 
+	-- 时代横幅：SP 共 10 个时代，1..10 对应 Han_MeritEra1..10
+	local okEra, eraIdx = pcall(function() return Game.GetEra() end)
+	eraIdx = (okEra and tonumber(eraIdx)) and (tonumber(eraIdx) + 1) or 1
+	if eraIdx < 1 then eraIdx = 1 end
+	if eraIdx > 10 then eraIdx = 10 end
+	if Controls.EraBanner then
+		Controls.EraBanner:SetTexture("Han_MeritEra" .. eraIdx .. ".dds")
+	end
+
 	print("[Card] prim text ok")
 	if wuPrimary then
 		Controls.PrimHeader:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU"))
@@ -323,9 +345,15 @@ local function Render(u)
 		end
 		Controls.PrimName:SetText(WuName(d.WU))
 		Controls.PrimSub:SetText(d.WU.." 级")
+		if d.WU > 0 then
+			Controls.PrimEffect:SetText(ShortEffect("TXT_KEY_PROMOTION_HAN_WU_"..d.WU.."_HELP"))
+			Controls.PrimEffect:SetHide(false)
+		else
+			Controls.PrimEffect:SetHide(true)
+		end
 		Controls.PrimProg:SetText(d.WU.." / 11")
 		local nxt=WU_PRICE[d.WU+1]
-		Controls.PrimNext:SetText(nxt and (WuName(d.WU+1).." · "..nxt.." 金") or "MAX")
+		Controls.PrimNext:SetText(nxt and (WuName(d.WU+1).." · [ICON_GOLD] "..nxt) or "MAX")
 		local wuPrice = WU_PRICE[d.WU+1] or 0
 		local goldNow = p:GetGold() or 0
 		local gpct = (wuPrice > 0) and math.min(1, goldNow / wuPrice) or 1
@@ -359,6 +387,12 @@ local function Render(u)
 		end
 		Controls.PrimName:SetText(MilName(d.MIL))
 		Controls.PrimSub:SetText(d.MIL.." 级")
+		if d.MIL > 0 then
+			Controls.PrimEffect:SetText(ShortEffect("TXT_KEY_PROMOTION_HAN_MIL_"..d.MIL.."_HELP"))
+			Controls.PrimEffect:SetHide(false)
+		else
+			Controls.PrimEffect:SetHide(true)
+		end
 		local nxt=MIL_CUM[d.MIL+1]
 		Controls.PrimProg:SetText(d.PTS.." / "..(nxt or "—"))
 		if d.MIL>=11 then
@@ -386,7 +420,7 @@ local function Render(u)
 			IconHookup(0, 64, "HAN_MERIT_NONE", Controls.SecIcon)
 			Controls.SecIcon:SetAlpha(0.95)
 			Controls.SecName:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU").." · "..Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_UNBOUGHT"))
-			Controls.SecSub:SetText("造士 100 金起")
+			Controls.SecSub:SetText("造士 [ICON_GOLD]100 起")
 		end
 		local show=false; local label=""; local tip=""
 		if d.MIL>0 then
@@ -403,7 +437,8 @@ local function Render(u)
 		Controls.SecState:SetText("")
 		Controls.SecWarn:SetText("")
 		Controls.ActionBtn:SetToolTipString(tip)
-		Controls.ActionBtn:SetOffsetVal(352,228)
+		-- 军功爵为主时，「购爵」属于底部武功爵区块
+		Controls.ActionBtn:SetOffsetVal(352,446)
 		Controls.ActionBtn:SetHide(not show)
 		Controls.ActionLabel:SetText(label)
 	end

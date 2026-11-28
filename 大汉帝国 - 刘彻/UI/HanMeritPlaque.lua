@@ -126,7 +126,7 @@ local function Update()
 		local price = WU_PRICE[d.WU + 1]
 		local gold = (Players[Game.GetActivePlayer()]):GetGold()
 		if price then
-			line2 = "金币 " .. gold .. " / " .. price .. " · " .. Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NEXT")
+			line2 = "[ICON_GOLD] " .. gold .. " / " .. price .. " · " .. Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NEXT")
 			     .. " " .. Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_" .. (d.WU + 1))
 			pct = math.min(1, gold / price)
 		else

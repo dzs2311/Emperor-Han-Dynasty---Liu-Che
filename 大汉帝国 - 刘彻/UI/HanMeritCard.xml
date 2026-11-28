@@ -19,9 +19,9 @@
 			</Image>
 		</Container>
 
-		<Label ID="CardName" Anchor="L,T" Offset="186,24" Font="TwCenMT18" ColorSet="Beige_Black"/>
-		<Label ID="CardSub" Anchor="L,T" Offset="186,50" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="CardType" Anchor="R,T" Offset="42,24" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="CardName" Anchor="L,T" Offset="186,22" Font="TwCenMT18" ColorSet="Beige_Black"/>
+		<Label ID="CardSub" Anchor="L,T" Offset="186,48" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="CardType" Anchor="R,T" Offset="42,22" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
 		<Grid ID="Stat1" Anchor="L,T" Offset="186,78" Size="100,24" Style="Grid9FrameTurns" ConsumeMouse="0">
 			<Label ID="StatVal1" Anchor="L,T" Offset="6,3" Font="TwCenMT14" ColorSet="Beige_Black"/>
@@ -41,7 +41,12 @@
 		<Label ID="PrimName" Anchor="L,T" Offset="186,196" Font="TwCenMT20" ColorSet="Beige_Black"/>
 		<Label ID="PrimProg" Anchor="R,T" Offset="42,200" Font="TwCenMT18" ColorSet="Beige_Black"/>
 		<Label ID="PrimSub" Anchor="L,T" Offset="186,232" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Box ID="PrimBarBg" Anchor="L,T" Offset="186,284" Size="286,8" Color="18,32,24,255"/>
+						<!-- 时代横幅：460×66，两端已渐黑，按当前时代切换贴图 -->
+		<Image ID="EraBanner" Anchor="L,T" Offset="186,102" Size="300,66"
+		       Texture="Han_MeritEra1.dds"/>
+<Label ID="PrimEffect" Anchor="L,T" Offset="186,256" Font="TwCenMT14"
+		       ColorSet="Beige_Black_Alpha"/>
+<Box ID="PrimBarBg" Anchor="L,T" Offset="186,284" Size="286,8" Color="18,32,24,255"/>
 		<Box ID="PrimBarFill" Anchor="L,T" Offset="186,284" Size="180,8" Color="222,180,92,255"/>
 		<Label ID="PrimSrc" Anchor="L,T" Offset="186,300" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 		<Label ID="PrimNext" Anchor="R,T" Offset="42,300" Size="160,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
