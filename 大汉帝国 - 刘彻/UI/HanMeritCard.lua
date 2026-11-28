@@ -127,7 +127,8 @@ local function ShowPromos(route, lv)
 		local tint = Controls["SlotTint" .. i]
 		local dark = Controls["SlotDark" .. i]
 		if ico and tint and dark then
-			local pid = (route == "MIL") and ("PROMOTION_HAN_MIL_" .. i) or ("PROMOTION_HAN_WU_" .. i)
+			-- 第 12 格是两轨共同的「列侯」，图标一律用 MIL_12
+			local pid = (route == "MIL" or i == 12) and ("PROMOTION_HAN_MIL_" .. i) or ("PROMOTION_HAN_WU_" .. i)
 			local info = GameInfo.UnitPromotions[pid]
 			if info then IconHookup(info.PortraitIndex, 32, info.IconAtlas, ico) end
 
@@ -171,7 +172,7 @@ local function ShowPromos(route, lv)
 	if cn then
 		if lv >= 1 and lv <= 12 then
 			cn:SetOffsetVal(SLOT_X[lv] - 4, 352)
-			cn:SetText((route == "MIL") and MilName(lv) or WuName(lv))
+			cn:SetText((route == "MIL" or lv == 12) and MilName(lv) or WuName(lv))
 			cn:SetHide(false)
 		else
 			cn:SetHide(true)
