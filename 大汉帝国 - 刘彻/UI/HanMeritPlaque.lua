@@ -1,0 +1,187 @@
+--[[ ==========================================================================
+  爵位牌 · UnitPanelAddin（SP UnitPanel 的子 Context）
+  - 位置：屏幕底部居中，420×56，底距 40px（C,B 0,40），分辨率无关
+  - 显隐：跟随单位面板——无选中/城市/平民隐藏，战斗单位显示
+  - 内容：48 爵徽 + 爵名/等级 + 91/116 + 下一阶 + 细进度条
+  - 效果与详情在卡片里；点击牌子发 LuaEvents.HanMerit_Open
+========================================================================== ]]
+
+include("IconSupport")
+
+print("[Han] MeritPlaque loading")
+
+local ATLAS = "Han_Merit_atlas"
+local MIL_CUM = { 2, 5, 9, 15, 23, 34, 48, 66, 88, 116, 150 }
+
+local g_Visible = false
+local g_ShownLogged = false
+
+local function Position()
+	Controls.Plaque:SetAnchor("C,B")
+	Controls.Plaque:SetOffsetVal(0, 24)
+	Controls.Plaque:SetSizeVal(360, 64)
+end
+
+local function GetD(u)
+	local d = { MIL = 0, PTS = 0, WU = 0, CONV = 0 }
+	for k, v in (u:GetScriptData() or ""):gmatch("([%w_]+)=(%-?%d+)") do
+		if d[k] ~= nil then d[k] = tonumber(v) or 0 end
+	end
+	return d
+end
+
+local function MilName(lv)
+	if lv<=0 then return Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NO_RANK") end
+	return Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_"..lv)
+end
+local function WuName(lv)
+	if lv<=0 then return Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_UNBOUGHT") end
+	return Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_"..lv)
+end
+local g_ToastUntil=0
+local function ToastTick()
+	if os.clock() > g_ToastUntil then
+		Controls.LevelUpText:SetHide(true)
+		Controls.LevelUpGlow:SetHide(true)
+		ContextPtr:SetUpdate(nil)
+	end
+end
+LuaEvents.HanMerit_LevelUp.Add(function(unitID,kind,level)
+	local u=UI.GetHeadSelectedUnit()
+	if not u or u:GetID()~=unitID then return end
+	local nm = (kind=="MIL") and MilName(level) or WuName(level)
+	Controls.LevelUpText:SetText(((kind=="MIL") and "军功爵晋升 · " or "武功爵晋升 · ")..nm)
+	Controls.LevelUpText:SetHide(false)
+	Controls.LevelUpGlow:SetHide(false)
+	g_ToastUntil=os.clock()+3
+	ContextPtr:SetUpdate(ToastTick)
+end)
+
+local g_AIProcessing=false
+local function Tick()
+	if g_AIProcessing then
+		if Controls.Plaque then Controls.Plaque:SetHide(true) end
+		return
+	end
+	local u = UI.GetHeadSelectedUnit()
+	if not u or not u:IsCombatUnit() then
+		Controls.Plaque:SetHide(true)
+		g_Visible = false
+		return
+	end
+	Position()
+	if not g_Visible then
+		g_Visible = true
+		Controls.Plaque:SetHide(false)
+		ContextPtr:SetHide(false)
+		if not g_ShownLogged then
+			print("[Han] MeritPlaque show", u:GetID(), u:GetUnitType())
+			g_ShownLogged = true
+		end
+	end
+end
+
+local function Update()
+	local u = UI.GetHeadSelectedUnit()
+	if not u or not u:IsCombatUnit() then
+		Controls.Plaque:SetHide(true)
+		g_Visible = false
+		return
+	end
+
+	local d = GetD(u)
+	local idx, line1, line2, pct
+
+	if d.MIL > 0 then
+		idx = d.MIL - 1
+		local nxt = MIL_CUM[d.MIL + 1]
+		line1 = Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL") .. " · " .. Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_" .. d.MIL)
+		if nxt then
+			line2 = d.PTS .. " / " .. nxt .. " · " .. Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NEXT") .. " " .. Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_" .. (d.MIL + 1))
+			pct = math.min(1, d.PTS / nxt)
+		else
+			line2 = d.PTS .. " / — · " .. Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MAX")
+			pct = 1
+		end
+	elseif d.WU > 0 then
+		idx = 11 + d.WU
+		line1 = Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU") .. " · " .. Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_" .. d.WU)
+		line2 = (d.WU == 7 and d.CONV == 0) and "战功冻结 · 可折算" or "战功冻结 · 只能买爵"
+		pct = d.WU / 11
+	else
+		idx = 0
+		line1 = Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NO_RANK")
+		line2 = "0 / 2 · 攒战功或买爵"
+		pct = 0
+	end
+
+	if d.MIL == 0 and d.WU == 0 then
+		Controls.PlaqueIcon:SetHide(true)
+	else
+		Controls.PlaqueIcon:SetHide(false)
+		IconHookup(idx, 52, ATLAS, Controls.PlaqueIcon)
+	end
+	Controls.PlaqueName:SetText(line1)
+	Controls.PlaqueSub:SetText(line2)
+	Controls.PlaqueBarFill:SetSizeVal(math.max(3, math.floor(282 * pct)), 3)
+	Tick()
+end
+
+ContextPtr:SetHide(false)
+Position()
+
+Controls.Plaque:RegisterCallback(Mouse.eLClick, function()
+	local u = UI.GetHeadSelectedUnit()
+	if u and u:IsCombatUnit() then
+		LuaEvents.HanMerit_Open(u:GetID())
+	end
+end)
+
+if GameEvents and GameEvents.PlayerDoTurn then
+	GameEvents.PlayerDoTurn.Add(function(playerID)
+		if playerID == Game:GetActivePlayer() then
+			g_AIProcessing=false
+			Update()
+		end
+	end)
+end
+if GameEvents and GameEvents.PlayerDoneTurn then
+	GameEvents.PlayerDoneTurn.Add(function(playerID)
+		if playerID == Game:GetActivePlayer() then
+			g_AIProcessing=true
+			if Controls.Plaque then Controls.Plaque:SetHide(true) end
+		end
+	end)
+end
+if Events.AIProcessingStarted then
+	Events.AIProcessingStarted.Add(function()
+		g_AIProcessing=true
+		if Controls.Plaque then Controls.Plaque:SetHide(true) end
+	end)
+end
+if Events.AIProcessingEnded then
+	Events.AIProcessingEnded.Add(function()
+		g_AIProcessing=false
+		Update()
+	end)
+end
+Events.ActivePlayerTurnEnd.Add(function()
+	g_AIProcessing=true
+	if Controls.Plaque then Controls.Plaque:SetHide(true) end
+end)
+Events.ActivePlayerTurnStart.Add(function()
+	g_AIProcessing=false
+	Update()
+end)
+Events.LoadScreenClose.Add(function()
+	g_AIProcessing=false
+	Update()
+end)
+Events.SerialEventUnitInfoDirty.Add(Update)
+Events.UnitSelectionChanged.Add(Update)
+Events.LoadScreenClose.Add(Update)
+Events.ActivePlayerTurnStart.Add(Update)
+LuaEvents.HanMerit_Refresh.Add(Update)
+Update()
+
+print("[Han] MeritPlaque loaded")

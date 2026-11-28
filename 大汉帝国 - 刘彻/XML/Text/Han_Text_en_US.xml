@@ -1337,6 +1337,45 @@
 		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY4">
 			<Text>{1_Name}　[ICON_CITIZEN] Pop {2_Num}　[ICON_INFLUENCE] Dependencies {3_Num} (shared {4_Num})　[ICON_PUPPET] Clients {5_Num}</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_DESC">
+			<Text>Protectorate City Defense</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_PEDIA">
+			<Text>The Protectorate keeps garrisons in its client cities, watching the beacons and strengthening their walls.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_HELP">
+			<Text>Allied City-States and client cities under the Protectorate gain city defense (+25 per level, rising with era and garrison).</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_GUARD">
+			<Text>[ICON_STRENGTH] Defense +{1_Num} per city (garrison +{2_Num})</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD">
+			<Text>[ICON_MOVES] {1_Num} tiles　[ICON_STRENGTH] Def {2_Num}　[ICON_RES_TROOPS] Units {3_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_MARK_GUARD">
+			<Text>[ICON_STRENGTH] City Defense +{1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD_ONLY">
+			<Text>[ICON_MOVES] {1_Num} tiles　[ICON_STRENGTH] Def {2_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_PROTECTED_BY">
+			<Text>Administered by {1_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_PROTECTED_BY">
+			<Text>Protectorate: {1_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_PROTECTED_SLICE">
+			<Text>{1_Str} Protectorate: {2_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_PROTECTED_SLICE">
+			<Text>{1_Str}: administered by {2_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_MARK_GUARD_SPLIT">
+			<Text>[ICON_STRENGTH] City Defense +{1_Num} (Protectorate +{2_Num} · Garrison +{3_Num})</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_GUARD_FULL">
+			<Text>[ICON_STRENGTH] Def {1_Num}　[ICON_RES_TROOPS] Units {2_Num}</Text>
+		</Row>
 </Language_en_US>
 
 </GameData>

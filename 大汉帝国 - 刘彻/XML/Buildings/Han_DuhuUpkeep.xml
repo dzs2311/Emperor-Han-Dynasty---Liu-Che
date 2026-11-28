@@ -1,11 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 都护府维护费：隐藏建筑，Cost=-1 不可建、Maintenance=1；由 Lua 按应付金额挂数量 -->
+<!-- 都护府相关隐藏建筑（不再单独建文件，统一放这里）
+     ① BUILDING_HAN_DUHU_UPKEEP：维护费，Cost=-1 不可建、GoldMaintenance=1；由 Lua 按应付金额挂数量
+     ② BUILDING_HAN_DUHU_GUARD：都护城防载体，Cost=-1；Defense=2500 → 游戏内 +25/份（引擎内部 1/100）
+        · 挂在受护的同盟城邦城 / 属国（傀儡）城上，份数由 Lua 计算（领护家数 + 时代 + 驻军）
+        · 已启用：Han Script.lua 与 HanDuhuPanel.lua 的 g_bDuhuGuardEnabled 必须为 true
+-->
 <GameData>
 	<BuildingClasses>
 		<Row>
 			<Type>BUILDINGCLASS_HAN_DUHU_UPKEEP</Type>
 			<DefaultBuilding>BUILDING_HAN_DUHU_UPKEEP</DefaultBuilding>
 			<Description>TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_DESC</Description>
+		</Row>
+		<Row>
+			<Type>BUILDINGCLASS_HAN_DUHU_GUARD</Type>
+			<DefaultBuilding>BUILDING_HAN_DUHU_GUARD</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_HAN_DUHU_GUARD_DESC</Description>
 		</Row>
 	</BuildingClasses>
 	<Buildings>
@@ -20,6 +30,25 @@
 			<ArtDefineTag>ART_DEF_BUILDING_CARAVANSARY</ArtDefineTag>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>0</ConquestProb>
+			<IconAtlas>SP_HAN_ATLAS</IconAtlas>
+			<PortraitIndex>17</PortraitIndex>
+		</Row>
+		<Row>
+			<Type>BUILDING_HAN_DUHU_GUARD</Type>
+			<BuildingClass>BUILDINGCLASS_HAN_DUHU_GUARD</BuildingClass>
+			<Cost>-1</Cost>
+			<FaithCost>-1</FaithCost>
+			<GoldMaintenance>0</GoldMaintenance>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<Defense>2500</Defense>
+			<MinAreaSize>-1</MinAreaSize>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<ConquestProb>100</ConquestProb>
+			<Description>TXT_KEY_BUILDING_HAN_DUHU_GUARD_DESC</Description>
+			<Civilopedia>TXT_KEY_BUILDING_HAN_DUHU_GUARD_PEDIA</Civilopedia>
+			<Help>TXT_KEY_BUILDING_HAN_DUHU_GUARD_HELP</Help>
+			<ArtDefineTag>ART_DEF_BUILDING_WALLS</ArtDefineTag>
 			<IconAtlas>SP_HAN_ATLAS</IconAtlas>
 			<PortraitIndex>17</PortraitIndex>
 		</Row>

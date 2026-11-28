@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 汉爵位 · 详细界面（军功爵 / 武功爵 同壳） -->
+<Context ColorSet="Beige_Black" Font="TwCenMT18" FontStyle="Shadow">
+	<Box ID="BGBlock" Style="BGBlock_ClearTopBar" Hidden="True"/>
+	<Grid ID="Screen" Size="1000,740" Anchor="C,C" Style="Grid9DetailFive140" Hidden="True" ConsumeMouse="1">
+		<Box Style="MenuLeftSideTreatment"/>
+		<Box Style="MenuRightSideTreatment"/>
+		<Box Style="MenuTopTreatment"/>
+		<Box Style="MenuBottomTreatment"/>
+		<Label Style="MenuTitleCaption" Offset="0,10" String="TXT_KEY_HAN_MERIT_SCREEN_TITLE"/>
+		<Box ID="TabPanel" Anchor="L,T" Offset="18,43" Size="970,30" Color="0,0,0,128" ConsumeMouse="0"/>
+		<Button ID="TabMil" Anchor="L,T" Offset="18,46" Size="300,24" Font="TwCenMT18" ColorSet="Beige_Black" String="TXT_KEY_HAN_MERIT_TAB_MIL" ConsumeMouse="1"/>
+		<Button ID="TabWu" Anchor="L,T" Offset="318,46" Size="300,24" Font="TwCenMT18" ColorSet="Beige_Black" String="TXT_KEY_HAN_MERIT_TAB_WU" ConsumeMouse="1"/>
+		<Grid ID="TabMilHi" Anchor="L,T" Offset="18,45" Size="300,26" Style="Grid9FrameTurns" Hidden="True" ConsumeMouse="0"/>
+		<Grid ID="TabWuHi" Anchor="L,T" Offset="318,45" Size="300,26" Style="Grid9FrameTurns" Hidden="True" ConsumeMouse="0"/>
+		<Image Anchor="L,T" Offset="18,73" Size="970,5" Texture="HorizontalTrim.dds" ConsumeMouse="0"/>
+		<Box ID="ScreenFill" Anchor="L,T" Offset="18,78" Size="964,610" Color="0,0,0,245" ConsumeMouse="0"/>
+
+		<!-- 英雄头 -->
+		<Image ID="HeroPortrait" Anchor="L,T" Offset="30,84" Size="128,128"/>
+		<Label ID="HeroName" Anchor="L,T" Offset="176,84" Font="TwCenMT22" ColorSet="Beige_Black"/>
+		<Label ID="HeroElite" Anchor="L,T" Offset="176,110" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Hidden="True"/>
+		<Label ID="HeroSub" Anchor="L,T" Offset="176,120" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="RouteTitle" Anchor="L,T" Offset="176,152" Font="TwCenMT16" ColorSet="Beige_Black"/>
+		<Label ID="RouteProgress" Anchor="L,T" Offset="176,176" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Box ID="RouteBarBg" Anchor="L,T" Offset="176,198" Size="300,6" Color="24,32,26,255"/>
+		<Box ID="RouteBarFill" Anchor="L,T" Offset="176,198" Size="150,6" Color="222,180,92,255"/>
+		<Label ID="HeroRes" Anchor="R,T" Offset="40,84" Size="270,60" WrapWidth="270" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+
+		<!-- 侯位带 -->
+		<Grid ID="HouBar" Anchor="L,T" Offset="20,218" Size="960,56" ConsumeMouse="1">
+			<Box Anchor="C,C" Size="960,56" Color="18,30,24,235" ConsumeMouse="0"/>
+			<Box Anchor="C,T" Size="960,1" Color="198,162,92,200" ConsumeMouse="0"/>
+			<Box Anchor="C,B" Size="960,1" Color="198,162,92,200" ConsumeMouse="0"/>
+			<Image ID="HouIcon" Anchor="L,T" Offset="10,12" Size="32,32"/>
+			<Label ID="HouTitle" Anchor="L,T" Offset="52,6" Font="TwCenMT14" ColorSet="Beige_Black" String="TXT_KEY_HAN_MERIT_HOU_TITLE"/>
+			<Label ID="HouRule" Anchor="L,T" Offset="52,28" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_MERIT_HOU_RULE"/>
+			<Image ID="HouDia1" Anchor="L,T" Offset="499,20" Size="16,16" Texture="Han_MeritSlot.dds" TextureOffset="0,0"/>
+			<Image ID="HouDia2" Anchor="L,T" Offset="519,20" Size="16,16" Texture="Han_MeritSlot.dds" TextureOffset="0,0"/>
+			<Image ID="HouDia3" Anchor="L,T" Offset="539,20" Size="16,16" Texture="Han_MeritSlot.dds" TextureOffset="0,0"/>
+			<Image ID="HouDia4" Anchor="L,T" Offset="559,20" Size="16,16" Texture="Han_MeritSlot.dds" TextureOffset="0,0"/>
+			<Image ID="HouDia5" Anchor="L,T" Offset="579,20" Size="16,16" Texture="Han_MeritSlot.dds" TextureOffset="0,0"/>
+			<Image ID="HouDia6" Anchor="L,T" Offset="599,20" Size="16,16" Texture="Han_MeritSlot.dds" TextureOffset="0,0"/>
+			<Image ID="HouDia7" Anchor="L,T" Offset="619,20" Size="16,16" Texture="Han_MeritSlot.dds" TextureOffset="0,0"/>
+			<Label ID="HouCount" Anchor="L,T" Offset="400,16" Font="TwCenMT14" ColorSet="Beige_Black"/>
+			<Label ID="HouState" Anchor="L,T" Offset="650,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="HouGong" Anchor="L,T" Offset="720,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_MERIT_HOU_GONG"/>
+			<GridButton ID="HouBtn" Anchor="R,T" Offset="20,14" Size="120,28" Style="BaseButton" ConsumeMouse="1">
+				<Label ID="HouBtnLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black" String="TXT_KEY_HAN_MERIT_HOU_ENFEOFF"/>
+			</GridButton>
+		</Grid>
+
+		<!-- 路线底板 -->
+		<Grid ID="RoutePanel" Anchor="L,T" Offset="20,276" Size="960,300" ConsumeMouse="0">
+			<Box Anchor="C,C" Size="960,300" Color="8,14,10,120" ConsumeMouse="0"/>
+			<Box Anchor="L,T" Offset="74,64" Size="725,2" Color="120,100,55,200" ConsumeMouse="0"/>
+			<Box Anchor="L,T" Offset="799,64" Size="2,162" Color="120,100,55,200" ConsumeMouse="0"/>
+			<Box Anchor="L,T" Offset="74,226" Size="725,2" Color="120,100,55,200" ConsumeMouse="0"/>
+			<Box Anchor="L,T" Offset="74,226" Size="2,2" Color="120,100,55,200" ConsumeMouse="0"/>
+		</Grid>
+
+		<!-- 详情底板 -->
+		<Grid ID="DetailPanel" Anchor="L,T" Offset="20,588" Size="960,100" ConsumeMouse="1">
+			<Box Anchor="C,C" Size="960,100" Color="8,14,10,120" ConsumeMouse="0"/>
+			<Image ID="DetailIcon" Anchor="L,T" Offset="14,20" Size="64,64"/>
+			<Label ID="DetailName" Anchor="L,T" Offset="90,12" Font="TwCenMT18" ColorSet="Beige_Black"/>
+			<Label ID="DetailLv" Anchor="L,T" Offset="90,38" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="DetailReq" Anchor="L,T" Offset="90,58" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="DetailDesc" Anchor="L,T" Offset="300,16" Size="440,70" WrapWidth="440" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+			<Grid ID="DetailEff1" Anchor="L,T" Offset="300,14" Size="140,32" Style="Grid9FrameTurns" ConsumeMouse="0">
+				<Image ID="EffIcon1" Anchor="L,T" Offset="2,0" Size="32,32"/>
+				<Label ID="EffText1" Anchor="L,T" Offset="38,8" Size="96,18" WrapWidth="96" Font="TwCenMT14" ColorSet="Beige_Black"/>
+			</Grid>
+			<Grid ID="DetailEff2" Anchor="L,T" Offset="450,14" Size="140,32" Style="Grid9FrameTurns" ConsumeMouse="0">
+				<Image ID="EffIcon2" Anchor="L,T" Offset="2,0" Size="32,32"/>
+				<Label ID="EffText2" Anchor="L,T" Offset="38,8" Size="96,18" WrapWidth="96" Font="TwCenMT14" ColorSet="Beige_Black"/>
+			</Grid>
+			<Grid ID="DetailEff3" Anchor="L,T" Offset="600,14" Size="140,32" Style="Grid9FrameTurns" ConsumeMouse="0">
+				<Image ID="EffIcon3" Anchor="L,T" Offset="2,0" Size="32,32"/>
+				<Label ID="EffText3" Anchor="L,T" Offset="38,8" Size="96,18" WrapWidth="96" Font="TwCenMT14" ColorSet="Beige_Black"/>
+			</Grid>
+			<Grid ID="DetailEff4" Anchor="L,T" Offset="300,52" Size="140,32" Style="Grid9FrameTurns" ConsumeMouse="0">
+				<Image ID="EffIcon4" Anchor="L,T" Offset="2,0" Size="32,32"/>
+				<Label ID="EffText4" Anchor="L,T" Offset="38,8" Size="96,18" WrapWidth="96" Font="TwCenMT14" ColorSet="Beige_Black"/>
+			</Grid>
+			<Grid ID="DetailEff5" Anchor="L,T" Offset="450,52" Size="140,32" Style="Grid9FrameTurns" ConsumeMouse="0">
+				<Image ID="EffIcon5" Anchor="L,T" Offset="2,0" Size="32,32"/>
+				<Label ID="EffText5" Anchor="L,T" Offset="38,8" Size="96,18" WrapWidth="96" Font="TwCenMT14" ColorSet="Beige_Black"/>
+			</Grid>
+			<Grid ID="DetailEff6" Anchor="L,T" Offset="600,52" Size="140,32" Style="Grid9FrameTurns" ConsumeMouse="0">
+				<Image ID="EffIcon6" Anchor="L,T" Offset="2,0" Size="32,32"/>
+				<Label ID="EffText6" Anchor="L,T" Offset="38,8" Size="96,18" WrapWidth="96" Font="TwCenMT14" ColorSet="Beige_Black"/>
+			</Grid>
+			<GridButton ID="DetailAction" Anchor="R,T" Offset="20,36" Size="160,32" Style="BaseButton" ConsumeMouse="1" Hidden="True">
+				<Label ID="DetailActionLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"/>
+			</GridButton>
+			<Label ID="DetailNote" Anchor="R,T" Offset="40,74" Size="330,24" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		</Grid>
+
+		<!-- 11 节点（X 坐标固定，MIL/WU 共用） -->
+		<Button Texture="Han_Blank.dds" ID="NodeButton1" Anchor="L,T" Offset="36,308" Size="76,76" ConsumeMouse="1" Hidden="True">
+			<Grid ID="NodeCur1" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeNext1" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeSel1" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Image ID="NodeIcon1" Anchor="C,C" Size="64,64"/>
+		</Button>
+		<Button Texture="Han_Blank.dds" ID="NodeButton2" Anchor="L,T" Offset="181,308" Size="76,76" ConsumeMouse="1" Hidden="True">
+			<Grid ID="NodeCur2" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeNext2" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeSel2" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Image ID="NodeIcon2" Anchor="C,C" Size="64,64"/>
+		</Button>
+		<Button Texture="Han_Blank.dds" ID="NodeButton3" Anchor="L,T" Offset="326,308" Size="76,76" ConsumeMouse="1" Hidden="True">
+			<Grid ID="NodeCur3" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeNext3" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeSel3" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Image ID="NodeIcon3" Anchor="C,C" Size="64,64"/>
+		</Button>
+		<Button Texture="Han_Blank.dds" ID="NodeButton4" Anchor="L,T" Offset="471,308" Size="76,76" ConsumeMouse="1" Hidden="True">
+			<Grid ID="NodeCur4" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeNext4" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeSel4" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Image ID="NodeIcon4" Anchor="C,C" Size="64,64"/>
+		</Button>
+		<Button Texture="Han_Blank.dds" ID="NodeButton5" Anchor="L,T" Offset="616,308" Size="76,76" ConsumeMouse="1" Hidden="True">
+			<Grid ID="NodeCur5" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeNext5" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeSel5" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Image ID="NodeIcon5" Anchor="C,C" Size="64,64"/>
+		</Button>
+		<Button Texture="Han_Blank.dds" ID="NodeButton6" Anchor="L,T" Offset="761,308" Size="76,76" ConsumeMouse="1" Hidden="True">
+			<Grid ID="NodeCur6" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeNext6" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeSel6" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Image ID="NodeIcon6" Anchor="C,C" Size="64,64"/>
+		</Button>
+		<Button Texture="Han_Blank.dds" ID="NodeButton7" Anchor="L,T" Offset="616,470" Size="76,76" ConsumeMouse="1" Hidden="True">
+			<Grid ID="NodeCur7" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeNext7" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeSel7" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Image ID="NodeIcon7" Anchor="C,C" Size="64,64"/>
+		</Button>
+		<Button Texture="Han_Blank.dds" ID="NodeButton8" Anchor="L,T" Offset="471,470" Size="76,76" ConsumeMouse="1" Hidden="True">
+			<Grid ID="NodeCur8" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeNext8" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeSel8" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Image ID="NodeIcon8" Anchor="C,C" Size="64,64"/>
+		</Button>
+		<Button Texture="Han_Blank.dds" ID="NodeButton9" Anchor="L,T" Offset="326,470" Size="76,76" ConsumeMouse="1" Hidden="True">
+			<Grid ID="NodeCur9" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeNext9" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeSel9" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Image ID="NodeIcon9" Anchor="C,C" Size="64,64"/>
+		</Button>
+		<Button Texture="Han_Blank.dds" ID="NodeButton10" Anchor="L,T" Offset="181,470" Size="76,76" ConsumeMouse="1" Hidden="True">
+			<Grid ID="NodeCur10" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeNext10" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeSel10" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Image ID="NodeIcon10" Anchor="C,C" Size="64,64"/>
+		</Button>
+		<Button Texture="Han_Blank.dds" ID="NodeButton11" Anchor="L,T" Offset="36,470" Size="76,76" ConsumeMouse="1" Hidden="True">
+			<Grid ID="NodeCur11" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeNext11" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Grid ID="NodeSel11" Anchor="C,C" Size="76,76" Style="Grid9FrameTurns" ConsumeMouse="0" Hidden="True"/>
+			<Image ID="NodeIcon11" Anchor="C,C" Size="64,64"/>
+		</Button>
+
+		<!-- 节点文字 -->
+		<Label ID="NodeName1" Anchor="C,T" Offset="-186,384" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Label ID="NodePts1" Anchor="C,T" Offset="-186,404" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeState1" Anchor="C,T" Offset="-186,422" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeName2" Anchor="C,T" Offset="-41,384" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Label ID="NodePts2" Anchor="C,T" Offset="-41,404" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeState2" Anchor="C,T" Offset="-41,422" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeName3" Anchor="C,T" Offset="104,384" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Label ID="NodePts3" Anchor="C,T" Offset="104,404" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeState3" Anchor="C,T" Offset="104,422" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeName4" Anchor="C,T" Offset="249,384" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Label ID="NodePts4" Anchor="C,T" Offset="249,404" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeState4" Anchor="C,T" Offset="249,422" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeName5" Anchor="C,T" Offset="394,384" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Label ID="NodePts5" Anchor="C,T" Offset="394,404" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeState5" Anchor="C,T" Offset="394,422" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeName6" Anchor="C,T" Offset="539,384" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Label ID="NodePts6" Anchor="C,T" Offset="539,404" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeState6" Anchor="C,T" Offset="539,422" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeName7" Anchor="C,T" Offset="394,546" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Label ID="NodePts7" Anchor="C,T" Offset="394,566" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeState7" Anchor="C,T" Offset="394,584" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeName8" Anchor="C,T" Offset="249,546" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Label ID="NodePts8" Anchor="C,T" Offset="249,566" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeState8" Anchor="C,T" Offset="249,584" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeName9" Anchor="C,T" Offset="104,546" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Label ID="NodePts9" Anchor="C,T" Offset="104,566" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeState9" Anchor="C,T" Offset="104,584" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeName10" Anchor="C,T" Offset="-41,546" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Label ID="NodePts10" Anchor="C,T" Offset="-41,566" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeState10" Anchor="C,T" Offset="-41,584" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeName11" Anchor="C,T" Offset="-186,546" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Label ID="NodePts11" Anchor="C,T" Offset="-186,566" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="NodeState11" Anchor="C,T" Offset="-186,584" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+
+		<!-- 底部 -->
+		<GridButton ID="Simple" Anchor="L,B" Offset="40,-50" Size="48,40" Style="BaseButton" ConsumeMouse="1">
+			<Image Anchor="C,C" Offset="0,0" Size="32,32" Texture="Han_MeritNav.dds" TextureOffset="32,0"/>
+		</GridButton>
+		<GridButton ID="Close" Anchor="C,B" Offset="0,-84" Size="200,40" Style="BaseButton" ConsumeMouse="1">
+			<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_MERIT_CLOSE" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		</GridButton>
+	</Grid>
+</Context>

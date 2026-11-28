@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_en_US>
+		<Row Tag="TXT_KEY_HAN_MERIT_BUY">
+			<Text>购 爵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_BUY_OK">
+			<Text>购爵：%s（%d 金）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_CARD_CUM">
+			<Text>（军功爵 1–%d 级效果累加）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_CARD_EFFECT">
+			<Text>当前效果</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_CLOSE">
+			<Text>关 闭</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_COL_ACT">
+			<Text>操作</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_COL_MIL">
+			<Text>军功爵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_COL_PROG">
+			<Text>战功进度</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_COL_STATE">
+			<Text>状态</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_COL_UNIT">
+			<Text>单位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_COL_WU">
+			<Text>武功爵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_BUY">
+			<Text>购买武功爵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_BUY_BODY">
+			<Text>将以 %d 金购买「%s」。
+购爵后停止累积战功，直到千夫折算或弃爵。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_CONV">
+			<Text>千夫折算</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_CONV_BODY">
+			<Text>千夫（武功爵 7 级）折算为军功爵大夫（5 级），仅一次。
+折算后军功爵恢复累积，武功爵保留。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_CONVERT">
+			<Text>折 算</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_CONV_OK">
+			<Text>已折算：千夫 → 大夫（5 级），战功恢复</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_ELITE_START">
+			<Text>精英单位出生：%s（军功爵 9 级）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_FOOT">
+			<Text>购爵即停止累积战功；千夫（7 级）可折算一次为军功爵大夫（5 级）。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_FOOT2">
+			<Text>军卫（11 级）另占 1 个名额；名额自建元起每纪年 +1。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_GOLD_NOT_ENOUGH">
+			<Text>金币不足。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_MAX">
+			<Text>已至顶阶</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_MIL">
+			<Text>军功爵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_NEXT">
+			<Text>下一阶</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_NO">
+			<Text>取消</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_NO_RANK">
+			<Text>无爵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_PROMOTE">
+			<Text>晋爵：%s（军功爵 %d 级）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_EFFECT">
+			<Text>效果</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_GOLD">
+			<Text>金币</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_LV">
+			<Text>级</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_NAME">
+			<Text>爵名</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_PRICE">
+			<Text>金币</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_STATE">
+			<Text>状态</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_TITLE">
+			<Text>武功爵 · 购爵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_WEI">
+			<Text>军卫名额</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SOURCE">
+			<Text>战功来源：击杀 %d · 攻城 %d 座（+%d）＝ %d</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_STATE_BOUGHT">
+			<Text>已购</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_STATE_BUY">
+			<Text>购爵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_STATE_CONVERT">
+			<Text>可折算</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_STATE_ENFEOFF">
+			<Text>可册封</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_STATE_ERA">
+			<Text>编年未达</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_STATE_FROZEN">
+			<Text>战功冻结</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_STATE_NEED_PREV">
+			<Text>需先购前级</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_STATE_WEI">
+			<Text>名额已满</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_TAB_ALL">
+			<Text>全部</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_TAB_HOU">
+			<Text>可封侯</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_TAB_MIL">
+			<Text>军功爵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_TAB_WU">
+			<Text>武功爵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_TITLE_OVERVIEW">
+			<Text>爵位总览</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_UNBOUGHT">
+			<Text>未购</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_WARN_CONVERTED">
+			<Text>已折算：千夫 → 大夫，战功恢复累积</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_WARN_FREEZE">
+			<Text>购爵后停止累积战功；千夫可折算一次</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_WARN_FROZEN">
+			<Text>战功冻结中；千夫可折算一次</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_WU">
+			<Text>武功爵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_YES">
+			<Text>确定</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_1">
+			<Text>公士</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_10">
+			<Text>大上造</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_10_HELP">
+			<Text>生命 +80；维护 −2；击杀回血 30</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11">
+			<Text>大庶长</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11_HELP">
+			<Text>移动 +3；免伤 15%；攻击 +12%；溅射 45</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12">
+			<Text>列侯</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12_HELP">
+			<Text>封地：建立侯国</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_1_HELP">
+			<Text>无视地形伤害；视野 +1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_2">
+			<Text>上造</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_2_HELP">
+			<Text>无视森林丛林伤害；移动 +1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_3">
+			<Text>簪袅</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_3_HELP">
+			<Text>可穿越山地；防御 +12%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_4">
+			<Text>不更</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_4_HELP">
+			<Text>防御 +18%；生命上限 +20</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_5">
+			<Text>大夫</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_5_HELP">
+			<Text>攻击 +15%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_6">
+			<Text>官大夫</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_6_HELP">
+			<Text>攻击 +10%；满血 +15%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_7">
+			<Text>公乘</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_7_HELP">
+			<Text>半血以下 +20%；击杀回血 10</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_8">
+			<Text>五大夫</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_8_HELP">
+			<Text>溅射 25；攻击 +5%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9">
+			<Text>右庶长</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9_HELP">
+			<Text>移动 +2；攻击 +8%；溅射 30</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_1">
+			<Text>造士</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_10">
+			<Text>政戾庶长</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_10_HELP">
+			<Text>无视伤害 15%；生命 +60</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11">
+			<Text>军卫</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11_HELP">
+			<Text>防御 +25%；免伤 20%；攻击 +10%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_1_HELP">
+			<Text>维护费 −1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_2">
+			<Text>闲舆卫</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_2_HELP">
+			<Text>移动 +1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_3">
+			<Text>良士</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_3_HELP">
+			<Text>视野 +1；防御 +5%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_4">
+			<Text>元戎士</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_4_HELP">
+			<Text>生命上限 +20</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_5">
+			<Text>官首</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_5_HELP">
+			<Text>防御 +10%；驻守再 +10%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_6">
+			<Text>秉铎</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_6_HELP">
+			<Text>击杀回血 10</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_7">
+			<Text>千夫</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_7_HELP">
+			<Text>生命 +40；无视伤害 10%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_8">
+			<Text>乐卿</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_8_HELP">
+			<Text>维护费 −2；移动 +1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_9">
+			<Text>执戎</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_9_HELP">
+			<Text>防御 +15%；击杀回血 20</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_HOU_TITLE"><Text>列侯 · 侯位</Text></Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_HOU_RULE"><Text>任一轨 11 级 + 空余侯位</Text></Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_HOU_COUNT"><Text>侯位</Text></Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_HOU_GONG"><Text>Enfeoff Cost</Text></Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_HOU_ENFEOFF"><Text>册封</Text></Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_DETAIL"><Text>详细界面</Text></Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SIMPLE"><Text>简洁卡片</Text></Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_EXPAND"><Text>展开</Text></Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_COLLAPSE"><Text>收起</Text></Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SCREEN_TITLE">
+		<Text>Han Noble Titles</Text>
+	</Row>
+</Language_en_US>
+</GameData>

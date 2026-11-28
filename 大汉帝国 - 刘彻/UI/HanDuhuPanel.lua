@@ -160,7 +160,7 @@ local function LocalDuhuClaims(iPlayer)
 
 	local tMine = {}
 	for pCity in player:Cities() do
-		if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) then
+		if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) and not pCity:IsPuppet() then
 			tMine[#tMine + 1] = {
 				id = pCity:GetID(), x = pCity:GetX(), y = pCity:GetY(),
 				range = LocalDuhuRange(iPlayer, pCity:GetID()),
@@ -219,6 +219,14 @@ end
 --==========================================================================================================================
 -- 属国（内属傀儡）：面板侧归属与收益（与引擎同一套规则）
 --==========================================================================================================================
+-- 傀儡城可被几家都护府领护：1-4 人口 1 家，5-9 人口 2 家，10+ 人口 3 家（与城邦同规则）
+local function LocalPuppetCap(iPop)
+	local iCap = 1 + math.floor((iPop - 1) / 5)
+	if iCap > 3 then iCap = 3 end
+	if iCap < 1 then iCap = 1 end
+	return iCap
+end
+
 function LocalDuhuPuppetClaims(iPlayer)
 	local out = {}
 	local player = Players[iPlayer]
@@ -226,7 +234,7 @@ function LocalDuhuPuppetClaims(iPlayer)
 
 	local tDuhu = {}
 	for pCity in player:Cities() do
-		if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) then
+		if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) and not pCity:IsPuppet() then
 			tDuhu[#tDuhu + 1] = { id = pCity:GetID(), x = pCity:GetX(), y = pCity:GetY(),
 			                       range = LocalDuhuRange(iPlayer, pCity:GetID()) }
 		end
@@ -236,24 +244,93 @@ function LocalDuhuPuppetClaims(iPlayer)
 	local tUsed = {}
 	for pCity in player:Cities() do
 		if pCity:IsPuppet() and not pCity:IsCapital() then
-			local iBest, iBestId = 999, -1
+			local iPop = pCity:GetPopulation()
+			local tCand = {}
 			for k = 1, #tDuhu do
 				local d = Map.PlotDistance(tDuhu[k].x, tDuhu[k].y, pCity:GetX(), pCity:GetY())
-				if d <= tDuhu[k].range and d < iBest then iBest, iBestId = d, tDuhu[k].id end
+				if d <= tDuhu[k].range then
+					tCand[#tCand + 1] = { city = tDuhu[k], dist = d }
+				end
 			end
-			if iBestId >= 0 then
-				tUsed[iBestId] = tUsed[iBestId] or 0
-				if tUsed[iBestId] < 5 then
-					tUsed[iBestId] = tUsed[iBestId] + 1
-					out[iBestId] = out[iBestId] or {}
-					local t = out[iBestId]
-					t[#t + 1] = { city = pCity:GetID(), pop = pCity:GetPopulation(), dist = iBest }
+			table.sort(tCand, function(a, b)
+				if a.dist ~= b.dist then return a.dist < b.dist end
+				return a.city.id < b.city.id
+			end)
+			-- 每家都护府算一道（与城邦同一套规则）；只有一家时不加前缀
+			local iCap = LocalPuppetCap(iPop)
+			local n = #tCand
+			if n > iCap then n = iCap end
+			local tPick = {}
+			for k = 1, n do tPick[k] = tCand[k] end
+			local tNames = LocalDuhuSliceNames(tPick, n)
+			for k = 1, n do
+				local iId = tPick[k].city.id
+				tUsed[iId] = tUsed[iId] or 0
+				if tUsed[iId] < 5 then
+					tUsed[iId] = tUsed[iId] + 1
+					out[iId] = out[iId] or {}
+					local t = out[iId]
+					t[#t + 1] = { city = pCity:GetID(), pop = iPop, dist = tPick[k].dist,
+					              slice = tNames[k], sliceCount = n }
 				end
 			end
 		end
 	end
 	return out
 end
+
+-- 城防开关：与 Han Script.lua 保持一致（建筑暂停时置 false，面板不显示城防）
+local g_bDuhuGuardEnabled = true
+
+-- 都护护城：每家 +25 基础；时代与驻军按“一座城”算一次
+--   －－ 城防 = 25×(领护家数 + 时代) + 驻军 25×(1 + 时代)
+-- 返回：总城防, 都护府部分, 驻军部分
+local function LocalGuardClaimCount(iPlayer, iMinor, iCityID)
+	local n = 0
+	if iMinor ~= nil then
+		local ok, cl = pcall(LocalDuhuClaims, iPlayer)
+		if ok and cl and cl.byMinor and cl.byMinor[iMinor] then
+			n = cl.byMinor[iMinor].n or 1
+		end
+	elseif iCityID ~= nil then
+		local ok, tp = pcall(LocalDuhuPuppetClaims, iPlayer)
+		if ok and tp then
+			for _d, t in pairs(tp) do
+				for k = 1, #t do
+					if t[k].city == iCityID then n = n + 1 end
+				end
+			end
+		end
+	end
+	if n < 1 then n = 1 end
+	return n
+end
+
+local function LocalDuhuGuardParts(iPlayer, iX, iY, iMinor, iCityID)
+	local player = Players[iPlayer]
+	if player == nil then return 25, 25, 0 end
+	local iEra = 0
+	local okE, e = pcall(function() return player:GetCurrentEra() end)
+	if okE and e then iEra = e end
+	local iN = LocalGuardClaimCount(iPlayer, iMinor, iCityID)
+	local iBase = 25 * (iN + iEra)
+	local iExtra = 0
+	if iX ~= nil and iY ~= nil then
+		for pUnit in player:Units() do
+			if Map.PlotDistance(iX, iY, pUnit:GetX(), pUnit:GetY()) <= 1 then
+				iExtra = 25 * (1 + iEra)
+				break
+			end
+		end
+	end
+	return iBase + iExtra, iBase, iExtra
+end
+
+local function LocalDuhuGuardValue(iPlayer, iX, iY, iMinor, iCityID)
+	local iTotal = LocalDuhuGuardParts(iPlayer, iX, iY, iMinor, iCityID)
+	return iTotal
+end
+
 
 function LocalDuhuPuppetYields(iPlayer, iCityID)
 	local iEra = Players[iPlayer]:GetCurrentEra()
@@ -309,6 +386,8 @@ local function getNearbyCityStates(pCity)
 							or ((pMinor:GetMinorCivFriendshipWithMajor(iPlayer) < 0) and "hostile" or "neutral")),
 						pop = pCap:GetPopulation(),
 						units = pMinor:GetNumMilitaryUnits(),
+						-- 护城数值（仅同盟且受护时显示）
+						guard = g_bDuhuGuardEnabled and LocalDuhuGuardValue(iPlayer, pCap:GetX(), pCap:GetY(), i) or nil,
 						-- 城邦图标：用 CivInfo 的 AlphaIconAtlas（与 CityBannerManager 一致）
 						minor = i,
 						civ = GameInfo.Civilizations[pMinor:GetCivilizationType()],
@@ -423,21 +502,26 @@ local function UpdateClaimHighlight(iCityID)
 	local ok, claims = pcall(LocalDuhuClaims, iPlayer)
 	if not ok or not claims or not claims.byCity then return end
 	local tMine = claims.byCity[iCityID] or {}
-	-- puppet ring：属国城也套金环
+	-- puppet ring：属国城也套金环（分治时同城只画一圈）
 	if type(LocalDuhuPuppetClaims) == "function" then
 		local okP, tPupAll = pcall(LocalDuhuPuppetClaims, iPlayer)
 		if okP and tPupAll then
+			local tSeen = {}
 			for _cid, tPups in pairs(tPupAll) do
 				for k = 1, #tPups do
-					local pPup = player:GetCityByID(tPups[k].city)
-					if pPup ~= nil then
-						local pPupPlot = Map.GetPlot(pPup:GetX(), pPup:GetY())
-						if pPupPlot ~= nil and pPupPlot:IsVisible(iTeam) and g_RingIM then
-							local m = g_RingIM:GetInstance()
-							m.Anchor:SetWorldPosition(VecAdd(
-								HexToWorld(ToHexFromGrid(Vector2(pPup:GetX(), pPup:GetY()))),
-								{ x = 0, y = 0, z = 1 }))
-							if m.Ring then g_RingList[#g_RingList + 1] = m.Ring end
+					local iCid = tPups[k].city
+					if not tSeen[iCid] then
+						tSeen[iCid] = true
+						local pPup = player:GetCityByID(iCid)
+						if pPup ~= nil then
+							local pPupPlot = Map.GetPlot(pPup:GetX(), pPup:GetY())
+							if pPupPlot ~= nil and pPupPlot:IsVisible(iTeam) and g_RingIM then
+								local m = g_RingIM:GetInstance()
+								m.Anchor:SetWorldPosition(VecAdd(
+									HexToWorld(ToHexFromGrid(Vector2(pPup:GetX(), pPup:GetY()))),
+									{ x = 0, y = 0, z = 1 }))
+								if m.Ring then g_RingList[#g_RingList + 1] = m.Ring end
+							end
 						end
 					end
 				end
@@ -523,6 +607,14 @@ local function addRow(cs, bPlain, cl, sAdmin)
 		if t.Dist then
 			t.Dist:SetText(cs.dist and Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_DIST", cs.dist) or "")
 		end
+		if t.Guard then
+			if cs.rel == "ally" and cs.guard then
+				t.Guard:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_GUARD_FULL",
+					cs.guard, cs.units or 0))
+			else
+				t.Guard:SetText("")
+			end
+		end
 		if t.Pop then
 			t.Pop:SetText(cs.pop and Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_POP", cs.pop) or "")
 		end
@@ -545,6 +637,14 @@ local function addRow(cs, bPlain, cl, sAdmin)
 	else
 		if t.Dist then
 			t.Dist:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_DIST", cs.dist or 0))
+		end
+		if t.Guard then
+			if cs.rel == "ally" and cs.guard then
+				t.Guard:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_GUARD_FULL",
+					cs.guard, cs.units or 0))
+			else
+				t.Guard:SetText("")
+			end
 		end
 		if t.Pop then
 			t.Pop:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_POP", cs.pop or 0))
@@ -650,8 +750,14 @@ local function rebuild()
 			if pSubj ~= nil then
 				local r = g_SubjIM:GetInstance()
 				if r.Icon and r.Icon.SetTexture then r.Icon:SetTexture("Han_DuhuSubjIcon.dds") end
-				r.Name:SetText(Locale.ConvertTextKey(pSubj:GetName()))
-				r.Dist:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_DIST", tPup[k].dist))
+				local sSubjName = Locale.ConvertTextKey(pSubj:GetName())
+				if tPup[k].slice and (tPup[k].sliceCount or 1) > 1 then
+					sSubjName = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SLICE_FMT",
+						Locale.ConvertTextKey(tPup[k].slice), sSubjName)
+				end
+				r.Name:SetText(sSubjName)
+				r.Dist:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_DIST_GUARD_ONLY",
+					tPup[k].dist, LocalDuhuGuardValue(iPlayer, pSubj:GetX(), pSubj:GetY(), nil, pSubj:GetID())))
 				r.Pop:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_ROW_POP", tPup[k].pop))
 				r.State:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUBJ_STATE"))
 			end
@@ -698,6 +804,22 @@ local function rebuild()
 			if ok and r then iRange = r end
 		end
 		Controls.DuhuRange:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_RANGE", iRange))
+	end
+
+	-- 城防：每份 +25 城防；份数 = 领护家数 + 时代，驻军再按一座算一份
+	if Controls.DuhuGuard then
+		if not g_bDuhuGuardEnabled then
+			Controls.DuhuGuard:SetText("")
+		else
+			local iEra = 0
+			local pOwner = Players[iPlayer]
+			if pOwner ~= nil then
+				local okE, e = pcall(function() return pOwner:GetCurrentEra() end)
+				if okE and e then iEra = e end
+			end
+			local iBase = 25 * (1 + iEra)
+			Controls.DuhuGuard:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_GUARD", iBase, iBase * 2))
+		end
 	end
 
 	if Controls.DuhuListScroll and Controls.DuhuListScroll.CalculateInternalSize then
@@ -794,7 +916,10 @@ function RefreshCsMarks()
 				tByMinor[iMinor] = {}
 				tOrder[#tOrder + 1] = iMinor
 			end
-			tByMinor[iMinor][#tByMinor[iMinor] + 1] = { city = iCityID, slice = tMine[k].slice }
+			tByMinor[iMinor][#tByMinor[iMinor] + 1] = {
+				city = iCityID, slice = tMine[k].slice,
+				sliceCount = tMine[k].sliceCount,
+			}
 		end
 	end
 
@@ -837,14 +962,20 @@ function RefreshCsMarks()
 						local pOwner = player:GetCityByID(tFirst[j].city)
 						if pOwner ~= nil then
 							local sCity = Locale.ConvertTextKey(pOwner:GetName())
-							if tFirst[j].slice then
-								sCity = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SLICE_FMT",
+							if tFirst[j].slice and (tFirst[j].sliceCount or 1) > 1 then
+								tLines[#tLines + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_CS_PROTECTED_SLICE",
 									Locale.ConvertTextKey(tFirst[j].slice), sCity)
+							else
+								tLines[#tLines + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_CS_PROTECTED_BY", sCity)
 							end
-							tLines[#tLines + 1] = sCity
 						end
 					end
 					if m.CsButton and m.CsButton.SetToolTipString then
+						if g_bDuhuGuardEnabled then
+							local iGTotal, iGBase, iGExtra = LocalDuhuGuardParts(iPlayer, pCapCity:GetX(), pCapCity:GetY(), iMinor)
+							tLines[#tLines + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_MARK_GUARD_SPLIT",
+								iGTotal, iGBase, iGExtra)
+						end
 						m.CsButton:SetToolTipString(table.concat(tLines, "[NEWLINE]"))
 					end
 					local iOpen = tFirst[1] and tFirst[1].city or -1
@@ -868,26 +999,54 @@ function RefreshSubjMarks()
 	if player == nil then return end
 	local iTeam = player:GetTeam()
 	local tAll = LocalDuhuPuppetClaims(iPlayer)
+
+	-- 反向表：城 -> 领护它的各都护府（分治时有多条），避免同城出多个徽章
+	local tByCity = {}
 	for iDuhuCity, t in pairs(tAll) do
 		for k = 1, #t do
-			local pSubj = player:GetCityByID(t[k].city)
-			local pPlot = pSubj and Map.GetPlot(pSubj:GetX(), pSubj:GetY()) or nil
-			if pSubj ~= nil and pPlot ~= nil and pPlot:IsVisible(iTeam) then
-				local m = g_SubjMarkIM:GetInstance()
-				m.Anchor:SetWorldPosition(VecAdd(
-					HexToWorld(ToHexFromGrid(Vector2(pSubj:GetX(), pSubj:GetY()))), g_WorldOffset))
-				if m.SubjButton and m.SubjButton.SetOffsetVal then
-					m.SubjButton:SetOffsetVal(markOffsetX(pSubj), 0)
-				end
-				-- 点击属国徽章：打开领护它的都护府面板
-				local iOpenCity = iDuhuCity
-				if m.SubjButton and m.SubjButton.RegisterCallback then
-					m.SubjButton:RegisterCallback(Mouse.eLClick, function()
-						if iOpenCity ~= nil and iOpenCity >= 0 then
-							if g_bOpen and g_iCityID == iOpenCity then hide() else show(iOpenCity) end
+			local cid = t[k].city
+			tByCity[cid] = tByCity[cid] or {}
+			tByCity[cid][#tByCity[cid] + 1] = { duhu = iDuhuCity, slice = t[k].slice }
+		end
+	end
+
+	for cid, tLeads in pairs(tByCity) do
+		local pSubj = player:GetCityByID(cid)
+		local pPlot = pSubj and Map.GetPlot(pSubj:GetX(), pSubj:GetY()) or nil
+		if pSubj ~= nil and pPlot ~= nil and pPlot:IsVisible(iTeam) then
+			local m = g_SubjMarkIM:GetInstance()
+			m.Anchor:SetWorldPosition(VecAdd(
+				HexToWorld(ToHexFromGrid(Vector2(pSubj:GetX(), pSubj:GetY()))), g_WorldOffset))
+			if m.SubjButton and m.SubjButton.SetOffsetVal then
+				m.SubjButton:SetOffsetVal(markOffsetX(pSubj), 0)
+			end
+			-- tooltip：领护都护府（可分多家）+ 城防值
+			if m.SubjButton and m.SubjButton.SetToolTipString then
+				local tST = { Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUBJ_TIP2") }
+				for j = 1, #tLeads do
+					local pLead = player:GetCityByID(tLeads[j].duhu)
+					if pLead ~= nil then
+						local sLead = Locale.ConvertTextKey(pLead:GetName())
+						if tLeads[j].slice and #tLeads > 1 then
+							tST[#tST + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUBJ_PROTECTED_SLICE",
+								Locale.ConvertTextKey(tLeads[j].slice), sLead)
+						else
+							tST[#tST + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUBJ_PROTECTED_BY", sLead)
 						end
-					end)
+					end
 				end
+				tST[#tST + 1] = g_bDuhuGuardEnabled and Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_MARK_GUARD_SPLIT",
+					LocalDuhuGuardParts(iPlayer, pSubj:GetX(), pSubj:GetY(), nil, pSubj:GetID())) or ""
+				m.SubjButton:SetToolTipString(table.concat(tST, "[NEWLINE]"))
+			end
+			-- 点击属国徽章：打开第一个领护它的都护府面板
+			local iOpenCity = tLeads[1] and tLeads[1].duhu or -1
+			if m.SubjButton and m.SubjButton.RegisterCallback then
+				m.SubjButton:RegisterCallback(Mouse.eLClick, function()
+					if iOpenCity ~= nil and iOpenCity >= 0 then
+						if g_bOpen and g_iCityID == iOpenCity then hide() else show(iOpenCity) end
+					end
+				end)
 			end
 		end
 	end
@@ -899,7 +1058,7 @@ function RefreshMarks()
 
 	local iPlayer = Game.GetActivePlayer()
 	for pCity in Players[iPlayer]:Cities() do
-		if pCity:IsHasBuilding(g_DuhuID) then
+		if pCity:IsHasBuilding(g_DuhuID) and not pCity:IsPuppet() then
 			local pPlotMk = Map.GetPlot(pCity:GetX(), pCity:GetY())
 			if pPlotMk ~= nil and pPlotMk:IsVisible(Players[iPlayer]:GetTeam()) then
 			local m = g_MarkIM:GetInstance()

@@ -1337,6 +1337,45 @@
 		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY4">
 			<Text>{1_Name}　[ICON_CITIZEN] 人口 {2_Num}　[ICON_INFLUENCE] 藩属 {3_Num}（分治 {4_Num}）　[ICON_PUPPET] 属国 {5_Num}</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_DESC">
+			<Text>都护城防</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_PEDIA">
+			<Text>都护府遣卒戍守属城，烽燧相望，城防得固。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_HELP">
+			<Text>受都护府保护的同盟城邦与属国城获得城防加成（每份 +25，随时代与驻军递增）。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_GUARD">
+			<Text>[ICON_STRENGTH] 城防 +{1_Num}/城（驻军 +{2_Num}）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD">
+			<Text>[ICON_MOVES] 距 {1_Num} 格　[ICON_STRENGTH] 城防 {2_Num}　[ICON_RES_TROOPS] 兵 {3_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_MARK_GUARD">
+			<Text>[ICON_STRENGTH] 城防 +{1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD_ONLY">
+			<Text>[ICON_MOVES] 距 {1_Num} 格　[ICON_STRENGTH] 城防 {2_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_PROTECTED_BY">
+			<Text>领护：{1_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_PROTECTED_BY">
+			<Text>都护：{1_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_PROTECTED_SLICE">
+			<Text>{1_Str}都护：{2_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_PROTECTED_SLICE">
+			<Text>{1_Str}领护：{2_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_MARK_GUARD_SPLIT">
+			<Text>[ICON_STRENGTH] 城防 +{1_Num}（都护府 +{2_Num} · 驻军 +{3_Num}）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_GUARD_FULL">
+			<Text>[ICON_STRENGTH] 城防 {1_Num}　[ICON_RES_TROOPS] 兵 {2_Num}</Text>
+		</Row>
 </Language_zh_CN>
 
 </GameData>

@@ -804,8 +804,9 @@ function HanUB(iPlayer, iCity, iBuilding)
 	local pCity = pPlayer and pPlayer:GetCityByID(iCity)
 	if pCity == nil then return true end
 
-	-- 首都不设都护府
+	-- 首都不设都护府；傀儡城也不设（傀儡无外交与基建自主权）
 	if pCity:IsCapital() then return false end
+	if pCity:IsPuppet() then return false end
 
 	-- 本城管辖范围内必须有城邦首都（范围随政策/奇观/纪年变化）
 	local iRange = HanDuhuRange(iPlayer, iCity)
@@ -887,6 +888,14 @@ end
 --==========================================================================================================================
 local g_iPuppetCapPerDuhu = 5    -- 每座都护府最多领护 5 座傀儡城
 
+-- 傀儡城可被几家都护府领护：1-4 人口 1 家，5-9 人口 2 家，10+ 人口 3 家（与城邦同规则）
+local function HanPuppetCap(iPop)
+	local iCap = 1 + math.floor((iPop - 1) / 5)
+	if iCap > 3 then iCap = 3 end
+	if iCap < 1 then iCap = 1 end
+	return iCap
+end
+
 function HanDuhuPuppetClaims(iPlayer)
 	local out = {}
 	local player = Players[iPlayer]
@@ -894,7 +903,7 @@ function HanDuhuPuppetClaims(iPlayer)
 
 	local tDuhu = {}
 	for pCity in player:Cities() do
-		if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) then
+		if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) and not pCity:IsPuppet() then
 			tDuhu[#tDuhu + 1] = {
 				id = pCity:GetID(), x = pCity:GetX(), y = pCity:GetY(),
 				range = HanDuhuRange(iPlayer, pCity:GetID()),
@@ -906,20 +915,31 @@ function HanDuhuPuppetClaims(iPlayer)
 	local tUsed = {}
 	for pCity in player:Cities() do
 		if pCity:IsPuppet() and not pCity:IsCapital() then
-			local iBest, iBestId = 999, -1
+			local iPop = pCity:GetPopulation()
+			-- 范围内候选都护府，按距离排序（同距离按城市 ID，保证两端一致）
+			local tCand = {}
 			for k = 1, #tDuhu do
 				local d = Map.PlotDistance(tDuhu[k].x, tDuhu[k].y, pCity:GetX(), pCity:GetY())
-				if d <= tDuhu[k].range and d < iBest then
-					iBest, iBestId = d, tDuhu[k].id
+				if d <= tDuhu[k].range then
+					tCand[#tCand + 1] = { id = tDuhu[k].id, dist = d }
 				end
 			end
-			if iBestId >= 0 then
-				tUsed[iBestId] = tUsed[iBestId] or 0
-				if tUsed[iBestId] < g_iPuppetCapPerDuhu then
-					tUsed[iBestId] = tUsed[iBestId] + 1
-					out[iBestId] = out[iBestId] or {}
-					local t = out[iBestId]
-					t[#t + 1] = { city = pCity:GetID(), pop = pCity:GetPopulation(), dist = iBest }
+			table.sort(tCand, function(a, b)
+				if a.dist ~= b.dist then return a.dist < b.dist end
+				return a.id < b.id
+			end)
+			-- 每家都护府算一道（与城邦同规则）
+			local iCap = HanPuppetCap(iPop)
+			local n = #tCand
+			if n > iCap then n = iCap end
+			for k = 1, n do
+				local iId = tCand[k].id
+				tUsed[iId] = tUsed[iId] or 0
+				if tUsed[iId] < g_iPuppetCapPerDuhu then
+					tUsed[iId] = tUsed[iId] + 1
+					out[iId] = out[iId] or {}
+					local t = out[iId]
+					t[#t + 1] = { city = pCity:GetID(), pop = iPop, dist = tCand[k].dist }
 				end
 			end
 		end
@@ -938,6 +958,396 @@ function HanDuhuPuppetYields(iPlayer, iCity)
 	local iGold = 3 * math.ceil(math.log(iPop + 1)) * (1 + iEra)
 	return iScience, iGold, iN, iPop
 end
+
+--==========================================================================================================================
+-- 都护护城：受护的同盟城邦城 + 属国（傀儡）城获得城防
+--   建筑：BUILDING_HAN_DUHU_GUARD（Defense 2500 = 游戏内 +25，引擎内部 1/100）
+--   份数：1 + 当前时代；我方单位在该城或其相邻格时 ×2
+--==========================================================================================================================
+--======================================================================================================================
+-- 都护府自检：把关键状态写进 Lua.log（前缀 [HanDBG]），避免反复试错
+--======================================================================================================================
+g_bDuhuDebug = true      -- 改成 false 可关闭
+
+local function HanGetBuildingDefense(iBuilding)
+	if iBuilding == nil then return "nil" end
+	local ok, v = pcall(function()
+		local e = GameInfo.Buildings[iBuilding]
+		if e == nil then return "no-entry" end
+		return tostring(e.Defense)
+	end)
+	if ok then return v end
+	return "?"
+end
+
+function HanDuhuDumpDebug(iPlayer)
+	if not g_bDuhuDebug then return end
+	if iPlayer ~= Game.GetActivePlayer() then return end   -- 只打印当前（人类）玩家，免得刷屏
+	local player = Players[iPlayer]
+	if player == nil or not player:IsMajorCiv() then return end
+
+	local iGuardB = GameInfoTypes.BUILDING_HAN_DUHU_GUARD
+	local iDef = 0
+	if iGuardB ~= nil then
+		local ok, e = pcall(function() return GameInfo.Buildings[iGuardB].Defense end)
+		if ok and e then iDef = e end
+	end
+	print(string.format("[HanDBG] ==== turn=%d 玩家=%s 时代=%d ====",
+		Game.GetGameTurn(), Locale.ConvertTextKey(player:GetName()), player:GetCurrentEra()))
+	print(string.format("[HanDBG] 城防建筑 id=%s 已载入=%s DB.Defense=%d（每份 +%d）",
+		tostring(iGuardB), tostring(iGuardB ~= nil), iDef, math.floor(iDef / 100)))
+
+	-- ① 都护府
+	local tDuhu, tNames = {}, {}
+	for pCity in player:Cities() do
+		if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) then
+			local r = HanDuhuRange(iPlayer, pCity:GetID())
+			tDuhu[#tDuhu + 1] = { x = pCity:GetX(), y = pCity:GetY(), range = r }
+			tNames[#tNames + 1] = string.format("%s(r=%d)",
+				Locale.ConvertTextKey(pCity:GetName()), r)
+		end
+	end
+	print("[HanDBG] 都护府：" .. (#tNames > 0 and table.concat(tNames, " ") or "无"))
+	if #tDuhu == 0 then return end
+
+	local function distToDuhu(pC)
+		local iBest = 999
+		for k = 1, #tDuhu do
+			local d = Map.PlotDistance(tDuhu[k].x, tDuhu[k].y, pC:GetX(), pC:GetY())
+			if d < iBest then iBest = d end
+		end
+		return iBest
+	end
+
+	local tWant = HanDuhuGuardCities(iPlayer)
+
+	-- ② 城邦
+	for iCS = GameDefines.MAX_MAJOR_CIVS, GameDefines.MAX_PLAYERS - 1 do
+		local pCS = Players[iCS]
+		if pCS ~= nil and pCS:IsAlive() and pCS:IsMinorCiv() then
+			local pCap = pCS:GetCapitalCity()
+			if pCap ~= nil then
+				local d = distToDuhu(pCap)
+				local bAlly = (pCS:GetAlly() == iPlayer)
+				local w = tWant[iCS] and tWant[iCS][pCap:GetID()]
+				local iHave = 0
+				if iGuardB ~= nil then
+					local okH, h = pcall(function() return pCap:GetNumRealBuilding(iGuardB) end)
+					if okH and h then iHave = h end
+				end
+				local okS, str = pcall(function() return pCap:GetStrengthValue() end)
+				print(string.format("[HanDBG] 城邦 %s 同盟=%s 距离=%d 应得=%s 实际=%d 强度=%s",
+					Locale.ConvertTextKey(pCap:GetName()), tostring(bAlly), d,
+					w and tostring(w) or "0", iHave,
+					okS and tostring(str) or "?"))
+			end
+		end
+	end
+
+	-- ③ 属国
+	local tPup = HanDuhuPuppetClaims(iPlayer)
+	local tSeen = {}
+	for _d, t in pairs(tPup) do
+		for k = 1, #t do tSeen[t[k].city] = true end
+	end
+	for cid in pairs(tSeen) do
+		local pPup = player:GetCityByID(cid)
+		if pPup ~= nil then
+			local iHave = 0
+			if iGuardB ~= nil then
+				local okH, h = pcall(function() return pPup:GetNumRealBuilding(iGuardB) end)
+				if okH and h then iHave = h end
+			end
+			local w = tWant[iPlayer] and tWant[iPlayer][cid]
+			local okS, str = pcall(function() return pPup:GetStrengthValue() end)
+			print(string.format("[HanDBG] 属国 %s 应得=%s 实际=%d 强度=%s",
+				Locale.ConvertTextKey(pPup:GetName()), w and tostring(w) or "0",
+				iHave, okS and tostring(str) or "?"))
+		end
+	end
+end
+
+g_DuhuGuardSig = g_DuhuGuardSig or {}
+g_DuhuGuardCities = g_DuhuGuardCities or {}
+
+-- 城防开关：建筑暂时没进数据库时置 false，避免无意义的日志与查询
+g_bDuhuGuardEnabled = true
+
+-- 我方是否有单位在城内或其相邻格
+local function HanHasUnitNearCity(iPlayer, pCity)
+	local player = Players[iPlayer]
+	if player == nil then return false end
+	local x, y = pCity:GetX(), pCity:GetY()
+	for pUnit in player:Units() do
+		if Map.PlotDistance(x, y, pUnit:GetX(), pUnit:GetY()) <= 1 then
+			return true
+		end
+	end
+	return false
+end
+
+-- 计算应当受保护的城：out[所属玩家ID][城市ID] = 份数
+--  注意：Civ5 的 City:GetID() **只在所属玩家内唯一**，跨玩家会撞号，必须二级键
+function HanDuhuGuardCities(iPlayer)
+	local out = {}
+	local player = Players[iPlayer]
+	if player == nil or not player:IsAlive() then return out end
+	local iDuhuB = GameInfoTypes.BUILDING_DUHU
+	if iDuhuB == nil then return out end
+
+	local function set(pOwnerID, iCityID, iLevels)
+		out[pOwnerID] = out[pOwnerID] or {}
+		out[pOwnerID][iCityID] = iLevels
+	end
+
+	-- 本方都护府（位置 + 管辖范围）
+	local tDuhu = {}
+	for pCity in player:Cities() do
+		if pCity:IsHasBuilding(iDuhuB) and not pCity:IsPuppet() then
+			tDuhu[#tDuhu + 1] = {
+				x = pCity:GetX(), y = pCity:GetY(),
+				range = HanDuhuRange(iPlayer, pCity:GetID()),
+			}
+		end
+	end
+	if #tDuhu == 0 then return out end
+
+	local function inRange(pTarget)
+		for k = 1, #tDuhu do
+			if Map.PlotDistance(tDuhu[k].x, tDuhu[k].y, pTarget:GetX(), pTarget:GetY()) <= tDuhu[k].range then
+				return true
+			end
+		end
+		return false
+	end
+
+	local iEra = player:GetCurrentEra()
+
+	-- 城防份数 = 领护家数(每家 +25 基础) + 时代 + 驻军(按一座算，再给一份 base+era)
+	local function HanGuardLevels(iNClaim, bGarrison)
+		local iLv = iNClaim + iEra
+		if bGarrison then iLv = iLv + (1 + iEra) end
+		return iLv
+	end
+
+	-- ① 同盟城邦（领护家数取 claims 里的 n）
+	local tCl = HanDuhuClaims(iPlayer)
+	for iCS = GameDefines.MAX_MAJOR_CIVS, GameDefines.MAX_PLAYERS - 1 do
+		local pCS = Players[iCS]
+		if pCS ~= nil and pCS:IsAlive() and pCS:IsMinorCiv() and pCS:GetAlly() == iPlayer then
+			local pCap = pCS:GetCapitalCity()
+			if pCap ~= nil and inRange(pCap) then
+				local iN = 1
+				if tCl and tCl.byMinor and tCl.byMinor[iCS] and tCl.byMinor[iCS].n then
+					iN = tCl.byMinor[iCS].n
+				end
+				set(iCS, pCap:GetID(), HanGuardLevels(iN, HanHasUnitNearCity(iPlayer, pCap)))
+			end
+		end
+	end
+
+	-- ② 属国（本方傀儡）：统计每家城被几家领护
+	local tPupN = {}
+	local tPup = HanDuhuPuppetClaims(iPlayer)
+	for _duhu, t in pairs(tPup) do
+		for k = 1, #t do
+			local cid = t[k].city
+			tPupN[cid] = (tPupN[cid] or 0) + 1
+		end
+	end
+	for cid, iN in pairs(tPupN) do
+		local pPup = player:GetCityByID(cid)
+		if pPup ~= nil then
+			set(iPlayer, cid, HanGuardLevels(iN, HanHasUnitNearCity(iPlayer, pPup)))
+		end
+	end
+
+	return out
+end
+
+-- 把护城建筑同步到当前状态（签名相同则跳过）
+function HanDuhuRefreshGuard(iPlayer)
+	if not g_bDuhuGuardEnabled then return end
+	local iGuardB = GameInfoTypes.BUILDING_HAN_DUHU_GUARD
+	if iGuardB == nil then
+		if not g_bGuardWarned then
+			g_bGuardWarned = true
+			print("[Han] 警告：BUILDING_HAN_DUHU_GUARD 未载入，城防不会生效")
+		end
+		return
+	end
+
+	local tWant = HanDuhuGuardCities(iPlayer)
+
+	-- 签名（避免每回合重复设置）
+	local tSig = {}
+	for pid, t in pairs(tWant) do
+		for cid, lv in pairs(t) do
+			tSig[#tSig + 1] = pid .. ":" .. cid .. ":" .. lv
+		end
+	end
+	table.sort(tSig)
+	local sig = table.concat(tSig, ",")
+	if g_DuhuGuardSig[iPlayer] == sig then return end
+
+	-- 撤销不再受护的城
+	local tOld = g_DuhuGuardCities[iPlayer] or {}
+	for pid, t in pairs(tOld) do
+		local tNew = tWant[pid] or {}
+		local pOldPlayer = Players[pid]
+		if pOldPlayer ~= nil then
+			for cid in pairs(t) do
+				if tNew[cid] == nil then
+					local pOldCity = pOldPlayer:GetCityByID(cid)
+					if pOldCity ~= nil then
+						pOldCity:SetNumRealBuilding(iGuardB, 0)
+						pcall(function() pOldCity:UpdateStrengthValue() end)
+					end
+				end
+			end
+		end
+	end
+
+	-- 挂上/更新
+	local tDbg = {}
+	for pid, t in pairs(tWant) do
+		local pOwner = Players[pid]
+		if pOwner ~= nil then
+			for cid, lv in pairs(t) do
+				local pCity = pOwner:GetCityByID(cid)
+				if pCity ~= nil then
+					pCity:SetNumRealBuilding(iGuardB, lv)
+					pcall(function() pCity:UpdateStrengthValue() end)
+					tDbg[#tDbg + 1] = Locale.ConvertTextKey(pCity:GetName()) .. "=" .. lv
+				end
+			end
+		end
+	end
+	if #tDbg > 0 then
+		local iEraNow = 0
+		local pDbgPlayer = Players[iPlayer]
+		if pDbgPlayer ~= nil then iEraNow = pDbgPlayer:GetCurrentEra() end
+		print("[Han] 城防同步（" .. #tDbg .. " 城）：" .. table.concat(tDbg, ", ")
+			.. "　时代=" .. iEraNow)
+	end
+
+	g_DuhuGuardCities[iPlayer] = tWant
+	g_DuhuGuardSig[iPlayer] = sig
+end
+
+--======================================================================================================================
+-- 都护府维护费：每座都护府按「份数」挂维护费建筑
+--======================================================================================================================
+g_DuhuUpkeepSig = g_DuhuUpkeepSig or {}
+
+function HanDuhuRefreshUpkeep(iPlayer)
+	local player = Players[iPlayer]
+	if player == nil or not player:IsAlive() then return end
+	local iUpkeepB = GameInfoTypes.BUILDING_HAN_DUHU_UPKEEP
+	local iDuhuB = GameInfoTypes.BUILDING_DUHU
+	if iUpkeepB == nil or iDuhuB == nil then return end
+
+	local tClaims = HanDuhuClaims(iPlayer)
+	local iEra = player:GetCurrentEra()
+
+	local tNeed = {}
+	local tSig = {}
+	local bAny = false
+	for pCity in player:Cities() do
+		local iN = 0
+		if pCity:IsHasBuilding(iDuhuB) and not pCity:IsPuppet() then
+			local tMine = (tClaims.byCity[pCity:GetID()]) or {}
+			for k = 1, #tMine do
+				local iRank = tMine[k].rank or 1
+				if iRank > 3 then iRank = 3 end
+				iN = iN + iRank + 5 * iEra
+			end
+			bAny = true
+		end
+		tNeed[pCity:GetID()] = iN
+		tSig[#tSig + 1] = pCity:GetID() .. ":" .. iN
+	end
+	if not bAny then
+		g_DuhuUpkeepSig[iPlayer] = nil
+		return
+	end
+
+	table.sort(tSig)
+	local sig = table.concat(tSig, ",")
+	if g_DuhuUpkeepSig[iPlayer] == sig then return end
+	g_DuhuUpkeepSig[iPlayer] = sig
+
+	for pCity in player:Cities() do
+		local iN = tNeed[pCity:GetID()] or 0
+		pCity:SetNumRealBuilding(iUpkeepB, iN)
+	end
+end
+
+-- 傀儡城不该有都护府：发现就清掉（老存档可能带一个）
+function HanDuhuCleanPuppetDuhu(iPlayer)
+	local player = Players[iPlayer]
+	if player == nil then return end
+	local iDuhuB = GameInfoTypes.BUILDING_DUHU
+	if iDuhuB == nil then return end
+	for pCity in player:Cities() do
+		if pCity:IsPuppet() and pCity:IsHasBuilding(iDuhuB) then
+			pCity:SetNumRealBuilding(iDuhuB, 0)
+			print("[Han] 已清除傀儡城上的都护府：" .. Locale.ConvertTextKey(pCity:GetName()))
+		end
+	end
+end
+
+--==========================================================================================================================
+-- 都护府建造限制：数量随范围涨；且本城范围内必须有城邦首都
+--==========================================================================================================================
+function HanDuhuDoTurn(iPlayer)
+	HanDuhuCleanPuppetDuhu(iPlayer)
+	HanDuhuRefreshUpkeep(iPlayer)
+	HanDuhuRefreshGuard(iPlayer)
+	HanDuhuDumpDebug(iPlayer)
+end
+
+-- 维护费 / 护城建筑要跟得上变化：建成都护府、占领城市、拿政策、进时代、读盘、回合开始都刷新
+function HanDuhuRefreshHooks()
+	HanDuhuCleanPuppetDuhu(Game.GetActivePlayer())
+	HanDuhuRefreshUpkeep(Game.GetActivePlayer())
+	HanDuhuRefreshGuard(Game.GetActivePlayer())
+end
+
+GameEvents.CityConstructed.Add(function(iPlayer, iCity, iBuilding)
+	HanDuhuRefreshUpkeep(iPlayer)
+	HanDuhuRefreshGuard(iPlayer)
+end)
+GameEvents.CityCaptureComplete.Add(function(iPlayer, iCity)
+	HanDuhuRefreshUpkeep(iPlayer)
+	HanDuhuRefreshGuard(iPlayer)
+end)
+GameEvents.PlayerAdoptPolicy.Add(function(iPlayer, iPolicy)
+	HanDuhuRefreshUpkeep(iPlayer)
+	HanDuhuRefreshGuard(iPlayer)
+end)
+Events.ActivePlayerTurnStart.Add(function()
+	HanDuhuRefreshUpkeep(Game.GetActivePlayer())
+	HanDuhuRefreshGuard(Game.GetActivePlayer())
+end)
+Events.LoadScreenClose.Add(function()
+	for i = 0, GameDefines.MAX_PLAYERS - 1 do
+		if Players[i] ~= nil and Players[i]:IsAlive() and Players[i]:IsMajorCiv() then
+			HanDuhuRefreshUpkeep(i)
+			HanDuhuRefreshGuard(i)
+		end
+	end
+end)
+-- 同盟变化 / 单位走动会改变护城份数：只对当前玩家即时刷新
+GameEvents.TeamMeet.Add(function()
+	HanDuhuRefreshGuard(Game.GetActivePlayer())
+end)
+GameEvents.UnitSetXY.Add(function(iPlayer)
+	if iPlayer == Game.GetActivePlayer() then
+		HanDuhuRefreshGuard(iPlayer)
+	end
+end)
+
 
 function HanCityDoInstantYieldFromCityState(iPlayer, iCity)
 	local player = Players[iPlayer]
@@ -982,85 +1392,6 @@ function HanCityDoInstantYieldFromCityState(iPlayer, iCity)
 		Events.AddPopupTextEvent(HexToWorld(hex), table.concat(parts, "[NEWLINE]"))
 	end
 end
-
--- 维护费签名缓存：份数/金额没变就跳过
-g_DuhuUpkeepSig = g_DuhuUpkeepSig or {}
-
-function HanDuhuRefreshUpkeep(iPlayer)
-	local player = Players[iPlayer]
-	if player == nil or not player:IsAlive() then return end
-	local iUpkeepB = GameInfoTypes.BUILDING_HAN_DUHU_UPKEEP
-	local iDuhuB = GameInfoTypes.BUILDING_DUHU
-	if iUpkeepB == nil or iDuhuB == nil then return end
-
-	local tClaims = HanDuhuClaims(iPlayer)
-	local iEra = player:GetCurrentEra()
-
-	-- 先算每城应付金额与签名
-	local tNeed = {}
-	local tSig = {}
-	local bAny = false
-	for pCity in player:Cities() do
-		local iN = 0
-		if pCity:IsHasBuilding(iDuhuB) then
-			local tMine = (tClaims.byCity[pCity:GetID()]) or {}
-			for k = 1, #tMine do
-				local iRank = tMine[k].rank or 1
-				if iRank > 3 then iRank = 3 end
-				iN = iN + iRank + 5 * iEra
-			end
-			bAny = true
-		end
-		tNeed[pCity:GetID()] = iN
-		tSig[#tSig + 1] = pCity:GetID() .. ":" .. iN
-	end
-	if not bAny then
-		g_DuhuUpkeepSig[iPlayer] = nil
-		return
-	end
-
-	table.sort(tSig)
-	local sig = table.concat(tSig, ",")
-	if g_DuhuUpkeepSig[iPlayer] == sig then return end
-	g_DuhuUpkeepSig[iPlayer] = sig
-
-	for pCity in player:Cities() do
-		local iN = tNeed[pCity:GetID()] or 0
-		pCity:SetNumRealBuilding(iUpkeepB, iN)
-	end
-end
-
---==========================================================================================================================
--- 都护府建造限制：数量随范围涨；且本城范围内必须有城邦首都
---==========================================================================================================================
-function HanDuhuDoTurn(iPlayer)
-	HanDuhuRefreshUpkeep(iPlayer)
-end
-
--- 维护费建筑要跟得上变化：建成都护府、占领城市、拿政策、进时代、读盘、回合开始都刷新
-function HanDuhuRefreshHooks()
-	HanDuhuRefreshUpkeep(Game.GetActivePlayer())
-end
-
-GameEvents.CityConstructed.Add(function(iPlayer, iCity, iBuilding)
-	HanDuhuRefreshUpkeep(iPlayer)
-end)
-GameEvents.CityCaptureComplete.Add(function(iPlayer, iCity)
-	HanDuhuRefreshUpkeep(iPlayer)
-end)
-GameEvents.PlayerAdoptPolicy.Add(function(iPlayer, iPolicy)
-	HanDuhuRefreshUpkeep(iPlayer)
-end)
-Events.ActivePlayerTurnStart.Add(function()
-	HanDuhuRefreshUpkeep(Game.GetActivePlayer())
-end)
-Events.LoadScreenClose.Add(function()
-	for i = 0, GameDefines.MAX_PLAYERS - 1 do
-		if Players[i] ~= nil and Players[i]:IsAlive() and Players[i]:IsMajorCiv() then
-			HanDuhuRefreshUpkeep(i)
-		end
-	end
-end)
 
 function HanCityProcessCompleted(iPlayer, iCity)
 	local player = Players[iPlayer]
@@ -1142,7 +1473,7 @@ function HanDuhuClaims(iPlayer)
 
 	local tMine = {}
 	for pCity in player:Cities() do
-		if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) then
+		if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) and not pCity:IsPuppet() then
 			tMine[#tMine + 1] = {
 				id = pCity:GetID(), x = pCity:GetX(), y = pCity:GetY(),
 				range = HanDuhuRange(iPlayer, pCity:GetID()),

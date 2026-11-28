@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 大汉爵位：入口爵位牌 + 单位爵位卡 + 武功爵购爵
+     约束：
+       1) 独立 InGameUIAddin，不覆盖 SP 的 UnitPanel / TopPanel
+       2) 面板只嵌一层 Grid9DetailFive140；内容绝对定位
+       3) 编年 / 时间：见 Lua 的 GetEraIndex / GetWeiUsed TODO
+-->
+<Context Font="TwCenMT24" ColorSet="Beige_Black" FontStyle="Shadow">
+
+	<Box ID="HanMeritRoot" Size="full,full" Color="0,0,0,0">
+
+		<!-- 入口爵位牌：单位面板上方，左缘 150 / 右缘 440 / 底边与名条上沿齐平 -->
+		<GridButton ID="Plaque" Size="320,64" Anchor="L,B" Offset="497,199" Style="BaseButton" Hidden="True" ConsumeMouse="1">
+			<Image ID="PlaqueIcon" Anchor="L,T" Offset="2,0" Size="64,64"/>
+			<Label ID="PlaqueName" Anchor="L,T" Offset="72,2" Font="TwCenMT20" ColorSet="Beige_Black"/>
+			<Label ID="PlaqueSub" Anchor="L,T" Offset="72,26" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+			<Box ID="PlaqueBarBg" Anchor="L,T" Offset="72,50" Size="210,4" Color="24,32,26,255"/>
+			<Box ID="PlaqueBarFill" Anchor="L,T" Offset="72,50" Size="100,4" Color="222,180,92,255"/>
+			<Label ID="PlaqueArrow" Anchor="R,T" Offset="10,20" Font="TwCenMT20" String=">"/>
+		</GridButton>
+
+		<!-- 压暗层：在 Card/Shop 之下 -->
+		<Box ID="Dim" Size="full,full" Color="0,0,0,120" ConsumeMouse="1" Hidden="True"/>
+
+		<!-- 单位爵位卡 340×400 -->
+		<Grid ID="Card" Size="520,680" Anchor="C,B" Offset="0,96" Style="Grid9DetailFive140" Hidden="True" ConsumeMouse="1">
+			<Label ID="CardName" Anchor="L,T" Offset="30,12" Font="TwCenMT24" ColorSet="Beige_Black"/>
+			<Label ID="CardType" Anchor="R,T" Offset="30,18" Font="TwCenMT18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="CardSub" Anchor="L,T" Offset="30,48" Font="TwCenMT18" ColorSet="Beige_Black_Alpha"/>
+
+			<!-- 军功爵 -->
+			<Box Anchor="L,T" Offset="20,76" Size="480,180" Color="198,162,92,200"/>
+			<Box Anchor="L,T" Offset="22,78" Size="476,176" Color="8,14,12,235"/>
+			<Image ID="CardMilIcon" Anchor="L,T" Offset="38,96" Size="96,96"/>
+			<Label ID="CardMilName" Anchor="L,T" Offset="150,90" Font="TwCenMT24" ColorSet="Beige_Black"/>
+			<Label ID="CardMilSub" Anchor="L,T" Offset="150,122" Font="TwCenMT18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="CardMilProg" Anchor="R,T" Offset="38,90" Font="TwCenMT22" ColorSet="Beige_Black"/>
+			<Label ID="CardMilNext" Anchor="R,T" Offset="38,122" Font="TwCenMT18" ColorSet="Beige_Black_Alpha"/>
+			<Box ID="CardBarBg" Anchor="L,T" Offset="38,202" Size="444,10" Color="24,32,26,255"/>
+			<Box ID="CardBarFill" Anchor="L,T" Offset="38,202" Size="150,10" Color="222,180,92,255"/>
+			<Label ID="CardSrc" Anchor="L,T" Offset="38,220" Font="TwCenMT16" ColorSet="Beige_Black_Alpha"/>
+
+			<!-- 武功爵 -->
+			<Box Anchor="L,T" Offset="20,276" Size="480,160" Color="198,162,92,200"/>
+			<Box Anchor="L,T" Offset="22,278" Size="476,156" Color="8,14,12,235"/>
+			<Image ID="CardWuIcon" Anchor="L,T" Offset="38,294" Size="96,96"/>
+			<Label ID="CardWuName" Anchor="L,T" Offset="130,290" Font="TwCenMT20" ColorSet="Beige_Black"/>
+			<Label ID="CardWuSub" Anchor="L,T" Offset="130,322" Font="TwCenMT16" ColorSet="Beige_Black_Alpha"/>
+			<GridButton ID="CardWuAction" Anchor="R,T" Offset="38,294" Size="126,38" Style="BaseButton" ConsumeMouse="1">
+				<Label ID="CardWuActionLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT18" ColorSet="Beige_Black"/>
+			</GridButton>
+			<Label ID="CardWarn" Anchor="L,T" Offset="38,400" Font="TwCenMT16" ColorSet="Beige_Black_Alpha"/>
+
+			<!-- 综合效果 -->
+			<Label ID="CardEffTitle" Anchor="L,T" Offset="30,464" Font="TwCenMT18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="CardEffText" Anchor="L,T" Offset="30,488" WrapWidth="460" Font="TwCenMT16" ColorSet="Beige_Black"/>
+			<Label ID="CardEffNote" Anchor="L,T" Offset="30,488" Font="TwCenMT16" ColorSet="Beige_Black_Alpha"/>
+
+			<!-- 底部按钮 -->
+			<GridButton ID="CardOverview" Anchor="L,B" Offset="26,24" Size="180,40" Style="BaseButton" ConsumeMouse="1">
+				<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_MERIT_TITLE_OVERVIEW" Font="TwCenMT18" ColorSet="Beige_Black"/>
+			</GridButton>
+			<GridButton ID="CardClose" Anchor="C,B" Offset="0,48" Size="200,40" Style="BaseButton" ConsumeMouse="1">
+				<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_MERIT_CLOSE" Font="TwCenMT18" ColorSet="Beige_Black"/>
+			</GridButton>
+		</Grid>
+
+		<!-- 武功爵购爵 664×620 -->
+		<Grid ID="Shop" Size="969,990" Anchor="C,C" Style="Grid9DetailFive140" Hidden="True" ConsumeMouse="1">
+			<Label ID="ShopTitle" Anchor="C,T" Offset="0,5" String="TXT_KEY_HAN_MERIT_SHOP_TITLE" Font="TwCenMT20" ColorSet="Beige_Black"/>
+			<Label ID="ShopSub" Anchor="L,T" Offset="41,67" Font="TwCenMT20" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="ShopGold" Anchor="R,T" Offset="41,67" Font="TwCenMT20" ColorSet="Beige_Black"/>
+
+			<Box Anchor="L,T" Offset="20,92" Size="929,700" Color="198,162,92,200"/>
+			<Box Anchor="L,T" Offset="22,94" Size="925,696" Color="8,14,12,235"/>
+
+			<Label Anchor="L,T" Offset="44,101" String="TXT_KEY_HAN_MERIT_SHOP_LV" Font="TwCenMT20" ColorSet="Beige_Black_Alpha"/>
+			<Label Anchor="L,T" Offset="131,101" String="TXT_KEY_HAN_MERIT_SHOP_NAME" Font="TwCenMT20" ColorSet="Beige_Black_Alpha"/>
+			<Label Anchor="L,T" Offset="292,101" String="TXT_KEY_HAN_MERIT_SHOP_EFFECT" Font="TwCenMT20" ColorSet="Beige_Black_Alpha"/>
+			<Label Anchor="R,T" Offset="181,101" String="TXT_KEY_HAN_MERIT_SHOP_PRICE" Font="TwCenMT20" ColorSet="Beige_Black_Alpha"/>
+			<Label Anchor="R,T" Offset="41,101" String="TXT_KEY_HAN_MERIT_SHOP_STATE" Font="TwCenMT20" ColorSet="Beige_Black_Alpha"/>
+
+			<Stack ID="ShopRows" Anchor="L,T" Offset="35,128" Size="899,660" StackGrowth="Bottom" Padding="0"/>
+
+			<Label ID="ShopFoot1" Anchor="L,T" Offset="41,800" String="TXT_KEY_HAN_MERIT_FOOT" Font="TwCenMT20" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="ShopFoot2" Anchor="L,T" Offset="41,824" String="TXT_KEY_HAN_MERIT_FOOT2" Font="TwCenMT20" ColorSet="Beige_Black_Alpha"/>
+			<GridButton ID="ShopClose" Anchor="C,B" Offset="0,50" Size="263,44" Style="BaseButton" ConsumeMouse="1">
+				<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_MERIT_CLOSE" Font="TwCenMT20" ColorSet="Beige_Black"/>
+			</GridButton>
+		</Grid>
+
+		<!-- 确认框 -->
+		<Grid ID="Confirm" Size="400,270" Anchor="C,C" Style="Grid9DetailFive140" Hidden="True" ConsumeMouse="1">
+			<Box Style="MenuLeftSideTreatment"/>
+			<Box Style="MenuRightSideTreatment"/>
+			<Image Anchor="C,T" AnchorSide="O.O" Offset="0,-33" Size="512,128" Texture="Assets/UI/Art/Controls/topframe.dds"/>
+			<Image Anchor="C,B" AnchorSide="O.O" Offset="0,-109" Size="512,128" Texture="Assets/UI/Art/Controls/bottomframe.dds"/>
+			<Label ID="ConfirmTitle" Anchor="C,T" Offset="0,18" Font="TwCenMT22" ColorSet="Beige_Black"/>
+			<Label ID="ConfirmBody" Anchor="C,T" Offset="0,70" Size="340,96" WrapWidth="340" LeadingOffset="-4" Font="TwCenMT20" ColorSet="Beige_Black_Alpha"/>
+			<GridButton ID="ConfirmYes" Anchor="C,B" Offset="-86,50" Size="160,36" Style="BaseButton" ConsumeMouse="1">
+				<Label Anchor="C,C" Offset="0,-2" String="TXT_KEY_HAN_MERIT_YES" Font="TwCenMT20" ColorSet="Beige_Black"/>
+			</GridButton>
+			<GridButton ID="ConfirmNo" Anchor="C,B" Offset="86,50" Size="160,36" Style="BaseButton" ConsumeMouse="1">
+				<Label Anchor="C,C" Offset="0,-2" String="TXT_KEY_HAN_MERIT_NO" Font="TwCenMT20" ColorSet="Beige_Black"/>
+			</GridButton>
+		</Grid>
+	</Box>
+
+	<!-- 购爵行模板：Instance 必须是 Context 顶层，不能塞在 Stack 里 -->
+	<Instance Name="ShopRow">
+		<Box ID="Anchor" Size="899,60" Color="0,0,0,0">
+			<Box ID="Line" Anchor="L,B" Offset="0,0" Size="899,1" Color="60,80,60,140"/>
+			<Label ID="Lv" Anchor="L,T" Offset="9,18" Font="TwCenMT20" ColorSet="Beige_Black_Alpha"/>
+			<Image ID="Icon" Anchor="L,T" Offset="46,4" Size="52,52"/>
+			<Label ID="Name" Anchor="L,T" Offset="102,18" Font="TwCenMT22" ColorSet="Beige_Black"/>
+			<Label ID="Eff" Anchor="L,T" Offset="263,20" Font="TwCenMT20" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="Price" Anchor="R,T" Offset="181,18" Font="TwCenMT20" ColorSet="Beige_Black"/>
+			<GridButton ID="Buy" Anchor="R,T" Offset="12,12" Size="126,36" Style="BaseButton" ConsumeMouse="1">
+				<Label ID="BuyLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT20" ColorSet="Beige_Black"/>
+			</GridButton>
+			<Label ID="State" Anchor="R,T" Offset="12,20" Font="TwCenMT20" ColorSet="Beige_Black_Alpha"/>
+		</Box>
+	</Instance>
+
+</Context>

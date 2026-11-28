@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>大汉系统 · HUD 与子面板（对齐 UI_MOCKUPS + 已实现界面）</title>
+<style>
+  :root{
+    --gold:#cdab68; --gold-dim:#8d7648; --gold-hi:#efd79a;
+    --txt:#e8e0c6; --txt-dim:#a49c84; --txt-mute:#6f7566;
+    --line:#3a4638; --amber:#e0ae63; --amber-deep:#c98a3d;
+    --green:#7fae82; --blue:#82a8ba; --purple:#a884ba; --red:#c86050;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:#05080a;color:var(--txt);font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+    display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #stage{position:relative;width:1600px;height:900px;flex:0 0 auto;transform-origin:center center;
+    overflow:hidden;background:radial-gradient(120% 90% at 50% 25%,#2b3a2c 0%,#1b2620 45%,#0e1512 100%)}
+  #map{position:absolute;inset:0;opacity:.5;
+    background:
+      repeating-linear-gradient(60deg,rgba(255,255,255,.03) 0 1px,transparent 1px 46px),
+      repeating-linear-gradient(-60deg,rgba(255,255,255,.03) 0 1px,transparent 1px 46px),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 40px)}
+
+  /* 顶栏 */
+  #topbar{position:absolute;left:0;right:0;top:0;height:34px;
+    background:linear-gradient(#2b3529,#1b241c 70%,#141a15);
+    border-bottom:1px solid var(--gold-dim);display:flex;align-items:center;gap:18px;padding:0 14px;font-size:13px}
+  .res{display:flex;align-items:center;gap:5px}
+  .dot{width:14px;height:14px;border-radius:50%}
+  .d-gold{background:radial-gradient(circle at 35% 30%,#f2d98a,#9c7a1e)}
+  .d-sci{background:radial-gradient(circle at 35% 30%,#a9d7f0,#2f6f96)}
+  .d-cul{background:radial-gradient(circle at 35% 30%,#d6b4e6,#6b4a86)}
+  .d-fai{background:radial-gradient(circle at 35% 30%,#efe6c6,#8d8460)}
+  .d-hap{background:radial-gradient(circle at 35% 30%,#b6d78a,#4d7231)}
+  #topbar .spacer{flex:1}
+  .turnbox{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--txt-dim)}
+  .turnbox b{color:var(--gold-hi);font-size:13px}
+
+  /* ===== 顶栏中央一列：编年 HUD + 信息条 ===== */
+  #hudCol{position:absolute;left:50%;top:44px;transform:translateX(-50%);
+    width:372px;display:flex;flex-direction:column;gap:6px;z-index:6}
+  #chroHud{background:rgba(14,22,16,.94);border:1px solid var(--gold-dim);border-radius:5px;
+    box-shadow:0 10px 28px rgba(0,0,0,.6);cursor:pointer;transition:all .16s ease}
+  #chroHud .hd{display:flex;align-items:center;gap:8px;padding:7px 12px}
+  #chroHud .era{font-size:17px;font-weight:700;color:var(--gold-hi);letter-spacing:2px}
+  #chroHud .sub{font-size:11px;color:var(--txt-dim)}
+  #chroHud .next{margin-left:auto;font-size:11px;color:var(--txt-dim)}
+  #chroHud .next b{color:var(--gold)}
+  #chroHud .bar{height:7px;background:#1b241c;border-top:1px solid #26332a}
+  #chroHud .fill{height:100%;width:90%;background:linear-gradient(90deg,#9c6b2c,#e0ae63)}
+  #chroHud .dots{display:flex;gap:3px;padding:5px 10px 7px}
+  #chroHud .dd{flex:1;height:3px;border-radius:2px;background:#26332a}
+  #chroHud .dd.done{background:var(--amber-deep)}
+  #chroHud .dd.cur{background:var(--gold-hi)}
+  #chroHud .list{display:none;max-height:236px;overflow:auto;border-top:1px solid #26332a}
+  #chroHud.open .list{display:block}
+  .er{display:flex;align-items:center;gap:8px;padding:5px 12px;font-size:12px;color:var(--txt-dim);cursor:pointer}
+  .er:hover{background:rgba(224,174,99,.08)}
+  .er.cur{background:rgba(224,174,99,.16);color:var(--gold-hi)}
+  .er.done{color:#cbbfa6}
+  .er .n{width:40px;font-weight:600;letter-spacing:1px}
+  .er .t{margin-left:auto;font-size:11px;color:var(--txt-mute)}
+  .now{background:var(--amber-deep);color:#141a12;border-radius:3px;padding:0 5px;font-size:10px}
+  .ok{color:var(--amber)}
+
+  /* 信息条：与编年 HUD 同宽同列；每段可点开对应面板 */
+  #strip{background:rgba(14,22,16,.92);border:1px solid var(--gold-dim);border-radius:4px;
+    padding:6px 10px;font-size:11.5px;color:var(--txt-dim);
+    display:flex;align-items:center;justify-content:space-between}
+  #strip span{white-space:nowrap;cursor:pointer;padding:1px 4px;border-radius:2px}
+  #strip span:hover{color:var(--txt);background:rgba(205,171,104,.14)}
+  #strip b{color:var(--gold-hi);font-weight:600;margin-left:4px}
+  #strip .act{border:1px solid #c9a227;color:#f0dca8;padding:1px 8px}
+  #strip .act:hover{background:rgba(201,162,39,.18);color:var(--gold-hi)}
+
+  /* 顶栏按钮组已取消：入口集中到中央 HUD 块内 */
+  #hudBtns{display:flex;gap:5px}
+  .tbtn{flex:1;height:22px;border-radius:3px;
+    border:1px solid var(--gold-dim);background:linear-gradient(#2b3729,#1a231a);
+    font-size:11px;color:#e6dcc0;cursor:pointer;user-select:none;
+    display:flex;align-items:center;justify-content:center}
+  .tbtn.han{border-color:#c9a227;color:#f0dca8}
+  .tbtn:hover{border-color:var(--gold-hi);color:var(--gold-hi);
+    box-shadow:0 0 8px rgba(205,171,104,.4)}
+
+  /* 浮动提示 */
+  #toasts{position:absolute;right:16px;top:46px;display:flex;flex-direction:column;gap:8px;z-index:4}
+  .toast{min-width:210px;background:rgba(16,24,18,.94);border:1px solid var(--gold-dim);
+    border-left:3px solid var(--amber);border-radius:3px;padding:6px 10px;font-size:11.5px;color:var(--txt-dim);
+    animation:fin 5s forwards}
+  @keyframes fin{0%{opacity:0;transform:translateX(12px)}8%{opacity:1;transform:none}92%{opacity:1}100%{opacity:0}}
+
+  /* 单位面板 */
+  #unitpanel{position:absolute;left:14px;bottom:14px;width:520px;height:104px;
+    background:linear-gradient(#1e2a20,#131a14);border:2px solid var(--gold-dim);border-radius:4px;
+    display:flex;align-items:center;gap:12px;padding:10px 14px;z-index:5}
+  #unitpanel .portrait{width:76px;height:76px;border-radius:50%;flex:0 0 auto;
+    background:radial-gradient(circle at 38% 30%,#6e5a32,#241a0e);border:2px solid var(--gold-dim)}
+  #unitpanel .info{font-size:12px;color:var(--txt-dim);line-height:1.6;flex:1}
+  #unitpanel .info b{display:block;font-size:15px;color:var(--txt);margin-bottom:2px}
+  .miniBtn{border:1px solid var(--gold-dim);border-radius:3px;padding:3px 10px;font-size:11px;
+    color:var(--txt);cursor:pointer;white-space:nowrap}
+  .miniBtn:hover{border-color:var(--gold-hi);color:var(--gold-hi)}
+  #minimap{position:absolute;right:14px;bottom:14px;width:250px;height:132px;
+    background:linear-gradient(#16221c,#0d1411);border:2px solid var(--gold-dim);border-radius:3px;
+    display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--txt-mute);z-index:4}
+
+  /* 面板通用 */
+  .panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    background:linear-gradient(#1f2b21,#131b15);border:2px solid var(--gold);border-radius:5px;
+    box-shadow:0 18px 60px rgba(0,0,0,.7);display:none;flex-direction:column;z-index:20}
+  .panel.show{display:flex}
+  .ptitle{text-align:center;font-size:17px;color:var(--gold-hi);padding:10px 0 7px;
+    letter-spacing:3px;border-bottom:1px solid var(--line);position:relative}
+  .ptitle .rt{position:absolute;right:14px;top:12px;font-size:11px;color:var(--txt-dim);letter-spacing:0}
+  .pfoot{border-top:1px solid var(--line);height:44px;display:flex;align-items:center;
+    justify-content:center;gap:14px}
+  .xbtn{border:1px solid var(--gold-dim);border-radius:3px;padding:5px 26px;font-size:13px;
+    color:var(--txt);cursor:pointer}
+  .xbtn:hover{border-color:var(--gold-hi);color:var(--gold-hi)}
+
+  /* ① 军功爵卡（对齐 HanMerit 卡片三段式） */
+  #p-card{width:360px;height:430px;left:auto;top:auto;right:290px;bottom:130px;transform:none}
+  #p-card .body{padding:10px 14px;font-size:12px;color:var(--txt-dim);flex:1;overflow:auto}
+  .uhead{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+  .uicon{width:42px;height:42px;border-radius:4px;border:1px solid var(--gold-dim);
+    background:radial-gradient(circle at 38% 30%,#5a4a2c,#241a0e)}
+  .uname{font-size:14px;color:var(--txt)}
+  .umeta{font-size:10.5px;color:var(--txt-mute);margin-top:2px}
+  .secHead{font-size:11px;color:var(--gold-dim);letter-spacing:2px;margin:10px 0 4px}
+  .milRow{display:flex;align-items:center;gap:8px}
+  .milName{font-size:15px;color:var(--gold-hi)}
+  .milProg{font-size:11px;color:var(--txt-dim)}
+  .rankBar{flex:1;height:6px;background:#26332a;border-radius:3px;overflow:hidden}
+  .rankBar i{display:block;height:100%;background:linear-gradient(90deg,#9c6b2c,#e0ae63)}
+  .src{font-size:11px;margin-top:5px}
+  .wuRow{display:flex;align-items:center;gap:8px;margin-top:4px}
+  .wuName{font-size:13px;color:var(--txt)}
+  .buyBtn{margin-left:auto;border:1px solid var(--gold-dim);border-radius:3px;padding:2px 10px;
+    font-size:11px;color:var(--txt);cursor:pointer}
+  .buyBtn:hover{color:var(--gold-hi);border-color:var(--gold-hi)}
+  .warn{font-size:10.5px;color:#d8b06a;margin-top:4px}
+  .eff{font-size:11px;line-height:1.8;margin-top:3px;color:var(--txt-dim)}
+  #p-card .pfoot{gap:10px}
+  .cardBtn{border:1px solid var(--gold-dim);border-radius:3px;padding:4px 16px;font-size:12px;cursor:pointer}
+  .cardBtn:hover{color:var(--gold-hi);border-color:var(--gold-hi)}
+
+  /* ④ 武功爵·购爵（对齐 Shop） */
+  #p-shop{width:440px;height:520px}
+  #p-shop .head{padding:8px 14px;font-size:11px;color:var(--txt-dim);
+    border-bottom:1px solid var(--line);display:flex;gap:16px}
+  #p-shop .head b{color:var(--gold-hi)}
+  #p-shop .cols{display:flex;padding:5px 14px;font-size:10.5px;color:var(--txt-mute);
+    border-bottom:1px solid var(--line)}
+  #p-shop .cols span:nth-child(1){width:26px}
+  #p-shop .cols span:nth-child(2){width:88px}
+  #p-shop .cols span:nth-child(3){width:74px}
+  #p-shop .cols span:nth-child(4){margin-left:auto}
+  #p-shop .list{flex:1;overflow:auto;padding:4px 14px}
+  .wgRow{display:flex;align-items:center;gap:8px;height:34px;border-bottom:1px solid rgba(58,70,56,.45);font-size:12px}
+  .wgRow .lv{width:22px;color:var(--gold-dim);text-align:right}
+  .wgRow .nm{width:84px;color:var(--txt)}
+  .wgRow .p{width:68px;color:var(--gold-hi)}
+  .wgRow .st{margin-left:auto;font-size:10.5px;padding:1px 7px;border-radius:9px;border:1px solid}
+  .st.buy{color:#9fd0a8;border-color:#3f6a48;cursor:pointer}
+  .st.lock{color:var(--txt-mute);border-color:#454f42}
+  .st.done{color:#a9c4e6;border-color:#3d5680}
+  #p-shop .foots{padding:7px 14px;border-top:1px solid var(--line);font-size:10.5px;color:var(--txt-mute);line-height:1.7}
+
+  /* ⑧ 都护府（对齐已实现面板） */
+  #p-duhu{width:600px;height:420px}
+  #p-duhu .head{padding:9px 16px;font-size:11.5px;color:var(--txt-dim);border-bottom:1px solid var(--line)}
+  #p-duhu .cols{display:flex;flex:1;overflow:hidden}
+  #p-duhu .left{width:330px;border-right:1px solid var(--line);overflow:auto;padding:4px 10px}
+  #p-duhu .right{flex:1;padding:10px 16px;font-size:12px}
+  .secTitle{font-size:11px;color:var(--gold-dim);letter-spacing:2px;padding:7px 4px 3px}
+  .row2{display:flex;align-items:center;gap:10px;height:48px;border-bottom:1px solid rgba(58,70,56,.5)}
+  .row2 .ico{width:28px;height:28px;border-radius:50%;flex:0 0 auto;
+    background:radial-gradient(circle at 38% 30%,#46503a,#1b2118);border:1px solid var(--gold-dim)}
+  .row2 .nm{font-size:13px}
+  .row2 .mt{font-size:10.5px;color:var(--txt-dim);margin-top:2px}
+  .row2 .rt{margin-left:auto;text-align:right;font-size:10.5px;color:var(--txt-dim);line-height:1.45}
+  .yield{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:12px}
+  .yield .v{margin-left:auto;color:var(--gold-hi)}
+  .hint{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;
+    font-size:10.5px;color:var(--txt-mute);line-height:1.7}
+
+  /* ⑥ 纪年详情 */
+  #p-era{width:560px;height:520px}
+  #p-era .head{padding:10px 16px;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--txt-dim)}
+  #p-era .head .n{font-size:18px;color:var(--gold-hi);margin-bottom:4px}
+  #p-era .head .tags{display:flex;gap:14px;margin-top:6px;color:var(--amber)}
+  #p-era .list{flex:1;overflow:auto;padding:10px 16px}
+  .ev{padding:8px 0;border-bottom:1px solid rgba(58,70,56,.5)}
+  .ev .t{font-size:13px;color:var(--txt)}
+  .ev .t b{color:var(--gold-hi);margin-right:8px;font-size:11px}
+  .ev .d{font-size:11px;color:var(--txt-mute);margin-top:3px;line-height:1.7}
+  .ev .e{font-size:10.5px;color:var(--green);margin-top:2px}
+  .tabs{display:flex;gap:16px;padding:7px 16px 0;border-bottom:1px solid var(--line)}
+  .tab{font-size:12px;color:var(--txt-dim);cursor:pointer;padding:2px 0 7px;
+    border-bottom:2px solid transparent}
+  .tab.on{color:var(--gold-hi);border-color:var(--amber)}
+  .tab:hover{color:var(--txt)}
+  .polBox{border-top:1px solid var(--line);padding:8px 16px 4px}
+  .polTitle{font-size:10.5px;color:var(--gold-dim);letter-spacing:2px;margin-bottom:6px}
+  .polTool{font-size:9.5px;color:var(--txt-mute)}
+  .polTip{float:right;letter-spacing:0;color:var(--txt-mute);font-size:9.5px}
+  .polGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .pol{border:1px solid var(--gold-dim);border-radius:3px;padding:4px 6px;font-size:10.5px;
+    color:var(--txt-dim);text-align:center;line-height:1.35;cursor:pointer}
+  .pol.on{border-color:var(--green);color:#cfe6c4;background:rgba(70,110,70,.16);cursor:default}
+  .pol.take{border-color:var(--amber);color:var(--gold-hi);background:rgba(224,174,99,.14)}
+  .pol.slot{border-style:dashed;color:var(--txt-mute);cursor:pointer}
+  .pol.off{opacity:.4;cursor:not-allowed}
+  .pol:hover{filter:brightness(1.2)}
+
+  /* ③ 侯爵册封（左槽位 / 右流程） */
+  #p-hou{width:760px;height:600px}
+  .houCols{display:flex;flex:1;overflow:hidden}
+  .houLeft{width:344px;border-right:1px solid var(--line);padding:10px 12px;overflow:auto;
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+  .houRight{flex:1;padding:10px 16px;font-size:12px;color:var(--txt-dim);overflow:auto}
+  .houCard{border:1px solid var(--gold-dim);border-radius:4px;padding:7px 9px;min-height:56px;cursor:pointer}
+  .houCard.on{background:rgba(205,171,104,.08);border-color:var(--amber)}
+  .houCard.sel{border-color:var(--gold-hi);box-shadow:0 0 10px rgba(239,215,154,.35)}
+  .houCard .n{font-size:13.5px;color:var(--gold-hi)}
+  .houCard .s{font-size:10px;color:var(--txt-mute);margin-top:3px}
+  .houCard .x{font-size:12px;color:var(--txt-mute);margin-bottom:3px}
+  .stepTitle{font-size:10.5px;color:var(--gold-dim);letter-spacing:2px;margin:8px 0 5px}
+  .pickList{display:flex;flex-direction:column;gap:5px}
+  .pick{border:1px solid var(--line);border-radius:3px;padding:4px 8px;font-size:11.5px;cursor:pointer;
+    display:flex;align-items:center;gap:8px}
+  .pick:hover{border-color:var(--gold-dim)}
+  .pick.on{border-color:var(--gold-hi);background:rgba(205,171,104,.10);color:var(--txt)}
+  .pick.no{opacity:.42;cursor:not-allowed}
+  .pick .tag2{margin-left:auto;font-size:10px;color:var(--txt-mute)}
+  .prev{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:11px;line-height:1.9}
+  .prev b{color:var(--gold-hi);font-weight:500}
+  .okBtn{margin-top:10px;border:1px solid var(--gold);border-radius:3px;padding:6px 0;text-align:center;
+    font-size:12.5px;color:var(--gold-hi);cursor:pointer}
+  .okBtn.no{opacity:.4;cursor:not-allowed}
+
+  /* ⑤ 侯国详情 */
+  #p-houinfo{width:320px;height:300px;left:auto;top:auto;right:110px;bottom:300px;transform:none}
+  #p-houinfo .body{padding:10px 14px;font-size:11.5px;color:var(--txt-dim);flex:1}
+  .kv{display:flex;justify-content:space-between;padding:2.5px 0;gap:10px}
+  .kv b{color:var(--txt);font-weight:500;text-align:right}
+  .slots{display:flex;gap:8px;margin-top:8px}
+  .slot{border:1px solid var(--gold-dim);border-radius:3px;padding:3px 8px;font-size:10.5px;color:var(--txt-dim)}
+
+  /* ⑦ 侯国地图标记 */
+  #p-houmap{width:420px;height:340px}
+  .hexWrap{position:relative;height:180px;display:flex;align-items:center;justify-content:center}
+  .hex{width:104px;height:60px;background:linear-gradient(#3c4a34,#26301f);
+    clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+    border:0;box-shadow:0 0 0 1px #8d7648 inset}
+  .hexTag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#c9a227,#7a5c14);
+    display:flex;align-items:center;justify-content:center;font-size:14px;color:#231a08;font-weight:700;
+    border:1px solid #efd79a}
+  .hexCity{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);
+    font-size:10.5px;color:var(--txt-dim);background:rgba(0,0,0,.5);padding:1px 8px;border-radius:3px}
+  .hexTip{margin:0 16px;border:1px solid var(--gold-dim);border-radius:4px;padding:8px 10px;
+    font-size:11px;color:var(--txt-dim);line-height:1.8;background:rgba(12,20,14,.9)}
+  .hexTip b{color:var(--gold-hi);display:block;margin-bottom:3px}
+
+  /* ⑨ 汉家秘府 */
+  #p-secret{width:520px;height:420px}
+  #p-secret .head{padding:9px 16px;font-size:11.5px;color:var(--txt-dim);border-bottom:1px solid var(--line);display:flex}
+  #p-secret .head .rt{margin-left:auto;color:var(--gold)}
+  #p-secret .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px 16px;flex:1}
+  .rel{border:1px solid var(--gold-dim);border-radius:4px;display:flex;align-items:center;justify-content:center;
+    font-size:11px;color:var(--txt-dim);text-align:center;padding:6px;line-height:1.3}
+  .rel.own{border-color:var(--purple);color:#d9c2ea;background:rgba(120,80,150,.14)}
+  #p-secret .sum{padding:8px 16px;border-top:1px solid var(--line);font-size:10.5px;color:var(--txt-mute)}
+  .setbar{height:5px;background:#26332a;border-radius:3px;margin-top:6px;overflow:hidden}
+  .setbar i{display:block;height:100%;width:30%;background:linear-gradient(90deg,#7a5c9c,#c0a0dd)}
+
+  /* ⑫ 爵位总览 */
+  #p-ranks{width:720px;height:440px}
+  #p-ranks .head{padding:8px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;
+    font-size:11px;color:var(--txt-dim)}
+  #p-ranks .head .rt{margin-left:auto}
+  .chip{border:1px solid var(--gold-dim);border-radius:10px;padding:1px 9px;font-size:10.5px;cursor:pointer}
+  .chip.on{background:rgba(224,174,99,.18);border-color:var(--amber);color:var(--gold-hi)}
+  #p-ranks .list{flex:1;overflow:auto;padding:6px 14px}
+  .rk{display:flex;align-items:center;gap:10px;height:46px;border-bottom:1px solid rgba(58,70,56,.5)}
+  .rk .ico{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#4a5238,#1b2118);
+    border:1px solid var(--gold-dim);flex:0 0 auto}
+  .rk .n{width:120px;font-size:13px;color:var(--txt)}
+  .rk .rank{width:86px;font-size:12px;color:var(--gold-hi)}
+  .rk .prog{width:78px;font-size:11px;color:var(--txt-dim)}
+  .rk .buy2{width:52px;font-size:10.5px;color:var(--txt-mute)}
+  .rk .st{margin-left:auto;font-size:10.5px;padding:1px 8px;border-radius:9px;border:1px solid}
+  .st.g{color:#9fd0a8;border-color:#3f6a48}
+  .st.b{color:#a9c4e6;border-color:#3d5680}
+  .st.r{color:#e6a09a;border-color:#7a4038}
+  .st.m{color:var(--txt-mute);border-color:#454f42}
+  #p-ranks .foot2{padding:7px 14px;border-top:1px solid var(--line);font-size:10.5px;color:var(--txt-mute)}
+
+  /* ② 事件弹窗 */
+  #p-event{width:460px;height:330px}
+  #p-event .art{height:150px;background:linear-gradient(160deg,#4a5b3a,#8a6a3a 60%,#2b2418);
+    border-bottom:1px solid var(--line);display:flex;align-items:flex-end;padding:8px 12px}
+  #p-event .art span{font-size:11px;color:#e9dfc0;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:3px}
+  #p-event .body{padding:10px 14px;font-size:12.5px;flex:1}
+  #p-event .body p{color:var(--txt-dim);font-size:11.5px;margin-top:6px;line-height:1.8}
+  #p-event .opts{display:flex;gap:10px;padding:0 14px 12px}
+  .opt{flex:1;border:1px solid var(--gold-dim);border-radius:4px;padding:6px 8px;font-size:11.5px;
+    color:var(--txt-dim);cursor:pointer}
+  .opt b{color:var(--gold-hi);display:block;font-size:10px;letter-spacing:1px;margin-bottom:2px}
+  .opt:hover{border-color:var(--gold-hi);background:rgba(205,171,104,.08)}
+
+  #hintbar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:11.5px;
+    color:var(--txt-mute);background:rgba(0,0,0,.45);padding:6px 16px;border:1px solid var(--line);border-radius:3px;z-index:3}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="map"></div>
+
+  <div id="topbar">
+    <div class="res"><span class="dot d-gold"></span><b>2205</b><span style="color:var(--txt-mute)">(+16)</span></div>
+    <div class="res"><span class="dot d-sci"></span><b>120</b><span style="color:var(--txt-mute)">(+7.5)</span></div>
+    <div class="res"><span class="dot d-cul"></span><b>55</b><span style="color:var(--txt-mute)">(+11)</span></div>
+    <div class="res"><span class="dot d-fai"></span><b>10</b></div>
+    <div class="res"><span class="dot d-hap"></span><b>26</b></div>
+    <div class="spacer"></div>
+    <div class="turnbox"><span>回合 <b>1</b></span><span>公元前 3965 年</span></div>
+  </div>
+
+  <!-- 顶栏中央一列：编年 HUD + 信息条 -->
+  <div id="hudCol">
+    <div id="chroHud">
+      <div class="hd">
+        <span class="era">元朔</span><span class="sub">27 / 30</span>
+        <span class="next">→ <b>元狩</b></span>
+      </div>
+      <div class="bar"><div class="fill"></div></div>
+      <div class="dots" id="chroDots"></div>
+      <div class="list" id="chroList"></div>
+    </div>
+    <div id="strip">
+      <span data-open="p-ranks" title="军卫名额 3 / 11（随纪年 +1）">爵位<b>6</b></span>
+      <span data-open="p-era">功勋<b>27</b></span>
+      <span data-open="p-secret">宝物<b>3 / 10</b></span>
+      <span data-open="p-duhu">都护<b>3</b></span>
+      <span class="act" data-open="p-hou">封侯<b>3 / 7</b></span>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+
+  <div id="unitpanel">
+    <div class="portrait"></div>
+    <div class="info">
+      <b>虎贲骑（精英重骑兵）</b>
+      移动力 4/6　战斗力 45　射程 2　军功爵 5 级
+    </div>
+    <div class="miniBtn" data-open="p-card">爵位</div>
+  </div>
+  <div id="minimap">小地图</div>
+
+  <!-- ① 军功爵卡 -->
+  <div class="panel" id="p-card">
+    <div class="ptitle">军 功 爵</div>
+    <div class="body">
+      <div class="uhead">
+        <div class="uicon"></div>
+        <div>
+          <div class="uname">虎贲骑</div>
+          <div class="umeta">战斗力 45 · 射程 2 · 军功爵 5 级</div>
+        </div>
+      </div>
+
+      <div class="secHead">军 功 爵</div>
+      <div class="milRow">
+        <span class="milName">大夫</span>
+        <span class="milProg">23 / 34</span>
+        <span class="rankBar"><i style="width:68%"></i></span>
+      </div>
+      <div class="src">战功来源：击杀 15 · 攻城 1 座（+8）＝ 23</div>
+
+      <div class="secHead">武 功 爵</div>
+      <div class="wuRow">
+        <span class="wuName">未购</span>
+        <span style="font-size:11px;color:var(--txt-dim)">造士 100 金起</span>
+        <span class="buyBtn" data-open="p-shop">购 爵</span>
+      </div>
+      <div class="warn">购爵后停止累积战功；千夫可折算一次</div>
+
+      <div class="secHead">当前效果</div>
+      <div class="eff">大夫：攻击 +15%<br>（军功爵 1–5 级效果累加）</div>
+    </div>
+    <div class="pfoot">
+      <div class="cardBtn" data-open="p-ranks">总 览</div>
+      <div class="cardBtn" data-close>关 闭</div>
+    </div>
+  </div>
+
+  <!-- ④ 武功爵 · 购爵 -->
+  <div class="panel" id="p-shop">
+    <div class="ptitle">武 功 爵 · 购 爵</div>
+    <div class="head">金币 <b>1 240</b>　军卫名额 <b>3 / 11</b></div>
+    <div class="cols"><span>级</span><span>爵名</span><span>金币</span><span>状态</span></div>
+    <div class="list" id="shopList"></div>
+    <div class="foots">
+      购爵即停止累积战功；千夫（7 级）可折算一次为军功爵大夫（5 级）。<br>
+      军卫（11 级）另占 1 个名额；名额自建元起每纪年 +1。
+    </div>
+    <div class="pfoot"><div class="xbtn" data-close>关 闭</div></div>
+  </div>
+
+  <!-- ⑧ 都护府（已实现版） -->
+  <div class="panel" id="p-duhu">
+    <div class="ptitle">河 南 郡 · 都 护 府</div>
+    <div class="head" id="duhuHead"></div>
+    <div class="cols">
+      <div class="left" id="duhuList"></div>
+      <div class="right" id="duhuRight"></div>
+    </div>
+    <div class="pfoot"><div class="xbtn" data-close>关 闭</div></div>
+  </div>
+
+  <!-- ⑥ 纪年详情 -->
+  <div class="panel" id="p-era">
+    <div class="ptitle">纪 年 详 情</div>
+    <div class="head">
+      <div class="n">元狩</div>
+      <div>门槛 30 · 侯国 +1 · 解锁武功爵 10 级</div>
+      <div class="tags"><span>史事：霍去病封冠军侯</span><span>时代：启蒙</span></div>
+    </div>
+    <div class="tabs">
+      <span class="tab on" data-tab="ev">纪年事件</span>
+      <span class="tab" data-tab="pol">政策卡</span>
+    </div>
+    <div class="list" id="eraList"></div>
+    <div class="polBox" id="eraPol" style="display:none">
+      <div class="polTitle">常驻政策（解锁即生效，不可卸下）</div>
+      <div class="polGrid" id="polPassive"></div>
+      <div class="polTitle" style="margin-top:8px">政策槽 <span id="slotHint">2 / 2</span>
+        <span class="polTip">点击卡池装配 · 点击槽位卸下 · 换装冷却 10 回合</span></div>
+      <div class="polGrid" id="polSlots"></div>
+      <div class="polTitle" style="margin-top:8px">可装配卡池</div>
+      <div class="polGrid" id="polPool"></div>
+    </div>
+    <div class="pfoot"><div class="xbtn" data-close>关 闭</div></div>
+  </div>
+
+  <!-- ③ 列侯册封（两步：选空位 → 选单位/封地 → 确认） -->
+  <div class="panel" id="p-hou">
+    <div class="ptitle">列 侯 册 封<span class="rt" id="houCount">已封 3 / 7</span></div>
+    <div class="houCols">
+      <div class="houLeft" id="houGrid"></div>
+      <div class="houRight" id="houFlow"></div>
+    </div>
+    <div class="pfoot"><div class="xbtn" data-close>关 闭</div></div>
+  </div>
+
+  <!-- ⑤ 侯国详情 -->
+  <div class="panel" id="p-houinfo">
+    <div class="ptitle" id="hiTitle" style="font-size:14px;letter-spacing:1px">蓝田侯 · 蓝田</div>
+    <div class="body" id="hiBody"></div>
+    <div class="pfoot">
+      <div class="cardBtn" id="hiMap">地图</div>
+      <div class="cardBtn" data-close>关 闭</div>
+    </div>
+  </div>
+
+  <!-- ⑦ 侯国地图标记 -->
+  <div class="panel" id="p-houmap">
+    <div class="ptitle">侯 国 标 记<span class="rt">格子改良设施</span></div>
+    <div class="hexWrap">
+      <div class="hex"></div>
+      <div class="hexTag">侯</div>
+      <div class="hexCity">蓝田侯 · 长安</div>
+    </div>
+    <div class="hexTip">
+      <b>蓝田侯国</b>
+      +2 金 · +1 粮 · +1 文化<br>
+      防御 +20%<br>
+      宾卫 2 / 3<br>
+      <span style="opacity:.8">侯：期门禁军（列侯）</span>
+    </div>
+    <div class="pfoot"><div class="xbtn" data-close>关 闭</div></div>
+  </div>
+
+  <!-- ⑨ 汉家秘府 -->
+  <div class="panel" id="p-secret">
+    <div class="ptitle">汉 家 秘 府<span class="rt">3 / 10 件</span></div>
+    <div class="head"><span>宝物陈列</span></div>
+    <div class="grid" id="relGrid"></div>
+    <div class="sum">套装加成：3 件 ✓（+2 文化 +1 旅游）｜6 件未达｜10 件未达
+      <div class="setbar"><i></i></div>
+    </div>
+    <div class="pfoot"><div class="xbtn" data-close>关 闭</div></div>
+  </div>
+
+  <!-- ⑫ 爵位总览 -->
+  <div class="panel" id="p-ranks">
+    <div class="ptitle">爵 位 总 览<span class="rt">共 6 支</span></div>
+    <div class="head">
+      <span class="chip on">全部</span><span class="chip">军功爵</span>
+      <span class="chip">武功爵</span><span class="chip">可封侯</span>
+      <span class="rt">军卫 3 / 11 · 战功 17 · 事功 10</span>
+    </div>
+    <div class="list" id="rankList"></div>
+    <div class="foot2">点击行可跳转到该单位；「购爵」按城市金币结算；「册封」需任一 11 级 + 空侯位。</div>
+    <div class="pfoot"><div class="xbtn" data-close>关 闭</div></div>
+  </div>
+
+  <!-- ② 事件弹窗 -->
+  <div class="panel" id="p-event">
+    <div class="ptitle">马 邑 之 谋</div>
+    <div class="art"><span>事件插图</span></div>
+    <div class="body">
+      战城南，死郭北，野死不葬乌可食。
+      <p>汉军伏于马邑，欲诱匈奴主力而歼之。单于察觉而退，功虽未成，边患自此始。</p>
+    </div>
+    <div class="opts">
+      <div class="opt"><b>甲</b>单：该单位 +1 移动</div>
+      <div class="opt"><b>乙</b>加：+150 金</div>
+    </div>
+  </div>
+
+  <div id="hintbar">顶栏「元朔」展开年表；信息栏每段可点开对应面板 · 单位面板「爵位」开军功爵卡 · Esc 关闭</div>
+</div>
+
+<script>
+/* 原型自检：脚本出错时把错误显示在底部提示条，便于截图定位 */
+window.onerror = function (m, u, l) {
+  var el = document.getElementById("hintbar");
+  if (el) el.textContent = "ERR: " + m + " @" + l;
+  return false;
+};
+const $ = s => document.querySelector(s);
+
+/* ================== 数据 ================== */
+const ERAS = [
+  {n:"建元",th:0},{n:"元光",th:12},{n:"元朔",th:21},{n:"元狩",th:30},
+  {n:"元鼎",th:40},{n:"元封",th:51},{n:"太初",th:60},{n:"天汉",th:70},
+  {n:"太始",th:80},{n:"征和",th:90},{n:"后元",th:104}
+];
+const CUR = 2, PROGRESS = 27;
+
+/* 武功爵：1–7 可购，8–11 编年未达；已购 1–5（示例） */
+const SHOP = [
+  [1,"造士",100,"buy"],[2,"闲舆卫",150,"buy"],[3,"良士",200,"buy"],
+  [4,"元戎士",300,"buy"],[5,"官首",450,"buy"],[6,"秉铎",650,"buy"],
+  [7,"千夫",900,"buy"],[8,"乐卿",1200,"lock"],[9,"执戎",1000,"lock"],
+  [10,"政戾庶长",1500,"lock"],[11,"军卫",2000,"lock"]
+];
+const DUHU = {
+  head:"洛阳　人口 1　藩属 2（分治 0）　属国 1",
+  cs:[["喀布尔","距 6 格 · 人口 5","同盟"],["蒙巴萨","距 5 格 · 人口 4","中立"]],
+  subj:[["叶城","距 7 格 · 人口 3","内属"]],
+  yields:[["文化","+6"],["食物","+6"],["生产","+0"],
+          ["属国 1　科研/金币","+3 / +3"],["管辖范围","8 格"],["维护费","−2 金/回合"]]
+};
+/* ===== 侯国 ===== */
+const HOU = [
+  {name:"蓝田侯", county:"蓝田", city:"长安", unit:"期门禁军", y:"+2 金 · +1 粮 · +1 文化", def:"+20%（驻军 +10%）", g:["期门卫","—","空"]},
+  {name:"新丰侯", county:"新丰", city:"长安", unit:"承影", y:"+1 金 · +2 粮", def:"+15%", g:["承影卫","—","空"]},
+  {name:"杜陵侯", county:"杜陵", city:"洛阳", unit:"玄女", y:"+1 金 · +1 文化", def:"+20%", g:["玄女卫","—","空"]},
+  null, null, null, null
+];
+/* 可受封单位（11 级：大庶长 / 军卫）；其余未达 */
+const HOU_UNITS = [
+  {n:"功勋卫军", rank:"军卫 11", ok:true},
+  {n:"虎贲骑", rank:"大夫 5", ok:false},
+  {n:"承影", rank:"右庶长 9", ok:false}
+];
+const HOU_CITIES = [
+  {c:"长安", county:"栎阳", ok:true},
+  {c:"洛阳", county:"偃师", ok:true},
+  {c:"长安", county:"蓝田", ok:false},
+  {c:"长安", county:"新丰", ok:false}
+];
+let houSel = null, houUnit = null, houCity = null;
+
+function renderHou(){
+  $("#houCount").textContent = `已封 ${HOU.filter(Boolean).length} / 7`;
+  $("#houGrid").innerHTML = HOU.map((h,i)=>
+    h ? `<div class="houCard on ${houSel===i?"sel":""}" data-houslot="${i}">
+           <div class="n">${h.name}</div><div class="s">${h.city} · ${h.unit}</div></div>`
+      : `<div class="houCard ${houSel===i?"sel":""}" data-houslot="${i}">
+           <div class="x">空位</div><div class="s">待册封</div></div>`).join("");
+
+  const h = houSel != null ? HOU[houSel] : null;
+  if (h) {   /* 已封：显示详情与撤销 */
+    $("#houFlow").innerHTML = `
+      <div class="stepTitle">已 封 侯 国</div>
+      <div class="prev">
+        <b>${h.name} · ${h.county}</b><br>
+        所属城市　${h.city}<br>
+        受封单位　${h.unit}（列侯）<br>
+        产出　${h.y}<br>
+        防御　${h.def}<br>
+        宾卫　${h.g.join("　")}
+      </div>
+      <div class="okBtn" data-houinfo="${houSel}">查看详情 / 地图</div>`;
+    bindHou();
+    return;
+  }
+  if (houSel == null) {
+    $("#houFlow").innerHTML = `<div class="stepTitle">册 封 流 程</div>
+      <div class="prev">① 点左侧任一<b>空位</b><br>
+      ② 选一名 <b>11 级</b>单位（大庶长 / 军卫）<br>
+      ③ 选一座城市，自动取该城未封之县为侯号<br>
+      ④ 确认：消耗 1 个侯位，该单位改为列侯</div>
+      <div class="prev" style="border-top:none;padding-top:2px">
+      规则：任一轨 11 级 + 空余侯位；侯国不可重叠，同城不可双封。</div>`;
+    bindHou();
+    return;
+  }
+  /* 空位：走三步 */
+  $("#houFlow").innerHTML = `
+    <div class="stepTitle">① 受 封 单 位</div>
+    <div class="pickList">${HOU_UNITS.map((u,i)=>
+      `<div class="pick ${u.ok?"":"no"} ${houUnit===i?"on":""}" data-houunit="${i}">
+         ${u.n}<span class="tag2">${u.rank}${u.ok?"":" · 未达"}</span></div>`).join("")}</div>
+    <div class="stepTitle">② 封 地（城市 · 县）</div>
+    <div class="pickList">${HOU_CITIES.map((c,i)=>
+      `<div class="pick ${c.ok?"":"no"} ${houCity===i?"on":""}" data-houcity="${i}">
+         ${c.c} · ${c.county}<span class="tag2">${c.ok?"可用":"已封"}</span></div>`).join("")}</div>
+    <div class="prev">
+      侯号　<b>${houCity!=null && HOU_CITIES[houCity].ok ? HOU_CITIES[houCity].county + "侯" : "—"}</b><br>
+      产出　<b>+2 金 · +1 粮 · +1 文化</b>（随城市人口 ×1）<br>
+      防御　<b>+20%</b>（驻军再 +10%）<br>
+      宾卫　<b>3 个名额</b>（可指派卫队单位）
+    </div>
+    <div class="okBtn ${(houUnit!=null && houCity!=null)?"":"no"}" data-houok="1">确 认 册 封</div>`;
+  bindHou();
+}
+
+function bindHou(){
+  document.querySelectorAll("[data-houslot]").forEach(el=>
+    el.addEventListener("click", ()=>{
+      houSel = +el.dataset.houslot; houUnit = null; houCity = null; renderHou();
+    }));
+  document.querySelectorAll("[data-houunit]").forEach(el=>
+    el.addEventListener("click", ()=>{
+      const i = +el.dataset.houunit;
+      if (!HOU_UNITS[i].ok) return;
+      houUnit = i; renderHou();
+    }));
+  document.querySelectorAll("[data-houcity]").forEach(el=>
+    el.addEventListener("click", ()=>{
+      const i = +el.dataset.houcity;
+      if (!HOU_CITIES[i].ok) return;
+      houCity = i; renderHou();
+    }));
+  const ok = document.querySelector("[data-houok]");
+  if (ok) ok.addEventListener("click", ()=>{
+    if (houUnit == null || houCity == null) return;
+    const u = HOU_UNITS[houUnit], c = HOU_CITIES[houCity];
+    HOU[houSel] = {name:c.county+"侯", county:c.county, city:c.c, unit:u.n,
+      y:"+2 金 · +1 粮 · +1 文化", def:"+20%（驻军 +10%）", g:["—","—","空"]};
+    houSel = null; houUnit = null; houCity = null; renderHou();
+  });
+  document.querySelectorAll("[data-houinfo]").forEach(el=>
+    el.addEventListener("click", ()=>{ showHouInfo(+el.dataset.houinfo); open("p-houinfo"); }));
+}
+renderHou();
+
+function showHouInfo(i){
+  const h = HOU[i]; if (!h) return;
+  $("#hiTitle").textContent = `${h.name} · ${h.county}`;
+  $("#hiBody").innerHTML = `
+    <div class="kv"><span>所属城市</span><b>${h.city}</b></div>
+    <div class="kv"><span>受封单位</span><b>${h.unit}（列侯）</b></div>
+    <div class="kv"><span>产出</span><b>${h.y}</b></div>
+    <div class="kv"><span>防御</span><b>${h.def}</b></div>
+    <div class="kv"><span>宾卫</span><b>${h.g.filter(x=>x!=="—"&&x!=="空").length} / 3</b></div>
+    <div class="slots">${h.g.map(x=>`<span class="slot">${x}</span>`).join("")}</div>`;
+  $("#hiMap").onclick = ()=>open("p-houmap");
+}
+$("#hiMap").addEventListener("click", ()=>open("p-houmap"));
+const ERA_EVENTS = [
+  ["YX1","封冠军侯","霍去病，首座侯国建立","首座侯国 +1"],
+  ["YX2","出陇西","失我祁连山，使我六畜不蕃息","击杀 25"],
+  ["YX3","河西之战","战城南，死郭北","攻陷 2 城"],
+  ["YX4","浑邪王降","浑邪王率众来降","俘获敌军"],
+  ["YX5","盐铁官营","山海之利，尽入于官","金币 ≥ 500"]
+];
+const RELICS = ["苏武持节","泰山刻石","木雕流马","受命于天","苏武节旄",
+                "铜镜符","长信宫灯","马踏飞燕","酒泉夜光杯","玉玺金缕"];
+const RELIC_OWN = 3;
+const RANKS = [
+  ["期门禁军","大庶长 11","150 / —","未购","可封侯","g"],
+  ["虎贲骑","大夫 5","23 / 34","未购","未达","m"],
+  ["承影","右庶长 9","88 / 116","未购","未达","m"],
+  ["功勋卫军","无爵","0 / 2","千夫 7","可购爵","b"],
+  ["弩兵","无爵","0 / 2","造士 1","战功冻结","r"],
+  ["骑士","上造 2","5 / 9","未购","未达","m"]
+];
+
+/* ================== 渲染 ================== */
+
+$("#chroDots").innerHTML = ERAS.map((e,i)=>
+  `<i class="dd ${i<CUR?"done":(i===CUR?"cur":"")}"></i>`).join("");
+
+$("#chroList").innerHTML = ERAS.map((e,i)=>{
+  const done = i<CUR, cur = i===CUR;
+  return `<div class="er ${done?"done":(cur?"cur":"")}">
+    <span class="n">${e.n}</span><span class="t">${PROGRESS} / ${e.th}</span>
+    ${cur?'<span class="now">当前</span>':(done?'<span class="ok">✓</span>':'')}</div>`;
+}).join("");
+document.querySelectorAll("#chroList .er").forEach(el=>
+  el.addEventListener("click", ev=>{ ev.stopPropagation(); open("p-era"); }));
+
+$("#shopList").innerHTML = SHOP.map(([lv,n,c,st])=>{
+  const label = st==="buy" ? "购爵" : (st==="done" ? "已购" : "编年未达");
+  return `<div class="wgRow"><span class="lv">${lv}</span>
+    <span class="nm">${n}</span><span class="p">${c} 金</span>
+    <span class="st ${st}">${label}</span></div>`;
+}).join("");
+
+$("#duhuHead").innerHTML = DUHU.head;
+$("#duhuList").innerHTML =
+  `<div class="secTitle">藩　属</div>` +
+  DUHU.cs.map(([n,m,r])=>`<div class="row2"><div class="ico"></div>
+    <div><div class="nm">${n}</div><div class="mt">${m}</div></div>
+    <div class="rt">${r}</div></div>`).join("") +
+  `<div class="secTitle">属　国</div>` +
+  DUHU.subj.map(([n,m,r])=>`<div class="row2"><div class="ico" style="border-color:#c9a227"></div>
+    <div><div class="nm">${n}</div><div class="mt">${m}</div></div>
+    <div class="rt">${r}</div></div>`).join("");
+$("#duhuRight").innerHTML =
+  `<div style="color:var(--gold-hi);margin-bottom:6px">都护所得</div>` +
+  DUHU.yields.map(([k,v])=>`<div class="yield"><span>${k}</span><span class="v">${v}</span></div>`).join("") +
+  `<div class="hint">建成建筑、训练单位或购买地块时结算一次，仅计入管辖范围内的同盟城邦与内属之城；城邦被占领或失去同盟时，该项收益失效。</div>`;
+
+$("#eraList").innerHTML = ERA_EVENTS.map(([t,n,d,e])=>
+  `<div class="ev"><div class="t"><b>${t}</b>${n}</div>
+    <div class="d">${d}</div><div class="e">${e}</div></div>`).join("");
+
+/* 政策卡：常驻（解锁即生效）/ 可装配（有槽位，手动换装）/ 未解锁 */
+const POL = [
+  {era:"建元", name:"独尊儒术", kind:"passive", eff:"文化 +1", eraIdx:0},
+  {era:"元光", name:"马邑之谋", kind:"slot", eff:"骑乘单位 +1 移动", eraIdx:1},
+  {era:"元朔", name:"推恩令", kind:"slot", eff:"城邦影响力 +25%", eraIdx:2},
+  {era:"元狩", name:"盐铁官营", kind:"slot", eff:"金币 +2 / 城", eraIdx:3},
+  {era:"元鼎", name:"察举制", kind:"slot", eff:"伟人点数 +10%", eraIdx:4},
+  {era:"元封", name:"封禅", kind:"slot", eff:"快乐 +2", eraIdx:5},
+  {era:"太初", name:"天马", kind:"slot", eff:"骑兵 +10% 战斗力", eraIdx:6},
+  {era:"天汉", name:"苏武持节", kind:"slot", eff:"外交 +20", eraIdx:7},
+  {era:"太始", name:"都护府", kind:"slot", eff:"都护收益 +1 份", eraIdx:8},
+  {era:"征和", name:"巫蛊", kind:"slot", eff:"琴塞 −1 忠诚，+3 战功", eraIdx:9},
+  {era:"后元", name:"轮台诏", kind:"slot", eff:"维护费 −20%", eraIdx:10}
+];
+const SLOTS = 2;                       /* 当前纪年允许装 2 张 */
+let equipped = [1, 2];                 /* 已装：马邑之谋、推恩令 */
+
+function renderPol(){
+  const passive = POL.filter(p => p.kind === "passive" && p.eraIdx <= CUR);
+  $("#polPassive").innerHTML = passive.map(p =>
+    `<div class="pol on">${p.name}<br><span style="font-size:9px;opacity:.75">${p.era} · 常驻</span></div>`
+  ).join("") || `<div class="pol off">—</div>`;
+
+  /* 槽位 */
+  let slots = "";
+  for (let i = 0; i < SLOTS; i++) {
+    const id = equipped[i];
+    if (id == null) {
+      slots += `<div class="pol slot">空槽<br><span style="font-size:9px">点击下方卡牌装配</span></div>`;
+    } else {
+      const p = POL[id];
+      slots += `<div class="pol take" data-unequip="${id}">${p.name}<br>
+        <span style="font-size:9px;opacity:.8">${p.eff}</span></div>`;
+    }
+  }
+  $("#polSlots").innerHTML = slots;
+  $("#slotHint").textContent = `${equipped.filter(x=>x!=null).length} / ${SLOTS}`;
+
+  /* 卡池：已解锁且未装配 */
+  const pool = POL.filter(p => p.kind === "slot" && p.eraIdx <= CUR && !equipped.includes(POL.indexOf(p)));
+  const locked = POL.filter(p => p.kind === "slot" && p.eraIdx > CUR);
+  $("#polPool").innerHTML =
+    pool.map(p => `<div class="pol" data-equip="${POL.indexOf(p)}">${p.name}<br>
+      <span style="font-size:9px;opacity:.8">${p.eff}</span></div>`).join("") +
+    locked.map(p => `<div class="pol off">${p.name}<br>
+      <span style="font-size:9px">${p.era} 解锁</span></div>`).join("");
+
+  /* 交互 */
+  document.querySelectorAll("[data-equip]").forEach(el =>
+    el.addEventListener("click", () => {
+      const id = +el.dataset.equip;
+      const free = equipped.indexOf(null);
+      if (free >= 0) { equipped[free] = id; renderPol(); }
+    }));
+  document.querySelectorAll("[data-unequip]").forEach(el =>
+    el.addEventListener("click", () => {
+      const id = +el.dataset.unequip;
+      const i = equipped.indexOf(id);
+      if (i >= 0) { equipped[i] = null; renderPol(); }
+    }));
+}
+renderPol();
+
+/* 纪年详情：事件 / 政策卡 两个页签 */
+document.querySelectorAll("#p-era .tab").forEach(t =>
+  t.addEventListener("click", () => {
+    document.querySelectorAll("#p-era .tab").forEach(x => x.classList.remove("on"));
+    t.classList.add("on");
+    const pol = t.dataset.tab === "pol";
+    $("#eraList").style.display = pol ? "none" : "block";
+    $("#eraPol").style.display = pol ? "block" : "none";
+  }));
+
+$("#relGrid").innerHTML = RELICS.map((n,i)=>
+  `<div class="rel ${i<RELIC_OWN?"own":""}">${n}</div>`).join("");
+$("#rankList").innerHTML = RANKS.map(([n,r,p,b,s,cls])=>
+  `<div class="rk"><span class="ico"></span><span class="n">${n}</span>
+    <span class="rank">${r}</span><span class="prog">${p}</span>
+    <span class="buy2">${b}</span><span class="st ${cls}">${s}</span></div>`).join("");
+
+/* 浮动提示 */
+$("#toasts").innerHTML = ["事件 +1　击败敌军","晋升：右庶长（军功爵 9 级）",
+  "事件：马邑之谋","侯位已开放：可册封 1 座侯国"]
+  .map(t=>`<div class="toast">${t}</div>`).join("");
+
+/* ================== 交互 ================== */
+$("#chroHud").addEventListener("click", ()=>$("#chroHud").classList.toggle("open"));
+
+function open(id){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("show"));
+  const el = document.getElementById(id);
+  if (el) el.classList.add("show");
+}
+document.querySelectorAll("[data-open]").forEach(el=>
+  el.addEventListener("click", e=>{ e.stopPropagation(); open(el.dataset.open); }));
+document.querySelectorAll("[data-close]").forEach(b=>
+  b.addEventListener("click", ()=>document.querySelectorAll(".panel").forEach(p=>p.classList.remove("show"))));
+document.addEventListener("keydown", e=>{
+  if (e.key==="Escape") document.querySelectorAll(".panel").forEach(p=>p.classList.remove("show"));
+});
+document.querySelectorAll(".chip").forEach(c=>
+  c.addEventListener("click", ()=>{
+    document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+    c.classList.add("on");
+  }));
+
+if (location.hash === "#expanded") $("#chroHud").classList.add("open");
+else if (location.hash === "#pol") {
+  open("p-era");
+  const t = document.querySelector('#p-era .tab[data-tab="pol"]');
+  if (t) t.click();
+} else if (location.hash === "#houflow") {
+  open("p-hou");
+  houSel = 3; houUnit = 0; houCity = 0; renderHou();
+} else if (location.hash) open(location.hash.slice(1));
+
+function fit(){
+  const s = Math.min(innerWidth/1600, innerHeight/900);
+  document.getElementById("stage").style.transform = `scale(${s})`;
+}
+addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>
