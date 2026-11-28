@@ -136,9 +136,9 @@ local function ShowPromos(route, lv)
 			if i <= lv then
 				a = 1.0
 			elseif i == lv + 1 then
-				a = 0.78
+				a = 0.85
 			else
-				a = 0.38
+				a = 0.5
 			end
 			ico:SetAlpha(a)
 			lbl:SetAlpha(a)
