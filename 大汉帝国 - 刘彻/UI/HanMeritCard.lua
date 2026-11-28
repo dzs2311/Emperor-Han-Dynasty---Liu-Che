@@ -1,5 +1,6 @@
 -- 精简爵位卡 · 对齐设计稿：160 球徽 + 属性行 + 3×4 效果 + 主次路线互换
 include("IconSupport")
+include("InstanceManager")
 print("[Han] MeritCard loading")
 
 local ATLAS="Han_Merit_atlas"   -- 显示用主图集；fill 版只作进度填充
