@@ -94,6 +94,14 @@
   .detail .hd .t{position:absolute;left:2px;top:26px;font-size:12.5px;color:var(--txt-dim)}
   .detail .hd .w{position:absolute;right:2px;top:2px;font-size:15px}
 
+
+  /* 阶级（士/大夫/卿/侯） */
+  .band{position:absolute;border:1px solid;border-radius:8px;background:rgba(255,255,255,.022)}
+  .band .bn{position:absolute;left:9px;top:3px;font-size:11.5px;letter-spacing:1px;opacity:.95}
+  .nd.bs .badge{border-color:#b58a5a}
+  .nd.bd .badge{border-color:#aeb9bf}
+  .nd.bq .badge{border-color:#e2c581}
+  .nd.bh .badge{border-color:#d98a6a}
   /* ===== 阶梯三种排布 ===== */
   #ladder{position:absolute;left:22px;top:300px;width:956px;height:300px}
   .nd{position:absolute;width:64px;height:64px;transition:none}
@@ -138,7 +146,7 @@
     <div class="stat" style="left:186px;top:70px">移动<b>6</b></div>
     <div class="stat" style="left:342px;top:70px">射程<b>1</b></div>
 
-    <div class="sec" style="top:102px">军功爵</div>
+    <div class="sec" style="top:102px">军功爵<span style="margin-left:12px;font-size:12px;letter-spacing:.5px;opacity:.9"><span style="color:#b58a5a">士</span><span style="color:#5a6657">·</span><span style="color:#aeb9bf">大夫</span><span style="color:#5a6657">·</span><span style="color:#e2c581">卿</span><span style="color:#5a6657">·</span><span style="color:#d98a6a">侯</span></span></div>
     <div class="gl" style="position:absolute;left:30px;top:126px;width:460px"></div>
     <div class="badge" style="left:30px;top:132px;width:160px;height:160px">
       <span class="glyph" style="font-size:62px">庶</span></div>
@@ -150,18 +158,20 @@
     <div class="pfill" style="left:204px;top:196px;width:208px"></div>
     <div class="lbl d" style="left:204px;top:210px">累计战功 88</div>
 
-    <div class="cell got" style="left:30px;top:296px"><div class="ic">士</div><div class="nm">公士</div></div>
-    <div class="cell got" style="left:186px;top:296px"><div class="ic">造</div><div class="nm">上造</div></div>
-    <div class="cell got" style="left:342px;top:296px"><div class="ic">簪</div><div class="nm">簪褭</div></div>
-    <div class="cell got" style="left:30px;top:334px"><div class="ic">更</div><div class="nm">不更</div></div>
-    <div class="cell got" style="left:186px;top:334px"><div class="ic">夫</div><div class="nm">大夫</div></div>
-    <div class="cell got" style="left:342px;top:334px"><div class="ic">官</div><div class="nm">官大夫</div></div>
-    <div class="cell got" style="left:30px;top:372px"><div class="ic">乘</div><div class="nm">公乘</div></div>
-    <div class="cell got" style="left:186px;top:372px"><div class="ic">五</div><div class="nm">五大夫</div></div>
-    <div class="cell got" style="left:342px;top:372px"><div class="ic">庶</div><div class="nm">右庶长</div></div>
-    <div class="cell lock" style="left:30px;top:410px"><div class="ic">庶</div><div class="nm">大庶长</div></div>
-    <div class="cell lock" style="left:186px;top:410px"><div class="ic">造</div><div class="nm">大上造</div></div>
-    <div class="cell lock" style="left:342px;top:410px"><div class="ic">侯</div><div class="nm">列侯（需册封）</div></div>
+    <div class="cell got" style="left:30px;top:296px;width:108px;border-color:#b58a5a"><div class="ic" style="border-color:#b58a5a">士</div><div class="nm">公士</div></div>
+    <div class="cell got" style="left:147px;top:296px;width:108px;border-color:#b58a5a"><div class="ic" style="border-color:#b58a5a">造</div><div class="nm">上造</div></div>
+    <div class="cell got" style="left:264px;top:296px;width:108px;border-color:#b58a5a"><div class="ic" style="border-color:#b58a5a">簪</div><div class="nm">簪褭</div></div>
+    <div class="cell got" style="left:381px;top:296px;width:108px;border-color:#b58a5a"><div class="ic" style="border-color:#b58a5a">更</div><div class="nm">不更</div></div>
+    <div class="cell got" style="left:30px;top:334px;width:108px;border-color:#aeb9bf"><div class="ic" style="border-color:#aeb9bf">夫</div><div class="nm">大夫</div></div>
+    <div class="cell got" style="left:147px;top:334px;width:108px;border-color:#aeb9bf"><div class="ic" style="border-color:#aeb9bf">官</div><div class="nm">官大夫</div></div>
+    <div class="cell got" style="left:264px;top:334px;width:108px;border-color:#aeb9bf"><div class="ic" style="border-color:#aeb9bf">乘</div><div class="nm">公乘</div></div>
+    <div class="cell got" style="left:381px;top:334px;width:108px;border-color:#aeb9bf"><div class="ic" style="border-color:#aeb9bf">五</div><div class="nm">五大夫</div></div>
+    <div class="cell got" style="left:30px;top:372px;width:108px;border-color:#e2c581"><div class="ic" style="border-color:#e2c581">庶</div><div class="nm">右庶长</div></div>
+    <div class="cell lock" style="left:147px;top:372px;width:108px;border-color:#e2c581"><div class="ic" style="border-color:#e2c581">庶</div><div class="nm">大庶长</div></div>
+    <div class="cell lock" style="left:264px;top:372px;width:108px;border-color:#e2c581"><div class="ic" style="border-color:#e2c581">造</div><div class="nm">大上造</div></div>
+    <div class="cell lock" style="left:381px;top:372px;width:108px;border-color:#d98a6a"><div class="ic" style="border-color:#d98a6a">侯</div><div class="nm">列侯<span style="position:absolute;right:4px;top:2px;color:#e2c581;font-size:9px;opacity:.85">册</span></div></div>
+
+    
 
     <div class="sec" style="top:462px">武功爵
       <span style="color:var(--txt-dim);margin-left:8px;font-size:12px">未购 · 与军功互斥</span></div>
@@ -185,7 +195,7 @@
     <div class="stat" style="left:186px;top:70px">移动<b>3</b></div>
     <div class="stat" style="left:342px;top:70px">射程<b>—</b></div>
 
-    <div class="sec" style="top:102px">武功爵</div>
+    <div class="sec" style="top:102px">武功爵<span style="margin-left:12px;font-size:12px;letter-spacing:.5px;opacity:.9"><span style="color:#b58a5a">士</span><span style="color:#5a6657">·</span><span style="color:#aeb9bf">大夫</span><span style="color:#5a6657">·</span><span style="color:#e2c581">卿</span><span style="color:#5a6657">·</span><span style="color:#d98a6a">侯</span></span></div>
     <div class="gl" style="position:absolute;left:30px;top:126px;width:460px"></div>
     <div class="badge" style="left:30px;top:132px;width:160px;height:160px">
       <span class="glyph" style="font-size:56px">官</span></div>
@@ -199,17 +209,19 @@
     <div class="btn gold" style="left:204px;top:218px;width:150px;height:28px;font-size:13px">买下一爵 · 650 金</div>
     <div class="lbl d" style="left:368px;top:224px;font-size:12px">战功冻结 · 只能买爵</div>
 
-    <div class="cell got" style="left:30px;top:296px"><div class="ic">造</div><div class="nm">造士</div></div>
-    <div class="cell got" style="left:186px;top:296px"><div class="ic">闲</div><div class="nm">闲卫</div></div>
-    <div class="cell got" style="left:342px;top:296px"><div class="ic">武</div><div class="nm">武士</div></div>
-    <div class="cell got" style="left:30px;top:334px"><div class="ic">爵</div><div class="nm">无爵士</div></div>
-    <div class="cell got" style="left:186px;top:334px"><div class="ic">官</div><div class="nm">官首</div></div>
-    <div class="cell lock" style="left:342px;top:334px"><div class="ic">夫</div><div class="nm">大夫</div></div>
-    <div class="cell lock" style="left:30px;top:372px"><div class="ic">庶</div><div class="nm">庶长</div></div>
-    <div class="cell lock" style="left:186px;top:372px"><div class="ic">驷</div><div class="nm">驷车庶长</div></div>
-    <div class="cell lock" style="left:342px;top:372px"><div class="ic">庶</div><div class="nm">大庶长</div></div>
-    <div class="cell lock" style="left:30px;top:410px"><div class="ic">关</div><div class="nm">关内侯</div></div>
-    <div class="cell lock" style="left:186px;top:410px"><div class="ic">彻</div><div class="nm">彻侯</div></div>
+    <div class="cell got" style="left:30px;top:296px;width:108px;border-color:#b58a5a"><div class="ic" style="border-color:#b58a5a">造</div><div class="nm">造士</div></div>
+    <div class="cell got" style="left:147px;top:296px;width:108px;border-color:#b58a5a"><div class="ic" style="border-color:#b58a5a">闲</div><div class="nm">闲卫</div></div>
+    <div class="cell got" style="left:264px;top:296px;width:108px;border-color:#b58a5a"><div class="ic" style="border-color:#b58a5a">武</div><div class="nm">武士</div></div>
+    <div class="cell got" style="left:381px;top:296px;width:108px;border-color:#b58a5a"><div class="ic" style="border-color:#b58a5a">爵</div><div class="nm">无爵士</div></div>
+    <div class="cell got" style="left:30px;top:334px;width:108px;border-color:#aeb9bf"><div class="ic" style="border-color:#aeb9bf">官</div><div class="nm">官首</div></div>
+    <div class="cell lock" style="left:147px;top:334px;width:108px;border-color:#aeb9bf"><div class="ic" style="border-color:#aeb9bf">夫</div><div class="nm">大夫</div></div>
+    <div class="cell lock" style="left:264px;top:334px;width:108px;border-color:#e2c581"><div class="ic" style="border-color:#e2c581">庶</div><div class="nm">庶长</div></div>
+    <div class="cell lock" style="left:381px;top:334px;width:108px;border-color:#e2c581"><div class="ic" style="border-color:#e2c581">驷</div><div class="nm">驷车庶长</div></div>
+    <div class="cell lock" style="left:30px;top:372px;width:108px;border-color:#e2c581"><div class="ic" style="border-color:#e2c581">庶</div><div class="nm">大庶长</div></div>
+    <div class="cell lock" style="left:147px;top:372px;width:108px;border-color:#d98a6a"><div class="ic" style="border-color:#d98a6a">关</div><div class="nm">关内侯</div></div>
+    <div class="cell lock" style="left:264px;top:372px;width:108px;border-color:#d98a6a"><div class="ic" style="border-color:#d98a6a">彻</div><div class="nm">彻侯</div></div>
+
+    
 
     <div class="sec" style="top:462px">军功爵
       <span style="color:var(--txt-dim);margin-left:8px;font-size:12px">无爵 · 购爵后冻结</span></div>
@@ -389,13 +401,35 @@ const GLYPH = {"公士":"士","上造":"造","簪褭":"簪","不更":"更","大�
   "五大夫":"五","右庶长":"庶","大庶长":"庶","大上造":"造","列侯":"侯","造士":"造","闲卫":"闲",
   "武士":"武","无爵士":"爵","官首":"官","庶长":"庶","驷车庶长":"驷","关内侯":"关","彻侯":"彻"};
 
+
+const BAND_OF_MIL = ["士","士","士","士","大夫","大夫","大夫","大夫","卿","卿","卿","侯"];
+const BAND_OF_WU  = ["士","士","士","士","大夫","大夫","卿","卿","卿","侯","侯"];
+const BAND_CLS = {"士":"bs","大夫":"bd","卿":"bq","侯":"bh"};
+const BAND_COL = {"士":"#b58a5a","大夫":"#aeb9bf","卿":"#e2c581","侯":"#d98a6a"};
+
+function bandBars(el, kind, x0, x1, n) {
+  const bands = kind === "mil"
+    ? [[0,3,"士"],[4,7,"大夫"],[8,10,"卿"],[11,11,"侯"]]
+    : [[0,3,"士"],[4,5,"大夫"],[6,8,"卿"],[9,10,"侯"]];
+  const step = (x1 - x0) / (n - 1);
+  bands.forEach(function (b) {
+    const a = Math.max(0, x0 + b[0] * step - 34), e = Math.min(956, x0 + b[1] * step + 34);
+    el.insertAdjacentHTML("beforeend",
+      '<div class="band" style="left:' + a + 'px;top:-4px;width:' + (e - a) +
+      'px;height:156px;border-color:' + BAND_COL[b[2]] + '55">' +
+      '<div class="bn" style="color:' + BAND_COL[b[2]] + '">' + b[2] + '</div></div>');
+  });
+}
+
 let MODE = "ruler";
+let CUR_BANDS = BAND_OF_MIL;
 
 function nodeHTML(idx, nm, pts, state, x, y, w) {
   const locked = (state === "lock" || state === "next") ? " locked" : "";
   const label = {done:"已达成", cur:"当前", next:"下一阶", lock:"未达"}[state];
   const sCls = state === "lock" ? " muted" : "";
-  return `<div class="nd ${state}" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px">
+  const band = CUR_BANDS[idx] || "侯";
+  return `<div class="nd ${state} ${BAND_CLS[band]}" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px">
       <div class="ring"></div>
       <div class="badge${locked}" style="left:4px;top:4px;width:${w-8}px;height:${w-8}px">
         <span class="glyph" style="font-size:${Math.round(w*0.34)}px">${GLYPH[nm]||"爵"}</span></div>
@@ -405,6 +439,8 @@ function nodeHTML(idx, nm, pts, state, x, y, w) {
 }
 
 function renderLadder(el, names, pts, cur, mode) {
+  CUR_BANDS = (names.length === 12) ? BAND_OF_MIL : BAND_OF_WU;
+  const kind = (names.length === 12) ? "mil" : "wu";
   el.innerHTML = "";
   el.style.position = "absolute";
   el.style.left = "22px";
@@ -415,6 +451,7 @@ function renderLadder(el, names, pts, cur, mode) {
   const n = names.length;
   if (mode === "ruler") {
     const w = 64, gap = (956 - w) / (n - 1);
+    bandBars(el, kind, w / 2, 956 - w / 2, n);
     for (let i = 0; i < n; i++) {
       const x = Math.round(i * gap), y = 40;
       el.insertAdjacentHTML("beforeend", nodeHTML(i, names[i], pts[i],
@@ -427,6 +464,7 @@ function renderLadder(el, names, pts, cur, mode) {
        <div class="rail" style="left:${w/2}px;top:${40 + w/2}px;width:${Math.max(0, endX - w/2)}px"></div>`);
   } else if (mode === "stairs") {
     const w = 52, gap = (956 - w) / (n - 1);
+    bandBars(el, kind, w / 2, 956 - w / 2, n);
     for (let i = 0; i < n; i++) {
       const x = Math.round(i * gap);
       const y = 62 - i * 4;        // 缓慢登阶，标签不压到下方爵线标题
