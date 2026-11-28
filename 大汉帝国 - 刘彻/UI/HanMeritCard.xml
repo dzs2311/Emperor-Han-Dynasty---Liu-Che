@@ -16,7 +16,7 @@
 		<Box ID="PortraitBg" Anchor="L,T" Offset="30,14" Size="112,112" Color="18,30,22,220"/>
 		<Box ID="PortraitEdge" Anchor="L,T" Offset="30,14" Size="112,1" Color="120,104,66,255"/>
 		<Box ID="PortraitEdge2" Anchor="L,T" Offset="30,125" Size="112,1" Color="120,104,66,255"/>
-		<Image ID="UnitPortrait" Anchor="L,T" Offset="46,30" Size="80,80"/>
+		<Image ID="UnitPortrait" Anchor="L,T" Offset="54,38" Size="64,64"/>
 
 		<Box ID="FlagPole" Anchor="L,T" Offset="128,8" Size="2,26" Color="205,171,104,255"/>
 		<Box ID="FlagCloth" Anchor="L,T" Offset="130,9" Size="14,13" Color="170,60,45,255"/>

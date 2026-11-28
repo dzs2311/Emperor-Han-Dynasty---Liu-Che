@@ -22,6 +22,7 @@ local function WuName(lv)
 	return Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_"..lv)
 end
 local function GetWei()
+	print("[Card] header ok")
 	local p=Players[Game.GetActivePlayer()]; if not p then return 0 end
 	local n=0
 	for k,v in (p:GetScriptData() or ""):gmatch("([%w_]+)=(%-?%d+)") do if k=="HAN_WEI_USED" then n=tonumber(v) or 0 end end
@@ -180,6 +181,7 @@ local function ShowPromos(route, lv)
 	end
 end
 
+	print("[Card] render begin")
 local function Render(u)
 	if not u then return end
 	local d=GetD(u)
@@ -205,17 +207,17 @@ local function Render(u)
 	end
 	Controls.CardSub:SetText("大汉 · "..tname)
 
-	-- 单位头像（GetUnitPortraitIcon → 80 档）
+	print("[Card] portrait block")
+	-- 单位头像：与原地同款用法（64 档存在；80 档不存在，会拿到 nil 偏移把程序搞崩）
 	local okp, poff, patlas = pcall(function()
 		return UI.GetUnitPortraitIcon(u:GetID(), Game.GetActivePlayer())
 	end)
-	if okp and patlas and patlas ~= "" then
-		local tex, atl = IconLookup(poff, 80, patlas)
-		if atl then
-			Controls.UnitPortrait:SetTexture(atl)
-			Controls.UnitPortrait:SetTextureOffset(tex)
-		end
+	if okp and poff ~= nil and patlas ~= nil and patlas ~= "" then
+		pcall(function()
+			IconHookup(poff, 64, patlas, Controls.UnitPortrait)
+		end)
 	end
+	print("[Card] flag block")
 	-- 玩家色小旗
 	if pcall(function() return p:GetPlayerColor() end) and Controls.FlagCloth.SetColor then
 		local col = p:GetPlayerColor()
@@ -234,6 +236,7 @@ local function Render(u)
 	Controls.StatVal2:SetText("移动 [ICON_MOVES] "..mov)
 	Controls.StatVal3:SetText("射程 [ICON_RANGE_STRENGTH] "..(rng>0 and rng or "—"))
 
+	print("[Card] prim text ok")
 	if wuPrimary then
 		Controls.PrimHeader:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU"))
 		Controls.SecHeader:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL"))
@@ -246,7 +249,9 @@ local function Render(u)
 		Controls.PrimNext:SetText(nxt and (WuName(d.WU+1).." · "..nxt.." 金") or "MAX")
 		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(286*d.WU/11)),8)
 		Controls.PrimSrc:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_GOLD").." "..p:GetGold().." · "..Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_WEI").." "..GetWei().." / 11")
+		print("[Card] before ShowPromos WU")
 		ShowPromos("WU", d.WU)
+		print("[Card] after ShowPromos WU")
 		local helpWU=Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_"..(d.WU>0 and d.WU or 1).."_HELP")
 		Controls.PrimIcon:SetToolTipString(helpWU)
 		Controls.PrimName:SetToolTipString(helpWU)
@@ -276,7 +281,9 @@ local function Render(u)
 		local pct=nxt and math.min(1,d.PTS/nxt) or 1
 		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(286*pct)),8)
 		Controls.PrimSrc:SetText("累计战功 "..d.PTS)
+		print("[Card] before ShowPromos MIL")
 		ShowPromos("MIL", d.MIL)
+		print("[Card] after ShowPromos MIL")
 		local helpMIL=Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_"..(d.MIL>0 and d.MIL or 1).."_HELP")
 		Controls.PrimIcon:SetToolTipString(helpMIL)
 		Controls.PrimName:SetToolTipString(helpMIL)
@@ -311,6 +318,7 @@ local function Render(u)
 		Controls.ActionBtn:SetHide(not show)
 		Controls.ActionLabel:SetText(label)
 	end
+	print("[Card] render end")
 end
 
 local g_ToastUntil=0
