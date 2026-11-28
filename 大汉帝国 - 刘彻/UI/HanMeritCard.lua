@@ -159,7 +159,7 @@ local function ShowPromos(route, lv)
 	local function place(ctl, i)
 		if not ctl then return end
 		if i and i >= 1 and i <= 12 then
-			ctl:SetOffsetVal(SLOT_X[i] - 5, 311)
+			ctl:SetOffsetVal(SLOT_X[i] - 3, 315)
 			ctl:SetHide(false)
 		else
 			ctl:SetHide(true)
@@ -172,7 +172,7 @@ local function ShowPromos(route, lv)
 	local cn = Controls.CurName
 	if cn then
 		if lv >= 1 and lv <= 12 then
-			cn:SetOffsetVal(SLOT_X[lv] - 4, 352)
+			cn:SetOffsetVal(SLOT_X[lv] - 4, 354)
 			cn:SetText((route == "MIL" or lv == 12) and MilName(lv) or WuName(lv))
 			cn:SetHide(false)
 		else
@@ -243,7 +243,7 @@ local function Render(u)
 	if wuPrimary then
 		Controls.PrimHeader:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU"))
 		Controls.SecHeader:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL"))
-		IconHookup(11+d.WU,160,ATLAS,Controls.PrimIcon)
+		IconHookup(11+d.WU,96,ATLAS,Controls.PrimIcon)
 		Controls.PrimIcon:SetAlpha(1)
 		Controls.PrimName:SetText(WuName(d.WU))
 		Controls.PrimSub:SetText(d.WU.." 级")
@@ -264,13 +264,13 @@ local function Render(u)
 		Controls.SecSub:SetText("战功冻结")
 		Controls.SecState:SetText("")
 		Controls.SecWarn:SetText("")
-		Controls.ActionBtn:SetOffsetVal(164,254)
+		Controls.ActionBtn:SetOffsetVal(164,258)
 		Controls.ActionBtn:SetHide(not (d.WU<11))
 		if d.WU==7 and d.CONV==0 then Controls.ActionLabel:SetText("折算") else Controls.ActionLabel:SetText("购爵") end
 	else
 		Controls.PrimHeader:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL"))
 		Controls.SecHeader:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU"))
-		IconHookup(d.MIL>0 and (d.MIL-1) or 0,160,ATLAS,Controls.PrimIcon)
+		IconHookup(d.MIL>0 and (d.MIL-1) or 0,96,ATLAS,Controls.PrimIcon)
 		Controls.PrimIcon:SetAlpha(d.MIL>0 and 1 or 0.45)
 		Controls.PrimName:SetText(MilName(d.MIL))
 		Controls.PrimSub:SetText(d.MIL.." 级")
@@ -317,7 +317,7 @@ local function Render(u)
 		Controls.SecState:SetText("")
 		Controls.SecWarn:SetText("")
 		Controls.ActionBtn:SetToolTipString(tip)
-		Controls.ActionBtn:SetOffsetVal(164,254)
+		Controls.ActionBtn:SetOffsetVal(164,258)
 		Controls.ActionBtn:SetHide(not show)
 		Controls.ActionLabel:SetText(label)
 	end
