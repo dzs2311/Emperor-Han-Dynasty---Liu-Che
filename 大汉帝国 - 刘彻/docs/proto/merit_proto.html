@@ -7,473 +7,458 @@
   :root{
     --gold:#cdab68; --gold-hi:#efd79a; --gold-dim:#8d7648;
     --txt:#e8e0c6; --txt-dim:#a49c84; --txt-mute:#6f7566;
-    --panel:#0d1411; --panel2:#121a15; --line:#3a4638;
-    --fill:#121f16; --fill2:#182a1e;
+    --line:#3a4638;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{
-    background:#05080a;color:var(--txt);
-    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
-    display:flex;align-items:center;justify-content:center;overflow:hidden;
-  }
-  #stage{
-    position:relative;width:1600px;height:900px;flex:0 0 auto;
-    transform-origin:center center;overflow:hidden;
-    background:radial-gradient(120% 90% at 50% 25%,#2b3a2c 0%,#1b2620 45%,#0e1512 100%);
-  }
-  #map{position:absolute;inset:0;opacity:.45;
+  html,body{height:100%;overflow:hidden}
+  body{background:#05080a;color:var(--txt);
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+
+  /* 适配任意窗口：舞台整体缩放并居中 */
+  #fit{position:absolute;left:50%;top:50%;width:1600px;height:900px;
+    transform-origin:center center}
+  #stage{position:relative;width:1600px;height:900px;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 25%,#2b3a2c 0%,#1b2620 45%,#0e1512 100%)}
+  #map{position:absolute;inset:0;opacity:.42;
     background:
       repeating-linear-gradient(60deg,rgba(255,255,255,.03) 0 1px,transparent 1px 46px),
       repeating-linear-gradient(-60deg,rgba(255,255,255,.03) 0 1px,transparent 1px 46px),
       repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 40px)}
 
-  /* ---------- 顶部切换 ---------- */
-  #switcher{
-    position:absolute;left:50%;top:14px;transform:translateX(-50%);
-    display:flex;gap:8px;z-index:40;
-  }
-  #switcher button{
-    font:13px/1 "Microsoft YaHei",sans-serif;color:var(--txt-dim);
+  /* 切换条固定在视口顶部，永远可见可点 */
+  #switcher{position:fixed;left:50%;top:10px;transform:translateX(-50%);
+    display:flex;gap:6px;z-index:100;flex-wrap:wrap;justify-content:center;max-width:96vw}
+  #switcher button{font:12.5px/1 "Microsoft YaHei",sans-serif;color:var(--txt-dim);
     background:linear-gradient(#1d2a21,#141d17);border:1px solid var(--line);
-    border-radius:3px;padding:8px 14px;cursor:pointer;letter-spacing:.5px;
-  }
+    border-radius:3px;padding:7px 12px;cursor:pointer;letter-spacing:.5px}
   #switcher button.on{color:#0f1512;background:linear-gradient(#e2c581,#b8934a);border-color:var(--gold)}
 
-  /* ---------- 说明栏 ---------- */
-  #notes{
-    position:absolute;left:16px;top:70px;width:270px;z-index:30;
-    font-size:12.5px;line-height:1.75;color:var(--txt-dim);
-    background:rgba(10,16,13,.82);border:1px solid var(--line);border-radius:4px;padding:12px 14px;
-  }
-  #notes h3{font-size:13px;color:var(--gold);margin-bottom:6px;font-weight:600;letter-spacing:1px}
-  #notes b{color:var(--txt)}
-  #notes .k{color:var(--gold-hi)}
+  #notes{position:fixed;right:12px;top:56px;width:250px;z-index:90;
+    font-size:12px;line-height:1.7;color:var(--txt-dim);
+    background:rgba(10,16,13,.92);border:1px solid var(--line);border-radius:4px;
+    padding:10px 12px;display:none}
+  #notes.show{display:block}
+  #notes h3{font-size:12.5px;color:var(--gold);margin-bottom:5px;letter-spacing:1px}
+  #notes b{color:var(--gold-hi)}
 
-  /* ---------- 通用面板 ---------- */
-  .panel{
-    position:absolute;background:
-      linear-gradient(180deg,rgba(24,38,29,.97),rgba(12,19,15,.98));
+  .panel{position:absolute;background:linear-gradient(180deg,rgba(24,38,29,.97),rgba(12,19,15,.98));
     border:1px solid var(--gold-dim);border-radius:10px;
-    box-shadow:0 0 0 1px rgba(0,0,0,.6),0 10px 40px rgba(0,0,0,.55),inset 0 0 60px rgba(0,0,0,.5);
-  }
-  .panel::before{
-    content:"";position:absolute;inset:6px;border:1px solid rgba(205,171,104,.28);
-    border-radius:6px;pointer-events:none;
-  }
+    box-shadow:0 0 0 1px rgba(0,0,0,.6),0 10px 40px rgba(0,0,0,.55),inset 0 0 60px rgba(0,0,0,.5)}
+  .panel::before{content:"";position:absolute;inset:6px;border:1px solid rgba(205,171,104,.26);
+    border-radius:6px;pointer-events:none}
   .gl{height:1px;background:linear-gradient(90deg,rgba(205,171,104,0),#cdab68,rgba(205,171,104,0))}
   .muted{color:var(--txt-dim)}
+  .lbl{position:absolute;font-size:13.5px;color:var(--txt)}
+  .lbl.d{color:var(--txt-dim)}
   .num{font-size:18px;color:var(--txt)}
 
-  /* ---------- 徽章 ---------- */
-  .badge{
-    position:absolute;border-radius:50%;
-    background:
-      radial-gradient(circle at 34% 28%,#5c7fa8 0%,#2c4d78 42%,#152744 78%,#0a1526 100%);
+  .pbar{position:absolute;height:8px;border-radius:4px;background:#0c1a12;
+    border:1px solid #26382a;overflow:hidden}
+  .pfill{position:absolute;height:8px;border-radius:4px;
+    background:linear-gradient(90deg,#b3913f,#efd79a)}
+
+  .badge{position:absolute;border-radius:50%;
+    background:radial-gradient(circle at 34% 28%,#5c7fa8 0%,#2c4d78 42%,#152744 78%,#0a1526 100%);
     border:2px solid #d9bd78;
     box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 18px rgba(214,178,96,.22),inset 0 0 18px rgba(0,0,0,.6);
-    display:flex;align-items:center;justify-content:center;
-  }
-  .badge .glyph{
-    font-family:"KaiTi","STKaiti",serif;color:#f0d69a;
-    text-shadow:0 0 8px rgba(240,214,154,.55),0 1px 0 #6b4f18;
-    line-height:1;
-  }
-  .badge.locked{filter:grayscale(.55) brightness(.62)}
+    display:flex;align-items:center;justify-content:center}
+  .badge .glyph{font-family:"KaiTi","STKaiti",serif;color:#f0d69a;line-height:1;
+    text-shadow:0 0 8px rgba(240,214,154,.55),0 1px 0 #6b4f18}
+  .badge.locked{filter:grayscale(.6) brightness(.6)}
 
-  /* ---------- 晋升格 ---------- */
+  .btn{position:absolute;border-radius:4px;display:flex;align-items:center;justify-content:center;
+    font-size:14px;color:#f1e6c8;letter-spacing:1px;
+    background:linear-gradient(#31432f,#1c2a1e 65%,#152018);border:1px solid #8d7648;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.5)}
+  .btn.gold{background:linear-gradient(#e0c07a,#a9863f);color:#1a1408;border-color:#f0d69a}
+  .btn.off{opacity:.36}
+  .btn .sub{font-size:11px;opacity:.8;margin-left:6px}
+
+  /* 卡片 */
+  .cardview{left:50%;top:100px;transform:translateX(-50%);width:520px;height:620px}
+  .cardview .title{position:absolute;left:22px;top:16px;font-size:20px}
+  .cardview .type{position:absolute;right:24px;top:22px;font-size:13px;color:var(--txt-dim)}
+  .cardview .sub{position:absolute;left:22px;top:44px;font-size:13.5px;color:var(--txt-dim)}
+  .cardview .stat{position:absolute;width:148px;height:26px;border:1px solid rgba(205,171,104,.32);
+    border-radius:4px;display:flex;align-items:center;padding-left:9px;font-size:13px}
+  .cardview .stat b{color:#e2c581;font-weight:400;margin-left:5px}
+  .cardview .sec{position:absolute;left:30px;font-size:13.5px}
   .cell{position:absolute;width:148px;height:34px;border-radius:4px;
     display:flex;align-items:center;gap:8px;padding-left:6px}
   .cell .ic{width:26px;height:26px;border-radius:4px;flex:0 0 auto;
     display:flex;align-items:center;justify-content:center;font-size:13px;color:#f2d79c;
     background:radial-gradient(circle at 35% 25%,#43648f,#1b2f50 70%,#0d1830);
-    border:1px solid #cfb173;box-shadow:inset 0 0 8px rgba(0,0,0,.6)}
-  .cell .nm{font-size:14px;color:var(--txt)}
+    border:1px solid #cfb173}
+  .cell .nm{font-size:13.5px}
   .cell.got{background:rgba(205,171,104,.07);border:1px solid rgba(205,171,104,.28)}
-  .cell.lock{opacity:.24;border:1px dashed rgba(205,171,104,.35)}
-  .cell.lock .nm{color:var(--txt-dim)}
+  .cell.lock{opacity:.26;border:1px dashed rgba(205,171,104,.35)}
 
-  /* ---------- 药丸 ---------- */
-  .pill{position:absolute;width:150px;height:32px;border-radius:4px;
-    display:flex;align-items:center;gap:7px;padding-left:8px;
-    background:rgba(205,171,104,.06);border:1px solid rgba(205,171,104,.26)}
-  .pill .ic{width:22px;height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;
-    font-size:11px;color:#f2d79c;background:radial-gradient(circle at 35% 25%,#43648f,#16294a);
-    border:1px solid #b99b5f}
-  .pill .tx{font-size:13.5px;color:var(--txt)}
+  /* 总览 */
+  .screenview{left:50%;top:74px;transform:translateX(-50%);width:1000px;height:740px}
+  .head{position:absolute;left:18px;top:14px;width:964px;height:42px;
+    border-bottom:1px solid rgba(205,171,104,.35);display:flex;align-items:flex-end}
+  .head .h1{position:absolute;left:6px;top:4px;font-size:18px;color:var(--gold-hi);letter-spacing:3px}
+  .tab{position:relative;padding:0 20px 9px;font-size:13.5px;color:var(--txt-dim)}
+  .tab.t1{margin-left:180px}
+  .tab.on{color:var(--txt)}
+  .tab.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;
+    background:linear-gradient(90deg,rgba(205,171,104,0),#efd79a,rgba(205,171,104,0))}
 
-  /* ---------- 按钮 ---------- */
-  .btn{
-    position:absolute;border-radius:4px;display:flex;align-items:center;justify-content:center;
-    font-size:14px;color:#f1e6c8;letter-spacing:1px;
-    background:linear-gradient(#31432f,#1c2a1e 65%,#152018);
-    border:1px solid #8d7648;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.5);
-  }
-  .btn.off{opacity:.38}
-  .btn.gold{background:linear-gradient(#e0c07a,#a9863f);color:#1a1408;border-color:#f0d69a}
-  .btn .sub{font-size:11px;opacity:.75;margin-left:6px}
-
-  /* ---------- 卡片（520×620 @1:1） ---------- */
-  #card{left:50%;top:96px;transform:translateX(-50%);width:520px;height:620px}
-  #card .title{position:absolute;left:22px;top:18px;font-size:20px;color:var(--txt)}
-  #card .type{position:absolute;right:24px;top:24px;font-size:13px;color:var(--txt-dim)}
-  #card .sub{position:absolute;left:22px;top:46px;font-size:13.5px;color:var(--txt-dim)}
-  #card .stat{position:absolute;width:148px;height:26px;border:1px solid rgba(205,171,104,.35);
-    border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:13px;color:var(--txt)}
-  #card .sec{position:absolute;left:30px;font-size:13.5px;color:var(--txt)}
-  #card .sec .tag{color:var(--txt-dim);font-size:12.5px;margin-left:8px}
-  .lbl{position:absolute;font-size:13.5px;color:var(--txt)}
-  .lbl.d{color:var(--txt-dim)}
-  .pbar{position:absolute;height:8px;border-radius:4px;background:#0c1a12;border:1px solid #26382a}
-  .pfill{position:absolute;height:8px;border-radius:4px;
-    background:linear-gradient(90deg,#b3913f,#efd79a)}
-
-  /* ---------- 总览（1000×740 @1:1） ---------- */
-  #screen{left:50%;top:74px;transform:translateX(-50%);width:1000px;height:740px}
-  #screen .tab{position:absolute;width:300px;height:24px;display:flex;align-items:center;
-    justify-content:center;font-size:14px;color:var(--txt-dim)}
-  #screen .tab.on{color:var(--txt)}
-  #screen .tabhi{position:absolute;width:300px;height:26px;border:1px solid rgba(205,171,104,.5);
-    border-radius:4px;box-shadow:inset 0 0 12px rgba(205,171,104,.12)}
-  #screen .fill{position:absolute;left:18px;top:78px;width:964px;height:610px;
+  .fill{position:absolute;left:18px;top:64px;width:964px;height:612px;
     background:linear-gradient(180deg,rgba(6,12,9,.92),rgba(4,8,6,.96));
-    border:1px solid rgba(205,171,104,.16);border-radius:6px}
-  #screen .node{position:absolute;width:76px;height:76px;border-radius:8px}
-  #screen .node .ring{position:absolute;inset:0;border-radius:8px;border:1px solid rgba(205,171,104,.5)}
-  #screen .node.done .ring{border-color:#e2c581;box-shadow:0 0 10px rgba(226,197,129,.25)}
-  #screen .node.cur .ring{border-color:#f2dca6;box-shadow:0 0 14px rgba(242,220,166,.45)}
-  #screen .node.next .ring{border-color:#a8bcc9}
-  #screen .node.lock{opacity:.45}
-  #screen .cap{position:absolute;text-align:center;font-size:13px;color:var(--txt)}
-  #screen .cap .p{font-size:12.5px;color:var(--txt-dim)}
-  #screen .cap .s{font-size:12.5px;color:var(--gold)}
+    border:1px solid rgba(205,171,104,.14);border-radius:6px}
 
-  /* ---------- 爵位牌 ---------- */
+  .node{position:absolute;width:76px;height:76px}
+  .node .ring{position:absolute;inset:0;border-radius:8px;border:1px solid rgba(205,171,104,.42)}
+  .node.done .ring{border-color:#e2c581;box-shadow:0 0 10px rgba(226,197,129,.22)}
+  .node.cur .ring{border-color:#f2dca6;box-shadow:0 0 16px rgba(242,220,166,.5)}
+  .node.next .ring{border-color:#9fb6c4;box-shadow:0 0 10px rgba(159,182,196,.2)}
+  .node.lock{opacity:.5}
+  .idx{position:absolute;right:-5px;top:-7px;width:18px;height:18px;border-radius:50%;
+    background:linear-gradient(#2b3a2c,#141d17);border:1px solid var(--gold-dim);
+    font-size:11px;color:var(--gold-hi);display:flex;align-items:center;justify-content:center}
+  .cap{position:absolute;text-align:center;font-size:13px}
+  .cap .p{font-size:12.5px;color:var(--txt-dim)}
+  .cap .s{font-size:12.5px;color:var(--gold)}
+  .conn-v{position:absolute;width:1px;background:linear-gradient(180deg,rgba(205,171,104,.55),rgba(205,171,104,.28))}
+  .conn{position:absolute;height:1px;
+    background:linear-gradient(90deg,rgba(205,171,104,.55),rgba(205,171,104,.28))}
+  .fold{position:absolute;width:24px;height:2px;background:linear-gradient(90deg,#8d7648,rgba(141,118,72,.1))}
+  .fold-v{position:absolute;width:2px;background:linear-gradient(180deg,#8d7648,rgba(141,118,72,.12))}
+  .fold-b{position:absolute;height:2px;background:linear-gradient(270deg,#8d7648,rgba(141,118,72,.1))}
+  .fold-a{position:absolute;font-size:12px;color:#8d7648}
+
+  .pill{position:absolute;width:150px;height:32px;border-radius:4px;display:flex;align-items:center;
+    gap:7px;padding-left:8px;background:rgba(205,171,104,.06);
+    border:1px solid rgba(205,171,104,.26)}
+  .pill .ic{width:22px;height:22px;border-radius:3px;display:flex;align-items:center;
+    justify-content:center;font-size:11px;color:#f2d79c;
+    background:radial-gradient(circle at 35% 25%,#43648f,#16294a);border:1px solid #b99b5f}
+  .pill .tx{font-size:13px}
+
   #plaque{left:50%;top:640px;transform:translateX(-50%);width:360px;height:64px}
 
   .hidden{display:none !important}
-
-  /* ---------- 标注 ---------- */
-  .mark{position:absolute;border:1px dashed #ff8a6a;border-radius:3px;pointer-events:none;z-index:60}
-  .mark b{position:absolute;left:-2px;top:-16px;font-size:11px;color:#ffb59c;
-    background:#2a0f08;border:1px solid #7a3a24;border-radius:3px;padding:0 4px}
 </style>
 </head>
 <body>
-<div id="stage">
+<div id="fit"><div id="stage">
   <div id="map"></div>
 
-  <div id="switcher">
-    <button data-view="card-mil" class="on">单位爵位卡 · 军功</button>
-    <button data-view="card-wu">单位爵位卡 · 武功</button>
-    <button data-view="screen">大汉爵位总览</button>
-    <button data-view="plaque">爵位牌</button>
-    <button data-view="marks">显示标注</button>
-  </div>
-
-  <div id="notes">
-    <h3>本方案要点</h3>
-    <div>· 卡高 680→<b class="k">620</b>，去掉底部空白</div>
-    <div>· 副标题不再重复单位名，改<b class="k">兵种 · 文明</b></div>
-    <div>· 晋升格固定 <b class="k">12 格</b>占位，未取得 24% 透明</div>
-    <div>· 阶梯 12 节点、<b class="k">6+6 左对齐</b>，行尾折返箭头（含列侯）</div>
-    <div>· 节点四态：已完成 / 当前 / 下一阶 / 未达</div>
-    <div>· 详情效果改 <b class="k">3×2 药丸</b>，删掉重复的需求文字</div>
-    <div>· 侯位菱形按已封数点亮，补「封侯消耗」数值</div>
-    <div>· 裸 Grid 一律去掉 Size（暗红底/金线来源）</div>
-  </div>
-
-  <!-- ================= 卡片 ================= -->
-  <div id="card" class="panel">
+  <!-- ========== 卡片 · 军功 ========== -->
+  <div id="card-mil" class="panel cardview">
     <div class="title">饮飞射士</div>
-    <div class="type">精英</div>
-    <div class="sub">远程骑兵 · 汉</div>
+    <div class="type">精英 · 远程骑兵</div>
+    <div class="sub">汉 · 都护府赠予</div>
 
-    <div class="stat" style="left:30px;top:72px">战力 <span style="color:#e2c581;margin-left:4px">26</span></div>
-    <div class="stat" style="left:186px;top:72px">移动 <span style="color:#e2c581;margin-left:4px">6</span></div>
-    <div class="stat" style="left:342px;top:72px">射程 <span style="color:#e2c581;margin-left:4px">1</span></div>
+    <div class="stat" style="left:30px;top:70px">战力<b>26</b></div>
+    <div class="stat" style="left:186px;top:70px">移动<b>6</b></div>
+    <div class="stat" style="left:342px;top:70px">射程<b>1</b></div>
 
-    <div class="sec" style="top:104px">军功爵</div>
-    <div class="gl" style="position:absolute;left:30px;top:128px;width:460px"></div>
+    <div class="sec" style="top:102px">军功爵</div>
+    <div class="gl" style="position:absolute;left:30px;top:126px;width:460px"></div>
 
     <div class="badge" style="left:30px;top:132px;width:160px;height:160px">
-      <span class="glyph" style="font-size:64px">爵</span>
+      <span class="glyph" style="font-size:62px">庶</span>
     </div>
 
-    <div class="lbl" style="left:204px;top:134px;font-size:20px">右庶长</div>
-    <div class="num" style="position:absolute;right:42px;top:136px">88 / 116</div>
-    <div class="lbl d" style="left:204px;top:162px">军功爵 9 级</div>
-    <div class="lbl d" style="position:absolute;right:42px;top:162px">下一阶 大上造</div>
+    <div class="lbl" style="left:204px;top:132px;font-size:20px">右庶长</div>
+    <div class="num" style="position:absolute;right:42px;top:134px">88 / 116</div>
+    <div class="lbl d" style="left:204px;top:160px">军功爵 9 级</div>
+    <div class="lbl d" style="position:absolute;right:42px;top:160px">下一阶 大上造</div>
+    <div class="pbar" style="left:204px;top:196px;width:274px"></div>
+    <div class="pfill" style="left:204px;top:196px;width:208px"></div>
+    <div class="lbl d" style="left:204px;top:210px">累计战功 88</div>
 
-    <div class="pbar" style="left:204px;top:198px;width:274px"></div>
-    <div class="pfill" style="left:204px;top:198px;width:208px"></div>
-    <div class="lbl d" style="left:204px;top:212px">累计战功 88</div>
+    <div class="cell got" style="left:30px;top:296px"><div class="ic">士</div><div class="nm">公士</div></div>
+    <div class="cell got" style="left:186px;top:296px"><div class="ic">造</div><div class="nm">上造</div></div>
+    <div class="cell got" style="left:342px;top:296px"><div class="ic">簪</div><div class="nm">簪褭</div></div>
+    <div class="cell got" style="left:30px;top:334px"><div class="ic">更</div><div class="nm">不更</div></div>
+    <div class="cell got" style="left:186px;top:334px"><div class="ic">夫</div><div class="nm">大夫</div></div>
+    <div class="cell got" style="left:342px;top:334px"><div class="ic">官</div><div class="nm">官大夫</div></div>
+    <div class="cell got" style="left:30px;top:372px"><div class="ic">乘</div><div class="nm">公乘</div></div>
+    <div class="cell got" style="left:186px;top:372px"><div class="ic">五</div><div class="nm">五大夫</div></div>
+    <div class="cell got" style="left:342px;top:372px"><div class="ic">庶</div><div class="nm">右庶长</div></div>
+    <div class="cell lock" style="left:30px;top:410px"><div class="ic">庶</div><div class="nm">大庶长</div></div>
+    <div class="cell lock" style="left:186px;top:410px"><div class="ic">造</div><div class="nm">大上造</div></div>
+    <div class="cell lock" style="left:342px;top:410px"><div class="ic">侯</div><div class="nm">列侯（需册封）</div></div>
 
-    <div class="cell got" style="left:30px;top:300px"><div class="ic">士</div><div class="nm">公士</div></div>
-    <div class="cell got" style="left:186px;top:300px"><div class="ic">造</div><div class="nm">上造</div></div>
-    <div class="cell got" style="left:342px;top:300px"><div class="ic">簪</div><div class="nm">簪褭</div></div>
-    <div class="cell got" style="left:30px;top:338px"><div class="ic">更</div><div class="nm">不更</div></div>
-    <div class="cell got" style="left:186px;top:338px"><div class="ic">夫</div><div class="nm">大夫</div></div>
-    <div class="cell got" style="left:342px;top:338px"><div class="ic">官</div><div class="nm">官大夫</div></div>
-    <div class="cell got" style="left:30px;top:376px"><div class="ic">乘</div><div class="nm">公乘</div></div>
-    <div class="cell got" style="left:186px;top:376px"><div class="ic">五</div><div class="nm">五大夫</div></div>
-    <div class="cell got" style="left:342px;top:376px"><div class="ic">庶</div><div class="nm">右庶长</div></div>
-    <div class="cell lock" style="left:30px;top:414px"><div class="ic">大</div><div class="nm">大庶长</div></div>
-    <div class="cell lock" style="left:186px;top:414px"><div class="ic">上</div><div class="nm">大上造</div></div>
-    <div class="cell lock" style="left:342px;top:414px"><div class="ic">侯</div><div class="nm">列侯（需册封）</div></div>
-
-    <div class="sec" style="top:466px">武功爵</div>
-    <div class="gl" style="position:absolute;left:30px;top:486px;width:460px"></div>
-
-    <div class="badge locked" style="left:30px;top:494px;width:64px;height:64px">
-      <span class="glyph" style="font-size:26px">武</span>
-    </div>
-    <div class="lbl" style="left:108px;top:492px">武功爵 · 未购</div>
-    <div class="lbl d" style="left:108px;top:514px">造士 100 金起 · 购爵后停止累积战功</div>
-    <div class="lbl d" style="left:108px;top:536px;font-size:12.5px">军功路线不可购；军功与购爵互斥</div>
-
-    <div class="btn" style="right:24px;top:496px;width:120px;height:30px">购爵</div>
+    <div class="sec" style="top:462px">武功爵
+      <span style="color:var(--txt-dim);margin-left:8px;font-size:12px">未购 · 与军功互斥</span></div>
+    <div class="gl" style="position:absolute;left:30px;top:484px;width:460px"></div>
+    <div class="badge locked" style="left:30px;top:492px;width:64px;height:64px">
+      <span class="glyph" style="font-size:26px">武</span></div>
+    <div class="lbl" style="left:108px;top:490px">造士 100 金起</div>
+    <div class="lbl d" style="left:108px;top:512px;font-size:12.5px">购爵后战功冻结，不再累积；不可与军功并存</div>
+    <div class="btn" style="right:24px;top:492px;width:120px;height:30px">购爵</div>
 
     <div class="btn" style="right:24px;bottom:14px;width:48px;height:40px;font-size:18px">›</div>
     <div class="btn" style="left:50%;bottom:14px;transform:translateX(-50%);width:200px;height:40px">关闭</div>
   </div>
 
-  <!-- ================= 卡片 · 武功路线 ================= -->
-  <div id="card-wu" class="panel hidden">
+  <!-- ========== 卡片 · 武功 ========== -->
+  <div id="card-wu" class="panel cardview hidden">
     <div class="title">勇士</div>
-    <div class="type">近战</div>
-    <div class="sub">肉搏步兵 · 汉</div>
+    <div class="type">近战步兵</div>
+    <div class="sub">汉 · 基础兵种</div>
 
-    <div class="stat" style="left:30px;top:72px">战力 <span style="color:#e2c581;margin-left:4px">6</span></div>
-    <div class="stat" style="left:186px;top:72px">移动 <span style="color:#e2c581;margin-left:4px">3</span></div>
-    <div class="stat" style="left:342px;top:72px">射程 <span style="color:#e2c581;margin-left:4px">—</span></div>
+    <div class="stat" style="left:30px;top:70px">战力<b>6</b></div>
+    <div class="stat" style="left:186px;top:70px">移动<b>3</b></div>
+    <div class="stat" style="left:342px;top:70px">射程<b>—</b></div>
 
-    <div class="sec" style="top:104px">武功爵</div>
-    <div class="gl" style="position:absolute;left:30px;top:128px;width:460px"></div>
+    <div class="sec" style="top:102px">武功爵</div>
+    <div class="gl" style="position:absolute;left:30px;top:126px;width:460px"></div>
 
     <div class="badge" style="left:30px;top:132px;width:160px;height:160px">
-      <span class="glyph" style="font-size:56px">武</span>
+      <span class="glyph" style="font-size:56px">官</span>
     </div>
 
-    <div class="lbl" style="left:204px;top:134px;font-size:20px">官首</div>
-    <div class="num" style="position:absolute;right:42px;top:136px">5 / 11</div>
-    <div class="lbl d" style="left:204px;top:162px">武功爵 5 级</div>
-    <div class="lbl d" style="position:absolute;right:42px;top:162px">赎罪 650 金</div>
+    <div class="lbl" style="left:204px;top:132px;font-size:20px">官首</div>
+    <div class="num" style="position:absolute;right:42px;top:134px">5 / 11</div>
+    <div class="lbl d" style="left:204px;top:160px">武功爵 5 级</div>
+    <div class="lbl d" style="position:absolute;right:42px;top:160px">赎罪 650 金</div>
+    <div class="pbar" style="left:204px;top:196px;width:274px"></div>
+    <div class="pfill" style="left:204px;top:196px;width:124px"></div>
+    <div class="lbl d" style="left:204px;top:210px">战功冻结 · 只能买爵</div>
 
-    <div class="pbar" style="left:204px;top:198px;width:274px"></div>
-    <div class="pfill" style="left:204px;top:198px;width:124px"></div>
-    <div class="lbl d" style="left:204px;top:212px">战功冻结 · 只能买爵</div>
+    <div class="cell got" style="left:30px;top:296px"><div class="ic">造</div><div class="nm">造士</div></div>
+    <div class="cell got" style="left:186px;top:296px"><div class="ic">闲</div><div class="nm">闲卫</div></div>
+    <div class="cell got" style="left:342px;top:296px"><div class="ic">武</div><div class="nm">武士</div></div>
+    <div class="cell got" style="left:30px;top:334px"><div class="ic">爵</div><div class="nm">无爵士</div></div>
+    <div class="cell got" style="left:186px;top:334px"><div class="ic">官</div><div class="nm">官首</div></div>
+    <div class="cell lock" style="left:342px;top:334px"><div class="ic">夫</div><div class="nm">大夫</div></div>
+    <div class="cell lock" style="left:30px;top:372px"><div class="ic">庶</div><div class="nm">庶长</div></div>
+    <div class="cell lock" style="left:186px;top:372px"><div class="ic">驷</div><div class="nm">驷车庶长</div></div>
+    <div class="cell lock" style="left:342px;top:372px"><div class="ic">庶</div><div class="nm">大庶长</div></div>
+    <div class="cell lock" style="left:30px;top:410px"><div class="ic">关</div><div class="nm">关内侯</div></div>
+    <div class="cell lock" style="left:186px;top:410px"><div class="ic">彻</div><div class="nm">彻侯</div></div>
 
-    <div class="cell got" style="left:30px;top:300px"><div class="ic">造</div><div class="nm">造士</div></div>
-    <div class="cell got" style="left:186px;top:300px"><div class="ic">闲</div><div class="nm">闲卫</div></div>
-    <div class="cell got" style="left:342px;top:300px"><div class="ic">士</div><div class="nm">武士</div></div>
-    <div class="cell got" style="left:30px;top:338px"><div class="ic">爵</div><div class="nm">无爵士</div></div>
-    <div class="cell got" style="left:186px;top:338px"><div class="ic">官</div><div class="nm">官首</div></div>
-    <div class="cell lock" style="left:342px;top:338px"><div class="ic">大</div><div class="nm">大夫</div></div>
-    <div class="cell lock" style="left:30px;top:376px"><div class="ic">庶</div><div class="nm">庶长</div></div>
-    <div class="cell lock" style="left:186px;top:376px"><div class="ic">驷</div><div class="nm">驷车庶长</div></div>
-    <div class="cell lock" style="left:342px;top:376px"><div class="ic">大</div><div class="nm">大庶长</div></div>
-    <div class="cell lock" style="left:30px;top:414px"><div class="ic">关</div><div class="nm">关内侯</div></div>
-    <div class="cell lock" style="left:186px;top:414px"><div class="ic">彻</div><div class="nm">彻侯</div></div>
-
-    <div class="sec" style="top:466px">军功爵</div>
-    <div class="gl" style="position:absolute;left:30px;top:486px;width:460px"></div>
-
-    <div class="badge locked" style="left:30px;top:494px;width:64px;height:64px">
-      <span class="glyph" style="font-size:26px">军</span>
-    </div>
-    <div class="lbl" style="left:108px;top:492px">军功爵 · 无爵</div>
-    <div class="lbl d" style="left:108px;top:514px">购爵后战功冻结，不再累积</div>
-    <div class="lbl d" style="left:108px;top:536px;font-size:12.5px">两者互斥：已购爵不可再走军功路线</div>
-
-    <div class="btn" style="right:24px;top:496px;width:120px;height:30px">买下一爵</div>
+    <div class="sec" style="top:462px">军功爵
+      <span style="color:var(--txt-dim);margin-left:8px;font-size:12px">无爵 · 购爵后冻结</span></div>
+    <div class="gl" style="position:absolute;left:30px;top:484px;width:460px"></div>
+    <div class="badge locked" style="left:30px;top:492px;width:64px;height:64px">
+      <span class="glyph" style="font-size:26px">军</span></div>
+    <div class="lbl" style="left:108px;top:490px">军功爵 · 无爵</div>
+    <div class="lbl d" style="left:108px;top:512px;font-size:12.5px">购爵后战功冻结；已买爵不可再走军功路线</div>
+    <div class="btn" style="right:24px;top:492px;width:120px;height:30px">买下一爵</div>
 
     <div class="btn" style="right:24px;bottom:14px;width:48px;height:40px;font-size:18px">›</div>
     <div class="btn" style="left:50%;bottom:14px;transform:translateX(-50%);width:200px;height:40px">关闭</div>
   </div>
 
-  <!-- ================= 总览 ================= -->
-  <div id="screen" class="panel hidden">
-    <div class="tab on" style="left:18px;top:44px">军功爵</div>
-    <div class="tab" style="left:318px;top:44px">武功爵</div>
-    <div class="tabhi" style="left:18px;top:43px"></div>
-    <div class="fill" style="height:620px"></div>
-
-    <div class="badge" style="left:30px;top:92px;width:128px;height:128px">
-      <span class="glyph" style="font-size:52px">骑</span>
+  <!-- ========== 总览 · 军功 ========== -->
+  <div id="screen-mil" class="panel screenview hidden">
+    <div class="head">
+      <div class="h1">大汉爵位</div>
+      <div class="tab t1 on">军功爵</div>
+      <div class="tab">武功爵</div>
     </div>
+    <div class="fill"></div>
 
-    <div class="lbl" style="position:absolute;left:176px;top:86px;font-size:20px">饮飞射士</div>
-    <div class="lbl d" style="position:absolute;left:176px;top:112px">远程骑兵 · 汉</div>
-    <div class="lbl" style="position:absolute;left:176px;top:134px">军功爵 · 右庶长</div>
-    <div class="lbl d" style="position:absolute;left:176px;top:156px">88 / 116 · 下一阶 大上造</div>
-    <div class="pbar" style="left:176px;top:180px;width:300px;height:6px"></div>
-    <div class="pfill" style="left:176px;top:180px;width:228px;height:6px"></div>
-    <div class="lbl" style="position:absolute;right:36px;top:86px;font-size:18px">累计战功 88</div>
+    <div class="badge" style="left:34px;top:82px;width:120px;height:120px">
+      <span class="glyph" style="font-size:48px">骑</span></div>
 
-    <!-- 侯位栏 -->
-    <div style="position:absolute;left:30px;top:204px;width:940px;height:50px;
-        border:1px solid rgba(205,171,104,.22);border-radius:5px;background:rgba(205,171,104,.045)"></div>
-    <div class="badge locked" style="left:42px;top:213px;width:32px;height:32px">
-      <span class="glyph" style="font-size:14px">侯</span>
-    </div>
-    <div class="lbl" style="position:absolute;left:84px;top:210px">列侯 · 侯位</div>
-    <div class="lbl d" style="position:absolute;left:84px;top:230px;font-size:12.5px">任一轨 11 级 + 空余侯位</div>
-    <div style="position:absolute;left:420px;top:220px;font-size:13px;color:var(--txt)">侯位 <span style="color:#e2c581">3 / 7</span></div>
-    <div style="position:absolute;left:540px;top:214px;display:flex;gap:8px">
+    <div class="lbl" style="position:absolute;left:172px;top:78px;font-size:20px">饮飞射士</div>
+    <div class="lbl d" style="position:absolute;left:172px;top:104px;font-size:12.5px">精英 · 远程骑兵 · 汉</div>
+    <div class="lbl" style="position:absolute;left:172px;top:126px;font-size:15px">军功爵 · 右庶长</div>
+    <div class="lbl d" style="position:absolute;left:172px;top:150px;font-size:12.5px">88 / 116 · 下一阶 大上造</div>
+    <div class="pbar" style="left:172px;top:174px;width:300px;height:6px"></div>
+    <div class="pfill" style="left:172px;top:174px;width:228px;height:6px"></div>
+    <div class="lbl" style="position:absolute;right:36px;top:80px;font-size:16px">累计战功 <span style="color:#e2c581">88</span></div>
+
+    <div style="position:absolute;left:30px;top:206px;width:940px;height:46px;
+        border:1px solid rgba(205,171,104,.2);border-radius:5px;background:rgba(205,171,104,.05)"></div>
+    <div class="badge locked" style="left:42px;top:214px;width:30px;height:30px">
+      <span class="glyph" style="font-size:13px">侯</span></div>
+    <div class="lbl" style="position:absolute;left:82px;top:212px;font-size:13px">列侯 · 侯位</div>
+    <div class="lbl d" style="position:absolute;left:82px;top:231px;font-size:11.5px">任一轨 11 级 + 空余侯位</div>
+    <div style="position:absolute;left:420px;top:220px;font-size:13px">侯位 <span style="color:#e2c581">3 / 7</span></div>
+    <div style="position:absolute;left:530px;top:215px;display:flex;gap:7px;font-size:13px">
       <span style="color:#e2c581">◆</span><span style="color:#e2c581">◆</span><span style="color:#e2c581">◆</span>
-      <span style="color:#3d4a3c">◆</span><span style="color:#3d4a3c">◆</span><span style="color:#3d4a3c">◆</span><span style="color:#3d4a3c">◆</span>
-    </div>
-    <div class="lbl d" style="position:absolute;left:676px;top:220px">封侯消耗 <span style="color:#e2c581">500 金</span></div>
-    <div class="btn gold" style="right:46px;top:212px;width:120px;height:28px;font-size:13px">册封</div>
+      <span style="color:#3d4a3c">◆</span><span style="color:#3d4a3c">◆</span>
+      <span style="color:#3d4a3c">◆</span><span style="color:#3d4a3c">◆</span></div>
+    <div class="lbl d" style="position:absolute;left:660px;top:220px;font-size:13px">封侯消耗 <span style="color:#e2c581">500 金</span></div>
+    <div class="btn gold" style="right:46px;top:214px;width:118px;height:28px;font-size:13px">册封</div>
 
-    <!-- 阶梯 12 节点：6 + 6，左对齐 -->
-    <div class="node done" style="left:36px;top:262px"><div class="ring"></div>
-      <div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">士</span></div></div>
-    <div class="cap" style="left:36px;top:344px;width:76px">公士<div class="p">2</div><div class="s">已达成</div></div>
+<div class="node done" style="left:36px;top:262px"><div class="ring"></div><div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">士</span></div><div class="idx">1</div></div><div class="cap" style="left:36px;top:344px;width:76px">公士<div class="p">2</div><div class="s">已达成</div></div>
+<div class="node done" style="left:156px;top:262px"><div class="ring"></div><div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">造</span></div><div class="idx">2</div></div><div class="cap" style="left:156px;top:344px;width:76px">上造<div class="p">5</div><div class="s">已达成</div></div>
+<div class="node done" style="left:276px;top:262px"><div class="ring"></div><div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">簪</span></div><div class="idx">3</div></div><div class="cap" style="left:276px;top:344px;width:76px">簪褭<div class="p">9</div><div class="s">已达成</div></div>
+<div class="node done" style="left:396px;top:262px"><div class="ring"></div><div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">更</span></div><div class="idx">4</div></div><div class="cap" style="left:396px;top:344px;width:76px">不更<div class="p">15</div><div class="s">已达成</div></div>
+<div class="node done" style="left:516px;top:262px"><div class="ring"></div><div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">夫</span></div><div class="idx">5</div></div><div class="cap" style="left:516px;top:344px;width:76px">大夫<div class="p">23</div><div class="s">已达成</div></div>
+<div class="node done" style="left:636px;top:262px"><div class="ring"></div><div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">官</span></div><div class="idx">6</div></div><div class="cap" style="left:636px;top:344px;width:76px">官大夫<div class="p">34</div><div class="s">已达成</div></div>
+<div class="conn" style="left:112px;top:300px;width:524px"></div>
+<div class="conn-v" style="left:674px;top:338px;height:88px"></div>
+<div class="node done" style="left:636px;top:426px"><div class="ring"></div><div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">乘</span></div><div class="idx">7</div></div><div class="cap" style="left:636px;top:508px;width:76px">公乘<div class="p">48</div><div class="s">已达成</div></div>
+<div class="node done" style="left:516px;top:426px"><div class="ring"></div><div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">五</span></div><div class="idx">8</div></div><div class="cap" style="left:516px;top:508px;width:76px">五大夫<div class="p">66</div><div class="s">已达成</div></div>
+<div class="node cur" style="left:396px;top:426px"><div class="ring"></div><div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">庶</span></div><div class="idx">9</div></div><div class="cap" style="left:396px;top:508px;width:76px">右庶长<div class="p">88</div><div class="s">当前</div></div>
+<div class="node next" style="left:276px;top:426px"><div class="ring"></div><div class="badge locked" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">庶</span></div><div class="idx">10</div></div><div class="cap" style="left:276px;top:508px;width:76px">大庶长<div class="p">116</div><div class="s">下一阶</div></div>
+<div class="node lock" style="left:156px;top:426px"><div class="ring"></div><div class="badge locked" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">造</span></div><div class="idx">11</div></div><div class="cap" style="left:156px;top:508px;width:76px">大上造<div class="p">150</div><div class="s muted">未达</div></div>
+<div class="node lock" style="left:36px;top:426px"><div class="ring"></div><div class="badge locked" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">侯</span></div><div class="idx">12</div></div><div class="cap" style="left:36px;top:508px;width:76px">列侯<div class="p">需册封</div><div class="s muted">未达</div></div>
+<div class="conn" style="left:112px;top:464px;width:524px"></div>
 
-    <div class="node done" style="left:156px;top:262px"><div class="ring"></div>
-      <div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">造</span></div></div>
-    <div class="cap" style="left:156px;top:344px;width:76px">上造<div class="p">5</div><div class="s">已达成</div></div>
+    <div style="position:absolute;left:30px;top:566px;width:940px;height:92px;
+        border:1px solid rgba(205,171,104,.2);border-radius:6px;background:rgba(205,171,104,.05)"></div>
+    <div class="badge" style="left:44px;top:580px;width:64px;height:64px">
+      <span class="glyph" style="font-size:26px">庶</span></div>
+    <div class="lbl" style="position:absolute;left:120px;top:578px;font-size:17px">右庶长</div>
+    <div class="lbl d" style="position:absolute;left:120px;top:602px;font-size:12.5px">军功爵 9 级 · 88 / 116</div>
+    <div class="lbl d" style="position:absolute;left:120px;top:622px;font-size:11.5px">来源：训练 / 战斗累积战功</div>
 
-    <div class="node done" style="left:276px;top:262px"><div class="ring"></div>
-      <div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">簪</span></div></div>
-    <div class="cap" style="left:276px;top:344px;width:76px">簪褭<div class="p">9</div><div class="s">已达成</div></div>
+    <div class="pill" style="left:330px;top:580px"><div class="ic">移</div><div class="tx">移动 +2</div></div>
+    <div class="pill" style="left:490px;top:580px"><div class="ic">攻</div><div class="tx">攻击 +8%</div></div>
+    <div class="pill" style="left:650px;top:580px"><div class="ic">溅</div><div class="tx">溅射 30</div></div>
+    <div class="pill" style="left:330px;top:620px"><div class="ic">防</div><div class="tx">防御 +6%</div></div>
+    <div class="pill" style="left:490px;top:620px"><div class="ic">血</div><div class="tx">生命 +20</div></div>
+    <div class="pill" style="left:650px;top:620px"><div class="ic">视</div><div class="tx">视野 +1</div></div>
 
-    <div class="node done" style="left:396px;top:262px"><div class="ring"></div>
-      <div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">更</span></div></div>
-    <div class="cap" style="left:396px;top:344px;width:76px">不更<div class="p">15</div><div class="s">已达成</div></div>
-
-    <div class="node done" style="left:516px;top:262px"><div class="ring"></div>
-      <div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">夫</span></div></div>
-    <div class="cap" style="left:516px;top:344px;width:76px">大夫<div class="p">23</div><div class="s">已达成</div></div>
-
-    <div class="node done" style="left:636px;top:262px"><div class="ring"></div>
-      <div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">官</span></div></div>
-    <div class="cap" style="left:636px;top:344px;width:76px">官大夫<div class="p">34</div><div class="s">已达成</div></div>
-
-    <!-- 折返箭头 -->
-    <div style="position:absolute;left:716px;top:298px;width:24px;height:2px;background:linear-gradient(90deg,#8d7648,rgba(141,118,72,.1))"></div>
-    <div style="position:absolute;left:738px;top:298px;width:2px;height:150px;background:linear-gradient(180deg,#8d7648,rgba(141,118,72,.12))"></div>
-    <div style="position:absolute;left:660px;top:446px;width:80px;height:2px;background:linear-gradient(270deg,#8d7648,rgba(141,118,72,.1))"></div>
-    <div style="position:absolute;left:652px;top:441px;font-size:12px;color:#8d7648">◀</div>
-
-    <!-- 行 2 -->
-    <div class="node done" style="left:36px;top:406px"><div class="ring"></div>
-      <div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">乘</span></div></div>
-    <div class="cap" style="left:36px;top:488px;width:76px">公乘<div class="p">48</div><div class="s">已达成</div></div>
-
-    <div class="node done" style="left:156px;top:406px"><div class="ring"></div>
-      <div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">五</span></div></div>
-    <div class="cap" style="left:156px;top:488px;width:76px">五大夫<div class="p">66</div><div class="s">已达成</div></div>
-
-    <div class="node cur" style="left:276px;top:406px"><div class="ring"></div>
-      <div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">庶</span></div></div>
-    <div class="cap" style="left:276px;top:488px;width:76px">右庶长<div class="p">88</div><div class="s">当前</div></div>
-
-    <div class="node next" style="left:396px;top:406px"><div class="ring"></div>
-      <div class="badge locked" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">大</span></div></div>
-    <div class="cap" style="left:396px;top:488px;width:76px">大上造<div class="p">116</div><div class="s">下一阶</div></div>
-
-    <div class="node lock" style="left:516px;top:406px"><div class="ring"></div>
-      <div class="badge locked" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">庶</span></div></div>
-    <div class="cap" style="left:516px;top:488px;width:76px">大庶长<div class="p">150</div><div class="s muted">未达</div></div>
-
-    <div class="node lock" style="left:636px;top:406px"><div class="ring"></div>
-      <div class="badge locked" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">侯</span></div></div>
-    <div class="cap" style="left:636px;top:488px;width:76px">列侯<div class="p">需册封</div><div class="s muted">未达</div></div>
-
-    <!-- 详情 -->
-    <div style="position:absolute;left:30px;top:552px;width:940px;height:96px;
-        border:1px solid rgba(205,171,104,.22);border-radius:6px;background:rgba(205,171,104,.045)"></div>
-    <div class="badge" style="left:44px;top:566px;width:64px;height:64px">
-      <span class="glyph" style="font-size:26px">庶</span>
-    </div>
-    <div class="lbl" style="position:absolute;left:120px;top:564px;font-size:18px">右庶长</div>
-    <div class="lbl d" style="position:absolute;left:120px;top:590px">军功爵 9 级 · 累积 88 / 116</div>
-    <div class="lbl d" style="position:absolute;left:120px;top:610px;font-size:12.5px">来源：战功累积（训练 / 战斗 / 买爵）</div>
-
-    <div class="pill" style="left:330px;top:564px"><div class="ic">移</div><div class="tx">移动 +2</div></div>
-    <div class="pill" style="left:490px;top:564px"><div class="ic">攻</div><div class="tx">攻击 +8%</div></div>
-    <div class="pill" style="left:650px;top:564px"><div class="ic">溅</div><div class="tx">溅射 30</div></div>
-    <div class="pill" style="left:330px;top:604px"><div class="ic">防</div><div class="tx">防御 +6%</div></div>
-    <div class="pill" style="left:490px;top:604px"><div class="ic">血</div><div class="tx">生命 +20</div></div>
-    <div class="pill" style="left:650px;top:604px"><div class="ic">视</div><div class="tx">视野 +1</div></div>
-
-    <div class="btn" style="right:46px;top:583px;width:150px;height:30px;font-size:13px">
-      自动晋升 <span class="sub">开</span></div>
+    <div class="btn" style="right:46px;top:598px;width:150px;height:30px;font-size:13px">
+      自动晋升<span class="sub">开</span></div>
 
     <div class="btn" style="left:40px;bottom:16px;width:48px;height:40px;font-size:18px">‹</div>
     <div class="btn" style="left:50%;bottom:16px;transform:translateX(-50%);width:200px;height:40px">关闭</div>
   </div>
 
-  <!-- ================= 爵位牌 ================= -->
+  <!-- ========== 总览 · 武功 ========== -->
+  <div id="screen-wu" class="panel screenview hidden">
+    <div class="head">
+      <div class="h1">大汉爵位</div>
+      <div class="tab t1">军功爵</div>
+      <div class="tab on">武功爵</div>
+    </div>
+    <div class="fill"></div>
+
+    <div class="badge" style="left:34px;top:82px;width:120px;height:120px">
+      <span class="glyph" style="font-size:48px">官</span></div>
+
+    <div class="lbl" style="position:absolute;left:172px;top:78px;font-size:20px">勇士</div>
+    <div class="lbl d" style="position:absolute;left:172px;top:104px;font-size:12.5px">近战步兵 · 汉</div>
+    <div class="lbl" style="position:absolute;left:172px;top:126px;font-size:15px">武功爵 · 官首</div>
+    <div class="lbl d" style="position:absolute;left:172px;top:150px;font-size:12.5px">5 / 11 · 下一阶 大夫 650 金</div>
+    <div class="pbar" style="left:172px;top:174px;width:300px;height:6px"></div>
+    <div class="pfill" style="left:172px;top:174px;width:136px;height:6px"></div>
+    <div class="lbl" style="position:absolute;right:36px;top:80px;font-size:16px">累计战功 <span style="color:#e2c581">88</span></div>
+
+    <div style="position:absolute;left:30px;top:206px;width:940px;height:46px;
+        border:1px solid rgba(205,171,104,.2);border-radius:5px;background:rgba(205,171,104,.05)"></div>
+    <div class="badge locked" style="left:42px;top:214px;width:30px;height:30px">
+      <span class="glyph" style="font-size:13px">侯</span></div>
+    <div class="lbl" style="position:absolute;left:82px;top:212px;font-size:13px">列侯 · 侯位</div>
+    <div class="lbl d" style="position:absolute;left:82px;top:231px;font-size:11.5px">任一轨 11 级 + 空余侯位</div>
+    <div style="position:absolute;left:420px;top:220px;font-size:13px">侯位 <span style="color:#e2c581">0 / 7</span></div>
+    <div style="position:absolute;left:530px;top:215px;display:flex;gap:7px;font-size:13px">
+      <span style="color:#3d4a3c">◆</span><span style="color:#3d4a3c">◆</span><span style="color:#3d4a3c">◆</span>
+      <span style="color:#3d4a3c">◆</span><span style="color:#3d4a3c">◆</span>
+      <span style="color:#3d4a3c">◆</span><span style="color:#3d4a3c">◆</span></div>
+    <div class="lbl d" style="position:absolute;left:660px;top:220px;font-size:13px">封侯消耗 <span style="color:#e2c581">500 金</span></div>
+    <div class="btn off" style="right:46px;top:214px;width:118px;height:28px;font-size:13px">册封</div>
+
+<div class="node done" style="left:36px;top:262px"><div class="ring"></div><div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">造</span></div><div class="idx">1</div></div><div class="cap" style="left:36px;top:344px;width:76px">造士<div class="p">100</div><div class="s">已达成</div></div>
+<div class="node done" style="left:156px;top:262px"><div class="ring"></div><div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">闲</span></div><div class="idx">2</div></div><div class="cap" style="left:156px;top:344px;width:76px">闲卫<div class="p">150</div><div class="s">已达成</div></div>
+<div class="node done" style="left:276px;top:262px"><div class="ring"></div><div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">武</span></div><div class="idx">3</div></div><div class="cap" style="left:276px;top:344px;width:76px">武士<div class="p">200</div><div class="s">已达成</div></div>
+<div class="node done" style="left:396px;top:262px"><div class="ring"></div><div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">爵</span></div><div class="idx">4</div></div><div class="cap" style="left:396px;top:344px;width:76px">无爵士<div class="p">300</div><div class="s">已达成</div></div>
+<div class="node cur" style="left:516px;top:262px"><div class="ring"></div><div class="badge" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">官</span></div><div class="idx">5</div></div><div class="cap" style="left:516px;top:344px;width:76px">官首<div class="p">450</div><div class="s">当前</div></div>
+<div class="node next" style="left:636px;top:262px"><div class="ring"></div><div class="badge locked" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">夫</span></div><div class="idx">6</div></div><div class="cap" style="left:636px;top:344px;width:76px">大夫<div class="p">650</div><div class="s">下一阶</div></div>
+<div class="conn" style="left:112px;top:300px;width:524px"></div>
+<div class="conn-v" style="left:674px;top:338px;height:88px"></div>
+<div class="node lock" style="left:516px;top:426px"><div class="ring"></div><div class="badge locked" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">庶</span></div><div class="idx">7</div></div><div class="cap" style="left:516px;top:508px;width:76px">庶长<div class="p">900</div><div class="s muted">未达</div></div>
+<div class="node lock" style="left:396px;top:426px"><div class="ring"></div><div class="badge locked" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">驷</span></div><div class="idx">8</div></div><div class="cap" style="left:396px;top:508px;width:76px">驷车庶长<div class="p">1200</div><div class="s muted">未达</div></div>
+<div class="node lock" style="left:276px;top:426px"><div class="ring"></div><div class="badge locked" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">庶</span></div><div class="idx">9</div></div><div class="cap" style="left:276px;top:508px;width:76px">大庶长<div class="p">1000</div><div class="s muted">未达</div></div>
+<div class="node lock" style="left:156px;top:426px"><div class="ring"></div><div class="badge locked" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">关</span></div><div class="idx">10</div></div><div class="cap" style="left:156px;top:508px;width:76px">关内侯<div class="p">1500</div><div class="s muted">未达</div></div>
+<div class="node lock" style="left:36px;top:426px"><div class="ring"></div><div class="badge locked" style="left:6px;top:6px;width:64px;height:64px"><span class="glyph" style="font-size:26px">彻</span></div><div class="idx">11</div></div><div class="cap" style="left:36px;top:508px;width:76px">彻侯<div class="p">2000</div><div class="s muted">未达</div></div>
+<div class="conn" style="left:112px;top:464px;width:404px"></div>
+
+    <div style="position:absolute;left:30px;top:566px;width:940px;height:92px;
+        border:1px solid rgba(205,171,104,.2);border-radius:6px;background:rgba(205,171,104,.05)"></div>
+    <div class="badge" style="left:44px;top:580px;width:64px;height:64px">
+      <span class="glyph" style="font-size:26px">官</span></div>
+    <div class="lbl" style="position:absolute;left:120px;top:578px;font-size:17px">官首</div>
+    <div class="lbl d" style="position:absolute;left:120px;top:602px;font-size:12.5px">武功爵 5 级 · 已购</div>
+    <div class="lbl d" style="position:absolute;left:120px;top:622px;font-size:11.5px">来源：金币购买（战功已冻结）</div>
+
+    <div class="pill" style="left:330px;top:580px"><div class="ic">移</div><div class="tx">移动 +1</div></div>
+    <div class="pill" style="left:490px;top:580px"><div class="ic">攻</div><div class="tx">攻击 +5%</div></div>
+    <div class="pill" style="left:650px;top:580px"><div class="ic">血</div><div class="tx">生命 +10</div></div>
+    <div class="pill" style="left:330px;top:620px"><div class="ic">赎</div><div class="tx">赎罪 650 金</div></div>
+
+    <div class="btn" style="right:46px;top:598px;width:150px;height:30px;font-size:13px">买下一爵</div>
+
+    <div class="btn" style="left:40px;bottom:16px;width:48px;height:40px;font-size:18px">‹</div>
+    <div class="btn" style="left:50%;bottom:16px;transform:translateX(-50%);width:200px;height:40px">关闭</div>
+  </div>
+
+  <!-- ========== 爵位牌 ========== -->
   <div id="plaque" class="panel hidden">
     <div class="badge" style="left:6px;top:6px;width:52px;height:52px">
-      <span class="glyph" style="font-size:22px">庶</span>
-    </div>
-    <div class="lbl" style="position:absolute;left:68px;top:8px;font-size:20px">军功爵 · 右庶长</div>
-    <div class="lbl d" style="position:absolute;left:68px;top:34px;font-size:13px">88 / 116 · 下一阶 大上造</div>
+      <span class="glyph" style="font-size:22px">庶</span></div>
+    <div class="lbl" style="position:absolute;left:68px;top:8px;font-size:19px">军功爵 · 右庶长</div>
+    <div class="lbl d" style="position:absolute;left:68px;top:34px;font-size:12.5px">88 / 116 · 下一阶 大上造</div>
     <div class="pbar" style="left:68px;top:54px;width:282px;height:3px;border:none"></div>
     <div class="pfill" style="left:68px;top:54px;width:214px;height:3px"></div>
     <div style="position:absolute;right:10px;top:18px;font-size:20px;color:var(--txt-dim)">›</div>
   </div>
+</div></div>
+
+<div id="switcher">
+  <button data-view="card-mil" class="on">卡片 · 军功</button>
+  <button data-view="card-wu">卡片 · 武功</button>
+  <button data-view="screen-mil">总览 · 军功</button>
+  <button data-view="screen-wu">总览 · 武功</button>
+  <button data-view="plaque">爵位牌</button>
+  <button data-view="notes">要点</button>
+</div>
+
+<div id="notes">
+  <h3>本方案改动</h3>
+  <div>· 卡高 680→<b>620</b>，去底部空白</div>
+  <div>· 副标题改 <b>兵种 · 来源</b></div>
+  <div>· 晋升 <b>12 格</b>占位，未取得 26%</div>
+  <div>· 总览：标题条 + 真 Tab</div>
+  <div>· 节点 6+6，带连接线与序号</div>
+  <div>· 四态：已完成 / 当前 / 下一阶 / 未达</div>
+  <div>· 详情 <b>3×2 药丸</b>，删重复需求</div>
+  <div>· 侯位菱形按已封点亮 + 消耗数值</div>
+  <div>· 裸 Grid 去 Size（暗红底来源）</div>
 </div>
 
 <script>
-const $ = (s, el = document) => el.querySelector(s);
-const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-
-const VIEWS = ["card-mil", "card-wu", "screen", "plaque"];
-const MAP = {"card-mil": "#card", "card-wu": "#card-wu", "screen": "#screen", "plaque": "#plaque"};
+const $ = function (s, el) { return (el || document).querySelector(s); };
+const $$ = function (s, el) { return [].slice.call((el || document).querySelectorAll(s)); };
+const MAP = {
+  "card-mil": "#card-mil", "card-wu": "#card-wu",
+  "screen-mil": "#screen-mil", "screen-wu": "#screen-wu", "plaque": "#plaque"
+};
 
 function show(view) {
-  const marks = $(".mark");
-  VIEWS.forEach(v => $(MAP[v]).classList.add("hidden"));
-  if (view === "marks") {
-    // 显示标注：同时显示当前选中的视图（默认卡片）
-    $$("#switcher button").forEach(b => b.classList.toggle("on", b.dataset.view === "marks"));
-    $("#card").classList.remove("hidden");
-    drawMarks(true);
+  Object.keys(MAP).forEach(function (k) { $(MAP[k]).classList.add("hidden"); });
+  $("#notes").classList.remove("show");
+  if (view === "notes") {
+    $("#notes").classList.add("show");
+    $$("#switcher button").forEach(function (b) {
+      b.classList.toggle("on", b.dataset.view === "notes");
+    });
     return;
   }
-  drawMarks(false);
+  if (!MAP[view]) view = "card-mil";
   $(MAP[view]).classList.remove("hidden");
-  $$("#switcher button").forEach(b => b.classList.toggle("on", b.dataset.view === view));
+  $$("#switcher button").forEach(function (b) {
+    b.classList.toggle("on", b.dataset.view === view);
+  });
 }
 
-function drawMarks(on) {
-  $$(".mark").forEach(m => m.remove());
-  if (!on) return;
-  const add = (x, y, w, h, label) => {
-    const d = document.createElement("div");
-    d.className = "mark";
-    d.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
-    d.innerHTML = `<b>${label}</b>`;
-    $("#stage").appendChild(d);
-  };
-  // 卡片在舞台的位置：宽 520，left = 50% - 260；top = 96
-  const cx = 1600 / 2 - 260, cy = 96;
-  add(cx + 22, cy + 18, 300, 26, "① 标题 20 号；右侧标兵种");
-  add(cx + 22, cy + 46, 320, 18, "② 副标题改「兵种 · 文明」");
-  add(cx + 30, cy + 300, 480, 148, "③ 12 格固定占位（未取得 24%）");
-  add(cx + 30, cy + 466, 480, 90, "④ 武功爵并列 + 切换状态");
-  add(cx + 24, cy + 560, 472, 44, "⑤ 底部无空白");
-}
-
-$$("#switcher button").forEach(b => {
-  b.addEventListener("click", () => show(b.dataset.view));
+$$("#switcher button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    location.hash = b.dataset.view;
+    show(b.dataset.view);
+  });
 });
 
-// 自适应缩放
 function fit() {
-  const s = Math.min(innerWidth / 1600, innerHeight / 900);
-  $("#stage").style.transform = `scale(${s})`;
+  var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+  $("#fit").style.transform = "translate(-50%,-50%) scale(" + s + ")";
 }
-addEventListener("resize", fit);
+window.addEventListener("resize", fit);
 fit();
-if (location.hash) { const v = location.hash.slice(1); if (v) show(v); }
+show((location.hash || "#card-mil").slice(1));
 </script>
 </body>
 </html>
