@@ -63,51 +63,51 @@
 		<Box ID="RingNext" Anchor="L,T" Offset="61,311" Size="42,42" Color="159,182,196,255" Hidden="True"/>
 
 		<!-- 第 1 格：士 -->
-		<Box ID="SlotTint1" Anchor="L,T" Offset="27,313" Size="38,38" Color="181,138,90,80" Hidden="True"/>
+		<Box ID="SlotTint1" Anchor="L,T" Offset="27,313" Size="38,38" Color="181,138,90,60" Hidden="True"/>
 		<Box ID="SlotDark1" Anchor="L,T" Offset="27,313" Size="38,38" Color="24,36,28,210" Hidden="True"/>
 		<Image ID="PromoIcon1" Anchor="L,T" Offset="30,316" Size="32,32" Hidden="True"/>
 		<!-- 第 2 格：士 -->
-		<Box ID="SlotTint2" Anchor="L,T" Offset="63,313" Size="38,38" Color="181,138,90,80" Hidden="True"/>
+		<Box ID="SlotTint2" Anchor="L,T" Offset="63,313" Size="38,38" Color="181,138,90,60" Hidden="True"/>
 		<Box ID="SlotDark2" Anchor="L,T" Offset="63,313" Size="38,38" Color="24,36,28,210" Hidden="True"/>
 		<Image ID="PromoIcon2" Anchor="L,T" Offset="66,316" Size="32,32" Hidden="True"/>
 		<!-- 第 3 格：士 -->
-		<Box ID="SlotTint3" Anchor="L,T" Offset="99,313" Size="38,38" Color="181,138,90,80" Hidden="True"/>
+		<Box ID="SlotTint3" Anchor="L,T" Offset="99,313" Size="38,38" Color="181,138,90,60" Hidden="True"/>
 		<Box ID="SlotDark3" Anchor="L,T" Offset="99,313" Size="38,38" Color="24,36,28,210" Hidden="True"/>
 		<Image ID="PromoIcon3" Anchor="L,T" Offset="102,316" Size="32,32" Hidden="True"/>
 		<!-- 第 4 格：士 -->
-		<Box ID="SlotTint4" Anchor="L,T" Offset="135,313" Size="38,38" Color="181,138,90,80" Hidden="True"/>
+		<Box ID="SlotTint4" Anchor="L,T" Offset="135,313" Size="38,38" Color="181,138,90,60" Hidden="True"/>
 		<Box ID="SlotDark4" Anchor="L,T" Offset="135,313" Size="38,38" Color="24,36,28,210" Hidden="True"/>
 		<Image ID="PromoIcon4" Anchor="L,T" Offset="138,316" Size="32,32" Hidden="True"/>
 		<!-- 第 5 格：大夫 -->
-		<Box ID="SlotTint5" Anchor="L,T" Offset="181,313" Size="38,38" Color="174,185,191,80" Hidden="True"/>
+		<Box ID="SlotTint5" Anchor="L,T" Offset="181,313" Size="38,38" Color="174,185,191,60" Hidden="True"/>
 		<Box ID="SlotDark5" Anchor="L,T" Offset="181,313" Size="38,38" Color="24,36,28,210" Hidden="True"/>
 		<Image ID="PromoIcon5" Anchor="L,T" Offset="184,316" Size="32,32" Hidden="True"/>
 		<!-- 第 6 格：大夫 -->
-		<Box ID="SlotTint6" Anchor="L,T" Offset="217,313" Size="38,38" Color="174,185,191,80" Hidden="True"/>
+		<Box ID="SlotTint6" Anchor="L,T" Offset="217,313" Size="38,38" Color="174,185,191,60" Hidden="True"/>
 		<Box ID="SlotDark6" Anchor="L,T" Offset="217,313" Size="38,38" Color="24,36,28,210" Hidden="True"/>
 		<Image ID="PromoIcon6" Anchor="L,T" Offset="220,316" Size="32,32" Hidden="True"/>
 		<!-- 第 7 格：大夫 -->
-		<Box ID="SlotTint7" Anchor="L,T" Offset="253,313" Size="38,38" Color="174,185,191,80" Hidden="True"/>
+		<Box ID="SlotTint7" Anchor="L,T" Offset="253,313" Size="38,38" Color="174,185,191,60" Hidden="True"/>
 		<Box ID="SlotDark7" Anchor="L,T" Offset="253,313" Size="38,38" Color="24,36,28,210" Hidden="True"/>
 		<Image ID="PromoIcon7" Anchor="L,T" Offset="256,316" Size="32,32" Hidden="True"/>
 		<!-- 第 8 格：大夫 -->
-		<Box ID="SlotTint8" Anchor="L,T" Offset="289,313" Size="38,38" Color="174,185,191,80" Hidden="True"/>
+		<Box ID="SlotTint8" Anchor="L,T" Offset="289,313" Size="38,38" Color="174,185,191,60" Hidden="True"/>
 		<Box ID="SlotDark8" Anchor="L,T" Offset="289,313" Size="38,38" Color="24,36,28,210" Hidden="True"/>
 		<Image ID="PromoIcon8" Anchor="L,T" Offset="292,316" Size="32,32" Hidden="True"/>
 		<!-- 第 9 格：卿 -->
-		<Box ID="SlotTint9" Anchor="L,T" Offset="335,313" Size="38,38" Color="226,197,129,80" Hidden="True"/>
+		<Box ID="SlotTint9" Anchor="L,T" Offset="335,313" Size="38,38" Color="226,197,129,60" Hidden="True"/>
 		<Box ID="SlotDark9" Anchor="L,T" Offset="335,313" Size="38,38" Color="24,36,28,210" Hidden="True"/>
 		<Image ID="PromoIcon9" Anchor="L,T" Offset="338,316" Size="32,32" Hidden="True"/>
 		<!-- 第 10 格：卿 -->
-		<Box ID="SlotTint10" Anchor="L,T" Offset="371,313" Size="38,38" Color="226,197,129,80" Hidden="True"/>
+		<Box ID="SlotTint10" Anchor="L,T" Offset="371,313" Size="38,38" Color="226,197,129,60" Hidden="True"/>
 		<Box ID="SlotDark10" Anchor="L,T" Offset="371,313" Size="38,38" Color="24,36,28,210" Hidden="True"/>
 		<Image ID="PromoIcon10" Anchor="L,T" Offset="374,316" Size="32,32" Hidden="True"/>
 		<!-- 第 11 格：卿 -->
-		<Box ID="SlotTint11" Anchor="L,T" Offset="407,313" Size="38,38" Color="226,197,129,80" Hidden="True"/>
+		<Box ID="SlotTint11" Anchor="L,T" Offset="407,313" Size="38,38" Color="226,197,129,60" Hidden="True"/>
 		<Box ID="SlotDark11" Anchor="L,T" Offset="407,313" Size="38,38" Color="24,36,28,210" Hidden="True"/>
 		<Image ID="PromoIcon11" Anchor="L,T" Offset="410,316" Size="32,32" Hidden="True"/>
 		<!-- 第 12 格：侯 -->
-		<Box ID="SlotTint12" Anchor="L,T" Offset="449,313" Size="38,38" Color="217,138,106,90" Hidden="True"/>
+		<Box ID="SlotTint12" Anchor="L,T" Offset="449,313" Size="38,38" Color="217,138,106,70" Hidden="True"/>
 		<Box ID="SlotDark12" Anchor="L,T" Offset="449,313" Size="38,38" Color="24,36,28,210" Hidden="True"/>
 		<Image ID="PromoIcon12" Anchor="L,T" Offset="452,316" Size="32,32" Hidden="True"/>
 
