@@ -269,6 +269,7 @@ local function RenderGate()
 	if info then IconHookup(info.PortraitIndex, 32, info.IconAtlas, gate) end
 	Controls.PromoGateName:SetText("列侯")
 	Controls.PromoGateHint:SetText("需册封")
+	Controls.GateNote:SetText("列侯是双轨共同顶点：任一轨 11 级 + 空余侯位，由册封获得")
 end
 RenderGate()
 
