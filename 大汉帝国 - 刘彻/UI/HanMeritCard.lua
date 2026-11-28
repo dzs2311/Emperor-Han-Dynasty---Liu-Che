@@ -120,18 +120,22 @@ end
 
 local function ShowPromos(route, lv)
 	for i = 1, 11 do
-		local row = Controls["PromoRow" .. i]
-		if row then
+		local ico = Controls["PromoIcon" .. i]
+		local lbl = Controls["PromoName" .. i]
+		if ico and lbl then
 			if i <= lv then
-				row:SetHide(false)
 				local pid = (route == "MIL") and ("PROMOTION_HAN_MIL_" .. i) or ("PROMOTION_HAN_WU_" .. i)
 				local info = GameInfo.UnitPromotions[pid]
-				if info then IconHookup(info.PortraitIndex, 32, info.IconAtlas, Controls["PromoIcon" .. i]) end
-				Controls["PromoName" .. i]:SetText((route == "MIL") and MilName(i) or WuName(i))
+				if info then IconHookup(info.PortraitIndex, 32, info.IconAtlas, ico) end
+				lbl:SetText((route == "MIL") and MilName(i) or WuName(i))
 				local help = Locale.ConvertTextKey((route == "MIL" and "TXT_KEY_PROMOTION_HAN_MIL_" or "TXT_KEY_PROMOTION_HAN_WU_") .. i .. "_HELP")
-				row:SetToolTipString(help)
+				ico:SetToolTipString(help)
+				lbl:SetToolTipString(help)
+				ico:SetHide(false)
+				lbl:SetHide(false)
 			else
-				row:SetHide(true)
+				ico:SetHide(true)
+				lbl:SetHide(true)
 			end
 		end
 	end
