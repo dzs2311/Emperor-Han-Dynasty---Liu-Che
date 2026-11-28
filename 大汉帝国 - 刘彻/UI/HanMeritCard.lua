@@ -207,15 +207,18 @@ local function Render(u)
 	end
 	Controls.CardSub:SetText("大汉 · "..tname)
 
-	print("[Card] portrait block")
-	-- 单位头像：与原地同款用法（64 档存在；80 档不存在，会拿到 nil 偏移把程序搞崩）
+	print("[Card] p1 enter")
+	-- 单位头像：原版传的是「单位类型 ID」（CityBanner 等都这么用），不是单位实例 ID
 	local okp, poff, patlas = pcall(function()
-		return UI.GetUnitPortraitIcon(u:GetID(), Game.GetActivePlayer())
+		return UI.GetUnitPortraitIcon(u:GetUnitType(), Game.GetActivePlayer())
 	end)
+	print("[Card] p2 api ok=", tostring(okp), " atlas=", tostring(patlas))
 	if okp and poff ~= nil and patlas ~= nil and patlas ~= "" then
-		pcall(function()
+		print("[Card] p3 hookup")
+		local okh, err = pcall(function()
 			IconHookup(poff, 64, patlas, Controls.UnitPortrait)
 		end)
+		print("[Card] p4 hookup ok=", tostring(okh), " ", tostring(err))
 	end
 	print("[Card] flag block")
 	-- 玩家色小旗
