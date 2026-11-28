@@ -72,16 +72,16 @@
 		<Label ID="EmptyHint" Anchor="L,T" Offset="32,330" Size="430,60" WrapWidth="430"
 		       Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Hidden="True"/>
 
-		<Label ID="GateNote" Anchor="L,T" Offset="30,414" Size="460,22" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="GateNote" Anchor="L,T" Offset="30,410" Size="460,20" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
 		<!-- ===== 次爵线 ===== -->
 		<Label ID="SecHeader" Anchor="L,T" Offset="30,440" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		<Box ID="SecHeaderLine" Anchor="L,T" Offset="30,460" Size="460,1" Color="198,162,92,220"/>
 		<Image ID="SecIcon" Anchor="L,T" Offset="30,466" Size="64,64"/>
 		<Label ID="SecName" Anchor="L,T" Offset="106,464" Font="TwCenMT16" ColorSet="Beige_Black"/>
-		<Label ID="SecSub" Anchor="L,T" Offset="106,486" Size="230,22" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="SecState" Anchor="L,T" Offset="106,504" Size="230,22" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="SecWarn" Anchor="L,T" Offset="106,522" Size="230,22" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="SecSub" Anchor="L,T" Offset="106,484" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="SecState" Anchor="L,T" Offset="106,502" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="SecWarn" Anchor="L,T" Offset="106,520" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
 		<GridButton ID="ActionBtn" Anchor="R,T" Offset="24,476" Size="120,30" Style="BaseButton" ConsumeMouse="1" Hidden="True">
 			<Label ID="ActionLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"/>
