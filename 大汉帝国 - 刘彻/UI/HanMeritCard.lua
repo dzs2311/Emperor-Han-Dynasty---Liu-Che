@@ -123,33 +123,30 @@ local function ShowPromos(route, lv)
 		local ico = Controls["PromoIcon" .. i]
 		local lbl = Controls["PromoName" .. i]
 		if ico and lbl then
+			local pid = (route == "MIL") and ("PROMOTION_HAN_MIL_" .. i) or ("PROMOTION_HAN_WU_" .. i)
+			local info = GameInfo.UnitPromotions[pid]
+			if info then IconHookup(info.PortraitIndex, 32, info.IconAtlas, ico) end
+			lbl:SetText((route == "MIL") and MilName(i) or WuName(i))
+			local help = Locale.ConvertTextKey((route == "MIL" and "TXT_KEY_PROMOTION_HAN_MIL_" or "TXT_KEY_PROMOTION_HAN_WU_") .. i .. "_HELP")
+			ico:SetToolTipString(help)
+			lbl:SetToolTipString(help)
+
+			-- 未启用的也显示，用透明度区分：已得 / 下一阶 / 更远
+			local a
 			if i <= lv then
-				local pid = (route == "MIL") and ("PROMOTION_HAN_MIL_" .. i) or ("PROMOTION_HAN_WU_" .. i)
-				local info = GameInfo.UnitPromotions[pid]
-				if info then IconHookup(info.PortraitIndex, 32, info.IconAtlas, ico) end
-				lbl:SetText((route == "MIL") and MilName(i) or WuName(i))
-				local help = Locale.ConvertTextKey((route == "MIL" and "TXT_KEY_PROMOTION_HAN_MIL_" or "TXT_KEY_PROMOTION_HAN_WU_") .. i .. "_HELP")
-				ico:SetToolTipString(help)
-				lbl:SetToolTipString(help)
-				ico:SetHide(false)
-				lbl:SetHide(false)
+				a = 1.0
+			elseif i == lv + 1 then
+				a = 0.78
 			else
-				ico:SetHide(true)
-				lbl:SetHide(true)
+				a = 0.38
 			end
+			ico:SetAlpha(a)
+			lbl:SetAlpha(a)
+			ico:SetHide(false)
+			lbl:SetHide(false)
 		end
 	end
 end
--- 无爵提示 / 阶级提示
-local function ShowEmptyHint(show)
-	if Controls.EmptyHint then Controls.EmptyHint:SetHide(not show) end
-end
-local function SetBandHint()
-	if Controls.BandHint then
-		Controls.BandHint:SetText("士 4 · 大夫 4 · 卿 3")
-	end
-end
-SetBandHint()
 
 local function Render(u)
 	if not u then return end
@@ -188,7 +185,6 @@ local function Render(u)
 		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(274*d.WU/11)),8)
 		Controls.PrimSrc:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_GOLD").." "..p:GetGold().." · "..Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_WEI").." "..GetWei().." / 11")
 		ShowPromos("WU", d.WU)
-		ShowEmptyHint(d.WU == 0)
 		local helpWU=Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_"..(d.WU>0 and d.WU or 1).."_HELP")
 		Controls.PrimIcon:SetToolTipString(helpWU)
 		Controls.PrimName:SetToolTipString(helpWU)
@@ -219,7 +215,6 @@ local function Render(u)
 		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(274*pct)),8)
 		Controls.PrimSrc:SetText("累计战功 "..d.PTS)
 		ShowPromos("MIL", d.MIL)
-		ShowEmptyHint(d.MIL == 0)
 		local helpMIL=Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_"..(d.MIL>0 and d.MIL or 1).."_HELP")
 		Controls.PrimIcon:SetToolTipString(helpMIL)
 		Controls.PrimName:SetToolTipString(helpMIL)
