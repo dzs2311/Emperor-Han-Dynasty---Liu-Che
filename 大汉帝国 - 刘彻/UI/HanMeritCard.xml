@@ -65,6 +65,7 @@
 		<Label ID="PromoName11" Anchor="L,T" Offset="308,376" Font="TwCenMT14" ColorSet="Beige_Black" Hidden="True"/>
 
 		<!-- 列侯门：第 4 列第 3 行 -->
+		<Box ID="GateBg" Anchor="L,T" Offset="384,367" Size="108,40" Color="62,34,26,160"/>
 		<Label ID="PromoGateName" Anchor="L,T" Offset="427,372" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		<Label ID="PromoGateHint" Anchor="L,T" Offset="427,390" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 		<Image ID="PromoGate" Anchor="L,T" Offset="389,369" Size="32,32"/>
