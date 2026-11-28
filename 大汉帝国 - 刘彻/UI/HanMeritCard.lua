@@ -118,22 +118,30 @@ local function WUItems(lv)
 end
 
 
+-- 12 格横向晋升带的槽位 X（与 XML 的 SlotTint/SlotDark/PromoIcon 一致）
+local SLOT_X = {30, 66, 102, 138, 184, 220, 256, 292, 338, 374, 410, 452}
+
 local function ShowPromos(route, lv)
-	for i = 1, 11 do
-		local ico = Controls["PromoIcon" .. i]
-		local lbl = Controls["PromoName" .. i]
-		if ico and lbl then
+	for i = 1, 12 do
+		local ico  = Controls["PromoIcon" .. i]
+		local tint = Controls["SlotTint" .. i]
+		local dark = Controls["SlotDark" .. i]
+		if ico and tint and dark then
 			local pid = (route == "MIL") and ("PROMOTION_HAN_MIL_" .. i) or ("PROMOTION_HAN_WU_" .. i)
 			local info = GameInfo.UnitPromotions[pid]
 			if info then IconHookup(info.PortraitIndex, 32, info.IconAtlas, ico) end
-			lbl:SetText((route == "MIL") and MilName(i) or WuName(i))
+
 			local help = Locale.ConvertTextKey((route == "MIL" and "TXT_KEY_PROMOTION_HAN_MIL_" or "TXT_KEY_PROMOTION_HAN_WU_") .. i .. "_HELP")
 			ico:SetToolTipString(help)
-			lbl:SetToolTipString(help)
 
-			-- 未启用的也显示，用透明度区分：已得 / 下一阶 / 更远
+			local gained = (i <= lv)
+			-- 已得：阶色淡染底；未得：暗底
+			tint:SetHide(not gained)
+			dark:SetHide(gained)
+
+			-- 未取得的图标压暗（下一阶稍亮）
 			local a
-			if i <= lv then
+			if gained then
 				a = 1.0
 			elseif i == lv + 1 then
 				a = 0.85
@@ -141,9 +149,32 @@ local function ShowPromos(route, lv)
 				a = 0.5
 			end
 			ico:SetAlpha(a)
-			lbl:SetAlpha(a)
 			ico:SetHide(false)
-			lbl:SetHide(false)
+		end
+	end
+
+	-- 当前 / 下一阶 的方框
+	local function place(ctl, i)
+		if not ctl then return end
+		if i and i >= 1 and i <= 12 then
+			ctl:SetOffsetVal(SLOT_X[i] - 5, 311)
+			ctl:SetHide(false)
+		else
+			ctl:SetHide(true)
+		end
+	end
+	place(Controls.RingCur, (lv >= 1 and lv <= 12) and lv or nil)
+	place(Controls.RingNext, (lv >= 0 and lv < 12) and (lv + 1) or nil)
+
+	-- 当前爵名跟着当前格走
+	local cn = Controls.CurName
+	if cn then
+		if lv >= 1 and lv <= 12 then
+			cn:SetOffsetVal(SLOT_X[lv] - 4, 352)
+			cn:SetText((route == "MIL") and MilName(lv) or WuName(lv))
+			cn:SetHide(false)
+		else
+			cn:SetHide(true)
 		end
 	end
 end
@@ -173,6 +204,24 @@ local function Render(u)
 	end
 	Controls.CardSub:SetText("大汉 · "..tname)
 
+	-- 单位头像（GetUnitPortraitIcon → 80 档）
+	local okp, poff, patlas = pcall(function()
+		return UI.GetUnitPortraitIcon(u:GetID(), Game.GetActivePlayer())
+	end)
+	if okp and patlas and patlas ~= "" then
+		local tex, atl = IconLookup(poff, 80, patlas)
+		if atl then
+			Controls.UnitPortrait:SetTexture(atl)
+			Controls.UnitPortrait:SetTextureOffset(tex)
+		end
+	end
+	-- 玩家色小旗
+	if pcall(function() return p:GetPlayerColor() end) and Controls.FlagCloth.SetColor then
+		local col = p:GetPlayerColor()
+		local function c8(v) return math.floor((v or 0) * 255 + 0.5) end
+		pcall(function() Controls.FlagCloth:SetColor(c8(col.x), c8(col.y), c8(col.z), 255) end)
+	end
+
 	-- 属性行
 	local str=u:GetBaseCombatStrength() or 0
 	local moveDenom=GameDefines["MOVE_DENOMINATOR"] or 60
@@ -194,7 +243,7 @@ local function Render(u)
 		Controls.PrimProg:SetText(d.WU.." / 11")
 		local nxt=WU_PRICE[d.WU+1]
 		Controls.PrimNext:SetText(nxt and (WuName(d.WU+1).." · "..nxt.." 金") or "MAX")
-		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(274*d.WU/11)),8)
+		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(286*d.WU/11)),8)
 		Controls.PrimSrc:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_GOLD").." "..p:GetGold().." · "..Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_WEI").." "..GetWei().." / 11")
 		ShowPromos("WU", d.WU)
 		local helpWU=Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_"..(d.WU>0 and d.WU or 1).."_HELP")
@@ -206,7 +255,7 @@ local function Render(u)
 		Controls.SecSub:SetText("战功冻结")
 		Controls.SecState:SetText("")
 		Controls.SecWarn:SetText("")
-		Controls.ActionBtn:SetOffsetVal(204,232)
+		Controls.ActionBtn:SetOffsetVal(164,254)
 		Controls.ActionBtn:SetHide(not (d.WU<11))
 		if d.WU==7 and d.CONV==0 then Controls.ActionLabel:SetText("折算") else Controls.ActionLabel:SetText("购爵") end
 	else
@@ -224,7 +273,7 @@ local function Render(u)
 			Controls.PrimNext:SetText(nxt and ("下一阶 "..MilName(d.MIL+1)) or "MAX")
 		end
 		local pct=nxt and math.min(1,d.PTS/nxt) or 1
-		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(274*pct)),8)
+		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(286*pct)),8)
 		Controls.PrimSrc:SetText("累计战功 "..d.PTS)
 		ShowPromos("MIL", d.MIL)
 		local helpMIL=Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_"..(d.MIL>0 and d.MIL or 1).."_HELP")
@@ -257,7 +306,7 @@ local function Render(u)
 		Controls.SecState:SetText("")
 		Controls.SecWarn:SetText("")
 		Controls.ActionBtn:SetToolTipString(tip)
-		Controls.ActionBtn:SetOffsetVal(24,476)
+		Controls.ActionBtn:SetOffsetVal(164,254)
 		Controls.ActionBtn:SetHide(not show)
 		Controls.ActionLabel:SetText(label)
 	end
@@ -281,20 +330,6 @@ LuaEvents.HanMerit_LevelUp.Add(function(unitID,kind,level)
 	ContextPtr:SetUpdate(CardToastTick)
 end)
 
-
--- 列侯门：双轨共同顶点；用列侯自己的印形图标，说明放 tooltip
-local function RenderGate()
-	local info = GameInfo.UnitPromotions["PROMOTION_HAN_MIL_12"]
-	if info and Controls.PromoGate then
-		IconHookup(info.PortraitIndex, 32, info.IconAtlas, Controls.PromoGate)
-	end
-	Controls.PromoGateName:SetText("列侯")
-	Controls.PromoGateHint:SetText("")
-	local tip = "列侯：双轨共同顶点 · 任一轨 11 级 + 空余侯位，由册封获得"
-	if Controls.PromoGate then Controls.PromoGate:SetToolTipString(tip) end
-	Controls.PromoGateName:SetToolTipString(tip)
-end
-RenderGate()
 
 local function Close()
 	if not g_Open then return end
