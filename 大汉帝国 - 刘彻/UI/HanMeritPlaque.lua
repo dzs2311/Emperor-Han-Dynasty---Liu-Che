@@ -40,10 +40,10 @@ local function WuName(lv)
 end
 local g_ToastUntil=0
 local function ToastTick()
-	if os.clock() > g_ToastUntil then
+	if g_ToastUntil > 0 and os.clock() > g_ToastUntil then
+		g_ToastUntil = 0
 		Controls.LevelUpText:SetHide(true)
 		Controls.LevelUpGlow:SetHide(true)
-		ContextPtr:SetUpdate(nil)
 	end
 end
 LuaEvents.HanMerit_LevelUp.Add(function(unitID,kind,level)
@@ -58,26 +58,38 @@ LuaEvents.HanMerit_LevelUp.Add(function(unitID,kind,level)
 end)
 
 local g_AIProcessing=false
+
+-- 人类是否处于自己的回合（AI 回合 / 回合处理中为 false）
+local function HumanTurnActive()
+	local ok, v = pcall(function()
+		local p = Players[Game.GetActivePlayer()]
+		return p ~= nil and p:IsTurnActive()
+	end)
+	if ok then return v end
+	return not g_AIProcessing
+end
+
 local function Tick()
-	if g_AIProcessing then
+	if not HumanTurnActive() then
 		if Controls.Plaque then Controls.Plaque:SetHide(true) end
+		g_Visible = false
 		return
 	end
+
 	local u = UI.GetHeadSelectedUnit()
 	if not u or not u:IsCombatUnit() then
 		Controls.Plaque:SetHide(true)
 		g_Visible = false
 		return
 	end
+
 	Position()
-	if not g_Visible then
-		g_Visible = true
-		Controls.Plaque:SetHide(false)
-		ContextPtr:SetHide(false)
-		if not g_ShownLogged then
-			print("[Han] MeritPlaque show", u:GetID(), u:GetUnitType())
-			g_ShownLogged = true
-		end
+	g_Visible = true
+	Controls.Plaque:SetHide(false)
+	ContextPtr:SetHide(false)
+	if not g_ShownLogged then
+		print("[Han] MeritPlaque show", u:GetID(), u:GetUnitType())
+		g_ShownLogged = true
 	end
 end
 
@@ -183,5 +195,22 @@ Events.LoadScreenClose.Add(Update)
 Events.ActivePlayerTurnStart.Add(Update)
 LuaEvents.HanMerit_Refresh.Add(Update)
 Update()
+
+-- 常驻刷新：回合结束 / 面板被父级隐藏后，一旦重新选中战斗单位就恢复显示
+local g_iFrame = 0
+ContextPtr:SetUpdate(function()
+	ToastTick()
+	g_iFrame = g_iFrame + 1
+	if g_iFrame % 10 ~= 0 then return end
+
+	local plaque = Controls.Plaque
+	if plaque == nil then return end
+	if not plaque:IsHidden() then return end
+
+	local u = UI.GetHeadSelectedUnit()
+	if u == nil or not u:IsCombatUnit() then return end
+	if not HumanTurnActive() then return end
+	Update()
+end)
 
 print("[Han] MeritPlaque loaded")
