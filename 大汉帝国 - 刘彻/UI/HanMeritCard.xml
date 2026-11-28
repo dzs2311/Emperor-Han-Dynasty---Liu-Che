@@ -40,6 +40,17 @@
 		<Label ID="BandHint" Anchor="L,T" Offset="204,232" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
 		<!-- ===== 晋升格：4 列 × 3 行 = 士 / 大夫 / 卿 ===== -->
+		<Box ID="BandLine1" Anchor="L,T" Offset="30,333" Size="102,1" Color="181,138,90,255"/>
+		<Box ID="BandLine2" Anchor="L,T" Offset="149,333" Size="102,1" Color="181,138,90,255"/>
+		<Box ID="BandLine3" Anchor="L,T" Offset="268,333" Size="102,1" Color="181,138,90,255"/>
+		<Box ID="BandLine4" Anchor="L,T" Offset="387,333" Size="102,1" Color="181,138,90,255"/>
+		<Box ID="BandLine5" Anchor="L,T" Offset="30,371" Size="102,1" Color="174,185,191,255"/>
+		<Box ID="BandLine6" Anchor="L,T" Offset="149,371" Size="102,1" Color="174,185,191,255"/>
+		<Box ID="BandLine7" Anchor="L,T" Offset="268,371" Size="102,1" Color="174,185,191,255"/>
+		<Box ID="BandLine8" Anchor="L,T" Offset="387,371" Size="102,1" Color="174,185,191,255"/>
+		<Box ID="BandLine9" Anchor="L,T" Offset="30,409" Size="102,1" Color="226,197,129,255"/>
+		<Box ID="BandLine10" Anchor="L,T" Offset="149,409" Size="102,1" Color="226,197,129,255"/>
+		<Box ID="BandLine11" Anchor="L,T" Offset="268,409" Size="102,1" Color="226,197,129,255"/>
 		<Image ID="PromoIcon1" Anchor="L,T" Offset="32,299" Size="32,32" Hidden="True"/>
 		<Label ID="PromoName1" Anchor="L,T" Offset="70,306" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
 		<Image ID="PromoIcon2" Anchor="L,T" Offset="151,299" Size="32,32" Hidden="True"/>
@@ -49,7 +60,6 @@
 		<Image ID="PromoIcon4" Anchor="L,T" Offset="389,299" Size="32,32" Hidden="True"/>
 		<Label ID="PromoName4" Anchor="L,T" Offset="427,306" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
 
-		<Box ID="BandLine1" Anchor="L,T" Offset="30,333" Size="460,1" Color="181,138,90,255"/>
 
 		<Image ID="PromoIcon5" Anchor="L,T" Offset="32,337" Size="32,32" Hidden="True"/>
 		<Label ID="PromoName5" Anchor="L,T" Offset="70,344" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
@@ -60,7 +70,6 @@
 		<Image ID="PromoIcon8" Anchor="L,T" Offset="389,337" Size="32,32" Hidden="True"/>
 		<Label ID="PromoName8" Anchor="L,T" Offset="427,344" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
 
-		<Box ID="BandLine2" Anchor="L,T" Offset="30,371" Size="460,1" Color="174,185,191,255"/>
 
 		<Image ID="PromoIcon9" Anchor="L,T" Offset="32,375" Size="32,32" Hidden="True"/>
 		<Label ID="PromoName9" Anchor="L,T" Offset="70,382" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
@@ -69,7 +78,6 @@
 		<Image ID="PromoIcon11" Anchor="L,T" Offset="270,375" Size="32,32" Hidden="True"/>
 		<Label ID="PromoName11" Anchor="L,T" Offset="308,382" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
 
-		<Box ID="BandLine3" Anchor="L,T" Offset="30,409" Size="460,1" Color="226,197,129,255"/>
 
 		<!-- 列侯门：第 4 列第 3 行 -->
 		<Box ID="GateBg" Anchor="L,T" Offset="384,373" Size="108,34" Color="62,34,26,160"/>
