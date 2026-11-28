@@ -2,7 +2,7 @@
 include("IconSupport")
 print("[Han] MeritCard loading")
 
-local ATLAS="Han_Merit_fill_atlas"
+local ATLAS="Han_Merit_atlas"   -- 显示用主图集；fill 版只作进度填充
 local MIL_CUM={2,5,9,15,23,34,48,66,88,116,150}
 local WU_PRICE={100,150,200,300,450,650,900,1200,1000,1500,2000}
 local SMALL=OptionsManager.GetSmallUIAssets() and not UI.IsTouchScreenEnabled()
@@ -193,7 +193,7 @@ local function Render(u)
 		Controls.PrimIcon:SetToolTipString(helpWU)
 		Controls.PrimName:SetToolTipString(helpWU)
 		IconHookup(0,80,ATLAS,Controls.SecIcon)
-		Controls.SecIcon:SetAlpha(0.45)
+		Controls.SecIcon:SetAlpha(0.75)
 		Controls.SecName:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL").." · "..MilName(0))
 		Controls.SecSub:SetText("战功冻结")
 		Controls.SecState:SetText("")
@@ -231,7 +231,7 @@ local function Render(u)
 			Controls.SecSub:SetText(Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_"..d.WU.."_HELP"))
 		else
 			IconHookup(12,80,ATLAS,Controls.SecIcon)
-			Controls.SecIcon:SetAlpha(0.55)
+			Controls.SecIcon:SetAlpha(0.8)
 			Controls.SecName:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU").." · "..Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_UNBOUGHT"))
 			Controls.SecSub:SetText("造士 100 金起")
 		end
