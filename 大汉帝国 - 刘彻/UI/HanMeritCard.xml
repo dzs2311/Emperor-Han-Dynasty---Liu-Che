@@ -36,7 +36,7 @@
 		<Box ID="PrimBarBg" Anchor="L,T" Offset="204,186" Size="274,8" Color="18,32,24,255"/>
 		<Box ID="PrimBarFill" Anchor="L,T" Offset="204,186" Size="180,8" Color="222,180,92,255"/>
 		<Label ID="PrimSrc" Anchor="L,T" Offset="204,202" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="BandHint" Anchor="L,T" Offset="204,222" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="BandHint" Anchor="L,T" Offset="204,226" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
 		<!-- ===== 晋升格：4 列 × 3 行 = 士 / 大夫 / 卿 ===== -->
 		<Image ID="PromoIcon1" Anchor="L,T" Offset="32,293" Size="32,32" Hidden="True"/>
@@ -66,9 +66,9 @@
 
 		<!-- 列侯门：第 4 列第 3 行 -->
 		<Box ID="GateBg" Anchor="L,T" Offset="384,367" Size="108,40" Color="62,34,26,160"/>
+		<Label ID="GateGlyph" Anchor="L,T" Offset="389,369" Size="32,32" Font="TwCenMT20" ColorSet="Beige_Black"/>
 		<Label ID="PromoGateName" Anchor="L,T" Offset="427,372" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		<Label ID="PromoGateHint" Anchor="L,T" Offset="427,390" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Image ID="PromoGate" Anchor="L,T" Offset="389,369" Size="32,32"/>
 
 		<Label ID="EmptyHint" Anchor="L,T" Offset="32,330" Size="430,60" WrapWidth="430"
 		       Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Hidden="True"/>
@@ -81,14 +81,14 @@
 		<Image ID="SecIcon" Anchor="L,T" Offset="30,466" Size="64,64"/>
 		<Label ID="SecName" Anchor="L,T" Offset="106,462" Font="TwCenMT16" ColorSet="Beige_Black"/>
 		<Label ID="SecSub" Anchor="L,T" Offset="106,484" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="SecState" Anchor="L,T" Offset="106,502" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="SecWarn" Anchor="L,T" Offset="106,520" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="SecState" Anchor="L,T" Offset="106,504" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="SecWarn" Anchor="L,T" Offset="106,524" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
 		<GridButton ID="ActionBtn" Anchor="R,T" Offset="24,476" Size="120,30" Style="BaseButton" ConsumeMouse="1" Hidden="True">
 			<Label ID="ActionLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</GridButton>
 
-		<GridButton ID="CardDetails" Anchor="R,B" Offset="24,-30" Size="48,40" Style="BaseButton" ConsumeMouse="1">
+		<GridButton ID="CardDetails" Anchor="L,T" Offset="448,560" Size="48,40" Style="BaseButton" ConsumeMouse="1">
 			<Image Anchor="C,C" Offset="0,0" Size="32,32" Texture="Han_MeritNav.dds" TextureOffset="0,0"/>
 		</GridButton>
 
@@ -97,7 +97,7 @@
 		</AlphaAnim>
 		<Label ID="CardLevelUpText" Anchor="C,T" Offset="0,72" Font="TwCenMT18" ColorSet="Beige_Black" Hidden="True"/>
 
-		<GridButton ID="CardClose" Anchor="C,B" Offset="0,-30" Size="200,40" Style="BaseButton" ConsumeMouse="1">
+		<GridButton ID="CardClose" Anchor="L,T" Offset="160,560" Size="200,40" Style="BaseButton" ConsumeMouse="1">
 			<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_MERIT_CLOSE" Font="TwCenMT18" ColorSet="Beige_Black"/>
 		</GridButton>
 	</Grid>

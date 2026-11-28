@@ -276,13 +276,11 @@ end)
 
 -- 列侯门：双轨共同顶点，需册封
 local function RenderGate()
-	local gate = Controls.PromoGate
-	if gate == nil then return end
-	local info = GameInfo.UnitPromotions["PROMOTION_HAN_MIL_12"]
-	if info then IconHookup(info.PortraitIndex, 32, info.IconAtlas, gate) end
+	-- MIL_12 的图集格是红色「禁」符，不适合当门面 → 用「侯」字牌
+	Controls.GateGlyph:SetText("侯")
 	Controls.PromoGateName:SetText("列侯")
 	Controls.PromoGateHint:SetText("需册封")
-	Controls.GateNote:SetText("列侯是双轨共同顶点：任一轨 11 级 + 空余侯位，由册封获得")
+	Controls.GateNote:SetText("列侯：双轨共同顶点 · 任一轨 11 级 + 空余侯位，册封获得")
 end
 RenderGate()
 
