@@ -129,10 +129,10 @@ local BAND_RGB = {
 	{217 / 255, 138 / 255, 106 / 255},   -- 侯 · 朱
 }
 local BAND_OF = {1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4}
-local GOLD = {242 / 255, 220 / 255, 166 / 255}
-local SILVER = {159 / 255, 182 / 255, 196 / 255}
-local STEP = 32            -- 容器宽 34，Padding 0
-local X0 = 78
+local GOLD = {196 / 255, 158 / 255, 92 / 255}      -- 压暗的金，不再发白
+local SILVER = {132 / 255, 146 / 255, 160 / 255}    -- 压暗的银
+local STEP = 32            -- 32 格，不重叠
+local X0 = 30
 
 local g_PromoIM = nil
 
@@ -164,10 +164,10 @@ local function ShowPromosInner(route, lv)
 		end
 
 		if i == lv then
-			inst.PromoRing:SetColor(Vector4(GOLD[1], GOLD[2], GOLD[3], 1))
+			inst.PromoRing:SetColor(Vector4(GOLD[1], GOLD[2], GOLD[3], 0.9))
 			inst.PromoRing:SetHide(false)
 		elseif i == lv + 1 then
-			inst.PromoRing:SetColor(Vector4(SILVER[1], SILVER[2], SILVER[3], 1))
+			inst.PromoRing:SetColor(Vector4(SILVER[1], SILVER[2], SILVER[3], 0.9))
 			inst.PromoRing:SetHide(false)
 		else
 			inst.PromoRing:SetHide(true)
@@ -181,7 +181,7 @@ local function ShowPromosInner(route, lv)
 	end
 
 	if lv >= 1 and lv <= 12 then
-		Controls.CurName:SetOffsetVal(X0 + (lv - 1) * STEP + 2, 394)
+		Controls.CurName:SetOffsetVal(X0 + (lv - 1) * STEP + 2, 378)
 		Controls.CurName:SetText((route == "MIL" or lv == 12) and MilName(lv) or WuName(lv))
 		Controls.CurName:SetHide(false)
 		-- 淡色圆点的位置保持默认（不显示）
@@ -238,10 +238,6 @@ local function Render(u)
 		pcall(function() Controls.FlagCloth:SetColor(c8(col.x), c8(col.y), c8(col.z), 255) end)
 	end
 
-	-- 头像金环：白环染成金（现成贴图，不画）
-	if Controls.PortraitRing then
-		Controls.PortraitRing:SetColor(Vector4(228 / 255, 190 / 255, 110 / 255, 1))
-	end
 	-- 属性行
 	local str=u:GetBaseCombatStrength() or 0
 	local moveDenom=GameDefines["MOVE_DENOMINATOR"] or 60
@@ -283,7 +279,7 @@ local function Render(u)
 		Controls.SecSub:SetText("战功冻结")
 		Controls.SecState:SetText("")
 		Controls.SecWarn:SetText("")
-		Controls.ActionBtn:SetOffsetVal(186,276)
+		Controls.ActionBtn:SetOffsetVal(352,228)
 		Controls.ActionBtn:SetHide(not (d.WU<11))
 		if d.WU==7 and d.CONV==0 then Controls.ActionLabel:SetText("折算") else Controls.ActionLabel:SetText("购爵") end
 	else
@@ -341,7 +337,7 @@ local function Render(u)
 		Controls.SecState:SetText("")
 		Controls.SecWarn:SetText("")
 		Controls.ActionBtn:SetToolTipString(tip)
-		Controls.ActionBtn:SetOffsetVal(300,452)
+		Controls.ActionBtn:SetOffsetVal(352,228)
 		Controls.ActionBtn:SetHide(not show)
 		Controls.ActionLabel:SetText(label)
 	end
