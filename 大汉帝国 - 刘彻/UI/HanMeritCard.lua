@@ -323,25 +323,31 @@ local function Render(u)
 	Controls.StatVal2:SetText("移动 [ICON_MOVES] "..mov)
 	Controls.StatVal3:SetText("射程 [ICON_RANGE_STRENGTH] "..(rng>0 and rng or "—"))
 
-	-- 时代横幅：10 张静态图，按当前时代显示其中一张
+	-- 时代横幅：沿用历史事件窗口的做法（SetTextureAndResize）
 	local ERA_INDEX = {
 		ERA_ANCIENT = 1, ERA_CLASSICAL = 2, ERA_MEDIEVAL = 3, ERA_RENAISSANCE = 4,
 		ERA_INDUSTRIAL = 5, ERA_MODERN = 6, ERA_WORLDWAR = 7, ERA_POSTMODERN = 8,
 		ERA_INFORMATION = 9, ERA_FUTURE = 10,
 	}
-	local eraIdx = 1
+	local eraIdx, eraType = 1, "?"
 	local okEra, eraID = pcall(function() return Game.GetEra() end)
 	if okEra and eraID ~= nil then
 		local okRow, eraRow = pcall(function() return GameInfo.Eras[eraID] end)
-		if okRow and eraRow and ERA_INDEX[eraRow.Type] then
-			eraIdx = ERA_INDEX[eraRow.Type]
-		elseif tonumber(eraID) then
-			eraIdx = math.max(1, math.min(10, tonumber(eraID) + 1))
+		if okRow and eraRow then
+			eraType = eraRow.Type or "?"
+			if ERA_INDEX[eraType] then
+				eraIdx = ERA_INDEX[eraType]
+			elseif tonumber(eraID) then
+				eraIdx = math.max(1, math.min(10, tonumber(eraID) + 1))
+			end
 		end
 	end
-	for i = 1, 10 do
-		local img = Controls["EraBanner" .. i]
-		if img then img:SetHide(i ~= eraIdx) end
+	if Controls.EraBanner then
+		pcall(function()
+			Controls.EraBanner:SetTextureAndResize("Han_MeritEra" .. eraIdx .. ".dds")
+		end)
+		Controls.EraBanner:SetToolTipString("era=" .. tostring(eraID) .. " type=" .. tostring(eraType)
+			.. " idx=" .. tostring(eraIdx))
 	end
 
 	print("[Card] prim text ok")
