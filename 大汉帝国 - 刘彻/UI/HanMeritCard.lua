@@ -323,7 +323,7 @@ local function Render(u)
 	Controls.StatVal2:SetText("移动 [ICON_MOVES] "..mov)
 	Controls.StatVal3:SetText("射程 [ICON_RANGE_STRENGTH] "..(rng>0 and rng or "—"))
 
-	-- 时代横幅：按 Eras.Type 查表（SP 的 10 个时代，ID 未必连续）
+	-- 时代横幅：10 张静态图，按当前时代显示其中一张
 	local ERA_INDEX = {
 		ERA_ANCIENT = 1, ERA_CLASSICAL = 2, ERA_MEDIEVAL = 3, ERA_RENAISSANCE = 4,
 		ERA_INDUSTRIAL = 5, ERA_MODERN = 6, ERA_WORLDWAR = 7, ERA_POSTMODERN = 8,
@@ -339,8 +339,9 @@ local function Render(u)
 			eraIdx = math.max(1, math.min(10, tonumber(eraID) + 1))
 		end
 	end
-	if Controls.EraBanner then
-		Controls.EraBanner:SetTexture("Han_MeritEra" .. eraIdx .. ".dds")
+	for i = 1, 10 do
+		local img = Controls["EraBanner" .. i]
+		if img then img:SetHide(i ~= eraIdx) end
 	end
 
 	print("[Card] prim text ok")

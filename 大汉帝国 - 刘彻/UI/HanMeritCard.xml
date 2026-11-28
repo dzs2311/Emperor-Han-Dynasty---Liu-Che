@@ -20,7 +20,7 @@
 		</Container>
 
 		<Label ID="CardName" Anchor="L,T" Offset="186,13" Font="TwCenMT18" ColorSet="Beige_Black"/>
-		<Label ID="CardSub" Anchor="L,T" Offset="186,38" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="CardSub" Anchor="L,T" Offset="186,44" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 		<Label ID="CardType" Anchor="R,T" Offset="42,13" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
 		<Grid ID="Stat1" Anchor="L,T" Offset="186,78" Size="100,24" Style="Grid9FrameTurns" ConsumeMouse="0">
@@ -41,9 +41,27 @@
 		<Label ID="PrimName" Anchor="L,T" Offset="186,196" Font="TwCenMT20" ColorSet="Beige_Black"/>
 		<Label ID="PrimProg" Anchor="R,T" Offset="42,200" Font="TwCenMT18" ColorSet="Beige_Black"/>
 		<Label ID="PrimSub" Anchor="L,T" Offset="186,232" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-						<!-- 时代横幅：460×66，两端已渐黑，按当前时代切换贴图 -->
-		<Image ID="EraBanner" Anchor="L,T" Offset="186,110" Size="300,66"
+		<!-- 时代横幅：10 张叠放，运行时只显示当前时代那张 -->
+		<Image ID="EraBanner1" Anchor="L,T" Offset="186,110" Size="300,66"
 		       Texture="Han_MeritEra1.dds"/>
+		<Image ID="EraBanner2" Anchor="L,T" Offset="186,110" Size="300,66"
+		       Texture="Han_MeritEra2.dds" Hidden="True"/>
+		<Image ID="EraBanner3" Anchor="L,T" Offset="186,110" Size="300,66"
+		       Texture="Han_MeritEra3.dds" Hidden="True"/>
+		<Image ID="EraBanner4" Anchor="L,T" Offset="186,110" Size="300,66"
+		       Texture="Han_MeritEra4.dds" Hidden="True"/>
+		<Image ID="EraBanner5" Anchor="L,T" Offset="186,110" Size="300,66"
+		       Texture="Han_MeritEra5.dds" Hidden="True"/>
+		<Image ID="EraBanner6" Anchor="L,T" Offset="186,110" Size="300,66"
+		       Texture="Han_MeritEra6.dds" Hidden="True"/>
+		<Image ID="EraBanner7" Anchor="L,T" Offset="186,110" Size="300,66"
+		       Texture="Han_MeritEra7.dds" Hidden="True"/>
+		<Image ID="EraBanner8" Anchor="L,T" Offset="186,110" Size="300,66"
+		       Texture="Han_MeritEra8.dds" Hidden="True"/>
+		<Image ID="EraBanner9" Anchor="L,T" Offset="186,110" Size="300,66"
+		       Texture="Han_MeritEra9.dds" Hidden="True"/>
+		<Image ID="EraBanner10" Anchor="L,T" Offset="186,110" Size="300,66"
+		       Texture="Han_MeritEra10.dds" Hidden="True"/>
 <Label ID="PrimEffect" Anchor="L,T" Offset="186,256" Font="TwCenMT14"
 		       ColorSet="Beige_Black_Alpha"/>
 <Box ID="PrimBarBg" Anchor="L,T" Offset="186,284" Size="286,8" Color="18,32,24,255"/>
