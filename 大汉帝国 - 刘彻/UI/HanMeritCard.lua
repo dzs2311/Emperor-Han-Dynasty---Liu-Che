@@ -201,7 +201,7 @@ local function ShowPromos(route, lv)
 		for i = 1, lv - 1 do
 			if BAND_OF[i] == b then k = k + 1 end
 		end
-		Controls.CurName:SetOffsetVal(X0[b] + k * 36 - 4, 362)
+		Controls.CurName:SetOffsetVal(X0[b] + k * 36 - 4, 374)
 		Controls.CurName:SetText((route == "MIL" or lv == 12) and MilName(lv) or WuName(lv))
 		Controls.CurName:SetHide(false)
 	else

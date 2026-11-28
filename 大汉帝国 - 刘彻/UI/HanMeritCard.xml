@@ -49,13 +49,13 @@
 			<Label ID="ActionLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</GridButton>
 
-		<Box ID="PromoDivider" Anchor="L,T" Offset="176,310" Size="286,1" Color="198,162,92,220"/>
+		<Box ID="PromoDivider" Anchor="L,T" Offset="176,322" Size="286,1" Color="198,162,92,220"/>
 
 		<!-- ===== 晋升带：士 / 大夫 / 卿 / 侯 四个 Stack ===== -->
-		<Stack ID="PromoStackShi" Anchor="L,T" Offset="30,325" Padding="4" StackGrowth="Right"/>
-		<Stack ID="PromoStackDafu" Anchor="L,T" Offset="184,325" Padding="4" StackGrowth="Right"/>
-		<Stack ID="PromoStackQing" Anchor="L,T" Offset="338,325" Padding="4" StackGrowth="Right"/>
-		<Stack ID="PromoStackHou" Anchor="L,T" Offset="452,325" Padding="4" StackGrowth="Right"/>
+		<Stack ID="PromoStackShi" Anchor="L,T" Offset="30,336" Padding="4" StackGrowth="Right"/>
+		<Stack ID="PromoStackDafu" Anchor="L,T" Offset="184,336" Padding="4" StackGrowth="Right"/>
+		<Stack ID="PromoStackQing" Anchor="L,T" Offset="338,336" Padding="4" StackGrowth="Right"/>
+		<Stack ID="PromoStackHou" Anchor="L,T" Offset="452,336" Padding="4" StackGrowth="Right"/>
 
 		<!-- 模板：白底 + 白框，运行时 SetColor 染色 -->
 		<Instance Name="PromoCell">
@@ -64,15 +64,15 @@
 			<Image ID="PromoIcon" Anchor="L,T" Offset="0,0" Size="32,32"/>
 		</Instance>
 
-		<Label ID="CurName" Anchor="L,T" Offset="30,362" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="CurName" Anchor="L,T" Offset="30,374" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
-		<Label ID="SecHeader" Anchor="L,T" Offset="30,396" Font="TwCenMT14" ColorSet="Beige_Black"/>
-		<Box ID="SecHeaderLine" Anchor="L,T" Offset="30,416" Size="460,1" Color="198,162,92,220"/>
-		<Image ID="SecIcon" Anchor="L,T" Offset="30,422" Size="64,64"/>
-		<Label ID="SecName" Anchor="L,T" Offset="104,424" Font="TwCenMT16" ColorSet="Beige_Black"/>
-		<Label ID="SecSub" Anchor="L,T" Offset="104,446" Size="330,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="SecState" Anchor="L,T" Offset="104,466" Size="330,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Hidden="True"/>
-		<Label ID="SecWarn" Anchor="L,T" Offset="104,466" Size="330,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Hidden="True"/>
+		<Label ID="SecHeader" Anchor="L,T" Offset="30,408" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Box ID="SecHeaderLine" Anchor="L,T" Offset="30,428" Size="460,1" Color="198,162,92,220"/>
+		<Image ID="SecIcon" Anchor="L,T" Offset="30,434" Size="64,64"/>
+		<Label ID="SecName" Anchor="L,T" Offset="104,436" Font="TwCenMT16" ColorSet="Beige_Black"/>
+		<Label ID="SecSub" Anchor="L,T" Offset="104,458" Size="330,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="SecState" Anchor="L,T" Offset="104,478" Size="330,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Hidden="True"/>
+		<Label ID="SecWarn" Anchor="L,T" Offset="104,478" Size="330,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Hidden="True"/>
 
 		<AlphaAnim ID="CardLevelUpGlow" Anchor="C,C" Size="520,540" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="1" AlphaEnd="0.15" Hidden="True">
 			<Grid Size="520,540" Style="Grid9FrameTurns"/>
