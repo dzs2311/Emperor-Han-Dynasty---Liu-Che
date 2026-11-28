@@ -49,7 +49,7 @@
 		<Box ID="PromoDivider" Anchor="L,T" Offset="186,344" Size="286,1" Color="198,162,92,220"/>
 
 		<!-- 晋升带：单个 Stack，Padding=0（UnitPanel 那种贴着排） -->
-		<Stack ID="PromoStack" Anchor="L,T" Offset="68,356" Padding="0" StackGrowth="Right"/>
+		<Stack ID="PromoStack" Anchor="L,T" Offset="78,356" Padding="0" StackGrowth="Right"/>
 
 		<Label ID="CurName" Anchor="L,T" Offset="68,394" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
@@ -69,10 +69,9 @@
 
 	<!-- 晋升格模板：Container 根 + 白底（只在已得时显示）+ 白框（当前/下一阶） -->
 	<Instance Name="PromoCell">
-		<Container ID="PromoRoot" Anchor="L,T" Size="34,34">
-			<Image ID="PromoRing" Anchor="L,T" Offset="-2,-2" Size="38,38" Texture="Han_MeritRing.dds" Hidden="True"/>
-			<Image ID="PromoBase" Anchor="L,T" Offset="0,0" Size="34,34" Texture="Han_MeritCell.dds" Hidden="True"/>
-			<Image ID="PromoIcon" Anchor="L,T" Offset="1,1" Size="32,32"/>
+		<Container ID="PromoRoot" Anchor="L,T" Size="32,32">
+			<Image ID="PromoRing" Anchor="L,T" Offset="-2,-2" Size="36,36" Texture="Han_MeritRing.dds" Hidden="True"/>
+			<Image ID="PromoIcon" Anchor="L,T" Offset="0,0" Size="32,32"/>
 		</Container>
 	</Instance>
 

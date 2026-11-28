@@ -131,8 +131,8 @@ local BAND_RGB = {
 local BAND_OF = {1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4}
 local GOLD = {242 / 255, 220 / 255, 166 / 255}
 local SILVER = {159 / 255, 182 / 255, 196 / 255}
-local STEP = 34            -- 容器宽 34，Padding 0
-local X0 = 68
+local STEP = 32            -- 容器宽 34，Padding 0
+local X0 = 78
 
 local g_PromoIM = nil
 
@@ -156,13 +156,10 @@ local function ShowPromosInner(route, lv)
 		local gained = (i <= lv)
 		local rgb = BAND_RGB[BAND_OF[i]]
 
-		-- 只有已得的格子才铺阶色底；未得不加底（此前那层灰来自这里）
+		-- 不再给格子加底色（图标自带盘面）；只区分已得/未得
 		if gained then
-			inst.PromoBase:SetHide(false)
-			inst.PromoBase:SetColor(Vector4(rgb[1], rgb[2], rgb[3], 0.9))
 			inst.PromoIcon:SetAlpha(1)
 		else
-			inst.PromoBase:SetHide(true)
 			inst.PromoIcon:SetAlpha((i == lv + 1) and 0.85 or 0.5)
 		end
 
@@ -260,8 +257,7 @@ local function Render(u)
 			IconHookup(11+d.WU,128,ATLAS,Controls.PrimIcon)
 			Controls.PrimIcon:SetAlpha(1)
 		else
-			Controls.PrimIcon:SetTexture("Han_Merit_None.dds")
-			Controls.PrimIcon:SetTextureOffset(Vector2(0, 0))
+			IconHookup(0, 128, "HAN_MERIT_NONE", Controls.PrimIcon)
 			Controls.PrimIcon:SetAlpha(1)
 		end
 		Controls.PrimName:SetText(WuName(d.WU))
@@ -277,9 +273,8 @@ local function Render(u)
 		local helpWU=Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_"..(d.WU>0 and d.WU or 1).."_HELP")
 		Controls.PrimIcon:SetToolTipString(helpWU)
 		Controls.PrimName:SetToolTipString(helpWU)
-		Controls.SecIcon:SetTexture("Han_Merit_None.dds")
-		Controls.SecIcon:SetTextureOffset(Vector2(0, 0))
-		Controls.SecIcon:SetAlpha(0.9)
+		IconHookup(0, 64, "HAN_MERIT_NONE", Controls.SecIcon)
+		Controls.SecIcon:SetAlpha(0.95)
 		Controls.SecName:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL"))
 		Controls.SecSub:SetText("战功冻结")
 		Controls.SecState:SetText("")
@@ -294,8 +289,7 @@ local function Render(u)
 			IconHookup(d.MIL-1,128,ATLAS,Controls.PrimIcon)
 			Controls.PrimIcon:SetAlpha(1)
 		else
-			Controls.PrimIcon:SetTexture("Han_Merit_None.dds")
-			Controls.PrimIcon:SetTextureOffset(Vector2(0, 0))
+			IconHookup(0, 128, "HAN_MERIT_NONE", Controls.PrimIcon)
 			Controls.PrimIcon:SetAlpha(1)
 		end
 		Controls.PrimName:SetText(MilName(d.MIL))
@@ -323,9 +317,8 @@ local function Render(u)
 			Controls.SecName:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU").." · "..WuName(d.WU))
 			Controls.SecSub:SetText(Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_"..d.WU.."_HELP"))
 		else
-			Controls.SecIcon:SetTexture("Han_Merit_None.dds")
-			Controls.SecIcon:SetTextureOffset(Vector2(0, 0))
-			Controls.SecIcon:SetAlpha(0.9)
+			IconHookup(0, 64, "HAN_MERIT_NONE", Controls.SecIcon)
+			Controls.SecIcon:SetAlpha(0.95)
 			Controls.SecName:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU").." · "..Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_UNBOUGHT"))
 			Controls.SecSub:SetText("造士 100 金起")
 		end

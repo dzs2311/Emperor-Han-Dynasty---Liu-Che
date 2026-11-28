@@ -79,3 +79,12 @@ VALUES
 	('Han_Merit_atlas', 45,  'Han_Merit_45.dds',  8, 8),
 	('Han_Merit_atlas', 32,  'Han_Merit_32.dds',  8, 8),
 	('Han_Merit_atlas', 16,  'Han_Merit_16.dds',  8, 8);
+
+-- 无爵（斗笠 + 布卷，主题 A）
+INSERT INTO IconTextureAtlases (Atlas, IconSize, Filename, IconsPerRow, IconsPerColumn) VALUES
+('HAN_MERIT_NONE', 256, 'Han_MeritNone256.dds', 1, 1),
+('HAN_MERIT_NONE', 128, 'Han_MeritNone128.dds', 1, 1),
+('HAN_MERIT_NONE',  64, 'Han_MeritNone64.dds',  1, 1),
+('HAN_MERIT_NONE',  45, 'Han_MeritNone45.dds',  1, 1),
+('HAN_MERIT_NONE',  32, 'Han_MeritNone32.dds',  1, 1),
+('HAN_MERIT_NONE',  16, 'Han_MeritNone16.dds',  1, 1);
