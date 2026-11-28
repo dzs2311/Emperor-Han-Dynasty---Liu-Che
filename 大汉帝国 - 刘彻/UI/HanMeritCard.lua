@@ -167,7 +167,7 @@ local function ShowPromosInner(route, lv)
 			inst.PromoIcon:SetAlpha(1)
 		else
 			inst.PromoBase:SetColor(Vector4(24 / 255, 36 / 255, 28 / 255, 0.85))
-			inst.PromoIcon:SetAlpha((i == lv + 1) and 0.8 or 0.45)
+			inst.PromoIcon:SetAlpha((i == lv + 1) and 0.85 or 0.55)
 		end
 
 		-- 当前 / 下一阶 的白框染色
@@ -225,6 +225,7 @@ local function Render(u)
 
 	local nm=u:GetName()
 	if nm and nm:sub(1,8)=="TXT_KEY_" then nm=Locale.ConvertTextKey(nm) end
+	if nm then nm = nm:gsub("%[[^%]]*%]", "") end
 	Controls.CardName:SetText(nm or "")
 	Controls.CardType:SetText(IsEliteType(u:GetUnitType()) and "精英" or "")
 	local uinfo=GameInfo.Units[u:GetUnitType()]
@@ -294,7 +295,7 @@ local function Render(u)
 		Controls.SecSub:SetText("战功冻结")
 		Controls.SecState:SetText("")
 		Controls.SecWarn:SetText("")
-		Controls.ActionBtn:SetOffsetVal(176,266)
+		Controls.ActionBtn:SetOffsetVal(300,436)
 		Controls.ActionBtn:SetHide(not (d.WU<11))
 		if d.WU==7 and d.CONV==0 then Controls.ActionLabel:SetText("折算") else Controls.ActionLabel:SetText("购爵") end
 	else

@@ -79,7 +79,7 @@
 	<Instance Name="PromoCell">
 		<Container ID="PromoRoot" Anchor="L,T" Size="40,40">
 			<Image ID="PromoRing" Anchor="L,T" Offset="0,0" Size="40,40" Texture="Han_MeritRing.dds" Hidden="True"/>
-			<Image ID="PromoBase" Anchor="L,T" Offset="4,4" Size="32,32" Texture="Han_MeritCell.dds"/>
+			<Image ID="PromoBase" Anchor="L,T" Offset="2,2" Size="36,36" Texture="Han_MeritCell.dds"/>
 			<Image ID="PromoIcon" Anchor="L,T" Offset="4,4" Size="32,32"/>
 		</Container>
 	</Instance>
