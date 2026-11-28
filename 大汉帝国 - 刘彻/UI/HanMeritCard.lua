@@ -342,8 +342,6 @@ local function Render(u)
 		pcall(function()
 			Controls.EraBanner:SetTextureAndResize("Han_MeritEra" .. eraIdx .. ".dds")
 		end)
-		Controls.EraBanner:SetToolTipString("era=" .. tostring(eraID) .. " type=" .. tostring(eraType)
-			.. " idx=" .. tostring(eraIdx))
 	end
 
 	print("[Card] prim text ok")
