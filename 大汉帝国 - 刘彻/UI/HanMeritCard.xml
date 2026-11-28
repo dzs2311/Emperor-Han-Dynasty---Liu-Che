@@ -103,9 +103,9 @@
 			<Label ID="ActionLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</GridButton>
 
-		<GridButton ID="CardDetails" Anchor="L,T" Offset="448,560" Size="48,40" Style="BaseButton" ConsumeMouse="1">
-			<Image Anchor="C,C" Offset="0,0" Size="32,32" Texture="Han_MeritNav.dds" TextureOffset="0,0"/>
-		</GridButton>
+		<!-- 展开详情：玉璧双箭头（4 帧贴图，圆形按钮，不带方形底板） -->
+		<Button ID="CardDetails" Anchor="L,T" Offset="448,558" Size="44,44"
+		        Texture="Han_MeritOpen.dds" ConsumeMouse="1"/>
 
 		<AlphaAnim ID="CardLevelUpGlow" Anchor="C,C" Size="520,620" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="1" AlphaEnd="0.15" Hidden="True">
 			<Grid Size="520,620" Style="Grid9FrameTurns"/>
