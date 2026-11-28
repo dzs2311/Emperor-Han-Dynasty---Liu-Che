@@ -159,7 +159,7 @@ local function Render(u)
 	Controls.CardName:SetText(nm or "")
 	Controls.CardType:SetText(IsEliteType(u:GetUnitType()) and "精英" or "")
 	local uinfo=GameInfo.Units[u:GetUnitType()]
-	Controls.CardSub:SetText("大汉 · "..((uinfo and uinfo.Description) and Locale.ConvertTextKey(uinfo.Description) or ""))
+	Controls.CardSub:SetText((uinfo and uinfo.Description) and Locale.ConvertTextKey(uinfo.Description) or "")
 
 	-- 属性行
 	local str=u:GetBaseCombatStrength() or 0
@@ -178,7 +178,7 @@ local function Render(u)
 		IconHookup(11+d.WU,160,ATLAS,Controls.PrimIcon)
 		Controls.PrimIcon:SetAlpha(1)
 		Controls.PrimName:SetText(WuName(d.WU))
-		Controls.PrimSub:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU").." "..d.WU.." 级")
+		Controls.PrimSub:SetText(d.WU.." 级")
 		Controls.PrimProg:SetText(d.WU.." / 11")
 		local nxt=WU_PRICE[d.WU+1]
 		Controls.PrimNext:SetText(nxt and (WuName(d.WU+1).." · "..nxt.." 金") or "MAX")
@@ -190,7 +190,7 @@ local function Render(u)
 		Controls.PrimName:SetToolTipString(helpWU)
 		IconHookup(0,80,ATLAS,Controls.SecIcon)
 		Controls.SecIcon:SetAlpha(0.75)
-		Controls.SecName:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL").." · "..MilName(0))
+		Controls.SecName:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL"))
 		Controls.SecSub:SetText("战功冻结")
 		Controls.SecState:SetText("")
 		Controls.SecWarn:SetText("")
@@ -203,7 +203,7 @@ local function Render(u)
 		IconHookup(d.MIL>0 and (d.MIL-1) or 0,160,ATLAS,Controls.PrimIcon)
 		Controls.PrimIcon:SetAlpha(d.MIL>0 and 1 or 0.45)
 		Controls.PrimName:SetText(MilName(d.MIL))
-		Controls.PrimSub:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL").." "..d.MIL.." 级")
+		Controls.PrimSub:SetText(d.MIL.." 级")
 		local nxt=MIL_CUM[d.MIL+1]
 		Controls.PrimProg:SetText(d.PTS.." / "..(nxt or "—"))
 		if d.MIL>=11 then
@@ -269,13 +269,17 @@ LuaEvents.HanMerit_LevelUp.Add(function(unitID,kind,level)
 end)
 
 
--- 列侯门：双轨共同顶点，需册封
+-- 列侯门：双轨共同顶点；用列侯自己的印形图标，说明放 tooltip
 local function RenderGate()
-	-- MIL_12 的图集格是红色「禁」符，不适合当门面 → 用「侯」字牌
-	Controls.GateGlyph:SetText("侯")
+	local info = GameInfo.UnitPromotions["PROMOTION_HAN_MIL_12"]
+	if info and Controls.PromoGate then
+		IconHookup(info.PortraitIndex, 32, info.IconAtlas, Controls.PromoGate)
+	end
 	Controls.PromoGateName:SetText("列侯")
-	Controls.PromoGateHint:SetText("需册封")
-	Controls.GateNote:SetText("列侯：双轨共同顶点 · 任一轨 11 级 + 空余侯位，册封获得")
+	Controls.PromoGateHint:SetText("")
+	local tip = "列侯：双轨共同顶点 · 任一轨 11 级 + 空余侯位，由册封获得"
+	if Controls.PromoGate then Controls.PromoGate:SetToolTipString(tip) end
+	Controls.PromoGateName:SetToolTipString(tip)
 end
 RenderGate()
 
