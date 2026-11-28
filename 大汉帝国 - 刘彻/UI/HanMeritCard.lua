@@ -176,7 +176,6 @@ local function Render(u)
 		Controls.PrimNext:SetText(nxt and (WuName(d.WU+1).." · "..nxt.." 金") or "MAX")
 		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(274*d.WU/11)),8)
 		Controls.PrimSrc:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_GOLD").." "..p:GetGold().." · "..Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_WEI").." "..GetWei().." / 11")
-		Controls.WuEffText:SetHide(true)
 		ShowPromos("WU", d.WU)
 		local helpWU=Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_"..(d.WU>0 and d.WU or 1).."_HELP")
 		Controls.PrimIcon:SetToolTipString(helpWU)
@@ -187,7 +186,7 @@ local function Render(u)
 		Controls.SecSub:SetText("战功冻结")
 		Controls.SecState:SetText("")
 		Controls.SecWarn:SetText("")
-		Controls.ActionBtn:SetOffsetVal(40,238)
+		Controls.ActionBtn:SetOffsetVal(204,206)
 		Controls.ActionBtn:SetHide(not (d.WU<11))
 		if d.WU==7 and d.CONV==0 then Controls.ActionLabel:SetText("折算") else Controls.ActionLabel:SetText("购爵") end
 	else
@@ -207,7 +206,6 @@ local function Render(u)
 		local pct=nxt and math.min(1,d.PTS/nxt) or 1
 		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(274*pct)),8)
 		Controls.PrimSrc:SetText("累计战功 "..d.PTS)
-		Controls.WuEffText:SetHide(true)
 		ShowPromos("MIL", d.MIL)
 		local helpMIL=Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_"..(d.MIL>0 and d.MIL or 1).."_HELP")
 		Controls.PrimIcon:SetToolTipString(helpMIL)
@@ -238,7 +236,7 @@ local function Render(u)
 		else
 			Controls.SecState:SetText("已满"); Controls.SecWarn:SetText("")
 		end
-		Controls.ActionBtn:SetOffsetVal(40,500)
+		Controls.ActionBtn:SetOffsetVal(24,430)
 		Controls.ActionBtn:SetHide(not show)
 		Controls.ActionLabel:SetText(label)
 	end
@@ -261,6 +259,18 @@ LuaEvents.HanMerit_LevelUp.Add(function(unitID,kind,level)
 	g_ToastUntil=os.clock()+3
 	ContextPtr:SetUpdate(CardToastTick)
 end)
+
+
+-- 列侯门：双轨共同顶点，需册封
+local function RenderGate()
+	local gate = Controls.PromoGate
+	if gate == nil then return end
+	local info = GameInfo.UnitPromotions["PROMOTION_HAN_MIL_12"]
+	if info then IconHookup(info.PortraitIndex, 32, info.IconAtlas, gate) end
+	Controls.PromoGateName:SetText("列侯")
+	Controls.PromoGateHint:SetText("需册封")
+end
+RenderGate()
 
 local function Close()
 	if not g_Open then return end
