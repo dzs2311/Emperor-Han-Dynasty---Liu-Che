@@ -71,6 +71,7 @@ INSERT OR REPLACE INTO IconTextureAtlases (Atlas, IconSize, Filename, IconsPerRo
 VALUES
 	('Han_Merit_atlas', 256, 'Han_Merit_256.dds', 8, 8),
 	('Han_Merit_atlas', 160, 'Han_Merit_160.dds', 8, 8),
+	('Han_Merit_atlas', 128, 'Han_Merit_128.dds', 8, 8),
 	('Han_Merit_atlas', 96,  'Han_Merit_96.dds',  8, 8),
 	('Han_Merit_atlas', 80,  'Han_Merit_80.dds',  8, 8),
 	('Han_Merit_atlas', 52,  'Han_Merit_52.dds',  8, 8),

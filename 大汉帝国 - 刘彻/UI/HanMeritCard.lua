@@ -120,68 +120,95 @@ end
 
 
 -- 12 格横向晋升带的槽位 X（与 XML 的 SlotTint/SlotDark/PromoIcon 一致）
-local SLOT_X = {30, 66, 102, 138, 184, 220, 256, 292, 338, 374, 410, 452}
+-- 复刻 UnitPanel：四个 Stack（士/大夫/卿/侯），实例由 InstanceManager 生成
+local BAND_OF = {1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4}
+local BAND_RGB = {
+	[1] = {181 / 255, 138 / 255, 90 / 255},    -- 士 · 铜
+	[2] = {174 / 255, 185 / 255, 191 / 255},   -- 大夫 · 银
+	[3] = {226 / 255, 197 / 255, 129 / 255},   -- 卿 · 金
+	[4] = {217 / 255, 138 / 255, 106 / 255},   -- 侯 · 朱
+}
+local GOLD = {242 / 255, 220 / 255, 166 / 255}
+local SILVER = {159 / 255, 182 / 255, 196 / 255}
+
+local g_PromoIM = {}
+
+local function ResetPromoIM()
+	if not g_PromoIM[1] then
+		g_PromoIM[1] = InstanceManager:new("PromoCell", "PromoIcon", Controls.PromoStackShi)
+		g_PromoIM[2] = InstanceManager:new("PromoCell", "PromoIcon", Controls.PromoStackDafu)
+		g_PromoIM[3] = InstanceManager:new("PromoCell", "PromoIcon", Controls.PromoStackQing)
+		g_PromoIM[4] = InstanceManager:new("PromoCell", "PromoIcon", Controls.PromoStackHou)
+	end
+	for b = 1, 4 do g_PromoIM[b]:ResetInstances() end
+end
 
 local function ShowPromos(route, lv)
-	for i = 1, 12 do
-		local ico  = Controls["PromoIcon" .. i]
-		local tint = Controls["SlotTint" .. i]
-		local dark = Controls["SlotDark" .. i]
-		if ico and tint and dark then
-			-- 第 12 格是两轨共同的「列侯」，图标一律用 MIL_12
-			local pid = (route == "MIL" or i == 12) and ("PROMOTION_HAN_MIL_" .. i) or ("PROMOTION_HAN_WU_" .. i)
-			local info = GameInfo.UnitPromotions[pid]
-			if info then IconHookup(info.PortraitIndex, 32, info.IconAtlas, ico) end
+	ResetPromoIM()
 
-			local help = Locale.ConvertTextKey((route == "MIL" and "TXT_KEY_PROMOTION_HAN_MIL_" or "TXT_KEY_PROMOTION_HAN_WU_") .. i .. "_HELP")
-			ico:SetToolTipString(help)
+	local function slotOf(i)
+		local b = BAND_OF[i]
+		local im = g_PromoIM[b]
+		local inst = im:GetInstance()
+		local pid = (route == "MIL" or i == 12) and ("PROMOTION_HAN_MIL_" .. i)
+		                                         or ("PROMOTION_HAN_WU_" .. i)
+		local info = GameInfo.UnitPromotions[pid]
+		if info then
+			IconHookup(info.PortraitIndex, 32, info.IconAtlas, inst.PromoIcon)
+		end
+		inst.PromoIcon:SetToolTipString(Locale.ConvertTextKey(
+			(route == "MIL" and "TXT_KEY_PROMOTION_HAN_MIL_" or "TXT_KEY_PROMOTION_HAN_WU_") .. i .. "_HELP"))
 
-			local gained = (i <= lv)
-			-- 已得：阶色淡染底；未得：暗底
-			tint:SetHide(not gained)
-			dark:SetHide(gained)
+		local gained = (i <= lv)
+		local rgb = BAND_RGB[b]
+		if gained then
+			inst.PromoBase:SetColor(Vector4(rgb[1], rgb[2], rgb[3], 0.55))
+			inst.PromoIcon:SetAlpha(1)
+		else
+			inst.PromoBase:SetColor(Vector4(24 / 255, 36 / 255, 28 / 255, 0.85))
+			inst.PromoIcon:SetAlpha((i == lv + 1) and 0.8 or 0.45)
+		end
 
-			-- 未取得的图标压暗（下一阶稍亮）
-			local a
-			if gained then
-				a = 1.0
-			elseif i == lv + 1 then
-				a = 0.85
-			else
-				a = 0.5
-			end
-			ico:SetAlpha(a)
-			ico:SetHide(false)
+		-- 当前 / 下一阶 的白框染色
+		if i == lv then
+			inst.PromoRing:SetColor(Vector4(GOLD[1], GOLD[2], GOLD[3], 1))
+			inst.PromoRing:SetHide(false)
+		elseif i == lv + 1 then
+			inst.PromoRing:SetColor(Vector4(SILVER[1], SILVER[2], SILVER[3], 1))
+			inst.PromoRing:SetHide(false)
+		else
+			inst.PromoRing:SetHide(true)
 		end
 	end
 
-	-- 当前 / 下一阶 的方框
-	local function place(ctl, i)
-		if not ctl then return end
-		if i and i >= 1 and i <= 12 then
-			ctl:SetOffsetVal(SLOT_X[i] - 3, 315)
-			ctl:SetHide(false)
-		else
-			ctl:SetHide(true)
+	for i = 1, 12 do slotOf(i) end
+
+	-- Stack 需要重算尺寸，否则新实例的位置不生效
+	for b = 1, 4 do
+		local st = Controls["PromoStack" .. ({ "Shi", "Dafu", "Qing", "Hou" })[b]]
+		if st then
+			st:CalculateSize()
+			st:ReprocessAnchoring()
 		end
 	end
-	place(Controls.RingCur, (lv >= 1 and lv <= 12) and lv or nil)
-	place(Controls.RingNext, (lv >= 0 and lv < 12) and (lv + 1) or nil)
 
-	-- 当前爵名跟着当前格走
-	local cn = Controls.CurName
-	if cn then
-		if lv >= 1 and lv <= 12 then
-			cn:SetOffsetVal(SLOT_X[lv] - 4, 354)
-			cn:SetText((route == "MIL" or lv == 12) and MilName(lv) or WuName(lv))
-			cn:SetHide(false)
-		else
-			cn:SetHide(true)
+	-- 当前爵名：按分段起点 + 组内序号算 x（每格 36 = 32 + Padding 4）
+	local X0 = {30, 184, 338, 452}
+	local idx = { [1] = 0, [2] = 0, [3] = 0, [4] = 0 }
+	if lv >= 1 and lv <= 12 then
+		local b = BAND_OF[lv]
+		local k = 0
+		for i = 1, lv - 1 do
+			if BAND_OF[i] == b then k = k + 1 end
 		end
+		Controls.CurName:SetOffsetVal(X0[b] + k * 36 - 4, 362)
+		Controls.CurName:SetText((route == "MIL" or lv == 12) and MilName(lv) or WuName(lv))
+		Controls.CurName:SetHide(false)
+	else
+		Controls.CurName:SetHide(true)
 	end
 end
 
-	print("[Card] render begin")
 local function Render(u)
 	if not u then return end
 	local d=GetD(u)
@@ -216,7 +243,7 @@ local function Render(u)
 	if okp and poff ~= nil and patlas ~= nil and patlas ~= "" then
 		print("[Card] p3 hookup")
 		local okh, err = pcall(function()
-			IconHookup(poff, 64, patlas, Controls.UnitPortrait)
+			IconHookup(poff, 128, patlas, Controls.UnitPortrait)
 		end)
 		print("[Card] p4 hookup ok=", tostring(okh), " ", tostring(err))
 	end
@@ -243,7 +270,7 @@ local function Render(u)
 	if wuPrimary then
 		Controls.PrimHeader:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU"))
 		Controls.SecHeader:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL"))
-		IconHookup(11+d.WU,96,ATLAS,Controls.PrimIcon)
+		IconHookup(11+d.WU,128,ATLAS,Controls.PrimIcon)
 		Controls.PrimIcon:SetAlpha(1)
 		Controls.PrimName:SetText(WuName(d.WU))
 		Controls.PrimSub:SetText(d.WU.." 级")
@@ -264,13 +291,13 @@ local function Render(u)
 		Controls.SecSub:SetText("战功冻结")
 		Controls.SecState:SetText("")
 		Controls.SecWarn:SetText("")
-		Controls.ActionBtn:SetOffsetVal(164,258)
+		Controls.ActionBtn:SetOffsetVal(176,266)
 		Controls.ActionBtn:SetHide(not (d.WU<11))
 		if d.WU==7 and d.CONV==0 then Controls.ActionLabel:SetText("折算") else Controls.ActionLabel:SetText("购爵") end
 	else
 		Controls.PrimHeader:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL"))
 		Controls.SecHeader:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU"))
-		IconHookup(d.MIL>0 and (d.MIL-1) or 0,96,ATLAS,Controls.PrimIcon)
+		IconHookup(d.MIL>0 and (d.MIL-1) or 0,128,ATLAS,Controls.PrimIcon)
 		Controls.PrimIcon:SetAlpha(d.MIL>0 and 1 or 0.45)
 		Controls.PrimName:SetText(MilName(d.MIL))
 		Controls.PrimSub:SetText(d.MIL.." 级")
@@ -317,7 +344,7 @@ local function Render(u)
 		Controls.SecState:SetText("")
 		Controls.SecWarn:SetText("")
 		Controls.ActionBtn:SetToolTipString(tip)
-		Controls.ActionBtn:SetOffsetVal(164,258)
+		Controls.ActionBtn:SetOffsetVal(176,266)
 		Controls.ActionBtn:SetHide(not show)
 		Controls.ActionLabel:SetText(label)
 	end

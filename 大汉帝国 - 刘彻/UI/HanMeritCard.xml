@@ -1,124 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  大汉爵位 · 单位爵位卡（520×520）
-  · 头部：单位头像 64（居中于 112 框）+ 玩家色小旗 + 名称/类型 + 三个数值
-  · 主爵：徽章 96（居中于 112 框）+ 爵名/进度/累计
-  · 晋升：一排 12 个方形底座（士/大夫/卿/侯 淡染；未得暗底；当前金框、下一阶银框）
-  · 次爵：武功爵一行（未购 / 造士 100 金起）
-  · 不用裸 <Grid Size>；图集尺寸必须等于控件尺寸
+  大汉爵位 · 单位爵位卡（520×540）
+  · 头部：单位头像 128（填满 128 框）+ 玩家色小旗 + 名称/类型 + 三个数值
+  · 主爵：徽章 128（同尺寸框）+ 爵名/进度/累计
+  · 晋升：复刻 UnitPanel —— 四个 <Stack>（士/大夫/卿/侯）+ <Instance> 模板，
+         实例由 InstanceManager 生成；底色/边框用白贴图 SetColor 染色
+  · 次爵：武功爵一行
+  · 不用裸 <Grid Size>；IconHookup 尺寸必须等于控件尺寸
 -->
 <Context ColorSet="Beige_Black" Font="TwCenMT18" FontStyle="Shadow">
 	<Box ID="BGBlock" Style="BGBlock_ClearTopBar" Hidden="True"/>
-	<Grid ID="Card" Size="520,520" Anchor="C,C" Style="Grid9DetailFive140" Hidden="True" ConsumeMouse="1">
+	<Grid ID="Card" Size="520,540" Anchor="C,C" Style="Grid9DetailFive140" Hidden="True" ConsumeMouse="1">
 
-		<!-- ===== 头部 ===== -->
-		<Box ID="PortraitBg" Anchor="L,T" Offset="30,18" Size="112,112" Color="18,30,22,230"/>
-		<Image ID="UnitPortrait" Anchor="L,T" Offset="54,42" Size="64,64"/>
+		<Box ID="PortraitBg" Anchor="L,T" Offset="30,18" Size="128,128" Color="18,30,22,235"/>
+		<Image ID="UnitPortrait" Anchor="L,T" Offset="30,18" Size="128,128"/>
+		<Box ID="FlagPole" Anchor="L,T" Offset="148,10" Size="2,24" Color="205,171,104,255"/>
+		<Box ID="FlagCloth" Anchor="L,T" Offset="150,11" Size="14,12" Color="170,60,45,255"/>
 
-		<Box ID="FlagPole" Anchor="L,T" Offset="128,12" Size="2,26" Color="205,171,104,255"/>
-		<Box ID="FlagCloth" Anchor="L,T" Offset="130,13" Size="14,13" Color="170,60,45,255"/>
-
-		<Label ID="CardName" Anchor="L,T" Offset="164,20" Font="TwCenMT18" ColorSet="Beige_Black"/>
-		<Label ID="CardSub" Anchor="L,T" Offset="164,46" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="CardName" Anchor="L,T" Offset="176,20" Font="TwCenMT18" ColorSet="Beige_Black"/>
+		<Label ID="CardSub" Anchor="L,T" Offset="176,46" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 		<Label ID="CardType" Anchor="R,T" Offset="42,22" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
-		<Grid ID="Stat1" Anchor="L,T" Offset="164,72" Size="104,24" Style="Grid9FrameTurns" ConsumeMouse="0">
+		<Grid ID="Stat1" Anchor="L,T" Offset="176,72" Size="104,24" Style="Grid9FrameTurns" ConsumeMouse="0">
 			<Label ID="StatVal1" Anchor="L,T" Offset="7,3" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Grid>
-		<Grid ID="Stat2" Anchor="L,T" Offset="275,72" Size="104,24" Style="Grid9FrameTurns" ConsumeMouse="0">
+		<Grid ID="Stat2" Anchor="L,T" Offset="287,72" Size="104,24" Style="Grid9FrameTurns" ConsumeMouse="0">
 			<Label ID="StatVal2" Anchor="L,T" Offset="7,3" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Grid>
-		<Grid ID="Stat3" Anchor="L,T" Offset="386,72" Size="104,24" Style="Grid9FrameTurns" ConsumeMouse="0">
+		<Grid ID="Stat3" Anchor="L,T" Offset="398,72" Size="104,24" Style="Grid9FrameTurns" ConsumeMouse="0">
 			<Label ID="StatVal3" Anchor="L,T" Offset="7,3" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Grid>
 
-		<!-- ===== 主爵线 ===== -->
-		<Label ID="PrimHeader" Anchor="L,T" Offset="30,152" Font="TwCenMT14" ColorSet="Beige_Black"/>
-		<Box ID="PrimHeaderLine" Anchor="L,T" Offset="30,172" Size="460,1" Color="198,162,92,220"/>
+		<Label ID="PrimHeader" Anchor="L,T" Offset="30,160" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Box ID="PrimHeaderLine" Anchor="L,T" Offset="30,180" Size="460,1" Color="198,162,92,220"/>
 
-		<Box ID="PrimIconBg" Anchor="L,T" Offset="30,178" Size="112,112" Color="18,30,22,230"/>
-		<Image ID="PrimIcon" Anchor="L,T" Offset="38,186" Size="96,96"/>
+		<Box ID="PrimIconBg" Anchor="L,T" Offset="30,186" Size="128,128" Color="18,30,22,235"/>
+		<Image ID="PrimIcon" Anchor="L,T" Offset="30,186" Size="128,128"/>
 
-		<Label ID="PrimName" Anchor="L,T" Offset="164,178" Font="TwCenMT20" ColorSet="Beige_Black"/>
-		<Label ID="PrimProg" Anchor="R,T" Offset="42,182" Font="TwCenMT18" ColorSet="Beige_Black"/>
-		<Label ID="PrimSub" Anchor="L,T" Offset="164,204" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Box ID="PrimBarBg" Anchor="L,T" Offset="164,226" Size="286,8" Color="18,32,24,255"/>
-		<Box ID="PrimBarFill" Anchor="L,T" Offset="164,226" Size="180,8" Color="222,180,92,255"/>
-		<Label ID="PrimSrc" Anchor="L,T" Offset="164,238" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="PrimNext" Anchor="R,T" Offset="42,238" Size="160,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="PrimName" Anchor="L,T" Offset="176,186" Font="TwCenMT20" ColorSet="Beige_Black"/>
+		<Label ID="PrimProg" Anchor="R,T" Offset="42,190" Font="TwCenMT18" ColorSet="Beige_Black"/>
+		<Label ID="PrimSub" Anchor="L,T" Offset="176,212" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Box ID="PrimBarBg" Anchor="L,T" Offset="176,234" Size="286,8" Color="18,32,24,255"/>
+		<Box ID="PrimBarFill" Anchor="L,T" Offset="176,234" Size="180,8" Color="222,180,92,255"/>
+		<Label ID="PrimSrc" Anchor="L,T" Offset="176,246" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="PrimNext" Anchor="R,T" Offset="42,246" Size="160,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
-		<GridButton ID="ActionBtn" Anchor="L,T" Offset="164,258" Size="110,26" Style="BaseButton" ConsumeMouse="1" Hidden="True">
+		<GridButton ID="ActionBtn" Anchor="L,T" Offset="176,266" Size="110,26" Style="BaseButton" ConsumeMouse="1" Hidden="True">
 			<Label ID="ActionLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</GridButton>
 
-		<!-- 与徽章底边齐平的金线 -->
-		<Box ID="PromoDivider" Anchor="L,T" Offset="164,300" Size="286,1" Color="198,162,92,220"/>
+		<Box ID="PromoDivider" Anchor="L,T" Offset="176,310" Size="286,1" Color="198,162,92,220"/>
 
-		<!-- ===== 晋升带 ===== -->
-		<Box ID="RingCur" Anchor="L,T" Offset="27,315" Size="38,38" Color="242,220,166,255" Hidden="True"/>
-		<Box ID="RingNext" Anchor="L,T" Offset="63,315" Size="38,38" Color="159,182,196,255" Hidden="True"/>
+		<!-- ===== 晋升带：士 / 大夫 / 卿 / 侯 四个 Stack ===== -->
+		<Stack ID="PromoStackShi" Anchor="L,T" Offset="30,325" Padding="4" StackGrowth="Right"/>
+		<Stack ID="PromoStackDafu" Anchor="L,T" Offset="184,325" Padding="4" StackGrowth="Right"/>
+		<Stack ID="PromoStackQing" Anchor="L,T" Offset="338,325" Padding="4" StackGrowth="Right"/>
+		<Stack ID="PromoStackHou" Anchor="L,T" Offset="452,325" Padding="4" StackGrowth="Right"/>
 
-		<Box ID="SlotTint1" Anchor="L,T" Offset="29,317" Size="34,34" Color="181,138,90,60" Hidden="True"/>
-		<Box ID="SlotDark1" Anchor="L,T" Offset="29,317" Size="34,34" Color="24,36,28,210" Hidden="True"/>
-		<Image ID="PromoIcon1" Anchor="L,T" Offset="30,318" Size="32,32" Hidden="True"/>
-		<Box ID="SlotTint2" Anchor="L,T" Offset="65,317" Size="34,34" Color="181,138,90,60" Hidden="True"/>
-		<Box ID="SlotDark2" Anchor="L,T" Offset="65,317" Size="34,34" Color="24,36,28,210" Hidden="True"/>
-		<Image ID="PromoIcon2" Anchor="L,T" Offset="66,318" Size="32,32" Hidden="True"/>
-		<Box ID="SlotTint3" Anchor="L,T" Offset="101,317" Size="34,34" Color="181,138,90,60" Hidden="True"/>
-		<Box ID="SlotDark3" Anchor="L,T" Offset="101,317" Size="34,34" Color="24,36,28,210" Hidden="True"/>
-		<Image ID="PromoIcon3" Anchor="L,T" Offset="102,318" Size="32,32" Hidden="True"/>
-		<Box ID="SlotTint4" Anchor="L,T" Offset="137,317" Size="34,34" Color="181,138,90,60" Hidden="True"/>
-		<Box ID="SlotDark4" Anchor="L,T" Offset="137,317" Size="34,34" Color="24,36,28,210" Hidden="True"/>
-		<Image ID="PromoIcon4" Anchor="L,T" Offset="138,318" Size="32,32" Hidden="True"/>
-		<Box ID="SlotTint5" Anchor="L,T" Offset="183,317" Size="34,34" Color="174,185,191,60" Hidden="True"/>
-		<Box ID="SlotDark5" Anchor="L,T" Offset="183,317" Size="34,34" Color="24,36,28,210" Hidden="True"/>
-		<Image ID="PromoIcon5" Anchor="L,T" Offset="184,318" Size="32,32" Hidden="True"/>
-		<Box ID="SlotTint6" Anchor="L,T" Offset="219,317" Size="34,34" Color="174,185,191,60" Hidden="True"/>
-		<Box ID="SlotDark6" Anchor="L,T" Offset="219,317" Size="34,34" Color="24,36,28,210" Hidden="True"/>
-		<Image ID="PromoIcon6" Anchor="L,T" Offset="220,318" Size="32,32" Hidden="True"/>
-		<Box ID="SlotTint7" Anchor="L,T" Offset="255,317" Size="34,34" Color="174,185,191,60" Hidden="True"/>
-		<Box ID="SlotDark7" Anchor="L,T" Offset="255,317" Size="34,34" Color="24,36,28,210" Hidden="True"/>
-		<Image ID="PromoIcon7" Anchor="L,T" Offset="256,318" Size="32,32" Hidden="True"/>
-		<Box ID="SlotTint8" Anchor="L,T" Offset="291,317" Size="34,34" Color="174,185,191,60" Hidden="True"/>
-		<Box ID="SlotDark8" Anchor="L,T" Offset="291,317" Size="34,34" Color="24,36,28,210" Hidden="True"/>
-		<Image ID="PromoIcon8" Anchor="L,T" Offset="292,318" Size="32,32" Hidden="True"/>
-		<Box ID="SlotTint9" Anchor="L,T" Offset="337,317" Size="34,34" Color="226,197,129,60" Hidden="True"/>
-		<Box ID="SlotDark9" Anchor="L,T" Offset="337,317" Size="34,34" Color="24,36,28,210" Hidden="True"/>
-		<Image ID="PromoIcon9" Anchor="L,T" Offset="338,318" Size="32,32" Hidden="True"/>
-		<Box ID="SlotTint10" Anchor="L,T" Offset="373,317" Size="34,34" Color="226,197,129,60" Hidden="True"/>
-		<Box ID="SlotDark10" Anchor="L,T" Offset="373,317" Size="34,34" Color="24,36,28,210" Hidden="True"/>
-		<Image ID="PromoIcon10" Anchor="L,T" Offset="374,318" Size="32,32" Hidden="True"/>
-		<Box ID="SlotTint11" Anchor="L,T" Offset="409,317" Size="34,34" Color="226,197,129,60" Hidden="True"/>
-		<Box ID="SlotDark11" Anchor="L,T" Offset="409,317" Size="34,34" Color="24,36,28,210" Hidden="True"/>
-		<Image ID="PromoIcon11" Anchor="L,T" Offset="410,318" Size="32,32" Hidden="True"/>
-		<Box ID="SlotTint12" Anchor="L,T" Offset="451,317" Size="34,34" Color="217,138,106,70" Hidden="True"/>
-		<Box ID="SlotDark12" Anchor="L,T" Offset="451,317" Size="34,34" Color="24,36,28,210" Hidden="True"/>
-		<Image ID="PromoIcon12" Anchor="L,T" Offset="452,318" Size="32,32" Hidden="True"/>
+		<!-- 模板：白底 + 白框，运行时 SetColor 染色 -->
+		<Instance Name="PromoCell">
+			<Image ID="PromoRing" Anchor="L,T" Offset="-4,-4" Size="40,40" Texture="Han_MeritRing.dds" Hidden="True"/>
+			<Image ID="PromoBase" Anchor="L,T" Offset="0,0" Size="32,32" Texture="Han_MeritCell.dds"/>
+			<Image ID="PromoIcon" Anchor="L,T" Offset="0,0" Size="32,32"/>
+		</Instance>
 
-		<Label ID="CurName" Anchor="L,T" Offset="26,354" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="CurName" Anchor="L,T" Offset="30,362" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
-		<Label ID="EmptyHint" Anchor="L,T" Offset="32,318" Size="430,40" WrapWidth="430"
-		       Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Hidden="True"/>
+		<Label ID="SecHeader" Anchor="L,T" Offset="30,396" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Box ID="SecHeaderLine" Anchor="L,T" Offset="30,416" Size="460,1" Color="198,162,92,220"/>
+		<Image ID="SecIcon" Anchor="L,T" Offset="30,422" Size="64,64"/>
+		<Label ID="SecName" Anchor="L,T" Offset="104,424" Font="TwCenMT16" ColorSet="Beige_Black"/>
+		<Label ID="SecSub" Anchor="L,T" Offset="104,446" Size="330,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="SecState" Anchor="L,T" Offset="104,466" Size="330,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Hidden="True"/>
+		<Label ID="SecWarn" Anchor="L,T" Offset="104,466" Size="330,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Hidden="True"/>
 
-		<!-- ===== 次爵线 ===== -->
-		<Label ID="SecHeader" Anchor="L,T" Offset="30,390" Font="TwCenMT14" ColorSet="Beige_Black"/>
-		<Box ID="SecHeaderLine" Anchor="L,T" Offset="30,410" Size="460,1" Color="198,162,92,220"/>
-		<Image ID="SecIcon" Anchor="L,T" Offset="30,416" Size="64,64"/>
-		<Label ID="SecName" Anchor="L,T" Offset="104,418" Font="TwCenMT16" ColorSet="Beige_Black"/>
-		<Label ID="SecSub" Anchor="L,T" Offset="104,440" Size="330,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="SecState" Anchor="L,T" Offset="104,458" Size="330,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Hidden="True"/>
-		<Label ID="SecWarn" Anchor="L,T" Offset="104,458" Size="330,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Hidden="True"/>
-
-		<AlphaAnim ID="CardLevelUpGlow" Anchor="C,C" Size="520,520" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="1" AlphaEnd="0.15" Hidden="True">
-			<Grid Size="520,520" Style="Grid9FrameTurns"/>
+		<AlphaAnim ID="CardLevelUpGlow" Anchor="C,C" Size="520,540" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="1" AlphaEnd="0.15" Hidden="True">
+			<Grid Size="520,540" Style="Grid9FrameTurns"/>
 		</AlphaAnim>
-		<Label ID="CardLevelUpText" Anchor="C,T" Offset="0,492" Font="TwCenMT14" ColorSet="Beige_Black" Hidden="True"/>
+		<Label ID="CardLevelUpText" Anchor="C,T" Offset="0,512" Font="TwCenMT14" ColorSet="Beige_Black" Hidden="True"/>
 	</Grid>
 
-	<!-- 卡片外的按钮 -->
-	<GridButton ID="CardClose" Anchor="C,C" Offset="-60,314" Size="200,40" Style="BaseButton" ConsumeMouse="1">
+	<GridButton ID="CardClose" Anchor="C,C" Offset="-60,322" Size="200,40" Style="BaseButton" ConsumeMouse="1">
 		<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_MERIT_CLOSE" Font="TwCenMT18" ColorSet="Beige_Black"/>
 	</GridButton>
-	<Button ID="CardDetails" Anchor="C,C" Offset="150,314" Size="44,44"
+	<Button ID="CardDetails" Anchor="C,C" Offset="150,322" Size="44,44"
 	        Texture="Han_MeritOpen.dds" ConsumeMouse="1"/>
 </Context>
