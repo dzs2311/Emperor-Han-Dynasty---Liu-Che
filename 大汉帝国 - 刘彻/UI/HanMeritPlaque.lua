@@ -54,7 +54,6 @@ LuaEvents.HanMerit_LevelUp.Add(function(unitID,kind,level)
 	Controls.LevelUpText:SetHide(false)
 	Controls.LevelUpGlow:SetHide(false)
 	g_ToastUntil=os.clock()+3
-	ContextPtr:SetUpdate(ToastTick)
 end)
 
 local g_AIProcessing=false
@@ -63,7 +62,11 @@ local g_AIProcessing=false
 local function HumanTurnActive()
 	local ok, v = pcall(function()
 		local p = Players[Game.GetActivePlayer()]
-		return p ~= nil and p:IsTurnActive()
+		-- AI 回合时 GetActivePlayer 返回的是 AI 玩家，IsTurnActive 依旧为 true
+		if p == nil or not p:IsHuman() then return false end
+		if not p:IsTurnActive() then return false end
+		if Game.IsProcessingMessages() then return false end
+		return true
 	end)
 	if ok then return v end
 	return not g_AIProcessing
@@ -86,7 +89,6 @@ local function Tick()
 	Position()
 	g_Visible = true
 	Controls.Plaque:SetHide(false)
-	ContextPtr:SetHide(false)
 	if not g_ShownLogged then
 		print("[Han] MeritPlaque show", u:GetID(), u:GetUnitType())
 		g_ShownLogged = true
@@ -139,7 +141,7 @@ local function Update()
 	Tick()
 end
 
-ContextPtr:SetHide(false)
+ContextPtr:SetHide(false)   -- 只隐藏 Controls.Plaque，Context 常显以保 updater
 Position()
 
 Controls.Plaque:RegisterCallback(Mouse.eLClick, function()
@@ -198,6 +200,7 @@ Update()
 
 -- 常驻刷新：回合结束 / 面板被父级隐藏后，一旦重新选中战斗单位就恢复显示
 local g_iFrame = 0
+local g_iRestore = 0
 ContextPtr:SetUpdate(function()
 	ToastTick()
 	g_iFrame = g_iFrame + 1
@@ -210,6 +213,10 @@ ContextPtr:SetUpdate(function()
 	local u = UI.GetHeadSelectedUnit()
 	if u == nil or not u:IsCombatUnit() then return end
 	if not HumanTurnActive() then return end
+	g_iRestore = g_iRestore + 1
+	if g_iRestore <= 3 then
+		print("[Han] MeritPlaque restore #" .. g_iRestore .. " unit=" .. u:GetID())
+	end
 	Update()
 end)
 
