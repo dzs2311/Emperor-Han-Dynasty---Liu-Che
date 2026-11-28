@@ -132,7 +132,7 @@ local function RenderHou(d)
 	local used=GetHouUsed()
 	for i=1,7 do
 		local dia=Controls["HouDia"..i]
-		dia:SetTextureOffset(i<=used and 0 or 16,0)
+		dia:SetTextureOffset(Vector2(i<=used and 0 or 16, 0))
 	end
 	Controls.HouCount:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_HOU_COUNT").." "..used.." / "..HOU_MAX)
 	local state,can=HouState(d)
@@ -226,14 +226,6 @@ local function RenderNodes(u,d)
 		Controls["NodeSel"..i]:SetAlpha(1)
 		Controls["NodeCur"..i]:SetAlpha(0.8)
 		Controls["NodeNext"..i]:SetAlpha(0.55)
-		local okT,txt=pcall(function() return nm:GetText() end)
-		local okO,ox,oy=pcall(function() local x,y=nm:GetOffsetVal(); return x,y end)
-		local okP,pid,pox,poy=pcall(function()
-			local p=nm:GetParent()
-			local px,py=p:GetOffsetVal()
-			return p:GetID(),px,py
-		end)
-		print("[HanMerit] node",i,"text=",tostring(okT and txt or "?"),"expect=",(g_Tab=="MIL") and MilName(i) or WuName(i),"off=",tostring(okO and (tostring(ox)..","..tostring(oy)) or "?"),"parent=",tostring(okP and pid or "?"),"poff=",tostring(okP and (tostring(pox)..","..tostring(poy)) or "?"))
 	end
 end
 
