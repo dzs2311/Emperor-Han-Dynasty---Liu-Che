@@ -52,6 +52,17 @@ WU = [("wugong", "%02d_%s" % (i, n)) for i, n in enumerate(
     ["造士", "闲舆卫", "良士", "元戎士", "官首", "秉铎", "千夫", "乐卿", "执戎", "政戾庶长", "军卫"], start=1)]
 
 DAFU_CELLS = {4, 5, 6, 7}
+
+# 32 档专用：底板压暗 + 徽记按线提亮（A+B，2026-11-29 实测）
+PLATE_DARK = 0.78
+def badge_boost(idx):
+    if idx >= 12:
+        return 1.08, 1.10          # 武功（铜）提亮提纯
+    if idx in DAFU_CELLS:
+        return 1.05, 1.00          # 军功·大夫（银）
+    if idx < 4:
+        return 1.02, 1.02          # 军功·士（金）
+    return 1.00, 1.00
 DAFU_SHRINK = 0.85
 
 # 档位 → (球/底板, 徽章, 锐化, 对比, 内描边)
@@ -68,9 +79,9 @@ TIERS = {
 }
 
 MIL_STAGE = {"士": (36, 56, 79), "大夫": (44, 51, 62), "卿": (58, 44, 74), "侯": (76, 32, 28)}
-WU_STAGE = {"士": (30, 66, 57), "大夫": (66, 50, 26), "卿": (44, 40, 72)}
+WU_STAGE = {"士": (30, 66, 57), "大夫": (66, 50, 26), "卿": (44, 40, 72), "侯": (76, 32, 28)}
 MIL_SEGS = ["士"] * 4 + ["大夫"] * 4 + ["卿"] * 3 + ["侯"]
-WU_SEGS = ["士"] * 4 + ["大夫"] * 3 + ["卿"] * 4
+WU_SEGS = ["士"] * 4 + ["大夫"] * 3 + ["卿"] * 4   # 军卫属卿段；列侯为共用顶点，不单设侯段
 
 
 # ---------------- 预乘与合成 ----------------
@@ -156,6 +167,19 @@ def refine(arr, sharpen, contrast, outline):
     return np.dstack([rgb, a])
 
 
+def apply_boost(arr, bright, sat_mul):
+    a = arr[:, :, 3:4]
+    if a.max() <= 0:
+        return arr
+    rgb = np.divide(arr[:, :, :3], np.maximum(a, 1e-6))
+    rgb = np.clip(rgb * bright, 0, 1)
+    mn = rgb.min(axis=2, keepdims=True)
+    rgb = np.clip(mn + (rgb - mn) * sat_mul, 0, 1)
+    out = np.dstack([rgb * a, a])
+    out[:, :, :3] = np.minimum(out[:, :, :3], out[:, :, 3:4])
+    return out
+
+
 def resize_c4(pm, tw, th, sharpen, contrast, outline):
     a = pm[:, :, 3:4]
     rgb = np.divide(pm[:, :, :3], np.maximum(a, 1e-6))
@@ -232,10 +256,15 @@ def build(tier, check_only, out_dir, flat_plates):
 
     stage_plates = {}
     if not flat_plates:
+        k = PLATE_DARK if tier == 32 else 1.0
         for seg, rgb in MIL_STAGE.items():
-            stage_plates[("MIL", seg)] = tint_plate(os.path.join(ORIG_BASE, "plate32_dark_orig.png"), rgb)
+            stage_plates[("MIL", seg)] = tint_plate(
+                os.path.join(ORIG_BASE, "plate32_dark_orig.png"),
+                tuple(int(c * k) for c in rgb))
         for seg, rgb in WU_STAGE.items():
-            stage_plates[("WU", seg)] = tint_plate(os.path.join(ORIG_BASE, "plate32_wugong_orig.png"), rgb)
+            stage_plates[("WU", seg)] = tint_plate(
+                os.path.join(ORIG_BASE, "plate32_wugong_orig.png"),
+                tuple(int(c * k) for c in rgb))
 
     atlas = np.zeros((8 * tier, 8 * tier, 4), np.float64)
     sizes = []
@@ -261,6 +290,9 @@ def build(tier, check_only, out_dir, flat_plates):
         m = load_master(group, name)
         bw, bh = fit(m.size[0], m.size[1], bsize)
         badge = resize_c4(premultiply(m), bw, bh, sharpen, contrast, outline)
+        if tier == 32:
+            b, sm = badge_boost(idx)
+            badge = apply_boost(badge, b, sm)
         ox, oy = (tier - bw) // 2, (tier - bh) // 2
         sub = np.zeros_like(cell)
         sub[oy:oy + bh, ox:ox + bw] = badge

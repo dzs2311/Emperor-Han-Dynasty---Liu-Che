@@ -12,6 +12,7 @@ print("[Han] MeritPlaque loading")
 
 local ATLAS = "Han_Merit_atlas"
 local MIL_CUM = { 2, 5, 9, 15, 23, 34, 48, 66, 88, 116, 150 }
+local WU_PRICE = { 100, 150, 200, 300, 450, 650, 900, 1200, 1000, 1500, 2000 }
 
 local g_Visible = false
 local g_ShownLogged = false
@@ -31,10 +32,12 @@ local function GetD(u)
 end
 
 local function MilName(lv)
+	lv = lv or 0
 	if lv<=0 then return Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NO_RANK") end
 	return Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_"..lv)
 end
 local function WuName(lv)
+	lv = lv or 0
 	if lv<=0 then return Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_UNBOUGHT") end
 	return Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_"..lv)
 end
@@ -120,8 +123,16 @@ local function Update()
 	elseif d.WU > 0 then
 		idx = 11 + d.WU
 		line1 = Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU") .. " · " .. Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_" .. d.WU)
-		line2 = (d.WU == 7 and d.CONV == 0) and "战功冻结 · 可折算" or "战功冻结 · 只能买爵"
-		pct = d.WU / 11
+		local price = WU_PRICE[d.WU + 1]
+		local gold = (Players[Game.GetActivePlayer()]):GetGold()
+		if price then
+			line2 = "金币 " .. gold .. " / " .. price .. " · " .. Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NEXT")
+			     .. " " .. Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_" .. (d.WU + 1))
+			pct = math.min(1, gold / price)
+		else
+			line2 = Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MAX")
+			pct = 1
+		end
 	else
 		idx = 0
 		line1 = Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NO_RANK")
@@ -130,7 +141,9 @@ local function Update()
 	end
 
 	if d.MIL == 0 and d.WU == 0 then
-		Controls.PlaqueIcon:SetHide(true)
+		-- 无爵：与卡片一致，用 HAN_MERIT_NONE（斗笠+布卷）
+		Controls.PlaqueIcon:SetHide(false)
+		IconHookup(0, 52, "HAN_MERIT_NONE", Controls.PlaqueIcon)
 	else
 		Controls.PlaqueIcon:SetHide(false)
 		IconHookup(idx, 52, ATLAS, Controls.PlaqueIcon)

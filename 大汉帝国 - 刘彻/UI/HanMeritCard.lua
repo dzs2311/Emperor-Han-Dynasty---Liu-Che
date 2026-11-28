@@ -129,12 +129,73 @@ local BAND_RGB = {
 	{217 / 255, 138 / 255, 106 / 255},   -- 侯 · 朱
 }
 local BAND_OF = {1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4}
+local BAR_MIL = {206 / 255, 158 / 255, 74 / 255}     -- 主条：军功=金
+local BAR_WU = {176 / 255, 120 / 255, 64 / 255}      -- 主条：武功=铜
+local GREEN = {127 / 255, 191 / 255, 95 / 255}       -- 阶段条：亮绿
+local GREEN_HI = {150 / 255, 209 / 255, 110 / 255}   -- 当前段更亮
+local STAGE_MIL = {4, 4, 3, 1}
+local STAGE_WU = {4, 3, 4, 1}   -- 军卫属卿；第 4 段为共用顶点「列侯」
 local GOLD = {196 / 255, 158 / 255, 92 / 255}      -- 压暗的金，不再发白
 local SILVER = {132 / 255, 146 / 255, 160 / 255}    -- 压暗的银
 local STEP = 32            -- 32 格，不重叠
 local X0 = 30
 
 local g_PromoIM = nil
+
+
+local function PaintStageBar(route, lv)
+	local segs = (route == "MIL") and STAGE_MIL or STAGE_WU
+	local cum = {}
+	local acc = 0
+	for i = 1, #segs do cum[i] = acc; acc = acc + segs[i] end
+
+	local x = X0
+	for i = 1, 4 do
+		local bg = Controls["StageBg" .. i]
+		local fl = Controls["StageFill" .. i]
+		if not segs[i] then
+			if bg then bg:SetHide(true) end
+			if fl then fl:SetHide(true) end
+		else
+			local w = segs[i] * STEP - 3
+			if bg then
+				bg:SetHide(false)
+				bg:SetOffsetVal(x, 338)
+				bg:SetSizeVal(w, 6)
+			end
+			if fl then
+				local done = math.max(0, math.min(segs[i], lv - cum[i]))
+				if done > 0 then
+					fl:SetHide(false)
+					fl:SetOffsetVal(x, 338)
+					fl:SetSizeVal(math.max(2, math.floor(w * done / segs[i])), 6)
+					local c = (lv > cum[i] and lv <= cum[i] + segs[i]) and GREEN_HI or GREEN
+					fl:SetColor(Vector4(c[1], c[2], c[3], 1))
+				else
+					fl:SetHide(true)
+				end
+			end
+			x = x + segs[i] * STEP
+		end
+	end
+
+	local dm = Controls.StageDiamond
+	if dm then
+		if lv >= 1 and lv <= 12 then
+			dm:SetHide(false)
+			dm:SetOffsetVal(X0 + (lv - 1) * STEP + 9, 333)
+			local stage = 1
+			while cum[math.min(stage + 1, #segs)] and lv > cum[math.min(stage + 1, #segs)] do
+				stage = stage + 1
+			end
+			stage = math.min(stage, #segs)
+			local c = BAND_RGB[stage] or GOLD
+			dm:SetColor(Vector4(c[1], c[2], c[3], 1))
+		else
+			dm:SetHide(true)
+		end
+	end
+end
 
 local function ShowPromosInner(route, lv)
 	if not g_PromoIM then
@@ -150,8 +211,12 @@ local function ShowPromosInner(route, lv)
 		if info then
 			IconHookup(info.PortraitIndex, 32, info.IconAtlas, inst.PromoIcon)
 		end
-		inst.PromoIcon:SetToolTipString(Locale.ConvertTextKey(
-			(route == "MIL" and "TXT_KEY_PROMOTION_HAN_MIL_" or "TXT_KEY_PROMOTION_HAN_WU_") .. i .. "_HELP"))
+		-- 第 12 格「列侯」是两条线共用的同一个晋升
+		local tipKey = (i == 12) and ("TXT_KEY_PROMOTION_HAN_MIL_" .. i)
+		                                or ((route == "MIL" and "TXT_KEY_PROMOTION_HAN_MIL_" or "TXT_KEY_PROMOTION_HAN_WU_") .. i)
+		local tipName = Locale.ConvertTextKey(tipKey)
+		local tipHelp = Locale.ConvertTextKey(tipKey .. "_HELP")
+		inst.PromoIcon:SetToolTipString(tipName .. "[NEWLINE]" .. tipHelp)
 
 		local gained = (i <= lv)
 		local rgb = BAND_RGB[BAND_OF[i]]
@@ -180,8 +245,10 @@ local function ShowPromosInner(route, lv)
 		st:ReprocessAnchoring()
 	end
 
+	PaintStageBar(route, lv)
+
 	if lv >= 1 and lv <= 12 then
-		Controls.CurName:SetOffsetVal(X0 + (lv - 1) * STEP + 2, 378)
+		Controls.CurName:SetOffsetVal(-38, 386)
 		Controls.CurName:SetText((route == "MIL" or lv == 12) and MilName(lv) or WuName(lv))
 		Controls.CurName:SetHide(false)
 		-- 淡色圆点的位置保持默认（不显示）
@@ -231,12 +298,6 @@ local function Render(u)
 			IconHookup(poff, 128, patlas, Controls.UnitPortrait)
 		end)
 		end
-	-- 玩家色小旗
-	if pcall(function() return p:GetPlayerColor() end) and Controls.FlagCloth.SetColor then
-		local col = p:GetPlayerColor()
-		local function c8(v) return math.floor((v or 0) * 255 + 0.5) end
-		pcall(function() Controls.FlagCloth:SetColor(c8(col.x), c8(col.y), c8(col.z), 255) end)
-	end
 
 	-- 属性行
 	local str=u:GetBaseCombatStrength() or 0
@@ -265,7 +326,11 @@ local function Render(u)
 		Controls.PrimProg:SetText(d.WU.." / 11")
 		local nxt=WU_PRICE[d.WU+1]
 		Controls.PrimNext:SetText(nxt and (WuName(d.WU+1).." · "..nxt.." 金") or "MAX")
-		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(286*d.WU/11)),8)
+		local wuPrice = WU_PRICE[d.WU+1] or 0
+		local goldNow = p:GetGold() or 0
+		local gpct = (wuPrice > 0) and math.min(1, goldNow / wuPrice) or 1
+		Controls.PrimBarFill:SetSizeVal(math.max(4, math.floor(286 * gpct)), 8)
+		Controls.PrimBarFill:SetColor(Vector4(BAR_WU[1], BAR_WU[2], BAR_WU[3], 1))
 		Controls.PrimSrc:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_GOLD").." "..p:GetGold().." · "..Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_WEI").." "..GetWei().." / 11")
 		print("[Card] before ShowPromos WU")
 		ShowPromos("WU", d.WU)
@@ -303,6 +368,7 @@ local function Render(u)
 		end
 		local pct=nxt and math.min(1,d.PTS/nxt) or 1
 		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(286*pct)),8)
+		Controls.PrimBarFill:SetColor(Vector4(BAR_MIL[1], BAR_MIL[2], BAR_MIL[3], 1))
 		Controls.PrimSrc:SetText("累计战功 "..d.PTS)
 		print("[Card] before ShowPromos MIL")
 		ShowPromos("MIL", d.MIL)

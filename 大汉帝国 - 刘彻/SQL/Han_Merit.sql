@@ -84,6 +84,7 @@ VALUES
 INSERT INTO IconTextureAtlases (Atlas, IconSize, Filename, IconsPerRow, IconsPerColumn) VALUES
 ('HAN_MERIT_NONE', 256, 'Han_MeritNone256.dds', 1, 1),
 ('HAN_MERIT_NONE', 128, 'Han_MeritNone128.dds', 1, 1),
+('HAN_MERIT_NONE',  52, 'Han_MeritNone52.dds',  1, 1),
 ('HAN_MERIT_NONE',  64, 'Han_MeritNone64.dds',  1, 1),
 ('HAN_MERIT_NONE',  45, 'Han_MeritNone45.dds',  1, 1),
 ('HAN_MERIT_NONE',  32, 'Han_MeritNone32.dds',  1, 1),
