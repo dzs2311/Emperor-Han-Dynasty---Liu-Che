@@ -238,6 +238,10 @@ local function Render(u)
 		pcall(function() Controls.FlagCloth:SetColor(c8(col.x), c8(col.y), c8(col.z), 255) end)
 	end
 
+	-- 头像金环：白环染成金（现成贴图，不画）
+	if Controls.PortraitRing then
+		Controls.PortraitRing:SetColor(Vector4(228 / 255, 190 / 255, 110 / 255, 1))
+	end
 	-- 属性行
 	local str=u:GetBaseCombatStrength() or 0
 	local moveDenom=GameDefines["MOVE_DENOMINATOR"] or 60

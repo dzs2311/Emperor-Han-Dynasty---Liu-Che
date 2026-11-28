@@ -11,6 +11,8 @@
 
 		<Box ID="PortraitBg" Anchor="L,T" Offset="30,16" Size="140,140" Color="18,30,22,235"/>
 		<Image ID="UnitPortrait" Anchor="L,T" Offset="36,22" Size="128,128"/>
+		<!-- 头像金环：原版 colorwhitering.dds，运行时染金 -->
+		<Image ID="PortraitRing" Anchor="L,T" Offset="30,16" Size="140,140" Texture="colorwhitering.dds"/>
 		<Box ID="FlagPole" Anchor="L,T" Offset="158,10" Size="2,24" Color="205,171,104,255"/>
 		<Box ID="FlagCloth" Anchor="L,T" Offset="160,11" Size="14,12" Color="170,60,45,255"/>
 
