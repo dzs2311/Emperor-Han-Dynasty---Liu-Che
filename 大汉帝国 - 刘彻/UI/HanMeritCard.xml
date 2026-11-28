@@ -32,7 +32,7 @@
 		<Label ID="PrimName" Anchor="L,T" Offset="204,126" Font="TwCenMT20" ColorSet="Beige_Black"/>
 		<Label ID="PrimSub" Anchor="L,T" Offset="204,154" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 		<Label ID="PrimProg" Anchor="R,T" Offset="42,128" Font="TwCenMT18" ColorSet="Beige_Black"/>
-		<Label ID="PrimNext" Anchor="R,T" Offset="42,154" Size="200,22" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="PrimNext" Anchor="R,T" Offset="42,202" Size="150,20" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 		<Box ID="PrimBarBg" Anchor="L,T" Offset="204,186" Size="274,8" Color="18,32,24,255"/>
 		<Box ID="PrimBarFill" Anchor="L,T" Offset="204,186" Size="180,8" Color="222,180,92,255"/>
 		<Label ID="PrimSrc" Anchor="L,T" Offset="204,202" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
@@ -79,7 +79,7 @@
 		<Label ID="SecHeader" Anchor="L,T" Offset="30,440" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		<Box ID="SecHeaderLine" Anchor="L,T" Offset="30,460" Size="460,1" Color="198,162,92,220"/>
 		<Image ID="SecIcon" Anchor="L,T" Offset="30,466" Size="64,64"/>
-		<Label ID="SecName" Anchor="L,T" Offset="106,464" Font="TwCenMT16" ColorSet="Beige_Black"/>
+		<Label ID="SecName" Anchor="L,T" Offset="106,462" Font="TwCenMT16" ColorSet="Beige_Black"/>
 		<Label ID="SecSub" Anchor="L,T" Offset="106,484" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 		<Label ID="SecState" Anchor="L,T" Offset="106,502" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 		<Label ID="SecWarn" Anchor="L,T" Offset="106,520" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
@@ -88,7 +88,7 @@
 			<Label ID="ActionLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</GridButton>
 
-		<GridButton ID="CardDetails" Anchor="R,B" Offset="24,-46" Size="48,40" Style="BaseButton" ConsumeMouse="1">
+		<GridButton ID="CardDetails" Anchor="R,B" Offset="24,-30" Size="48,40" Style="BaseButton" ConsumeMouse="1">
 			<Image Anchor="C,C" Offset="0,0" Size="32,32" Texture="Han_MeritNav.dds" TextureOffset="0,0"/>
 		</GridButton>
 
@@ -97,7 +97,7 @@
 		</AlphaAnim>
 		<Label ID="CardLevelUpText" Anchor="C,T" Offset="0,72" Font="TwCenMT18" ColorSet="Beige_Black" Hidden="True"/>
 
-		<GridButton ID="CardClose" Anchor="C,B" Offset="0,-46" Size="200,40" Style="BaseButton" ConsumeMouse="1">
+		<GridButton ID="CardClose" Anchor="C,B" Offset="0,-30" Size="200,40" Style="BaseButton" ConsumeMouse="1">
 			<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_MERIT_CLOSE" Font="TwCenMT18" ColorSet="Beige_Black"/>
 		</GridButton>
 	</Grid>
