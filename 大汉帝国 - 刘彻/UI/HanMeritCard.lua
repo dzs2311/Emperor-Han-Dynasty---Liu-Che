@@ -159,8 +159,9 @@ local function Render(u)
 	Controls.CardName:SetText(nm or "")
 	Controls.CardType:SetText(IsEliteType(u:GetUnitType()) and "精英" or "")
 	local uinfo=GameInfo.Units[u:GetUnitType()]
-	local ucls = uinfo and uinfo.Class and GameInfo.UnitClasses[uinfo.Class]
-	Controls.CardSub:SetText((ucls and ucls.Description) and Locale.ConvertTextKey(ucls.Description) or "")
+	local uctype = uinfo and uinfo.Combat and GameInfo.UnitCombatInfos[uinfo.Combat]
+	local tname = (uctype and uctype.Description) and Locale.ConvertTextKey(uctype.Description) or ""
+	Controls.CardSub:SetText("大汉 · "..tname)
 
 	-- 属性行
 	local str=u:GetBaseCombatStrength() or 0

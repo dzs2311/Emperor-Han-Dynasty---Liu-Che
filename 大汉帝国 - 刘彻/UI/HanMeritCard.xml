@@ -91,15 +91,15 @@
 		<Label ID="GateNote" Anchor="L,T" Offset="30,416" Size="460,20" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
 		<!-- ===== 次爵线 ===== -->
-		<Label ID="SecHeader" Anchor="L,T" Offset="30,434" Font="TwCenMT14" ColorSet="Beige_Black"/>
-		<Box ID="SecHeaderLine" Anchor="L,T" Offset="30,454" Size="460,1" Color="198,162,92,220"/>
-		<Image ID="SecIcon" Anchor="L,T" Offset="30,462" Size="64,64"/>
-		<Label ID="SecName" Anchor="L,T" Offset="100,456" Font="TwCenMT16" ColorSet="Beige_Black"/>
-		<Label ID="SecSub" Anchor="L,T" Offset="100,478" Size="240,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="SecState" Anchor="L,T" Offset="100,496" Size="240,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="SecWarn" Anchor="L,T" Offset="100,514" Size="240,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="SecHeader" Anchor="L,T" Offset="30,422" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Box ID="SecHeaderLine" Anchor="L,T" Offset="30,442" Size="460,1" Color="198,162,92,220"/>
+		<Image ID="SecIcon" Anchor="L,T" Offset="30,450" Size="64,64"/>
+		<Label ID="SecName" Anchor="L,T" Offset="100,444" Font="TwCenMT16" ColorSet="Beige_Black"/>
+		<Label ID="SecSub" Anchor="L,T" Offset="100,466" Size="240,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="SecState" Anchor="L,T" Offset="100,486" Size="240,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="SecWarn" Anchor="L,T" Offset="100,504" Size="240,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
-		<GridButton ID="ActionBtn" Anchor="R,T" Offset="24,470" Size="120,30" Style="BaseButton" ConsumeMouse="1" Hidden="True">
+		<GridButton ID="ActionBtn" Anchor="R,T" Offset="24,458" Size="120,30" Style="BaseButton" ConsumeMouse="1" Hidden="True">
 			<Label ID="ActionLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</GridButton>
 
@@ -112,9 +112,9 @@
 	</Grid>
 
 	<!-- 卡片外的按钮：直接挂 Context，避免裸 Grid 画暗红底 -->
-	<GridButton ID="CardClose" Anchor="C,C" Offset="-60,286" Size="200,40" Style="BaseButton" ConsumeMouse="1">
+	<GridButton ID="CardClose" Anchor="C,C" Offset="-60,304" Size="200,40" Style="BaseButton" ConsumeMouse="1">
 		<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_MERIT_CLOSE" Font="TwCenMT18" ColorSet="Beige_Black"/>
 	</GridButton>
-	<Button ID="CardDetails" Anchor="C,C" Offset="150,286" Size="44,44"
+	<Button ID="CardDetails" Anchor="C,C" Offset="150,304" Size="44,44"
 	        Texture="Han_MeritOpen.dds" ConsumeMouse="1"/>
 </Context>
