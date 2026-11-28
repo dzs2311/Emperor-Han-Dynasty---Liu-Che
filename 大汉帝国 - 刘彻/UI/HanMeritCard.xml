@@ -2,89 +2,96 @@
 <!--
   大汉爵位 · 单位爵位卡（520×620）
   · 军功爵：11 级（公士…大庶长），4 列 × 3 行 = 士 4 / 大夫 4 / 卿 3
-  · 列侯：第 4 列第 3 行独立门（双轨共同顶点，需册封）
+  · 每行下加 1px 阶级色线（士铜 / 大夫银 / 卿金）做表格感
+  · 列侯：第 4 列第 3 行独立门（双轨共同顶点，需册封），用「侯」字牌
   · 武功爵块并列；激活后购爵按钮上移到进度条下方（Lua 改 Offset）
-  · 不使用裸 <Grid Size>（会画暗红 nine-slice 底），也不用 Box 当背景
+  · 不用裸 <Grid Size>（会画暗红 nine-slice 底）
 -->
 <Context ColorSet="Beige_Black" Font="TwCenMT18" FontStyle="Shadow">
 	<Box ID="BGBlock" Style="BGBlock_ClearTopBar" Hidden="True"/>
 	<Grid ID="Card" Size="520,620" Anchor="C,C" Style="Grid9DetailFive140" Hidden="True" ConsumeMouse="1">
 
-		<Label ID="CardName" Anchor="L,T" Offset="22,14" Font="TwCenMT20" ColorSet="Beige_Black"/>
-		<Label ID="CardType" Anchor="R,T" Offset="24,20" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="CardSub" Anchor="L,T" Offset="22,42" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="CardName" Anchor="L,T" Offset="22,13" Font="TwCenMT20" ColorSet="Beige_Black"/>
+		<Label ID="CardType" Anchor="R,T" Offset="24,19" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="CardSub" Anchor="L,T" Offset="22,48" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
-		<Grid ID="Stat1" Anchor="L,T" Offset="30,66" Size="148,26" Style="Grid9FrameTurns" ConsumeMouse="0">
+		<Grid ID="Stat1" Anchor="L,T" Offset="30,74" Size="148,26" Style="Grid9FrameTurns" ConsumeMouse="0">
 			<Label ID="StatVal1" Anchor="L,T" Offset="8,4" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Grid>
-		<Grid ID="Stat2" Anchor="L,T" Offset="186,66" Size="148,26" Style="Grid9FrameTurns" ConsumeMouse="0">
+		<Grid ID="Stat2" Anchor="L,T" Offset="186,74" Size="148,26" Style="Grid9FrameTurns" ConsumeMouse="0">
 			<Label ID="StatVal2" Anchor="L,T" Offset="8,4" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Grid>
-		<Grid ID="Stat3" Anchor="L,T" Offset="342,66" Size="148,26" Style="Grid9FrameTurns" ConsumeMouse="0">
+		<Grid ID="Stat3" Anchor="L,T" Offset="342,74" Size="148,26" Style="Grid9FrameTurns" ConsumeMouse="0">
 			<Label ID="StatVal3" Anchor="L,T" Offset="8,4" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Grid>
 
 		<!-- ===== 主爵线 ===== -->
-		<Label ID="PrimHeader" Anchor="L,T" Offset="30,96" Font="TwCenMT14" ColorSet="Beige_Black"/>
-		<Box ID="PrimHeaderLine" Anchor="L,T" Offset="30,118" Size="460,1" Color="198,162,92,220"/>
+		<Label ID="PrimHeader" Anchor="L,T" Offset="30,104" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Box ID="PrimHeaderLine" Anchor="L,T" Offset="30,126" Size="460,1" Color="198,162,92,220"/>
 
-		<Image ID="PrimIcon" Anchor="L,T" Offset="30,122" Size="160,160"/>
-		<Label ID="PrimName" Anchor="L,T" Offset="204,126" Font="TwCenMT20" ColorSet="Beige_Black"/>
-		<Label ID="PrimSub" Anchor="L,T" Offset="204,154" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="PrimProg" Anchor="R,T" Offset="42,128" Font="TwCenMT18" ColorSet="Beige_Black"/>
-		<Label ID="PrimNext" Anchor="R,T" Offset="42,202" Size="150,20" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Box ID="PrimBarBg" Anchor="L,T" Offset="204,186" Size="274,8" Color="18,32,24,255"/>
-		<Box ID="PrimBarFill" Anchor="L,T" Offset="204,186" Size="180,8" Color="222,180,92,255"/>
-		<Label ID="PrimSrc" Anchor="L,T" Offset="204,202" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="BandHint" Anchor="L,T" Offset="204,226" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Image ID="PrimIcon" Anchor="L,T" Offset="30,130" Size="160,160"/>
+		<Label ID="PrimName" Anchor="L,T" Offset="204,134" Font="TwCenMT20" ColorSet="Beige_Black"/>
+		<Label ID="PrimSub" Anchor="L,T" Offset="204,162" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="PrimProg" Anchor="R,T" Offset="42,136" Font="TwCenMT18" ColorSet="Beige_Black"/>
+		<Label ID="PrimNext" Anchor="R,T" Offset="42,210" Size="150,20" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Box ID="PrimBarBg" Anchor="L,T" Offset="204,194" Size="274,8" Color="18,32,24,255"/>
+		<Box ID="PrimBarFill" Anchor="L,T" Offset="204,194" Size="180,8" Color="222,180,92,255"/>
+		<Label ID="PrimSrc" Anchor="L,T" Offset="204,210" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="BandHint" Anchor="L,T" Offset="204,232" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
 		<!-- ===== 晋升格：4 列 × 3 行 = 士 / 大夫 / 卿 ===== -->
-		<Image ID="PromoIcon1" Anchor="L,T" Offset="32,293" Size="32,32" Hidden="True"/>
-		<Label ID="PromoName1" Anchor="L,T" Offset="70,300" Font="TwCenMT14" ColorSet="Beige_Black" Hidden="True"/>
-		<Image ID="PromoIcon2" Anchor="L,T" Offset="151,293" Size="32,32" Hidden="True"/>
-		<Label ID="PromoName2" Anchor="L,T" Offset="189,300" Font="TwCenMT14" ColorSet="Beige_Black" Hidden="True"/>
-		<Image ID="PromoIcon3" Anchor="L,T" Offset="270,293" Size="32,32" Hidden="True"/>
-		<Label ID="PromoName3" Anchor="L,T" Offset="308,300" Font="TwCenMT14" ColorSet="Beige_Black" Hidden="True"/>
-		<Image ID="PromoIcon4" Anchor="L,T" Offset="389,293" Size="32,32" Hidden="True"/>
-		<Label ID="PromoName4" Anchor="L,T" Offset="427,300" Font="TwCenMT14" ColorSet="Beige_Black" Hidden="True"/>
+		<Image ID="PromoIcon1" Anchor="L,T" Offset="32,299" Size="32,32" Hidden="True"/>
+		<Label ID="PromoName1" Anchor="L,T" Offset="70,306" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
+		<Image ID="PromoIcon2" Anchor="L,T" Offset="151,299" Size="32,32" Hidden="True"/>
+		<Label ID="PromoName2" Anchor="L,T" Offset="189,306" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
+		<Image ID="PromoIcon3" Anchor="L,T" Offset="270,299" Size="32,32" Hidden="True"/>
+		<Label ID="PromoName3" Anchor="L,T" Offset="308,306" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
+		<Image ID="PromoIcon4" Anchor="L,T" Offset="389,299" Size="32,32" Hidden="True"/>
+		<Label ID="PromoName4" Anchor="L,T" Offset="427,306" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
 
-		<Image ID="PromoIcon5" Anchor="L,T" Offset="32,331" Size="32,32" Hidden="True"/>
-		<Label ID="PromoName5" Anchor="L,T" Offset="70,338" Font="TwCenMT14" ColorSet="Beige_Black" Hidden="True"/>
-		<Image ID="PromoIcon6" Anchor="L,T" Offset="151,331" Size="32,32" Hidden="True"/>
-		<Label ID="PromoName6" Anchor="L,T" Offset="189,338" Font="TwCenMT14" ColorSet="Beige_Black" Hidden="True"/>
-		<Image ID="PromoIcon7" Anchor="L,T" Offset="270,331" Size="32,32" Hidden="True"/>
-		<Label ID="PromoName7" Anchor="L,T" Offset="308,338" Font="TwCenMT14" ColorSet="Beige_Black" Hidden="True"/>
-		<Image ID="PromoIcon8" Anchor="L,T" Offset="389,331" Size="32,32" Hidden="True"/>
-		<Label ID="PromoName8" Anchor="L,T" Offset="427,338" Font="TwCenMT14" ColorSet="Beige_Black" Hidden="True"/>
+		<Box ID="BandLine1" Anchor="L,T" Offset="30,333" Size="460,1" Color="181,138,90,255"/>
 
-		<Image ID="PromoIcon9" Anchor="L,T" Offset="32,369" Size="32,32" Hidden="True"/>
-		<Label ID="PromoName9" Anchor="L,T" Offset="70,376" Font="TwCenMT14" ColorSet="Beige_Black" Hidden="True"/>
-		<Image ID="PromoIcon10" Anchor="L,T" Offset="151,369" Size="32,32" Hidden="True"/>
-		<Label ID="PromoName10" Anchor="L,T" Offset="189,376" Font="TwCenMT14" ColorSet="Beige_Black" Hidden="True"/>
-		<Image ID="PromoIcon11" Anchor="L,T" Offset="270,369" Size="32,32" Hidden="True"/>
-		<Label ID="PromoName11" Anchor="L,T" Offset="308,376" Font="TwCenMT14" ColorSet="Beige_Black" Hidden="True"/>
+		<Image ID="PromoIcon5" Anchor="L,T" Offset="32,337" Size="32,32" Hidden="True"/>
+		<Label ID="PromoName5" Anchor="L,T" Offset="70,344" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
+		<Image ID="PromoIcon6" Anchor="L,T" Offset="151,337" Size="32,32" Hidden="True"/>
+		<Label ID="PromoName6" Anchor="L,T" Offset="189,344" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
+		<Image ID="PromoIcon7" Anchor="L,T" Offset="270,337" Size="32,32" Hidden="True"/>
+		<Label ID="PromoName7" Anchor="L,T" Offset="308,344" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
+		<Image ID="PromoIcon8" Anchor="L,T" Offset="389,337" Size="32,32" Hidden="True"/>
+		<Label ID="PromoName8" Anchor="L,T" Offset="427,344" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
+
+		<Box ID="BandLine2" Anchor="L,T" Offset="30,371" Size="460,1" Color="174,185,191,255"/>
+
+		<Image ID="PromoIcon9" Anchor="L,T" Offset="32,375" Size="32,32" Hidden="True"/>
+		<Label ID="PromoName9" Anchor="L,T" Offset="70,382" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
+		<Image ID="PromoIcon10" Anchor="L,T" Offset="151,375" Size="32,32" Hidden="True"/>
+		<Label ID="PromoName10" Anchor="L,T" Offset="189,382" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
+		<Image ID="PromoIcon11" Anchor="L,T" Offset="270,375" Size="32,32" Hidden="True"/>
+		<Label ID="PromoName11" Anchor="L,T" Offset="308,382" Font="TwCenMT13" ColorSet="Beige_Black" Hidden="True"/>
+
+		<Box ID="BandLine3" Anchor="L,T" Offset="30,409" Size="460,1" Color="226,197,129,255"/>
 
 		<!-- 列侯门：第 4 列第 3 行 -->
-		<Box ID="GateBg" Anchor="L,T" Offset="384,367" Size="108,40" Color="62,34,26,160"/>
-		<Label ID="GateGlyph" Anchor="L,T" Offset="389,369" Size="32,32" Font="TwCenMT20" ColorSet="Beige_Black"/>
-		<Label ID="PromoGateName" Anchor="L,T" Offset="427,372" Font="TwCenMT14" ColorSet="Beige_Black"/>
-		<Label ID="PromoGateHint" Anchor="L,T" Offset="427,390" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Box ID="GateBg" Anchor="L,T" Offset="384,373" Size="108,34" Color="62,34,26,160"/>
+		<Label ID="GateGlyph" Anchor="L,T" Offset="389,375" Size="32,32" Font="TwCenMT20" ColorSet="Beige_Black"/>
+		<Label ID="PromoGateName" Anchor="L,T" Offset="427,377" Font="TwCenMT13" ColorSet="Beige_Black"/>
+		<Label ID="PromoGateHint" Anchor="L,T" Offset="427,393" Font="TwCenMT13" ColorSet="Beige_Black_Alpha"/>
 
-		<Label ID="EmptyHint" Anchor="L,T" Offset="32,330" Size="430,60" WrapWidth="430"
+		<Label ID="EmptyHint" Anchor="L,T" Offset="32,340" Size="430,50" WrapWidth="430"
 		       Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Hidden="True"/>
 
-		<Label ID="GateNote" Anchor="L,T" Offset="30,410" Size="460,20" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="GateNote" Anchor="L,T" Offset="30,416" Size="460,20" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
 		<!-- ===== 次爵线 ===== -->
-		<Label ID="SecHeader" Anchor="L,T" Offset="30,440" Font="TwCenMT14" ColorSet="Beige_Black"/>
-		<Box ID="SecHeaderLine" Anchor="L,T" Offset="30,460" Size="460,1" Color="198,162,92,220"/>
-		<Image ID="SecIcon" Anchor="L,T" Offset="30,466" Size="64,64"/>
-		<Label ID="SecName" Anchor="L,T" Offset="106,462" Font="TwCenMT16" ColorSet="Beige_Black"/>
-		<Label ID="SecSub" Anchor="L,T" Offset="106,484" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="SecState" Anchor="L,T" Offset="106,504" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="SecWarn" Anchor="L,T" Offset="106,524" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="SecHeader" Anchor="L,T" Offset="30,444" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Box ID="SecHeaderLine" Anchor="L,T" Offset="30,464" Size="460,1" Color="198,162,92,220"/>
+		<Image ID="SecIcon" Anchor="L,T" Offset="30,470" Size="64,64"/>
+		<Label ID="SecName" Anchor="L,T" Offset="106,466" Font="TwCenMT16" ColorSet="Beige_Black"/>
+		<Label ID="SecSub" Anchor="L,T" Offset="106,486" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="SecState" Anchor="L,T" Offset="106,506" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="SecWarn" Anchor="L,T" Offset="106,526" Size="230,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
-		<GridButton ID="ActionBtn" Anchor="R,T" Offset="24,476" Size="120,30" Style="BaseButton" ConsumeMouse="1" Hidden="True">
+		<GridButton ID="ActionBtn" Anchor="R,T" Offset="24,482" Size="120,30" Style="BaseButton" ConsumeMouse="1" Hidden="True">
 			<Label ID="ActionLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</GridButton>
 
