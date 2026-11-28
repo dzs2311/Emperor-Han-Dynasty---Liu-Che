@@ -140,6 +140,17 @@ local function ShowPromos(route, lv)
 		end
 	end
 end
+-- 无爵提示 / 阶级提示
+local function ShowEmptyHint(show)
+	if Controls.EmptyHint then Controls.EmptyHint:SetHide(not show) end
+end
+local function SetBandHint()
+	if Controls.BandHint then
+		Controls.BandHint:SetText("士 4 · 大夫 4 · 卿 3")
+	end
+end
+SetBandHint()
+
 local function Render(u)
 	if not u then return end
 	local d=GetD(u)
@@ -177,6 +188,7 @@ local function Render(u)
 		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(274*d.WU/11)),8)
 		Controls.PrimSrc:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_GOLD").." "..p:GetGold().." · "..Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_WEI").." "..GetWei().." / 11")
 		ShowPromos("WU", d.WU)
+		ShowEmptyHint(d.WU == 0)
 		local helpWU=Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_"..(d.WU>0 and d.WU or 1).."_HELP")
 		Controls.PrimIcon:SetToolTipString(helpWU)
 		Controls.PrimName:SetToolTipString(helpWU)
@@ -207,6 +219,7 @@ local function Render(u)
 		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(274*pct)),8)
 		Controls.PrimSrc:SetText("累计战功 "..d.PTS)
 		ShowPromos("MIL", d.MIL)
+		ShowEmptyHint(d.MIL == 0)
 		local helpMIL=Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_"..(d.MIL>0 and d.MIL or 1).."_HELP")
 		Controls.PrimIcon:SetToolTipString(helpMIL)
 		Controls.PrimName:SetToolTipString(helpMIL)
@@ -236,7 +249,7 @@ local function Render(u)
 		else
 			Controls.SecState:SetText("已满"); Controls.SecWarn:SetText("")
 		end
-		Controls.ActionBtn:SetOffsetVal(24,430)
+		Controls.ActionBtn:SetOffsetVal(24,476)
 		Controls.ActionBtn:SetHide(not show)
 		Controls.ActionLabel:SetText(label)
 	end
