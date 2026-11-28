@@ -52,10 +52,10 @@
 		<Box ID="PromoDivider" Anchor="L,T" Offset="176,322" Size="286,1" Color="198,162,92,220"/>
 
 		<!-- ===== 晋升带：士 / 大夫 / 卿 / 侯 四个 Stack ===== -->
-		<Stack ID="PromoStackShi" Anchor="L,T" Offset="30,336" Padding="4" StackGrowth="Right"/>
-		<Stack ID="PromoStackDafu" Anchor="L,T" Offset="184,336" Padding="4" StackGrowth="Right"/>
-		<Stack ID="PromoStackQing" Anchor="L,T" Offset="338,336" Padding="4" StackGrowth="Right"/>
-		<Stack ID="PromoStackHou" Anchor="L,T" Offset="452,336" Padding="4" StackGrowth="Right"/>
+		<Stack ID="PromoStackShi" Anchor="L,T" Offset="30,336" Padding="-4" StackGrowth="Right"/>
+		<Stack ID="PromoStackDafu" Anchor="L,T" Offset="184,336" Padding="-4" StackGrowth="Right"/>
+		<Stack ID="PromoStackQing" Anchor="L,T" Offset="338,336" Padding="-4" StackGrowth="Right"/>
+		<Stack ID="PromoStackHou" Anchor="L,T" Offset="452,336" Padding="-4" StackGrowth="Right"/>
 
 		<!-- 模板：白底 + 白框，运行时 SetColor 染色 -->
 
@@ -77,9 +77,11 @@
 
 	<!-- 晋升格模板：必须是 Context 的直接子元素，InstanceManager 才找得到 -->
 	<Instance Name="PromoCell">
-		<Image ID="PromoRing" Anchor="L,T" Offset="-4,-4" Size="40,40" Texture="Han_MeritRing.dds" Hidden="True"/>
-		<Image ID="PromoBase" Anchor="L,T" Offset="0,0" Size="32,32" Texture="Han_MeritCell.dds"/>
-		<Image ID="PromoIcon" Anchor="L,T" Offset="0,0" Size="32,32"/>
+		<Container ID="PromoRoot" Anchor="L,T" Size="40,40">
+			<Image ID="PromoRing" Anchor="L,T" Offset="0,0" Size="40,40" Texture="Han_MeritRing.dds" Hidden="True"/>
+			<Image ID="PromoBase" Anchor="L,T" Offset="4,4" Size="32,32" Texture="Han_MeritCell.dds"/>
+			<Image ID="PromoIcon" Anchor="L,T" Offset="4,4" Size="32,32"/>
+		</Container>
 	</Instance>
 
 	<GridButton ID="CardClose" Anchor="C,C" Offset="-60,322" Size="200,40" Style="BaseButton" ConsumeMouse="1">

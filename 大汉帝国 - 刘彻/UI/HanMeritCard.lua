@@ -136,15 +136,15 @@ local g_PromoIM = {}
 
 local function ResetPromoIM()
 	if not g_PromoIM[1] then
-		g_PromoIM[1] = InstanceManager:new("PromoCell", "PromoIcon", Controls.PromoStackShi)
-		g_PromoIM[2] = InstanceManager:new("PromoCell", "PromoIcon", Controls.PromoStackDafu)
-		g_PromoIM[3] = InstanceManager:new("PromoCell", "PromoIcon", Controls.PromoStackQing)
-		g_PromoIM[4] = InstanceManager:new("PromoCell", "PromoIcon", Controls.PromoStackHou)
+		g_PromoIM[1] = InstanceManager:new("PromoCell", "PromoRoot", Controls.PromoStackShi)
+		g_PromoIM[2] = InstanceManager:new("PromoCell", "PromoRoot", Controls.PromoStackDafu)
+		g_PromoIM[3] = InstanceManager:new("PromoCell", "PromoRoot", Controls.PromoStackQing)
+		g_PromoIM[4] = InstanceManager:new("PromoCell", "PromoRoot", Controls.PromoStackHou)
 	end
 	for b = 1, 4 do g_PromoIM[b]:ResetInstances() end
 end
 
-local function ShowPromos(route, lv)
+local function ShowPromosInner(route, lv)
 	ResetPromoIM()
 
 	local function slotOf(i)
@@ -210,6 +210,13 @@ local function ShowPromos(route, lv)
 	end
 end
 
+local function ShowPromos(route, lv)
+	local ok, err = pcall(ShowPromosInner, route, lv)
+	if not ok then
+		print("[Card] ShowPromos 失败: " .. tostring(err))
+	end
+end
+
 local function Render(u)
 	if not u then return end
 	local d=GetD(u)
@@ -235,20 +242,15 @@ local function Render(u)
 	end
 	Controls.CardSub:SetText("大汉 · "..tname)
 
-	print("[Card] p1 enter")
 	-- 单位头像：原版传的是「单位类型 ID」（CityBanner 等都这么用），不是单位实例 ID
 	local okp, poff, patlas = pcall(function()
 		return UI.GetUnitPortraitIcon(u:GetUnitType(), Game.GetActivePlayer())
 	end)
-	print("[Card] p2 api ok=", tostring(okp), " atlas=", tostring(patlas))
 	if okp and poff ~= nil and patlas ~= nil and patlas ~= "" then
-		print("[Card] p3 hookup")
-		local okh, err = pcall(function()
+			local okh, err = pcall(function()
 			IconHookup(poff, 128, patlas, Controls.UnitPortrait)
 		end)
-		print("[Card] p4 hookup ok=", tostring(okh), " ", tostring(err))
-	end
-	print("[Card] flag block")
+		end
 	-- 玩家色小旗
 	if pcall(function() return p:GetPlayerColor() end) and Controls.FlagCloth.SetColor then
 		local col = p:GetPlayerColor()
