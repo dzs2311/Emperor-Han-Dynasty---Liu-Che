@@ -76,9 +76,9 @@
 		</Container>
 	</Instance>
 
-	<GridButton ID="CardClose" Anchor="C,C" Offset="-60,302" Size="200,40" Style="BaseButton" ConsumeMouse="1">
+	<GridButton ID="CardClose" Anchor="C,C" Offset="-60,314" Size="200,40" Style="BaseButton" ConsumeMouse="1">
 		<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_MERIT_CLOSE" Font="TwCenMT18" ColorSet="Beige_Black"/>
 	</GridButton>
-	<Button ID="CardDetails" Anchor="C,C" Offset="150,302" Size="44,44"
+	<Button ID="CardDetails" Anchor="C,C" Offset="150,314" Size="44,44"
 	        Texture="Han_MeritOpen.dds" ConsumeMouse="1"/>
 </Context>
