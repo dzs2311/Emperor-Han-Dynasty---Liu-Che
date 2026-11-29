@@ -655,8 +655,6 @@ function RenderHou()
 		g_HouMode=="pick" and "TXT_KEY_HAN_HOU_PICK_TITLE"
 		or g_HouMode=="detail" and "TXT_KEY_HAN_HOU_DETAIL_TITLE"
 		or "TXT_KEY_HAN_HOU_ROSTER"))
-	Controls.HouClose:SetHide(g_HouMode~="roster")
-	Controls.HouOpenPick:SetHide(g_HouMode~="roster")
 	if g_HouMode=="roster" then RenderRoster()
 	elseif g_HouMode=="pick" then RenderPick()
 	else RenderDetail() end
@@ -683,10 +681,6 @@ for i=1,6 do
 end
 Controls.HouPickBack:RegisterCallback(Mouse.eLClick,function() SetMode("roster") end)
 Controls.HouDetBack:RegisterCallback(Mouse.eLClick,function() SetMode("roster") end)
-Controls.HouClose:RegisterCallback(Mouse.eLClick,function() HouClose() end)
-Controls.HouOpenPick:RegisterCallback(Mouse.eLClick,function()
-	g_HouSlot=1; g_PickSel=0; SetMode("pick")
-end)
 Controls.HouPickConfirm:RegisterCallback(Mouse.eLClick,function()
 	-- 接口：HanHou.EnfeoffPlot(g_Unit, g_HouSlot, plot)
 end)

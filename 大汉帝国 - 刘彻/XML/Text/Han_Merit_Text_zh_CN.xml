@@ -346,7 +346,7 @@
 			<Text>冠军侯</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_PICK_TITLE">
-			<Text>封号（二选一）</Text>
+			<Text>择地册封</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_PICK_CITY">
 			<Text>选择城市（郡治不可选）</Text>

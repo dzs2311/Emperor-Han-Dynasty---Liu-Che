@@ -346,7 +346,7 @@
 			<Text>Marquis Champion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_PICK_TITLE">
-			<Text>Choose a title</Text>
+			<Text>Grant a Fief</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_PICK_CITY">
 			<Text>Choose a city (commandery seat excluded)</Text>
