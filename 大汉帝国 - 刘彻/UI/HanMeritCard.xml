@@ -295,4 +295,7 @@
 			<Label Anchor="C,C" Offset="0,-1" String="重置" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</GridButton>
 	</Container>
+	<GridButton ID="DbgTopBtn" Anchor="C,C" Offset="-238,314" Size="24,24" Style="BaseButton" ConsumeMouse="1">
+		<Label Anchor="C,C" Offset="0,-1" String="调" Font="TwCenMT14" ColorSet="Beige_Black"/>
+	</GridButton>
 </Context>

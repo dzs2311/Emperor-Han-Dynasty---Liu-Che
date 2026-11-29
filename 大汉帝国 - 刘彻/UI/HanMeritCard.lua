@@ -498,7 +498,6 @@ local function Open(unitID)
 	end
 end
 local function InputHandler(uiMsg,wParam,lParam)
-	if uiMsg==KeyEvents.KeyDown and wParam==Keys.VK_F2 then DbgToggle(); return true end
 	if g_Open and uiMsg==KeyEvents.KeyDown and wParam==Keys.VK_ESCAPE then Close(); return true end
 end
 ContextPtr:SetInputHandler(InputHandler)
@@ -761,6 +760,9 @@ local function DbgToggle()
 	if g_Dbg then RefreshDbg() end
 end
 
+Controls.DbgTopBtn:RegisterCallback(Mouse.eLClick,function()
+	DbgToggle()
+end)
 Controls.DbgMilPlus:RegisterCallback(Mouse.eLClick,function()
 	DbgApply(function(d) d.MIL=(d.MIL or 0)+1; d.WU=0 end) end)
 Controls.DbgMilMinus:RegisterCallback(Mouse.eLClick,function()
