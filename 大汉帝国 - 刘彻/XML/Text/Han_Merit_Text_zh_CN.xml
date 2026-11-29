@@ -319,4 +319,73 @@
 		<Text>大汉爵位</Text>
 	</Row>
 </Language_zh_CN>
+		<Row Tag="TXT_KEY_HAN_HOU_HEADER">
+			<Text>侯位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_ROSTER">
+			<Text>列侯名册</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_USED_FMT">
+			<Text>已封 {1_Num} / {2_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_EMPTY">
+			<Text>空位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_PENDING">
+			<Text>待册封</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_TAG">
+			<Text>专属 · 禁军</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_TITLE_FMT">
+			<Text>{1_Text}侯</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CHANGPING">
+			<Text>长平侯</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CHAMPION">
+			<Text>冠军侯</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_PICK_TITLE">
+			<Text>封号（二选一）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_PICK_CITY">
+			<Text>选择城市（郡治不可选）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CONFIRM">
+			<Text>确认册封</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_BACK">
+			<Text>返回</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COND">
+			<Text>条件</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COND_RANK">
+			<Text>爵位 ≥ 11 级</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COND_FULL">
+			<Text>名额未满</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COND_UNIT">
+			<Text>单位存活</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_SEAT">
+			<Text>治所</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COUNTY">
+			<Text>县</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_TAKEN">
+			<Text>已封</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_FIXED_CITY">
+			<Text>专属位固定封地：长安</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_FOOT1">
+			<Text>册封后该城成为侯国治所，名额 -1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_FOOT2">
+			<Text>列侯不可改封</Text>
+		</Row>
 </GameData>

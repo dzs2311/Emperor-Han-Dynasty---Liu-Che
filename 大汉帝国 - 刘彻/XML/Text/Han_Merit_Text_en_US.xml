@@ -319,4 +319,73 @@
 		<Text>Han Noble Titles</Text>
 	</Row>
 </Language_en_US>
+		<Row Tag="TXT_KEY_HAN_HOU_HEADER">
+			<Text>Marquisate</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_ROSTER">
+			<Text>Marquis Roster</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_USED_FMT">
+			<Text>Enfeoffed {1_Num} / {2_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_EMPTY">
+			<Text>Vacant</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_PENDING">
+			<Text>Awaiting enfeoffment</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_TAG">
+			<Text>Reserved · Guard</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_TITLE_FMT">
+			<Text>Marquis of {1_Text}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CHANGPING">
+			<Text>Marquis of Changping</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CHAMPION">
+			<Text>Marquis Champion</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_PICK_TITLE">
+			<Text>Choose a title</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_PICK_CITY">
+			<Text>Choose a city (commandery seat excluded)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CONFIRM">
+			<Text>Enfeoff</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_BACK">
+			<Text>Back</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COND">
+			<Text>Requirements</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COND_RANK">
+			<Text>Rank 11 or higher</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COND_FULL">
+			<Text>Slots available</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COND_UNIT">
+			<Text>Unit alive</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_SEAT">
+			<Text>Seat</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COUNTY">
+			<Text>County</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_TAKEN">
+			<Text>Enfeoffed</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_FIXED_CITY">
+			<Text>Reserved slot is fixed to Chang'an</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_FOOT1">
+			<Text>Enfeoffment makes the city a marquisate seat; slots -1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_FOOT2">
+			<Text>Enfeoffment is permanent</Text>
+		</Row>
 </GameData>

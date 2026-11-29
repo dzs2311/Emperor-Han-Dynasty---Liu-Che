@@ -1,6 +1,7 @@
 -- 精简爵位卡 · 对齐设计稿：160 球徽 + 属性行 + 3×4 效果 + 主次路线互换
 include("IconSupport")
 include("InstanceManager")
+include("HanHou")
 print("[Han] MeritCard loading")
 
 local ATLAS="Han_Merit_atlas"   -- 显示用主图集；fill 版只作进度填充
@@ -494,6 +495,7 @@ local function Open(unitID)
 	if not g_Open then
 		g_Open=true
 		ContextPtr:SetHide(false); Controls.BGBlock:SetHide(false); Controls.Card:SetHide(false)
+	HouToggle(false)
 		UIManager:QueuePopup(ContextPtr,PopupPriority.InGameUtmost)
 		if UI.incTurnTimerSemaphore then UI.incTurnTimerSemaphore() end
 	end
@@ -507,9 +509,8 @@ Controls.CardClose:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CLO
 Controls.CardClose:RegisterCallback(Mouse.eLClick,Close)
 Controls.CardDetails:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_EXPAND"))
 Controls.CardDetails:RegisterCallback(Mouse.eLClick,function()
-	local id=g_UnitID
-	if id<0 then return end
-	Close(); LuaEvents.HanMerit_OpenScreen(id)
+	if g_UnitID<0 then return end
+	HouToggle(not g_HouOpen)
 end)
 Controls.ActionBtn:RegisterCallback(Mouse.eLClick,function()
 	if not g_Unit then return end
@@ -527,4 +528,207 @@ Events.UnitSelectionChanged.Add(function(playerID,unitID,x,y,z,isSelected)
 	if g_Open and (not isSelected or unitID~=g_UnitID) then Close() end
 end)
 ContextPtr:SetHide(true)
+
+--==========================================================================================================================
+-- 侯位侧栏
+--==========================================================================================================================
+local g_HouOpen=false
+local g_HouMode="roster"      -- roster / form
+local g_HouSlot=1
+local g_HouTitleSel=""
+local g_HouCities={}
+local g_HouCitySel=0
+
+local function HouCanIcon(slot)
+	if not g_Unit then return false end
+	local ok=HanHou.CanEnfeoff(g_Unit,slot)
+	return ok
+end
+
+local function RenderHouRoster()
+	local slots=HanHou.Slots()
+	local used={}
+	for _,r in pairs(slots) do if r.cityID and r.cityID>=0 then used[r.cityID]=true end end
+	local p=Players[Game.GetActivePlayer()]
+	for i=1,7 do
+		local name=Controls["HouSlotName"..i]
+		local sub=Controls["HouSlotSub"..i]
+		local port=Controls["HouSlotPort"..i]
+		local plus=Controls["HouSlotPlus"..i]
+		local frame=Controls["HouSlotFrame"..i]
+		local bg=Controls["HouSlotBg"..i]
+		local r=slots[i]
+		if i<=HanHou.GetMax() then
+			Controls["HouSlot"..i]:SetHide(false)
+			if r then
+				name:SetText(Locale.ConvertTextKey(r.title or "TXT_KEY_HAN_HOU_EMPTY"))
+				local city=(r.cityID and r.cityID>=0) and p:GetCityByID(r.cityID) or nil
+				if city then
+					sub:SetText(Locale.GetCityName(p:GetID(),city:GetID()))
+				else
+					sub:SetText("")
+				end
+				port:SetHide(false)
+				plus:SetHide(true)
+				frame:SetHide(false)
+				bg:SetColor(Vector4(44/255,32/255,24/255,1))
+				IconHookup(11,32,"Han_Merit_atlas",port)
+			else
+				name:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_EMPTY"))
+				sub:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_PENDING"))
+				port:SetHide(true)
+				plus:SetHide(false)
+				frame:SetHide(true)
+				if i==1 then
+					bg:SetColor(Vector4(52/255,34/255,22/255,1))
+				else
+					bg:SetColor(Vector4(26/255,24/255,22/255,1))
+				end
+			end
+		else
+			Controls["HouSlot"..i]:SetHide(true)
+		end
+	end
+	local n=HanHou.UsedCount()
+	Controls.HouCount:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_USED_FMT",n,HanHou.GetMax()))
+	if Controls.HouIcon then IconHookup(11,45,"Han_Merit_atlas",Controls.HouIcon) end
+end
+
+local function RefreshForm()
+	local slot=g_HouSlot
+	local p=Players[Game.GetActivePlayer()]
+	local d=g_Unit and GetD(g_Unit) or {MIL=0,WU=0}
+	local rk=math.max(d.MIL,d.WU)
+	local okRank=rk>=HanHou.MilReq()
+	local okSlot=not HanHou.Slots()[slot]
+	local okUnit=g_Unit~=nil
+
+	Controls.HouCondMark1:SetText(okRank and "✓" or "✗")
+	Controls.HouCondVal1:SetText(tostring(rk))
+	Controls.HouCondMark2:SetText(okSlot and "✓" or "✗")
+	Controls.HouCondVal2:SetText(HanHou.UsedCount().." / "..HanHou.GetMax())
+	Controls.HouCondMark3:SetText(okUnit and "✓" or "✗")
+	Controls.HouCondVal3:SetText(okUnit and tostring(g_Unit:GetID()) or "-")
+
+	-- 标题：禁军位显示二选一
+	local isJin=(slot==1)
+	Controls.HouTitleBox:SetHide(not isJin)
+	if isJin then
+		local t=HanHou.JinjunTitles()
+		for i=1,2 do
+			Controls["HouTitleRow"..i]:SetHide(false)
+			Controls["HouTitleName"..i]:SetText(Locale.ConvertTextKey(t[i]))
+			local sel=(g_HouTitleSel==t[i])
+			Controls["HouTitleSelBox"..i]:SetHide(not sel)
+			Controls["HouTitleMark"..i]:SetText(sel and "◉" or "○")
+		end
+		Controls.HouCityBox:SetHide(true)
+	else
+		-- 城市列表
+		Controls.HouCityBox:SetHide(false)
+		g_HouCities={}
+		local slotsT=HanHou.Slots()
+		local used={}
+		for _,r in pairs(slotsT) do if r.cityID and r.cityID>=0 then used[r.cityID]=true end end
+		for city in p:Cities() do
+			local free,why=HanHou.CityFree(city,used)
+			if free then g_HouCities[#g_HouCities+1]={city=city} end
+			if #g_HouCities>=5 then break end
+		end
+		for i=1,5 do
+			local row=Controls["HouCityRow"..i]
+			local c=g_HouCities[i] and g_HouCities[i].city or nil
+			if c then
+				row:SetHide(false)
+				local sel=(g_HouCitySel==i)
+				Controls["HouCitySel"..i]:SetHide(not sel)
+				Controls["HouCityMark"..i]:SetText(sel and "◉" or "○")
+				Controls["HouCityName"..i]:SetText(Locale.GetCityName(p:GetID(),c:GetID()))
+				local jun=HanHou.JunOf(c)
+				Controls["HouCityTag"..i]:SetText(jun and (Locale.ConvertTextKey(jun.jun)) or "")
+			else
+				row:SetHide(true)
+			end
+		end
+	end
+
+	-- 预览与按钮
+	if isJin then
+		Controls.HouPreview:SetText(g_HouTitleSel~="" and Locale.ConvertTextKey(g_HouTitleSel) or "")
+	else
+		local c=g_HouCities[g_HouCitySel] and g_HouCities[g_HouCitySel].city or nil
+		Controls.HouPreview:SetText(c and HanHou.CityTitle(c) or "")
+	end
+	Controls.HouConfirm:SetAlpha((okRank and okSlot and okUnit) and 1 or 0.4)
+end
+
+local function RenderHou()
+	Controls.HouRoster:SetHide(g_HouMode~="roster")
+	Controls.HouForm:SetHide(g_HouMode~="form")
+	if g_HouMode=="roster" then
+		RenderHouRoster()
+	else
+		RefreshForm()
+	end
+end
+
+function HouToggle(show)
+	g_HouOpen=show
+	Controls.HouDrawer:SetHide(not show)
+	if show then
+		g_HouMode="roster"
+		RenderHou()
+	end
+end
+
+local function OpenForm(slot)
+	g_HouSlot=slot
+	g_HouMode="form"
+	g_HouCitySel=0
+	g_HouTitleSel=""
+	RenderHou()
+end
+
+for i=1,7 do
+	Controls["HouSlotBtn"..i]:RegisterCallback(Mouse.eLClick,function()
+		if HanHou.Slots()[i] then return end
+		OpenForm(i)
+	end)
+end
+for i=1,2 do
+	Controls["HouTitleBtn"..i]:RegisterCallback(Mouse.eLClick,function()
+		g_HouTitleSel=HanHou.JinjunTitles()[i]
+		RenderHou()
+	end)
+end
+for i=1,5 do
+	Controls["HouCityBtn"..i]:RegisterCallback(Mouse.eLClick,function()
+		g_HouCitySel=i
+		RenderHou()
+	end)
+end
+Controls.HouBack:RegisterCallback(Mouse.eLClick,function()
+	g_HouMode="roster"
+	RenderHou()
+end)
+Controls.HouConfirm:RegisterCallback(Mouse.eLClick,function()
+	if not g_Unit then return end
+	local title,city
+	if g_HouSlot==1 then
+		if g_HouTitleSel=="" then return end
+		title=g_HouTitleSel
+	else
+		local c=g_HouCities[g_HouCitySel] and g_HouCities[g_HouCitySel].city or nil
+		if not c then return end
+		city=c
+		title=HanHou.CityTitle(c)
+	end
+	local ok,why=HanHou.Enfeoff(g_Unit,g_HouSlot,title,city)
+	if ok then
+		g_HouMode="roster"
+		RenderHou()
+		if g_Open and g_Unit then Render(g_Unit) end
+	end
+end)
+
 print("[Han] MeritCard loaded")
