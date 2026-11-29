@@ -547,6 +547,8 @@ end
 function HouToggle(show)
 	g_HouOpen=show
 	Controls.HouDrawer:SetHide(not show)
+	-- 展开时整组居中：卡片 -213 / 侧栏 263
+	if Controls.Card then Controls.Card:SetOffsetVal(show and -213 or 0, 0) end
 	if Controls.CardDetails then Controls.CardDetails:SetHide(show) end
 	if Controls.CardDetailsClose then Controls.CardDetailsClose:SetHide(not show) end
 	if show then
@@ -741,17 +743,20 @@ local function RefreshDbg()
 	Controls.DbgInfo:SetText(string.format("M%d  W%d  P%d", d.MIL, d.WU, d.PTS))
 end
 
+local g_DbgBusy=false
 local function DbgApply(fn)
-	if not g_Unit then return end
+	if not g_Unit or g_DbgBusy then return end
+	g_DbgBusy=true
 	local d=GetD(g_Unit)
 	fn(d)
-	d.MIL=math.max(0, math.min(12, d.MIL or 0))
+	d.MIL=math.max(0, math.min(11, d.MIL or 0))
 	d.WU=math.max(0, math.min(11, d.WU or 0))
 	d.PTS=math.max(0, d.PTS or 0)
-	SetD(g_Unit, d)
-	SyncPromos(g_Unit, d)
-	Render(g_Unit)
-	RefreshDbg()
+	pcall(function() SetD(g_Unit, d) end)
+	pcall(function() SyncPromos(g_Unit, d) end)
+	pcall(function() Render(g_Unit) end)
+	pcall(function() RefreshDbg() end)
+	g_DbgBusy=false
 end
 
 local function DbgToggle()

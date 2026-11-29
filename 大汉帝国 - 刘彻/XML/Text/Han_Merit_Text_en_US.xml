@@ -441,5 +441,26 @@
 		<Row Tag="TXT_KEY_HAN_HOU_COND_RING">
 			<Text>Within 3 tiles of the seat</Text>
 		</Row>
+		<Row Tag="TXT_KEY_HAN_DBG_TITLE">
+			<Text>DBG</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DBG_MIL_UP">
+			<Text>Mil +1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DBG_MIL_DN">
+			<Text>Mil -1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DBG_WU_UP">
+			<Text>Wu +1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DBG_WU_DN">
+			<Text>Wu -1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DBG_PTS">
+			<Text>Pts +10</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DBG_RESET">
+			<Text>Reset</Text>
+		</Row>
 </Language_en_US>
 </GameData>

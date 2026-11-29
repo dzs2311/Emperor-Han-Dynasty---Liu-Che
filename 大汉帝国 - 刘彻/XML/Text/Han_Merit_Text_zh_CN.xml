@@ -441,5 +441,26 @@
 		<Row Tag="TXT_KEY_HAN_HOU_COND_RING">
 			<Text>郡治 3 环内</Text>
 		</Row>
+		<Row Tag="TXT_KEY_HAN_DBG_TITLE">
+			<Text>调</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DBG_MIL_UP">
+			<Text>军功 +1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DBG_MIL_DN">
+			<Text>军功 -1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DBG_WU_UP">
+			<Text>武功 +1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DBG_WU_DN">
+			<Text>武功 -1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DBG_PTS">
+			<Text>战功 +10</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_DBG_RESET">
+			<Text>重置</Text>
+		</Row>
 </Language_zh_CN>
 </GameData>
