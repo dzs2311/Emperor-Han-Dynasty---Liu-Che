@@ -115,6 +115,11 @@
       <Action>
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
+        <FileName>XML/Text/Han_Hou_Data_en_US.xml</FileName>
+      </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
         <FileName>XML/Units/Han_Projects.xml</FileName>
       </Action>
       <Action>
@@ -828,6 +833,9 @@
     <Content Include="XML\Text\Han_Merit_Text_zh_CN.xml">
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+    <Content Include="XML\Text\Han_Hou_Data_en_US.xml">
+      <SubType>Xml</SubType>
     </Content>
     <Content Include="XML\Text\Han_Hou_Data.xml">
       <SubType>Xml</SubType>
