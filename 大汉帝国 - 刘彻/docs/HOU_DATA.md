@@ -7,11 +7,11 @@
 
 | 层 | 文件 | 语言 | 说明 |
 |---|---|---|---|
-| 数据（地名） | `XML/Text/Han_Hou_Data.xml` | 通用行（无 `Language`） | 83 郡国 + 83 治所 + 334 县名，中文 |
-| 数据（郡名英文） | `XML/Text/Han_Hou_Data_en_US.xml` | `Language="en_US"` | 只覆盖 `TXT_KEY_HAN_HOU_Jxx`（郡国名） |
+| 数据（地名） | `XML/Text/Han_Hou_Data_zh_CN.xml` | `Language="zh_CN"` | 83 郡国 + 83 治所 + 334 县名，中文 |
+| 数据（地名） | `XML/Text/Han_Hou_Data_en_US.xml` | `Language="en_US"` | 同结构；郡国名用拼音，城名/县名待译（暂中文） |
 | 界面文案 | `Han_Merit_Text_zh_CN.xml` / `_en_US.xml` | 分语言 | `TXT_KEY_HAN_HOU_*`（标题、按钮、条件…） |
 
-**约定**：数据用通用行，界面文案分语言；需要英文的地方单独出 `_en_US` 覆盖文件。
+**约定**：所有文本一律**按语言分文件**，每行带 `<Language>`，不再使用无语言的通用行。
 Lua 里**不写汉字**，只放键名（ASCII），运行时 `Locale.ConvertTextKey`。
 
 ## 2. 键命名
