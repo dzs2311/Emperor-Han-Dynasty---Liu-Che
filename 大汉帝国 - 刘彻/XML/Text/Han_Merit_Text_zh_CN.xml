@@ -318,7 +318,6 @@
 		<Row Tag="TXT_KEY_HAN_MERIT_SCREEN_TITLE">
 		<Text>大汉爵位</Text>
 	</Row>
-</Language_zh_CN>
 		<Row Tag="TXT_KEY_HAN_HOU_HEADER">
 			<Text>侯位</Text>
 		</Row>
@@ -388,4 +387,59 @@
 		<Row Tag="TXT_KEY_HAN_HOU_FOOT2">
 			<Text>列侯不可改封</Text>
 		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_RULES">
+			<Text>Enfeoffment Rules</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_RULE1">
+			<Text>Commandery seats cannot be enfeoffed</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_RULE2">
+			<Text>Title = city name + Marquis</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_RULE3">
+			<Text>Enfeoffment is permanent</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_DETAIL_TITLE">
+			<Text>侯国</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_SUB">
+			<Text>ENFEOFFMENT</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_FIEF">
+			<Text>封域</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_YIELD">
+			<Text>产出</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_FIRST">
+			<Text>始封</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_STATE">
+			<Text>状态</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_ST_NORMAL">
+			<Text>正常</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_ST_PILLAGED">
+			<Text>被毁</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_ST_LOST">
+			<Text>失地</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_BTN_LOCATE">
+			<Text>定位地块</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_BTN_REPAIR">
+			<Text>修复</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_BTN_STRIP">
+			<Text>褫夺</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_DEMO_HINT">
+			<Text>地块系统待接入（接口已留）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COND_RING">
+			<Text>郡治 3 环内</Text>
+		</Row>
+</Language_zh_CN>
 </GameData>

@@ -238,8 +238,15 @@ local function GetPD(p)
 	if not seg then return {} end
 	local t = {}
 	for part in seg:gmatch("([^|]+)") do
-		local slot, title, cid = part:match("(%d+),([^,]*),([^,]*)")
-		if slot then t[tonumber(slot)] = { title = title, cityID = tonumber(cid) or -1 } end
+		local slot, title, cty, jun, px, py, st =
+			part:match("(%d+),([^,]*),([^,]*),([^,]*),(%-?%d+),(%-?%d+),([%w_]*)")
+		if slot then
+			t[tonumber(slot)] = {
+				title = title, countyKey = cty, junKey = jun,
+				plotX = tonumber(px) or -1, plotY = tonumber(py) or -1,
+				state = (st ~= "" and st) or "NORMAL",
+			}
+		end
 	end
 	return t
 end
@@ -249,7 +256,9 @@ local function SetPD(p, t)
 	for slot = 1, HOU_MAX do
 		local r = t[slot]
 		if r then
-			parts[#parts + 1] = string.format("%d,%s,%d", slot, r.title or "", r.cityID or -1)
+			parts[#parts + 1] = string.format("%d,%s,%s,%s,%d,%d,%s",
+				slot, r.title or "", r.countyKey or "", r.junKey or "",
+				r.plotX or -1, r.plotY or -1, r.state or "NORMAL")
 		end
 	end
 	local old = p:GetScriptData() or ""
@@ -273,6 +282,39 @@ local function UnitMerit(u)
 	d.MIL = d.MIL or 0
 	d.WU = d.WU or 0
 	return d
+end
+
+
+--==================== 界面演示（地块系统未接入前的占位） ====================
+function HanHou.DemoPicks(slot)
+	local out = {}
+	local groups = { JUN[1], JUN[2] }
+	local n = 1
+	for _, j in ipairs(groups) do
+		local seatName = Locale.ConvertTextKey(j.seat)
+		local nCounty = 0
+		for _, key in ipairs(j.counties) do
+			local nm = Locale.ConvertTextKey(key)
+			if nm ~= seatName then
+				nCounty = nCounty + 1
+				if nCounty <= 2 then
+					out[#out + 1] = {
+						name = nm, terrain = (nCounty == 1) and "草原" or "平原",
+						yield = (nCounty == 1) and "2/1" or "1/1",
+						ok = true, title = Locale.ConvertTextKey("TXT_KEY_HAN_HOU_TITLE_FMT", nm),
+					}
+				end
+			end
+		end
+		-- 郡治：不可封
+		table.insert(out, n, {
+			name = seatName, terrain = "城址", yield = "—", ok = false, title = "",
+		})
+		n = n + 4
+	end
+	local res = {}
+	for i = 1, 6 do res[i] = out[i] end
+	return res
 end
 
 function HanHou.CanEnfeoff(unit, slot)

@@ -318,7 +318,6 @@
 		<Row Tag="TXT_KEY_HAN_MERIT_SCREEN_TITLE">
 		<Text>Han Noble Titles</Text>
 	</Row>
-</Language_en_US>
 		<Row Tag="TXT_KEY_HAN_HOU_HEADER">
 			<Text>Marquisate</Text>
 		</Row>
@@ -388,4 +387,59 @@
 		<Row Tag="TXT_KEY_HAN_HOU_FOOT2">
 			<Text>Enfeoffment is permanent</Text>
 		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_RULES">
+			<Text>Enfeoffment Rules</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_RULE1">
+			<Text>Commandery seats cannot be enfeoffed</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_RULE2">
+			<Text>Title = city name + Marquis</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_RULE3">
+			<Text>Enfeoffment is permanent</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_DETAIL_TITLE">
+			<Text>Marquisate</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_SUB">
+			<Text>ENFEOFFMENT</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_FIEF">
+			<Text>Fief</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_YIELD">
+			<Text>Yields</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_FIRST">
+			<Text>Founding unit</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_STATE">
+			<Text>State</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_ST_NORMAL">
+			<Text>Normal</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_ST_PILLAGED">
+			<Text>Pillaged</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_ST_LOST">
+			<Text>Lost</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_BTN_LOCATE">
+			<Text>Locate</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_BTN_REPAIR">
+			<Text>Repair</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_BTN_STRIP">
+			<Text>Revoke</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_DEMO_HINT">
+			<Text>Plot picker pending</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COND_RING">
+			<Text>Within 3 tiles of the seat</Text>
+		</Row>
+</Language_en_US>
 </GameData>
