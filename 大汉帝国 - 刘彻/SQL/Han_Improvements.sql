@@ -173,11 +173,26 @@ INSERT INTO Improvement_ResourceType_Yields
 SELECT	'IMPROVEMENT_HAN_HOUGUO',	ResourceType,	'YIELD_PRODUCTION',	2
 FROM	Improvement_ResourceTypes WHERE ImprovementType = 'IMPROVEMENT_CUSTOMS_HOUSE';
 
+-- 科技加成：带 EXISTS 守卫，某科技在本环境被移除也不会报无效引用
 INSERT INTO Improvement_TechYieldChanges
 		(ImprovementType,			TechType,			YieldType,			Yield)
-VALUES	('IMPROVEMENT_HAN_HOUGUO',	'TECH_CURRENCY',	'YIELD_GOLD',		3),
-		('IMPROVEMENT_HAN_HOUGUO',	'TECH_BANKING',		'YIELD_GOLD',		3),
-		('IMPROVEMENT_HAN_HOUGUO',	'TECH_PHILOSOPHY',	'YIELD_CULTURE',	3);
+SELECT 'IMPROVEMENT_HAN_HOUGUO', 'TECH_CURRENCY', 'YIELD_GOLD', 3
+WHERE EXISTS (SELECT 1 FROM Technologies WHERE Type = 'TECH_CURRENCY');
+
+INSERT INTO Improvement_TechYieldChanges
+		(ImprovementType,			TechType,			YieldType,			Yield)
+SELECT 'IMPROVEMENT_HAN_HOUGUO', 'TECH_BANKING', 'YIELD_GOLD', 3
+WHERE EXISTS (SELECT 1 FROM Technologies WHERE Type = 'TECH_BANKING');
+
+INSERT INTO Improvement_TechYieldChanges
+		(ImprovementType,			TechType,			YieldType,			Yield)
+SELECT 'IMPROVEMENT_HAN_HOUGUO', 'TECH_ECONOMICS', 'YIELD_GOLD', 3
+WHERE EXISTS (SELECT 1 FROM Technologies WHERE Type = 'TECH_ECONOMICS');
+
+INSERT INTO Improvement_TechYieldChanges
+		(ImprovementType,			TechType,			YieldType,			Yield)
+SELECT 'IMPROVEMENT_HAN_HOUGUO', 'TECH_PHILOSOPHY', 'YIELD_CULTURE', 3
+WHERE EXISTS (SELECT 1 FROM Technologies WHERE Type = 'TECH_PHILOSOPHY');
 
 INSERT INTO Improvement_TechYieldChanges
 		(ImprovementType,			TechType,	YieldType,	Yield)
