@@ -273,3 +273,19 @@ INSERT INTO ArtDefine_StrategicView
 VALUES 		('ART_DEF_IMPROVEMENT_SP_HAN_POST', 	'Improvement', 	'SV_Han_Post.dds'),
 			('ART_DEF_IMPROVEMENT_SP_HAN_FORT', 	'Improvement', 	'SV_Han_Fort.dds');
 
+--==========================================================================================================================	
+-- 侯国（列侯封邑）
+--==========================================================================================================================	
+INSERT INTO ArtDefine_LandmarkTypes
+			(Type,								LandmarkType,	FriendlyName)
+VALUES		('ART_DEF_IMPROVEMENT_HAN_HOUGUO',	'Improvement',	'HAN_HOUGUO');
+
+INSERT INTO ArtDefine_Landmarks
+			(ImprovementType,					Era,	State,					Scale,	LayoutHandler,	ResourceType,			Model,					TerrainContour)
+VALUES		('ART_DEF_IMPROVEMENT_HAN_HOUGUO',	'Any',	'UnderConstruction',	1,		'SNAPSHOT',		'ART_DEF_RESOURCE_ALL',	'Han_Houguo.fxsxml',	1),
+			('ART_DEF_IMPROVEMENT_HAN_HOUGUO',	'Any',	'Constructed',			1,		'SNAPSHOT',		'ART_DEF_RESOURCE_ALL',	'Han_Houguo.fxsxml',	1),
+			('ART_DEF_IMPROVEMENT_HAN_HOUGUO',	'Any',	'Pillaged',				1,		'SNAPSHOT',		'ART_DEF_RESOURCE_ALL',	'Han_Houguo.fxsxml',	1);
+
+INSERT INTO ArtDefine_StrategicView
+			(StrategicViewType,					TileType,		Asset)
+VALUES		('ART_DEF_IMPROVEMENT_HAN_HOUGUO',	'Improvement',	'SV_Han_Fort.dds');

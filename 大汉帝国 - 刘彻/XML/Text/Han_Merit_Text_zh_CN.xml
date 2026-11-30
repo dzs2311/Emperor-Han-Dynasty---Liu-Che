@@ -462,5 +462,14 @@
 		<Row Tag="TXT_KEY_HAN_DBG_RESET">
 			<Text>重置</Text>
 		</Row>
+		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO">
+			<Text>侯国</Text>
+		</Row>
+		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO_HELP">
+			<Text>列侯封邑。由册封产生，工人无法建造或拆除；可开发战略资源。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO_PEDIA">
+			<Text>汉制列侯以县为封邑，食其租税。侯国之中，国家不遣官吏，侯自置家臣。</Text>
+		</Row>
 </Language_zh_CN>
 </GameData>

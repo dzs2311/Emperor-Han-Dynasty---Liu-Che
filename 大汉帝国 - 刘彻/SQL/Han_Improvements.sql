@@ -130,3 +130,88 @@ VALUES	('UNIT_WORKER',					'BUILD_SP_HAN_POST'),
 		('UNIT_XILIUYING',				'BUILD_SP_HAN_FORT'),
 		('UNIT_HUOQUBING_RIDER',		'BUILD_SP_HAN_FORT'),
 		('UNIT_HAN_VASSAL_MOUNTEDXBOW',	'BUILD_SP_HAN_FORT');
+
+--==========================================================================================================================	
+-- 侯国（列侯封邑）· IMPROVEMENT_HAN_HOUGUO
+--   美术：Art/Graphics/Houguo/Han_Houguo.fxsxml
+--   CreatedByGreatPerson=1 → 工人不可建造/覆盖；BuildableOnResources=1 → 可落在资源上
+--==========================================================================================================================	
+INSERT INTO Improvements
+		(Type,						Description,							Help,										Civilopedia,								ArtDefineTag,						CreatedByGreatPerson,	BuildableOnResources,	PillageGold,	PortraitIndex,	IconAtlas)
+VALUES	('IMPROVEMENT_HAN_HOUGUO',	'TXT_KEY_IMPROVEMENT_HAN_HOUGUO',		'TXT_KEY_IMPROVEMENT_HAN_HOUGUO_HELP',		'TXT_KEY_IMPROVEMENT_HAN_HOUGUO_PEDIA',		'ART_DEF_IMPROVEMENT_HAN_HOUGUO',	1,						1,						20,				33,				'TERRAIN_ATLAS');
+
+INSERT INTO Improvement_ValidTerrains
+		(ImprovementType,			TerrainType)
+SELECT	'IMPROVEMENT_HAN_HOUGUO',	TerrainType FROM Improvement_ValidTerrains WHERE ImprovementType = 'IMPROVEMENT_TRADING_POST'
+UNION
+SELECT	'IMPROVEMENT_HAN_HOUGUO',	TerrainType FROM Improvement_ValidTerrains WHERE ImprovementType = 'IMPROVEMENT_FARM';
+
+INSERT INTO Improvement_Yields
+		(ImprovementType,			YieldType,			Yield)
+VALUES	('IMPROVEMENT_HAN_HOUGUO',	'YIELD_GOLD',		4),
+		('IMPROVEMENT_HAN_HOUGUO',	'YIELD_CULTURE',	2);
+
+INSERT INTO Improvement_HillsYields
+		(ImprovementType,			YieldType,			Yield)
+VALUES	('IMPROVEMENT_HAN_HOUGUO',	'YIELD_PRODUCTION',	2);
+
+INSERT INTO Improvement_AdjacentMountainYieldChanges
+		(ImprovementType,			YieldType,			Yield)
+VALUES	('IMPROVEMENT_HAN_HOUGUO',	'YIELD_SCIENCE',	2);
+
+INSERT INTO Improvement_AdjacentCityYields
+		(ImprovementType,			YieldType,			Yield)
+VALUES	('IMPROVEMENT_HAN_HOUGUO',	'YIELD_FOOD',		1);
+
+INSERT INTO Improvement_ResourceTypes
+		(ImprovementType,			ResourceType)
+SELECT	'IMPROVEMENT_HAN_HOUGUO',	ResourceType
+FROM	Improvement_ResourceTypes WHERE ImprovementType = 'IMPROVEMENT_CUSTOMS_HOUSE';
+
+INSERT INTO Improvement_ResourceType_Yields
+		(ImprovementType,			ResourceType,	YieldType,			Yield)
+SELECT	'IMPROVEMENT_HAN_HOUGUO',	ResourceType,	'YIELD_PRODUCTION',	2
+FROM	Improvement_ResourceTypes WHERE ImprovementType = 'IMPROVEMENT_CUSTOMS_HOUSE';
+
+INSERT INTO Improvement_TechYieldChanges
+		(ImprovementType,			TechType,			YieldType,			Yield)
+VALUES	('IMPROVEMENT_HAN_HOUGUO',	'TECH_CURRENCY',	'YIELD_GOLD',		3),
+		('IMPROVEMENT_HAN_HOUGUO',	'TECH_BANKING',		'YIELD_GOLD',		3),
+		('IMPROVEMENT_HAN_HOUGUO',	'TECH_PHILOSOPHY',	'YIELD_CULTURE',	3);
+
+INSERT INTO Improvement_TechYieldChanges
+		(ImprovementType,			TechType,	YieldType,	Yield)
+SELECT	'IMPROVEMENT_HAN_HOUGUO',	TechType,	YieldType,	Yield
+FROM	Improvement_TechYieldChanges WHERE ImprovementType = 'IMPROVEMENT_TRADING_POST' AND Yield > 0;
+
+INSERT INTO Improvement_RouteYieldChanges
+		(ImprovementType,			RouteType,			YieldType,		Yield)
+VALUES	('IMPROVEMENT_HAN_HOUGUO',	'ROUTE_ROAD',		'YIELD_GOLD',	1),
+		('IMPROVEMENT_HAN_HOUGUO',	'ROUTE_RAILROAD',	'YIELD_GOLD',	2);
+
+INSERT INTO Improvement_TradeRouteYieldChanges
+		(ImprovementType,			DomainType,		YieldType,		Yield)
+VALUES	('IMPROVEMENT_HAN_HOUGUO',	'DOMAIN_LAND',	'YIELD_GOLD',	1);
+
+-- 相邻：侯国 → 周围 +1 金（需 SP/MPDLL 的表）
+INSERT INTO Improvement_AdjacentImprovementYieldChanges
+		(ImprovementType,			OtherImprovementType,	YieldType,		Yield)
+SELECT	'IMPROVEMENT_HAN_HOUGUO',	Type,					'YIELD_GOLD',	1
+FROM	Improvements WHERE Type NOT LIKE 'IMPROVEMENT_POLYNESIA_CITY_%' AND Type <> 'IMPROVEMENT_INCA_CITY';
+
+-- 相邻：周围 → 侯国 +1 生产
+INSERT INTO Improvement_AdjacentImprovementYieldChanges
+		(ImprovementType,			OtherImprovementType,	YieldType,			Yield)
+SELECT	Type,						'IMPROVEMENT_HAN_HOUGUO',	'YIELD_PRODUCTION',	1
+FROM	Improvements WHERE Type NOT LIKE 'IMPROVEMENT_POLYNESIA_CITY_%' AND Type <> 'IMPROVEMENT_INCA_CITY';
+
+UPDATE Improvements SET ImprovementResource = 'RESOURCE_MANPOWER', ImprovementResourceQuantity = 10
+WHERE Type = 'IMPROVEMENT_HAN_HOUGUO';
+
+--==========================================================================================================================	
+-- 侯国 · 政策加成（暂定，后续可整体替换）
+--==========================================================================================================================	
+INSERT INTO Policy_ImprovementYieldChanges
+		(ImprovementType,			PolicyType,						YieldType,			Yield)
+VALUES	('IMPROVEMENT_HAN_HOUGUO',	'POLICY_MILITARY_CASTE',		'YIELD_GOLD',		4),
+		('IMPROVEMENT_HAN_HOUGUO',	'POLICY_CULTURAL_DIPLOMACY',	'YIELD_CULTURE',	4);

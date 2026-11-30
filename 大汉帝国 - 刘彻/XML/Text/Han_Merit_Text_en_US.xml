@@ -462,5 +462,14 @@
 		<Row Tag="TXT_KEY_HAN_DBG_RESET">
 			<Text>Reset</Text>
 		</Row>
+		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO">
+			<Text>Marquisate</Text>
+		</Row>
+		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO_HELP">
+			<Text>Fief of a Marquis. Granted by enfeoffment; cannot be built or removed by workers. Develops strategic resources.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO_PEDIA">
+			<Text>Under the Han system a marquis was enfeoffed with a county and drew its revenues.</Text>
+		</Row>
 </Language_en_US>
 </GameData>
