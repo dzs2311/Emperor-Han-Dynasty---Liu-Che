@@ -181,12 +181,6 @@
       </Content>
       <Content>
         <Type>InGameUIAddin</Type>
-        <Name>HanMeritScreen</Name>
-        <Description>HanMeritScreen</Description>
-        <FileName>UI/HanMeritScreen.xml</FileName>
-      </Content>
-      <Content>
-        <Type>InGameUIAddin</Type>
         <Name>HanMeritCard</Name>
         <Description>HanMeritCard</Description>
         <FileName>UI/HanMeritCard.xml</FileName>
@@ -857,7 +851,7 @@
     <Content Include="SQL\Han_Merit.sql">
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
-    </Content>
+      </Content>
     <Content Include="XML\Text\Han_Merit_Text_zh_CN.xml">
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
@@ -941,6 +935,10 @@
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
     <Content Include="UI\HanHou.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\HanCivGate.lua">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!--
   大汉爵位 · 单位爵位卡（520×560）
   · 头像框 / 徽章框 140，图 128 居中
@@ -104,139 +104,114 @@
 	        Texture="Han_MeritCollapse.dds" ConsumeMouse="1" Hidden="True"/>
 
 					<!-- ============ 侯位侧栏（三态，420×552，Grid9DetailFive140） ============ -->
-	<Grid ID="HouDrawer" Anchor="C,C" Offset="263,0" Size="420,552" Style="Grid9DetailFive140" Hidden="True" ConsumeMouse="1">
-		<Image ID="HouEmblem" Anchor="R,T" Offset="46,30" Size="45,45"/>
-		<Label ID="HouTitle" Anchor="L,T" Offset="36,30" Font="TwCenMT18" ColorSet="Beige_Black" String="TXT_KEY_HAN_HOU_ROSTER"/>
-		<Label ID="HouSub" Anchor="L,T" Offset="36,52" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_SUB"/>
-		<Label ID="HouCount" Anchor="R,T" Offset="110,34" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Box ID="HouHeadLine" Anchor="L,T" Offset="36,78" Size="348,1" Color="150,120,74,180"/>
+		<Grid ID="HouDrawer" Anchor="C,C" Offset="263,0" Size="600,552" Style="Grid9DetailFive140" Hidden="True" ConsumeMouse="1">
+		<!-- 头部（三视图共用）；面板边框很厚，内容从 y=44 起 -->
+		<Image ID="HouEmblem" Anchor="R,T" Offset="46,44" Size="45,45"/>
+		<Label ID="HouTitle" Anchor="L,T" Offset="36,48" Font="TwCenMT18" ColorSet="Beige_Black" String="TXT_KEY_HAN_HOU_ROSTER"/>
+		<Label ID="HouSub" Anchor="L,T" Offset="36,70" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_SUB"/>
+		<Label ID="HouCount" Anchor="R,T" Offset="168,52" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Box ID="HouHeadLine" Anchor="L,T" Offset="36,94" Size="528,1" Color="150,120,74,180"/>
 
-		<Container ID="HouRoster" Anchor="L,T" Offset="0,0" Size="420,552">
-			<Container ID="HouRow1" Anchor="L,T" Offset="30,100" Size="360,48">
-				<Button ID="HouRowBtn1" Anchor="L,T" Size="360,48" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+		<!-- ① 名册 -->
+		<Container ID="HouRoster" Anchor="L,T" Offset="0,0" Size="600,552">
+			<Container ID="HouRow1" Anchor="L,T" Offset="30,100" Size="540,48">
+				<Button ID="HouRowBtn1" Anchor="L,T" Size="540,48" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+				<Image ID="HouRowIcon1" Anchor="L,T" Offset="0,8" Size="32,32" Hidden="True"/>
 				<Image ID="HouRowRing1" Anchor="L,T" Offset="0,8" Size="32,32" Texture="Han_PortraitRing.dds"/>
-				<Image ID="HouRowIcon1" Anchor="L,T" Offset="4,12" Size="24,24" Hidden="True"/>
 				<Label ID="HouRowName1" Anchor="L,T" Offset="42,6" Font="TwCenMT16" ColorSet="Beige_Black" String="TXT_KEY_HAN_HOU_EMPTY"/>
-				<Label ID="HouRowSub1" Anchor="L,T" Offset="42,26" Size="300,16" WrapWidth="298" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_PENDING"/>
-				<Label ID="HouRowTag1" Anchor="L,T" Offset="300,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_JINJUN_TAG" Hidden="True"/>
-				<Box ID="HouRowLine1" Anchor="L,T" Offset="0,47" Size="360,1" Color="60,66,60,200"/>
+				<Label ID="HouRowSub1" Anchor="L,T" Offset="42,26" Size="480,16" WrapWidth="478" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_PENDING"/>
+				<Label ID="HouRowTag1" Anchor="R,T" Offset="14,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_JINJUN_TAG" Hidden="True"/>
+				<Box ID="HouRowLine1" Anchor="L,T" Offset="0,47" Size="540,1" Color="60,66,60,200"/>
 			</Container>
-			<Container ID="HouRow2" Anchor="L,T" Offset="30,152" Size="360,48">
-				<Button ID="HouRowBtn2" Anchor="L,T" Size="360,48" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+			<Container ID="HouRow2" Anchor="L,T" Offset="30,152" Size="540,48">
+				<Button ID="HouRowBtn2" Anchor="L,T" Size="540,48" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+				<Image ID="HouRowIcon2" Anchor="L,T" Offset="0,8" Size="32,32" Hidden="True"/>
 				<Image ID="HouRowRing2" Anchor="L,T" Offset="0,8" Size="32,32" Texture="Han_PortraitRing.dds"/>
-				<Image ID="HouRowIcon2" Anchor="L,T" Offset="4,12" Size="24,24" Hidden="True"/>
 				<Label ID="HouRowName2" Anchor="L,T" Offset="42,6" Font="TwCenMT16" ColorSet="Beige_Black" String="TXT_KEY_HAN_HOU_EMPTY"/>
-				<Label ID="HouRowSub2" Anchor="L,T" Offset="42,26" Size="300,16" WrapWidth="298" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_PENDING"/>
-				<Label ID="HouRowTag2" Anchor="L,T" Offset="300,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_JINJUN_TAG" Hidden="True"/>
-				<Box ID="HouRowLine2" Anchor="L,T" Offset="0,47" Size="360,1" Color="60,66,60,200"/>
+				<Label ID="HouRowSub2" Anchor="L,T" Offset="42,26" Size="480,16" WrapWidth="478" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_PENDING"/>
+				<Label ID="HouRowTag2" Anchor="R,T" Offset="14,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_JINJUN_TAG" Hidden="True"/>
+				<Box ID="HouRowLine2" Anchor="L,T" Offset="0,47" Size="540,1" Color="60,66,60,200"/>
 			</Container>
-			<Container ID="HouRow3" Anchor="L,T" Offset="30,204" Size="360,48">
-				<Button ID="HouRowBtn3" Anchor="L,T" Size="360,48" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+			<Container ID="HouRow3" Anchor="L,T" Offset="30,204" Size="540,48">
+				<Button ID="HouRowBtn3" Anchor="L,T" Size="540,48" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+				<Image ID="HouRowIcon3" Anchor="L,T" Offset="0,8" Size="32,32" Hidden="True"/>
 				<Image ID="HouRowRing3" Anchor="L,T" Offset="0,8" Size="32,32" Texture="Han_PortraitRing.dds"/>
-				<Image ID="HouRowIcon3" Anchor="L,T" Offset="4,12" Size="24,24" Hidden="True"/>
 				<Label ID="HouRowName3" Anchor="L,T" Offset="42,6" Font="TwCenMT16" ColorSet="Beige_Black" String="TXT_KEY_HAN_HOU_EMPTY"/>
-				<Label ID="HouRowSub3" Anchor="L,T" Offset="42,26" Size="300,16" WrapWidth="298" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_PENDING"/>
-				<Label ID="HouRowTag3" Anchor="L,T" Offset="300,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_JINJUN_TAG" Hidden="True"/>
-				<Box ID="HouRowLine3" Anchor="L,T" Offset="0,47" Size="360,1" Color="60,66,60,200"/>
+				<Label ID="HouRowSub3" Anchor="L,T" Offset="42,26" Size="480,16" WrapWidth="478" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_PENDING"/>
+				<Label ID="HouRowTag3" Anchor="R,T" Offset="14,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_JINJUN_TAG" Hidden="True"/>
+				<Box ID="HouRowLine3" Anchor="L,T" Offset="0,47" Size="540,1" Color="60,66,60,200"/>
 			</Container>
-			<Container ID="HouRow4" Anchor="L,T" Offset="30,256" Size="360,48">
-				<Button ID="HouRowBtn4" Anchor="L,T" Size="360,48" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+			<Container ID="HouRow4" Anchor="L,T" Offset="30,256" Size="540,48">
+				<Button ID="HouRowBtn4" Anchor="L,T" Size="540,48" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+				<Image ID="HouRowIcon4" Anchor="L,T" Offset="0,8" Size="32,32" Hidden="True"/>
 				<Image ID="HouRowRing4" Anchor="L,T" Offset="0,8" Size="32,32" Texture="Han_PortraitRing.dds"/>
-				<Image ID="HouRowIcon4" Anchor="L,T" Offset="4,12" Size="24,24" Hidden="True"/>
 				<Label ID="HouRowName4" Anchor="L,T" Offset="42,6" Font="TwCenMT16" ColorSet="Beige_Black" String="TXT_KEY_HAN_HOU_EMPTY"/>
-				<Label ID="HouRowSub4" Anchor="L,T" Offset="42,26" Size="300,16" WrapWidth="298" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_PENDING"/>
-				<Label ID="HouRowTag4" Anchor="L,T" Offset="300,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_JINJUN_TAG" Hidden="True"/>
-				<Box ID="HouRowLine4" Anchor="L,T" Offset="0,47" Size="360,1" Color="60,66,60,200"/>
+				<Label ID="HouRowSub4" Anchor="L,T" Offset="42,26" Size="480,16" WrapWidth="478" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_PENDING"/>
+				<Label ID="HouRowTag4" Anchor="R,T" Offset="14,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_JINJUN_TAG" Hidden="True"/>
+				<Box ID="HouRowLine4" Anchor="L,T" Offset="0,47" Size="540,1" Color="60,66,60,200"/>
 			</Container>
-			<Container ID="HouRow5" Anchor="L,T" Offset="30,308" Size="360,48">
-				<Button ID="HouRowBtn5" Anchor="L,T" Size="360,48" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+			<Container ID="HouRow5" Anchor="L,T" Offset="30,308" Size="540,48">
+				<Button ID="HouRowBtn5" Anchor="L,T" Size="540,48" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+				<Image ID="HouRowIcon5" Anchor="L,T" Offset="0,8" Size="32,32" Hidden="True"/>
 				<Image ID="HouRowRing5" Anchor="L,T" Offset="0,8" Size="32,32" Texture="Han_PortraitRing.dds"/>
-				<Image ID="HouRowIcon5" Anchor="L,T" Offset="4,12" Size="24,24" Hidden="True"/>
 				<Label ID="HouRowName5" Anchor="L,T" Offset="42,6" Font="TwCenMT16" ColorSet="Beige_Black" String="TXT_KEY_HAN_HOU_EMPTY"/>
-				<Label ID="HouRowSub5" Anchor="L,T" Offset="42,26" Size="300,16" WrapWidth="298" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_PENDING"/>
-				<Label ID="HouRowTag5" Anchor="L,T" Offset="300,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_JINJUN_TAG" Hidden="True"/>
-				<Box ID="HouRowLine5" Anchor="L,T" Offset="0,47" Size="360,1" Color="60,66,60,200"/>
+				<Label ID="HouRowSub5" Anchor="L,T" Offset="42,26" Size="480,16" WrapWidth="478" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_PENDING"/>
+				<Label ID="HouRowTag5" Anchor="R,T" Offset="14,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_JINJUN_TAG" Hidden="True"/>
+				<Box ID="HouRowLine5" Anchor="L,T" Offset="0,47" Size="540,1" Color="60,66,60,200"/>
 			</Container>
-			<Container ID="HouRow6" Anchor="L,T" Offset="30,360" Size="360,48">
-				<Button ID="HouRowBtn6" Anchor="L,T" Size="360,48" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+			<Container ID="HouRow6" Anchor="L,T" Offset="30,360" Size="540,48">
+				<Button ID="HouRowBtn6" Anchor="L,T" Size="540,48" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+				<Image ID="HouRowIcon6" Anchor="L,T" Offset="0,8" Size="32,32" Hidden="True"/>
 				<Image ID="HouRowRing6" Anchor="L,T" Offset="0,8" Size="32,32" Texture="Han_PortraitRing.dds"/>
-				<Image ID="HouRowIcon6" Anchor="L,T" Offset="4,12" Size="24,24" Hidden="True"/>
 				<Label ID="HouRowName6" Anchor="L,T" Offset="42,6" Font="TwCenMT16" ColorSet="Beige_Black" String="TXT_KEY_HAN_HOU_EMPTY"/>
-				<Label ID="HouRowSub6" Anchor="L,T" Offset="42,26" Size="300,16" WrapWidth="298" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_PENDING"/>
-				<Label ID="HouRowTag6" Anchor="L,T" Offset="300,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_JINJUN_TAG" Hidden="True"/>
-				<Box ID="HouRowLine6" Anchor="L,T" Offset="0,47" Size="360,1" Color="60,66,60,200"/>
+				<Label ID="HouRowSub6" Anchor="L,T" Offset="42,26" Size="480,16" WrapWidth="478" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_PENDING"/>
+				<Label ID="HouRowTag6" Anchor="R,T" Offset="14,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_JINJUN_TAG" Hidden="True"/>
+				<Box ID="HouRowLine6" Anchor="L,T" Offset="0,47" Size="540,1" Color="60,66,60,200"/>
 			</Container>
-			<Container ID="HouRow7" Anchor="L,T" Offset="30,412" Size="360,48">
-				<Button ID="HouRowBtn7" Anchor="L,T" Size="360,48" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+			<Container ID="HouRow7" Anchor="L,T" Offset="30,412" Size="540,48">
+				<Button ID="HouRowBtn7" Anchor="L,T" Size="540,48" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+				<Image ID="HouRowIcon7" Anchor="L,T" Offset="0,8" Size="32,32" Hidden="True"/>
 				<Image ID="HouRowRing7" Anchor="L,T" Offset="0,8" Size="32,32" Texture="Han_PortraitRing.dds"/>
-				<Image ID="HouRowIcon7" Anchor="L,T" Offset="4,12" Size="24,24" Hidden="True"/>
 				<Label ID="HouRowName7" Anchor="L,T" Offset="42,6" Font="TwCenMT16" ColorSet="Beige_Black" String="TXT_KEY_HAN_HOU_EMPTY"/>
-				<Label ID="HouRowSub7" Anchor="L,T" Offset="42,26" Size="300,16" WrapWidth="298" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_PENDING"/>
-				<Label ID="HouRowTag7" Anchor="L,T" Offset="300,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_JINJUN_TAG" Hidden="True"/>
-				<Box ID="HouRowLine7" Anchor="L,T" Offset="0,47" Size="360,1" Color="60,66,60,200"/>
+				<Label ID="HouRowSub7" Anchor="L,T" Offset="42,26" Size="480,16" WrapWidth="478" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_PENDING"/>
+				<Label ID="HouRowTag7" Anchor="R,T" Offset="14,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_JINJUN_TAG" Hidden="True"/>
+				<Box ID="HouRowLine7" Anchor="L,T" Offset="0,47" Size="540,1" Color="60,66,60,200"/>
 			</Container>
 		</Container>
 
-		<Container ID="HouPick" Anchor="L,T" Offset="0,0" Size="420,552" Hidden="True">
-			<Label ID="HouPickCond" Anchor="L,T" Offset="36,82" Size="348,20" WrapWidth="346" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-			<Label ID="HouPickGroup1" Anchor="L,T" Offset="30,116" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_J00"/>
-			<Box Anchor="L,T" Offset="96,124" Size="294,1" Color="150,120,74,150"/>
-			<Container ID="HouPickRow1" Anchor="L,T" Offset="30,136" Size="360,22" Hidden="True">
-				<Button ID="HouPickBtn1" Anchor="L,T" Size="360,22" Texture="Han_Blank.dds" ConsumeMouse="1"/>
-				<Label ID="HouPickMark1" Anchor="L,T" Offset="2,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="○"/>
-				<Label ID="HouPickName1" Anchor="L,T" Offset="22,3" Font="TwCenMT14" ColorSet="Beige_Black" Size="120,16"/>
-				<Label ID="HouPickTer1" Anchor="L,T" Offset="150,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Size="100,16"/>
-				<Label ID="HouPickYield1" Anchor="L,T" Offset="268,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Size="90,16"/>
-			</Container>
-			<Container ID="HouPickRow2" Anchor="L,T" Offset="30,160" Size="360,22" Hidden="True">
-				<Button ID="HouPickBtn2" Anchor="L,T" Size="360,22" Texture="Han_Blank.dds" ConsumeMouse="1"/>
-				<Label ID="HouPickMark2" Anchor="L,T" Offset="2,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="○"/>
-				<Label ID="HouPickName2" Anchor="L,T" Offset="22,3" Font="TwCenMT14" ColorSet="Beige_Black" Size="120,16"/>
-				<Label ID="HouPickTer2" Anchor="L,T" Offset="150,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Size="100,16"/>
-				<Label ID="HouPickYield2" Anchor="L,T" Offset="268,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Size="90,16"/>
-			</Container>
-			<Container ID="HouPickRow3" Anchor="L,T" Offset="30,184" Size="360,22" Hidden="True">
-				<Button ID="HouPickBtn3" Anchor="L,T" Size="360,22" Texture="Han_Blank.dds" ConsumeMouse="1"/>
-				<Label ID="HouPickMark3" Anchor="L,T" Offset="2,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="○"/>
-				<Label ID="HouPickName3" Anchor="L,T" Offset="22,3" Font="TwCenMT14" ColorSet="Beige_Black" Size="120,16"/>
-				<Label ID="HouPickTer3" Anchor="L,T" Offset="150,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Size="100,16"/>
-				<Label ID="HouPickYield3" Anchor="L,T" Offset="268,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Size="90,16"/>
-			</Container>
-			<Label ID="HouPickGroup4" Anchor="L,T" Offset="30,214" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_J01"/>
-			<Box Anchor="L,T" Offset="96,222" Size="294,1" Color="150,120,74,150"/>
-			<Container ID="HouPickRow4" Anchor="L,T" Offset="30,234" Size="360,22" Hidden="True">
-				<Button ID="HouPickBtn4" Anchor="L,T" Size="360,22" Texture="Han_Blank.dds" ConsumeMouse="1"/>
-				<Label ID="HouPickMark4" Anchor="L,T" Offset="2,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="○"/>
-				<Label ID="HouPickName4" Anchor="L,T" Offset="22,3" Font="TwCenMT14" ColorSet="Beige_Black" Size="120,16"/>
-				<Label ID="HouPickTer4" Anchor="L,T" Offset="150,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Size="100,16"/>
-				<Label ID="HouPickYield4" Anchor="L,T" Offset="268,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Size="90,16"/>
-			</Container>
-			<Container ID="HouPickRow5" Anchor="L,T" Offset="30,258" Size="360,22" Hidden="True">
-				<Button ID="HouPickBtn5" Anchor="L,T" Size="360,22" Texture="Han_Blank.dds" ConsumeMouse="1"/>
-				<Label ID="HouPickMark5" Anchor="L,T" Offset="2,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="○"/>
-				<Label ID="HouPickName5" Anchor="L,T" Offset="22,3" Font="TwCenMT14" ColorSet="Beige_Black" Size="120,16"/>
-				<Label ID="HouPickTer5" Anchor="L,T" Offset="150,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Size="100,16"/>
-				<Label ID="HouPickYield5" Anchor="L,T" Offset="268,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Size="90,16"/>
-			</Container>
-			<Container ID="HouPickRow6" Anchor="L,T" Offset="30,282" Size="360,22" Hidden="True">
-				<Button ID="HouPickBtn6" Anchor="L,T" Size="360,22" Texture="Han_Blank.dds" ConsumeMouse="1"/>
-				<Label ID="HouPickMark6" Anchor="L,T" Offset="2,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="○"/>
-				<Label ID="HouPickName6" Anchor="L,T" Offset="22,3" Font="TwCenMT14" ColorSet="Beige_Black" Size="120,16"/>
-				<Label ID="HouPickTer6" Anchor="L,T" Offset="150,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Size="100,16"/>
-				<Label ID="HouPickYield6" Anchor="L,T" Offset="268,3" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" Size="90,16"/>
-			</Container>
+		<!-- ② 择地 -->
+						<Container ID="HouPick" Anchor="L,T" Offset="0,0" Size="600,552" Hidden="True">
+			<!-- 条件行 -->
+			<Label ID="HouPickCond" Anchor="L,T" Offset="30,100" Size="540,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
-			<Label ID="HouPickPreview" Anchor="L,T" Offset="36,306" Font="TwCenMT14" ColorSet="Beige_Black"/>
-			<Label ID="HouPickHint" Anchor="L,T" Offset="36,326" Size="348,18" WrapWidth="346" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_DEMO_HINT"/>
-			<GridButton ID="HouPickConfirm" Anchor="L,T" Offset="36,468" Size="160,30" Style="BaseButton" ConsumeMouse="1">
-				<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_HOU_CONFIRM" Font="TwCenMT14" ColorSet="Beige_Black"/>
+			<!-- 表头：县名 / 地形 / 产出 / 距治所 -->
+			<Label ID="HouPickCol1" Anchor="L,T" Offset="50,120" Size="140,16" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="HouPickCol2" Anchor="L,T" Offset="198,120" Size="120,16" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="HouPickCol3" Anchor="L,T" Offset="326,120" Size="130,16" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="HouPickCol4" Anchor="L,T" Offset="464,120" Size="80,16" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+			<Box Anchor="L,T" Offset="30,138" Size="540,1" Color="150,120,74,150"/>
+
+			<!-- 滚动候选列表（按郡国分组，组内按距治所排序） -->
+			<ScrollPanel ID="HouPickScroll" Anchor="L,T" Offset="30,146" Size="540,278" Vertical="1" AutoScrollBar="1">
+				<ScrollBar Style="VertSlider" Length="240" Offset="0.18" Anchor="R,T" AnchorSide="O,I"/>
+				<UpButton   Offset="0.0" Style="ScrollBarUp"   Anchor="R,T" AnchorSide="O,I"/>
+				<DownButton Offset="0.0" Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I"/>
+				<Stack ID="HouPickStack" Anchor="L,T" Offset="0,0" Size="516,0" StackGrowth="Bottom" Padding="0"/>
+			</ScrollPanel>
+
+			<!-- 底部：预览 / 统计 / 按钮 -->
+			<Label ID="HouPickPreview" Anchor="L,T" Offset="30,432" Font="TwCenMT16" ColorSet="Beige_Black"/>
+			<Label ID="HouPickHint" Anchor="L,T" Offset="30,454" Size="540,16" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+			<GridButton ID="HouPickConfirm" Anchor="L,T" Offset="30,476" Size="256,32" Style="BaseButton" ConsumeMouse="1">
+				<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_HOU_CONFIRM" Font="TwCenMT16" ColorSet="Beige_Black"/>
 			</GridButton>
-			<GridButton ID="HouPickBack" Anchor="L,T" Offset="224,468" Size="160,30" Style="BaseButton" ConsumeMouse="1">
-				<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_HOU_BACK" Font="TwCenMT14" ColorSet="Beige_Black"/>
+			<GridButton ID="HouPickBack" Anchor="L,T" Offset="298,476" Size="256,32" Style="BaseButton" ConsumeMouse="1">
+				<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_HOU_BACK" Font="TwCenMT16" ColorSet="Beige_Black"/>
 			</GridButton>
 		</Container>
 
-		<Container ID="HouDetail" Anchor="L,T" Offset="0,0" Size="420,552" Hidden="True">
+		<!-- ③ 侯国详情 -->
+		<Container ID="HouDetail" Anchor="L,T" Offset="0,0" Size="600,552" Hidden="True">
 			<Image ID="HouDetIcon" Anchor="L,T" Offset="36,90" Size="60,60"/>
 			<Label ID="HouDetName" Anchor="L,T" Offset="108,92" Font="TwCenMT18" ColorSet="Beige_Black"/>
 			<Label ID="HouDetSince" Anchor="L,T" Offset="108,116" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
@@ -248,18 +223,18 @@
 			<Label ID="HouDetFirst" Anchor="L,T" Offset="116,216" Font="TwCenMT14" ColorSet="Beige_Black"/>
 			<Label ID="HouDetStateL" Anchor="L,T" Offset="36,240" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_KV_STATE"/>
 			<Label ID="HouDetState" Anchor="L,T" Offset="116,240" Font="TwCenMT14" ColorSet="Beige_Black"/>
-			<Box Anchor="L,T" Offset="36,270" Size="348,1" Color="120,100,72,150"/>
-			<Label ID="HouDetNote" Anchor="L,T" Offset="36,280" Size="348,40" WrapWidth="346" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_FOOT1"/>
-			<GridButton ID="HouDetLocate" Anchor="L,T" Offset="36,468" Size="110,30" Style="BaseButton" ConsumeMouse="1">
+			<Box Anchor="L,T" Offset="36,270" Size="528,1" Color="120,100,72,150"/>
+			<Label ID="HouDetNote" Anchor="L,T" Offset="36,280" Size="528,40" WrapWidth="528" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_HOU_FOOT1"/>
+			<GridButton ID="HouDetLocate" Anchor="L,T" Offset="36,462" Size="170,32" Style="BaseButton" ConsumeMouse="1">
 				<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_HOU_BTN_LOCATE" Font="TwCenMT14" ColorSet="Beige_Black"/>
 			</GridButton>
-			<GridButton ID="HouDetRepair" Anchor="L,T" Offset="156,468" Size="110,30" Style="BaseButton" ConsumeMouse="1" Hidden="True">
+			<GridButton ID="HouDetRepair" Anchor="L,T" Offset="218,462" Size="170,32" Style="BaseButton" ConsumeMouse="1" Hidden="True">
 				<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_HOU_BTN_REPAIR" Font="TwCenMT14" ColorSet="Beige_Black"/>
 			</GridButton>
-			<GridButton ID="HouDetStrip" Anchor="L,T" Offset="156,468" Size="110,30" Style="BaseButton" ConsumeMouse="1" Hidden="True">
+			<GridButton ID="HouDetStrip" Anchor="L,T" Offset="218,462" Size="170,32" Style="BaseButton" ConsumeMouse="1" Hidden="True">
 				<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_HOU_BTN_STRIP" Font="TwCenMT14" ColorSet="Beige_Black"/>
 			</GridButton>
-			<GridButton ID="HouDetBack" Anchor="L,T" Offset="276,468" Size="108,30" Style="BaseButton" ConsumeMouse="1">
+			<GridButton ID="HouDetBack" Anchor="L,T" Offset="400,462" Size="170,32" Style="BaseButton" ConsumeMouse="1">
 				<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_HOU_BACK" Font="TwCenMT14" ColorSet="Beige_Black"/>
 			</GridButton>
 		</Container>
@@ -289,4 +264,23 @@
 	<GridButton ID="DbgTopBtn" Anchor="C,C" Offset="-238,314" Size="24,24" Style="BaseButton" ConsumeMouse="1">
 		<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_DBG_TITLE" Font="TwCenMT14" ColorSet="Beige_Black"/>
 	</GridButton>
+
+	<!-- 候选行模板：Container 根 + 按钮 + 五列文字 -->
+	<Instance Name="HouPickRow">
+		<Container ID="RowRoot" Anchor="L,T" Size="516,36">
+			<Button ID="RowBtn" Anchor="L,T" Size="516,36" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+			<Label ID="RowMark" Anchor="L,T" Offset="2,9" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" String="○"/>
+			<Label ID="RowName" Anchor="L,T" Offset="20,8" Size="140,20" Font="TwCenMT16" ColorSet="Beige_Black"/>
+			<Label ID="RowTer" Anchor="L,T" Offset="168,10" Size="120,16" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="RowYield" Anchor="L,T" Offset="296,10" Size="130,16" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="RowDist" Anchor="L,T" Offset="434,10" Size="80,16" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		</Container>
+	</Instance>
+
+	<!-- 郡国分组标题模板 -->
+	<Instance Name="HouPickGroup">
+		<Container ID="GrpRoot" Anchor="L,T" Size="516,24">
+			<Label ID="GrpLabel" Anchor="L,T" Offset="4,3" Font="TwCenMT16" ColorSet="Beige_Black"/>
+		</Container>
+	</Instance>
 </Context>

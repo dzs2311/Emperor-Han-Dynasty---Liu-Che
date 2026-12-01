@@ -9,6 +9,7 @@
 
 include("InstanceManager")
 include("IconSupport")
+include("HanCivGate")
 
 print("[Han] MeritUI loading")
 local g_ScreenX, g_ScreenY = UIManager:GetScreenSizeVal()
@@ -327,6 +328,7 @@ local function UpdatePlaqueOld()
 end
 
 local function RenderCard()
+	if not HanCiv.ActiveIsHan() then return end
 	if not g_Unit then return end
 	local p = Players[g_PlayerID]
 	local u = g_Unit
@@ -591,6 +593,7 @@ local function OnSelectionChanged(playerID, unitID, x, y, z, isSelected)
 end
 
 local function OnPlaque()
+	if not HanCiv.ActiveIsHan() then return end
 	if not g_Unit then return end
 	EnsureElite(g_Unit)
 	g_CardOpen = not g_CardOpen

@@ -7,6 +7,8 @@
 ========================================================================== ]]
 
 include("IconSupport")
+include("HanCivGate")
+include("HanHou")
 
 print("[Han] MeritPlaque loading")
 
@@ -67,6 +69,7 @@ local function HumanTurnActive()
 		local p = Players[Game.GetActivePlayer()]
 		-- AI 回合时 GetActivePlayer 返回的是 AI 玩家，IsTurnActive 依旧为 true
 		if p == nil or not p:IsHuman() then return false end
+		if not HanCiv.IsHan(p) then return false end
 		if not p:IsTurnActive() then return false end
 		if Game.IsProcessingMessages() then return false end
 		return true
@@ -99,6 +102,11 @@ local function Tick()
 end
 
 local function Update()
+	if not HanCiv.ActiveIsHan() then
+		if Controls.Plaque then Controls.Plaque:SetHide(true) end
+		g_Visible = false
+		return
+	end
 	local u = UI.GetHeadSelectedUnit()
 	if not u or not u:IsCombatUnit() then
 		Controls.Plaque:SetHide(true)
@@ -148,6 +156,12 @@ local function Update()
 		Controls.PlaqueIcon:SetHide(false)
 		IconHookup(idx, 52, ATLAS, Controls.PlaqueIcon)
 	end
+	-- 已封侯国：名牌主行显示封号
+	local hSlot, hRec = HanHou.SlotOfUnit(u:GetID())
+	if hRec then
+		line1 = HanHou.TitleOf(hRec, hSlot)
+		line2 = HanHou.JunNameOf(hRec) .. " · " .. HanHou.CountyNameOf(hRec)
+	end
 	Controls.PlaqueName:SetText(line1)
 	Controls.PlaqueSub:SetText(line2)
 	Controls.PlaqueBarFill:SetSizeVal(math.max(3, math.floor(282 * pct)), 3)
@@ -158,6 +172,7 @@ ContextPtr:SetHide(false)   -- 只隐藏 Controls.Plaque，Context 常显以保 
 Position()
 
 Controls.Plaque:RegisterCallback(Mouse.eLClick, function()
+	if not HanCiv.ActiveIsHan() then return end
 	local u = UI.GetHeadSelectedUnit()
 	if u and u:IsCombatUnit() then
 		LuaEvents.HanMerit_Open(u:GetID())

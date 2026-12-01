@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_zh_CN>
 		<Row Tag="TXT_KEY_HAN_MERIT_BUY">
@@ -382,7 +382,7 @@
 			<Text>专属位固定封地：长安</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_FOOT1">
-			<Text>册封后该城成为侯国治所，名额 -1</Text>
+			<Text>册封后该地块成为侯国封邑，名额 -1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_FOOT2">
 			<Text>列侯不可改封</Text>
@@ -476,6 +476,36 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_HAN_HOUGUO_REC">
 			<Text>册封列侯，建立侯国</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_PREVIEW_FMT">
+			<Text>封号预览：{1_Text}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_NOCAND">
+			<Text>暂无可封地块（需本国领土 · 郡治 3 环内 · 无其它改良）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COL_NAME">
+			<Text>县名</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COL_TER">
+			<Text>地形</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COL_YIELD">
+			<Text>产出</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COL_DIST">
+			<Text>距治所</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_RING_FMT">
+			<Text>{1_Num} 环</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CAND_FMT">
+			<Text>候选 {1_Num} 个 · 按郡国分组</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_FIEF_FMT">
+			<Text>封号：{1_Text}　{2_Text} · {3_Text}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COL_JUN">
+			<Text>郡国</Text>
 		</Row>
 </Language_zh_CN>
 </GameData>

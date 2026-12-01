@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_en_US>
 		<Row Tag="TXT_KEY_HAN_MERIT_BUY">
@@ -382,7 +382,7 @@
 			<Text>Reserved slot is fixed to Chang'an</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_FOOT1">
-			<Text>Enfeoffment makes the city a marquisate seat; slots -1</Text>
+			<Text>The plot becomes the marquisate fief; one slot is consumed</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_FOOT2">
 			<Text>Enfeoffment is permanent</Text>
@@ -476,6 +476,36 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_HAN_HOUGUO_REC">
 			<Text>Enfeoff a marquis</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_PREVIEW_FMT">
+			<Text>Title: {1_Text}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_NOCAND">
+			<Text>No eligible plot (own territory, within 3 of a commandery seat, unimproved)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COL_NAME">
+			<Text>County</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COL_TER">
+			<Text>Terrain</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COL_YIELD">
+			<Text>Yields</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COL_DIST">
+			<Text>Dist.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_RING_FMT">
+			<Text>{1_Num} tiles</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CAND_FMT">
+			<Text>{1_Num} candidates · grouped by commandery</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_FIEF_FMT">
+			<Text>Title: {1_Text}　{2_Text} · {3_Text}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_COL_JUN">
+			<Text>Commandery</Text>
 		</Row>
 </Language_en_US>
 </GameData>

@@ -130,8 +130,7 @@ VALUES	('UNIT_WORKER',					'BUILD_SP_HAN_POST'),
 		('UNIT_HAN_CROSSBOWMAN',		'BUILD_SP_HAN_FORT'),
 		('UNIT_XILIUYING',				'BUILD_SP_HAN_FORT'),
 		('UNIT_HUOQUBING_RIDER',		'BUILD_SP_HAN_FORT'),
-		('UNIT_HAN_VASSAL_MOUNTEDXBOW',	'BUILD_SP_HAN_FORT'),
-		('UNIT_WORKER',					'BUILD_HAN_HOUGUO');
+		('UNIT_HAN_VASSAL_MOUNTEDXBOW',	'BUILD_SP_HAN_FORT');
 
 --==========================================================================================================================	
 -- 侯国（列侯封邑）· IMPROVEMENT_HAN_HOUGUO
@@ -150,8 +149,8 @@ SELECT	'IMPROVEMENT_HAN_HOUGUO',	TerrainType FROM Improvement_ValidTerrains WHER
 
 INSERT INTO Improvement_Yields
 		(ImprovementType,			YieldType,			Yield)
-VALUES	('IMPROVEMENT_HAN_HOUGUO',	'YIELD_GOLD',		4),
-		('IMPROVEMENT_HAN_HOUGUO',	'YIELD_CULTURE',	2);
+VALUES	('IMPROVEMENT_HAN_HOUGUO',	'YIELD_GOLD',		2),
+		('IMPROVEMENT_HAN_HOUGUO',	'YIELD_CULTURE',	1);
 
 INSERT INTO Improvement_HillsYields
 		(ImprovementType,			YieldType,			Yield)
