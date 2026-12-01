@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- 侯位数据：郡国 / 治所 / 县名 · 英文（郡名拼音）（由 MERIT_MIL12.html 表 9 生成，勿手改） -->
 <GameData>
 	<Language_en_US>
@@ -267,7 +267,7 @@
 			<Text>南和</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_J13">
-			<Text>真定国</Text>
+			<Text>Zhending</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_S13">
 			<Text>真定</Text>
@@ -534,10 +534,10 @@
 			<Text>Zhangye</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_S28">
-			<Text>觻得</Text>
+			<Text>张掖</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_J28_C00">
-			<Text>觻得</Text>
+			<Text>张掖</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_J28_C01">
 			<Text>昭武</Text>
@@ -675,10 +675,10 @@
 			<Text>Qianwei</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_S36">
-			<Text>僰道</Text>
+			<Text>武阳</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_J36_C00">
-			<Text>僰道</Text>
+			<Text>武阳</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_J36_C01">
 			<Text>南安</Text>
@@ -708,10 +708,10 @@
 			<Text>Zangke</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_S38">
-			<Text>故且兰</Text>
+			<Text>且兰</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_J38_C00">
-			<Text>故且兰</Text>
+			<Text>且兰</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_J38_C01">
 			<Text>夜郎</Text>
@@ -1095,7 +1095,7 @@
 			<Text>平寿</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_J59">
-			<Text>东莱郡</Text>
+			<Text>Donglai</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_S59">
 			<Text>掖县</Text>
@@ -1113,7 +1113,7 @@
 			<Text>不夜</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_J60">
-			<Text>淄川国</Text>
+			<Text>Zichuan</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_S60">
 			<Text>剧县</Text>
@@ -1335,10 +1335,10 @@
 			<Text>Jiaozhi</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_S72">
-			<Text>羸娄</Text>
+			<Text>龙编</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_J72_C00">
-			<Text>羸娄</Text>
+			<Text>龙编</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_J72_C01">
 			<Text>龙编</Text>
@@ -1510,6 +1510,441 @@
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_J82_C02">
 			<Text>令居</Text>
+		</Row>
+			<Row Tag="TXT_KEY_HAN_HOU_J83">
+			<Text>Bohai</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S83">
+			<Text>浮阳</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J83_C00">
+			<Text>浮阳</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J83_C01">
+			<Text>阳信</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J83_C02">
+			<Text>阜城</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J83_C03">
+			<Text>千童</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J83_C04">
+			<Text>章武</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J83_C05">
+			<Text>高乐</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J84">
+			<Text>Pingyuan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S84">
+			<Text>平原</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J84_C00">
+			<Text>平原</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J84_C01">
+			<Text>鬲</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J84_C02">
+			<Text>高唐</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J84_C03">
+			<Text>重丘</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J84_C04">
+			<Text>般</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J84_C05">
+			<Text>乐陵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J85">
+			<Text>Qiancheng</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S85">
+			<Text>千乘</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J85_C00">
+			<Text>千乘</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J85_C01">
+			<Text>东邹</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J85_C02">
+			<Text>平安</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J85_C03">
+			<Text>博昌</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J85_C04">
+			<Text>蓼城</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J85_C05">
+			<Text>建信</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J86">
+			<Text>Linhuai</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S86">
+			<Text>徐县</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J86_C00">
+			<Text>徐县</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J86_C01">
+			<Text>取虑</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J86_C02">
+			<Text>盱眙</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J86_C03">
+			<Text>僮</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J86_C04">
+			<Text>射阳</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J86_C05">
+			<Text>淮阴</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J87">
+			<Text>Guanghan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S87">
+			<Text>梓潼</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J87_C00">
+			<Text>梓潼</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J87_C01">
+			<Text>涪</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J87_C02">
+			<Text>雒</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J87_C03">
+			<Text>绵竹</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J87_C04">
+			<Text>广汉</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J87_C05">
+			<Text>葭明</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J88">
+			<Text>Yizhou</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S88">
+			<Text>滇池</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J88_C00">
+			<Text>滇池</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J88_C01">
+			<Text>双柏</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J88_C02">
+			<Text>连然</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J88_C03">
+			<Text>俞元</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J88_C04">
+			<Text>收靡</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J88_C05">
+			<Text>弄栋</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J89">
+			<Text>Wudu</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S89">
+			<Text>武都</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J89_C00">
+			<Text>武都</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J89_C01">
+			<Text>上禄</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J89_C02">
+			<Text>河池</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J89_C03">
+			<Text>平乐道</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J89_C04">
+			<Text>嘉陵道</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J90">
+			<Text>Dingxiang</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S90">
+			<Text>成乐</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J90_C00">
+			<Text>成乐</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J90_C01">
+			<Text>都武</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J90_C02">
+			<Text>武进</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J90_C03">
+			<Text>襄阴</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J90_C04">
+			<Text>骆</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J90_C05">
+			<Text>武要</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J91">
+			<Text>Dai</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S91">
+			<Text>桑干</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J91_C00">
+			<Text>桑干</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J91_C01">
+			<Text>道人</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J91_C02">
+			<Text>当城</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J91_C03">
+			<Text>马城</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J91_C04">
+			<Text>班氏</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J91_C05">
+			<Text>延陵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J91_C06">
+			<Text>且如</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J92">
+			<Text>Xuantu</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S92">
+			<Text>高句丽</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J92_C00">
+			<Text>高句丽</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J92_C01">
+			<Text>上殷台</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J92_C02">
+			<Text>西盖马</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J93">
+			<Text>Lelang</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S93">
+			<Text>朝鲜</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J93_C00">
+			<Text>朝鲜</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J93_C01">
+			<Text>含资</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J93_C02">
+			<Text>黏蝉</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J93_C03">
+			<Text>带方</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J93_C04">
+			<Text>镂方</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J93_C05">
+			<Text>东暆</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J94">
+			<Text>Zhongshan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S94">
+			<Text>卢奴</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J94_C00">
+			<Text>卢奴</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J94_C01">
+			<Text>北新成</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J94_C02">
+			<Text>深泽</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J94_C03">
+			<Text>苦陉</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J94_C04">
+			<Text>安国</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J94_C05">
+			<Text>曲逆</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J94_C06">
+			<Text>望都</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J95">
+			<Text>Xindu</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S95">
+			<Text>信都</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J95_C00">
+			<Text>信都</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J95_C01">
+			<Text>历</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J95_C02">
+			<Text>扶柳</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J95_C03">
+			<Text>南宫</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J95_C04">
+			<Text>下博</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J95_C05">
+			<Text>武邑</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J95_C06">
+			<Text>观津</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J96">
+			<Text>Hejian</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S96">
+			<Text>乐成</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J96_C00">
+			<Text>乐成</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J96_C01">
+			<Text>候井</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J96_C02">
+			<Text>弓高</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J97">
+			<Text>Guangyang</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S97">
+			<Text>蓟县</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J97_C00">
+			<Text>蓟县</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J97_C01">
+			<Text>方城</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J97_C02">
+			<Text>广阳</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J98">
+			<Text>Jiaodong</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S98">
+			<Text>即墨</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J98_C00">
+			<Text>即墨</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J98_C01">
+			<Text>昌武</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J98_C02">
+			<Text>壮武</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J98_C03">
+			<Text>郁秩</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J98_C04">
+			<Text>挺</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J99">
+			<Text>Gaomi</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S99">
+			<Text>高密</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J99_C00">
+			<Text>高密</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J99_C01">
+			<Text>昌安</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J99_C02">
+			<Text>夷安</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J99_C03">
+			<Text>成乡</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J100">
+			<Text>Dongping</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S100">
+			<Text>无盐</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J100_C00">
+			<Text>无盐</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J100_C01">
+			<Text>任城</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J100_C02">
+			<Text>东平陆</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J100_C03">
+			<Text>章</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J100_C04">
+			<Text>樊</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J101">
+			<Text>Sishui</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S101">
+			<Text>凌县</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J101_C00">
+			<Text>凌县</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J101_C01">
+			<Text>泗阳</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J101_C02">
+			<Text>于</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J102">
+			<Text>Lu'an</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_S102">
+			<Text>六县</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J102_C00">
+			<Text>六县</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J102_C01">
+			<Text>蓼</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J102_C02">
+			<Text>安丰</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J102_C03">
+			<Text>安风</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_J102_C04">
+			<Text>阳泉</Text>
 		</Row>
 	</Language_en_US>
 </GameData>

@@ -1,13 +1,16 @@
 # 侯位系统 · 数据与文本规范
 
 > 对应实现：`UI/HanHou.lua`、`XML/Text/Han_Hou_Data.xml`、`XML/Text/Han_Hou_Data_en_US.xml`
-> 数据源：`docs/../han_assets/docs/MERIT_MIL12.html` 表 9（州 / 郡国 / 治所 / 可封县名）
+> 数据源：
+> 1. 前 83 郡国：`docs/../han_assets/docs/MERIT_MIL12.html` 表 9（州 / 郡国 / 治所 / 可封县名）
+> 2. 后 20 郡国（J83..J102）：**《汉书·地理志》**（卷二十八上/下），
+>    按平帝元始二年 103 郡国补齐。治所取汉志该郡首县，属县为人工挑选的可封县
 
 ## 1. 数据分层
 
 | 层 | 文件 | 语言 | 说明 |
 |---|---|---|---|
-| 数据（地名） | `XML/Text/Han_Hou_Data_zh_CN.xml` | `Language="zh_CN"` | 83 郡国 + 83 治所 + 334 县名，中文 |
+| 数据（地名） | `XML/Text/Han_Hou_Data_zh_CN.xml` | `Language="zh_CN"` | 103 郡国 + 103 治所 + 442 县名，中文 |
 | 数据（地名） | `XML/Text/Han_Hou_Data_en_US.xml` | `Language="en_US"` | 同结构；郡国名用拼音，城名/县名待译（暂中文） |
 | 界面文案 | `Han_Merit_Text_zh_CN.xml` / `_en_US.xml` | 分语言 | `TXT_KEY_HAN_HOU_*`（标题、按钮、条件…） |
 
@@ -18,7 +21,7 @@ Lua 里**不写汉字**，只放键名（ASCII），运行时 `Locale.ConvertTex
 
 | 键 | 含义 |
 |---|---|
-| `TXT_KEY_HAN_HOU_Jxx` | 郡国名（xx = 00..82） |
+| `TXT_KEY_HAN_HOU_Jxx` | 郡国名（xx = 00..102） |
 | `TXT_KEY_HAN_HOU_Sxx` | 治所名 |
 | `TXT_KEY_HAN_HOU_Jxx_Cyy` | 第 xx 郡的第 yy 个县名（**C00 恒为治所**） |
 
@@ -50,9 +53,9 @@ HTML 表 9 里 3 个名字既是某郡治所、又出现在别的郡县名表里
 
 ## 5. 待办
 
-- 3 个郡名缺英文（现有 80 条郡名表里没有）：`真定国` / `东莱郡` / `淄川国`
-  → 留待后续统一翻译，暂以中文兜底
-- 县名（334 条）暂无英文，与项目现有城名一致（城名在 en_US 里也是中文）
+- 县名（含治所，共 442 条）暂无英文，与项目现有城名一致（城名在 en_US 里也是中文）
+  → 若要英文化需逐条译名，暂时与现状保持一致
+- 郡国名英文已全部补齐（含原缺的 真定国 Zhending / 东莱郡 Donglai / 淄川国 Zichuan）
 
 ## 6. 重新生成
 
