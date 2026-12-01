@@ -507,5 +507,41 @@
 		<Row Tag="TXT_KEY_HAN_HOU_COL_JUN">
 			<Text>郡国</Text>
 		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CANDENY">
+			<Text>条件不足</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CAN">
+			<Text>可册封</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_POS">
+			<Text>位置</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_BASE">
+			<Text>侯国</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_BONUS">
+			<Text>加成</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_LORD">
+			<Text>首任</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_SEC_HIST">
+			<Text>沿 革</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KR_FIEF">
+			<Text>封域</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KR_TER">
+			<Text>地形</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KR_TILE">
+			<Text>地块</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_NONE">
+			<Text>—</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_LORD_FIRST">
+			<Text>开国列侯</Text>
+		</Row>
 </Language_zh_CN>
 </GameData>

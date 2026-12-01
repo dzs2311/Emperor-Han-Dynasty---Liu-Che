@@ -507,5 +507,41 @@
 		<Row Tag="TXT_KEY_HAN_HOU_COL_JUN">
 			<Text>Commandery</Text>
 		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CANDENY">
+			<Text>Requirement</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CAN">
+			<Text>Available</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_POS">
+			<Text>Position</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_BASE">
+			<Text>Marquisate</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_BONUS">
+			<Text>Bonus</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_LORD">
+			<Text>Founder</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_SEC_HIST">
+			<Text>HISTORY</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KR_FIEF">
+			<Text>Fief</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KR_TER">
+			<Text>Terrain</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KR_TILE">
+			<Text>Tile</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_NONE">
+			<Text>—</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_LORD_FIRST">
+			<Text>Founding marquis</Text>
+		</Row>
 </Language_en_US>
 </GameData>

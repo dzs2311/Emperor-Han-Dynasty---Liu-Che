@@ -322,7 +322,13 @@ end
 function HanHou.Player() return Players[Game.GetActivePlayer()] end
 function HanHou.Slots() return GetPD(HanHou.Player()) end
 
+-- LOST 记录视为「无效」：不占名额、不阻挡该单位转封
+function HanHou.IsActive(r)
+	return r ~= nil and (r.state or "NORMAL") ~= "LOST"
+end
+
 function HanHou.UsedCount()
+	-- 失地（LOST）也占名额；必须褫夺才释放
 	local n = 0
 	for _ in pairs(HanHou.Slots()) do n = n + 1 end
 	return n
@@ -425,6 +431,84 @@ function HanHou.CountyNameOf(rec)
 	return Locale.ConvertTextKey(rec.countyKey)
 end
 
+-- 侯国改良的基础产出（读 DB，不写死）；返回带图标标记的字符串
+local YIELD_ICON = {
+	YIELD_FOOD = "[ICON_FOOD]", YIELD_PRODUCTION = "[ICON_PRODUCTION]",
+	YIELD_GOLD = "[ICON_GOLD]", YIELD_CULTURE = "[ICON_CULTURE]",
+	YIELD_SCIENCE = "[ICON_RESEARCH]", YIELD_FAITH = "[ICON_PEACE]",
+}
+function HanHou.HouguoYieldsText()
+	local out = {}
+	for row in GameInfo.Improvement_Yields() do
+		if row.ImprovementType == "IMPROVEMENT_HAN_HOUGUO" and row.Yield > 0 then
+			local ic = YIELD_ICON[row.YieldType] or ("[" .. tostring(row.YieldType) .. "]")
+			out[#out + 1] = ic .. row.Yield
+		end
+	end
+	return table.concat(out, " ")
+end
+
+-- 地块自身产出（粮/锤/金/文/科/信）
+function HanHou.PlotYieldText(plot)
+	if not plot then return "" end
+	local out = {}
+	local ok = pcall(function()
+		local order = {
+			{"YIELD_FOOD", "[ICON_FOOD]"},
+			{"YIELD_PRODUCTION", "[ICON_PRODUCTION]"},
+			{"YIELD_GOLD", "[ICON_GOLD]"},
+			{"YIELD_CULTURE", "[ICON_CULTURE]"},
+			{"YIELD_SCIENCE", "[ICON_RESEARCH]"},
+			{"YIELD_FAITH", "[ICON_PEACE]"},
+		}
+		for _, o in ipairs(order) do
+			local n = plot:GetYield(YieldTypes[o[1]])
+			if n and n > 0 then out[#out + 1] = o[2] .. n end
+		end
+	end)
+	if not ok then return "" end
+	return table.concat(out, " ")
+end
+
+-- 侯国在该地块上的加成（临路 / 含资源），全部读 DB，查不到就返回空
+function HanHou.HouguoBonusText(plot)
+	if not plot then return "" end
+	local out = {}
+	pcall(function()
+		local hasRoute = plot:GetRouteType() ~= -1
+		local hasRes   = plot:GetResourceType() ~= -1
+		if hasRoute then
+			for row in GameInfo.Improvement_RouteYieldChanges() do
+				if row.ImprovementType == "IMPROVEMENT_HAN_HOUGUO" and row.Yield > 0 then
+					out[#out + 1] = (YIELD_ICON[row.YieldType] or "") .. "+" .. row.Yield
+				end
+			end
+		end
+		if hasRes then
+			for row in GameInfo.Improvement_ResourceType_Yields() do
+				if row.ImprovementType == "IMPROVEMENT_HAN_HOUGUO" and row.Yield > 0 then
+					out[#out + 1] = (YIELD_ICON[row.YieldType] or "") .. "+" .. row.Yield
+				end
+			end
+		end
+	end)
+	return table.concat(out, " ")
+end
+
+-- 开国单位类型名（找不到返回空）
+function HanHou.FounderNameOf(rec)
+	if not rec or (rec.founderType or -1) <= 0 then return "" end
+	local ok, nm = pcall(function()
+		local info = GameInfo.Units[rec.founderType]
+		if info and info.Description then
+			return Locale.ConvertTextKey(info.Description)
+		end
+		return ""
+	end)
+	if ok then return nm or "" end
+	return ""
+end
+
 function HanHou.PlotOf(rec)
 	if not rec or (rec.plotX or -1) < 0 then return nil end
 	return Map.GetPlot(rec.plotX, rec.plotY)
@@ -475,6 +559,9 @@ function HanHou.Candidates(slot, maxGroup, maxPerGroup)
 		local plot = Map.GetPlotByIndex(i)
 		if plot and plot:GetOwner() == p:GetID()
 			and not plot:IsCity()
+			-- 海洋与山脉不能封侯（侯国是陆地改良）
+			and not plot:IsWater()
+			and not plot:IsMountain()
 			and plot:GetImprovementType() == -1
 			and not usedPlot[plot:GetX() * 10000 + plot:GetY()] then
 			freePlots[#freePlots + 1] = plot
@@ -527,6 +614,8 @@ function HanHou.Candidates(slot, maxGroup, maxPerGroup)
 					plot = h.plot, x = h.plot:GetX(), y = h.plot:GetY(),
 					junKey = s.jun.jun,
 					junName = Locale.ConvertTextKey(s.jun.jun),
+					seatKey = s.jun.seat,
+					seatName = Locale.ConvertTextKey(s.jun.seat),
 					countyKey = ck,
 					countyName = Locale.ConvertTextKey(ck),
 					title = Locale.ConvertTextKey("TXT_KEY_HAN_HOU_TITLE_FMT",
@@ -541,6 +630,8 @@ function HanHou.Candidates(slot, maxGroup, maxPerGroup)
 				groups[#groups + 1] = {
 					junKey = s.jun.jun,
 					junName = Locale.ConvertTextKey(s.jun.jun),
+					seatKey = s.jun.seat,
+					seatName = Locale.ConvertTextKey(s.jun.seat),
 					items = items,
 				}
 			end
@@ -556,7 +647,13 @@ function HanHou.CandidateTotal() return LAST_TOTAL or 0 end
 function HanHou.CanEnfeoff(unit, slot)
 	if not unit then return false, "NOUNIT" end
 	local slots = HanHou.Slots()
+	-- 该席位有任何记录（含失地）都不能再封，必须先褫夺
 	if slots[slot] then return false, "OCCUPIED" end
+	-- 同一单位不能持两个侯位（含失地记录），转封也要先褫夺
+	local uid = unit:GetID()
+	for _, rr in pairs(slots) do
+		if (rr.founder or -1) == uid then return false, "ALREADY" end
+	end
 	if HanHou.UsedCount() >= HOU_MAX then return false, "FULL" end
 	local d = UnitMerit(unit)
 	if slot == 1 then
@@ -599,6 +696,26 @@ function HanHou.Enfeoff(unit, slot, cand)
 	return true, "OK"
 end
 
+-- 失地掉爵：列侯 12 → 11，并撤掉 MIL_12 晋升
+local function DemoteLiehou(p, r)
+	if not r or (r.founder or -1) < 0 then return end
+	local u = p:GetUnitByID(r.founder)
+	if not u then return end
+	if (r.founderType or -1) > 0 and u:GetUnitType() ~= r.founderType then return end
+	local d = UnitMerit(u)
+	if (d.MIL or 0) < LIEHOU_LV then return end
+	d.MIL = LIEHOU_LV - 1
+	local keys = {}
+	for k in pairs(d) do keys[#keys + 1] = k end
+	table.sort(keys)
+	local out = {}
+	for _, k in ipairs(keys) do out[#out + 1] = k .. "=" .. tostring(d[k]) end
+	u:SetScriptData(table.concat(out, ";") .. ";")
+	local pid = GameInfoTypes["PROMOTION_HAN_MIL_" .. LIEHOU_LV]
+	if pid then u:SetHasPromotion(pid, false) end
+	print("[Han] fief lost, liehou revoked unit=" .. tostring(r.founder))
+end
+
 -- 按开国单位反查侯位：返回 slot, rec
 function HanHou.SlotOfUnit(uid)
 	if not uid or uid < 0 then return nil end
@@ -630,7 +747,103 @@ function HanHou.Strip(slot)
 	local r = t[slot]
 	if not r then return false, "EMPTY" end
 	if r.state ~= "LOST" then return false, "STATE" end
-	if (Game.GetGameTurn() - (r.lostTurn or 0)) < STRIP_TURNS then return false, "WAIT" end
+	t[slot] = nil
+	SetPD(p, t)
+	return true, "OK"
+end
+
+function HanHou.Locate(slot)
+	local r = HanHou.Slots()[slot]
+	local plot = HanHou.PlotOf(r)
+	if not plot then return false end
+	UI.LookAt(plot, 1)
+	return true
+end
+
+-- 每回合校验：地块属己方 + 改良在 + 未掠夺 → NORMAL（状态可自愈）
+function HanHou.Validate()
+	local p = HanHou.Player()
+	if not p then return end
+	local t = GetPD(p)
+	local changed, turn = false, Game.GetGameTurn()
+	local me = p:GetID()
+	for slot, r in pairs(t) do
+		local plot = HanHou.PlotOf(r)
+		local owner = plot and plot:GetOwner() or -1
+		local ours  = plot and owner == me
+		local hasImpr = plot and plot:GetImprovementType() == HOUGUO_ID
+		if not ours then
+			-- 失地：掉爵（名额自动释放），侯国改良留在原地不动
+			if r.state ~= "LOST" then
+				r.state = "LOST"
+				r.lostTurn = turn
+				changed = true
+				DemoteLiehou(p, r)
+			end
+		elseif hasImpr then
+			-- 自己的地 + 侯国在 → 自动复原（含夺回后恢复）
+			if r.state ~= "NORMAL" then
+				r.state = "NORMAL"
+				r.lostTurn = 0
+				changed = true
+				print("[Han] fief restored slot=" .. tostring(slot))
+			end
+		else
+			-- 自己的地但侯国没了：保持 LOST，名额不释放（须褫夺才清）
+			if r.state ~= "LOST" then
+				r.state = "LOST"
+				r.lostTurn = turn
+				changed = true
+				DemoteLiehou(p, r)
+			end
+		end
+	end
+	if changed then SetPD(p, t) end
+	-- 有效侯位的开国单位保持列侯
+	for _, r in pairs(t) do
+		if (r.state or "NORMAL") == "NORMAL" then EnsureLiehou(p, r) end
+	end
+end
+
+-- 褫夺是否已可执行（供界面判断按钮显隐）
+-- 褫夺 = 立即清掉失地记录（不再等 20 回合）
+function HanHou.CanStrip(slot)
+	local r = HanHou.Slots()[slot]
+	if not r or r.state ~= "LOST" then return false, 0 end
+	return true, 0
+end
+
+-- 按开国单位反查侯位：返回 slot, rec
+function HanHou.SlotOfUnit(uid)
+	if not uid or uid < 0 then return nil end
+	for slot, r in pairs(HanHou.Slots()) do
+		if (r.founder or -1) == uid then return slot, r end
+	end
+	return nil
+end
+
+function HanHou.Repair(slot)
+	local p = HanHou.Player()
+	local t = GetPD(p)
+	local r = t[slot]
+	if not r then return false, "EMPTY" end
+	if r.state ~= "PILLAGED" then return false, "STATE" end
+	local plot = HanHou.PlotOf(r)
+	if not plot or plot:GetOwner() ~= p:GetID() then return false, "PLOT" end
+	if p:GetGold() < REPAIR_COST then return false, "GOLD" end
+	plot:SetImprovementPillaged(false)
+	p:ChangeGold(-REPAIR_COST)
+	r.state = "NORMAL"
+	SetPD(p, t)
+	return true, "OK"
+end
+
+function HanHou.Strip(slot)
+	local p = HanHou.Player()
+	local t = GetPD(p)
+	local r = t[slot]
+	if not r then return false, "EMPTY" end
+	if r.state ~= "LOST" then return false, "STATE" end
 	t[slot] = nil
 	SetPD(p, t)
 	return true, "OK"

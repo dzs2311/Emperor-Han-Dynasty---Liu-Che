@@ -621,7 +621,8 @@ function HouToggle(show)
 end
 
 local function SetMode(mode)
-	if mode ~= "pick" then
+	-- 择地与详情都可能正在看地图，只有回到名册才收回面板、清高亮
+	if mode == "roster" then
 		if ClearPickHighlight then ClearPickHighlight() end
 		if SetPanelsSpread then SetPanelsSpread(false) end
 	end
@@ -631,24 +632,30 @@ end
 
 -- ---------- 名册 ----------
 local function RenderRoster()
-	local slots=HanHou.Slots()
-	local used=0
-	for _ in pairs(slots) do used=used+1 end
-	for i=1,7 do
-		local row=Controls["HouRow"..i]
-		if i<=HanHou.GetMax() then
+	local slots = HanHou.Slots()
+	local used = 0
+	for _ in pairs(slots) do used = used + 1 end
+	local yieldsTxt = HanHou.HouguoYieldsText()
+	-- 颜色
+	local C_OK   = Vector4(0.55, 0.80, 0.42, 1)
+	local C_PL   = Vector4(0.85, 0.40, 0.30, 1)
+	local C_LOST = Vector4(0.62, 0.58, 0.48, 1)
+	for i = 1, 7 do
+		local row = Controls["HouRow"..i]
+		if i <= HanHou.GetMax() then
 			row:SetHide(false)
-			local r=slots[i]
-			local line=Controls["HouRowLine"..i]
+			local r = slots[i]
+			local line = Controls["HouRowLine"..i]
+			local stCtl = Controls["HouRowState"..i]
+			local yCtl  = Controls["HouRowYield"..i]
+			local tagCtl = Controls["HouRowTag"..i]
 			if r then
-				local nm=HanHou.TitleOf(r, i)
-				Controls["HouRowName"..i]:SetText(nm)
-				local jun=r.junKey and Locale.ConvertTextKey(r.junKey) or ""
-				local cty=r.countyKey and Locale.ConvertTextKey(r.countyKey) or ""
+				Controls["HouRowName"..i]:SetText(HanHou.TitleOf(r, i))
+				local jun = HanHou.JunNameOf(r)
+				local cty = HanHou.CountyNameOf(r)
 				Controls["HouRowSub"..i]:SetText(jun.." · "..cty)
 				local ctl = Controls["HouRowIcon"..i]
 				ctl:SetHide(false)
-				-- 标准取法（原版 CivilopediaScreen 等均如此）：所有图集都有 32 档
 				local drawn = false
 				if r.founderType and r.founderType > 0 then
 					local uinfo = GameInfo.Units[r.founderType]
@@ -660,15 +667,35 @@ local function RenderRoster()
 				if not drawn then
 					IconHookup(11, 32, "Han_Merit_atlas", ctl)
 				end
+				-- 产出摘要（被劫掠/失地时置灰）
+				yCtl:SetText(yieldsTxt)
+				local st = r.state or "NORMAL"
+				yCtl:SetAlpha((st == "NORMAL") and 1 or 0.4)
+				-- 状态圆点
+				stCtl:SetHide(false)
+				stCtl:SetColor((st == "PILLAGED") and C_PL
+					or (st == "LOST") and C_LOST or C_OK)
+				tagCtl:SetHide(true)
 				line:SetColor(Vector4(60/255,66/255,60/255,0.78))
 			else
 				Controls["HouRowName"..i]:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_EMPTY"))
 				Controls["HouRowSub"..i]:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_PENDING"))
 				Controls["HouRowIcon"..i]:SetHide(true)
+				stCtl:SetHide(true)
+				yCtl:SetText("")
+				-- 空位标签：专属 / 可册封 / 条件不足
+				local ok, why = HanHou.CanEnfeoff(g_Unit, i)
+				tagCtl:SetHide(false)
+				if i == 1 and not ok then
+					tagCtl:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_JINJUN_TAG"))
+				elseif ok then
+					tagCtl:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_CAN"))
+				else
+					tagCtl:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_CANDENY"))
+				end
 				line:SetColor(Vector4(60/255,66/255,60/255,0.78))
 			end
-			Controls["HouRowTag"..i]:SetHide(not (i==1 and not r))
-			if i==g_HouSlot then
+			if i == g_HouSlot then
 				line:SetColor(Vector4(206/255,172/255,104/255,0.95))
 			end
 		else
@@ -682,14 +709,42 @@ end
 local g_PickList = {}
 local g_PickIM = nil
 local g_PickHex = nil
+local g_PickRing = {}
 
--- 清掉上次留下的地块高亮
+-- 清掉上次留下的地块高亮（含周围一圈）
 function ClearPickHighlight()
 	if not g_PickHex then return end
 	pcall(function()
 		Events.SerialEventHexHighlight(g_PickHex, false)
+		for i = 1, #g_PickRing do
+			Events.SerialEventHexHighlight(g_PickRing[i], false)
+		end
 	end)
 	g_PickHex = nil
+	g_PickRing = {}
+end
+
+-- 高亮目标地块 + 周围 6 格淡标（单格描边太细，看不清）
+local RING_DX = {1, 1, 0, -1, -1, 0}
+local RING_DY = {0, 1, 1, 0, -1, -1}
+function MarkPickPlot(plot)
+	ClearPickHighlight()
+	if not plot then return end
+	pcall(function()
+		g_PickHex = ToHexFromGrid(Vector2(plot:GetX(), plot:GetY()))
+		-- 亮青白：在草地/沙漠/海面上都比金黄显眼
+		Events.SerialEventHexHighlight(g_PickHex, true, Vector4(0.55, 1.0, 1.0, 1.0))
+		g_PickRing = {}
+		local px, py = plot:GetX(), plot:GetY()
+		for i = 1, 6 do
+			local n = Map.GetPlot(px + RING_DX[i], py + RING_DY[i])
+			if n then
+				local hx = ToHexFromGrid(Vector2(n:GetX(), n:GetY()))
+				g_PickRing[#g_PickRing + 1] = hx
+				Events.SerialEventHexHighlight(hx, true, Vector4(0.45, 0.85, 1.0, 0.55))
+			end
+		end
+	end)
 end
 
 local g_GrpIM = nil
@@ -733,24 +788,37 @@ local function RenderPick()
 			inst.RowDist:SetText(
 				Locale.ConvertTextKey("TXT_KEY_HAN_HOU_RING_FMT", it.dist or 0))
 			inst.RowMark:SetText((g_PickSel == idx) and "◉" or "○")
+			-- 选中：整行底色 + 左侧金条
+			local isSel = (g_PickSel == idx)
+			if inst.RowSel then inst.RowSel:SetHide(not isSel) end
+			if inst.RowSelBar then inst.RowSelBar:SetHide(not isSel) end
+			-- 地形着色：草原绿 / 丘陵褐 / 海滨蓝 / 其他灰
+			local tc = { ["草原"] = Vector4(0.66,0.82,0.55,1),
+			             ["平原"] = Vector4(0.72,0.78,0.52,1),
+			             ["丘陵"] = Vector4(0.80,0.68,0.45,1),
+			             ["海滨"] = Vector4(0.55,0.74,0.86,1),
+			             ["山地"] = Vector4(0.66,0.62,0.58,1) }
+			local tv = it.terrain or ""
+			for k, col in pairs(tc) do
+				if tv:find(k, 1, true) then inst.RowTer:SetColor(col) break end
+			end
 			inst.RowBtn:RegisterCallback(Mouse.eLClick, function()
 				g_PickSel = idx
 				if it.plot then
 					-- 面板先向两侧让开，中间空出来才能看到地图
 					SetPanelsSpread(true)
-					pcall(function()
-						ClearPickHighlight()
-						g_PickHex = ToHexFromGrid(Vector2(it.x, it.y))
-						Events.SerialEventHexHighlight(g_PickHex, true,
-							Vector4(0.95, 0.78, 0.30, 0.95))
-						-- 面板已让开，直接对准目标即可
-						UI.LookAt(it.plot, 1)
-					end)
+					MarkPickPlot(it.plot)
+					pcall(function() UI.LookAt(it.plot, 1) end)
 				end
 				RenderHou()
 			end)
 		end
 	end
+
+	-- ScrollPanel 必须在填充后重算尺寸，否则不出现滚动条（原版 ChooseFreeItem 同款三行）
+	Controls.HouPickStack:CalculateSize()
+	Controls.HouPickStack:ReprocessAnchoring()
+	Controls.HouPickScroll:CalculateInternalSize()
 
 	-- 表头
 	Controls.HouPickCol1:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_COL_NAME"))
@@ -783,32 +851,64 @@ local function RenderPick()
 		..CkMark(#g_PickList > 0)..Locale.ConvertTextKey("TXT_KEY_HAN_HOU_COND_RING"))
 end
 
--- ---------- 详情 ----------
+-- ---------- 详情（封域 / 产出 / 沿革） ----------
 local function RenderDetail()
 	local r = HanHou.Slots()[g_HouSlot]
 	if not r then SetMode("roster") return end
 	local plot = HanHou.PlotOf(r)
-	IconHookup(11, 60, "Han_Merit_atlas", Controls.HouDetIcon)
+
+	IconHookup(11, 56, "Han_Merit_atlas", Controls.HouDetIcon)
 	Controls.HouDetName:SetText(HanHou.TitleOf(r, g_HouSlot))
-	Controls.HouDetSince:SetText(HanHou.JunNameOf(r))
-	local fief = HanHou.CountyNameOf(r)
-	if plot then
-		local terr = GameInfo.Terrains[plot:GetTerrainType()]
-		if terr then
-			fief = fief .. " · " .. Locale.ConvertTextKey(terr.Description)
-		end
+	Controls.HouDetSince:SetText(HanHou.JunNameOf(r).." · "..HanHou.CountyNameOf(r))
+
+	-- 封域
+	Controls.HouDetFief:SetText(HanHou.JunNameOf(r).." · "..HanHou.CountyNameOf(r))
+	local pos = ""
+	if r.plotX and r.plotX >= 0 then
+		pos = string.format("(%d, %d)", r.plotX, r.plotY)
 	end
-	Controls.HouDetFief:SetText(fief)
-	Controls.HouDetYield:SetText("+2 [ICON_GOLD] · +1 [ICON_CULTURE]")
-	Controls.HouDetFirst:SetText("—")
+	if plot then
+		local d = Map.PlotDistance(r.plotX, r.plotY,
+			r.plotX, r.plotY)  -- 占位，实际距离下面按治所算
+	end
+	Controls.HouDetPos:SetText(pos)
+	local terr = ""
+	if plot then
+		local ok, t = pcall(function()
+			local ti = GameInfo.Terrains[plot:GetTerrainType()]
+			return (ti and ti.Description)
+				and Locale.ConvertTextKey(ti.Description) or ""
+		end)
+		if ok then terr = t or "" end
+	end
+	Controls.HouDetTer:SetText(terr)
+
+	-- 产出
+	Controls.HouDetTile:SetText(HanHou.PlotYieldText(plot))
+	Controls.HouDetBase:SetText(HanHou.HouguoYieldsText())
+	local bonus = HanHou.HouguoBonusText(plot)
+	Controls.HouDetBonus:SetText(bonus ~= "" and bonus
+		or Locale.ConvertTextKey("TXT_KEY_HAN_HOU_NONE"))
+
+	-- 沿革
+	local founder = HanHou.FounderNameOf(r)
+	Controls.HouDetFirst:SetText((founder ~= "" and founder or "—"))
+	Controls.HouDetLord:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_LORD_FIRST"))
 	local st = r.state or "NORMAL"
 	local stKey = (st == "PILLAGED") and "TXT_KEY_HAN_HOU_ST_PILLAGED"
 		or (st == "LOST") and "TXT_KEY_HAN_HOU_ST_LOST"
 		or "TXT_KEY_HAN_HOU_ST_NORMAL"
-	Controls.HouDetState:SetText(Locale.ConvertTextKey(stKey))
+	local stTxt = Locale.ConvertTextKey(stKey)
+	if st == "LOST" and (r.lostTurn or 0) > 0 then
+		local left = HanHou.StripTurns() - (Game.GetGameTurn() - r.lostTurn)
+		if left > 0 then
+			stTxt = stTxt .. string.format("（%d 回合后可褫夺）", left)
+		end
+	end
+	Controls.HouDetState:SetText(stTxt)
 	Controls.HouDetRepair:SetHide(st ~= "PILLAGED")
-	local canStrip = (st == "LOST")
-		and ((Game.GetGameTurn() - (r.lostTurn or 0)) >= HanHou.StripTurns())
+	-- 褫夺：只有「失地且已满 20 回合」才显示，避免点了没反应
+	local canStrip = HanHou.CanStrip(g_HouSlot)
 	Controls.HouDetStrip:SetHide(not canStrip)
 end
 
@@ -854,7 +954,13 @@ Controls.HouPickConfirm:RegisterCallback(Mouse.eLClick,function()
 	end
 end)
 Controls.HouDetLocate:RegisterCallback(Mouse.eLClick,function()
-	if not HanHou.Locate(g_HouSlot) then print("[Han] locate failed") end
+	local r = HanHou.Slots()[g_HouSlot]
+	local plot = HanHou.PlotOf(r)
+	if not plot then print("[Han] locate failed") return end
+	-- 和择地一样：面板让开 + 高亮 + 对准，否则目标会被面板压住
+	SetPanelsSpread(true)
+	MarkPickPlot(plot)
+	pcall(function() UI.LookAt(plot, 1) end)
 end)
 Controls.HouDetRepair:RegisterCallback(Mouse.eLClick,function()
 	local ok, why = HanHou.Repair(g_HouSlot)
