@@ -3,8 +3,8 @@
 --==========================================================================================================================	
 INSERT INTO Improvements
 		(Type,							SpecificCivRequired,	CivilizationType,			NoTwoAdjacent,	NearbyFriendHeal,	InAdjacentFriendly,	AdditionalUnits,	NearbyEnemyDamage,	DefenseModifier,	PillageGold,	Description,							Help,										Civilopedia,								ArtDefineTag,						PortraitIndex,	IconAtlas)
-VALUES	('IMPROVEMENT_SP_HAN_POST',	    1,						'CIVILIZATION_SP_HAN',	    1,				5,					0,					0,					0,					25,					200,			'TXT_KEY_IMPROVEMENT_SP_HAN_POST',	    'TXT_KEY_IMPROVEMENT_SP_HAN_POST_HELP',	    'TXT_KEY_IMPROVEMENT_SP_HAN_POST_HELP',	    'ART_DEF_IMPROVEMENT_SP_HAN_POST', 	11,				'SP_HAN_ATLAS'),
-		('IMPROVEMENT_SP_HAN_FORT',	    0,						null,						1,				0,					1,					1,					10,					50,					50,				'TXT_KEY_IMPROVEMENT_SP_HAN_FORT',	    'TXT_KEY_IMPROVEMENT_SP_HAN_FORT_HELP',	    'TXT_KEY_IMPROVEMENT_SP_HAN_FORT_HELP',	    'ART_DEF_IMPROVEMENT_SP_HAN_FORT', 	14,				'SP_HAN_ATLAS');
+VALUES	('IMPROVEMENT_SP_HAN_POST',	    1,						'CIVILIZATION_SP_HAN',	    1,				5,					0,					0,					0,					25,					200,			'TXT_KEY_IMPROVEMENT_SP_HAN_POST',	    'TXT_KEY_IMPROVEMENT_SP_HAN_POST_HELP',	    'TXT_KEY_IMPROVEMENT_SP_HAN_POST_HELP',	    'ART_DEF_IMPROVEMENT_SP_HAN_POST', 	18,				'SP_HAN_ATLAS'),
+		('IMPROVEMENT_SP_HAN_FORT',	    0,						null,						1,				0,					1,					1,					10,					50,					50,				'TXT_KEY_IMPROVEMENT_SP_HAN_FORT',	    'TXT_KEY_IMPROVEMENT_SP_HAN_FORT_HELP',	    'TXT_KEY_IMPROVEMENT_SP_HAN_FORT_HELP',	    'ART_DEF_IMPROVEMENT_SP_HAN_FORT', 	19,				'SP_HAN_ATLAS');
 --==========================================================================================================================	
 -- Improvement_ValidTerrains
 --==========================================================================================================================	
@@ -112,7 +112,8 @@ VALUES	('IMPROVEMENT_SP_HAN_POST',		'FLAVOR_TILE_IMPROVEMENT',	40),
 INSERT INTO Builds
 		(Type,					PrereqTech,					ImprovementType, 			Time, Recommendation,					Description,					Help,									OrderPriority,	IconIndex,	IconAtlas,			EntityEvent)
 VALUES	('BUILD_SP_HAN_POST',	'TECH_ANIMAL_HUSBANDRY',	'IMPROVEMENT_SP_HAN_POST',	500,  'TXT_KEY_BUILD_SP_HAN_POST_REC', 	'TXT_KEY_BUILD_SP_HAN_POST',	'TXT_KEY_IMPROVEMENT_SP_HAN_POST_HELP',	96,				0,			'SP_HAN_UI_ATLAS',	'ENTITY_EVENT_BUILD'),
-        ('BUILD_SP_HAN_FORT',	'TECH_CONSTRUCTION',		'IMPROVEMENT_SP_HAN_FORT',	400,  'TXT_KEY_BUILD_SP_HAN_FORT_REC', 	'TXT_KEY_BUILD_SP_HAN_FORT',	'TXT_KEY_IMPROVEMENT_SP_HAN_FORT_HELP',	96,				1,			'SP_HAN_UI_ATLAS',	'ENTITY_EVENT_BUILD');
+        ('BUILD_SP_HAN_FORT',	'TECH_CONSTRUCTION',		'IMPROVEMENT_SP_HAN_FORT',	400,  'TXT_KEY_BUILD_SP_HAN_FORT_REC', 	'TXT_KEY_BUILD_SP_HAN_FORT',	'TXT_KEY_IMPROVEMENT_SP_HAN_FORT_HELP',	96,				1,			'SP_HAN_UI_ATLAS',	'ENTITY_EVENT_BUILD'),
+		('BUILD_HAN_HOUGUO',		null,						'IMPROVEMENT_HAN_HOUGUO',	500,	'TXT_KEY_BUILD_HAN_HOUGUO_REC',	'TXT_KEY_BUILD_HAN_HOUGUO',	'TXT_KEY_IMPROVEMENT_HAN_HOUGUO_HELP',	96,				2,			'SP_HAN_UI_ATLAS',	'ENTITY_EVENT_BUILD');
 --==========================================================================================================================	
 -- BuildFeatures
 -- --==========================================================================================================================	
@@ -129,7 +130,8 @@ VALUES	('UNIT_WORKER',					'BUILD_SP_HAN_POST'),
 		('UNIT_HAN_CROSSBOWMAN',		'BUILD_SP_HAN_FORT'),
 		('UNIT_XILIUYING',				'BUILD_SP_HAN_FORT'),
 		('UNIT_HUOQUBING_RIDER',		'BUILD_SP_HAN_FORT'),
-		('UNIT_HAN_VASSAL_MOUNTEDXBOW',	'BUILD_SP_HAN_FORT');
+		('UNIT_HAN_VASSAL_MOUNTEDXBOW',	'BUILD_SP_HAN_FORT'),
+		('UNIT_WORKER',					'BUILD_HAN_HOUGUO');
 
 --==========================================================================================================================	
 -- 侯国（列侯封邑）· IMPROVEMENT_HAN_HOUGUO
@@ -138,7 +140,7 @@ VALUES	('UNIT_WORKER',					'BUILD_SP_HAN_POST'),
 --==========================================================================================================================	
 INSERT INTO Improvements
 		(Type,						Description,							Help,										Civilopedia,								ArtDefineTag,						CreatedByGreatPerson,	BuildableOnResources,	PillageGold,	PortraitIndex,	IconAtlas)
-VALUES	('IMPROVEMENT_HAN_HOUGUO',	'TXT_KEY_IMPROVEMENT_HAN_HOUGUO',		'TXT_KEY_IMPROVEMENT_HAN_HOUGUO_HELP',		'TXT_KEY_IMPROVEMENT_HAN_HOUGUO_PEDIA',		'ART_DEF_IMPROVEMENT_HAN_HOUGUO',	1,						1,						20,				33,				'TERRAIN_ATLAS');
+VALUES	('IMPROVEMENT_HAN_HOUGUO',	'TXT_KEY_IMPROVEMENT_HAN_HOUGUO',		'TXT_KEY_IMPROVEMENT_HAN_HOUGUO_HELP',		'TXT_KEY_IMPROVEMENT_HAN_HOUGUO_PEDIA',		'ART_DEF_IMPROVEMENT_HAN_HOUGUO',	1,						1,						20,				15,				'SP_HAN_ATLAS');
 
 INSERT INTO Improvement_ValidTerrains
 		(ImprovementType,			TerrainType)

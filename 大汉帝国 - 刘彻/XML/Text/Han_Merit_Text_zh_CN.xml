@@ -471,5 +471,11 @@
 		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO_PEDIA">
 			<Text>汉制列侯以县为封邑，食其租税。侯国之中，国家不遣官吏，侯自置家臣。</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BUILD_HAN_HOUGUO">
+			<Text>册封侯国</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILD_HAN_HOUGUO_REC">
+			<Text>册封列侯，建立侯国</Text>
+		</Row>
 </Language_zh_CN>
 </GameData>

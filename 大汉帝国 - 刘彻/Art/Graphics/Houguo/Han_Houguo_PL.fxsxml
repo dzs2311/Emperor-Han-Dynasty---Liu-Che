@@ -1,0 +1,12 @@
+<Asset>
+  <Mesh file="Han_Houguo_PL.gr2" source="Max" />
+  <Texture file="Han_Houguo_PL_DIFF.dds" source="Max" />
+  <Texture file="Han_Houguo_SREF.dds" source="Max" />
+  <Texture file="Generic_Grey_8.dds" source="Max" />
+  <Texture file="FX_Blk_Blk4x4.dds" source="Max" />
+  <DecisionTree file="StaticLandmarkDecisionTree.ddtxml" source="Tool" />
+  <BoneUsage>
+    <Bone name="FX_PillagedSmoke" />
+  </BoneUsage>
+  <TimedTrigger file="FX_Triggers_PL_Fort_MID.ftsxml" source="Tool" model="Building" state="0,1,2,3" />
+</Asset>

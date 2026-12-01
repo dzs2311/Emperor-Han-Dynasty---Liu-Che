@@ -284,7 +284,7 @@ INSERT INTO ArtDefine_Landmarks
 			(ImprovementType,					Era,	State,					Scale,	LayoutHandler,	ResourceType,			Model,					TerrainContour)
 VALUES		('ART_DEF_IMPROVEMENT_HAN_HOUGUO',	'Any',	'UnderConstruction',	1,		'SNAPSHOT',		'ART_DEF_RESOURCE_ALL',	'Han_Houguo.fxsxml',	1),
 			('ART_DEF_IMPROVEMENT_HAN_HOUGUO',	'Any',	'Constructed',			1,		'SNAPSHOT',		'ART_DEF_RESOURCE_ALL',	'Han_Houguo.fxsxml',	1),
-			('ART_DEF_IMPROVEMENT_HAN_HOUGUO',	'Any',	'Pillaged',				1,		'SNAPSHOT',		'ART_DEF_RESOURCE_ALL',	'Han_Houguo.fxsxml',	1);
+			('ART_DEF_IMPROVEMENT_HAN_HOUGUO',	'Any',	'Pillaged',				1,		'SNAPSHOT',		'ART_DEF_RESOURCE_ALL',	'Han_Houguo_PL.fxsxml',	1);
 
 INSERT INTO ArtDefine_StrategicView
 			(StrategicViewType,					TileType,		Asset)

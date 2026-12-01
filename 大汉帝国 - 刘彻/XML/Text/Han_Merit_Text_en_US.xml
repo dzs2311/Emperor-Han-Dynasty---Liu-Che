@@ -471,5 +471,11 @@
 		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO_PEDIA">
 			<Text>Under the Han system a marquis was enfeoffed with a county and drew its revenues.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BUILD_HAN_HOUGUO">
+			<Text>Enfeoff Marquisate</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILD_HAN_HOUGUO_REC">
+			<Text>Enfeoff a marquis</Text>
+		</Row>
 </Language_en_US>
 </GameData>
