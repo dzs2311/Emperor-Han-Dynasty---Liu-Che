@@ -46,7 +46,10 @@ local function FounderUnit(rec)
 	return u
 end
 
--- 单位类型名（剥掉颜色/图标标记）
+-- 单位类型名
+-- 保留 [COLOR...] 标记：单位描述自带颜色（如 [COLOR_CYAN]），
+-- 剥掉会变成默认米白色，与游戏内其他单位名不一致。
+-- 只去掉 [ICON_...]（在窄浮层里会挤乱排版）。
 local function UnitName(founderType)
 	if not founderType or founderType <= 0 then return "" end
 	local ok, nm = pcall(function()
@@ -57,7 +60,6 @@ local function UnitName(founderType)
 		return ""
 	end)
 	if not ok or not nm then return "" end
-	nm = nm:gsub("%[COLOR[^%]]*%]", ""):gsub("%[ENDCOLOR%]", "")
 	return (nm:gsub("%[ICON_[%w_]+%]", ""))
 end
 
@@ -74,6 +76,8 @@ local function StateText(rec, unit)
 	end
 	return Locale.ConvertTextKey("TXT_KEY_HAN_HOU_FLAG_ALIVE")
 end
+
+
 
 --============================================================================================================
 -- 高亮：本格亮金 + 6 邻格淡金
@@ -113,6 +117,55 @@ local function MarkHighlight(plot)
 	end)
 end
 
+
+--============================================================================================================
+-- 悬停浮层内容
+--============================================================================================================
+local function FillTip(mark, rec, slot, unit)
+	if not mark or not mark.TipPanel then return end
+
+	-- 受封单位头像（找不到单位就画空白盘并压暗）
+	local icon = mark.TipUnitIcon
+	if icon then
+		local drawn = false
+		if rec and (rec.founderType or -1) > 0 then
+			local uinfo = GameInfo.Units[rec.founderType]
+			if uinfo and uinfo.IconAtlas and uinfo.PortraitIndex then
+				local ok, r = pcall(function()
+					return IconHookup(uinfo.PortraitIndex, 64, uinfo.IconAtlas, icon)
+				end)
+				drawn = ok and r and true or false
+			end
+		end
+		if not drawn then
+			IconHookup(0, 64, "HAN_MERIT_NONE", icon)
+		end
+		icon:SetAlpha(unit and 1.0 or 0.45)
+	end
+
+	-- 封号
+	if mark.TipTitle then
+		mark.TipTitle:SetText(HanHou.TitleOf(rec, slot))
+	end
+
+	-- 受封单位名
+	if mark.TipUnit then
+		local uname = UnitName(rec.founderType)
+		mark.TipUnit:SetText((uname ~= "" and uname)
+			or Locale.ConvertTextKey("TXT_KEY_HAN_HOU_NONE"))
+	end
+
+	-- 爵位 · 状态
+	if mark.TipRank then
+		local d = nil
+		if unit then
+			local ok, dd = pcall(function() return HanMeritData.Get(unit) end)
+			if ok then d = dd end
+		end
+		local mil = (d and d.MIL) or 0
+		mark.TipRank:SetText(HanMeritData.MilName(mil) .. " · " .. StateText(rec, unit))
+	end
+end
 
 --============================================================================================================
 -- 创建 / 刷新标记
@@ -161,29 +214,20 @@ function RefreshHouFlags()
 				-- 旗面图标（列侯印，索引 11 = PROMOTION_HAN_MIL_12）
 				-- 必须画在 Image 上：Button 的状态机会覆盖 IconHookup 设的贴图
 				if m.FlagIcon then
-					IconHookup(11, 45, "Han_Merit_atlas", m.FlagIcon)
+					IconHookup(11, 64, "Han_Merit_atlas", m.FlagIcon)
 				end
 
-				-- tooltip：用引擎标准 tooltip（SetToolTipString）
-				--   自定义面板会盖住旗帜本身，且样式与原生不一致
-				if m.FlagBtn and m.FlagBtn.SetToolTipString then
-					local lines = {}
-					lines[#lines + 1] = HanHou.TitleOf(rec, slot)
-					local uname = UnitName(rec.founderType)
-					if uname ~= "" then
-						lines[#lines + 1] = uname
-					end
-					lines[#lines + 1] = StateText(rec, unit)
-					lines[#lines + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_HOU_FLAG_HINT")
-					m.FlagBtn:SetToolTipString(table.concat(lines, "[NEWLINE]"))
-				end
+				-- 填悬停浮层
+				FillTip(m, rec, slot, unit)
 
 				-- 悬停：显示浮层 + 高亮
 				if m.FlagBtn then
 					m.FlagBtn:RegisterCallback(Mouse.eMouseEnter, function()
+						if m.TipPanel then m.TipPanel:SetHide(false) end
 						MarkHighlight(plot)
 					end)
 					m.FlagBtn:RegisterCallback(Mouse.eMouseExit, function()
+						if m.TipPanel then m.TipPanel:SetHide(true) end
 						ClearHighlight()
 					end)
 					-- 点击：跳转并选中受封单位

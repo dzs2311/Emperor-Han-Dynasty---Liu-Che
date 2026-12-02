@@ -2,29 +2,53 @@
 <Context>
 	<!-- ==========================================================================
 	     侯国领地标记
-	     - 地块上方显示「方形朱印」旗帜（与单位圆形旗帜区分）
-	     - 县名用 Grid9FrameTurns 黑底条（与「XX正在执行回合」同款）
-	     - 悬停：高亮本格 + 6 邻格；tooltip 由 Lua 的 SetToolTipString 提供
-	     - 点击：跳转并选中受封单位
-	     - 定位：WorldAnchor + 世界坐标，自带镜头跟随与缩放
+
+	     布局（全部放在 MarkRoot 内，用 L,T + 绝对坐标，不依赖 Anchor 语义）：
+	        MarkRoot 260×360，中心对准地块锚点
+	          ┌──────────────────────┐ y=12
+	          │  浮层 246×124         │
+	          ├──────────────────────┤ y=148（旗帜顶）
+	          │      旗帜 64×64       │
+	          ├──────────────────────┤ y=212
+	          │    县名 140×28        │
+	          └──────────────────────┘
+
+	     - 旗帜：Image 显示图标（IconHookup 对 Button 不生效）
+	     - 县名：Grid9FrameTurns 黑底条
+	     - 浮层：悬停显示，含受封单位头像 + 封号 + 单位名 + 爵位状态
 	     ========================================================================== -->
 
 	<Box ID="HouFlagMarks"/>
 
 	<Instance Name="HouFlagMark">
 		<WorldAnchor ID="Anchor">
-			<Container ID="MarkRoot" Anchor="C,C" Offset="0,0" Size="140,100">
+			<Container ID="MarkRoot" Anchor="C,C" Offset="0,0" Size="260,360">
 
-				<!-- 旗帜：Image 显示图标，Button 透明覆盖接收点击
-				     注意：IconHookup 对 Button 不生效（按钮状态机会覆盖贴图） -->
-				<Image ID="FlagIcon" Anchor="C,C" Offset="0,-8" Size="45,45"/>
-				<Button ID="FlagBtn" Anchor="C,C" Offset="0,-8" Size="45,45"
+				<!-- 悬停浮层（旗帜上方） -->
+				<Grid ID="TipPanel" Anchor="L,T" Offset="7,12" Size="246,124" Padding="12,10"
+				      Style="Grid9FrameTurns" Hidden="True" ConsumeMouse="0">
+					<Image ID="TipUnitIcon" Anchor="L,T" Offset="10,10" Size="64,64"/>
+					<Label ID="TipTitle" Anchor="L,T" Offset="82,12" Size="152,20"
+					       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
+					<Label ID="TipUnit"  Anchor="L,T" Offset="82,34" Size="152,16"
+					       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black"/>
+					<Label ID="TipRank"  Anchor="L,T" Offset="82,54" Size="152,16"
+					       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
+					<Box ID="TipSep" Anchor="L,T" Offset="10,84" Size="226,1" Color="120,100,72,150"/>
+					<Label ID="TipHint" Anchor="L,B" Offset="10,8" Size="226,14"
+					       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"
+					       String="TXT_KEY_HAN_HOU_FLAG_HINT"/>
+				</Grid>
+
+				<!-- 旗帜 -->
+				<Image ID="FlagIcon" Anchor="L,T" Offset="98,148" Size="64,64"/>
+				<Button ID="FlagBtn" Anchor="L,T" Offset="98,148" Size="64,64"
 				        Texture="Han_Blank.dds" ConsumeMouse="1"/>
 
-				<!-- 县名：黑底条（同「正在执行回合」样式） -->
-				<Grid ID="CountyGrid" Anchor="C,T" Offset="0,22" Size="120,24" Padding="10,4"
+				<!-- 县名（旗帜正下方） -->
+				<Grid ID="CountyGrid" Anchor="L,T" Offset="60,216" Size="140,28" Padding="10,4"
 				      Style="Grid9FrameTurns">
-					<Label ID="CountyLabel" Anchor="C,C" Offset="0,0" Size="100,16"
+					<Label ID="CountyLabel" Anchor="C,C" Offset="0,0" Size="120,16"
 					       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
 				</Grid>
 			</Container>
