@@ -2,28 +2,19 @@
 include("IconSupport")
 include("InstanceManager")
 include("HanHou")
+include("HanMeritData")
 include("HanCivGate")
 print("[Han] MeritCard loading")
 
-local ATLAS="Han_Merit_atlas"   -- 显示用主图集；fill 版只作进度填充
-local MIL_CUM={2,5,9,15,23,34,48,66,88,116,150}
-local WU_PRICE={100,150,200,300,450,650,900,1200,1000,1500,2000}
+local ATLAS=HanMeritData.ATLAS   -- 显示用主图集；fill 版只作进度填充
+local MIL_CUM=HanMeritData.MIL_CUM
+local WU_PRICE=HanMeritData.WU_PRICE
 local SMALL=OptionsManager.GetSmallUIAssets() and not UI.IsTouchScreenEnabled()
 local g_Unit=nil; local g_UnitID=-1; local g_Open=false
 
-local function GetD(u)
-	local d={MIL=0,PTS=0,WU=0,CONV=0}
-	for k,v in (u:GetScriptData() or ""):gmatch("([%w_]+)=(%-?%d+)") do if d[k]~=nil then d[k]=tonumber(v) or 0 end end
-	return d
-end
-local function MilName(lv)
-	if lv<=0 then return Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NO_RANK") end
-	return Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_"..lv)
-end
-local function WuName(lv)
-	if lv<=0 then return Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_UNBOUGHT") end
-	return Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_"..lv)
-end
+local GetD=HanMeritData.Get
+local MilName=HanMeritData.MilName
+local WuName=HanMeritData.WuName
 local function GetWei()
 	print("[Card] header ok")
 	local p=Players[Game.GetActivePlayer()]; if not p then return 0 end
@@ -31,95 +22,15 @@ local function GetWei()
 	for k,v in (p:GetScriptData() or ""):gmatch("([%w_]+)=(%-?%d+)") do if k=="HAN_WEI_USED" then n=tonumber(v) or 0 end end
 	return n
 end
-local function IsEliteType(ut)
-	local info=GameInfo.Units[ut]
-	if info and info.ProjectPrereq and info.ProjectPrereq~="" then return true end
-	if info and info.Type and info.Type:find("ELITE",1,true) then return true end
-	return false
-end
-local function MilEffects(lv)
-	local mv,atk,def,hp,sp,heal,sight,dr=0,0,0,0,0,0,0,0
-	local full,half,ter,forest,mount=false,false,false,false,false
-	for i=1,math.min(lv,11) do
-		local t=Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_"..i.."_HELP")
-		local n
-		n=t:match("移动 %+(%d+)"); if n then mv=mv+tonumber(n) end
-		n=t:match("攻击 %+(%d+)%%"); if n then atk=atk+tonumber(n) end
-		n=t:match("防御 %+(%d+)%%"); if n then def=def+tonumber(n) end
-		n=t:match("生命上限 %+(%d+)"); if n then hp=hp+tonumber(n) end
-		n=t:match("生命 %+(%d+)"); if n then hp=hp+tonumber(n) end
-		n=t:match("溅射 (%d+)"); if n then sp=sp+tonumber(n) end
-		n=t:match("击杀回血 (%d+)"); if n then heal=heal+tonumber(n) end
-		n=t:match("视野 %+(%d+)"); if n then sight=sight+tonumber(n) end
-		n=t:match("免伤 (%d+)%%"); if n then dr=dr+tonumber(n) end
-		if t:find("无视地形",1,true) then ter=true end
-		if t:find("无视森林",1,true) then forest=true end
-		if t:find("穿越山地",1,true) then mount=true end
-		if t:find("满血",1,true) then full=true end
-		if t:find("半血",1,true) then half=true end
-	end
-	local o={}
-	o[1]=mv>0 and ("移动+"..mv) or nil
-	o[2]=atk>0 and ("攻击+"..atk.."%") or nil
-	o[3]=def>0 and ("防御+"..def.."%") or nil
-	o[4]=hp>0 and ("生命+"..hp) or nil
-	o[5]=sp>0 and ("溅射"..sp) or nil
-	o[6]=heal>0 and ("回血"..heal) or nil
-	o[7]=sight>0 and ("视野+"..sight) or nil
-	o[8]=full and "满血+15%" or nil
-	o[9]=half and "半血+20%" or nil
-	o[10]=ter and "无视地形" or nil
-	o[11]=forest and "无视森林" or nil
-	o[12]=mount and "可穿山" or nil
-	return o
-end
-local SLOT_PROMOS={
-	"PROMOTION_MOBILITY","PROMOTION_SHOCK_1","PROMOTION_DRILL_1","PROMOTION_MARCH",
-	"PROMOTION_BARRAGE_1","PROMOTION_MEDIC","PROMOTION_SENTRY","PROMOTION_MARCH",
-	"PROMOTION_MARCH","PROMOTION_COVER_1","PROMOTION_WOODSMAN","PROMOTION_ALTITUDE_TRAINING"
-}
-local WU_PROMOS={
-	move="PROMOTION_MOBILITY",attack="PROMOTION_SHOCK_1",defense="PROMOTION_DRILL_1",
-	hp="PROMOTION_MARCH",heal="PROMOTION_MEDIC",sight="PROMOTION_SENTRY",
-	dr="PROMOTION_COVER_1",immune="PROMOTION_COVER_1",hold="PROMOTION_DRILL_1",other="PROMOTION_MOBILITY"
-}
+local IsEliteType=HanMeritData.IsEliteType
+local MilEffects=HanMeritData.MilEffects
+local SLOT_PROMOS=HanMeritData.SLOT_PROMOS
+local WU_PROMOS=HanMeritData.WU_PROMOS
 local function SetIcon(ctl,pid)
 	local info=GameInfo.UnitPromotions[pid]
 	if info then IconHookup(info.PortraitIndex,32,info.IconAtlas,ctl) end
 end
-local function WUItems(lv)
-	local v={gold=0,move=0,attack=0,defense=0,hold=0,hp=0,heal=0,sight=0,dr=0,immune=0}
-	for i=1,math.min(lv,11) do
-		local t=Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_"..i.."_HELP")
-		for seg in t:gmatch("[^；]+") do
-			local n
-			n=seg:match("维护费 [−%-](%d+)"); if n then v.gold=v.gold+tonumber(n) end
-			n=seg:match("移动 %+(%d+)"); if n then v.move=v.move+tonumber(n) end
-			n=seg:match("攻击 %+(%d+)%%"); if n then v.attack=v.attack+tonumber(n) end
-			n=seg:match("防御 %+(%d+)%%"); if n then v.defense=v.defense+tonumber(n) end
-			n=seg:match("驻守再 %+(%d+)%%"); if n then v.hold=v.hold+tonumber(n) end
-			n=seg:match("生命上限 %+(%d+)"); if n then v.hp=v.hp+tonumber(n) end
-			n=seg:match("生命 %+(%d+)"); if n then v.hp=v.hp+tonumber(n) end
-			n=seg:match("击杀回血 (%d+)"); if n then v.heal=v.heal+tonumber(n) end
-			n=seg:match("视野 %+(%d+)"); if n then v.sight=v.sight+tonumber(n) end
-			n=seg:match("无视伤害 (%d+)%%"); if n then v.dr=v.dr+tonumber(n) end
-			n=seg:match("免伤 (%d+)%%"); if n then v.dr=v.dr+tonumber(n) end
-			n=seg:match("免疫 (%d+)%%"); if n then v.immune=v.immune+tonumber(n) end
-		end
-	end
-	local items={}
-	if v.gold>0 then items[#items+1]={kind="gold",text="维护费 −"..v.gold} end
-	if v.move>0 then items[#items+1]={kind="move",text="移动 +"..v.move} end
-	if v.attack>0 then items[#items+1]={kind="attack",text="攻击 +"..v.attack.."%"} end
-	if v.defense>0 then items[#items+1]={kind="defense",text="防御 +"..v.defense.."%"} end
-	if v.hold>0 then items[#items+1]={kind="hold",text="驻守 +"..v.hold.."%"} end
-	if v.hp>0 then items[#items+1]={kind="hp",text="生命 +"..v.hp} end
-	if v.heal>0 then items[#items+1]={kind="heal",text="回血 "..v.heal} end
-	if v.sight>0 then items[#items+1]={kind="sight",text="视野 +"..v.sight} end
-	if v.dr>0 then items[#items+1]={kind="dr",text="免伤 "..v.dr.."%"} end
-	if v.immune>0 then items[#items+1]={kind="immune",text="免疫 "..v.immune.."%"} end
-	return items
-end
+local WUItems=HanMeritData.WUItems
 
 -- 12 格横向晋升带的槽位 X（与 XML 的 SlotTint/SlotDark/PromoIcon 一致）
 -- 复刻 UnitPanel：单个 Stack + InstanceManager，12 格贴排
@@ -650,9 +561,22 @@ local function RenderRoster()
 			local yCtl  = Controls["HouRowYield"..i]
 			local tagCtl = Controls["HouRowTag"..i]
 			if r then
+				row:SetAlpha(1)
 				Controls["HouRowName"..i]:SetText(HanHou.TitleOf(r, i))
 				local jun = HanHou.JunNameOf(r)
 				local cty = HanHou.CountyNameOf(r)
+				-- 副行补地形，利用行内空白
+				local plot0 = HanHou.PlotOf(r)
+				local terr0 = ""
+				if plot0 then
+					local ok0, t0 = pcall(function()
+						local ti = GameInfo.Terrains[plot0:GetTerrainType()]
+						return (ti and ti.Description)
+							and Locale.ConvertTextKey(ti.Description) or ""
+					end)
+					if ok0 then terr0 = t0 or "" end
+				end
+				-- 副行只放「郡国 · 县名」：行宽收窄到 440，加地形会截断
 				Controls["HouRowSub"..i]:SetText(jun.." · "..cty)
 				local ctl = Controls["HouRowIcon"..i]
 				ctl:SetHide(false)
@@ -660,12 +584,12 @@ local function RenderRoster()
 				if r.founderType and r.founderType > 0 then
 					local uinfo = GameInfo.Units[r.founderType]
 					if uinfo and uinfo.IconAtlas and uinfo.PortraitIndex then
-						drawn = IconHookup(uinfo.PortraitIndex, 32,
+						drawn = IconHookup(uinfo.PortraitIndex, 45,
 							uinfo.IconAtlas, ctl) and true or false
 					end
 				end
 				if not drawn then
-					IconHookup(11, 32, "Han_Merit_atlas", ctl)
+					IconHookup(11, 45, "Han_Merit_atlas", ctl)
 				end
 				-- 产出摘要（被劫掠/失地时置灰）
 				yCtl:SetText(yieldsTxt)
@@ -674,24 +598,44 @@ local function RenderRoster()
 				-- 状态圆点
 				stCtl:SetHide(false)
 				stCtl:SetColor((st == "PILLAGED") and C_PL
-					or (st == "LOST") and C_LOST or C_OK)
+					or (st == "LOST") and C_LOST or C_OK, 0)
 				tagCtl:SetHide(true)
 				line:SetColor(Vector4(60/255,66/255,60/255,0.78))
 			else
-				Controls["HouRowName"..i]:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_EMPTY"))
-				Controls["HouRowSub"..i]:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_PENDING"))
+				-- 禁军专属位：不叫「空位」，直接显示可选的封号
+				if i == 1 then
+					Controls["HouRowName"..i]:SetText(
+						Locale.ConvertTextKey("TXT_KEY_HAN_HOU_JINJUN_SLOT"))
+					Controls["HouRowSub"..i]:SetText(
+						Locale.ConvertTextKey("TXT_KEY_HAN_HOU_JINJUN_SLOT_SUB"))
+				else
+					Controls["HouRowName"..i]:SetText(
+						Locale.ConvertTextKey("TXT_KEY_HAN_HOU_EMPTY"))
+					Controls["HouRowSub"..i]:SetText(
+						Locale.ConvertTextKey("TXT_KEY_HAN_HOU_PENDING"))
+				end
 				Controls["HouRowIcon"..i]:SetHide(true)
 				stCtl:SetHide(true)
 				yCtl:SetText("")
-				-- 空位标签：专属 / 可册封 / 条件不足
+				-- 空位标签：专属 / 可册封 / 条件不足；不可封时整行变淡
 				local ok, why = HanHou.CanEnfeoff(g_Unit, i)
 				tagCtl:SetHide(false)
-				if i == 1 and not ok then
-					tagCtl:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_JINJUN_TAG"))
-				elseif ok then
+				if ok then
 					tagCtl:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_CAN"))
+					tagCtl:SetColor(Vector4(0.78, 0.68, 0.40, 1), 0)
+					row:SetAlpha(1)
 				else
-					tagCtl:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_CANDENY"))
+					if why == "NOTJINJUN" then
+						tagCtl:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_JINJUN_TAG"))
+					elseif why == "JINJUNONLY" then
+						tagCtl:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_JINJUN_ONLY_TAG"))
+					elseif why == "LOWRANK" then
+						tagCtl:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_LOWRANK_TAG"))
+					else
+						tagCtl:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_CANDENY"))
+					end
+					tagCtl:SetColor(Vector4(0.48, 0.46, 0.40, 1), 0)
+					row:SetAlpha(0.45)     -- 变淡，表示点不进去
 				end
 				line:SetColor(Vector4(60/255,66/255,60/255,0.78))
 			end
@@ -702,14 +646,37 @@ local function RenderRoster()
 			row:SetHide(true)
 		end
 	end
+	-- 汇总：可册封数 / 失地待处理数
+	local canCnt, lostCnt = 0, 0
+	for i = 1, HanHou.GetMax() do
+		local r = slots[i]
+		if not r then
+			local ok = HanHou.CanEnfeoff(g_Unit, i)
+			if ok then canCnt = canCnt + 1 end
+		elseif (r.state or "NORMAL") == "LOST" then
+			lostCnt = lostCnt + 1
+		end
+	end
+	if Controls.HouSum1 then
+		Controls.HouSum1:SetText(Locale.ConvertTextKey(
+			"TXT_KEY_HAN_HOU_SUM_SEALED", used, HanHou.GetMax()))
+		Controls.HouSum2:SetText(Locale.ConvertTextKey(
+			"TXT_KEY_HAN_HOU_SUM_CAN", canCnt))
+		Controls.HouSum3:SetText(Locale.ConvertTextKey(
+			"TXT_KEY_HAN_HOU_SUM_LOST", lostCnt))
+	end
+
 	Controls.HouCount:SetText(string.format("%d / %d", used, HanHou.GetMax()))
 end
 
 -- ---------- 择地（按郡国分组 + 滚动，组内按距治所排序） ----------
 local g_PickList = {}
 local g_PickIM = nil
+local g_PickInstIdx = {}   -- inst 表 → 当前行索引（控件复用时更新）
+local g_PickRegd = {}      -- inst 表 → 是否已注册回调（只注册一次）
 local g_PickHex = nil
 local g_PickRing = {}
+local g_JinjunIdx = 1   -- 禁军位封号：1=长平侯 2=冠军侯
 
 -- 清掉上次留下的地块高亮（含周围一圈）
 function ClearPickHighlight()
@@ -724,24 +691,33 @@ function ClearPickHighlight()
 	g_PickRing = {}
 end
 
--- 高亮目标地块 + 周围 6 格淡标（单格描边太细，看不清）
-local RING_DX = {1, 1, 0, -1, -1, 0}
-local RING_DY = {0, 1, 1, 0, -1, -1}
+-- 高亮目标地块 + 周围一圈
+--   注意：不能用固定六方向偏移。Civ5 是 offset 六边形网格，
+--        奇数行与偶数行的 NE/SE/NW/SW 偏移不同，固定偏移会缺角、错位。
+--        这里遍历 3×3 邻域，用 PlotDistance == 1 判定真正的相邻格。
 function MarkPickPlot(plot)
 	ClearPickHighlight()
 	if not plot then return end
 	pcall(function()
-		g_PickHex = ToHexFromGrid(Vector2(plot:GetX(), plot:GetY()))
-		-- 亮青白：在草地/沙漠/海面上都比金黄显眼
-		Events.SerialEventHexHighlight(g_PickHex, true, Vector4(0.55, 1.0, 1.0, 1.0))
-		g_PickRing = {}
 		local px, py = plot:GetX(), plot:GetY()
-		for i = 1, 6 do
-			local n = Map.GetPlot(px + RING_DX[i], py + RING_DY[i])
-			if n then
-				local hx = ToHexFromGrid(Vector2(n:GetX(), n:GetY()))
-				g_PickRing[#g_PickRing + 1] = hx
-				Events.SerialEventHexHighlight(hx, true, Vector4(0.45, 0.85, 1.0, 0.55))
+		g_PickHex = ToHexFromGrid(Vector2(px, py))
+		-- 中心：叠两层加强（暖青 + 纯白青）
+		Events.SerialEventHexHighlight(g_PickHex, true, Vector4(0.00, 0.70, 1.00, 1.0))
+		Events.SerialEventHexHighlight(g_PickHex, true, Vector4(0.00, 1.00, 1.00, 1.0))
+
+		g_PickRing = {}
+		for dy = -1, 1 do
+			for dx = -1, 1 do
+				if dx ~= 0 or dy ~= 0 then
+					local n = Map.GetPlot(px + dx, py + dy)
+					-- PlotDistance 是引擎的六边形距离，自动处理行列偏移
+					if n and Map.PlotDistance(px, py, n:GetX(), n:GetY()) == 1 then
+						local hx = ToHexFromGrid(Vector2(n:GetX(), n:GetY()))
+						g_PickRing[#g_PickRing + 1] = hx
+						Events.SerialEventHexHighlight(hx, true,
+							Vector4(0.00, 0.45, 0.85, 0.90))
+					end
+				end
 			end
 		end
 	end)
@@ -752,6 +728,7 @@ local g_GrpIM = nil
 local function CkMark(ok) return ok and "✓" or "×" end
 
 local function RenderPick()
+	local isJj = (g_HouSlot == 1)    -- 禁军专属位：封号二选一 + 新建县
 	local groups = HanHou.Candidates(g_HouSlot, 12, 99)
 
 	if not g_PickIM then
@@ -762,6 +739,9 @@ local function RenderPick()
 		g_GrpIM = InstanceManager:new("HouPickGroup", "GrpRoot",
 			Controls.HouPickStack)
 	end
+	-- 注意：这里只能用 ResetInstances。
+	-- DestroyInstances 会在事件处理栈中销毁控件，点一下就崩。
+	-- 回调累积问题由下面的「只注册一次 + 动态索引」解决。
 	g_PickIM:ResetInstances()
 	g_GrpIM:ResetInstances()
 
@@ -782,7 +762,13 @@ local function RenderPick()
 			g_PickList[#g_PickList + 1] = it
 			local idx = #g_PickList
 			local inst = g_PickIM:GetInstance()
+			-- 禁军位：封号随「长平/冠军」切换，不是「长平县侯」
+			if isJj then
+				it.title = Locale.ConvertTextKey(g_JinjunIdx == 2
+					and "TXT_KEY_HAN_HOU_CHAMPION" or "TXT_KEY_HAN_HOU_CHANGPING")
+			end
 			inst.RowName:SetText(it.countyName or "")
+			inst.RowName:SetHide(isJj)   -- 禁军位不显示「从郡县表挑的县名」
 			inst.RowTer:SetText(it.terrain or "")
 			inst.RowYield:SetText(it.yield or "")
 			inst.RowDist:SetText(
@@ -800,18 +786,26 @@ local function RenderPick()
 			             ["山地"] = Vector4(0.66,0.62,0.58,1) }
 			local tv = it.terrain or ""
 			for k, col in pairs(tc) do
-				if tv:find(k, 1, true) then inst.RowTer:SetColor(col) break end
+				if tv:find(k, 1, true) then inst.RowTer:SetColor(col, 0) break end
 			end
-			inst.RowBtn:RegisterCallback(Mouse.eLClick, function()
-				g_PickSel = idx
-				if it.plot then
-					-- 面板先向两侧让开，中间空出来才能看到地图
-					SetPanelsSpread(true)
-					MarkPickPlot(it.plot)
-					pcall(function() UI.LookAt(it.plot, 1) end)
-				end
-				RenderHou()
-			end)
+			-- 记录这块控件当前代表第几行（复用时覆盖）
+			g_PickInstIdx[inst] = idx
+			if not g_PickRegd[inst] then
+				g_PickRegd[inst] = true
+				inst.RowBtn:RegisterCallback(Mouse.eLClick, function()
+					-- 关键：动态读索引，而不是闭包捕获 idx
+					local k = g_PickInstIdx[inst]
+					local item = k and g_PickList[k]
+					if not item then return end
+					g_PickSel = k
+					if item.plot then
+						SetPanelsSpread(true)
+						MarkPickPlot(item.plot)
+						pcall(function() UI.LookAt(item.plot, 1) end)
+					end
+					RenderHou()
+				end)
+			end
 		end
 	end
 
@@ -820,26 +814,42 @@ local function RenderPick()
 	Controls.HouPickStack:ReprocessAnchoring()
 	Controls.HouPickScroll:CalculateInternalSize()
 
+	-- 禁军位：封号二选一（选项卡），隐藏县名列
+	if Controls.HouPickJjLabel then
+		Controls.HouPickJjLabel:SetHide(not isJj)
+		Controls.HouPickJjOpt1:SetHide(not isJj)
+		Controls.HouPickJjOpt2:SetHide(not isJj)
+		-- 选中态：亮的金字 + 不透明；未选：暗灰 + 半透明
+		local sel1 = (g_JinjunIdx ~= 2)
+		Controls.HouPickJjOpt1:SetAlpha(sel1 and 1 or 0.45)
+		Controls.HouPickJjOpt2:SetAlpha(sel1 and 0.45 or 1)
+		Controls.HouPickJjOpt1Text:SetColor(sel1
+			and Vector4(1.00, 0.90, 0.62, 1)
+			or Vector4(0.55, 0.53, 0.48, 1), 0)
+		Controls.HouPickJjOpt2Text:SetColor(sel1
+			and Vector4(0.55, 0.53, 0.48, 1)
+			or Vector4(1.00, 0.90, 0.62, 1), 0)
+	end
+	Controls.HouPickCol1:SetHide(isJj)
+
 	-- 表头
 	Controls.HouPickCol1:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_COL_NAME"))
 	Controls.HouPickCol2:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_COL_TER"))
 	Controls.HouPickCol3:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_COL_YIELD"))
 	Controls.HouPickCol4:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_COL_DIST"))
 
-	-- 预览与统计
+	-- 底部提示：选中时显示封号预览，未选中显示候选数
 	local it = g_PickList[g_PickSel]
 	if it then
-		Controls.HouPickPreview:SetText(Locale.ConvertTextKey(
-			"TXT_KEY_HAN_HOU_PREVIEW_FMT", it.title)
-			.. "　" .. (it.junKey and Locale.ConvertTextKey(it.junKey) or ""))
+		Controls.HouPickHint:SetText(Locale.ConvertTextKey(
+			"TXT_KEY_HAN_HOU_PREVIEW_FMT", it.title))
 	elseif #g_PickList > 0 then
-		Controls.HouPickPreview:SetText("")
+		Controls.HouPickHint:SetText(
+			Locale.ConvertTextKey("TXT_KEY_HAN_HOU_CAND_FMT", #g_PickList))
 	else
-		Controls.HouPickPreview:SetText(
+		Controls.HouPickHint:SetText(
 			Locale.ConvertTextKey("TXT_KEY_HAN_HOU_NOCAND"))
 	end
-	Controls.HouPickHint:SetText(
-		Locale.ConvertTextKey("TXT_KEY_HAN_HOU_CAND_FMT", #g_PickList))
 
 	-- 条件
 	local canOk, why = HanHou.CanEnfeoff(g_Unit, g_HouSlot)
@@ -852,12 +862,204 @@ local function RenderPick()
 end
 
 -- ---------- 详情（封域 / 产出 / 沿革） ----------
+-- 地形色：取自 9 张场景图四角区域的中位色（避开中心城邑），与大图呼应
+-- 注意：GameInfoTypes 在文件加载阶段可能尚未填充，所以不能在顶层求值，
+--       改为首次调用时按名字取一次并缓存。
+local g_TerrainId = nil
+local function TerrainIds()
+	if g_TerrainId then return g_TerrainId end
+	local t = {}
+	for _, k in ipairs({ "TERRAIN_GRASS", "TERRAIN_PLAINS", "TERRAIN_DESERT",
+	                     "TERRAIN_TUNDRA", "TERRAIN_SNOW", "TERRAIN_COAST",
+	                     "TERRAIN_OCEAN" }) do
+		local id = GameInfoTypes[k]
+		if id == nil then
+			-- 兜底：直接查 GameInfo（某些加载顺序下 GameInfoTypes 不完整）
+			for info in GameInfo.Terrains() do
+				if info.Type == k then id = info.ID break end
+			end
+		end
+		t[k] = id
+	end
+	g_TerrainId = t
+	return t
+end
+
+local SCENE_COLOR_KEY = {
+	TERRAIN_GRASS = { 0.658, 0.713, 0.419 },
+	TERRAIN_PLAINS    = { 0.902, 0.807, 0.559 },
+	TERRAIN_DESERT    = { 0.866, 0.848, 0.699 },
+	TERRAIN_TUNDRA    = { 0.595, 0.564, 0.528 },
+	TERRAIN_SNOW      = { 0.906, 0.934, 0.979 },
+	TERRAIN_COAST     = { 0.470, 0.660, 0.780 },
+	TERRAIN_OCEAN     = { 0.397, 0.555, 0.758 },
+}
+local C_HILL = Vector4(0.555, 0.555, 0.460, 1)
+local C_MTN  = Vector4(0.483, 0.501, 0.496, 1)
+local C_DEF  = Vector4(0.45, 0.45, 0.40, 1)
+
+local function TerrainColorOf(p)
+	if not p then return C_DEF end
+	if p:IsMountain() then return C_MTN end
+	if p:IsHills()    then return C_HILL end
+	local t = p:GetTerrainType()
+	local ids = TerrainIds()
+	for k, id in pairs(ids) do
+		if id ~= nil and t == id then
+			local c = SCENE_COLOR_KEY[k]
+			if c then return Vector4(c[1], c[2], c[3], 1) end
+		end
+	end
+	return C_DEF
+end
+
+-- 降饱和：向中性灰混合，避免高对比色块像马赛克
+local function Desat(c, k)
+	local g = (c.x + c.y + c.z) / 3
+	return Vector4(c.x + (g - c.x) * k,
+	               c.y + (g - c.y) * k,
+	               c.z + (g - c.z) * k, 1)
+end
+
+-- 地形 → 场景图（侯国不能建在海洋/山地，但那两种可作为「周边」展示）
+local SCENE_FILE = {
+	GRASSLAND = "Han_Scene_Grass.dds",
+	PLAINS    = "Han_Scene_Plains.dds",
+	HILL      = "Han_Scene_Hill.dds",
+	MOUNTAIN  = "Han_Scene_Mtn.dds",
+	COAST     = "Han_Scene_Water.dds",
+	OCEAN     = "Han_Scene_Ocean.dds",
+	DESERT    = "Han_Scene_Desert.dds",
+	TUNDRA    = "Han_Scene_Tundra.dds",
+	SNOW      = "Han_Scene_Snow.dds",
+}
+
+-- 取某个地块该用哪张场景图
+local function SceneOf(p)
+	if not p then return SCENE_FILE.GRASSLAND end
+	if p:IsMountain() then return SCENE_FILE.MOUNTAIN end
+	if p:IsHills()    then return SCENE_FILE.HILL end
+	local ids = TerrainIds()
+	local t = p:GetTerrainType()
+	if p:IsWater() then
+		if ids.TERRAIN_COAST ~= nil and t == ids.TERRAIN_COAST then
+			return SCENE_FILE.COAST
+		end
+		return SCENE_FILE.OCEAN
+	end
+	if ids.TERRAIN_PLAINS ~= nil and t == ids.TERRAIN_PLAINS then return SCENE_FILE.PLAINS
+	elseif ids.TERRAIN_DESERT ~= nil and t == ids.TERRAIN_DESERT then return SCENE_FILE.DESERT
+	elseif ids.TERRAIN_TUNDRA ~= nil and t == ids.TERRAIN_TUNDRA then return SCENE_FILE.TUNDRA
+	elseif ids.TERRAIN_SNOW ~= nil and t == ids.TERRAIN_SNOW then return SCENE_FILE.SNOW
+	end
+	return SCENE_FILE.GRASSLAND
+end
+
+-- 小地图状态
+local MINI_CELL, MINI_GAP = 34, 2
+local MINI_X, MINI_Y = 387, 290
+local g_MiniPlot = {}          -- [ry*10+rx] = plot
+local g_MiniRegd = false
+
+local function MiniRefresh(selKey)
+	for ry = 1, 5 do
+		for rx = 1, 5 do
+			local box = Controls["MiniC"..ry..rx]
+			if box then
+				local n = g_MiniPlot[ry * 10 + rx]
+				if n then
+					box:SetHide(false)
+					local col = TerrainColorOf(n)
+					if ry == 3 and rx == 3 then
+						box:SetColor(Vector4(math.min(1, col.x + 0.12),
+							math.min(1, col.y + 0.12), math.min(1, col.z + 0.12), 1))
+					else
+						box:SetColor(Desat(col, 0.10))
+					end
+				else
+					box:SetHide(true)
+				end
+			end
+		end
+	end
+	-- 选框：只框住当前选中的格子
+	local f = Controls.MiniSelFrame
+	if f then
+		local key = selKey or 33
+		local ry = math.floor(key / 10)
+		local rx = key - ry * 10
+		f:SetOffsetVal(MINI_X + (rx - 1) * (MINI_CELL + MINI_GAP) - 1,
+		               MINI_Y + (ry - 1) * (MINI_CELL + MINI_GAP) - 1)
+		f:SetSizeVal(MINI_CELL + 2, MINI_CELL + 2)
+		f:SetHide(false)
+	end
+end
+
+local function MiniSelect(key)
+	g_MiniSelKey = key
+	local n = g_MiniPlot[key]
+	if n and Controls.HouScene then
+		Controls.HouScene:SetTexture(SceneOf(n))
+		Controls.HouScene:SetHide(false)
+	end
+	MiniRefresh(key)
+end
+
+-- 绑定点击（只绑一次）
+local function MiniBind()
+	if g_MiniRegd then return end
+	g_MiniRegd = true
+	for ry = 1, 5 do
+		for rx = 1, 5 do
+			local btn = Controls["Mini"..ry..rx]
+			if btn then
+				local key = ry * 10 + rx
+				btn:RegisterCallback(Mouse.eLClick, function()
+					if g_MiniPlot[key] then MiniSelect(key) end
+				end)
+			end
+		end
+	end
+end
+
+-- 渲染小地图 + 默认选中中心格
+local function RenderMiniMap(px, py)
+	MiniBind()
+	g_MiniPlot = {}
+	for ry = 1, 5 do
+		for rx = 1, 5 do
+			g_MiniPlot[ry * 10 + rx] = Map.GetPlot(px + rx - 3, py + ry - 3)
+		end
+	end
+	MiniSelect(33)
+end
+
+-- 本郡其他侯国一行
+local function RenderJunList(r)
+	if not Controls.HouDetJun then return end
+	if not r or not r.junKey then Controls.HouDetJun:SetText("") return end
+	local list = {}
+	for slot, rr in pairs(HanHou.Slots()) do
+		if slot ~= g_HouSlot and rr.junKey == r.junKey then
+			list[#list + 1] = HanHou.CountyNameOf(rr)
+		end
+	end
+	if #list > 0 then
+		table.sort(list)
+		Controls.HouDetJun:SetText(Locale.ConvertTextKey(
+			"TXT_KEY_HAN_HOU_JUN_LIST", table.concat(list, " · ")))
+	else
+		Controls.HouDetJun:SetText(Locale.ConvertTextKey(
+			"TXT_KEY_HAN_HOU_JUN_LIST_ONLY"))
+	end
+end
+
 local function RenderDetail()
 	local r = HanHou.Slots()[g_HouSlot]
 	if not r then SetMode("roster") return end
 	local plot = HanHou.PlotOf(r)
 
-	IconHookup(11, 56, "Han_Merit_atlas", Controls.HouDetIcon)
+	IconHookup(11, 52, "Han_Merit_atlas", Controls.HouDetIcon)
 	Controls.HouDetName:SetText(HanHou.TitleOf(r, g_HouSlot))
 	Controls.HouDetSince:SetText(HanHou.JunNameOf(r).." · "..HanHou.CountyNameOf(r))
 
@@ -866,10 +1068,6 @@ local function RenderDetail()
 	local pos = ""
 	if r.plotX and r.plotX >= 0 then
 		pos = string.format("(%d, %d)", r.plotX, r.plotY)
-	end
-	if plot then
-		local d = Map.PlotDistance(r.plotX, r.plotY,
-			r.plotX, r.plotY)  -- 占位，实际距离下面按治所算
 	end
 	Controls.HouDetPos:SetText(pos)
 	local terr = ""
@@ -886,14 +1084,11 @@ local function RenderDetail()
 	-- 产出
 	Controls.HouDetTile:SetText(HanHou.PlotYieldText(plot))
 	Controls.HouDetBase:SetText(HanHou.HouguoYieldsText())
-	local bonus = HanHou.HouguoBonusText(plot)
-	Controls.HouDetBonus:SetText(bonus ~= "" and bonus
-		or Locale.ConvertTextKey("TXT_KEY_HAN_HOU_NONE"))
+	Controls.HouDetSum:SetText(HanHou.HouguoTotalText(plot))
 
 	-- 沿革
 	local founder = HanHou.FounderNameOf(r)
 	Controls.HouDetFirst:SetText((founder ~= "" and founder or "—"))
-	Controls.HouDetLord:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_LORD_FIRST"))
 	local st = r.state or "NORMAL"
 	local stKey = (st == "PILLAGED") and "TXT_KEY_HAN_HOU_ST_PILLAGED"
 		or (st == "LOST") and "TXT_KEY_HAN_HOU_ST_LOST"
@@ -906,8 +1101,18 @@ local function RenderDetail()
 		end
 	end
 	Controls.HouDetState:SetText(stTxt)
+
+	-- 小地图 + 本郡侯国
+	if plot then
+		RenderMiniMap(plot:GetX(), plot:GetY())
+	else
+		if Controls.HouScene then Controls.HouScene:SetHide(true) end
+		if Controls.MiniSelFrame then Controls.MiniSelFrame:SetHide(true) end
+	end
+	RenderJunList(r)
+
+	-- 按钮
 	Controls.HouDetRepair:SetHide(st ~= "PILLAGED")
-	-- 褫夺：只有「失地且已满 20 回合」才显示，避免点了没反应
 	local canStrip = HanHou.CanStrip(g_HouSlot)
 	Controls.HouDetStrip:SetHide(not canStrip)
 end
@@ -927,22 +1132,48 @@ function RenderHou()
 end
 
 -- ---------- 交互 ----------
-for i=1,7 do
+	for i=1,7 do
 	Controls["HouRowBtn"..i]:RegisterCallback(Mouse.eLClick,function()
 		g_HouSlot=i
 		if HanHou.Slots()[i] then
-			SetMode("detail")
-		else
-			g_PickSel=0
-			SetMode("pick")
+			SetMode("detail")          -- 已有侯国：查看详情，不受门禁限制
+			return
 		end
+		-- 空位：条件不足就不让进择地界面
+		local ok, why = HanHou.CanEnfeoff(g_Unit, i)
+		if not ok then
+			print("[Han] pick denied slot="..i.." reason="..tostring(why))
+			return
+		end
+		g_PickSel=0
+		SetMode("pick")
 	end)
 end
+-- 禁军位封号：两个选项卡直接点选
+if Controls.HouPickJjOpt1 then
+	Controls.HouPickJjOpt1:RegisterCallback(Mouse.eLClick, function()
+		g_JinjunIdx = 1
+		RenderHou()
+	end)
+end
+if Controls.HouPickJjOpt2 then
+	Controls.HouPickJjOpt2:RegisterCallback(Mouse.eLClick, function()
+		g_JinjunIdx = 2
+		RenderHou()
+	end)
+end
+
 Controls.HouPickBack:RegisterCallback(Mouse.eLClick,function() SetMode("roster") end)
 Controls.HouDetBack:RegisterCallback(Mouse.eLClick,function() SetMode("roster") end)
 Controls.HouPickConfirm:RegisterCallback(Mouse.eLClick,function()
 	local it = g_PickList[g_PickSel]
 	if not it then return end
+	-- 禁军位：把玩家选的封号对应「新建县键」带进册封
+	if g_HouSlot == 1 then
+		it.jinjunCountyKey = (g_JinjunIdx == 2)
+			and "TXT_KEY_HAN_HOU_CHAMPION_COUNTY"
+			or "TXT_KEY_HAN_HOU_CHANGPING_COUNTY"
+	end
 	local ok, why = HanHou.Enfeoff(g_Unit, g_HouSlot, it)
 	if ok then
 		g_PickSel = 0
@@ -977,14 +1208,7 @@ end)
 --==========================================================================================================================
 local g_Dbg=false
 
-local function SetD(u, d)
-	local keys={}
-	for k in pairs(d) do keys[#keys+1]=k end
-	table.sort(keys)
-	local out={}
-	for _,k in ipairs(keys) do out[#out+1]=k.."="..tostring(d[k]) end
-	u:SetScriptData(table.concat(out,";")..";")
-end
+local SetD=HanMeritData.Set
 
 local function PromoID(route, lv)
 	if lv<=0 then return nil end
