@@ -543,5 +543,65 @@
 		<Row Tag="TXT_KEY_HAN_HOU_LORD_FIRST">
 			<Text>开国列侯</Text>
 		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_PV_HEADER">
+			<Text>侯 国 预 览</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_PV_NOTE">
+			<Text>册封后该地块成为侯国封邑，名额 -1。列侯不可改封；列侯可开发战略资源。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CHANGPING_COUNTY">
+			<Text>长平县</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CHAMPION_COUNTY">
+			<Text>冠军县</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_TITLE_LABEL">
+			<Text>封 号</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_SLOT">
+			<Text>长平侯 · 冠军侯</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_SLOT_SUB">
+			<Text>期门禁军专属 · 封地自选</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_SUM_SEALED">
+			<Text>已封 {1_Num} / {2_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_SUM_CAN">
+			<Text>可册封 {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_SUM_LOST">
+			<Text>失地待处理 {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_ONLY_TAG">
+			<Text>禁军专属</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_LOWRANK_TAG">
+			<Text>爵位不足</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_TOTAL">
+			<Text>合计</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_MINIMAP_CAP">
+			<Text>封地周边</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_JUN_LIST">
+			<Text>本郡侯国　{1_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_JUN_LIST_ONLY">
+			<Text>本郡侯国　仅此一处</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_FLAG_HINT">
+			<Text>点击跳转受封单位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_FLAG_ALIVE">
+			<Text>在世</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_FLAG_DEAD">
+			<Text>已故</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_MINIMAP_TIP">
+			<Text>点击格子切换封地风景</Text>
+		</Row>
 </Language_zh_CN>
 </GameData>

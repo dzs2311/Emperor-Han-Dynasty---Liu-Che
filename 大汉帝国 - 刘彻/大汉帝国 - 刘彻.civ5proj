@@ -110,12 +110,12 @@
       <Action>
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
-        <FileName>XML/Text/Han_Hou_Data_zh_CN.xml</FileName>
+        <FileName>XML/Text/Han_Division_zh_CN.xml</FileName>
       </Action>
       <Action>
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
-        <FileName>XML/Text/Han_Hou_Data_en_US.xml</FileName>
+        <FileName>XML/Text/Han_Division_en_US.xml</FileName>
       </Action>
       <Action>
         <Set>OnModActivated</Set>
@@ -186,6 +186,12 @@
         <FileName>UI/HanMeritCard.xml</FileName>
       </Content>
       <Content>
+        <Type>InGameUIAddin</Type>
+        <Name>HanHouFlag</Name>
+        <Description>HanHouFlag</Description>
+        <FileName>UI/HanHouFlag.xml</FileName>
+      </Content>
+      <Content>
         <Type>UnitPanelAddin</Type>
         <Name>HanMeritPlaque</Name>
         <Description>HanMeritPlaque</Description>
@@ -232,10 +238,6 @@
     <Folder Include="XML\Text" />
   </ItemGroup>
   <ItemGroup>
-  <Content Include="Overlays\Highlights.xml">
-    <SubType>Lua</SubType>
-    <ImportIntoVFS>True</ImportIntoVFS>
-  </Content>
   <Content Include="UI\Art\Duhu\Han_DuhuHlRing.dds">
     <SubType>Lua</SubType>
     <ImportIntoVFS>True</ImportIntoVFS>
@@ -409,6 +411,10 @@
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
             <Content Include="Art\Graphics\Houguo\Han_Houguo_SREF.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="Art\Graphics\Houguo\Han_HouArt.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
@@ -856,10 +862,10 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
-    <Content Include="XML\Text\Han_Hou_Data_en_US.xml">
+    <Content Include="XML\Text\Han_Division_en_US.xml">
       <SubType>Xml</SubType>
     </Content>
-    <Content Include="XML\Text\Han_Hou_Data_zh_CN.xml">
+    <Content Include="XML\Text\Han_Division_zh_CN.xml">
       <SubType>Xml</SubType>
     </Content>
     <Content Include="XML\Text\Han_Merit_Text_en_US.xml">
@@ -886,31 +892,47 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Art\Merit\Han_MeritFrameB.dds">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="UI\Art\Merit\Han_MeritFrameC.dds">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
     <Content Include="UI\Art\Merit\Han_PortraitRing.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Art\Merit\Han_MeritFrame.dds">
+    <Content Include="UI\Art\Hou\Han_Scene_Grass.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Art\Merit\Han_MeritCollapse.dds">
+    <Content Include="UI\Art\Hou\Han_Scene_Plains.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Art\Merit\Han_MeritNav.dds">
+    <Content Include="UI\Art\Hou\Han_Scene_Hill.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Art\Merit\Han_MeritSlot.dds">
+    <Content Include="UI\Art\Hou\Han_Scene_Mtn.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Hou\Han_Scene_Water.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Hou\Han_Scene_Desert.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Hou\Han_Scene_Tundra.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Hou\Han_Scene_Snow.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Hou\Han_Scene_Ocean.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+        <Content Include="UI\Art\Merit\Han_MeritCollapse.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
@@ -919,14 +941,6 @@
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
     <Content Include="UI\HanMeritCard.lua">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="UI\HanMeritScreen.xml">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>False</ImportIntoVFS>
-    </Content>
-    <Content Include="UI\HanMeritScreen.lua">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
@@ -942,7 +956,19 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
+    <Content Include="UI\HanMeritData.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
     <Content Include="UI\HanMeritPlaque.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\HanHouFlag.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\HanHouFlag.lua">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>

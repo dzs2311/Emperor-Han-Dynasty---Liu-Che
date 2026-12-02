@@ -543,5 +543,65 @@
 		<Row Tag="TXT_KEY_HAN_HOU_LORD_FIRST">
 			<Text>Founding marquis</Text>
 		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_PV_HEADER">
+			<Text>FIEF PREVIEW</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_PV_NOTE">
+			<Text>The plot becomes the fief; one slot is used. Enfeoffment is permanent.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CHANGPING_COUNTY">
+			<Text>Changping</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_CHAMPION_COUNTY">
+			<Text>Guanjun</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_TITLE_LABEL">
+			<Text>Title</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_SLOT">
+			<Text>Changping / Guanjun</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_SLOT_SUB">
+			<Text>Imperial Guard only · pick any fief</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_SUM_SEALED">
+			<Text>Enfeoffed {1_Num} / {2_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_SUM_CAN">
+			<Text>Available {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_SUM_LOST">
+			<Text>Lost {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_ONLY_TAG">
+			<Text>Imperial Guard only</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_LOWRANK_TAG">
+			<Text>Rank too low</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_KV_TOTAL">
+			<Text>Total</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_MINIMAP_CAP">
+			<Text>Surroundings</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_JUN_LIST">
+			<Text>Same commandery: {1_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_JUN_LIST_ONLY">
+			<Text>Only fief in this commandery</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_FLAG_HINT">
+			<Text>Click to locate the marquis</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_FLAG_ALIVE">
+			<Text>Alive</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_FLAG_DEAD">
+			<Text>Deceased</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_HOU_MINIMAP_TIP">
+			<Text>Click a tile to change the view</Text>
+		</Row>
 </Language_en_US>
 </GameData>
