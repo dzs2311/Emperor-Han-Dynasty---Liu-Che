@@ -1,0 +1,238 @@
+--[[ ==========================================================================
+   HanHouFlag.lua — 侯国领地标记
+
+   职责：
+     · 在每个侯国地块上显示方形朱印旗帜（与单位圆形旗帜区分）
+     · 旗帜下方常驻县名
+     · 悬停：浮层显示受封单位（头像 + 名字 + 爵位 + 状态）+ 高亮本格与 6 邻格
+     · 点击：跳转并选中受封单位
+
+   定位：WorldAnchor + SetWorldPosition，自带镜头跟随（源自 HanDuhuPanel 的做法）
+
+   数据：HanHou.Slots() → { slot → {plotX, plotY, countyKey, founder, founderType, state} }
+   ========================================================================== ]]
+
+include("InstanceManager")
+include("IconSupport")
+include("FLuaVector.lua")
+include("HanHou")
+include("HanMeritData")
+
+print("[Han] HouFlag loading")
+
+-- 世界高度：与城旗同高（CityBannerManager 用 z=35，这里 26 略低）
+--   z=12 会掉到地块产出图标那一层，和资源图标叠在一起
+local WORLD_OFFSET = { x = 0, y = 0, z = 26 }
+
+local g_MarkIM = nil
+local g_Marks = {}          -- { {anchor=control, x=, y=}, ... }
+local g_FlagByCache = {}    -- slot → mark table（用于刷新 tooltip）
+
+--============================================================================================================
+-- 工具
+--============================================================================================================
+
+-- 受封单位（可能已阵亡/解散，返回 nil）
+local function FounderUnit(rec)
+	if not rec then return nil end
+	local p = HanHou.Player()
+	if not p or (rec.founder or -1) < 0 then return nil end
+	local u = p:GetUnitByID(rec.founder)
+	if not u then return nil end
+	-- 单位 ID 可能被复用：类型对不上视为已故
+	if (rec.founderType or -1) > 0 and u:GetUnitType() ~= rec.founderType then
+		return nil
+	end
+	return u
+end
+
+-- 单位类型名（剥掉颜色/图标标记）
+local function UnitName(founderType)
+	if not founderType or founderType <= 0 then return "" end
+	local ok, nm = pcall(function()
+		local info = GameInfo.Units[founderType]
+		if info and info.Description then
+			return Locale.ConvertTextKey(info.Description)
+		end
+		return ""
+	end)
+	if not ok or not nm then return "" end
+	nm = nm:gsub("%[COLOR[^%]]*%]", ""):gsub("%[ENDCOLOR%]", "")
+	return (nm:gsub("%[ICON_[%w_]+%]", ""))
+end
+
+-- 状态文字
+local function StateText(rec, unit)
+	if not unit then
+		return Locale.ConvertTextKey("TXT_KEY_HAN_HOU_FLAG_DEAD")
+	end
+	local st = (rec and rec.state) or "NORMAL"
+	if st == "PILLAGED" then
+		return Locale.ConvertTextKey("TXT_KEY_HAN_HOU_ST_PILLAGED")
+	elseif st == "LOST" then
+		return Locale.ConvertTextKey("TXT_KEY_HAN_HOU_ST_LOST")
+	end
+	return Locale.ConvertTextKey("TXT_KEY_HAN_HOU_FLAG_ALIVE")
+end
+
+--============================================================================================================
+-- 高亮：本格亮金 + 6 邻格淡金
+--   邻居用 Map.PlotDistance == 1 判定，不猜偏移（offset 六边形网格奇偶行不同）
+--============================================================================================================
+local g_HlHexes = {}
+
+local function ClearHighlight()
+	for i = 1, #g_HlHexes do
+		Events.SerialEventHexHighlight(g_HlHexes[i], false)
+	end
+	g_HlHexes = {}
+end
+
+local function MarkHighlight(plot)
+	ClearHighlight()
+	if not plot then return end
+	pcall(function()
+		local px, py = plot:GetX(), plot:GetY()
+		local hx = ToHexFromGrid(Vector2(px, py))
+		g_HlHexes[#g_HlHexes + 1] = hx
+		Events.SerialEventHexHighlight(hx, true, Vector4(1.00, 0.82, 0.25, 1.0))
+
+		for dy = -1, 1 do
+			for dx = -1, 1 do
+				if dx ~= 0 or dy ~= 0 then
+					local n = Map.GetPlot(px + dx, py + dy)
+					if n and Map.PlotDistance(px, py, n:GetX(), n:GetY()) == 1 then
+						local nh = ToHexFromGrid(Vector2(n:GetX(), n:GetY()))
+						g_HlHexes[#g_HlHexes + 1] = nh
+						Events.SerialEventHexHighlight(nh, true,
+							Vector4(0.95, 0.72, 0.20, 0.55))
+					end
+				end
+			end
+		end
+	end)
+end
+
+
+--============================================================================================================
+-- 创建 / 刷新标记
+--============================================================================================================
+local function UpdatePositions()
+	for i = 1, #g_Marks do
+		local mk = g_Marks[i]
+		if mk.anchor and mk.anchor.SetWorldPosition then
+			mk.anchor:SetWorldPosition(VecAdd(
+				HexToWorld(ToHexFromGrid({ x = mk.x, y = mk.y })), WORLD_OFFSET))
+		end
+	end
+end
+
+function RefreshHouFlags()
+	if not g_MarkIM then return end
+	g_MarkIM:ResetInstances()
+	g_Marks = {}
+	g_FlagByCache = {}
+	ClearHighlight()
+
+	local p = HanHou.Player()
+	if not p then return end
+	local slots = HanHou.Slots()
+
+	for slot = 1, HanHou.GetMax() do
+		local rec = slots[slot]
+		if rec and (rec.plotX or -1) >= 0 then
+			local plot = HanHou.PlotOf(rec)
+			-- 只画自己领土上、可见的侯国
+			if plot and plot:GetOwner() == p:GetID() then
+				local m = g_MarkIM:GetInstance()
+				local unit = FounderUnit(rec)
+
+				-- 县名（禁军位用封号）
+				if m.CountyLabel then
+					local nm = ""
+					if slot == 1 then
+						nm = HanHou.TitleOf(rec, slot)
+					else
+						nm = HanHou.CountyNameOf(rec)
+					end
+					m.CountyLabel:SetText(nm)
+				end
+
+				-- 旗面图标（列侯印，索引 11 = PROMOTION_HAN_MIL_12）
+				-- 必须画在 Image 上：Button 的状态机会覆盖 IconHookup 设的贴图
+				if m.FlagIcon then
+					IconHookup(11, 45, "Han_Merit_atlas", m.FlagIcon)
+				end
+
+				-- tooltip：用引擎标准 tooltip（SetToolTipString）
+				--   自定义面板会盖住旗帜本身，且样式与原生不一致
+				if m.FlagBtn and m.FlagBtn.SetToolTipString then
+					local lines = {}
+					lines[#lines + 1] = HanHou.TitleOf(rec, slot)
+					local uname = UnitName(rec.founderType)
+					if uname ~= "" then
+						lines[#lines + 1] = uname
+					end
+					lines[#lines + 1] = StateText(rec, unit)
+					lines[#lines + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_HOU_FLAG_HINT")
+					m.FlagBtn:SetToolTipString(table.concat(lines, "[NEWLINE]"))
+				end
+
+				-- 悬停：显示浮层 + 高亮
+				if m.FlagBtn then
+					m.FlagBtn:RegisterCallback(Mouse.eMouseEnter, function()
+						MarkHighlight(plot)
+					end)
+					m.FlagBtn:RegisterCallback(Mouse.eMouseExit, function()
+						ClearHighlight()
+					end)
+					-- 点击：跳转并选中受封单位
+					m.FlagBtn:RegisterCallback(Mouse.eLClick, function()
+						local u = FounderUnit(rec)
+						if u then
+							pcall(function() UI.LookAt(u:GetPlot(), 1) end)
+							pcall(function() UI.SelectUnit(u) end)
+						else
+							-- 单位已故：只把镜头移到封地
+							pcall(function() UI.LookAt(plot, 1) end)
+						end
+					end)
+				end
+
+
+				g_Marks[#g_Marks + 1] = { anchor = m.Anchor,
+					x = plot:GetX(), y = plot:GetY() }
+				g_FlagByCache[slot] = m
+			end
+		end
+	end
+
+	UpdatePositions()
+	print("[Han] HouFlag marks: " .. #g_Marks)
+end
+
+--============================================================================================================
+-- 初始化
+--============================================================================================================
+function Initialize()
+	g_MarkIM = InstanceManager:new("HouFlagMark", "MarkRoot", Controls.HouFlagMarks)
+	RefreshHouFlags()
+end
+
+Initialize()
+
+-- 册封/褫夺后刷新（HanHou 在 Enfeoff/Strip 里发这个事件）
+-- 若事件未注册则忽略
+pcall(function()
+	LuaEvents.HanHou_Changed.Add(RefreshHouFlags)
+end)
+
+-- 单位被消灭/解散后，标记的状态需要更新
+-- 注意：Civ5 没有 UnitKilledInCombat，正确的是 SerialEventUnitDestroyed
+-- 所有事件注册都用 pcall 包住：任一事件名不存在时不影响整个文件加载
+pcall(function()
+	Events.SerialEventUnitDestroyed.Add(function() RefreshHouFlags() end)
+end)
+pcall(function()
+	Events.UnitSelectionChanged.Add(function() RefreshHouFlags() end)
+end)

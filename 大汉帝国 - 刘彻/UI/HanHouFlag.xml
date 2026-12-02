@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context>
+	<!-- ==========================================================================
+	     侯国领地标记
+	     - 地块上方显示「方形朱印」旗帜（与单位圆形旗帜区分）
+	     - 县名用 Grid9FrameTurns 黑底条（与「XX正在执行回合」同款）
+	     - 悬停：高亮本格 + 6 邻格；tooltip 由 Lua 的 SetToolTipString 提供
+	     - 点击：跳转并选中受封单位
+	     - 定位：WorldAnchor + 世界坐标，自带镜头跟随与缩放
+	     ========================================================================== -->
+
+	<Box ID="HouFlagMarks"/>
+
+	<Instance Name="HouFlagMark">
+		<WorldAnchor ID="Anchor">
+			<Container ID="MarkRoot" Anchor="C,C" Offset="0,0" Size="140,100">
+
+				<!-- 旗帜：Image 显示图标，Button 透明覆盖接收点击
+				     注意：IconHookup 对 Button 不生效（按钮状态机会覆盖贴图） -->
+				<Image ID="FlagIcon" Anchor="C,C" Offset="0,-8" Size="45,45"/>
+				<Button ID="FlagBtn" Anchor="C,C" Offset="0,-8" Size="45,45"
+				        Texture="Han_Blank.dds" ConsumeMouse="1"/>
+
+				<!-- 县名：黑底条（同「正在执行回合」样式） -->
+				<Grid ID="CountyGrid" Anchor="C,T" Offset="0,22" Size="120,24" Padding="10,4"
+				      Style="Grid9FrameTurns">
+					<Label ID="CountyLabel" Anchor="C,C" Offset="0,0" Size="100,16"
+					       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
+				</Grid>
+			</Container>
+		</WorldAnchor>
+	</Instance>
+
+</Context>
