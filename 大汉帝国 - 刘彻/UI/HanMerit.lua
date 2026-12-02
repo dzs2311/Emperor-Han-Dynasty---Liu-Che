@@ -10,40 +10,20 @@
 include("InstanceManager")
 include("IconSupport")
 include("HanCivGate")
+include("HanMeritData")
 
 print("[Han] MeritUI loading")
 local g_ScreenX, g_ScreenY = UIManager:GetScreenSizeVal()
 print(string.format("[Han] MeritUI screen %dx%d", g_ScreenX or -1, g_ScreenY or -1))
 
-local ATLAS = "Han_Merit_atlas"
+-- 数据层：常量、晋升 ID、精英表统一由 HanMeritData 提供
+local ATLAS    = HanMeritData.ATLAS
+local MIL_CUM  = HanMeritData.MIL_CUM
+local WU_PRICE = HanMeritData.WU_PRICE
+local ERA_NEED = HanMeritData.ERA_NEED
+local g_PromMil, g_PromWu = HanMeritData.PromMil, HanMeritData.PromWu
+local g_Elite  = HanMeritData.Elite
 local SMALL = OptionsManager.GetSmallUIAssets() and not UI.IsTouchScreenEnabled()
-
-local MIL_CUM = { 2, 5, 9, 15, 23, 34, 48, 66, 88, 116, 150 }
-local WU_PRICE = { 100, 150, 200, 300, 450, 650, 900, 1200, 1000, 1500, 2000 }
-local ERA_NEED = { 0, 0, 0, 0, 0, 0, 0, 0, 12, 21, 30, 40 }   -- 8 元光 / 9 元朔 / 10 元狩 / 11 元鼎
-
-local g_PromMil, g_PromWu = {}, {}
-for i = 1, 12 do g_PromMil[i] = GameInfoTypes["PROMOTION_HAN_MIL_" .. i] end
-for i = 1, 11 do g_PromWu[i] = GameInfoTypes["PROMOTION_HAN_WU_" .. i] end
-
--- 精英单位（出生 9 级）；冠军骠骑等 SP 单位后续补名单
-local g_Elite = {}
-local function AddElite(t)
-	local id = GameInfoTypes[t]
-	if id then g_Elite[id] = true end
-end
-AddElite("UNIT_HAN_ELITE_RIDER")
-AddElite("UNIT_HAN_ELITE_MECH")
-AddElite("UNIT_HAN_XUANNV")
-AddElite("UNIT_HAN_CROSSBOWMAN")
-for info in GameInfo.Units() do
-	if info.Type:sub(1, 11) == "UNIT_ELITE_" then
-		AddElite(info.Type)
-	end
-end
-local _nElite = 0
-for _ in pairs(g_Elite) do _nElite = _nElite + 1 end
-print("[Han] Merit elite types", _nElite, "promo", tostring(g_PromMil[1]), tostring(g_PromWu[11]))
 
 local g_Unit = nil
 local g_PlayerID = -1
@@ -60,99 +40,26 @@ local g_RowBoundCtl = {}
 --==========================================================================================================================
 -- 编年 / 时间占位：等编年系统统一接入后替换
 --==========================================================================================================================
--- TODO(编年/时间)：改为读玩家 ScriptData 的 HAN_ERA，并驱动 8–11 级的解锁
-local function GetEraIndex() return 0 end
--- TODO(军卫名额)：按纪年累积（建元 1 → 后元 11），并记录被占用数
-local function GetWeiUsed() return 0 end
-local g_WeiMax = 11
+-- 编年 / 军卫名额：实现移到 HanMeritData
+local GetEraIndex = HanMeritData.GetEraIndex
+local GetWeiUsed  = HanMeritData.GetWeiUsed
+local g_WeiMax    = HanMeritData.WEI_MAX
 
 --==========================================================================================================================
 -- 单位数据（ScriptData：MIL / PTS / WU / CONV）
 --==========================================================================================================================
--- 读写单位 ScriptData；保留其它 mod 写入的数值键（k=v; 形式）
--- TODO：若将来与 SP/SaveUtils 冲突，改用 SaveUtils 命名空间
-local function GetD(u)
-	local d = {}
-	local s = u:GetScriptData() or ""
-	for k, v in s:gmatch("([%w_]+)=(%-?%d+)") do d[k] = tonumber(v) end
-	d.MIL = d.MIL or 0
-	d.PTS = d.PTS or 0
-	d.WU = d.WU or 0
-	d.CONV = d.CONV or 0
-	return d
-end
+-- ScriptData 读写：实现移到 HanMeritData
+local GetD = HanMeritData.Get
+local SetD = HanMeritData.Set
 
-local function SetD(u, d)
-	local keys = {}
-	for k in pairs(d) do keys[#keys + 1] = k end
-	table.sort(keys)
-	local out = {}
-	for _, k in ipairs(keys) do out[#out + 1] = k .. "=" .. tostring(d[k]) end
-	u:SetScriptData(table.concat(out, ";") .. ";")
-end
+local MilName = HanMeritData.MilName
+local WuName  = HanMeritData.WuName
 
-local function MilName(lv)
-	if lv <= 0 then return Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NO_RANK") end
-	return Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_" .. lv)
-end
+local MilEff = HanMeritData.MilEff
 
-local function WuName(lv)
-	if lv <= 0 then return Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_UNBOUGHT") end
-	return Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_" .. lv)
-end
+local MilEffCum = HanMeritData.MilEffCum
 
-local function MilEff(lv)
-	if lv <= 0 then return "—" end
-	return Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_" .. lv .. "_HELP")
-end
-
-local function MilEffCum(lv)
-	if lv <= 0 then return "—" end
-	local t = {}
-	for i = 1, math.min(lv, 12) do
-		t[#t + 1] = Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_" .. i .. "_HELP")
-	end
-	return table.concat(t, "；")
-end
-
-local function MilSum(lv)
-	if lv <= 0 then return "—" end
-	local atk, def, mv, hp, sp, heal, sight, dr = 0, 0, 0, 0, 0, 0, 0, 0
-	local sp1, sp2, sp3, full, half = false, false, false, false, false
-	for i = 1, math.min(lv, 12) do
-		local t = Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_" .. i .. "_HELP")
-		local n
-		n = t:match("攻击 %+(%d+)%%"); if n then atk = atk + tonumber(n) end
-		n = t:match("防御 %+(%d+)%%"); if n then def = def + tonumber(n) end
-		n = t:match("移动 %+(%d+)"); if n then mv = mv + tonumber(n) end
-		n = t:match("生命上限 %+(%d+)"); if n then hp = hp + tonumber(n) end
-		n = t:match("生命 %+(%d+)"); if n then hp = hp + tonumber(n) end
-		n = t:match("溅射 (%d+)"); if n then sp = sp + tonumber(n) end
-		n = t:match("击杀回血 (%d+)"); if n then heal = heal + tonumber(n) end
-		n = t:match("视野 %+(%d+)"); if n then sight = sight + tonumber(n) end
-		n = t:match("免伤 (%d+)%%"); if n then dr = dr + tonumber(n) end
-		if t:find("无视地形", 1, true) then sp1 = true end
-		if t:find("无视森林", 1, true) then sp2 = true end
-		if t:find("穿越山地", 1, true) then sp3 = true end
-		if t:find("满血", 1, true) then full = true end
-		if t:find("半血", 1, true) then half = true end
-	end
-	local p = {}
-	if mv > 0 then p[#p + 1] = "移动+" .. mv end
-	if atk > 0 then p[#p + 1] = "攻击+" .. atk .. "%" end
-	if def > 0 then p[#p + 1] = "防御+" .. def .. "%" end
-	if hp > 0 then p[#p + 1] = "生命+" .. hp end
-	if sp > 0 then p[#p + 1] = "溅射" .. sp end
-	if heal > 0 then p[#p + 1] = "回血" .. heal end
-	if sight > 0 then p[#p + 1] = "视野+" .. sight end
-	if dr > 0 then p[#p + 1] = "免伤" .. dr .. "%" end
-	if full then p[#p + 1] = "满血+15%" end
-	if half then p[#p + 1] = "半血+20%" end
-	if sp1 then p[#p + 1] = "无视地形" end
-	if sp2 then p[#p + 1] = "无视森林" end
-	if sp3 then p[#p + 1] = "可穿山" end
-	return table.concat(p, "  ")
-end
+local MilSum = HanMeritData.MilSum
 
 local function GrantMil(u, lv)
 	if not u:IsCombatUnit() then return end
@@ -171,12 +78,7 @@ end
 --==========================================================================================================================
 -- 战功 / 晋爵
 --==========================================================================================================================
-local function IsEliteType(ut)
-	if g_Elite[ut] then return true end
-	local info = GameInfo.Units[ut]
-	if info and info.ProjectPrereq and info.ProjectPrereq ~= "" then return true end
-	return false
-end
+local IsEliteType = HanMeritData.IsEliteType
 
 local function AddPoints(u, pts)
 	if not u:IsCombatUnit() then return end

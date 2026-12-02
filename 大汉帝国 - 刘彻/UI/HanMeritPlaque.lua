@@ -8,13 +8,14 @@
 
 include("IconSupport")
 include("HanCivGate")
+include("HanMeritData")
 include("HanHou")
 
 print("[Han] MeritPlaque loading")
 
-local ATLAS = "Han_Merit_atlas"
-local MIL_CUM = { 2, 5, 9, 15, 23, 34, 48, 66, 88, 116, 150 }
-local WU_PRICE = { 100, 150, 200, 300, 450, 650, 900, 1200, 1000, 1500, 2000 }
+local ATLAS    = HanMeritData.ATLAS
+local MIL_CUM  = HanMeritData.MIL_CUM
+local WU_PRICE = HanMeritData.WU_PRICE
 
 local g_Visible = false
 local g_ShownLogged = false
@@ -25,24 +26,10 @@ local function Position()
 	Controls.Plaque:SetSizeVal(360, 64)
 end
 
-local function GetD(u)
-	local d = { MIL = 0, PTS = 0, WU = 0, CONV = 0 }
-	for k, v in (u:GetScriptData() or ""):gmatch("([%w_]+)=(%-?%d+)") do
-		if d[k] ~= nil then d[k] = tonumber(v) or 0 end
-	end
-	return d
-end
+local GetD = HanMeritData.Get
 
-local function MilName(lv)
-	lv = lv or 0
-	if lv<=0 then return Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NO_RANK") end
-	return Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_"..lv)
-end
-local function WuName(lv)
-	lv = lv or 0
-	if lv<=0 then return Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_UNBOUGHT") end
-	return Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_"..lv)
-end
+local MilName = HanMeritData.MilName
+local WuName  = HanMeritData.WuName
 local g_ToastUntil=0
 local function ToastTick()
 	if g_ToastUntil > 0 and os.clock() > g_ToastUntil then
@@ -195,14 +182,14 @@ if GameEvents and GameEvents.PlayerDoneTurn then
 		end
 	end)
 end
-if Events.AIProcessingStarted then
-	Events.AIProcessingStarted.Add(function()
+if Events.AIProcessingStartedForPlayer then
+	Events.AIProcessingStartedForPlayer.Add(function()
 		g_AIProcessing=true
 		if Controls.Plaque then Controls.Plaque:SetHide(true) end
 	end)
 end
-if Events.AIProcessingEnded then
-	Events.AIProcessingEnded.Add(function()
+if Events.AIProcessingEndedForPlayer then
+	Events.AIProcessingEndedForPlayer.Add(function()
 		g_AIProcessing=false
 		Update()
 	end)

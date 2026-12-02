@@ -1,6 +1,6 @@
 --[[ ==========================================================================
   HanHou.lua — 侯位 / 册封数据层
-  数据：XML/Text/Han_Hou_Data.xml（103 郡国 / 治所 / 可封县名，来自 MERIT_MIL12.html 表 9）
+  数据：XML/Text/Han_Division.xml（103 郡 / 治所 / 可封县名，行政区划通用数据）
   · 本文件只有 ASCII 键名，中文全部在文本 XML 里
   · 郡治不可封；表内县名可封；表外城市按可封处理
   · 7 个侯位，第 1 位为「期门禁军」专属（固定长安，长平侯 / 冠军侯 二选一）
@@ -10,6 +10,9 @@ local HOU_MAX = 7
 local JINJUN_UNIT = "UNIT_HAN_ELITE_RIDER"
 local JINJUN_CITY_KEY = "TXT_KEY_HAN_HOU_S00"
 local JINJUN_TITLES = { "TXT_KEY_HAN_HOU_CHANGPING", "TXT_KEY_HAN_HOU_CHAMPION" }
+-- 禁军侯位是「新建县」，不占郡县表：长平县 / 冠军县
+local JINJUN_COUNTIES = { "TXT_KEY_HAN_HOU_CHANGPING_COUNTY",
+                          "TXT_KEY_HAN_HOU_CHAMPION_COUNTY" }
 local MIL_REQ = 11
 
 local JUN = {
@@ -414,6 +417,11 @@ end
 function HanHou.TitleOf(rec, slot)
 	if not rec then return "" end
 	if slot == 1 then
+		-- 由存档里的「新建县键」反推封号：长平县 → 长平侯
+		local ck = rec.countyKey
+		if ck == JINJUN_COUNTIES[2] then
+			return Locale.ConvertTextKey(JINJUN_TITLES[2])
+		end
 		return Locale.ConvertTextKey(JINJUN_TITLES[1])
 	end
 	if not rec.countyKey then return "" end
@@ -449,26 +457,75 @@ function HanHou.HouguoYieldsText()
 end
 
 -- 地块自身产出（粮/锤/金/文/科/信）
-function HanHou.PlotYieldText(plot)
+-- 合计产出：该地块当前的真实总产出（已含侯国改良与全部加成）
+function HanHou.HouguoTotalText(plot)
 	if not plot then return "" end
 	local out = {}
 	local ok = pcall(function()
-		local order = {
-			{"YIELD_FOOD", "[ICON_FOOD]"},
-			{"YIELD_PRODUCTION", "[ICON_PRODUCTION]"},
-			{"YIELD_GOLD", "[ICON_GOLD]"},
-			{"YIELD_CULTURE", "[ICON_CULTURE]"},
-			{"YIELD_SCIENCE", "[ICON_RESEARCH]"},
-			{"YIELD_FAITH", "[ICON_PEACE]"},
-		}
-		for _, o in ipairs(order) do
-			local n = plot:GetYield(YieldTypes[o[1]])
-			if n and n > 0 then out[#out + 1] = o[2] .. n end
+		for _, o in ipairs(YIELD_ORDER) do
+			local n = plot:GetYield(YieldTypes[o[1]]) or 0
+			if n > 0 then out[#out + 1] = o[2] .. n end
 		end
 	end)
 	if not ok then return "" end
 	return table.concat(out, " ")
 end
+
+
+
+-- 侯国改良在该地块带来的总增量（基础 + 临路 + 资源），返回 {YIELD_X = n}
+local function HouguoContribution(plot)
+	local c = {}
+	if not plot then return c end
+	pcall(function()
+		for row in GameInfo.Improvement_Yields() do
+			if row.ImprovementType == "IMPROVEMENT_HAN_HOUGUO" then
+				c[row.YieldType] = (c[row.YieldType] or 0) + (row.Yield or 0)
+			end
+		end
+		if plot:GetRouteType() ~= -1 then
+			for row in GameInfo.Improvement_RouteYieldChanges() do
+				if row.ImprovementType == "IMPROVEMENT_HAN_HOUGUO" then
+					c[row.YieldType] = (c[row.YieldType] or 0) + (row.Yield or 0)
+				end
+			end
+		end
+		if plot:GetResourceType() ~= -1 then
+			for row in GameInfo.Improvement_ResourceType_Yields() do
+				if row.ImprovementType == "IMPROVEMENT_HAN_HOUGUO" then
+					c[row.YieldType] = (c[row.YieldType] or 0) + (row.Yield or 0)
+				end
+			end
+		end
+	end)
+	return c
+end
+
+local YIELD_ORDER = {
+	{ "YIELD_FOOD", "[ICON_FOOD]" },
+	{ "YIELD_PRODUCTION", "[ICON_PRODUCTION]" },
+	{ "YIELD_GOLD", "[ICON_GOLD]" },
+	{ "YIELD_CULTURE", "[ICON_CULTURE]" },
+	{ "YIELD_SCIENCE", "[ICON_RESEARCH]" },
+	{ "YIELD_FAITH", "[ICON_PEACE]" },
+}
+
+-- 地块基础产出（扣掉侯国带来的增量）—— 与「侯国」行相加等于「合计」
+function HanHou.PlotYieldText(plot)
+	if not plot then return "" end
+	local out = {}
+	local ok = pcall(function()
+		local extra = HouguoContribution(plot)
+		for _, o in ipairs(YIELD_ORDER) do
+			local n = (plot:GetYield(YieldTypes[o[1]]) or 0) - (extra[o[1]] or 0)
+			if n > 0 then out[#out + 1] = o[2] .. n end
+		end
+	end)
+	if not ok then return "" end
+	return table.concat(out, " ")
+end
+
+
 
 -- 侯国在该地块上的加成（临路 / 含资源），全部读 DB，查不到就返回空
 function HanHou.HouguoBonusText(plot)
@@ -496,6 +553,14 @@ function HanHou.HouguoBonusText(plot)
 end
 
 -- 开国单位类型名（找不到返回空）
+-- 剥掉 [COLOR...] / [ENDCOLOR] / [ICON_...] 标记（单位描述里可能带）
+local function StripMarkup(s)
+	if not s then return "" end
+	s = s:gsub("%[COLOR[^%]]*%]", ""):gsub("%[ENDCOLOR%]", "")
+	s = s:gsub("%[ICON_[%w_]+%]", "")
+	return s
+end
+
 function HanHou.FounderNameOf(rec)
 	if not rec or (rec.founderType or -1) <= 0 then return "" end
 	local ok, nm = pcall(function()
@@ -505,7 +570,7 @@ function HanHou.FounderNameOf(rec)
 		end
 		return ""
 	end)
-	if ok then return nm or "" end
+	if ok then return StripMarkup(nm) end
 	return ""
 end
 
@@ -553,7 +618,25 @@ function HanHou.Candidates(slot, maxGroup, maxPerGroup)
 		end
 	end
 
-	-- 自己领土内、非城址、无改良、未被占的地块
+	-- 侯国不能相邻：先把已封侯国及其相邻格标记为不可用
+	local nearHouguo = {}
+	local houguoPlots = {}
+	for _, r in pairs(saved) do
+		if (r.plotX or -1) >= 0 then
+			houguoPlots[#houguoPlots + 1] = r
+		end
+	end
+	local function AdjacentToHouguo(plot)
+		for _, r in ipairs(houguoPlots) do
+			if Map.PlotDistance(plot:GetX(), plot:GetY(),
+				r.plotX, r.plotY) <= 1 then
+				return true
+			end
+		end
+		return false
+	end
+
+	-- 自己领土内、非城址、无改良、未被占、且不与已有侯国相邻的地块
 	local freePlots = {}
 	for i = 0, Map.GetNumPlots() - 1 do
 		local plot = Map.GetPlotByIndex(i)
@@ -564,18 +647,21 @@ function HanHou.Candidates(slot, maxGroup, maxPerGroup)
 			and not plot:IsMountain()
 			and plot:GetImprovementType() == -1
 			and not usedPlot[plot:GetX() * 10000 + plot:GetY()] then
-			freePlots[#freePlots + 1] = plot
+			if not AdjacentToHouguo(plot) then
+				freePlots[#freePlots + 1] = plot
+			end
 		end
 	end
 	if #freePlots == 0 then return {} end
 
 	-- 自己拥有的「治所城市」→ 郡
+	-- 禁军位封地不再固定长安：everywhere 可选，故 onlySeatName 恒为 nil
 	local onlySeatName = nil
-	if slot == 1 then onlySeatName = Locale.ConvertTextKey(JINJUN_CITY_KEY) end
 
 	local seats = {}
 	for city in p:Cities() do
 		local nm = CityName(city)
+		-- 禁军位也全国可选（封地不再固定长安），onlySeatName 保持 nil
 		if SEAT_OF[nm] and (not onlySeatName or nm == onlySeatName) then
 			seats[#seats + 1] = { jun = SEAT_OF[nm], city = city,
 				x = city:GetX(), y = city:GetY() }
@@ -588,10 +674,15 @@ function HanHou.Candidates(slot, maxGroup, maxPerGroup)
 	for _, s in ipairs(seats) do
 		if nGroup >= maxGroup then break end
 		-- 该郡未用县名（counties[1] 是治所 C00，跳过）
+		-- 禁军位例外：用「新建县」（长平县/冠军县），不占郡县表，也不受已用限制
 		local pool = {}
-		for k = 2, #s.jun.counties do
-			local key = s.jun.counties[k]
-			if not usedCounty[key] then pool[#pool + 1] = key end
+		if slot == 1 then
+			pool = { JINJUN_COUNTIES[1], JINJUN_COUNTIES[2] }
+		else
+			for k = 2, #s.jun.counties do
+				local key = s.jun.counties[k]
+				if not usedCounty[key] then pool[#pool + 1] = key end
+			end
 		end
 		if #pool > 0 then
 			local hits = {}
@@ -607,6 +698,8 @@ function HanHou.Candidates(slot, maxGroup, maxPerGroup)
 			for k, h in ipairs(hits) do
 				if #items >= maxPerGroup then break end
 				local ck = pool[k]
+				-- 禁军位：县名与地块无关（新建县由封号决定），取第一项占位
+				if slot == 1 then ck = JINJUN_COUNTIES[1] end
 				if not ck then break end
 				claimed[h.plot:GetPlotIndex()] = true
 				total = total + 1
@@ -661,6 +754,9 @@ function HanHou.CanEnfeoff(unit, slot)
 		if d.MIL < MIL_REQ then return false, "LOWRANK" end
 		return true, "OK"
 	end
+	if unit:GetUnitType() == GameInfoTypes[JINJUN_UNIT] then
+		return false, "JINJUNONLY"   -- 期门禁军只能受封禁军专属侯位
+	end
 	if d.MIL < MIL_REQ and d.WU < MIL_REQ then return false, "LOWRANK" end
 	return true, "OK"
 end
@@ -681,7 +777,8 @@ function HanHou.Enfeoff(unit, slot, cand)
 	local utype = unit:GetUnitType()
 	local t = GetPD(p)
 	t[slot] = {
-		countyKey = cand.countyKey,
+		-- 禁军位：由调用方传入 titleIdx 决定新建县（长平县/冠军县）
+		countyKey = (slot == 1 and cand.jinjunCountyKey) or cand.countyKey,
 		junKey    = cand.junKey,
 		plotX = cand.x, plotY = cand.y,
 		founder = unit:GetID(),
@@ -693,6 +790,7 @@ function HanHou.Enfeoff(unit, slot, cand)
 
 	-- 册封即列侯
 	EnsureLiehou(p, t[slot])
+	HanHou.NotifyChanged()
 	return true, "OK"
 end
 
@@ -738,6 +836,7 @@ function HanHou.Repair(slot)
 	p:ChangeGold(-REPAIR_COST)
 	r.state = "NORMAL"
 	SetPD(p, t)
+	HanHou.NotifyChanged()
 	return true, "OK"
 end
 
@@ -749,6 +848,7 @@ function HanHou.Strip(slot)
 	if r.state ~= "LOST" then return false, "STATE" end
 	t[slot] = nil
 	SetPD(p, t)
+	HanHou.NotifyChanged()
 	return true, "OK"
 end
 
@@ -822,41 +922,6 @@ function HanHou.SlotOfUnit(uid)
 	return nil
 end
 
-function HanHou.Repair(slot)
-	local p = HanHou.Player()
-	local t = GetPD(p)
-	local r = t[slot]
-	if not r then return false, "EMPTY" end
-	if r.state ~= "PILLAGED" then return false, "STATE" end
-	local plot = HanHou.PlotOf(r)
-	if not plot or plot:GetOwner() ~= p:GetID() then return false, "PLOT" end
-	if p:GetGold() < REPAIR_COST then return false, "GOLD" end
-	plot:SetImprovementPillaged(false)
-	p:ChangeGold(-REPAIR_COST)
-	r.state = "NORMAL"
-	SetPD(p, t)
-	return true, "OK"
-end
-
-function HanHou.Strip(slot)
-	local p = HanHou.Player()
-	local t = GetPD(p)
-	local r = t[slot]
-	if not r then return false, "EMPTY" end
-	if r.state ~= "LOST" then return false, "STATE" end
-	t[slot] = nil
-	SetPD(p, t)
-	return true, "OK"
-end
-
-function HanHou.Locate(slot)
-	local r = HanHou.Slots()[slot]
-	local plot = HanHou.PlotOf(r)
-	if not plot then return false end
-	UI.LookAt(plot, 1)
-	return true
-end
-
 -- 每回合校验：地块属己方 + 改良在 + 未掠夺 → NORMAL（状态可自愈）
 function HanHou.Validate()
 	local p = HanHou.Player()
@@ -885,5 +950,16 @@ function HanHou.Validate()
 		if (r.state or "NORMAL") == "NORMAL" then
 			EnsureLiehou(p, r)
 		end
+	end
+end
+
+--============================================================================================================
+-- 变更广播：HanHouFlag（地图旗帜）等监听者据此刷新
+--   注意：LuaEvents 的事件对象必须在所有 Context 加载后才可靠，
+--        所以这里只做「有则调用」的包装。
+--============================================================================================================
+function HanHou.NotifyChanged()
+	if LuaEvents and LuaEvents.HanHou_Changed then
+		LuaEvents.HanHou_Changed()
 	end
 end
