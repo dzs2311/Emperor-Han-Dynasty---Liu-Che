@@ -1,0 +1,645 @@
+--[[
+汉 MOD 编年数据层草案（Lua 5.1，UTF-8 无 BOM）
+
+加载与共享：
+- 可由多个 InGameUIAddin 分别 include。每个 Addin 的 Lua 状态各自持有本表，
+  实际计数通过 Players[Game.GetActivePlayer()] 的 ScriptData 共享。
+- 不在加载阶段访问 GameInfoTypes、Players、GameInfo 或玩家对象。
+
+文本：
+- name 仅为 ASCII 拼音调试名；界面显示必须使用 nameKey/historyKey/policyKey，
+  再交给 ConvertTextKey 转换，不在本数据层硬编码中文年号、纪事或政策文本。
+- wei 为可继续调整的军卫名额草案值。
+
+计数与计分：
+- ScriptData 使用 HANCHRON=WAR_HOU=1,WAR_CITY=2,...; 键段。
+- 重写该键段时保留 HANHOU 等其它字段；引擎读写均以 pcall 保护。
+- COUNTER_DEFS 的 cap 是“计入点数的次数上限”，不是存储截断上限。
+  原始次数始终保留，因此 SVC_WONDER 前 45 次每次 1 点，超出后每次 0.3 点。
+
+编年点数：
+- GetMeritPoints() = 战功 + 服务功绩。
+- GetPoints() = max(GetEraFloor(), GetMeritPoints())；时代保底与功绩取大值，
+  两者绝不相加。
+- GetEraFloor() 按当前玩家 GetCurrentEra() 对应 GameInfo.Eras[id].Type 映射；
+  任何读取失败或未知时代均按 0。征和没有时代保底，只能由功绩达到。
+
+侯国：
+- 正常编年侯国最多 6 个，另加期门 1 个；最终上限 7 = 编年 6 + 期门 1。
+]]
+
+HanChronicleData = {}
+
+local ERAS = {
+	{
+		name = "Jianyuan",
+		nameKey = "TXT_KEY_HAN_CHRON_ERA_0",
+		threshold = 0,
+		eraType = "ERA_ANCIENT",
+		historyKey = "TXT_KEY_HAN_CHRON_HIST_0",
+		policyKey = "TXT_KEY_HAN_CHRON_POLICY_0",
+		wei = 1,
+		wu = nil,
+		hou = false,
+	},
+	{
+		name = "Yuanguang",
+		nameKey = "TXT_KEY_HAN_CHRON_ERA_1",
+		threshold = 12,
+		eraType = "ERA_CLASSICAL",
+		historyKey = "TXT_KEY_HAN_CHRON_HIST_1",
+		policyKey = "TXT_KEY_HAN_CHRON_POLICY_1",
+		wei = 2,
+		wu = 8,
+		hou = false,
+	},
+	{
+		name = "Yuanshuo",
+		nameKey = "TXT_KEY_HAN_CHRON_ERA_2",
+		threshold = 21,
+		eraType = "ERA_MEDIEVAL",
+		historyKey = "TXT_KEY_HAN_CHRON_HIST_2",
+		policyKey = "TXT_KEY_HAN_CHRON_POLICY_2",
+		wei = 3,
+		wu = 9,
+		hou = true,
+	},
+	{
+		name = "Yuanshou",
+		nameKey = "TXT_KEY_HAN_CHRON_ERA_3",
+		threshold = 30,
+		eraType = "ERA_RENAISSANCE",
+		historyKey = "TXT_KEY_HAN_CHRON_HIST_3",
+		policyKey = "TXT_KEY_HAN_CHRON_POLICY_3",
+		wei = 4,
+		wu = 10,
+		hou = true,
+	},
+	{
+		name = "Yuanding",
+		nameKey = "TXT_KEY_HAN_CHRON_ERA_4",
+		threshold = 40,
+		eraType = "ERA_INDUSTRIAL",
+		historyKey = "TXT_KEY_HAN_CHRON_HIST_4",
+		policyKey = "TXT_KEY_HAN_CHRON_POLICY_4",
+		wei = 5,
+		wu = 11,
+		hou = true,
+	},
+	{
+		name = "Yuanfeng",
+		nameKey = "TXT_KEY_HAN_CHRON_ERA_5",
+		threshold = 51,
+		eraType = "ERA_MODERN",
+		historyKey = "TXT_KEY_HAN_CHRON_HIST_5",
+		policyKey = "TXT_KEY_HAN_CHRON_POLICY_5",
+		wei = 6,
+		wu = nil,
+		hou = true,
+	},
+	{
+		name = "Taichu",
+		nameKey = "TXT_KEY_HAN_CHRON_ERA_6",
+		threshold = 60,
+		eraType = "ERA_WORLDWAR",
+		historyKey = "TXT_KEY_HAN_CHRON_HIST_6",
+		policyKey = "TXT_KEY_HAN_CHRON_POLICY_6",
+		wei = 7,
+		wu = nil,
+		hou = true,
+	},
+	{
+		name = "Tianhan",
+		nameKey = "TXT_KEY_HAN_CHRON_ERA_7",
+		threshold = 70,
+		eraType = "ERA_POSTMODERN",
+		historyKey = "TXT_KEY_HAN_CHRON_HIST_7",
+		policyKey = "TXT_KEY_HAN_CHRON_POLICY_7",
+		wei = 8,
+		wu = nil,
+		hou = true,
+	},
+	{
+		name = "Taishi",
+		nameKey = "TXT_KEY_HAN_CHRON_ERA_8",
+		threshold = 80,
+		eraType = "ERA_INFORMATION",
+		historyKey = "TXT_KEY_HAN_CHRON_HIST_8",
+		policyKey = "TXT_KEY_HAN_CHRON_POLICY_8",
+		wei = 9,
+		wu = nil,
+		hou = false,
+	},
+	{
+		name = "Zhenghe",
+		nameKey = "TXT_KEY_HAN_CHRON_ERA_9",
+		threshold = 90,
+		eraType = nil,
+		historyKey = "TXT_KEY_HAN_CHRON_HIST_9",
+		policyKey = "TXT_KEY_HAN_CHRON_POLICY_9",
+		wei = 10,
+		wu = nil,
+		hou = false,
+	},
+	{
+		name = "Houyuan",
+		nameKey = "TXT_KEY_HAN_CHRON_ERA_10",
+		threshold = 104,
+		eraType = "ERA_FUTURE",
+		historyKey = "TXT_KEY_HAN_CHRON_HIST_10",
+		policyKey = "TXT_KEY_HAN_CHRON_POLICY_10",
+		wei = 11,
+		wu = nil,
+		hou = false,
+	},
+}
+
+HanChronicleData.ERAS = ERAS
+
+local COUNTER_ORDER = {
+	"WAR_HOU",
+	"WAR_CITY",
+	"WAR_ELITE",
+	"WAR_LEVEL",
+	"SVC_WONDER",
+	"SVC_NWONDER",
+	"SVC_ALLY",
+	"SVC_GP",
+	"SVC_CITY",
+	"SVC_EVENT",
+}
+
+local COUNTER_DEFS = {
+	WAR_HOU = { points = 4, cap = 7 },
+	WAR_CITY = { points = 1, cap = 30 },
+	WAR_ELITE = { points = 2, cap = 20 },
+	WAR_LEVEL = { points = 1, cap = 40 },
+	SVC_WONDER = { points = 1, cap = 45, overflowPoints = 0.3 },
+	SVC_NWONDER = { points = 0.5, cap = 12 },
+	SVC_ALLY = { points = 1, cap = 16 },
+	SVC_GP = { points = 1, cap = 25 },
+	SVC_CITY = { points = 1, cap = 12 },
+	SVC_EVENT = { points = 1, cap = 20 },
+}
+
+HanChronicleData.COUNTER_ORDER = COUNTER_ORDER
+HanChronicleData.COUNTER_DEFS = COUNTER_DEFS
+
+local SCRIPT_PREFIX = "HANCHRON="
+local ALLY_PREFIX = "HANCHRON_ALLIES="
+local HOU_MASK_PREFIX = "HANCHRON_HOUMASK="
+local MIGRATION_PREFIX = "HANCHRON_MIGRATED="
+local MAX_WU_LEVEL = 11
+
+local function NewZeroCounters()
+	local counters = {}
+	for i = 1, #COUNTER_ORDER do
+		counters[COUNTER_ORDER[i]] = 0
+	end
+	return counters
+end
+
+local function CleanNumber(value)
+	if type(value) ~= "number" or value ~= value then
+		return 0
+	end
+	if value == math.huge or value == -math.huge then
+		return 0
+	end
+	if value < 0 then
+		return 0
+	end
+	return value
+end
+
+-- 通用键段定位：只认段首或分号后的键名。
+local function FindSegment(data, prefix)
+	local searchFrom = 1
+	while true do
+		local segmentStart = string.find(data, prefix, searchFrom, true)
+		if segmentStart == nil then return nil end
+		if segmentStart == 1 or string.sub(data, segmentStart - 1, segmentStart - 1) == ";" then
+			local valueStart = segmentStart + #prefix
+			local semicolon = string.find(data, ";", valueStart, true)
+			return segmentStart, semicolon or #data, valueStart, (semicolon and semicolon - 1 or #data)
+		end
+		searchFrom = segmentStart + 1
+	end
+end
+
+local function FindChronicleSegment(data)
+	return FindSegment(data, SCRIPT_PREFIX)
+end
+
+local function ParseCounters(data)
+	local counters = NewZeroCounters()
+	if type(data) ~= "string" then
+		return counters
+	end
+
+	local segmentStart, _, valueStart, valueEnd = FindChronicleSegment(data)
+	if segmentStart == nil then
+		return counters
+	end
+
+	local payload = string.sub(data, valueStart, valueEnd)
+	for entry in string.gmatch(payload .. ",", "(.-),") do
+		local equals = string.find(entry, "=", 1, true)
+		if equals ~= nil then
+			local key = string.sub(entry, 1, equals - 1)
+			local value = tonumber(string.sub(entry, equals + 1))
+			if COUNTER_DEFS[key] ~= nil and value ~= nil then
+				counters[key] = CleanNumber(value)
+			end
+		end
+	end
+	return counters
+end
+
+local function SerializeCounters(counters)
+	local fields = {}
+	for i = 1, #COUNTER_ORDER do
+		local key = COUNTER_ORDER[i]
+		local value = CleanNumber(counters[key])
+		fields[i] = key .. "=" .. tostring(value)
+	end
+	return SCRIPT_PREFIX .. table.concat(fields, ",") .. ";"
+end
+
+local function ReplaceSegment(data, prefix, segment)
+	local segmentStart, segmentEnd = FindSegment(data, prefix)
+	if segmentStart ~= nil then
+		return string.sub(data, 1, segmentStart - 1) .. segment .. string.sub(data, segmentEnd + 1)
+	end
+	if data ~= "" and string.sub(data, -1) ~= ";" then data = data .. ";" end
+	return data .. segment
+end
+
+local function ReplaceChronicleSegment(data, segment)
+	return ReplaceSegment(data, SCRIPT_PREFIX, segment)
+end
+
+local function SafeReadScriptData()
+	local ok, data = pcall(function()
+		local player = Players[Game.GetActivePlayer()]
+		if player == nil then
+			return nil
+		end
+		local value = player:GetScriptData()
+		if value == nil then
+			return ""
+		end
+		return value
+	end)
+	if not ok or type(data) ~= "string" then
+		return false, ""
+	end
+	return true, data
+end
+
+local function SafeWriteScriptData(data)
+	local ok, written = pcall(function()
+		local player = Players[Game.GetActivePlayer()]
+		if player == nil then
+			return false
+		end
+		player:SetScriptData(data)
+		return true
+	end)
+	return ok and written == true
+end
+
+local function ReadCounterState()
+	local counters = NewZeroCounters()
+	local ok, data = SafeReadScriptData()
+	if ok then
+		counters = ParseCounters(data)
+	end
+	return counters, data, ok
+end
+
+local function SaveCounterState(counters, originalData)
+	local newData = ReplaceChronicleSegment(originalData, SerializeCounters(counters))
+	return SafeWriteScriptData(newData)
+end
+
+function HanChronicleData.GetCounters()
+	local counters = ReadCounterState()
+	return counters
+end
+
+function HanChronicleData.AddCounter(key, n)
+	if COUNTER_DEFS[key] == nil then
+		return nil
+	end
+
+	local delta = n
+	if delta == nil then
+		delta = 1
+	end
+	delta = tonumber(delta)
+	if delta == nil or delta ~= delta or delta == math.huge or delta == -math.huge then
+		return nil
+	end
+
+	local counters, data, ok = ReadCounterState()
+	if not ok then
+		return nil
+	end
+	counters[key] = CleanNumber(counters[key] + delta)
+	if not SaveCounterState(counters, data) then
+		return nil
+	end
+
+	HanChronicleData.NotifyChanged()
+	return counters[key]
+end
+
+function HanChronicleData.ResetCounters()
+	local counters, data, ok = ReadCounterState()
+	if not ok then
+		return false
+	end
+	counters = NewZeroCounters()
+	if not SaveCounterState(counters, data) then
+		return false
+	end
+	HanChronicleData.NotifyChanged()
+	return true
+end
+
+-- 同一城邦首次与当前玩家结盟才计 1 点；失去后重新结盟不重复计。
+-- 旧档一次性迁移：只从可可靠扫描的状态建立基准，不臆造历史事件。
+function HanChronicleData.MigrateLegacy()
+	local counters, data, ok = ReadCounterState()
+	if not ok then return false end
+	if FindSegment(data, MIGRATION_PREFIX) then return false end
+	if FindSegment(data, SCRIPT_PREFIX) then
+		data = ReplaceSegment(data, MIGRATION_PREFIX, MIGRATION_PREFIX .. "1;")
+		return SafeWriteScriptData(data)
+	end
+	local p = Players[Game.GetActivePlayer()]
+	if not p then return false end
+	local houCount, mask = 0, 0
+	local seg = (p:GetScriptData() or ""):match("HANHOU=([^;]*)") or ""
+	for part in seg:gmatch("([^|]+)") do
+		local slot = tonumber(part:match("^(%d+),"))
+		if slot and slot >= 1 and slot <= 7 then
+			houCount = houCount + 1
+			mask = mask + 2 ^ slot
+		end
+	end
+	counters.WAR_HOU = houCount
+	local allyCount = 0
+	local allies = {}
+	for i = 0, GameDefines.MAX_CIV_PLAYERS - 1 do
+		local minor = Players[i]
+		if minor and minor:IsMinorCiv() and minor:GetAlly() == p:GetTeam() then
+			allyCount = allyCount + 1
+			allies[#allies + 1] = tostring(i)
+		end
+	end
+	counters.SVC_ALLY = allyCount
+	for u in p:Units() do
+		if not u:IsDead() then
+			local d = HanMeritData and HanMeritData.Get and HanMeritData.Get(u)
+			if d then counters.WAR_LEVEL = counters.WAR_LEVEL + (d.MIL or 0) end
+		end
+	end
+	for c in p:Cities() do
+		if not c:IsOriginalCapital() and c:GetOriginalOwner() == p:GetID() then
+			counters.SVC_CITY = counters.SVC_CITY + 1
+		end
+		for row in GameInfo.Buildings() do
+			if c:IsHasBuilding(row.ID) then
+				local cls = GameInfo.BuildingClasses[row.BuildingClass]
+				if cls and (cls.MaxGlobalInstances or 0) == 1 then
+					counters.SVC_WONDER = counters.SVC_WONDER + 1
+				elseif cls and (cls.MaxPlayerInstances or 0) == 1 then
+					counters.SVC_NWONDER = counters.SVC_NWONDER + 1
+				end
+			end
+		end
+	end
+	data = ReplaceChronicleSegment(data, SerializeCounters(counters))
+	data = ReplaceSegment(data, HOU_MASK_PREFIX, HOU_MASK_PREFIX .. tostring(mask) .. ";")
+	data = ReplaceSegment(data, ALLY_PREFIX, ALLY_PREFIX .. table.concat(allies, ",") .. ";")
+	data = ReplaceSegment(data, MIGRATION_PREFIX, MIGRATION_PREFIX .. "1;")
+	local written = SafeWriteScriptData(data)
+	if written then HanChronicleData.NotifyChanged() end
+	return written
+end
+
+-- 每个侯位终身只计一次封侯战功，褫夺后重封不重复计。
+function HanChronicleData.RecordEnfeoffment(slot)
+	if type(slot) ~= "number" or slot < 1 or slot > 7 then return false end
+	local counters, data, ok = ReadCounterState()
+	if not ok then return false end
+	local _, _, vs, ve = FindSegment(data, HOU_MASK_PREFIX)
+	local mask = vs and tonumber(string.sub(data, vs, ve)) or 0
+	local bit = 2 ^ slot
+	if math.floor(mask / bit) % 2 == 1 then return false end
+	mask = mask + bit
+	counters.WAR_HOU = counters.WAR_HOU + 1
+	data = ReplaceChronicleSegment(data, SerializeCounters(counters))
+	data = ReplaceSegment(data, HOU_MASK_PREFIX, HOU_MASK_PREFIX .. tostring(mask) .. ";")
+	if not SafeWriteScriptData(data) then return false end
+	HanChronicleData.NotifyChanged()
+	return true
+end
+
+function HanChronicleData.RecordAlliance(iMinor)
+	if type(iMinor) ~= "number" then return false end
+	local counters, data, ok = ReadCounterState()
+	if not ok then return false end
+	local _, _, vs, ve = FindSegment(data, ALLY_PREFIX)
+	local payload = vs and string.sub(data, vs, ve) or ""
+	local token = "," .. tostring(iMinor) .. ","
+	if string.find("," .. payload .. ",", token, 1, true) then return false end
+	counters.SVC_ALLY = counters.SVC_ALLY + 1
+	data = ReplaceChronicleSegment(data, SerializeCounters(counters))
+	local ids = (payload == "" and "" or payload .. ",") .. tostring(iMinor)
+	data = ReplaceSegment(data, ALLY_PREFIX, ALLY_PREFIX .. ids .. ";")
+	if not SafeWriteScriptData(data) then return false end
+	HanChronicleData.NotifyChanged()
+	return true
+end
+
+function HanChronicleData.GetWarPoints()
+	local counters = HanChronicleData.GetCounters()
+	return math.min(counters.WAR_HOU, COUNTER_DEFS.WAR_HOU.cap) * COUNTER_DEFS.WAR_HOU.points
+		+ math.min(counters.WAR_CITY, COUNTER_DEFS.WAR_CITY.cap) * COUNTER_DEFS.WAR_CITY.points
+		+ math.min(counters.WAR_ELITE, COUNTER_DEFS.WAR_ELITE.cap) * COUNTER_DEFS.WAR_ELITE.points
+		+ math.min(counters.WAR_LEVEL, COUNTER_DEFS.WAR_LEVEL.cap) * COUNTER_DEFS.WAR_LEVEL.points
+end
+
+function HanChronicleData.GetServicePoints()
+	local counters = HanChronicleData.GetCounters()
+	local wonders = math.min(counters.SVC_WONDER, COUNTER_DEFS.SVC_WONDER.cap)
+		* COUNTER_DEFS.SVC_WONDER.points
+	wonders = wonders + math.max(counters.SVC_WONDER - COUNTER_DEFS.SVC_WONDER.cap, 0)
+		* COUNTER_DEFS.SVC_WONDER.overflowPoints
+
+	return wonders
+		+ math.min(counters.SVC_NWONDER, COUNTER_DEFS.SVC_NWONDER.cap) * COUNTER_DEFS.SVC_NWONDER.points
+		+ math.min(counters.SVC_ALLY, COUNTER_DEFS.SVC_ALLY.cap) * COUNTER_DEFS.SVC_ALLY.points
+		+ math.min(counters.SVC_GP, COUNTER_DEFS.SVC_GP.cap) * COUNTER_DEFS.SVC_GP.points
+		+ math.min(counters.SVC_CITY, COUNTER_DEFS.SVC_CITY.cap) * COUNTER_DEFS.SVC_CITY.points
+		+ math.min(counters.SVC_EVENT, COUNTER_DEFS.SVC_EVENT.cap) * COUNTER_DEFS.SVC_EVENT.points
+end
+
+function HanChronicleData.GetEraFloor()
+	local ok, floor = pcall(function()
+		-- 字符串键映射不需要 GameInfoTypes，且只在真正查询时代时访问 GameInfo。
+		local floorByEraType = {
+			ERA_ANCIENT = 0,
+			ERA_CLASSICAL = 12,
+			ERA_MEDIEVAL = 21,
+			ERA_RENAISSANCE = 30,
+			ERA_INDUSTRIAL = 40,
+			ERA_MODERN = 51,
+			ERA_WORLDWAR = 60,
+			ERA_POSTMODERN = 70,
+			ERA_INFORMATION = 80,
+			-- 未来保底不得跳过「征和仅由功绩推进」：
+			-- 功绩不足 90 时停在太始，达到 90 后可继续至后元。
+			ERA_FUTURE = function(merit) return merit >= 90 and 104 or 80 end,
+		}
+		local player = Players[Game.GetActivePlayer()]
+		if player == nil then
+			return 0
+		end
+		local eraID = player:GetCurrentEra()
+		local eraInfo = GameInfo.Eras[eraID]
+		if eraInfo == nil then
+			return 0
+		end
+		local mapped = floorByEraType[eraInfo.Type] or 0
+		if type(mapped) == "function" then
+			return mapped(HanChronicleData.GetMeritPoints())
+		end
+		return mapped
+	end)
+	if ok and type(floor) == "number" then
+		return floor
+	end
+	return 0
+end
+
+function HanChronicleData.GetMeritPoints()
+	return HanChronicleData.GetWarPoints() + HanChronicleData.GetServicePoints()
+end
+
+function HanChronicleData.GetPoints()
+	return math.max(HanChronicleData.GetEraFloor(), HanChronicleData.GetMeritPoints())
+end
+
+function HanChronicleData.GetEraIndex()
+	local points = HanChronicleData.GetPoints()
+	local index = 0
+	for i = 1, #ERAS do
+		if points >= ERAS[i].threshold then
+			index = i - 1
+		else
+			break
+		end
+	end
+	return index
+end
+
+function HanChronicleData.GetEra()
+	return ERAS[HanChronicleData.GetEraIndex() + 1]
+end
+
+function HanChronicleData.GetNextEra()
+	return ERAS[HanChronicleData.GetEraIndex() + 2]
+end
+
+function HanChronicleData.GetProgress()
+	local points = HanChronicleData.GetPoints()
+	local era = HanChronicleData.GetEra()
+	local nextEra = HanChronicleData.GetNextEra()
+	local currentThreshold = era.threshold
+	if nextEra == nil then
+		return points, currentThreshold, nil, 1
+	end
+
+	local nextThreshold = nextEra.threshold
+	local progress = (points - currentThreshold) / (nextThreshold - currentThreshold)
+	progress = math.max(0, math.min(1, progress))
+	return points, currentThreshold, nextThreshold, progress
+end
+
+function HanChronicleData.GetWeiMax()
+	return HanChronicleData.GetEra().wei
+end
+
+function HanChronicleData.GetNormalHouCount()
+	local count = 0
+	local lastReached = HanChronicleData.GetEraIndex() + 1
+	for i = 1, lastReached do
+		if ERAS[i].hou == true then
+			count = count + 1
+		end
+	end
+	return count
+end
+
+function HanChronicleData.GetTotalHouCap()
+	return HanChronicleData.GetNormalHouCount() + 1
+end
+
+local function FindWuEra(level)
+	for i = 1, #ERAS do
+		if ERAS[i].wu == level then
+			return ERAS[i]
+		end
+	end
+	return nil
+end
+
+function HanChronicleData.CanBuyWu(level)
+	if type(level) ~= "number" or level ~= level then
+		return false
+	end
+	if level < 8 then
+		return true
+	end
+	if level > MAX_WU_LEVEL or level ~= math.floor(level) then
+		return false
+	end
+
+	local era = FindWuEra(level)
+	if era == nil then
+		return false
+	end
+	return HanChronicleData.GetPoints() >= era.threshold
+end
+
+-- 返回门槛点数与可本地化的纪年 nameKey；无门槛或非法等级时名称为 nil。
+function HanChronicleData.GetWuRequirement(level)
+	if type(level) ~= "number" or level ~= level then
+		return nil, nil
+	end
+	if level < 8 then
+		return 0, nil
+	end
+	if level > MAX_WU_LEVEL or level ~= math.floor(level) then
+		return nil, nil
+	end
+
+	local era = FindWuEra(level)
+	if era == nil then
+		return nil, nil
+	end
+	return era.threshold, era.nameKey
+end
+
+function HanChronicleData.NotifyChanged()
+	local ok = pcall(function()
+		if LuaEvents ~= nil and LuaEvents.HanChronicle_Updated ~= nil then
+			LuaEvents.HanChronicle_Updated()
+		end
+	end)
+	return ok
+end

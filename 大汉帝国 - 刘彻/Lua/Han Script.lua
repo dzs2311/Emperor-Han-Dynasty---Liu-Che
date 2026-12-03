@@ -5,6 +5,7 @@
 include("FLuaVector.lua")
 -- SP Code
 include("UtilityFunctions")
+include("HanChronicleData")
 --------------------------------------------------------------
 local KnightID              = GameInfo.UnitPromotions["PROMOTION_KNIGHT_COMBAT"].ID
 local TankID                = GameInfo.UnitPromotions["PROMOTION_TANK_COMBAT"].ID
@@ -1318,9 +1319,14 @@ GameEvents.CityConstructed.Add(function(iPlayer, iCity, iBuilding)
 	HanDuhuRefreshUpkeep(iPlayer)
 	HanDuhuRefreshGuard(iPlayer)
 end)
-GameEvents.CityCaptureComplete.Add(function(iPlayer, iCity)
-	HanDuhuRefreshUpkeep(iPlayer)
-	HanDuhuRefreshGuard(iPlayer)
+GameEvents.CityCaptureComplete.Add(function(iOldOwner, bIsCapital, iX, iY, iNewOwner)
+	-- MPDLL 的第 1 参是旧主人，第 5 参才是新主人。
+	HanDuhuRefreshUpkeep(iOldOwner)
+	HanDuhuRefreshGuard(iOldOwner)
+	if iNewOwner ~= iOldOwner then
+		HanDuhuRefreshUpkeep(iNewOwner)
+		HanDuhuRefreshGuard(iNewOwner)
+	end
 end)
 GameEvents.PlayerAdoptPolicy.Add(function(iPlayer, iPolicy)
 	HanDuhuRefreshUpkeep(iPlayer)
@@ -1523,3 +1529,80 @@ function HanDuhuClaims(iPlayer)
 end
 
 GameEvents.PlayerDoTurn.Add(HanDuhuDoTurn)
+
+--==========================================================================================================================
+-- 大汉编年：事件计数（签名以本机 MPDLL 源码为准）
+--==========================================================================================================================
+local function HanChronicleTarget(iPlayer)
+	local p = Players[iPlayer]
+	if not p or not p:IsAlive() or not p:IsHuman() then return false end
+	if iPlayer ~= Game.GetActivePlayer() then return false end
+	return p:GetCivilizationType() == GameInfoTypes.CIVILIZATION_SP_HAN
+end
+
+local function HanChronicleBump(key, n)
+	if not HanChronicleData.AddCounter(key, n or 1) then
+		print("[Han] Chronicle counter write failed: " .. tostring(key))
+	end
+end
+
+GameEvents.CityCaptureComplete.Add(function(iOldOwner, bIsCapital, iX, iY, iNewOwner,
+	iOldPopulation, bConquest, iGWPresent, iGWXferred, iCityID)
+	if bConquest and iOldOwner ~= iNewOwner and HanChronicleTarget(iNewOwner) then
+		HanChronicleBump("WAR_CITY")
+	end
+end)
+
+GameEvents.CityConstructed.Add(function(iPlayer, iCity, iBuilding, bGold, bFaith)
+	if not HanChronicleTarget(iPlayer) then return end
+	local info = GameInfo.Buildings[iBuilding]
+	local cls = info and GameInfo.BuildingClasses[info.BuildingClass]
+	if not cls then return end
+	if (cls.MaxGlobalInstances or 0) == 1 then
+		HanChronicleBump("SVC_WONDER")
+	elseif (cls.MaxPlayerInstances or 0) == 1 then
+		HanChronicleBump("SVC_NWONDER")
+	end
+end)
+
+GameEvents.PlayerCityFounded.Add(function(iPlayer, x, y)
+	if not HanChronicleTarget(iPlayer) then return end
+	local plot = Map.GetPlot(x, y)
+	local city = plot and plot:GetPlotCity()
+	if city and city:GetOwner() == iPlayer and not city:IsOriginalCapital()
+	and city:GetOriginalOwner() == iPlayer then
+		HanChronicleBump("SVC_CITY")
+	end
+end)
+
+GameEvents.SetAlly.Add(function(iMinor, iOldAlly, iNewAlly)
+	if iNewAlly ~= iOldAlly and HanChronicleTarget(iNewAlly) then
+		HanChronicleData.RecordAlliance(iMinor)
+	end
+end)
+
+GameEvents.UnitCreated.Add(function(iPlayer, iUnit, iUnitType, x, y)
+	if not HanChronicleTarget(iPlayer) then return end
+	local u = Players[iPlayer]:GetUnitByID(iUnit)
+	if u and not u:IsDead() and u:IsGreatPerson() then HanChronicleBump("SVC_GP") end
+end)
+
+GameEvents.CityCreated.Add(function(iPlayer, iCity, iProject, bGold, bFaith)
+	if not HanChronicleTarget(iPlayer) then return end
+	local info = GameInfo.Projects[iProject]
+	local t = info and info.Type
+	if t == "PROJECT_HAN_ELITE_RIDER_TRAINING"
+	or t == "PROJECT_HAN_ELITE_MECH_TRAINING" then
+		HanChronicleBump("WAR_ELITE")
+	end
+end)
+
+GameEvents.PlayerDoTurn.Add(function(iPlayer)
+	if HanChronicleTarget(iPlayer) then HanChronicleData.NotifyChanged() end
+end)
+print("[Han] Chronicle hooks loaded")
+Events.LoadScreenClose.Add(function()
+	if HanChronicleTarget(Game.GetActivePlayer()) then
+		HanChronicleData.MigrateLegacy()
+	end
+end)

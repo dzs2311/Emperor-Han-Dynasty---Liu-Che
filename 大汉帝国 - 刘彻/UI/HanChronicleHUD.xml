@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context ColorSet="Beige_Black" Font="TwCenMT14" FontStyle="Shadow">
+
+	<!-- 编年折叠条：360×88，与单位面板爵位牌（HanMeritPlaque，360×64）同宽
+	     背景用爵位牌同款 Style="BaseButton"（Grid9FrameButtons，切角 8px）
+	     字体仅用原版存在的 TwCenMT14/16/18/20（11/15/19 不存在，会触发 font error）
+	     顶栏资源条高 32px，这里贴其下沿 y=34，给下方回合提示让出空间 -->
+	<Container ID="HUDRoot" Anchor="C,T" Offset="0,34" Size="360,88">
+
+		<GridButton ID="HUDFrame" Anchor="L,T" Offset="0,0" Size="360,88"
+		            Style="BaseButton" ConsumeMouse="0"/>
+
+		<Button ID="HUDToggle" Anchor="L,T" Offset="0,0" Size="360,30"
+		        Texture="Han_Blank.dds" ConsumeMouse="1"/>
+
+		<Label ID="EraName" Anchor="L,T" Offset="18,9" Size="76,24" Font="TwCenMT20" ColorSet="Beige_Black"/>
+		<Label ID="NextEra" Anchor="L,T" Offset="88,12" Size="80,16" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<!-- 右对齐：R 锚点偏移向内为正，且不给 Size（自动贴合文本），否则会溢出框外 -->
+		<Label ID="Points" Anchor="R,T" Offset="18,11" Font="TwCenMT16" ColorSet="Beige_Black"/>
+
+		<!-- 进度条：3px 细槽；与纪年点隔 10px，避免糊成粗黑带 -->
+		<Box Anchor="L,T" Offset="18,32" Size="324,3" Color="8,13,11,235"/>
+		<Box Anchor="L,T" Offset="18,32" Size="324,1" Color="72,64,48,200"/>
+		<Box ID="ProgressFill" Anchor="L,T" Offset="18,32" Size="0,3" Color="224,184,96,255"/>
+
+		<!-- 11 段纪年点：已完成(暗金) / 当前(亮金加高) / 未达(深灰) -->
+		<Box ID="Dot0"  Anchor="L,T" Offset="18,42"  Size="26,3" Color="150,120,70,255"/>
+		<Box ID="Dot1"  Anchor="L,T" Offset="47,42"  Size="26,3" Color="150,120,70,255"/>
+		<Box ID="Dot2"  Anchor="L,T" Offset="76,41"  Size="26,5" Color="236,198,112,255"/>
+		<Box ID="Dot3"  Anchor="L,T" Offset="105,42" Size="26,3" Color="58,54,44,255"/>
+		<Box ID="Dot4"  Anchor="L,T" Offset="134,42" Size="26,3" Color="58,54,44,255"/>
+		<Box ID="Dot5"  Anchor="L,T" Offset="163,42" Size="26,3" Color="58,54,44,255"/>
+		<Box ID="Dot6"  Anchor="L,T" Offset="192,42" Size="26,3" Color="58,54,44,255"/>
+		<Box ID="Dot7"  Anchor="L,T" Offset="221,42" Size="26,3" Color="58,54,44,255"/>
+		<Box ID="Dot8"  Anchor="L,T" Offset="250,42" Size="26,3" Color="58,54,44,255"/>
+		<Box ID="Dot9"  Anchor="L,T" Offset="279,42" Size="26,3" Color="58,54,44,255"/>
+		<Box ID="Dot10" Anchor="L,T" Offset="308,42" Size="34,3" Color="58,54,44,255"/>
+
+		<Box Anchor="L,T" Offset="18,52" Size="324,1" Color="150,122,72,175"/>
+
+		<!-- 五段入口：按内容宽度分配（宝物含 x/10 需更宽），整排 18..342 刚好用满
+		     竖线分隔比 15×15 菱形缩到 6px 更清晰 -->
+		<Button ID="InfoRank" Anchor="L,T" Offset="18,55" Size="62,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+			<Label ID="InfoRankText" Anchor="C,C" Offset="0,-1" Size="62,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		</Button>
+		<Box Anchor="L,T" Offset="80,60" Size="1,14" Color="150,122,72,180"/>
+		<Button ID="InfoMerit" Anchor="L,T" Offset="81,55" Size="62,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+			<Label ID="InfoMeritText" Anchor="C,C" Offset="0,-1" Size="62,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		</Button>
+		<Box Anchor="L,T" Offset="143,60" Size="1,14" Color="150,122,72,180"/>
+		<Button ID="InfoTreasure" Anchor="L,T" Offset="144,55" Size="74,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+			<Label ID="InfoTreasureText" Anchor="C,C" Offset="0,-1" Size="74,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		</Button>
+		<Box Anchor="L,T" Offset="218,60" Size="1,14" Color="150,122,72,180"/>
+		<Button ID="InfoDuhu" Anchor="L,T" Offset="219,55" Size="61,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+			<Label ID="InfoDuhuText" Anchor="C,C" Offset="0,-1" Size="61,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		</Button>
+		<Box Anchor="L,T" Offset="280,60" Size="1,14" Color="150,122,72,180"/>
+		<Button ID="InfoHou" Anchor="L,T" Offset="281,55" Size="61,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+			<Label ID="InfoHouText" Anchor="C,C" Offset="0,-1" Size="61,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		</Button>
+	</Container>
+
+	<!-- 展开列表：同宽 360 -->
+	<Container ID="HUDListRoot" Anchor="C,T" Offset="0,126" Size="360,320" Hidden="True">
+		<Grid ID="HUDListFrame" Anchor="L,T" Offset="0,0" Size="360,320" Style="Grid9Detail48"/>
+		<Stack ID="HudEraStack" Anchor="L,T" Offset="18,14" StackGrowth="Bottom" Padding="0"/>
+		<Box Anchor="L,T" Offset="18,282" Size="324,1" Color="150,122,72,150"/>
+		<GridButton ID="DetailBtn" Anchor="L,T" Offset="100,284" Size="160,24" Style="BaseButton" ConsumeMouse="1">
+			<Label Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"
+			       String="TXT_KEY_HAN_CHRON_DETAIL"/>
+		</GridButton>
+	</Container>
+
+	<Instance Name="ChronHudRow">
+		<Container ID="HudRowRoot" Size="324,24">
+			<Label ID="HudRowName" Anchor="L,T" Offset="6,4" Size="72,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
+			<Label ID="HudRowThreshold" Anchor="L,T" Offset="82,4" Size="90,16" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="HudRowStatus" Anchor="R,T" Offset="6,4" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		</Container>
+	</Instance>
+
+</Context>

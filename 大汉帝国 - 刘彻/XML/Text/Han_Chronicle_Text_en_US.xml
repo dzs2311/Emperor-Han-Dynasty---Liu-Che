@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+<Language_en_US>
+	<Row Tag="TXT_KEY_HAN_CHRON_TITLE">
+		<Text>Han Chronicle</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_SUBTITLE">
+		<Text>Progress is the greater of the era floor and war + service merit; they are not added together.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
+		<Text>Timeline</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_POINTS">
+		<Text>Current points</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_WAR">
+		<Text>War merit</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_SERVICE">
+		<Text>Service merit</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_FLOOR_FMT">
+		<Text>Era floor {1_Num} · Merit {2_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE">
+		<Text>War merit sources</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_SERVICE_SOURCE">
+		<Text>Service merit sources</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE_TEXT">
+		<Text>Enfeoffment 4×7 · City capture 1×30[NEWLINE]Elite programme 2×20 · Unit promotion 1×40</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_SERVICE_SOURCE_TEXT">
+		<Text>World wonders 1×45 (0.3 each thereafter) · National wonders 0.5×12[NEWLINE]First alliances 1×16 · Great People 1×25[NEWLINE]Founded cities 1×12 · Historical events 1×20</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_RULES">
+		<Text>Era progression supplies a floor; merit can unlock eras early.[NEWLINE]Information guarantees Taishi; Zhenghe requires merit.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_DETAIL">
+		<Text>Chronicle details ›</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_CURRENT_FMT">
+		<Text>Current {1_Str} · Next {2_Str}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_THRESHOLD_FMT">
+		<Text>{1_Num} pts</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_REACHED">
+		<Text>Reached</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_CURRENT">
+		<Text>Current</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_LOCKED">
+		<Text>Locked</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_REMAIN_FMT">
+		<Text>{1_Num} to go</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_NONE">
+		<Text>None</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_NO_FLOOR">
+		<Text>Merit only</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_FLOOR_SUFFIX">
+		<Text> floor</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_BADGE_HOU">
+		<Text>Fief +1</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WU">
+		<Text>Martial rank {1_Num} · {2_Str}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_BADGE_POLICY">
+		<Text>Policy · </Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WEI">
+		<Text>Guard slots {1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK">
+		<Text>Ranks {1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT">
+		<Text>Merit {1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE">
+		<Text>Relics {1_Num}/10</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_DUHU">
+		<Text>Duhu {1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_HOU">
+		<Text>Fiefs {1_Num}/7</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK_TIP">
+		<Text>Peerage overview. Guard slots: {1_Num}.[NEWLINE]Select a combat unit first.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT_TIP">
+		<Text>War {1_Num} + service {2_Num}.[NEWLINE]Click for chronicle details.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE_TIP">
+		<Text>Han treasury. The relic system remains; its display comes later.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_DUHU_TIP">
+		<Text>Duhu administration. Select a city with a Protectorate first.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_HOU_TIP">
+		<Text>Marquis roster. Select an eligible unit first.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_ERA_0">
+		<Text>Jianyuan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_HIST_0">
+		<Text>The Examination System</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_0">
+		<Text>Confucianism</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_ERA_1">
+		<Text>Yuanguang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_HIST_1">
+		<Text>The Mayi Plot</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_1">
+		<Text>Mayi Plot</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_ERA_2">
+		<Text>Yuanshuo</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_HIST_2">
+		<Text>Wei Qing Recovers Henan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_2">
+		<Text>Decree of Grace</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_ERA_3">
+		<Text>Yuanshou</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_HIST_3">
+		<Text>Huo Qubing Enfeoffed</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_3">
+		<Text>Salt and Iron Monopoly</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_ERA_4">
+		<Text>Yuanding</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_HIST_4">
+		<Text>Nanyue Submits</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_4">
+		<Text>Examination System</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_ERA_5">
+		<Text>Yuanfeng</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_HIST_5">
+		<Text>Fengshan at Mount Tai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_5">
+		<Text>Fengshan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_ERA_6">
+		<Text>Taichu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_HIST_6">
+		<Text>War of Dayuan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_6">
+		<Text>Heavenly Horses</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_ERA_7">
+		<Text>Tianhan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_HIST_7">
+		<Text>Li Ling and Su Wu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_7">
+		<Text>Su Wu's Staff</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_ERA_8">
+		<Text>Taishi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_HIST_8">
+		<Text>The Western Protectorate</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_8">
+		<Text>Protectorate</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_ERA_9">
+		<Text>Zhenghe</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_HIST_9">
+		<Text>The Witchcraft Affair</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_9">
+		<Text>Witchcraft</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_ERA_10">
+		<Text>Houyuan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_HIST_10">
+		<Text>The Luntai Edict</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_10">
+		<Text>Luntai Edict</Text>
+	</Row>
+</Language_en_US>
+</GameData>

@@ -1,6 +1,7 @@
 include ("IconSupport");
 include ("MenuUtils");
 include ("FLuaVector.lua");
+include("HanChronicleData")
 print("=========================================================Han Events Load!=========================================================")
 
 -- Hide dialog by default.
@@ -112,6 +113,10 @@ function HanHistoryEvents(player)
 			local LANDTotal =  capCity:GetFreeExperience() + capCity:GetDomainFreeExperience(domainLandID)
 			NewUnit:ChangeExperience(LANDTotal)
 		end
+    end
+    if numEvent >= 1 and numEvent <= 4 and player:IsHuman()
+    and player:GetID() == Game.GetActivePlayer() then
+        HanChronicleData.AddCounter("SVC_EVENT", 1)
     end
     numEvent = 0
 end

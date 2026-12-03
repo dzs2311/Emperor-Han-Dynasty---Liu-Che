@@ -23,10 +23,11 @@ HanMeritData.WEI_MAX = 11      -- 军卫名额上限
 HanMeritData.MIL_CUM = { 2, 5, 9, 15, 23, 34, 48, 66, 88, 116, 150 }
 
 -- 武功爵：购买第 N 级的价格
-HanMeritData.WU_PRICE = { 100, 150, 200, 300, 450, 650, 900, 1200, 1000, 1500, 2000 }
+HanMeritData.WU_PRICE = { 100, 150, 200, 300, 450, 650, 900, 1000, 1200, 1500, 2000 }
 
 -- 8-11 级所需纪年（占位：等编年系统接入后改为读玩家 ScriptData 的 HAN_ERA）
-HanMeritData.ERA_NEED = { 0, 0, 0, 0, 0, 0, 0, 0, 12, 21, 30, 40 }
+-- 武功爵 8/9/10/11 级所需编年点数：元光 12 / 元朔 21 / 元狩 30 / 元鼎 40
+HanMeritData.ERA_NEED = { 0, 0, 0, 0, 0, 0, 0, 12, 21, 30, 40 }
 
 --============================================================================================================
 -- 二、晋升 ID 缓存（GameInfoTypes 查询有开销）
@@ -245,20 +246,41 @@ function HanMeritData.IsEliteType(ut)
 	return false
 end
 
--- 已占用的军卫名额（读玩家 ScriptData 的 HAN_WEI_USED）
+-- 已占用的军卫名额：以存活单位的实际 WU 为准。
+-- 不依赖 HAN_WEI_USED：该键没有写入者，且单位阵亡后名额必须自然释放。
 function HanMeritData.GetWeiUsed()
 	local p = Players[Game.GetActivePlayer()]
 	if not p then return 0 end
 	local n = 0
-	for k, v in (p:GetScriptData() or ""):gmatch("([%w_]+)=(%-?%d+)") do
-		if k == "HAN_WEI_USED" then n = tonumber(v) or 0 end
+	for u in p:Units() do
+		if not u:IsDead() then
+			local d = HanMeritData.Get(u)
+			if d and (d.WU or 0) >= 11 then n = n + 1 end
+		end
 	end
 	return n
 end
 
--- 纪年序号（占位：等编年系统）
+-- 编年：当前纪年序号与点数；数据层未载入时保留安全回退。
 function HanMeritData.GetEraIndex()
+	if HanChronicleData and HanChronicleData.GetEraIndex then
+		return HanChronicleData.GetEraIndex()
+	end
 	return 0
+end
+
+function HanMeritData.GetEraPoints()
+	if HanChronicleData and HanChronicleData.GetPoints then
+		return HanChronicleData.GetPoints()
+	end
+	return 0
+end
+
+function HanMeritData.GetWeiMax()
+	if HanChronicleData and HanChronicleData.GetWeiMax then
+		return HanChronicleData.GetWeiMax()
+	end
+	return HanMeritData.WEI_MAX
 end
 
 --============================================================================================================

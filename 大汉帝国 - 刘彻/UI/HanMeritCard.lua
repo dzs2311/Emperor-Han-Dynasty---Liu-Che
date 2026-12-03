@@ -15,13 +15,7 @@ local g_Unit=nil; local g_UnitID=-1; local g_Open=false
 local GetD=HanMeritData.Get
 local MilName=HanMeritData.MilName
 local WuName=HanMeritData.WuName
-local function GetWei()
-	print("[Card] header ok")
-	local p=Players[Game.GetActivePlayer()]; if not p then return 0 end
-	local n=0
-	for k,v in (p:GetScriptData() or ""):gmatch("([%w_]+)=(%-?%d+)") do if k=="HAN_WEI_USED" then n=tonumber(v) or 0 end end
-	return n
-end
+local GetWei=HanMeritData.GetWeiUsed
 local IsEliteType=HanMeritData.IsEliteType
 local MilEffects=HanMeritData.MilEffects
 local SLOT_PROMOS=HanMeritData.SLOT_PROMOS
@@ -284,7 +278,7 @@ local function Render(u)
 		local gpct = (wuPrice > 0) and math.min(1, goldNow / wuPrice) or 1
 		Controls.PrimBarFill:SetSizeVal(math.max(4, math.floor(286 * gpct)), 8)
 		Controls.PrimBarFill:SetColor(Vector4(BAR_WU[1], BAR_WU[2], BAR_WU[3], 1))
-		Controls.PrimSrc:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_GOLD").." "..p:GetGold().." · "..Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_WEI").." "..GetWei().." / 11")
+		Controls.PrimSrc:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_GOLD").." "..p:GetGold().." · "..Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_WEI").." "..GetWei().." / "..HanMeritData.GetWeiMax())
 		print("[Card] before ShowPromos WU")
 		ShowPromos("WU", d.WU)
 		print("[Card] after ShowPromos WU")
@@ -515,6 +509,11 @@ function SetPanelsSpread(open)
 	ApplyDim(open)
 end
 
+LuaEvents.HanHou_OpenRoster.Add(function(unitID)
+	Open(unitID)
+	if g_Open and g_Unit then HouToggle(true) end
+end)
+
 function HouToggle(show)
 	g_HouOpen=show
 	Controls.HouDrawer:SetHide(not show)
@@ -631,6 +630,8 @@ local function RenderRoster()
 						tagCtl:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_JINJUN_ONLY_TAG"))
 					elseif why == "LOWRANK" then
 						tagCtl:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_LOWRANK_TAG"))
+					elseif why == "CHRONICLE" or why == "FULL" then
+						tagCtl:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_CHRON_LOCKED"))
 					else
 						tagCtl:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_CANDENY"))
 					end

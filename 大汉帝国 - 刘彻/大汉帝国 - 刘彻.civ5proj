@@ -147,6 +147,16 @@
         <Type>UpdateDatabase</Type>
         <FileName>XML/Text/Han_Merit_Text_en_US.xml</FileName>
       </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>XML/Text/Han_Chronicle_Text_zh_CN.xml</FileName>
+      </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>XML/Text/Han_Chronicle_Text_en_US.xml</FileName>
+      </Action>
     </ModActions>
     <ModContent>
       <Content>
@@ -190,6 +200,18 @@
         <Name>HanHouFlag</Name>
         <Description>HanHouFlag</Description>
         <FileName>UI/HanHouFlag.xml</FileName>
+      </Content>
+      <Content>
+        <Type>InGameUIAddin</Type>
+        <Name>HanChronicle</Name>
+        <Description>HanChronicle</Description>
+        <FileName>UI/HanChronicle.xml</FileName>
+      </Content>
+      <Content>
+        <Type>InGameUIAddin</Type>
+        <Name>HanChronicleHUD</Name>
+        <Description>HanChronicleHUD</Description>
+        <FileName>UI/HanChronicleHUD.xml</FileName>
       </Content>
       <Content>
         <Type>UnitPanelAddin</Type>
@@ -971,6 +993,38 @@
     <Content Include="UI\HanHouFlag.lua">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\Art\Chron\Han_ChronFrame.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\HanChronicleData.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\HanChronicle.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\HanChronicle.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\HanChronicleHUD.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\HanChronicleHUD.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="XML\Text\Han_Chronicle_Text_zh_CN.xml">
+      <SubType>Xml</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+    <Content Include="XML\Text\Han_Chronicle_Text_en_US.xml">
+      <SubType>Xml</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
     <Content Include="Art\Icons\Han_Merit_16.dds">
       <SubType>Lua</SubType>

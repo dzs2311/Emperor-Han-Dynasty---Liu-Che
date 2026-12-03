@@ -6,6 +6,8 @@
   · 7 个侯位，第 1 位为「期门禁军」专属（固定长安，长平侯 / 冠军侯 二选一）
 ========================================================================== ]]
 
+include("HanChronicleData")
+
 local HOU_MAX = 7
 local JINJUN_UNIT = "UNIT_HAN_ELITE_RIDER"
 local JINJUN_CITY_KEY = "TXT_KEY_HAN_HOU_S00"
@@ -243,6 +245,11 @@ end
 HanHou = {}
 
 function HanHou.GetMax() return HOU_MAX end
+function HanHou.GetUnlockedMax() return HanChronicleData.GetTotalHouCap() end
+function HanHou.IsSlotUnlocked(slot)
+	if slot == 1 then return true end   -- 期门特例
+	return slot >= 2 and slot - 1 <= HanChronicleData.GetNormalHouCount()
+end
 function HanHou.JinjunUnit() return JINJUN_UNIT end
 function HanHou.JinjunCityKey() return JINJUN_CITY_KEY end
 function HanHou.JinjunTitles() return JINJUN_TITLES end
@@ -747,7 +754,8 @@ function HanHou.CanEnfeoff(unit, slot)
 	for _, rr in pairs(slots) do
 		if (rr.founder or -1) == uid then return false, "ALREADY" end
 	end
-	if HanHou.UsedCount() >= HOU_MAX then return false, "FULL" end
+	if not HanHou.IsSlotUnlocked(slot) then return false, "CHRONICLE" end
+	if HanHou.UsedCount() >= HanHou.GetUnlockedMax() then return false, "FULL" end
 	local d = UnitMerit(unit)
 	if slot == 1 then
 		if unit:GetUnitType() ~= GameInfoTypes[JINJUN_UNIT] then return false, "NOTJINJUN" end
@@ -788,8 +796,9 @@ function HanHou.Enfeoff(unit, slot, cand)
 	}
 	SetPD(p, t)
 
-	-- 册封即列侯
+	-- 册封即列侯；编年计数在侯国数据落档后追加，保留 HANHOU 段。
 	EnsureLiehou(p, t[slot])
+	HanChronicleData.RecordEnfeoffment(slot)
 	HanHou.NotifyChanged()
 	return true, "OK"
 end

@@ -11,6 +11,7 @@ include("InstanceManager")
 include("IconSupport")
 include("HanCivGate")
 include("HanMeritData")
+include("HanChronicleData")
 
 print("[Han] MeritUI loading")
 local g_ScreenX, g_ScreenY = UIManager:GetScreenSizeVal()
@@ -41,9 +42,9 @@ local g_RowBoundCtl = {}
 -- 编年 / 时间占位：等编年系统统一接入后替换
 --==========================================================================================================================
 -- 编年 / 军卫名额：实现移到 HanMeritData
-local GetEraIndex = HanMeritData.GetEraIndex
+local GetEraPoints = HanMeritData.GetEraPoints
 local GetWeiUsed  = HanMeritData.GetWeiUsed
-local g_WeiMax    = HanMeritData.WEI_MAX
+local function WeiMax() return HanChronicleData.GetWeiMax() end
 
 --==========================================================================================================================
 -- 单位数据（ScriptData：MIL / PTS / WU / CONV）
@@ -65,7 +66,8 @@ local function GrantMil(u, lv)
 	if not u:IsCombatUnit() then return end
 	for i = 1, lv do
 		local id = g_PromMil[i]
-		if id then u:SetHasPromotion(id, true) end
+		-- 精英出生自带爵位；重复授爵不能把后续真实晋升吞掉。
+		if id and not u:IsHasPromotion(id) then u:SetHasPromotion(id, true) end
 	end
 end
 
@@ -92,7 +94,11 @@ local function AddPoints(u, pts)
 		GrantMil(u, d.MIL)
 	end
 	SetD(u, d)
-	if d.MIL > oldMil then LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", d.MIL) end
+	if d.MIL > oldMil then
+		-- 一次战斗可能连升数级，按实际级数计数，而不是每次战斗只算 1。
+		HanChronicleData.AddCounter("WAR_LEVEL", d.MIL - oldMil)
+		LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", d.MIL)
+	end
 	if g_Unit and g_Unit:GetID() == u:GetID() then RefreshAll() end
 end
 
@@ -306,9 +312,9 @@ end
 local function StateOf(u, lv)
 	local d = GetD(u)
 	if lv <= d.WU then return nil, Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_STATE_BOUGHT") end
-	if lv >= 8 and GetEraIndex() < ERA_NEED[lv] then return nil, Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_STATE_ERA") end
+	if lv >= 8 and GetEraPoints() < ERA_NEED[lv] then return nil, Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_STATE_ERA") end
 	if lv == d.WU + 1 then
-		if lv == 11 and GetWeiUsed() >= g_WeiMax then return nil, Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_STATE_WEI") end
+		if lv == 11 and GetWeiUsed() >= WeiMax() then return nil, Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_STATE_WEI") end
 		return Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_STATE_BUY"), nil
 	end
 	return nil, Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_STATE_NEED_PREV")
@@ -324,7 +330,7 @@ local function RenderShop()
 	if nm and nm:sub(1, 8) == "TXT_KEY_" then nm = Locale.ConvertTextKey(nm) end
 	Controls.ShopFoot1:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_FOOT"))
 	Controls.ShopSub:SetText((nm or "") .. " · " .. MilName(d.MIL))
-	Controls.ShopGold:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_GOLD") .. " " .. p:GetGold() .. " ｜ " .. Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_WEI") .. " " .. GetWeiUsed() .. " / " .. g_WeiMax)
+	Controls.ShopGold:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_GOLD") .. " " .. p:GetGold() .. " ｜ " .. Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_WEI") .. " " .. GetWeiUsed() .. " / " .. WeiMax())
 
 	if not g_RowIM then
 		g_RowIM = InstanceManager:new("ShopRow", "Anchor", Controls.ShopRows)
@@ -392,6 +398,9 @@ function BuyLevel(lv)
 	if lv ~= d.WU + 1 then return end
 	local cost = WU_PRICE[lv]
 	if not cost then return end
+	-- LuaEvents 也可直达这里，不能只靠商店行的隐藏状态拦截。
+	if lv >= 8 and GetEraPoints() < ERA_NEED[lv] then return end
+	if lv == 11 and GetWeiUsed() >= WeiMax() then return end
 	if p:GetGold() < cost then
 		Controls.ShopFoot1:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_GOLD_NOT_ENOUGH"))
 		return
