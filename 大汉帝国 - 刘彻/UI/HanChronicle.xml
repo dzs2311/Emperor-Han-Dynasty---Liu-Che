@@ -45,16 +45,44 @@
 
 		<Label Anchor="L,T" Offset="548,236" Size="244,18" Font="TwCenMT16"
 		       ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_CHRON_WAR_SOURCE"/>
-		<Label ID="WarSource" Anchor="L,T" Offset="548,258" Size="244,72" Font="TwCenMT14"
+		<Label ID="WarSource" Anchor="L,T" Offset="548,250" Size="244,44" Font="TwCenMT14"
 		       ColorSet="Beige_Black_Alpha" WrapWidth="244"/>
+		<Label ID="WarBreakdown" Anchor="L,T" Offset="548,296" Size="244,72" Font="TwCenMT14"
+		       ColorSet="Beige_Black" WrapWidth="244" LeadingOffset="-2"/>
 
 		<Label Anchor="L,T" Offset="548,334" Size="244,18" Font="TwCenMT16"
 		       ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_CHRON_SERVICE_SOURCE"/>
-		<Label ID="ServiceSource" Anchor="L,T" Offset="548,356" Size="244,92" Font="TwCenMT14"
+		<Label ID="ServiceSource" Anchor="L,T" Offset="548,348" Size="244,44" Font="TwCenMT14"
 		       ColorSet="Beige_Black_Alpha" WrapWidth="244"/>
+		<Label ID="ServiceBreakdown" Anchor="L,T" Offset="548,394" Size="244,84" Font="TwCenMT14"
+		       ColorSet="Beige_Black" WrapWidth="244" LeadingOffset="-2"/>
 
 		<Label ID="Rules" Anchor="L,T" Offset="548,456" Size="244,74" Font="TwCenMT14"
 		       ColorSet="Beige_Black_Alpha" WrapWidth="244" String="TXT_KEY_HAN_CHRON_RULES"/>
+
+		<!-- 纪年调节器（测试用）：直接给战功/事功加分，验证纪年推进与时间轴 -->
+		<Label Anchor="L,T" Offset="28,556" Size="60,18" Font="TwCenMT14"
+		       ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_CHRON_DBG_LABEL"/>
+		<GridButton ID="DbgWar" Anchor="L,T" Offset="92,552" Size="90,26" Style="BaseButton" ConsumeMouse="1">
+			<Label Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"
+			       String="TXT_KEY_HAN_CHRON_DBG_WAR"/>
+		</GridButton>
+		<GridButton ID="DbgSvc" Anchor="L,T" Offset="188,552" Size="90,26" Style="BaseButton" ConsumeMouse="1">
+			<Label Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"
+			       String="TXT_KEY_HAN_CHRON_DBG_SVC"/>
+		</GridButton>
+		<GridButton ID="DbgEra" Anchor="L,T" Offset="284,552" Size="110,26" Style="BaseButton" ConsumeMouse="1">
+			<Label Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"
+			       String="TXT_KEY_HAN_CHRON_DBG_ERA"/>
+		</GridButton>
+		<GridButton ID="DbgReset" Anchor="L,T" Offset="400,552" Size="90,26" Style="BaseButton" ConsumeMouse="1">
+			<Label Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"
+			       String="TXT_KEY_HAN_CHRON_DBG_RESET"/>
+		</GridButton>
+		<GridButton ID="DbgSync" Anchor="L,T" Offset="496,552" Size="120,26" Style="BaseButton" ConsumeMouse="1">
+			<Label Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"
+			       String="TXT_KEY_HAN_CHRON_DBG_SYNC"/>
+		</GridButton>
 
 		<GridButton ID="CloseBtn" Anchor="L,T" Offset="652,552" Size="140,30" Style="BaseButton" ConsumeMouse="1">
 			<Label Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"

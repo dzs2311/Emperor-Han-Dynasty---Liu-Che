@@ -430,6 +430,123 @@ function HanChronicleData.MigrateLegacy()
 	return written
 end
 
+-- 奇观建筑 ID 白名单（首次使用时构建一次）
+--   全量遍历建筑是 城市数 × 280 次 IsHasBuilding（30 城 ≈ 8400 次），
+--   只取奇观类可降到 1/4 以下。白名单是静态数据，缓存即可。
+local g_WonderIds = nil
+local function WonderIds()
+	if g_WonderIds then return g_WonderIds end
+	local gw, gn = {}, {}
+	for row in GameInfo.Buildings() do
+		local cls = GameInfo.BuildingClasses[row.BuildingClass]
+		if cls then
+			if (cls.MaxGlobalInstances or 0) == 1 then
+				gw[#gw + 1] = row.ID
+			elseif (cls.MaxPlayerInstances or 0) == 1 then
+				gn[#gn + 1] = row.ID
+			end
+		end
+	end
+	g_WonderIds = { gw = gw, gn = gn }
+	return g_WonderIds
+end
+
+-- 把奇观/国家奇观计数与「城市实际拥有」对齐（只增不减）
+--   必要性：IGE 等工具直接用 SetNumRealBuilding 加建筑，不触发 CityConstructed，
+--           纯事件计数会漏。这里按状态扫描补齐，任何来源加的奇观都能算上。
+--   只增不减：奇观被拆或城市易主时不回退，避免玩家点数因意外丢失。
+--   调用时机：仅读档与手动「同步奇观」，不放进每回合，例行开销为零。
+function HanChronicleData.SyncWonders()
+	local p = Players[Game.GetActivePlayer()]
+	if not p then return false end
+
+	local ids = WonderIds()
+	local nWonder, nNWonder = 0, 0
+	local ok = pcall(function()
+		for c in p:Cities() do
+			for i = 1, #ids.gw do
+				if c:IsHasBuilding(ids.gw[i]) then nWonder = nWonder + 1 end
+			end
+			for i = 1, #ids.gn do
+				if c:IsHasBuilding(ids.gn[i]) then nNWonder = nNWonder + 1 end
+			end
+		end
+	end)
+	if not ok then return false end
+
+	local counters, data, rok = ReadCounterState()
+	if not rok then return false end
+	local changed = false
+	if nWonder > counters.SVC_WONDER then
+		counters.SVC_WONDER = nWonder
+		changed = true
+	end
+	if nNWonder > counters.SVC_NWONDER then
+		counters.SVC_NWONDER = nNWonder
+		changed = true
+	end
+	if not changed then return true end
+
+	if not SaveCounterState(counters, data) then return false end
+	HanChronicleData.NotifyChanged()
+	return true
+end
+
+-- 自建城计数同理对齐（IGE 建城不触发 PlayerCityFounded）
+function HanChronicleData.SyncCities()
+	local p = Players[Game.GetActivePlayer()]
+	if not p then return false end
+	local n = 0
+	local ok = pcall(function()
+		for c in p:Cities() do
+			if not c:IsOriginalCapital() and c:GetOriginalOwner() == p:GetID() then
+				n = n + 1
+			end
+		end
+	end)
+	if not ok then return false end
+
+	local counters, data, rok = ReadCounterState()
+	if not rok then return false end
+	if n <= counters.SVC_CITY then return true end
+	counters.SVC_CITY = n
+	if not SaveCounterState(counters, data) then return false end
+	HanChronicleData.NotifyChanged()
+	return true
+end
+
+-- 逐项贡献明细：返回两个数组，每项 { key, count, points }
+--   给详情面板显示「这些点到底从哪来」，count 是原始次数（可能超上限）
+local WAR_ORDER = { "WAR_HOU", "WAR_CITY", "WAR_ELITE", "WAR_LEVEL" }
+local SVC_ORDER = { "SVC_WONDER", "SVC_NWONDER", "SVC_ALLY",
+                    "SVC_GP", "SVC_CITY", "SVC_EVENT" }
+
+local function Contribution(counters, order)
+	local out = {}
+	for i = 1, #order do
+		local key = order[i]
+		local def = COUNTER_DEFS[key]
+		local cnt = counters[key] or 0
+		local pts = 0
+		if key == "SVC_WONDER" then
+			pts = math.min(cnt, def.cap) * def.points
+				+ math.max(cnt - def.cap, 0) * def.overflowPoints
+		else
+			pts = math.min(cnt, def.cap) * def.points
+		end
+		out[#out + 1] = { key = key, count = cnt, points = pts }
+	end
+	return out
+end
+
+function HanChronicleData.GetWarBreakdown()
+	return Contribution(HanChronicleData.GetCounters(), WAR_ORDER)
+end
+
+function HanChronicleData.GetServiceBreakdown()
+	return Contribution(HanChronicleData.GetCounters(), SVC_ORDER)
+end
+
 -- 每个侯位终身只计一次封侯战功，褫夺后重封不重复计。
 function HanChronicleData.RecordEnfeoffment(slot)
 	if type(slot) ~= "number" or slot < 1 or slot > 7 then return false end

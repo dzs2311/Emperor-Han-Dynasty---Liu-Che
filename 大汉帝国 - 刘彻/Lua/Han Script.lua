@@ -1598,11 +1598,16 @@ GameEvents.CityCreated.Add(function(iPlayer, iCity, iProject, bGold, bFaith)
 end)
 
 GameEvents.PlayerDoTurn.Add(function(iPlayer)
+	-- 不在这里扫奇观：单次 30 城 × 280 建筑 ≈ 8400 次 IsHasBuilding，
+	-- 每回合都做是浪费。正常建造有 CityConstructed 事件实时计数，
+	-- IGE 等外部改动在读档或手动「同步奇观」时对账即可。
 	if HanChronicleTarget(iPlayer) then HanChronicleData.NotifyChanged() end
 end)
 print("[Han] Chronicle hooks loaded")
 Events.LoadScreenClose.Add(function()
 	if HanChronicleTarget(Game.GetActivePlayer()) then
 		HanChronicleData.MigrateLegacy()
+		HanChronicleData.SyncWonders()
+		HanChronicleData.SyncCities()
 	end
 end)

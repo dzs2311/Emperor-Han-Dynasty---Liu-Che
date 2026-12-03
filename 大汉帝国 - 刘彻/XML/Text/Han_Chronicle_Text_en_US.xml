@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 <Language_en_US>
 	<Row Tag="TXT_KEY_HAN_CHRON_TITLE">
@@ -208,5 +208,68 @@
 	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_10">
 		<Text>Luntai Edict</Text>
 	</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_NODE_CURRENT">
+			<Text>Now · {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_FOOT_FMT">
+			<Text>Reached {1_Num} eras · {3_Num} to {2_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_FOOT_LAST_FMT">
+			<Text>Reached {1_Num} eras · final era</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_DBG_LABEL">
+			<Text>Tune</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_DBG_WAR">
+			<Text>War +5</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_DBG_SVC">
+			<Text>Svc +5</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_DBG_ERA">
+			<Text>Next era</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_DBG_RESET">
+			<Text>Reset</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_DBG_SYNC">
+			<Text>Sync wonders</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_HOU">
+			<Text>Enfeoffments</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_CITY">
+			<Text>Cities taken</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_ELITE">
+			<Text>Elite programmes</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_LEVEL">
+			<Text>Rank ups</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_WONDER">
+			<Text>World wonders</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_NWONDER">
+			<Text>National wonders</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_ALLY">
+			<Text>First alliances</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_GP">
+			<Text>Great people</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_CITYF">
+			<Text>Founded cities</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_EVENT">
+			<Text>Historical events</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_LINE">
+			<Text>{1_Str} ×{2_Num}  +{3_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_NONE">
+			<Text>No sources yet</Text>
+		</Row>
 </Language_en_US>
 </GameData>

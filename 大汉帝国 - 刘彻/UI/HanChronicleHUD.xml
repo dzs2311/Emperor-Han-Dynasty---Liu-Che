@@ -1,82 +1,110 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Context ColorSet="Beige_Black" Font="TwCenMT14" FontStyle="Shadow">
 
-	<!-- 编年折叠条：360×88，与单位面板爵位牌（HanMeritPlaque，360×64）同宽
-	     背景用爵位牌同款 Style="BaseButton"（Grid9FrameButtons，切角 8px）
-	     字体仅用原版存在的 TwCenMT14/16/18/20（11/15/19 不存在，会触发 font error）
-	     顶栏资源条高 32px，这里贴其下沿 y=34，给下方回合提示让出空间 -->
+	<!-- 编年折叠条：360×80，与单位面板爵位牌（360×52）同宽
+	     纵向节奏：标题 y5 / 进度 y29 / 纪年点 y38 / 分隔 y48 / 五段 y51..75（余 5px）
+	     五段按内容宽度分配，左右边距 12、段间距 12（对称）
+	     背景用爵位牌同款 Style="BaseButton"（切角 8px，可任意拉伸）
+	     字体只用原版存在的 TwCenMT14/16/18/20 -->
 	<Container ID="HUDRoot" Anchor="C,T" Offset="0,34" Size="360,88">
 
-		<GridButton ID="HUDFrame" Anchor="L,T" Offset="0,0" Size="360,88"
-		            Style="BaseButton" ConsumeMouse="0"/>
+		<!-- 背景用原版 Grid9FrameBlack（纯黑九宫格，切角 8px，与 BaseButton 同尺寸）
+		     不用 BaseButton：它的中间区是浅青绿，浅色文字对比度不足 -->
+		<Grid ID="HUDFrame" Anchor="L,T" Offset="0,0" Size="360,88"
+		      Style="Grid9FrameBlack"/>
 
-		<Button ID="HUDToggle" Anchor="L,T" Offset="0,0" Size="360,30"
+		<!-- 上半区：点击展开纪年列表 -->
+		<Button ID="HUDToggle" Anchor="L,T" Offset="0,0" Size="360,48"
 		        Texture="Han_Blank.dds" ConsumeMouse="1"/>
 
-		<Label ID="EraName" Anchor="L,T" Offset="18,9" Size="76,24" Font="TwCenMT20" ColorSet="Beige_Black"/>
-		<Label ID="NextEra" Anchor="L,T" Offset="88,12" Size="80,16" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<!-- 右对齐：R 锚点偏移向内为正，且不给 Size（自动贴合文本），否则会溢出框外 -->
-		<Label ID="Points" Anchor="R,T" Offset="18,11" Font="TwCenMT16" ColorSet="Beige_Black"/>
+		<Label ID="EraName" Anchor="L,T" Offset="16,10" Size="76,24" Font="TwCenMT20" ColorSet="Beige_Black"/>
+		<Label ID="NextEra" Anchor="L,T" Offset="86,13" Size="80,16" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<!-- 右对齐：R 锚点向内为正偏移且不给 Size，否则会溢出框外 -->
+		<Label ID="Points" Anchor="R,T" Offset="16,12" Font="TwCenMT16" ColorSet="Beige_Black"/>
 
-		<!-- 进度条：3px 细槽；与纪年点隔 10px，避免糊成粗黑带 -->
-		<Box Anchor="L,T" Offset="18,32" Size="324,3" Color="8,13,11,235"/>
-		<Box Anchor="L,T" Offset="18,32" Size="324,1" Color="72,64,48,200"/>
-		<Box ID="ProgressFill" Anchor="L,T" Offset="18,32" Size="0,3" Color="224,184,96,255"/>
+		<!-- 进度条：3px 细槽 -->
+		<Box Anchor="L,T" Offset="16,36" Size="328,3" Color="8,13,11,235"/>
+		<Box Anchor="L,T" Offset="16,36" Size="328,1" Color="72,64,48,200"/>
+		<Box ID="ProgressFill" Anchor="L,T" Offset="16,36" Size="0,3" Color="224,184,96,255"/>
 
 		<!-- 11 段纪年点：已完成(暗金) / 当前(亮金加高) / 未达(深灰) -->
-		<Box ID="Dot0"  Anchor="L,T" Offset="18,42"  Size="26,3" Color="150,120,70,255"/>
-		<Box ID="Dot1"  Anchor="L,T" Offset="47,42"  Size="26,3" Color="150,120,70,255"/>
-		<Box ID="Dot2"  Anchor="L,T" Offset="76,41"  Size="26,5" Color="236,198,112,255"/>
-		<Box ID="Dot3"  Anchor="L,T" Offset="105,42" Size="26,3" Color="58,54,44,255"/>
-		<Box ID="Dot4"  Anchor="L,T" Offset="134,42" Size="26,3" Color="58,54,44,255"/>
-		<Box ID="Dot5"  Anchor="L,T" Offset="163,42" Size="26,3" Color="58,54,44,255"/>
-		<Box ID="Dot6"  Anchor="L,T" Offset="192,42" Size="26,3" Color="58,54,44,255"/>
-		<Box ID="Dot7"  Anchor="L,T" Offset="221,42" Size="26,3" Color="58,54,44,255"/>
-		<Box ID="Dot8"  Anchor="L,T" Offset="250,42" Size="26,3" Color="58,54,44,255"/>
-		<Box ID="Dot9"  Anchor="L,T" Offset="279,42" Size="26,3" Color="58,54,44,255"/>
-		<Box ID="Dot10" Anchor="L,T" Offset="308,42" Size="34,3" Color="58,54,44,255"/>
+		<Box ID="Dot0"  Anchor="L,T" Offset="16,45"  Size="26,3" Color="150,120,70,255"/>
+		<Box ID="Dot1"  Anchor="L,T" Offset="45,45"  Size="26,3" Color="150,120,70,255"/>
+		<Box ID="Dot2"  Anchor="L,T" Offset="74,44"  Size="26,5" Color="236,198,112,255"/>
+		<Box ID="Dot3"  Anchor="L,T" Offset="103,45"  Size="26,3" Color="58,54,44,255"/>
+		<Box ID="Dot4"  Anchor="L,T" Offset="132,45"  Size="26,3" Color="58,54,44,255"/>
+		<Box ID="Dot5"  Anchor="L,T" Offset="161,45"  Size="26,3" Color="58,54,44,255"/>
+		<Box ID="Dot6"  Anchor="L,T" Offset="190,45"  Size="26,3" Color="58,54,44,255"/>
+		<Box ID="Dot7"  Anchor="L,T" Offset="219,45"  Size="26,3" Color="58,54,44,255"/>
+		<Box ID="Dot8"  Anchor="L,T" Offset="248,45"  Size="26,3" Color="58,54,44,255"/>
+		<Box ID="Dot9"  Anchor="L,T" Offset="277,45"  Size="26,3" Color="58,54,44,255"/>
+		<Box ID="Dot10"  Anchor="L,T" Offset="306,45"  Size="38,3" Color="58,54,44,255"/>
 
-		<Box Anchor="L,T" Offset="18,52" Size="324,1" Color="150,122,72,175"/>
+		<Box Anchor="L,T" Offset="16,55" Size="328,1" Color="150,122,72,175"/>
 
-		<!-- 五段入口：按内容宽度分配（宝物含 x/10 需更宽），整排 18..342 刚好用满
-		     竖线分隔比 15×15 菱形缩到 6px 更清晰 -->
-		<Button ID="InfoRank" Anchor="L,T" Offset="18,55" Size="62,24" Texture="Han_Blank.dds" ConsumeMouse="1">
-			<Label ID="InfoRankText" Anchor="C,C" Offset="0,-1" Size="62,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<!-- 五段入口：常驻；颜色由 Lua 按主题色设定。y51..75，底部留 5px -->
+		<Button ID="InfoRank" Anchor="L,T" Offset="12,58" Size="50,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+			<Label ID="InfoRankText" Anchor="C,C" Offset="0,-1" Size="50,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Button>
-		<Box Anchor="L,T" Offset="80,60" Size="1,14" Color="150,122,72,180"/>
-		<Button ID="InfoMerit" Anchor="L,T" Offset="81,55" Size="62,24" Texture="Han_Blank.dds" ConsumeMouse="1">
-			<Label ID="InfoMeritText" Anchor="C,C" Offset="0,-1" Size="62,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Box Anchor="L,T" Offset="68,63" Size="1,14" Color="150,122,72,180"/>
+		<Button ID="InfoMerit" Anchor="L,T" Offset="74,58" Size="58,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+			<Label ID="InfoMeritText" Anchor="C,C" Offset="0,-1" Size="58,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Button>
-		<Box Anchor="L,T" Offset="143,60" Size="1,14" Color="150,122,72,180"/>
-		<Button ID="InfoTreasure" Anchor="L,T" Offset="144,55" Size="74,24" Texture="Han_Blank.dds" ConsumeMouse="1">
-			<Label ID="InfoTreasureText" Anchor="C,C" Offset="0,-1" Size="74,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Box Anchor="L,T" Offset="138,63" Size="1,14" Color="150,122,72,180"/>
+		<Button ID="InfoTreasure" Anchor="L,T" Offset="144,58" Size="73,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+			<Label ID="InfoTreasureText" Anchor="C,C" Offset="0,-1" Size="73,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Button>
-		<Box Anchor="L,T" Offset="218,60" Size="1,14" Color="150,122,72,180"/>
-		<Button ID="InfoDuhu" Anchor="L,T" Offset="219,55" Size="61,24" Texture="Han_Blank.dds" ConsumeMouse="1">
-			<Label ID="InfoDuhuText" Anchor="C,C" Offset="0,-1" Size="61,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Box Anchor="L,T" Offset="223,63" Size="1,14" Color="150,122,72,180"/>
+		<Button ID="InfoDuhu" Anchor="L,T" Offset="229,58" Size="50,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+			<Label ID="InfoDuhuText" Anchor="C,C" Offset="0,-1" Size="50,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Button>
-		<Box Anchor="L,T" Offset="280,60" Size="1,14" Color="150,122,72,180"/>
-		<Button ID="InfoHou" Anchor="L,T" Offset="281,55" Size="61,24" Texture="Han_Blank.dds" ConsumeMouse="1">
-			<Label ID="InfoHouText" Anchor="C,C" Offset="0,-1" Size="61,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Box Anchor="L,T" Offset="285,63" Size="1,14" Color="150,122,72,180"/>
+		<Button ID="InfoHou" Anchor="L,T" Offset="291,58" Size="57,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+			<Label ID="InfoHouText" Anchor="C,C" Offset="0,-1" Size="57,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Button>
 	</Container>
 
-	<!-- 展开列表：同宽 360 -->
-	<Container ID="HUDListRoot" Anchor="C,T" Offset="0,126" Size="360,320" Hidden="True">
-		<Grid ID="HUDListFrame" Anchor="L,T" Offset="0,0" Size="360,320" Style="Grid9Detail48"/>
-		<Stack ID="HudEraStack" Anchor="L,T" Offset="18,14" StackGrowth="Bottom" Padding="0"/>
-		<Box Anchor="L,T" Offset="18,282" Size="324,1" Color="150,122,72,150"/>
-		<GridButton ID="DetailBtn" Anchor="L,T" Offset="100,284" Size="160,24" Style="BaseButton" ConsumeMouse="1">
+	<!-- 展开列表：横向时间轴 870×180，挂在主卡下方
+	     11 个纪年等距排列（图标 56、间距 78、左界 26），
+	     节点由 Lua 用 Instance 动态定位。 -->
+	<Container ID="HUDListRoot" Anchor="C,T" Offset="0,126" Size="870,180" Hidden="True">
+		<Grid ID="HUDListFrame" Anchor="L,T" Offset="0,0" Size="870,180" Style="Grid9FrameBlack"/>
+
+		<!-- 主轴：横贯全部节点，穿过奔马中部 -->
+		<Box Anchor="L,T" Offset="24,54" Size="826,1" Color="126,104,64,210"/>
+
+		<!-- 节点层（Lua 在此创建 11 个节点） -->
+		<Container ID="NodeLayer" Anchor="L,T" Offset="0,0" Size="870,140"/>
+
+		<!-- 底部脚注 -->
+		<Box Anchor="L,T" Offset="24,140" Size="826,1" Color="120,100,72,150"/>
+		<Label ID="FootHint" Anchor="L,T" Offset="24,150" Size="600,18" Font="TwCenMT14"
+		       ColorSet="Beige_Black_Alpha"/>
+		<GridButton ID="DetailBtn" Anchor="L,T" Offset="684,146" Size="160,24" Style="BaseButton" ConsumeMouse="1">
 			<Label Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"
 			       String="TXT_KEY_HAN_CHRON_DETAIL"/>
 		</GridButton>
 	</Container>
 
-	<Instance Name="ChronHudRow">
-		<Container ID="HudRowRoot" Size="324,24">
-			<Label ID="HudRowName" Anchor="L,T" Offset="6,4" Size="72,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
-			<Label ID="HudRowThreshold" Anchor="L,T" Offset="82,4" Size="90,16" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-			<Label ID="HudRowStatus" Anchor="R,T" Offset="6,4" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+	<!-- 时间轴节点模板
+	     11 个节点统一用金色奔马（Han_ChronMark），视觉一致；
+	     当前纪年换大一号的 Han_ChronMarkCur，并在名称下加金色下划线。
+	     重要：Civ5 的 Image 控件不缩放贴图，Size 必须等于贴图尺寸，
+	           所以贴图分别按 56×42 与 66×50 制作。
+	     图标中心统一在 y54（压住主轴），名称 y84，门槛 y106 -->
+	<Instance Name="ChronNode">
+		<Container ID="NodeRoot" Anchor="L,T" Size="66,144">
+			<Image ID="NodeMark" Anchor="C,T" Offset="0,33" Size="56,42"
+			       Texture="Han_ChronMark.dds"/>
+			<Image ID="NodeMarkCur" Anchor="C,T" Offset="0,29" Size="66,50"
+			       Texture="Han_ChronMarkCur.dds" Hidden="True"/>
+			<Label ID="NodeName" Anchor="C,T" Offset="0,84" Font="TwCenMT14"
+			       ColorSet="Beige_Black"/>
+			<!-- 当前纪年指示：名称下的金色短线 -->
+			<Box ID="NodeUnderline" Anchor="C,T" Offset="0,104" Size="38,2"
+			     Color="232,198,116,255" Hidden="True"/>
+			<Label ID="NodeTh" Anchor="C,T" Offset="0,110" Font="TwCenMT14"
+			       ColorSet="Beige_Black_Alpha"/>
 		</Container>
 	</Instance>
 

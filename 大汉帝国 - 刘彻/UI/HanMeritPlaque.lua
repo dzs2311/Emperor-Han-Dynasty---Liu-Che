@@ -22,7 +22,7 @@ local g_ShownLogged = false
 
 local function Position()
 	Controls.Plaque:SetAnchor("C,B")
-	Controls.Plaque:SetOffsetVal(0, 24)
+	Controls.Plaque:SetOffsetVal(0, 8)
 	Controls.Plaque:SetSizeVal(360, 64)
 end
 

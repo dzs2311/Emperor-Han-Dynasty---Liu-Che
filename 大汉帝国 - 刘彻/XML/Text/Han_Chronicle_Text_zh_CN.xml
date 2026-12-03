@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 <Language_zh_CN>
 	<Row Tag="TXT_KEY_HAN_CHRON_TITLE">
@@ -208,5 +208,68 @@
 	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_10">
 		<Text>轮台诏</Text>
 	</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_NODE_CURRENT">
+			<Text>当前 · {1_Num} 点</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_FOOT_FMT">
+			<Text>已达 {1_Num} 个纪年　·　距{2_Str}还差 {3_Num} 点</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_FOOT_LAST_FMT">
+			<Text>已达 {1_Num} 个纪年　·　编年已至最后</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_DBG_LABEL">
+			<Text>调节</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_DBG_WAR">
+			<Text>战功+5</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_DBG_SVC">
+			<Text>事功+5</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_DBG_ERA">
+			<Text>推进一纪年</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_DBG_RESET">
+			<Text>清零</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_DBG_SYNC">
+			<Text>同步奇观</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_HOU">
+			<Text>封侯</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_CITY">
+			<Text>攻陷城市</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_ELITE">
+			<Text>精英计划</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_LEVEL">
+			<Text>单位升爵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_WONDER">
+			<Text>世界奇观</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_NWONDER">
+			<Text>国家奇观</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_ALLY">
+			<Text>首次结盟</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_GP">
+			<Text>伟人诞生</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_CITYF">
+			<Text>自建城</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_EVENT">
+			<Text>历史事件</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_LINE">
+			<Text>{1_Str} ×{2_Num}　+{3_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_NONE">
+			<Text>暂无来源</Text>
+		</Row>
 </Language_zh_CN>
 </GameData>

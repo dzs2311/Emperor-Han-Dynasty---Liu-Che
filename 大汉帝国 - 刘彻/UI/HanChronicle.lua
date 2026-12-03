@@ -50,6 +50,35 @@ local function UnlockText(era)
 	return table.concat(out, " · ")
 end
 
+-- 逐项明细：只列已发生的来源，未发生的跳过
+--   例：攻陷城市 ×3 · 4 点
+local BREAKDOWN_NAMES = {
+	WAR_HOU     = "TXT_KEY_HAN_CHRON_SRC_HOU",
+	WAR_CITY    = "TXT_KEY_HAN_CHRON_SRC_CITY",
+	WAR_ELITE   = "TXT_KEY_HAN_CHRON_SRC_ELITE",
+	WAR_LEVEL   = "TXT_KEY_HAN_CHRON_SRC_LEVEL",
+	SVC_WONDER  = "TXT_KEY_HAN_CHRON_SRC_WONDER",
+	SVC_NWONDER = "TXT_KEY_HAN_CHRON_SRC_NWONDER",
+	SVC_ALLY    = "TXT_KEY_HAN_CHRON_SRC_ALLY",
+	SVC_GP      = "TXT_KEY_HAN_CHRON_SRC_GP",
+	SVC_CITY    = "TXT_KEY_HAN_CHRON_SRC_CITYF",
+	SVC_EVENT   = "TXT_KEY_HAN_CHRON_SRC_EVENT",
+}
+
+local function BreakdownText(list)
+	if not list then return "" end
+	local out = {}
+	for i = 1, #list do
+		local it = list[i]
+		if it.count > 0 then
+			local nm = T(BREAKDOWN_NAMES[it.key] or it.key)
+			out[#out + 1] = T("TXT_KEY_HAN_CHRON_SRC_LINE", nm, it.count, it.points)
+		end
+	end
+	if #out == 0 then return T("TXT_KEY_HAN_CHRON_SRC_NONE") end
+	return table.concat(out, "[NEWLINE]")
+end
+
 local function RenderSummary()
 	local points = HanChronicleData.GetPoints()
 	local cur = HanChronicleData.GetEra()
@@ -70,6 +99,8 @@ local function RenderSummary()
 
 	Controls.WarSource:SetText(T("TXT_KEY_HAN_CHRON_WAR_SOURCE_TEXT"))
 	Controls.ServiceSource:SetText(T("TXT_KEY_HAN_CHRON_SERVICE_SOURCE_TEXT"))
+	Controls.WarBreakdown:SetText(BreakdownText(HanChronicleData.GetWarBreakdown()))
+	Controls.ServiceBreakdown:SetText(BreakdownText(HanChronicleData.GetServiceBreakdown()))
 end
 
 local function RenderTimeline()
@@ -119,6 +150,11 @@ end
 local function Show()
 	if g_Open then Render() return end
 	g_Open = true
+	-- 打开时先对账：IGE 等工具加的奇观/城市不触发事件，这里按实际状态补齐
+	pcall(function()
+		HanChronicleData.SyncWonders()
+		HanChronicleData.SyncCities()
+	end)
 	ContextPtr:SetHide(false)
 	Render()
 	UIManager:QueuePopup(ContextPtr, PopupPriority.InGameUtmost)
@@ -134,6 +170,40 @@ local function Hide()
 end
 
 Controls.CloseBtn:RegisterCallback(Mouse.eLClick, Hide)
+
+--==========================================================================================================================
+-- 纪年调节器（测试用）
+--   战功 +5、事功 +5：走正式计分通道（AddCounter），不是旁路改数
+--   推进一纪年：把点数补到下一纪年门槛
+--   清零：ResetCounters
+--==========================================================================================================================
+Controls.DbgWar:RegisterCallback(Mouse.eLClick, function()
+	HanChronicleData.AddCounter("WAR_CITY", 5)
+	Render()
+end)
+Controls.DbgSvc:RegisterCallback(Mouse.eLClick, function()
+	HanChronicleData.AddCounter("SVC_EVENT", 5)
+	Render()
+end)
+Controls.DbgEra:RegisterCallback(Mouse.eLClick, function()
+	local nxt = HanChronicleData.GetNextEra()
+	if not nxt then return end
+	local need = nxt.threshold - HanChronicleData.GetPoints()
+	if need <= 0 then need = 1 end
+	-- 用历史事件（1 点/次）补齐，避免一次性灌入过多战功
+	HanChronicleData.AddCounter("SVC_EVENT", need)
+	Render()
+end)
+Controls.DbgReset:RegisterCallback(Mouse.eLClick, function()
+	HanChronicleData.ResetCounters()
+	Render()
+end)
+-- 立即对账：IGE 加了奇观/城市后点这个，不放回合也能看到点数变化
+Controls.DbgSync:RegisterCallback(Mouse.eLClick, function()
+	HanChronicleData.SyncWonders()
+	HanChronicleData.SyncCities()
+	Render()
+end)
 ContextPtr:SetInputHandler(function(uiMsg, wParam)
 	if g_Open and uiMsg == KeyEvents.KeyDown and wParam == Keys.VK_ESCAPE then
 		Hide()
