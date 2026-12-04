@@ -5,7 +5,7 @@
 		<Text>Han Chronicle</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_SUBTITLE">
-		<Text>Progress is the greater of the era floor and war + service merit; they are not added together.</Text>
+		<Text>Progress = war merit + service merit; chronicle eras are independent of technology eras.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
 		<Text>Timeline</Text>
@@ -20,7 +20,7 @@
 		<Text>Service merit</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_FLOOR_FMT">
-		<Text>Era floor {1_Num} · Merit {2_Num}</Text>
+		<Text>War {1_Num} + Service {2_Num} · No technology floor</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE">
 		<Text>War merit sources</Text>
@@ -35,7 +35,7 @@
 		<Text>World wonders 1×45 (0.3 each thereafter) · National wonders 0.5×12[NEWLINE]First alliances 1×16 · Great People 1×25[NEWLINE]Founded cities 1×12 · Historical events 1×20</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_RULES">
-		<Text>Era progression supplies a floor; merit can unlock eras early.[NEWLINE]Information guarantees Taishi; Zhenghe requires merit.</Text>
+		<Text>War and service merit advance the chronicle; technology eras provide no floor.[NEWLINE]Enfeoffment, conquest, construction and historical events all advance eras.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_DETAIL">
 		<Text>Chronicle details ›</Text>
@@ -270,6 +270,108 @@
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_NONE">
 			<Text>No sources yet</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EXPAND">
+			<Text>Expand</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_COLLAPSE">
+			<Text>Collapse</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_POOL">
+			<Text>Era policies</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_BREAKDOWN">
+			<Text>Breakdown</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_REACHED_N">
+			<Text>Reached {1_Num}/11</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_HOU_SHORT">
+			<Text>Fiefs</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_WEI_SHORT">
+			<Text>Guards</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_LAST_ERA">
+			<Text>Final era reached</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_0">
+			<Text>[ICON_CULTURE]+1 Temple, +2 Taixue</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_1">
+			<Text>[ICON_STRENGTH]+15% Mounted</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_2">
+			<Text>[ICON_HAPPINESS_1]+1 per city</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_3">
+			<Text>[ICON_GOLD]+20%, Mines +1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_4">
+			<Text>[ICON_GREAT_PEOPLE]+25%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_5">
+			<Text>[ICON_FAITH]+2, [ICON_HAPPINESS_1]+1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_6">
+			<Text>[ICON_STRENGTH]+15 XP</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_7">
+			<Text>[ICON_INFLUENCE]+2 Allies</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_8">
+			<Text>[ICON_CULTURE]-25% Border</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_9">
+			<Text>[ICON_SPY]+100% Counter</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_10">
+			<Text>[ICON_FOOD]+20%, [ICON_HAPPINESS_1]+1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_TITLE">
+			<Text>A New Era</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_THRESHOLD">
+			<Text>Threshold {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_POLICY">
+			<Text>Era Policy  {1_Str}  ·  {2_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_TAB">
+			<Text>Era policies</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_DESC">
+			<Text>The Han enter a new era: {1_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SHORT_REMAIN">
+			<Text>-{1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_PASSIVE_TAG">
+			<Text>Passive</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT1">
+			<Text>I</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT2">
+			<Text>II</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_HINT_FULL">
+			<Text>Full - pick a slot to replace</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_HINT_EMPTY">
+			<Text>Pick a policy below</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT3">
+			<Text>III</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT4">
+			<Text>IV</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_EMPTY">
+			<Text>Empty</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_LOCKED">
+			<Text>Locked</Text>
 		</Row>
 </Language_en_US>
 </GameData>

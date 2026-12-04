@@ -5,7 +5,7 @@
 		<Text>大汉编年</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_SUBTITLE">
-		<Text>编年进度取时代保底与战功、事功之和的较大值；二者不相加。</Text>
+		<Text>编年进度 = 战功 + 事功；纪年与科技时代完全脱钩。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
 		<Text>纪年时间轴</Text>
@@ -20,7 +20,7 @@
 		<Text>事功</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_FLOOR_FMT">
-		<Text>时代保底 {1_Num} · 战功事功 {2_Num}</Text>
+		<Text>战功 {1_Num} + 事功 {2_Num} · 无时代保底</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE">
 		<Text>战功来源</Text>
@@ -35,7 +35,7 @@
 		<Text>世界奇观 1×45（之后每次 0.3）· 国家奇观 0.5×12[NEWLINE]首次结盟 1×16 · 伟人诞生 1×25[NEWLINE]自建城 1×12 · 历史事件 1×20</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_RULES">
-		<Text>时代演进提供保底；战功与事功可提前解锁。[NEWLINE]信息时代保底太始，征和仅由战功、事功推进。</Text>
+		<Text>战功与事功共同推动编年；科技时代不提供任何保底。[NEWLINE]封侯、征战、建设与历史事件都会推进纪年。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_DETAIL">
 		<Text>编年详情 ›</Text>
@@ -203,7 +203,7 @@
 		<Text>后元</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_HIST_10">
-		<Text>轮台罪己</Text>
+		<Text>轮台诏</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_10">
 		<Text>轮台诏</Text>
@@ -270,6 +270,108 @@
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_NONE">
 			<Text>暂无来源</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EXPAND">
+			<Text>展开</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_COLLAPSE">
+			<Text>收起</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_POOL">
+			<Text>纪年政策</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_BREAKDOWN">
+			<Text>进度构成</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_REACHED_N">
+			<Text>已达 {1_Num}/11</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_HOU_SHORT">
+			<Text>侯国</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_WEI_SHORT">
+			<Text>军卫</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_LAST_ERA">
+			<Text>编年已至最后</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_0">
+			<Text>[ICON_CULTURE]+1 神庙 · +2 太学</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_1">
+			<Text>[ICON_STRENGTH]+15% 骑乘</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_2">
+			<Text>[ICON_HAPPINESS_1]+1 每城</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_3">
+			<Text>[ICON_GOLD]+20% · 矿场+1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_4">
+			<Text>[ICON_GREAT_PEOPLE]+25%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_5">
+			<Text>[ICON_FAITH]+2 · [ICON_HAPPINESS_1]+1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_6">
+			<Text>[ICON_STRENGTH]+15 经验</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_7">
+			<Text>[ICON_INFLUENCE]+2 同盟</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_8">
+			<Text>[ICON_CULTURE]-25% 边境扩张</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_9">
+			<Text>[ICON_SPY]+100% 反间谍</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_10">
+			<Text>[ICON_FOOD]+20% · [ICON_HAPPINESS_1]+1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_TITLE">
+			<Text>改　　元</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_THRESHOLD">
+			<Text>编年门槛 {1_Num} 点</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_POLICY">
+			<Text>纪年政策　{1_Str}　·　{2_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_TAB">
+			<Text>纪年政策</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_DESC">
+			<Text>大汉改元 · {1_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SHORT_REMAIN">
+			<Text>差{1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_PASSIVE_TAG">
+			<Text>常驻</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT1">
+			<Text>①</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT2">
+			<Text>②</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_HINT_FULL">
+			<Text>满槽 · 点卡槽选替换位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_HINT_EMPTY">
+			<Text>点下方政策启用</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT3">
+			<Text>③</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT4">
+			<Text>④</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_EMPTY">
+			<Text>空</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_LOCKED">
+			<Text>未解锁</Text>
 		</Row>
 </Language_zh_CN>
 </GameData>

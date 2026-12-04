@@ -18,11 +18,9 @@
   原始次数始终保留，因此 SVC_WONDER 前 45 次每次 1 点，超出后每次 0.3 点。
 
 编年点数：
-- GetMeritPoints() = 战功 + 服务功绩。
-- GetPoints() = max(GetEraFloor(), GetMeritPoints())；时代保底与功绩取大值，
-  两者绝不相加。
-- GetEraFloor() 按当前玩家 GetCurrentEra() 对应 GameInfo.Eras[id].Type 映射；
-  任何读取失败或未知时代均按 0。征和没有时代保底，只能由功绩达到。
+- GetMeritPoints() = 战功 + 事功。
+- GetPoints() = GetMeritPoints()；纪年与科技时代完全脱钩，不再有时代保底。
+- GetEraFloor() 仅为旧调用兼容保留，恒返回 0，不再参与进度计算。
 
 侯国：
 - 正常编年侯国最多 6 个，另加期门 1 个；最终上限 7 = 编年 6 + 期门 1。
@@ -188,7 +186,9 @@ HanChronicleData.COUNTER_DEFS = COUNTER_DEFS
 local SCRIPT_PREFIX = "HANCHRON="
 local ALLY_PREFIX = "HANCHRON_ALLIES="
 local HOU_MASK_PREFIX = "HANCHRON_HOUMASK="
+local MIGRATION2_PREFIX = "HANCHRON_MIGRATED2="
 local MIGRATION_PREFIX = "HANCHRON_MIGRATED="
+local ERA_PREFIX = "HANCHRON_ERA="
 local MAX_WU_LEVEL = 11
 
 local function NewZeroCounters()
@@ -368,16 +368,50 @@ function HanChronicleData.ResetCounters()
 	return true
 end
 
+-- 奇观计数口径统一为「由当前玩家原始建成」。
+--   国家奇观按 MaxPlayerInstances 分类会误含皇宫，显式排除。
+local function OwnedBuildingType(city, row, ownerID)
+	if not city:IsHasBuilding(row.ID) then return nil end
+	if row.BuildingClass == "BUILDINGCLASS_PALACE" then return nil end
+	local cls = GameInfo.BuildingClasses[row.BuildingClass]
+	if not cls then return nil end
+	local global = (cls.MaxGlobalInstances or 0) == 1
+	local national = (cls.MaxPlayerInstances or 0) == 1
+	if not global and not national then return nil end
+	if city.GetBuildingOriginalOwner and city:GetBuildingOriginalOwner(row.ID) ~= ownerID then
+		return nil
+	end
+	return global and "WORLD" or "NATIONAL"
+end
+
+local function ScanOwnedWonders(p)
+	local nWonder, nNWonder = 0, 0
+	local ok = pcall(function()
+		local ids = WonderIds()
+		for c in p:Cities() do
+			for _, id in ipairs(ids.gw) do
+				if c:IsHasBuilding(id)
+					and (not c.GetBuildingOriginalOwner or c:GetBuildingOriginalOwner(id) == p:GetID()) then
+					nWonder = nWonder + 1
+				end
+			end
+			for _, id in ipairs(ids.gn) do
+				if c:IsHasBuilding(id)
+					and (not c.GetBuildingOriginalOwner or c:GetBuildingOriginalOwner(id) == p:GetID()) then
+					nNWonder = nNWonder + 1
+				end
+			end
+		end
+	end)
+	return ok, nWonder, nNWonder
+end
+
 -- 同一城邦首次与当前玩家结盟才计 1 点；失去后重新结盟不重复计。
--- 旧档一次性迁移：只从可可靠扫描的状态建立基准，不臆造历史事件。
+-- 旧档迁移：只从可可靠扫描的状态建立基准，不臆造历史事件。
 function HanChronicleData.MigrateLegacy()
 	local counters, data, ok = ReadCounterState()
 	if not ok then return false end
 	if FindSegment(data, MIGRATION_PREFIX) then return false end
-	if FindSegment(data, SCRIPT_PREFIX) then
-		data = ReplaceSegment(data, MIGRATION_PREFIX, MIGRATION_PREFIX .. "1;")
-		return SafeWriteScriptData(data)
-	end
 	local p = Players[Game.GetActivePlayer()]
 	if not p then return false end
 	local houCount, mask = 0, 0
@@ -394,7 +428,8 @@ function HanChronicleData.MigrateLegacy()
 	local allies = {}
 	for i = 0, GameDefines.MAX_CIV_PLAYERS - 1 do
 		local minor = Players[i]
-		if minor and minor:IsMinorCiv() and minor:GetAlly() == p:GetTeam() then
+		if minor and minor:IsMinorCiv() and minor:IsAlive()
+			and minor:GetAlly() == p:GetID() then
 			allyCount = allyCount + 1
 			allies[#allies + 1] = tostring(i)
 		end
@@ -403,24 +438,17 @@ function HanChronicleData.MigrateLegacy()
 	for u in p:Units() do
 		if not u:IsDead() then
 			local d = HanMeritData and HanMeritData.Get and HanMeritData.Get(u)
-			if d then counters.WAR_LEVEL = counters.WAR_LEVEL + (d.MIL or 0) end
+			if d then counters.WAR_LEVEL = counters.WAR_LEVEL + math.min(d.MIL or 0, 11) end
 		end
 	end
 	for c in p:Cities() do
 		if not c:IsOriginalCapital() and c:GetOriginalOwner() == p:GetID() then
 			counters.SVC_CITY = counters.SVC_CITY + 1
 		end
-		for row in GameInfo.Buildings() do
-			if c:IsHasBuilding(row.ID) then
-				local cls = GameInfo.BuildingClasses[row.BuildingClass]
-				if cls and (cls.MaxGlobalInstances or 0) == 1 then
-					counters.SVC_WONDER = counters.SVC_WONDER + 1
-				elseif cls and (cls.MaxPlayerInstances or 0) == 1 then
-					counters.SVC_NWONDER = counters.SVC_NWONDER + 1
-				end
-			end
-		end
 	end
+	local _, nWonder, nNWonder = ScanOwnedWonders(p)
+	counters.SVC_WONDER = nWonder
+	counters.SVC_NWONDER = nNWonder
 	data = ReplaceChronicleSegment(data, SerializeCounters(counters))
 	data = ReplaceSegment(data, HOU_MASK_PREFIX, HOU_MASK_PREFIX .. tostring(mask) .. ";")
 	data = ReplaceSegment(data, ALLY_PREFIX, ALLY_PREFIX .. table.concat(allies, ",") .. ";")
@@ -428,6 +456,44 @@ function HanChronicleData.MigrateLegacy()
 	local written = SafeWriteScriptData(data)
 	if written then HanChronicleData.NotifyChanged() end
 	return written
+end
+
+function HanChronicleData.ResetEraNotice()
+	local p = Players[Game.GetActivePlayer()]
+	if not p then return false end
+	local data = p:GetScriptData() or ""
+	data = ReplaceSegment(data, ERA_PREFIX, ERA_PREFIX .. "-1;")
+	p:SetScriptData(data)
+	return true
+end
+
+-- 旧档去重段补全：早期版本只要已有计数段就标迁移完成，却没有建立掩码/盟友表。
+-- 这里只补缺，不重建战功，避免把迁移误当作额外得分。
+function HanChronicleData.MigrateLegacyV2()
+	local p = Players[Game.GetActivePlayer()]
+	if not p then return false end
+	local data = p:GetScriptData() or ""
+	if FindSegment(data, MIGRATION2_PREFIX) then return false end
+
+	local houMask = 0
+	local seg = data:match("HANHOU=([^;]*)") or ""
+	for part in seg:gmatch("([^|]+)") do
+		local slot = tonumber(part:match("^(%d+),"))
+		if slot and slot >= 1 and slot <= 7 then houMask = houMask + 2 ^ slot end
+	end
+	local allies = {}
+	for i = 0, GameDefines.MAX_CIV_PLAYERS - 1 do
+		local minor = Players[i]
+		if minor and minor:IsMinorCiv() and minor:IsAlive()
+			and minor:GetAlly() == p:GetID() then
+			allies[#allies + 1] = tostring(i)
+		end
+	end
+
+	data = ReplaceSegment(data, HOU_MASK_PREFIX, HOU_MASK_PREFIX .. tostring(houMask) .. ";")
+	data = ReplaceSegment(data, ALLY_PREFIX, ALLY_PREFIX .. table.concat(allies, ",") .. ";")
+	data = ReplaceSegment(data, MIGRATION2_PREFIX, MIGRATION2_PREFIX .. "1;")
+	return SafeWriteScriptData(data)
 end
 
 -- 奇观建筑 ID 白名单（首次使用时构建一次）
@@ -439,7 +505,7 @@ local function WonderIds()
 	local gw, gn = {}, {}
 	for row in GameInfo.Buildings() do
 		local cls = GameInfo.BuildingClasses[row.BuildingClass]
-		if cls then
+		if cls and row.BuildingClass ~= "BUILDINGCLASS_PALACE" then
 			if (cls.MaxGlobalInstances or 0) == 1 then
 				gw[#gw + 1] = row.ID
 			elseif (cls.MaxPlayerInstances or 0) == 1 then
@@ -460,18 +526,8 @@ function HanChronicleData.SyncWonders()
 	local p = Players[Game.GetActivePlayer()]
 	if not p then return false end
 
-	local ids = WonderIds()
-	local nWonder, nNWonder = 0, 0
-	local ok = pcall(function()
-		for c in p:Cities() do
-			for i = 1, #ids.gw do
-				if c:IsHasBuilding(ids.gw[i]) then nWonder = nWonder + 1 end
-			end
-			for i = 1, #ids.gn do
-				if c:IsHasBuilding(ids.gn[i]) then nNWonder = nNWonder + 1 end
-			end
-		end
-	end)
+	local ids = WonderIds()   -- 保持缓存初始化，分类仍按原始建成者过滤
+	local ok, nWonder, nNWonder = ScanOwnedWonders(p)
 	if not ok then return false end
 
 	local counters, data, rok = ReadCounterState()
@@ -605,41 +661,8 @@ function HanChronicleData.GetServicePoints()
 		+ math.min(counters.SVC_EVENT, COUNTER_DEFS.SVC_EVENT.cap) * COUNTER_DEFS.SVC_EVENT.points
 end
 
+-- 仅为旧调用兼容保留；纪年与科技时代已脱钩，不再提供保底。
 function HanChronicleData.GetEraFloor()
-	local ok, floor = pcall(function()
-		-- 字符串键映射不需要 GameInfoTypes，且只在真正查询时代时访问 GameInfo。
-		local floorByEraType = {
-			ERA_ANCIENT = 0,
-			ERA_CLASSICAL = 12,
-			ERA_MEDIEVAL = 21,
-			ERA_RENAISSANCE = 30,
-			ERA_INDUSTRIAL = 40,
-			ERA_MODERN = 51,
-			ERA_WORLDWAR = 60,
-			ERA_POSTMODERN = 70,
-			ERA_INFORMATION = 80,
-			-- 未来保底不得跳过「征和仅由功绩推进」：
-			-- 功绩不足 90 时停在太始，达到 90 后可继续至后元。
-			ERA_FUTURE = function(merit) return merit >= 90 and 104 or 80 end,
-		}
-		local player = Players[Game.GetActivePlayer()]
-		if player == nil then
-			return 0
-		end
-		local eraID = player:GetCurrentEra()
-		local eraInfo = GameInfo.Eras[eraID]
-		if eraInfo == nil then
-			return 0
-		end
-		local mapped = floorByEraType[eraInfo.Type] or 0
-		if type(mapped) == "function" then
-			return mapped(HanChronicleData.GetMeritPoints())
-		end
-		return mapped
-	end)
-	if ok and type(floor) == "number" then
-		return floor
-	end
 	return 0
 end
 
@@ -648,7 +671,7 @@ function HanChronicleData.GetMeritPoints()
 end
 
 function HanChronicleData.GetPoints()
-	return math.max(HanChronicleData.GetEraFloor(), HanChronicleData.GetMeritPoints())
+	return HanChronicleData.GetMeritPoints()
 end
 
 function HanChronicleData.GetEraIndex()
@@ -662,6 +685,54 @@ function HanChronicleData.GetEraIndex()
 		end
 	end
 	return index
+end
+
+--==========================================================================================================================
+-- 改元检测
+--   每次计分或刷新时比对「上次记录的纪年」与「当前纪年」，
+--   变大则触发 LuaEvents.HanChronicle_EraChanged(新纪年索引)。
+--   记录存在 ScriptData 的 HANCHRON_ERA 段里，读档后仍能正确比较。
+--==========================================================================================================================
+
+local function ReadLastEra()
+	local p = Players[Game.GetActivePlayer()]
+	if not p then return -1 end
+	local data = p:GetScriptData() or ""
+	-- FindSegment 返回 4 个值：segmentStart, segmentEnd, valueStart, valueEnd
+	local _, _, vs, ve = FindSegment(data, ERA_PREFIX)
+	if not vs then return -1 end
+	local v = tonumber(string.sub(data, vs, ve))
+	return v or -1
+end
+
+local function WriteLastEra(idx)
+	local p = Players[Game.GetActivePlayer()]
+	if not p then return end
+	local data = p:GetScriptData() or ""
+	data = ReplaceSegment(data, ERA_PREFIX, ERA_PREFIX .. tostring(idx) .. ";")
+	p:SetScriptData(data)
+end
+
+-- 检查并触发改元；返回是否发生了改元
+function HanChronicleData.CheckEraChange()
+	local cur = HanChronicleData.GetEraIndex()
+	local last = ReadLastEra()
+
+	-- 首次运行：只记录，不弹窗（避免读档时误弹）
+	if last < 0 then
+		WriteLastEra(cur)
+		return false
+	end
+
+	if cur > last then
+		WriteLastEra(cur)
+		LuaEvents.HanChronicle_EraChanged(cur)
+		return true
+	end
+
+	-- 这里保存的是“最高已通知纪年”，不是当前纪年。
+	-- 回退时不要写低，否则再次达到原纪年会重复弹窗。
+	return false
 end
 
 function HanChronicleData.GetEra()
@@ -753,6 +824,9 @@ function HanChronicleData.GetWuRequirement(level)
 end
 
 function HanChronicleData.NotifyChanged()
+	-- 先检查改元：若纪年推进，会触发 HanChronicle_EraChanged → 弹窗
+	pcall(function() HanChronicleData.CheckEraChange() end)
+
 	local ok = pcall(function()
 		if LuaEvents ~= nil and LuaEvents.HanChronicle_Updated ~= nil then
 			LuaEvents.HanChronicle_Updated()

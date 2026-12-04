@@ -6,13 +6,17 @@
 
 HanCiv = {}
 
-HanCiv.ID = GameInfoTypes.CIVILIZATION_SP_HAN
+-- 不在加载阶段强制读取 GameInfoTypes；读取失败时延后到调用时再取。
+HanCiv.ID = (GameInfoTypes and GameInfoTypes.CIVILIZATION_SP_HAN) or nil
 
 function HanCiv.IsHan(p)
 	if p == nil then return false end
 	local ok, v = pcall(function() return p:GetCivilizationType() end)
-	if not ok then return false end
-	return v == HanCiv.ID
+	if not ok or v == nil then return false end
+	if HanCiv.ID == nil and GameInfoTypes then
+		HanCiv.ID = GameInfoTypes.CIVILIZATION_SP_HAN
+	end
+	return HanCiv.ID ~= nil and v == HanCiv.ID
 end
 
 function HanCiv.Active()

@@ -798,7 +798,13 @@ function HanHou.Enfeoff(unit, slot, cand)
 
 	-- 册封即列侯；编年计数在侯国数据落档后追加，保留 HANHOU 段。
 	EnsureLiehou(p, t[slot])
-	HanChronicleData.RecordEnfeoffment(slot)
+	local counted = HanChronicleData.RecordEnfeoffment(slot)
+	if not counted then
+		-- 写入失败不静默吞掉：回滚侯国数据，避免玩家误以为册封已完成。
+		t[slot] = nil
+		SetPD(p, t)
+		return false, "CHRON_WRITE_FAILED"
+	end
 	HanHou.NotifyChanged()
 	return true, "OK"
 end

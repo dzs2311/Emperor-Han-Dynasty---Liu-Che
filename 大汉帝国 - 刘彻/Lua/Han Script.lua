@@ -6,6 +6,9 @@ include("FLuaVector.lua")
 -- SP Code
 include("UtilityFunctions")
 include("HanChronicleData")
+include("HanMeritData")
+include("HanCivGate")
+include("HanChroniclePolicies")
 --------------------------------------------------------------
 local KnightID              = GameInfo.UnitPromotions["PROMOTION_KNIGHT_COMBAT"].ID
 local TankID                = GameInfo.UnitPromotions["PROMOTION_TANK_COMBAT"].ID
@@ -1556,6 +1559,7 @@ end)
 GameEvents.CityConstructed.Add(function(iPlayer, iCity, iBuilding, bGold, bFaith)
 	if not HanChronicleTarget(iPlayer) then return end
 	local info = GameInfo.Buildings[iBuilding]
+	if info and info.BuildingClass == "BUILDINGCLASS_PALACE" then return end
 	local cls = info and GameInfo.BuildingClasses[info.BuildingClass]
 	if not cls then return end
 	if (cls.MaxGlobalInstances or 0) == 1 then
@@ -1601,13 +1605,24 @@ GameEvents.PlayerDoTurn.Add(function(iPlayer)
 	-- 不在这里扫奇观：单次 30 城 × 280 建筑 ≈ 8400 次 IsHasBuilding，
 	-- 每回合都做是浪费。正常建造有 CityConstructed 事件实时计数，
 	-- IGE 等外部改动在读档或手动「同步奇观」时对账即可。
-	if HanChronicleTarget(iPlayer) then HanChronicleData.NotifyChanged() end
+	if HanChronicleTarget(iPlayer) then
+		HanChroniclePolicies.ApplyTurnEffects()
+		HanChroniclePolicies.SyncMayiPromotions()
+		HanChronicleData.NotifyChanged()
+	end
 end)
+
+GameEvents.UnitCreated.Add(function(iPlayer, iUnit)
+	if HanChronicleTarget(iPlayer) then HanChroniclePolicies.OnUnitCreated(iPlayer, iUnit) end
+end)
+
 print("[Han] Chronicle hooks loaded")
 Events.LoadScreenClose.Add(function()
 	if HanChronicleTarget(Game.GetActivePlayer()) then
-		HanChronicleData.MigrateLegacy()
-		HanChronicleData.SyncWonders()
-		HanChronicleData.SyncCities()
+		pcall(HanChronicleData.MigrateLegacy)
+		pcall(HanChronicleData.MigrateLegacyV2)
+		pcall(HanChronicleData.SyncWonders)
+		pcall(HanChronicleData.SyncCities)
+		pcall(HanChroniclePolicies.Reconcile)
 	end
 end)

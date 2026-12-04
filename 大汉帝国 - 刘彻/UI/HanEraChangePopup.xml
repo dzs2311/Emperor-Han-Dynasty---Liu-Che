@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 结构照抄原版 NewEraPopup；仅按我们 924×394 的插图比例重算面板高度，
+     消除原版 650 高面板相对我们插图产生的上下黑带。 -->
+<Context Font="TwCenMT14" FontStyle="Base" Color="Beige" Color1="Black" >
+  <Box Style="BGBlock_ClearTopBar" />
+
+  <!-- 插图区：面板 546 高，标题占 0..46，插图紧接 46..440，无上下空隙 -->
+  <Box Anchor="C,C" Offset="0,-30" Size="924.394" Color="255,255,255,0" >
+    <Image Anchor="C,C" Offset="0,0" Size="924.394" Hidden="0" ID="EraImage"/>
+  </Box>
+
+  <Grid Size="958,546" Anchor="C,C" Offset="0,0" Style="Grid9DetailThree140" >
+
+    <Label Style="MenuTitleCaption" String="TXT_KEY_HAN_CHRON_ERA_CHANGE_TITLE" ID="TitleLabel"/>
+
+    <!-- Side treatments -->
+    <Box Style="MenuLeftSideTreatment"/>
+    <Box Style="MenuRightSideTreatment"/>
+
+    <!-- CLOSE BUTTON -->
+    <GridButton Size="200,38" Style="BaseButton" Anchor="C,B" AnchorSide="I.O" Offset="0,0" ID="CloseButton" Hidden="0">
+      <Label Anchor="C,C" Offset="0,0" String="TXT_KEY_CLOSE"  ColorSet="Beige_Black_Alpha" Font="TwCenMT22" FontStyle="Shadow" />
+    </GridButton>
+
+    <!-- 底部说明条：紧贴插图下缘 440..
+         Anchor C,B + Offset 0,10 → y = 546-10-96 = 440 -->
+    <Box Size="928,96" Anchor="C,B" Color="Black.200" AnchorSide="O.I" Offset="0,10" >
+      <Label ID="EraNameLabel" Anchor="C,T" Offset="0,8"  WrapWidth="800" LeadingOffset="-4"  Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black"/>
+      <Label ID="EraThresholdLabel" Anchor="C,T" Offset="0,34" WrapWidth="800" LeadingOffset="-4" Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
+      <Label ID="DescriptionLabel" Anchor="C,T" Offset="0,54" WrapWidth="800" LeadingOffset="-4" Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
+      <Image Anchor="C,T" Offset="0,0" Texture="HorizontalTrim.dds" Size="928.5" />
+    </Box>
+
+  </Grid>
+</Context>
