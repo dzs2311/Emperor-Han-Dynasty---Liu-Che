@@ -401,8 +401,7 @@ local function getNearbyCityStates(pCity)
 	return t
 end
 
-local function getRewards(iPlayer)
-	local pPlayer = Players[iPlayer]
+local function getRewards(iPlayer)	local pPlayer = Players[iPlayer]
 	local iNum, iPops, iUnits = 0, 0, 0
 	for i = g_iMaxMajor, g_iMaxPlayers - 2 do
 		local pMinor = Players[i]
@@ -841,12 +840,14 @@ local function show(iCityID)
 	rebuild()
 	Controls.DuhuFrame:SetHide(false)
 	UpdateClaimHighlight(iCityID)
+	pcall(function() LuaEvents.HanOverlayVisibility("duhu", true) end)
 end
 
 function hide()
 	g_bOpen = false
 	Controls.DuhuFrame:SetHide(true)
 	ClearClaimHighlight()
+	pcall(function() LuaEvents.HanOverlayVisibility("duhu", false) end)
 end
 
 -- ---------------- 地图标记 ----------------
@@ -1152,5 +1153,41 @@ LuaEvents.HanDuhuPanel_Show.Add(function()
 end)
 
 if Game.GetGameTurn and Game.GetGameTurn() > 0 then RefreshMarks() end
+
+--==========================================================================================================================
+-- 对外接口：供「大汉总览」的都护页读取，避免总览自己重复实现辖区判定
+--   都护府的真实含义是「辖区内有城邦的城市」，不是「拥有 BUILDING_DUHU」——
+--   后者由 Trait_FreeBuilding 发给每座城，无法用来区分。
+--==========================================================================================================================
+HanDuhu = HanDuhu or {}
+
+-- 当前玩家的辖区半径（受赞助政策影响）
+function HanDuhu.GetRange(iPlayer)
+	return LocalDuhuRange(iPlayer, -1)
+end
+
+-- 该城辖区内（半径内）的城邦列表；无城邦时返回空表
+function HanDuhu.GetNearbyCityStates(pCity)
+	return getNearbyCityStates(pCity)
+end
+
+-- 玩家的都护府清单：{ { city=, states={...} }, ... }，只含有辖区城邦的城市
+function HanDuhu.GetDuhuCities(iPlayer)
+	local out = {}
+	local p = Players[iPlayer]
+	if not p then return out end
+	pcall(function()
+		for c in p:Cities() do
+			if not c:IsPuppet() then
+				local states = getNearbyCityStates(c)
+				if states and #states > 0 then
+					out[#out + 1] = { city = c, states = states, count = #states }
+				end
+			end
+		end
+	end)
+	table.sort(out, function(a, b) return a.count > b.count end)
+	return out
+end
 
 print("[Han] DuhuPanel loaded")

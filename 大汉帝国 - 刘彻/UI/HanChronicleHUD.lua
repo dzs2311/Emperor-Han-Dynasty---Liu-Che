@@ -9,6 +9,7 @@ include("HanChronicleData")
 include("HanMeritData")
 include("HanHou")
 include("HanCivGate")
+include("HanDuhuData")
 
 local function T(key, ...)
 	if Locale and Locale.ConvertTextKey then
@@ -34,19 +35,12 @@ local function CountRanks(p)
 	return ok and n or 0
 end
 
+-- 都护府数量：与总览同源（辖区半径内有城邦的城市），
+-- 不读 HAN_DUHU= 存档段——那个段全工程没有任何地方写入，计数恒为 0。
 local function CountDuhu(p)
 	local n = 0
 	pcall(function()
-		local d = p:GetScriptData() or ""
-		local s = 1
-		while true do
-			local a, b = string.find(d, "HAN_DUHU=", s, true)
-			if not a then break end
-			local e = string.find(d, ";", b + 1, true)
-			if not e then break end
-			for _ in string.gmatch(string.sub(d, b + 1, e - 1), "[^,]+") do n = n + 1 end
-			s = e + 1
-		end
+		n = #HanDuhuData.GetDuhuCities(p:GetID())
 	end)
 	return n
 end
@@ -135,20 +129,21 @@ Controls.HUDToggle:RegisterCallback(Mouse.eLClick, function()
 	LuaEvents.HanChronicle_Toggle()
 end)
 
--- 五段各自跳转
-Controls.InfoMerit:RegisterCallback(Mouse.eLClick, function()
-	LuaEvents.HanChronicle_Open()
-end)
+-- 五段：全部指向「大汉总览」对应页签
 Controls.InfoRank:RegisterCallback(Mouse.eLClick, function()
-	local u = UI.GetHeadSelectedUnit()
-	if u and u:IsCombatUnit() then LuaEvents.HanMerit_Open(u:GetID()) end
+	LuaEvents.HanOverview_Open("RANK")
 end)
-Controls.InfoHou:RegisterCallback(Mouse.eLClick, function()
-	local u = UI.GetHeadSelectedUnit()
-	if u and u:IsCombatUnit() then LuaEvents.HanHou_OpenRoster(u:GetID()) end
+Controls.InfoMerit:RegisterCallback(Mouse.eLClick, function()
+	LuaEvents.HanOverview_Open("MERIT")
+end)
+Controls.InfoTreasure:RegisterCallback(Mouse.eLClick, function()
+	LuaEvents.HanOverview_Open("TREASURE")
 end)
 Controls.InfoDuhu:RegisterCallback(Mouse.eLClick, function()
-	LuaEvents.HanDuhuPanel_Show()
+	LuaEvents.HanOverview_Open("DUHU")
+end)
+Controls.InfoHou:RegisterCallback(Mouse.eLClick, function()
+	LuaEvents.HanOverview_Open("HOU")
 end)
 
 --==========================================================================================================================

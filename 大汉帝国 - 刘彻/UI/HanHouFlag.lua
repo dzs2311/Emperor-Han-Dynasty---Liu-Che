@@ -22,7 +22,9 @@ print("[Han] HouFlag loading")
 
 -- 世界高度：与城旗同高（CityBannerManager 用 z=35，这里 26 略低）
 --   z=12 会掉到地块产出图标那一层，和资源图标叠在一起
-local WORLD_OFFSET = { x = 0, y = 0, z = 26 }
+-- 世界高度：原为 26（略低于城旗 z=35），结果旗面正好压在城市横幅上；
+-- 抬到 46，让旗章浮在城旗之上而不是叠在横幅上。
+local WORLD_OFFSET = { x = 0, y = 0, z = 46 }
 
 local g_MarkIM = nil
 local g_Marks = {}          -- { {anchor=control, x=, y=}, ... }
@@ -212,15 +214,15 @@ function RefreshHouFlags()
 				end
 
 				-- 旗面图标（列侯印，索引 11 = PROMOTION_HAN_MIL_12）
-				-- 必须画在 Image 上：Button 的状态机会覆盖 IconHookup 设的贴图
+				-- iconSize 必须等于图集档位（52），控件 Size 也是 52×52
 				if m.FlagIcon then
-					IconHookup(11, 64, "Han_Merit_atlas", m.FlagIcon)
+					IconHookup(11, 52, "Han_Merit_atlas", m.FlagIcon)
 				end
 
 				-- 填悬停浮层
 				FillTip(m, rec, slot, unit)
 
-				-- 悬停：显示浮层 + 高亮
+				-- 悬停：显示浮层 + 高亮（县名条常驻，不参与显隐）
 				if m.FlagBtn then
 					m.FlagBtn:RegisterCallback(Mouse.eMouseEnter, function()
 						if m.TipPanel then m.TipPanel:SetHide(false) end
@@ -279,4 +281,41 @@ pcall(function()
 end)
 pcall(function()
 	Events.UnitSelectionChanged.Add(function() RefreshHouFlags() end)
+end)
+
+--============================================================================================================
+-- 面板打开时隐藏侯国标记
+--   世界锚点的绘制层级不受 modinfo 里 EntryPoint 顺序控制（实测：把本 Context
+--   排到最前，旗帜仍画在都护面板之上）。所以不再依赖层级，改为主动让路：
+--   我方任一面板可见时，整组侯国标记隐藏。
+--============================================================================================================
+local g_Overlays = {}
+
+local function ApplyOverlayVisibility()
+	local anyOpen = false
+	for _, v in pairs(g_Overlays) do
+		if v then anyOpen = true break end
+	end
+	if Controls.HouFlagMarks then
+		Controls.HouFlagMarks:SetHide(anyOpen)
+	end
+end
+
+-- 统一走 LuaEvents.HanOverlayVisibility(source, shown)：
+-- 都护面板、编年面板、大汉总览在打开/关闭时各自广播一次，
+-- 侯国标记据此整组让路。（不能用 HanDuhuPanel_Show —— 那是「请求打开」的
+-- 输入信号，都护面板自己也订阅它，从 show() 里再发会递归。）
+pcall(function()
+	LuaEvents.HanOverlayVisibility.Add(function(source, shown)
+		g_Overlays[tostring(source)] = shown and true or false
+		ApplyOverlayVisibility()
+	end)
+end)
+
+-- 编年面板已有自己的开关事件
+pcall(function()
+	LuaEvents.HanChronicle_PanelToggled.Add(function(shown)
+		g_Overlays.chronicle = shown and true or false
+		ApplyOverlayVisibility()
+	end)
 end)

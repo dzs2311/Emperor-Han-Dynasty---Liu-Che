@@ -21,6 +21,10 @@
 	<Box ID="HouFlagMarks"/>
 
 	<Instance Name="HouFlagMark">
+		<!-- 不使用 Scaling="True"。
+		     实测结论：Civ5 的世界锚点缩放只作用于贴图，无法缩放字体——启用后旗章被放大变糊，
+		     县名文字直接不显示（原版全工程唯一用 Scaling 的 YieldIconManager 里也只有纯贴图、没有 Label）。
+		     所以这里回到固定尺寸方案，靠「缩小尺寸 + 抬高世界高度」来减少与单位旗的争抢。 -->
 		<WorldAnchor ID="Anchor">
 			<Container ID="MarkRoot" Anchor="C,C" Offset="0,0" Size="260,360">
 
@@ -40,15 +44,16 @@
 					       String="TXT_KEY_HAN_HOU_FLAG_HINT"/>
 				</Grid>
 
-				<!-- 旗帜 -->
-				<Image ID="FlagIcon" Anchor="L,T" Offset="98,148" Size="64,64"/>
-				<Button ID="FlagBtn" Anchor="L,T" Offset="98,148" Size="64,64"
+				<!-- 旗章：52×52，垂直居中于地块（Han_Merit_atlas 无 48 档，取最接近的 52）
+				     控件尺寸必须等于图集档位，否则会截到相邻图标 -->
+				<Image ID="FlagIcon" Anchor="L,T" Offset="104,154" Size="52,52"/>
+				<Button ID="FlagBtn" Anchor="L,T" Offset="104,154" Size="52,52"
 				        Texture="Han_Blank.dds" ConsumeMouse="1"/>
 
-				<!-- 县名（旗帜正下方） -->
-				<Grid ID="CountyGrid" Anchor="L,T" Offset="60,216" Size="140,28" Padding="10,4"
-				      Style="Grid9FrameTurns">
-					<Label ID="CountyLabel" Anchor="C,C" Offset="0,0" Size="120,16"
+				<!-- 县名（旗帜正下方，常驻） -->
+				<Grid ID="CountyGrid" Anchor="L,T" Offset="75,208" Size="110,26" Padding="8,3"
+				      Style="Grid9FrameTurns" ConsumeMouse="0">
+					<Label ID="CountyLabel" Anchor="C,C" Offset="0,0" Size="94,16"
 					       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
 				</Grid>
 			</Container>

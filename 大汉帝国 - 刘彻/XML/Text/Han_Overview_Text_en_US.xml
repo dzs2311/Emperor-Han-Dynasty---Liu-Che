@@ -1,0 +1,242 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+<Language_en_US>
+	<Row Tag="TXT_KEY_HAN_OVW_TITLE">
+		<Text>Han Overview</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAB_RANK">
+		<Text>RANK</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAB_MERIT">
+		<Text>MERIT</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAB_TREASURE">
+		<Text>TREASURES</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAB_DUHU">
+		<Text>PROTECTORATE</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAB_HOU">
+		<Text>MARQUISATES</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RANK_SUM">
+		<Text>Ranked units {1_Num} · Military {2_Num} · Merit-bought {3_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_GUARD_SUM">
+		<Text>Guards {1_Num}/{2_Num}   Marquis {3_Num}/{4_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_MIL_GROUP">
+		<Text>Military ranks  earned through war merit</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_WU_GROUP">
+		<Text>Merit-bought ranks  purchase freezes war merit</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_UNIT">
+		<Text>Unit</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_KIND">
+		<Text>Type</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RANK">
+		<Text>Current rank</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_PROGRESS">
+		<Text>War merit</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_MARK">
+		<Text>Tags</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_STATE">
+		<Text>Status</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAG_HOU">
+		<Text>Guard, Marquis</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAG_WEI">
+		<Text>Guard</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAG_WU">
+		<Text>Merit-bought</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_WU_FROZEN">
+		<Text>Bought, war merit frozen</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_WAR">
+		<Text>War merit</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SERVICE">
+		<Text>Service merit</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_MERIT_SUM">
+		<Text>Chronicle points {1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_ERA_FMT">
+		<Text>Era {1_Num} · {2_Num} to next era</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_ERA_LAST">
+		<Text>Final era reached</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SUM_FMT">
+		<Text>{1_Str} total {2_Str}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_OPEN_CHRON">
+		<Text>Open chronicle</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_COUNT_FMT">
+		<Text>{1_Str} {2_Str}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_U_CI">
+		<Text>times</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_U_ZUO">
+		<Text>total</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_U_XIANG">
+		<Text>items</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_U_JI">
+		<Text>levels</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_U_GE">
+		<Text>states</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_U_WEI">
+		<Text>people</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_U_POP">
+		<Text>pop</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_MIFU">
+		<Text>Han Treasury  ten treasures</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TREASURE_SUM">
+		<Text>Held {1_Num} / 10   Treasury: Chang'an</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_1">
+		<Text>Imperial Seal</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_2">
+		<Text>Luntai Edict</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_3">
+		<Text>Wei Qing's Halberd</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_4">
+		<Text>Black Armour</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_5">
+		<Text>Fenyin Cauldron</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_6">
+		<Text>Five Classics</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_7">
+		<Text>Heavenly Horse Bow</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_8">
+		<Text>Zhaoming Mirror</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_9">
+		<Text>Protectorate Tally</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_10">
+		<Text>Han Jade Seal</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_NONE">
+		<Text>Not held</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET">
+		<Text>Set bonuses</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_DONE">
+		<Text>{1_Num} pieces, achieved</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_NEED">
+		<Text>{1_Num} pieces, {2_Num} to go</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_3_D">
+		<Text>+2 Culture, +1 Tourism</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_6_D">
+		<Text>another +2 Culture, +1 Happiness</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_10_D">
+		<Text>Unlocks Mandate of Heaven: +1 era policy slot</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_DUHU_LIST">
+		<Text>Protectorates</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_DUHU_SUM">
+		<Text>Protectorates {1_Num}   range {2_Num} tiles</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_DUHU_REGION">
+		<Text>Protectorate</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_DUHU_LEVEL">
+		<Text>Protector</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_CS_REL">
+		<Text>Known city-state relations</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_REL_ALLY">
+		<Text>Allied      {1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_REL_FRIEND">
+		<Text>Friendly    {1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_REL_NEUTRAL">
+		<Text>Neutral     {1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_REL_HOSTILE">
+		<Text>Hostile     {1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEATS">
+		<Text>Marquis seats  one Jinjun + six regular</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_HOU_SUM">
+		<Text>Enfeoffed {1_Num} / unlocked {2_Num} / total {3_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEAT_JINJUN">
+		<Text>Seat {1_Num}, Jinjun</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEAT_IDX">
+		<Text>Seat {1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEAT_USED">
+		<Text>Enfeoffed</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEAT_EMPTY">
+		<Text>Empty</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEAT_LOCKED">
+		<Text>Locked</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEAT_OPEN">
+		<Text>Available</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_LIEHOU">
+		<Text>Marquis</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_HOU_ACTIVE">
+		<Text>In office</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_3">
+		<Text>3 pieces</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_6">
+		<Text>6 pieces</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_10">
+		<Text>10 pieces</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_DUHU_SCOPE">
+		<Text>{1_Num} city-states, nearest {2_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_DUHU_ALLY">
+		<Text>{1_Num} allied</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEAT_LOCKED_N">
+		<Text>{1_Num} more seats unlock later (next era: {2_Str})</Text>
+	</Row>
+</Language_en_US>
+</GameData>

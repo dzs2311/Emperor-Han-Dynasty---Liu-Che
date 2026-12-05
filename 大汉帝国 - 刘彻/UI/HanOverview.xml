@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context ColorSet="Beige_Black" Font="TwCenMT14" FontStyle="Shadow">
+
+	<!-- 大汉总览：HUD 下方五段（爵位/功勋/宝物/都护/侯国）的统一入口
+	     配色按原版九宫格实测：Grid9DetailFive140 内腔近黑 RGB(4,8,11)、
+	     Grid9Detail140 外框墨绿 RGB(55,110,113)、角花米金。
+	     页签为纯文字 + 金色下划线，不做按钮。 -->
+
+	<Box Style="BGBlock_ClearTopBar"/>
+
+	<Grid ID="Panel" Anchor="C,C" Offset="0,0" Size="1000,664" Style="Grid9DetailFive140" ConsumeMouse="1">
+
+		<Label ID="TitleLabel" Anchor="C,T" Offset="0,10" Size="500,26" Font="TwCenMT20"
+		       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_TITLE"/>
+		<Box Style="MenuLeftSideTreatment"/>
+		<Box Style="MenuRightSideTreatment"/>
+
+		<!-- ==================== 页签：纯文字 + 下划线 ==================== -->
+		<Box Anchor="L,T" Offset="30,44" Size="940,1" Color="141,119,72,90"/>
+
+		<Button ID="TabRank" Anchor="L,T" Offset="170,44" Size="132,30" ConsumeMouse="1">
+			<Label ID="TabRankLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT14"
+			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_TAB_RANK"/>
+			<Box ID="TabRankLine" Anchor="C,B" Offset="0,-1" Size="100,2" Color="232,212,154,255" Hidden="True"/>
+		</Button>
+		<Button ID="TabMerit" Anchor="L,T" Offset="302,44" Size="132,30" ConsumeMouse="1">
+			<Label ID="TabMeritLabel" Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_TAB_MERIT"/>
+			<Box ID="TabMeritLine" Anchor="C,B" Offset="0,-1" Size="100,2" Color="232,212,154,255" Hidden="True"/>
+		</Button>
+		<Button ID="TabTreasure" Anchor="L,T" Offset="434,44" Size="132,30" ConsumeMouse="1">
+			<Label ID="TabTreasureLabel" Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_TAB_TREASURE"/>
+			<Box ID="TabTreasureLine" Anchor="C,B" Offset="0,-1" Size="100,2" Color="232,212,154,255" Hidden="True"/>
+		</Button>
+		<Button ID="TabDuhu" Anchor="L,T" Offset="566,44" Size="132,30" ConsumeMouse="1">
+			<Label ID="TabDuhuLabel" Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_TAB_DUHU"/>
+			<Box ID="TabDuhuLine" Anchor="C,B" Offset="0,-1" Size="100,2" Color="232,212,154,255" Hidden="True"/>
+		</Button>
+		<Button ID="TabHou" Anchor="L,T" Offset="698,44" Size="132,30" ConsumeMouse="1">
+			<Label ID="TabHouLabel" Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_TAB_HOU"/>
+			<Box ID="TabHouLine" Anchor="C,B" Offset="0,-1" Size="100,2" Color="232,212,154,255" Hidden="True"/>
+		</Button>
+
+		<!-- ==================== 页一：爵位 ==================== -->
+		<Container ID="PageRank" Anchor="L,T" Offset="0,0" Size="1000,664">
+			<Label ID="RankCount" Anchor="L,T" Offset="40,84" Size="420,18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="RankGuards" Anchor="R,T" Offset="40,84" Size="420,18" ColorSet="Beige_Black_Alpha"/>
+
+			<Label ID="RankMilTitle" Anchor="L,T" Offset="40,110" Size="600,18" Font="TwCenMT16"
+			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_MIL_GROUP"/>
+			<Label Anchor="L,T" Offset="40,132" Size="210,16" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_UNIT"/>
+			<Label Anchor="L,T" Offset="256,132" Size="96,16" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_KIND"/>
+			<Label Anchor="L,T" Offset="358,132" Size="120,16" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_RANK"/>
+			<Label Anchor="L,T" Offset="484,132" Size="140,16" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_PROGRESS"/>
+			<Label Anchor="L,T" Offset="630,132" Size="322,16" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_MARK"/>
+			<!-- 军功爵最多 12 行：给固定可视高（152..376，共 224 = 7 行），超出的滚动，
+			     否则 12 行会一直排到 y=510，压住下面的武功爵区块。 -->
+			<ScrollPanel ID="RankMilScroll" Anchor="L,T" Offset="36,152" Size="928,224" Vertical="1">
+				<ScrollBar Style="VertSlider" Length="206" Offset="0,18" Anchor="R,T"/>
+				<UpButton Style="ScrollBarUp" Offset="0,0" Anchor="R,T"/>
+				<DownButton Style="ScrollBarDown" Offset="0,0" Anchor="R,B"/>
+				<Stack ID="RankMilStack" Anchor="L,T" Size="909,224" StackGrowth="Bottom" Padding="2"/>
+			</ScrollPanel>
+
+			<Label ID="RankWuTitle" Anchor="L,T" Offset="40,392" Size="600,18" Font="TwCenMT16"
+			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_WU_GROUP"/>
+			<Label Anchor="L,T" Offset="40,414" Size="210,16" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_UNIT"/>
+			<Label Anchor="L,T" Offset="256,414" Size="96,16" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_KIND"/>
+			<Label Anchor="L,T" Offset="358,414" Size="120,16" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_RANK"/>
+			<Label Anchor="L,T" Offset="484,414" Size="322,16" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_STATE"/>
+			<!-- 武功爵最多 11 行，同样给固定可视高（434..652，共 218 = 6 行） -->
+			<ScrollPanel ID="RankWuScroll" Anchor="L,T" Offset="36,434" Size="928,218" Vertical="1">
+				<ScrollBar Style="VertSlider" Length="200" Offset="0,18" Anchor="R,T"/>
+				<UpButton Style="ScrollBarUp" Offset="0,0" Anchor="R,T"/>
+				<DownButton Style="ScrollBarDown" Offset="0,0" Anchor="R,B"/>
+				<Stack ID="RankWuStack" Anchor="L,T" Size="909,218" StackGrowth="Bottom" Padding="2"/>
+			</ScrollPanel>
+		</Container>
+
+		<!-- ==================== 页二：功勋 ==================== -->
+		<Container ID="PageMerit" Anchor="L,T" Offset="0,0" Size="1000,664" Hidden="True">
+			<Label ID="MeritCount" Anchor="L,T" Offset="40,84" Size="500,18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="MeritEra" Anchor="R,T" Offset="40,84" Size="420,18" ColorSet="Beige_Black_Alpha"/>
+
+			<Label Anchor="L,T" Offset="40,112" Size="300,18" Font="TwCenMT16"
+			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_WAR"/>
+			<Label Anchor="L,T" Offset="520,112" Size="300,18" Font="TwCenMT16"
+			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_SERVICE"/>
+			<Stack ID="WarStack" Anchor="L,T" Offset="40,136" StackGrowth="Bottom" Padding="2"/>
+			<Stack ID="SvcStack" Anchor="L,T" Offset="520,136" StackGrowth="Bottom" Padding="2"/>
+
+			<!-- 求和行放在两列都能容纳的位置：右列 6 行止于 314（136 + 6×28 + 5×2），
+			     所以求和至少从 320 起，否则压住「历史事件」那行。 -->
+			<Label ID="WarSum" Anchor="L,T" Offset="40,326" Size="300,20" Font="TwCenMT16"
+			       ColorSet="Beige_Black"/>
+			<Label ID="SvcSum" Anchor="L,T" Offset="520,326" Size="300,20" Font="TwCenMT16"
+			       ColorSet="Beige_Black"/>
+
+			<GridButton ID="OpenChronicle" Anchor="L,T" Offset="40,362" Size="200,30" Style="BaseButton" ConsumeMouse="1">
+				<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_OPEN_CHRON"/>
+			</GridButton>
+		</Container>
+
+		<!-- ==================== 页三：宝物 ==================== -->
+		<Container ID="PageTreasure" Anchor="L,T" Offset="0,0" Size="1000,664" Hidden="True">
+			<Label ID="TreasureCount" Anchor="L,T" Offset="40,84" Size="600,18" ColorSet="Beige_Black_Alpha"/>
+			<Label Anchor="L,T" Offset="40,112" Size="600,18" Font="TwCenMT16"
+			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_MIFU"/>
+			<!-- 5 列 × 2 行：5×170 + 4×12 = 898 ≤ 920 -->
+			<Stack ID="RelicStackA" Anchor="L,T" Offset="40,136" StackGrowth="Right" Padding="12"/>
+			<Stack ID="RelicStackB" Anchor="L,T" Offset="40,286" StackGrowth="Right" Padding="12"/>
+
+			<Label Anchor="L,T" Offset="40,452" Size="600,18" Font="TwCenMT16"
+			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_SET"/>
+			<Stack ID="SetStack" Anchor="L,T" Offset="40,476" StackGrowth="Right" Padding="12"/>
+		</Container>
+
+		<!-- ==================== 页四：都护 ==================== -->
+		<Container ID="PageDuhu" Anchor="L,T" Offset="0,0" Size="1000,664" Hidden="True">
+			<Label ID="DuhuCount" Anchor="L,T" Offset="40,84" Size="600,18" ColorSet="Beige_Black_Alpha"/>
+
+			<Label Anchor="L,T" Offset="40,112" Size="300,18" Font="TwCenMT16"
+			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_DUHU_LIST"/>
+			<Stack ID="DuhuStack" Anchor="L,T" Offset="40,136" StackGrowth="Bottom" Padding="2"/>
+
+			<Label Anchor="L,T" Offset="540,112" Size="300,18" Font="TwCenMT16"
+			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_CS_REL"/>
+			<Label ID="RelAlly" Anchor="L,T" Offset="540,140" Size="200,18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="RelFriend" Anchor="L,T" Offset="540,164" Size="200,18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="RelNeutral" Anchor="L,T" Offset="540,188" Size="200,18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="RelHostile" Anchor="L,T" Offset="540,212" Size="200,18" ColorSet="Beige_Black_Alpha"/>
+		</Container>
+
+		<!-- ==================== 页五：侯国 ==================== -->
+		<Container ID="PageHou" Anchor="L,T" Offset="0,0" Size="1000,664" Hidden="True">
+			<Label ID="HouCount" Anchor="L,T" Offset="40,84" Size="600,18" ColorSet="Beige_Black_Alpha"/>
+			<Label Anchor="L,T" Offset="40,112" Size="600,18" Font="TwCenMT16"
+			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_SEATS"/>
+			<!-- 只排已解锁的侯位（每行 4 个）；未解锁的收成一行提示，避免灰格割裂。
+			     4×218 + 3×16 = 920 ≤ 920 -->
+			<Stack ID="SeatStackA" Anchor="L,T" Offset="40,136" StackGrowth="Right" Padding="16"/>
+			<Stack ID="SeatStackB" Anchor="L,T" Offset="40,236" StackGrowth="Right" Padding="16"/>
+			<Label ID="SeatLocked" Anchor="L,T" Offset="40,340" Size="920,18"
+			       ColorSet="Beige_Black_Alpha"/>
+
+			<Label Anchor="L,T" Offset="40,364" Size="600,18" Font="TwCenMT16"
+			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_LIEHOU"/>
+			<Stack ID="HouStack" Anchor="L,T" Offset="40,388" StackGrowth="Bottom" Padding="2"/>
+		</Container>
+
+		<GridButton ID="CloseBtn" Anchor="C,B" AnchorSide="I.O" Offset="0,0" Size="180,34" Style="BaseButton" ConsumeMouse="1">
+			<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_CLOSE"/>
+		</GridButton>
+	</Grid>
+
+	<!-- ==================== 模板 ==================== -->
+
+	<!-- 爵位行 920 宽：单位名加宽到 210（真实单位名可达 13 字 ≈169px），
+	     兵种 96 / 爵位 120 / 进度 140 / 标记 240，列间留 6px 安全距。 -->
+	<Instance Name="OvRankRow">
+		<Container ID="RankRoot" Size="920,28">
+			<Box ID="RankBg" Anchor="L,T" Offset="0,0" Size="920,28" Color="0,0,0,0"/>
+			<Label ID="RankName" Anchor="L,T" Offset="0,5" Size="210,18" TruncateWidth="206"
+			       ColorSet="Beige_Black"/>
+			<Label ID="RankKind" Anchor="L,T" Offset="216,5" Size="96,18" TruncateWidth="92"
+			       ColorSet="Beige_Black_Alpha"/>
+			<Label ID="RankTitle" Anchor="L,T" Offset="318,5" Size="120,18" TruncateWidth="116"
+			       ColorSet="Beige_Black_Alpha"/>
+			<Label ID="RankProg" Anchor="L,T" Offset="444,5" Size="140,18" TruncateWidth="136"
+			       ColorSet="Beige_Black_Alpha"/>
+			<Label ID="RankTag" Anchor="L,T" Offset="590,5" Size="322,18" TruncateWidth="318"
+			       ColorSet="Beige_Black_Alpha"/>
+			<Button ID="RankBtn" Anchor="L,T" Offset="0,0" Size="920,28"
+			        Texture="Han_Blank.dds" ConsumeMouse="1"/>
+			<Box ID="RankLine" Anchor="L,T" Offset="0,27" Size="920,1" Color="141,119,72,60"/>
+		</Container>
+	</Instance>
+
+	<Instance Name="OvMeritRow">
+		<Container ID="MeritRoot" Size="440,28">
+			<Box ID="MeritBg" Anchor="L,T" Offset="0,0" Size="440,28" Color="0,0,0,0"/>
+			<Label ID="MeritName" Anchor="L,T" Offset="4,5" Size="200,18" TruncateWidth="198" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="MeritCountTxt" Anchor="R,T" Offset="120,5" Size="110,18" TruncateWidth="108" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="MeritValue" Anchor="R,T" Offset="12,5" Size="90,18" ColorSet="Beige_Black"/>
+			<Box ID="MeritLine" Anchor="L,T" Offset="0,27" Size="440,1" Color="141,119,72,50"/>
+		</Container>
+	</Instance>
+
+	<Instance Name="OvRelicCell">
+		<Container ID="RelicRoot" Size="170,146">
+			<Box ID="RelicBg" Anchor="L,T" Offset="0,0" Size="170,146" Color="0,0,0,110"/>
+			<Box Anchor="L,T" Offset="0,0" Size="170,1" Color="141,119,72,110"/>
+			<Box Anchor="L,T" Offset="0,145" Size="170,1" Color="141,119,72,110"/>
+			<Image ID="RelicIcon" Anchor="C,T" Offset="0,12" Size="64,64"/>
+			<Label ID="RelicGlyph" Anchor="C,T" Offset="0,32" Size="64,28" Font="TwCenMT20"
+			       ColorSet="Beige_Black_Alpha"/>
+			<Label ID="RelicName" Anchor="C,T" Offset="0,84" Size="164,18"
+			       ColorSet="Beige_Black_Alpha"/>
+			<Label ID="RelicSrc" Anchor="C,T" Offset="0,104" Size="164,16"
+			       ColorSet="Beige_Black_Alpha"/>
+		</Container>
+	</Instance>
+
+	<Instance Name="OvSetItem">
+		<Container ID="SetRoot" Size="296,56">
+			<Box ID="SetBg" Anchor="L,T" Offset="0,0" Size="296,56" Color="0,0,0,110"/>
+			<Label ID="SetName" Anchor="L,T" Offset="10,8" Size="276,16" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="SetDesc" Anchor="L,T" Offset="10,28" Size="276,18" ColorSet="Beige_Black"/>
+		</Container>
+	</Instance>
+
+	<Instance Name="OvSeatCell">
+		<Container ID="SeatRoot" Size="218,96">
+			<Box ID="SeatBg" Anchor="L,T" Offset="0,0" Size="218,96" Color="0,0,0,110"/>
+			<Box Anchor="L,T" Offset="0,0" Size="218,1" Color="141,119,72,110"/>
+			<Box Anchor="L,T" Offset="0,95" Size="218,1" Color="141,119,72,110"/>
+			<Label ID="SeatIdx" Anchor="L,T" Offset="10,8" Size="196,14" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="SeatTitle" Anchor="L,T" Offset="10,26" Size="196,20" Font="TwCenMT16"
+			       ColorSet="Beige_Black"/>
+			<Label ID="SeatLoc" Anchor="L,T" Offset="10,50" Size="196,16" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="SeatState" Anchor="L,T" Offset="10,72" Size="196,16" ColorSet="Beige_Black_Alpha"/>
+		</Container>
+	</Instance>
+
+	<Instance Name="OvDuhuRow">
+		<Container ID="DuhuRoot" Size="470,28">
+			<Box ID="DuhuBg" Anchor="L,T" Offset="0,0" Size="470,28" Color="0,0,0,0"/>
+			<Label ID="DuhuCity" Anchor="L,T" Offset="0,5" Size="150,18" ColorSet="Beige_Black"/>
+			<Label ID="DuhuRegion" Anchor="L,T" Offset="156,5" Size="160,18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="DuhuGuard" Anchor="L,T" Offset="322,5" Size="60,18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="DuhuLevel" Anchor="R,T" Offset="4,5" Size="80,18" ColorSet="Beige_Black_Alpha"/>
+			<Box ID="DuhuLine" Anchor="L,T" Offset="0,27" Size="470,1" Color="141,119,72,50"/>
+		</Container>
+	</Instance>
+
+	<Instance Name="OvHouRow">
+		<Container ID="HouRoot" Size="920,28">
+			<Box ID="HouBg" Anchor="L,T" Offset="0,0" Size="920,28" Color="0,0,0,0"/>
+			<Label ID="HouUnit" Anchor="L,T" Offset="0,5" Size="200,18" ColorSet="Beige_Black"/>
+			<Label ID="HouTitle" Anchor="L,T" Offset="206,5" Size="200,18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="HouLand" Anchor="L,T" Offset="412,5" Size="300,18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="HouState" Anchor="R,T" Offset="4,5" Size="120,18" ColorSet="Beige_Black_Alpha"/>
+			<Box ID="HouLine" Anchor="L,T" Offset="0,27" Size="920,1" Color="141,119,72,50"/>
+		</Container>
+	</Instance>
+
+</Context>

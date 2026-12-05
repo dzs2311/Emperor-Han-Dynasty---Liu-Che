@@ -54,6 +54,8 @@ local function Show(eraIndex)
 	-- 与原版同样的调用顺序：先设图，再入队
 	Controls.EraImage:SetTexture("HanEraBig" .. eraIndex .. ".dds")
 
+	-- 四行固定：纪年 / 门槛 / 史事 / 政策。各行独立赋值，不拼接、不折行，
+	-- 也不因内容同名而隐藏——这些文案后续还会调整，保持结构稳定。
 	Controls.EraNameLabel:SetText(EraName(era))
 	Controls.EraThresholdLabel:SetText(T("TXT_KEY_HAN_CHRON_ERA_CHANGE_THRESHOLD",
 		era.threshold))
@@ -61,9 +63,8 @@ local function Show(eraIndex)
 
 	local polKey = "TXT_KEY_HAN_CHRON_POLICY_" .. eraIndex
 	local effKey = "TXT_KEY_HAN_CHRON_EFF_" .. eraIndex
-	Controls.EraThresholdLabel:SetText(
-		T("TXT_KEY_HAN_CHRON_ERA_CHANGE_THRESHOLD", era.threshold)
-		.. "　" .. T(polKey) .. "：" .. T(effKey))
+	Controls.PolicyLabel:SetText(T("TXT_KEY_HAN_CHRON_ERA_CHANGE_POLICY",
+		T(polKey), T(effKey)))
 
 	ContextPtr:SetHide(false)
 	UIManager:QueuePopup(ContextPtr, PopupPriority.InGameUtmost)

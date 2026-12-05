@@ -353,13 +353,23 @@ local SVC_NAMES = {
 	SVC_EVENT = "TXT_KEY_HAN_CHRON_SRC_EVENT",
 }
 
+-- 次数 + 专属量词 + 贡献（不再用 N×P 的乘法式子）
+local UNIT_OF = {
+	WAR_HOU = "TXT_KEY_HAN_OVW_U_CI",
+	WAR_CITY = "TXT_KEY_HAN_OVW_U_ZUO",
+	WAR_ELITE = "TXT_KEY_HAN_OVW_U_XIANG",
+	WAR_LEVEL = "TXT_KEY_HAN_OVW_U_JI",
+	SVC_WONDER = "TXT_KEY_HAN_OVW_U_ZUO",
+	SVC_NWONDER = "TXT_KEY_HAN_OVW_U_ZUO",
+	SVC_ALLY = "TXT_KEY_HAN_OVW_U_GE",
+	SVC_GP = "TXT_KEY_HAN_OVW_U_WEI",
+	SVC_CITY = "TXT_KEY_HAN_OVW_U_ZUO",
+	SVC_EVENT = "TXT_KEY_HAN_OVW_U_CI",
+}
+
 local function SourceLine(it)
-	local def = HanChronicleData.COUNTER_DEFS[it.key]
-	if it.key == "SVC_WONDER" and it.count > def.cap then
-		return string.format("%d×1 + %d×0.3", math.min(it.count, def.cap),
-			math.max(0, it.count - def.cap))
-	end
-	return string.format("%d × %g", it.count, def.points)
+	return T("TXT_KEY_HAN_OVW_COUNT_FMT", Fmt(it.count),
+		T(UNIT_OF[it.key] or "TXT_KEY_HAN_OVW_U_CI"))
 end
 
 local function RenderBreakdown()

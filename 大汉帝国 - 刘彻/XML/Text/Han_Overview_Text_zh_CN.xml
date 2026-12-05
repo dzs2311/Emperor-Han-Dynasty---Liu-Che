@@ -1,0 +1,242 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+<Language_zh_CN>
+	<Row Tag="TXT_KEY_HAN_OVW_TITLE">
+		<Text>大汉总览</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAB_RANK">
+		<Text>爵　位</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAB_MERIT">
+		<Text>功　勋</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAB_TREASURE">
+		<Text>宝　物</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAB_DUHU">
+		<Text>都　护</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAB_HOU">
+		<Text>侯　国</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RANK_SUM">
+		<Text>受爵单位 {1_Num} · 军功爵 {2_Num} · 武功爵 {3_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_GUARD_SUM">
+		<Text>军卫 {1_Num}/{2_Num}　列侯 {3_Num}/{4_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_MIL_GROUP">
+		<Text>军功爵　依战功逐级晋升</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_WU_GROUP">
+		<Text>武功爵　花钱购买 · 购买后战功冻结</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_UNIT">
+		<Text>单位</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_KIND">
+		<Text>兵种</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RANK">
+		<Text>当前爵位</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_PROGRESS">
+		<Text>战功进度</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_MARK">
+		<Text>标记</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_STATE">
+		<Text>状态</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAG_HOU">
+		<Text>军卫 · 列侯</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAG_WEI">
+		<Text>军卫</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAG_WU">
+		<Text>武功爵</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_WU_FROZEN">
+		<Text>已购爵 · 战功已冻结</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_WAR">
+		<Text>战功</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SERVICE">
+		<Text>事功</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_MERIT_SUM">
+		<Text>编年功绩 {1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_ERA_FMT">
+		<Text>已历 {1_Num} 纪年 · 距下一纪年 {2_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_ERA_LAST">
+		<Text>已至最后纪年</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SUM_FMT">
+		<Text>{1_Str}合计 {2_Str}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_OPEN_CHRON">
+		<Text>展开编年详情</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_COUNT_FMT">
+		<Text>{1_Str} {2_Str}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_U_CI">
+		<Text>次</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_U_ZUO">
+		<Text>座</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_U_XIANG">
+		<Text>项</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_U_JI">
+		<Text>级</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_U_GE">
+		<Text>个</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_U_WEI">
+		<Text>位</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_U_POP">
+		<Text>人</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_MIFU">
+		<Text>汉家秘府　十件</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TREASURE_SUM">
+		<Text>已藏 {1_Num} / 10　秘府：长安</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_1">
+		<Text>传国玉玺</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_2">
+		<Text>轮台诏书</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_3">
+		<Text>卫青长戟</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_4">
+		<Text>玄甲</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_5">
+		<Text>汾阴宝鼎</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_6">
+		<Text>五经简册</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_7">
+		<Text>天马弓</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_8">
+		<Text>昭明镜</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_9">
+		<Text>都护符节</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_10">
+		<Text>汉家玉印</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_RELIC_NONE">
+		<Text>未得</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET">
+		<Text>套装加成</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_DONE">
+		<Text>{1_Num} 件 · 已达成</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_NEED">
+		<Text>{1_Num} 件 · 还差 {2_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_3_D">
+		<Text>+2 文化 · +1 旅游</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_6_D">
+		<Text>再 +2 文化 · +1 快乐</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_10_D">
+		<Text>解锁「受命于天」：纪年政策槽 +1</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_DUHU_LIST">
+		<Text>都护府</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_DUHU_SUM">
+		<Text>都护府 {1_Num} 座　辖区半径 {2_Num} 格</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_DUHU_REGION">
+		<Text>都护府</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_DUHU_LEVEL">
+		<Text>都护</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_CS_REL">
+		<Text>已接触城邦关系</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_REL_ALLY">
+		<Text>同盟　　{1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_REL_FRIEND">
+		<Text>友好　　{1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_REL_NEUTRAL">
+		<Text>中立　　{1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_REL_HOSTILE">
+		<Text>敌对　　{1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEATS">
+		<Text>侯位　期门一位 + 普通六位</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_HOU_SUM">
+		<Text>已封 {1_Num} / 已解锁 {2_Num} / 共 {3_Num} 位</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEAT_JINJUN">
+		<Text>第 {1_Num} 位 · 期门</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEAT_IDX">
+		<Text>第 {1_Num} 位</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEAT_USED">
+		<Text>已封</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEAT_EMPTY">
+		<Text>空　置</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEAT_LOCKED">
+		<Text>未解锁</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEAT_OPEN">
+		<Text>可封</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_LIEHOU">
+		<Text>列侯</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_HOU_ACTIVE">
+		<Text>在任</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_3">
+		<Text>3 件</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_6">
+		<Text>6 件</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SET_10">
+		<Text>10 件</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_DUHU_SCOPE">
+		<Text>辖区 {1_Num} 城邦 · 最近 {2_Num} 格</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_DUHU_ALLY">
+		<Text>同盟 {1_Num}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_SEAT_LOCKED_N">
+		<Text>另有 {1_Num} 个侯位待解锁（下一纪年 {2_Str}）</Text>
+	</Row>
+</Language_zh_CN>
+</GameData>
