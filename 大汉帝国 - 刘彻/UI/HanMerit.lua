@@ -56,10 +56,6 @@ local SetD = HanMeritData.Set
 local MilName = HanMeritData.MilName
 local WuName  = HanMeritData.WuName
 
-local MilEff = HanMeritData.MilEff
-
-local MilEffCum = HanMeritData.MilEffCum
-
 local MilSum = HanMeritData.MilSum
 
 local function GrantMil(u, lv)
@@ -98,6 +94,7 @@ local function AddPoints(u, pts)
 		-- 一次战斗可能连升数级，按实际级数计数，而不是每次战斗只算 1。
 		HanChronicleData.AddCounter("WAR_LEVEL", d.MIL - oldMil)
 		LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", d.MIL)
+		pcall(function() HanChronicleData.AddMeritLog("MIL", d.MIL) end)
 	end
 	if g_Unit and g_Unit:GetID() == u:GetID() then RefreshAll() end
 end
@@ -416,6 +413,7 @@ function BuyLevel(lv)
 			GrantWu(u, lv)
 			SetD(u, d)
 			LuaEvents.HanMerit_LevelUp(u:GetID(), "WU", lv)
+			pcall(function() HanChronicleData.AddMeritLog("WU", lv) end)
 			CloseConfirm()
 			RefreshAll()
 		end)
@@ -438,6 +436,7 @@ local function Convert()
 			end
 			SetD(u, d)
 			LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", d.MIL)
+			pcall(function() HanChronicleData.AddMeritLog("MIL", d.MIL) end)
 			CloseConfirm()
 			RefreshAll()
 		end)

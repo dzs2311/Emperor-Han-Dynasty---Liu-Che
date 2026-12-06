@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_zh_CN>
+		<!--==================================================================================-->
+		<!-- 爵位 · 累计效果（自动生成，勿手改）                                         -->
+		<!--   数据源：SQL/Han_Merit.sql 的 UPDATE UnitPromotions                        -->
+		<!--   生成器：.tmp/overview_work/gen_merit_sum_text.py                          -->
+		<!--   改数值请改 SQL，然后重跑生成器（sync_balance.py 会带上）                   -->
+		<!--==================================================================================-->
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_1">
+			<Text>视野 +1  无视地形</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_2">
+			<Text>移动 +1  视野 +1  无视地形  无视森林</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_3">
+			<Text>防御 +12%  移动 +1  视野 +1  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_4">
+			<Text>防御 +30%  移动 +1  视野 +1  生命 +20  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_5">
+			<Text>攻击 +15%  防御 +30%  移动 +1  视野 +1  生命 +20  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_6">
+			<Text>攻击 +25%  防御 +30%  移动 +1  视野 +1  生命 +20  满血 +15%  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_7">
+			<Text>攻击 +25%  防御 +30%  移动 +1  视野 +1  生命 +20  回血 +10  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_8">
+			<Text>攻击 +30%  防御 +30%  移动 +1  视野 +1  生命 +20  溅射 +25  回血 +10  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_9">
+			<Text>攻击 +38%  防御 +30%  移动 +3  视野 +1  生命 +20  溅射 +55  回血 +10  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_10">
+			<Text>维护费 −2  攻击 +38%  防御 +30%  移动 +3  视野 +1  生命 +100  溅射 +55  回血 +40  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_11">
+			<Text>维护费 −2  攻击 +50%  防御 +30%  移动 +6  视野 +1  生命 +100  溅射 +100  回血 +40  免伤 +15%  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_12">
+			<Text>维护费 −2  攻击 +50%  防御 +30%  移动 +6  视野 +1  生命 +100  溅射 +100  回血 +40  免伤 +15%  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
+		</Row>
+
+		<!--==================================================================================-->
+		<!-- 爵位 · 累计效果（自动生成，勿手改）                                         -->
+		<!--   数据源：SQL/Han_Merit.sql 的 UPDATE UnitPromotions                        -->
+		<!--   生成器：.tmp/overview_work/gen_merit_sum_text.py                          -->
+		<!--   改数值请改 SQL，然后重跑生成器（sync_balance.py 会带上）                   -->
+		<!--==================================================================================-->
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_1">
+			<Text>视野 +1  无视地形</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_2">
+			<Text>移动 +1  视野 +1  无视地形  无视森林</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_3">
+			<Text>防御 +12%  移动 +1  视野 +1  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_4">
+			<Text>防御 +30%  移动 +1  视野 +1  生命 +20  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_5">
+			<Text>攻击 +15%  防御 +30%  移动 +1  视野 +1  生命 +20  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_6">
+			<Text>攻击 +25%  防御 +30%  移动 +1  视野 +1  生命 +20  满血 +15%  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_7">
+			<Text>攻击 +25%  防御 +30%  移动 +1  视野 +1  生命 +20  回血 +10  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_8">
+			<Text>攻击 +30%  防御 +30%  移动 +1  视野 +1  生命 +20  溅射 +25  回血 +10  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_9">
+			<Text>攻击 +38%  防御 +30%  移动 +3  视野 +1  生命 +20  溅射 +55  回血 +10  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_10">
+			<Text>维护费 −2  攻击 +38%  防御 +30%  移动 +3  视野 +1  生命 +100  溅射 +55  回血 +40  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_11">
+			<Text>维护费 −2  攻击 +50%  防御 +30%  移动 +6  视野 +1  生命 +100  溅射 +100  回血 +40  免伤 +15%  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_SUM_12">
+			<Text>维护费 −2  攻击 +50%  防御 +30%  移动 +6  视野 +1  生命 +100  溅射 +100  回血 +40  免伤 +15%  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
+		</Row>
+
+		<!--==================================================================================-->
+		<!-- 编年 · 纪年徽记与爵位标记                                                        -->
+		<!--==================================================================================-->
+		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WEI">
+			<Text>卫{1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_HOU">
+			<Text>侯+1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_MIL">
+			<Text>爵{1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_JOIN">
+			<Text> </Text>
+		</Row>
+
+		<!--==================================================================================-->
+		<!-- 编年 · 年表页                                                                    -->
+		<!--==================================================================================-->
+		<Row Tag="TXT_KEY_HAN_CHRON_TAB_CHRON">
+			<Text>年表</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_LOG_EMPTY">
+			<Text>尚无记事。编年事件达成、爵位晋升后，此处会按发生顺序列出。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_LOG_TURN">
+			<Text>第 {1} 回合</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_LOG_MIL">
+			<Text>军功爵 · </Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_LOG_WU">
+			<Text>武功爵 · </Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_LOG_CAT_WAR">
+			<Text>战功</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_LOG_CAT_SVC">
+			<Text>勤功</Text>
+		</Row>
+	</Language_zh_CN>
+</GameData>

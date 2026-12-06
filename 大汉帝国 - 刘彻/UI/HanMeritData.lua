@@ -103,157 +103,29 @@ function HanMeritData.WuName(lv)
 	return Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_" .. lv)
 end
 
---============================================================================================================
+--======================================================================================
 -- 六、效果汇总
---     数值来源：HanMeritNums（由 SQL/Han_Merit.sql 自动生成），只查表不做文本解析。
---     下面 MilEff / MilEffCum 只负责**原样显示**晋升说明文字，不参与数值计算。
---============================================================================================================
-
--- 单阶效果原文
-function HanMeritData.MilEff(lv)
-	if lv <= 0 then return "—" end
-	return Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_" .. lv .. "_HELP")
-end
-
--- 累计效果原文
-function HanMeritData.MilEffCum(lv)
-	if lv <= 0 then return "—" end
-	local t = {}
-	for i = 1, math.min(lv, HanMeritData.MIL_MAX) do
-		t[#t + 1] = Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_" .. i .. "_HELP")
-	end
-	return table.concat(t, "；")
-end
-
---==========================================================================================================================
--- 大汉爵位 · 累计效果汇总（查询式，不解析任何文本）
 --
---   数据来源：HanMeritNums（由 SQL/Han_Merit.sql 自动生成）
---   之前这里用正则从中文 HELP 说明里抠数字，英文环境下会全部失配。
---   现在只查表，语言无关。
---==========================================================================================================================
-
--- 把一条晋升的数值映射成显示片段
-local NUM_ROWS = {
-	{ col = "MeleeAttackModifier",          key = "攻击",  pct = true  },
-	{ col = "MeleeDefenseMod",              key = "防御",  pct = true  },
-	{ col = "MovesChange",                  key = "移动",  pct = false },
-	{ col = "VisibilityChange",             key = "视野",  pct = false },
-	{ col = "MaxHitPointsChange",           key = "生命",  pct = false },
-	{ col = "AOEDamageOnKill",              key = "溅射",  pct = false },
-	{ col = "HPHealedIfDestroyEnemyGlobal", key = "回血",  pct = false },
-	{ col = "IgnoreDamageChance",           key = "免伤",  pct = true  },
-	{ col = "AttackFullyHealedMod",         key = "满血",  pct = true  },
-	{ col = "AttackBelowEqual50HealthMod",  key = "半血",  pct = true  },
-	{ col = "AoEWhileFortified",            key = "驻守",  pct = true  },
-}
-
-local FLAG_ROWS = {
-	{ col = "IgnoreTerrainDamage", key = "无视地形" },
-	{ col = "IgnoreFeatureDamage", key = "无视森林" },
-	{ col = "CanCrossMountains",   key = "可穿山"   },
-}
-
--- 汇总某个前缀（MIL_ / WU_）到 lv 级的累计值
-local function Accumulate(prefix, lv, maxLv)
-	local sum, flags = {}, {}
-	for i = 1, math.min(lv, maxLv) do
-		local row = HanMeritNums and HanMeritNums[prefix .. i]
-		if row then
-			for _, r in ipairs(NUM_ROWS) do
-				local v = row[r.col]
-				if type(v) == "number" and v ~= 0 then
-					sum[r.col] = (sum[r.col] or 0) + v
-				end
-			end
-			for _, f in ipairs(FLAG_ROWS) do
-				if row[f.col] and row[f.col] ~= 0 then flags[f.col] = true end
-			end
-		end
-	end
-	return sum, flags
-end
-
--- 维护费单独处理（SQL 里是负数）
-local function MaintenanceSum(prefix, lv, maxLv)
-	local n = 0
-	for i = 1, math.min(lv, maxLv) do
-		local row = HanMeritNums and HanMeritNums[prefix .. i]
-		if row and type(row.MaintenanceCost) == "number" then
-			n = n + row.MaintenanceCost
-		end
-	end
-	return n
-end
-
-local function BuildText(sum, flags, maint)
-	local p = {}
-	if maint and maint < 0 then p[#p + 1] = "维护费 −" .. (-maint) end
-	for _, r in ipairs(NUM_ROWS) do
-		local v = sum[r.col]
-		if v and v ~= 0 then
-			p[#p + 1] = r.key .. "+" .. v .. (r.pct and "%" or "")
-		end
-	end
-	for _, f in ipairs(FLAG_ROWS) do
-		if flags[f.col] then p[#p + 1] = f.key end
-	end
-	return table.concat(p, "  ")
-end
-
--- 累计数值 → 一行文本（爵位面板顶部用）
+--   累计效果文本是**预生成**的：阶数固定（军功 12 阶），数值静态（来自
+--   SQL/Han_Merit.sql），所以每一阶的累计摘要就是确定的一句话，直接写在
+--   XML 的 TXT_KEY_HAN_MERIT_SUM_<lv> 里，由 gen_merit_sum_text.py 生成。
+--
+--   早先这里是运行时拼装（名词表 + 格式串 + string.format），
+--   也考虑过直接拼晋升的 HELP 说明，但 HELP 是「单阶」文本，
+--   拼 12 阶会得到 12 段话且同类加成不合并（防御 +12% 与 +18% 并列），
+--   既放不下也不好读。预生成可以预先合并成「防御 +30%」。
+--
+--   改数值 → 改 SQL → 重跑 gen_merit_sum_text.py（sync_balance.py 会带上）。
+--======================================================================================
 function HanMeritData.MilSum(lv)
+	lv = tonumber(lv) or 0
 	if lv <= 0 then return "—" end
-	local sum, flags = Accumulate("MIL_", lv, HanMeritData.MIL_MAX)
-	local maint = MaintenanceSum("MIL_", lv, HanMeritData.MIL_MAX)
-	local s = BuildText(sum, flags, maint)
-	return s ~= "" and s or "—"
-end
+	if lv > HanMeritData.MIL_MAX then lv = HanMeritData.MIL_MAX end
 
--- 累计效果 → 数组（爵位卡网格用）
-function HanMeritData.MilEffects(lv)
-	if lv <= 0 then return {} end
-	local sum, flags = Accumulate("MIL_", lv, HanMeritData.MIL_MAX)
-	local maint = MaintenanceSum("MIL_", lv, HanMeritData.MIL_MAX)
-	local out = {}
-	if maint and maint < 0 then
-		out[#out + 1] = { kind = "gold", text = "维护费 −" .. (-maint) }
-	end
-	for _, r in ipairs(NUM_ROWS) do
-		local v = sum[r.col]
-		if v and v ~= 0 then
-			out[#out + 1] = { kind = r.key, text = r.key .. "+" .. v .. (r.pct and "%" or "") }
-		end
-	end
-	for _, f in ipairs(FLAG_ROWS) do
-		if flags[f.col] then
-			out[#out + 1] = { kind = "flag", text = f.key }
-		end
-	end
-	return out
-end
-
--- 武功爵：返回条目数组
-function HanMeritData.WUItems(lv)
-	if lv <= 0 then return {} end
-	local sum, flags = Accumulate("WU_", lv, HanMeritData.WU_MAX)
-	local maint = MaintenanceSum("WU_", lv, HanMeritData.WU_MAX)
-	local out = {}
-	if maint and maint < 0 then
-		out[#out + 1] = { kind = "gold", text = "维护费 −" .. (-maint) }
-	end
-	for _, r in ipairs(NUM_ROWS) do
-		local v = sum[r.col]
-		if v and v ~= 0 then
-			out[#out + 1] = { kind = r.key, text = r.key .. "+" .. v .. (r.pct and "%" or "") }
-		end
-	end
-	for _, f in ipairs(FLAG_ROWS) do
-		if flags[f.col] then
-			out[#out + 1] = { kind = "flag", text = f.key }
-		end
-	end
-	return out
+	local key = "TXT_KEY_" .. "HAN_MERIT_SUM_" .. lv
+	local ok, v = pcall(function() return Locale.ConvertTextKey(key) end)
+	if ok and v and v ~= "" and v ~= key then return v end
+	return "—"
 end
 
 

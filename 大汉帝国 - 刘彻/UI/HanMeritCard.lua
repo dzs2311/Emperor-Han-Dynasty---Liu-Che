@@ -17,15 +17,12 @@ local MilName=HanMeritData.MilName
 local WuName=HanMeritData.WuName
 local GetWei=HanMeritData.GetWeiUsed
 local IsEliteType=HanMeritData.IsEliteType
-local MilEffects=HanMeritData.MilEffects
 local SLOT_PROMOS=HanMeritData.SLOT_PROMOS
 local WU_PROMOS=HanMeritData.WU_PROMOS
 local function SetIcon(ctl,pid)
 	local info=GameInfo.UnitPromotions[pid]
 	if info then IconHookup(info.PortraitIndex,32,info.IconAtlas,ctl) end
 end
-local WUItems=HanMeritData.WUItems
-
 -- 12 格横向晋升带的槽位 X（与 XML 的 SlotTint/SlotDark/PromoIcon 一致）
 -- 复刻 UnitPanel：单个 Stack + InstanceManager，12 格贴排
 local BAND_RGB = {

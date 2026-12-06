@@ -10,6 +10,7 @@ HanChroniclePolicies = HanChroniclePolicies or {}
 local P = HanChroniclePolicies
 
 local POL_PREFIX = "HANCHRON_POL="
+local BASE_PREFIX = "HANCHRON_POLBASE="   -- 已自动初始化到第几个基线
 local INIT_PREFIX = "HANCHRON_POL_INIT="
 local TREASURE_PREFIX = "HANBOX="
 
@@ -169,29 +170,69 @@ local function SetPolicy(idx, enabled)
 	return p:HasPolicy(pid) == (enabled and true or false)
 end
 
--- 初次建立默认状态；之后尊重玩家主动撤销，不再自动补回。
+-- 该纪年应自动填到第几个基线槽
+local function BaselineTarget(era)
+	local cap = P.GetSlotCapacity()
+	local n = 0
+	if era >= 1 and cap >= 1 then n = 1 end
+	if era >= 2 and cap >= 2 then n = 2 end
+	return n
+end
+
+-- 建立/补齐默认槽位。
+--   已初始化到第几槽记在 BASE_PREFIX 里；纪年推进只补新增的槽，
+--   玩家主动撤销的旧槽不动。
 function P.EnsureBaseline()
 	local p = ActivePlayer()
 	if not p then return false end
 	local data = p:GetScriptData() or ""
-	if FindValue(data, POL_PREFIX) or FindValue(data, INIT_PREFIX) then return true end
-
-	for i = 0, math.min(2, HanChronicleData.GetEraIndex()) do
-		if not GameInfoTypes[TYPES[i]] then return false end
-	end
-	if not SetPolicy(0, true) then return false end
 
 	local era = HanChronicleData.GetEraIndex()
-	local cap = P.GetSlotCapacity()
-	local list = { -1, -1, -1, -1 }
-	if era >= 1 and cap >= 1 then list[1] = 1 end
-	if era >= 2 and cap >= 2 then list[2] = 2 end
-	for i = 1, 4 do
-		if not SetPolicy(list[i], true) then return false end
-	end
-	if not SaveSlots(list) then return false end
+	local target = BaselineTarget(era)
 
-	data = ReplaceValue(p:GetScriptData() or "", INIT_PREFIX, "1")
+	-- 被动政策（POLICY_HAN_CHRON_0）始终启用
+	pcall(function() SetPolicy(0, true) end)
+
+	-- 已初始化到哪一档
+	local already = math.floor(tonumber(FindValue(data, BASE_PREFIX)) or 0)
+	already = math.max(0, math.min(4, already))
+
+	-- 首次运行：把槽位数据落盘（哪怕全空），并记 INIT
+	local fresh = not (FindValue(data, POL_PREFIX) or FindValue(data, INIT_PREFIX))
+	if fresh then
+		if not SaveSlots({ -1, -1, -1, -1 }) then return false end
+		data = ReplaceValue(p:GetScriptData() or "", INIT_PREFIX, "1")
+		p:SetScriptData(data)
+		data = p:GetScriptData() or ""
+	end
+
+	-- 需要补的槽：already+1 .. target
+	if target <= already then return true end
+
+	local list = GetSlotList()
+	local changed = false
+	local reached = already          -- 实际补到第几档
+	for slot = already + 1, target do
+		-- 只补空槽；已有内容的不覆盖
+		if (list[slot] or -1) < 0 then
+			local idx = slot            -- 基线：槽 n 用政策 n
+			if GameInfoTypes[TYPES[idx]] and SetPolicy(idx, true) then
+				list[slot] = idx
+				changed = true
+			end
+		end
+		-- 该槽已有内容也算补齐；政策启用失败则不推进，
+		-- 否则会记成「已初始化」却实际没生效，下次永远不会再补
+		if (list[slot] or -1) >= 0 then
+			reached = slot
+		else
+			break
+		end
+	end
+
+	if changed and not SaveSlots(list) then return false end
+
+	data = ReplaceValue(p:GetScriptData() or "", BASE_PREFIX, tostring(reached))
 	return pcall(function() p:SetScriptData(data) end)
 end
 
