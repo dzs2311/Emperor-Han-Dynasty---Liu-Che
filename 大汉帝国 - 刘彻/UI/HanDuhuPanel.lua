@@ -341,8 +341,23 @@ function LocalDuhuPuppetYields(iPlayer, iCityID)
 	return 3 * iN * (1 + iEra), 3 * math.ceil(math.log(iPop + 1)) * (1 + iEra), iN, iPop
 end
 
+-- 城市横幅的宗教图标是否显示
+--   引擎（SP CityBannerManager.lua）用的是 >= 0：
+--       local bHasReligion = (city:GetReligiousMajority() >= 0)
+--   因为 Religions 表里 RELIGION_PANTHEON 的索引就是 0，
+--   只信神系、未信正式宗教的城市 eReligion = 0。
+--   早先这里写成 > 0，把「只有神系」的城市判成无宗教，
+--   少算 32px，导致都护府徽章压在旗面上（用户实测）。
+local function hasReligiousIcon(pCity)
+	local ok, e = pcall(function() return pCity:GetReligiousMajority() end)
+	return ok and type(e) == "number" and e >= 0
+end
+
+-- NameStack 结构（SP CityBannerManager.xml）：
+--   Stack NameStack（Padding=2） = 城名 Label + ReligiousIconContainer(32×32)
+-- DoResizeBanner（己方城市）：iWidth = NameStack:GetSizeX() + 60
 local function bannerWidthForCity(pCity)
-	local iW = 108
+	local iName = 108
 	local sName = Locale.ConvertTextKey(pCity:GetName())
 	if Controls.DuhuMeasure and Controls.DuhuMeasureText then
 		local ok, m = pcall(function()
@@ -350,13 +365,18 @@ local function bannerWidthForCity(pCity)
 			Controls.DuhuMeasure:CalculateSize()
 			return Controls.DuhuMeasure:GetSizeX()
 		end)
-		if ok and m and m > 0 then iW = m end
+		if ok and m and m > 0 then iName = m end
 	end
-	local okRel, iReligion = pcall(function() return pCity:GetReligiousMajority() end)
-	if okRel and iReligion and iReligion > 0 then iW = iW + 32 end
-	-- DoResizeBanner: 宽度 = NameStack + 60；但城旗底板基础宽 160，短名不会更窄
-	iW = iW + 4 + 60
-	if iW < 160 then iW = 160 end
+
+	local iStack = iName
+	if hasReligiousIcon(pCity) then
+		iStack = iStack + 2 + 32        -- Padding 2 + ReligiousIconContainer 32
+	end
+
+	-- iWidth = NameStack + 60（DoResizeBanner，己方城市）
+	-- 左右各有一个 32 宽的外侧帽，所以**可视总宽** = iWidth + 64
+	local iW = iStack + 60 + 64
+	if iW < 150 then iW = 150 end       -- 极短名的下限（空名时 iWidth 仍保底）
 	return iW
 end
 
@@ -948,8 +968,8 @@ function RefreshCsMarks()
 						end)
 						if okM and mw and mw > 0 then iNameW = mw + 34 end   -- + MinorIndicator 与 Padding
 					end
-					local okRel, iReligion = pcall(function() return pCapCity:GetReligiousMajority() end)
-					if okRel and iReligion and iReligion > 0 then iNameW = iNameW + 32 end
+					-- 宗教图标判据同 bannerWidthForCity：>= 0（含神系索引 0）
+					if hasReligiousIcon(pCapCity) then iNameW = iNameW + 32 end
 					-- 右圆片（城邦类型/关系）与间隙合计用一个常量，方便一行调准
 					local iOffX = math.floor((iNameW + 10) / 2 + g_CsExtra)
 					if m.CsButton and m.CsButton.SetOffsetVal then
