@@ -203,8 +203,8 @@
 			<Box ID="RelicBg" Anchor="L,T" Offset="0,0" Size="170,146" Color="0,0,0,110"/>
 			<Box Anchor="L,T" Offset="0,0" Size="170,1" Color="141,119,72,110"/>
 			<Box Anchor="L,T" Offset="0,145" Size="170,1" Color="141,119,72,110"/>
-			<Image ID="RelicIcon" Anchor="C,T" Offset="0,12" Size="64,64"/>
-			<Label ID="RelicGlyph" Anchor="C,T" Offset="0,32" Size="64,28" Font="TwCenMT20"
+			<Image ID="RelicIcon" Anchor="C,T" Offset="0,6" Size="170,120"/>
+			<Label ID="RelicGlyph" Anchor="C,B" Offset="-8,24" Size="40,20" Font="TwCenMT16"
 			       ColorSet="Beige_Black_Alpha"/>
 			<Label ID="RelicName" Anchor="C,T" Offset="0,84" Size="164,18"
 			       ColorSet="Beige_Black_Alpha"/>

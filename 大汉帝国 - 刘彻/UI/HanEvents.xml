@@ -1,77 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Context ColorSet="Beige_Black" Font="TwCenMT14" FontStyle="Shadow">
+<!-- 大汉编年 · 事件弹窗
 
-	<!-- 大汉编年 · 事件弹窗
-	     面板 560×540（原 600 收窄，减少配图两侧留黑）
-	     配图 440×176 居中：左右各留 60（原 80）
-	     顶部徽记座置于面板之上（Anchor="C,T" AnchorSide="O.O" 负偏移），
-	       与 Civ5 一般做法一致——徽记压在边框上沿、不遮挡配图。
-	-->
+     视觉语言照抄工程内已能正常工作的两个弹窗
+     （Han_HistEvents.xml / HanEraChangePopup.xml）：
+       · <Context> 不带属性，颜色由各 Label 的 ColorSet 决定
+       · 外框 Grid9DetailFive140 + BGBlock_ClearTopBar + 左右侧饰
+       · 徽记座用 Top512IconTrim + CivIconBGSizes（CivIconBG 由 IconHookup 填）
+       · 标题 Style="MenuTitleCaption"，自动落进顶部绿条
+       · 按钮 GridButton + Style="BaseButton"
+       · 分隔线 bar340x2.dds（与旧弹窗同款）
+       · 不用 Label:SetColor(Vector4) 之类没有先例的方法；置灰用独立 Label 显隐
+
+     面板 560×522。竖直节奏（自上而下）：
+       绿条     0..40
+       配图     56..232      440×176
+       事件名   240
+       诗句     268..320     （两行，与出处留 8px）
+       出处     328
+       分隔线   358
+       甲       370..404
+       乙       416..450
+       提示行   456..474     （仅提前达成时显示）
+       底部留白 474..496     22px
+
+     「提前达成」提示：Anchor="C,B" Offset 0,2 —— 贴在面板内侧底边，
+     与乙按钮底边（450）之间留 18px 里的一点点，默认隐藏不占视觉空间。
+-->
+<Context>
+
 	<Box Style="BGBlock_ClearTopBar"/>
 
-	<Grid ID="Panel" Size="560,540" Anchor="C,C" Offset="0,0" Style="Grid9DetailFive140" ConsumeMouse="1">
+	<Grid ID="Panel" Size="560,522" Anchor="C,C" Offset="0,0" Style="Grid9DetailFive140" ConsumeMouse="1">
 
-		<!-- 顶部徽记座：压在面板上沿之外，不压配图 -->
-		<Image Anchor="C,T" AnchorSide="O.O" Size="256,64" Offset="0,-32"
+		<!-- 顶部徽记座 -->
+		<Image Anchor="C,T" AnchorSide="I.O" Size="256,64" Offset="0,-14"
 		       Texture="assets\UI\Art\Icons\Top512IconTrim.dds">
 			<Image ID="CivIconBG" Size="64.64" Anchor="C,C" Offset="-1,-1"
 			       TextureOffset="77,0" Texture="CivIconBGSizes.dds"/>
 		</Image>
 
+		<!-- 左右侧饰 -->
 		<Box Style="MenuLeftSideTreatment"/>
 		<Box Style="MenuRightSideTreatment"/>
+
+		<!-- 诗名 → 顶部绿条（MenuTitleCaption 自带定位，不写 Offset） -->
+		<Label ID="PoemNameLabel" Style="MenuTitleCaption"/>
 
 		<!-- 配图 440×176 -->
 		<Image ID="EventImage" Anchor="C,T" Offset="0,56" Size="440,176"/>
 
-		<!-- 诗名 / 事件 -->
-		<Label ID="PoemNameLabel" Anchor="C,T" Offset="0,242" Size="500,30"
-		       Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black"/>
-		<Label ID="EventTitleLabel" Anchor="C,T" Offset="0,274" Size="500,20"
-		       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
+		<!-- 事件（副标 + 纪名）-->
+		<Label ID="EventTitleLabel" Anchor="C,T" Offset="0,240" Size="500,22"
+		       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
 
-		<!-- 诗句：区域内垂直居中（Container 固定高度，Label 锚 C,C） -->
-		<Container ID="PoemBox" Anchor="C,T" Offset="0,294" Size="440,54">
-			<Label ID="PoemLabel" Anchor="C,C" Offset="0,0" Size="420,48"
-			       WrapWidth="410" LeadingOffset="-6"
-			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
-		</Container>
+		<!-- 诗句（数据里用 [NEWLINE] 断好两行） -->
+		<Label ID="PoemLabel" Anchor="C,T" Offset="0,268" Size="440,52"
+		       LeadingOffset="-6"
+		       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
+
 		<!-- 出处 -->
-		<Label ID="SourceLabel" Anchor="C,T" Offset="0,348" Size="440,18"
+		<Label ID="SourceLabel" Anchor="C,T" Offset="0,328" Size="440,18"
 		       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
 
-		<!-- 甲 -->
-		<GridButton ID="OptionA" Anchor="C,T" Offset="0,382" Size="440,46" Style="BaseButton" ConsumeMouse="1">
-			<Label ID="OptionATag" Anchor="L,C" Offset="12,0" Size="34,34"
-			       Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black"/>
-			<Label ID="OptionAPhrase" Anchor="L,T" Offset="56,6" Size="370,22"
+		<!-- 分隔线（正文与选项之间） -->
+		<Image ID="Divider" Anchor="C,T" Offset="0,354" Size="340,1"
+		       Texture="bar340x2.dds"/>
+
+		<!-- ============ 甲：单行居中 ============ -->
+		<GridButton ID="OptionA" Anchor="C,T" Offset="0,366" Size="440,34"
+		            Style="BaseButton" ConsumeMouse="1">
+			<Label ID="OptionAPhrase" Anchor="C,C" Offset="0,-1" Size="410,24"
 			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
-			<Label ID="OptionAEffect" Anchor="L,T" Offset="56,26" Size="370,16"
-			       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
+			<!-- 不可用时盖同一位置的灰字，默认隐藏 -->
+			<Label ID="OptionALock" Anchor="C,C" Offset="0,-1" Size="410,24" Hidden="True"
+			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Gray_Chat"/>
 		</GridButton>
 
-		<!-- 乙 -->
-		<GridButton ID="OptionB" Anchor="C,T" Offset="0,436" Size="440,46" Style="BaseButton" ConsumeMouse="1">
-			<Label ID="OptionBTag" Anchor="L,C" Offset="12,0" Size="34,34"
-			       Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black"/>
-			<Label ID="OptionBPhrase" Anchor="L,T" Offset="56,6" Size="370,22"
+		<!-- ============ 乙：单行居中 ============ -->
+		<GridButton ID="OptionB" Anchor="C,T" Offset="0,412" Size="440,34"
+		            Style="BaseButton" ConsumeMouse="1">
+			<Label ID="OptionBPhrase" Anchor="C,C" Offset="0,-1" Size="410,24"
 			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
-			<Label ID="OptionBEffect" Anchor="L,T" Offset="56,26" Size="370,16"
-			       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="OptionBLock" Anchor="C,C" Offset="0,-1" Size="410,24" Hidden="True"
+			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Gray_Chat"/>
 		</GridButton>
 
-		<!-- 禁用遮罩：宝物未实装等情况下覆盖在对应按钮上，整块压暗并显示「尚不可用」 -->
-		<Box ID="LockA" Anchor="C,T" Offset="0,382" Size="440,46" Color="0,0,0,150" Hidden="True" ConsumeMouse="1">
-			<Label ID="LockAText" Anchor="C,C" Offset="0,0" Size="420,20"
-			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
-		</Box>
-		<Box ID="LockB" Anchor="C,T" Offset="0,436" Size="440,46" Color="0,0,0,150" Hidden="True" ConsumeMouse="1">
-			<Label ID="LockBText" Anchor="C,C" Offset="0,0" Size="420,20"
-			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
-		</Box>
-
-		<!-- 提前达成提示 -->
-		<Label ID="EarlyHint" Anchor="C,B" Offset="0,10" Size="500,18" Hidden="True"
+		<!-- 提前达成提示：紧跟乙按钮下方 6px，与按钮同宽居中，默认隐藏 -->
+		<Label ID="EarlyHint" Anchor="C,T" Offset="0,452" Size="440,18" Hidden="True"
 		       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
 
 	</Grid>

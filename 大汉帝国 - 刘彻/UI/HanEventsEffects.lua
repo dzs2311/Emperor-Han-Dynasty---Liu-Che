@@ -1,28 +1,29 @@
 --==========================================================================================================================
 -- 大汉编年 · 事件效果执行器
 --
---   原则（与规划文档一致）：
---     1. 所有效果即时结算，不产生需要读档重算的运行时状态
---     2. 只用引擎真实接口，不造临时政策 / 隐藏建筑 / 不改全局 DB
---     3. 产出类一律「每城各得一份」，总量随城市数放大
+--   效果数据是 Lua 表（不是字符串），运行时不做任何文本解析：
+--     { y = "culture", n = 50, per = true }   每城 +50 文化
+--     { k = "policy", n = 1 }                 免费社会政策 +1
+--     { k = "goldenAge", n = 3 }              黄金时代 +3 回合
+--     { k = "influence", n = 100 }            城邦影响
+--     { k = "plots", n = 2 }                  免费地块
+--     { k = "experience", n = 40 }            全国经验
+--     { k = "warPoints", n = 5 }              编年战功
+--     { k = "treasure", id = "T01" }          宝物入库
+--     { k = "promotion", name = "...", scope = "..." }
+--     { k = "moves", n = 1, scope = "..." }
 --
---   支持的效果语法：
---     金+N/城   文化+N/城   信仰+N/城   科技+N/城
---     产能+N/城  食物+N/城   伟人点+N/城
---     政策+1    黄金时代+N回合   影响+N   地块+N   经验+N   战功+N
---     晋升:名（范围）   移动+1（范围）
---     宝物:T04  ← 未实装，返回 false 表示不可选
+--   数据由 gen_events_lua.py 从 EVENTS_55_PLAN.md 生成。
+--   这样：英文环境下不会失效；改效果不涉及改文本；执行路径里没有中文匹配。
 --==========================================================================================================================
 
 HanEventsEffects = HanEventsEffects or {}
-
 local F = HanEventsEffects
 
 local function P()
 	return Players[Game.GetActivePlayer()]
 end
 
--- 城市列表
 local function Cities(p)
 	local out = {}
 	if not p then return out end
@@ -32,142 +33,57 @@ local function Cities(p)
 	return out
 end
 
--- ---- 宝物（未实装，返回 false 让上层置灰）----
-local TREASURES = {
-	T04 = "受命于天", T05 = "苏武持节",
-	T07 = "长信宫灯", T10 = "玉匣金缕",
+local YIELD_DISPATCH = {
+	gold = function(p, n) p:ChangeGold(n) end,
+	culture = function(p, n) p:ChangeJONSCulture(n) end,
+	faith = function(p, n) p:ChangeFaith(n) end,
+	science = function(p, n) p:ChangeOverflowResearch(n) end,
+	production = function(p, n)
+		for _, c in ipairs(Cities(p)) do c:ChangeProduction(n) end
+	end,
+	food = function(p, n)
+		for _, c in ipairs(Cities(p)) do c:ChangeFood(n) end
+	end,
+	greatPeople = function(p, n)
+		for _, c in ipairs(Cities(p)) do
+			c:ChangeSpecialistGreatPersonProgressTimes100(
+				GameInfoTypes.SPECIALIST_SCIENTIST, n * 100)
+		end
+	end,
 }
 
-function F.TreasureImplemented()
-	return false
-end
-
--- 注意：Lua 的 pattern 不支持 `|` 交替（那是正则语法），
--- 所以多选一必须用白名单表判定，不能写成 "^(金|文化|...)"。
-local YIELDS = {
-	["金"] = true, ["文化"] = true, ["信仰"] = true, ["科技"] = true,
-	["产能"] = true, ["食物"] = true, ["伟人点"] = true,
+-- 显示用名字（供生成器/调试，不影响执行）
+F.YIELD_NAME = {
+	gold = "金币", culture = "文化", faith = "信仰", science = "科技",
+	production = "产能", food = "食物", greatPeople = "伟人点",
 }
 
--- 解析效果字符串 → { kind, amount, perCity, scope }
-function F.Parse(eff)
-	if not eff or eff == "" then return nil end
+-- 晋升已由数据层直接给出 Type，这里不再做中文名对照
 
-	-- 宝物
-	local tid = string.match(eff, "^宝物:(T%d+)$")
-	if tid then
-		return { kind = "treasure", id = tid, name = TREASURES[tid] or tid }
-	end
-
-	-- 产出类（可带 /城）。
-	-- 不能用 `[^%+]` 之类的字符类去剥中文，理由同上（按字节判定）。
-	-- 反过来做：先认 `汉字+N/城` 的整体形状，再用白名单确认这个汉字是合法产出名。
-	local y, n = string.match(eff, "^(.-)%+(%d+)(/城)$")
-	if y and YIELDS[y] then
-		return { kind = "yield", yield = y, amount = tonumber(n), perCity = true }
-	end
-
-	if eff == "政策+1" then
-		return { kind = "policy", amount = 1 }
-	end
-
-	local ga = string.match(eff, "^黄金时代%+(%d+)回合$")
-	if ga then
-		return { kind = "goldenage", amount = tonumber(ga) }
-	end
-
-	local inf = string.match(eff, "^影响%+(%d+)$")
-	if inf then
-		return { kind = "influence", amount = tonumber(inf) }
-	end
-
-	local pl = string.match(eff, "^地块%+(%d+)$")
-	if pl then
-		return { kind = "plots", amount = tonumber(pl) }
-	end
-
-	local exp = string.match(eff, "^经验%+(%d+)$")
-	if exp then
-		return { kind = "experience", amount = tonumber(exp) }
-	end
-
-	local war = string.match(eff, "^战功%+(%d+)$")
-	if war then
-		return { kind = "warpoint", amount = tonumber(war) }
-	end
-
-	-- 括号里包范围。
-	-- 注意两处 Lua 与正则的差异：
-	--   1. 非贪婪是 `.-`，不是 `.+?`（Lua 没有 `+?`）
-	--   2. `[^（]` 这类「排除某多字节汉字」的字符类不可用——
-	--      Lua 字符类按字节判定，`（` 是 EF BC 88，`[^（]` 会排除 EF/BC/88 三个字节，
-	--      而 `有`（E6 9C 89）的末字节正是 89，会被误截断。
-	-- 所以一律用 `.-` 做最小匹配。
-	local pname, scope = string.match(eff, "^晋升:(.-)（(.-)）$")
-	if pname then
-		return { kind = "promotion", name = pname, scope = scope }
-	end
-
-	local pname2 = string.match(eff, "^晋升:(.+)$")
-	if pname2 then
-		return { kind = "promotion", name = pname2, scope = "" }
-	end
-
-	if eff == "移动+1（该单位）" then
-		return { kind = "moves", amount = 1, scope = "该单位" }
-	end
-
-	local mv = string.match(eff, "^移动%+1（(.+)）$")
-	if mv then
-		return { kind = "moves", amount = 1, scope = mv }
-	end
-
-	return nil
+-- 该效果当前是否可执行（宝物始终可执行；未知结构不可执行）
+function F.IsSelectable(eff)
+	if type(eff) ~= "table" then return false end
+	if eff.k == "treasure" then return true end
+	return true
 end
 
 --==========================================================================================================================
--- 各效果执行
+-- 执行
 --==========================================================================================================================
--- 注意：中文不能作为 Lua 的裸标识符键（`金 = ...` 会编译失败），
---       必须写 `["金"] = ...`。本文件所有中文效果名一律用字符串字面量比较。
-local function ApplyYield(p, kind, amount)
-	local cities = Cities(p)
-	local total = amount * math.max(1, #cities)
-
-	if kind == "金" then
-		p:ChangeGold(total)
-		return true
-	elseif kind == "文化" then
-		p:ChangeJONSCulture(total)
-		return true
-	elseif kind == "信仰" then
-		p:ChangeFaith(total)
-		return true
-	elseif kind == "科技" then
-		p:ChangeOverflowResearch(total)
-		return true
-	elseif kind == "产能" then
-		for _, c in ipairs(cities) do c:ChangeProduction(amount) end
-		return true
-	elseif kind == "食物" then
-		for _, c in ipairs(cities) do c:ChangeFood(amount) end
-		return true
-	elseif kind == "伟人点" then
-		-- 每城各加一点伟人点进度（用总进度近似）
-		local ok = pcall(function()
-			for _, c in ipairs(cities) do
-				c:ChangeSpecialistGreatPersonProgressTimes100(
-					GameInfoTypes.SPECIALIST_SCIENTIST, amount * 100)
-			end
-		end)
-		return ok
+local function ApplyYield(p, eff)
+	local fn = YIELD_DISPATCH[eff.y]
+	if not fn then
+		print("[Han] Events: 未登记的产出 " .. tostring(eff.y))
+		return false
 	end
-	return false
+	local n = eff.n or 0
+	if eff.per then
+		n = n * math.max(1, #Cities(p))
+	end
+	pcall(fn, p, n)
+	return true
 end
 
--- 影响：对全部已接触城邦（IsHasMet 是 Team 的方法，Player 上没有）
--- 注意：即使一个城邦都没接触过也返回 true——效果是「发影响」，
--- 无人可发只是空操作，不该让玩家因此无法选中这个选项。
 local function ApplyInfluence(p, amount)
 	local myTeam = p:GetTeam()
 	pcall(function()
@@ -182,17 +98,12 @@ local function ApplyInfluence(p, amount)
 	return true
 end
 
--- 晋升：按范围找单位
-local PROMO_MAP = {
-	["骑术一级"] = "PROMOTION_HAN_CHRON_RIDE1",
-	["攻击+10%"] = "PROMOTION_HAN_CHRON_ATK10",
-}
-
-local function ApplyPromotion(p, name, scope)
-	local pid = PROMO_MAP[name]
+local function ApplyPromotion(p, eff)
+	-- eff.id 是晋升 Type（如 PROMOTION_HAN_CHRON_RIDE1），不是中文名
+	local pid = eff.id
 	if not pid then
-		print("[Han] Events: 未登记的晋升 " .. tostring(name))
-		return true          -- 不阻塞玩家选择，只在日志里报
+		print("[Han] Events: 晋升效果缺 id")
+		return true
 	end
 	local pidID = GameInfoTypes[pid]
 	if not pidID then
@@ -200,88 +111,79 @@ local function ApplyPromotion(p, name, scope)
 		return true
 	end
 
+	local mountedOnly = (eff.scope == "mounted")
+
 	pcall(function()
 		for u in p:Units() do
 			if not u:IsDead() then
-				local match = true
-				if scope and (string.find(scope, "骑乘", 1, true) or string.find(scope, "骑兵", 1, true)) then
-					local ok2, mounted = pcall(function()
-						local ct = u:GetUnitCombatType()
-						local info = GameInfo.UnitCombatInfos[ct]
-						return info and (info.Type == "UNITCOMBAT_MOUNTED" or info.Type == "UNITCOMBAT_ARMOR")
+				local allow = true
+				if mountedOnly then
+					local ok2, isMounted = pcall(function()
+						local info = GameInfo.UnitCombatInfos[u:GetUnitCombatType()]
+						return info and (info.Type == "UNITCOMBAT_MOUNTED"
+							or info.Type == "UNITCOMBAT_ARMOR")
 					end)
-					match = ok2 and mounted
+					allow = ok2 and isMounted
 				end
-				if match then u:SetHasPromotion(pidID, true) end
+				if allow then u:SetHasPromotion(pidID, true) end
 			end
 		end
 	end)
 	return true
 end
 
-local function ApplyMoves(p, amount, scope)
-	pcall(function()
-		for u in p:Units() do
-			if not u:IsDead() then
-				u:ChangeMoves(amount)
-			end
-		end
-	end)
-	return true
-end
-
---==========================================================================================================================
--- 主入口
---==========================================================================================================================
--- 返回 true 表示执行成功；false 表示不可用（如宝物未实装）
 function F.Apply(eff)
-	local d = F.Parse(eff)
-	if not d then
-		print("[Han] Events: 未识别的效果 " .. tostring(eff))
+	if type(eff) ~= "table" then
+		print("[Han] Events: 效果不是表，跳过")
 		return false
 	end
 
 	local p = P()
 	if not p then return false end
 
-	if d.kind == "treasure" then
-		-- 宝物系统未实装：置灰
-		return false
+	-- 产出类
+	if eff.y then return ApplyYield(p, eff) end
+
+	local k = eff.k
+
+	if k == "treasure" then
+		local ok, res = pcall(function() return HanRelics.Grant(eff.id) end)
+		if not ok or not res then
+			print("[Han] Events: 宝物入库失败 " .. tostring(eff.id))
+		end
+		return ok and res == true
+	elseif k == "policy" then
+		return pcall(function() p:ChangeNumFreePolicies(eff.n or 1) end)
+	elseif k == "goldenAge" then
+		return pcall(function() p:ChangeGoldenAgeTurns(eff.n or 0) end)
+	elseif k == "influence" then
+		return ApplyInfluence(p, eff.n or 0)
+	elseif k == "plots" then
+		return pcall(function() p:ChangeNumPlotsBought(eff.n or 0) end)
+	elseif k == "experience" then
+		return pcall(function() p:ChangeCombatExperience(eff.n or 0) end)
+	elseif k == "warPoints" then
+		-- 战功由编年计数器合成：1 点 = 1 个 WAR_LEVEL
+		return pcall(function()
+			HanChronicleData.AddCounter("WAR_LEVEL", eff.n or 0)
+		end)
+	elseif k == "promotion" then
+		return ApplyPromotion(p, eff)
+	elseif k == "moves" then
+		pcall(function()
+			for u in p:Units() do
+				if not u:IsDead() then u:ChangeMoves(eff.n or 1) end
+			end
+		end)
+		return true
 	end
 
-	if d.kind == "yield" then
-		return ApplyYield(p, d.yield, d.amount)
-	elseif d.kind == "policy" then
-		local ok = pcall(function() p:ChangeNumFreePolicies(d.amount) end)
-		return ok
-	elseif d.kind == "goldenage" then
-		local ok = pcall(function() p:ChangeGoldenAgeTurns(d.amount) end)
-		return ok
-	elseif d.kind == "influence" then
-		return ApplyInfluence(p, d.amount)
-	elseif d.kind == "plots" then
-		local ok = pcall(function() p:ChangeNumPlotsBought(d.amount) end)
-		return ok
-	elseif d.kind == "experience" then
-		local ok = pcall(function() p:ChangeCombatExperience(d.amount) end)
-		return ok
-	elseif d.kind == "warpoint" then
-		local ok = pcall(function() HanChronicleData.AddWarPoints(d.amount) end)
-		return ok
-	elseif d.kind == "promotion" then
-		return ApplyPromotion(p, d.name, d.scope)
-	elseif d.kind == "moves" then
-		return ApplyMoves(p, d.amount, d.scope)
-	end
-
+	print("[Han] Events: 未知效果类型 " .. tostring(k))
 	return false
 end
 
--- 该效果当前是否可选（宝物未实装 → false）
-function F.IsSelectable(eff)
-	local d = F.Parse(eff)
-	if not d then return true end
-	if d.kind == "treasure" then return F.TreasureImplemented() end
+-- 姓名（供 HanRelics 等处复用；不再自建表）
+function F.TreasureImplemented()
 	return true
 end
 

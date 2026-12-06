@@ -113,34 +113,34 @@
 		<Text>Held {1_Num} / 10   Treasury: Chang'an</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_1">
-		<Text>Imperial Seal</Text>
+		<Text>Sword of the Red Emperor</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_2">
-		<Text>Luntai Edict</Text>
+		<Text>Plain Gauze Robe</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_3">
-		<Text>Wei Qing's Halberd</Text>
+		<Text>Wang Mang's Head</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_4">
-		<Text>Black Armour</Text>
+		<Text>Mandate of Heaven Seal</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_5">
-		<Text>Fenyin Cauldron</Text>
+		<Text>Su Wu's Staff</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_6">
-		<Text>Five Classics</Text>
+		<Text>Bronze Tiger Tally</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_7">
-		<Text>Heavenly Horse Bow</Text>
+		<Text>Changxin Palace Lamp</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_8">
-		<Text>Zhaoming Mirror</Text>
+		<Text>Golden Statue of Heaven</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_9">
-		<Text>Protectorate Tally</Text>
+		<Text>Ding from the Si River</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_10">
-		<Text>Han Jade Seal</Text>
+		<Text>Jade Burial Suit</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_NONE">
 		<Text>Not held</Text>

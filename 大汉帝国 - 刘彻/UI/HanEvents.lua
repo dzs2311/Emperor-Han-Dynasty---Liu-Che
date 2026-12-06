@@ -8,10 +8,14 @@
 --   本文件只处理「显示 → 选择 → 生效 → 记录」。
 --==========================================================================================================================
 include("InstanceManager")
+-- IconHookup 由 IconSupport 提供（照 Han_HistEvents 的做法，用来填顶部徽记）
+include("IconSupport")
 include("HanCivGate")
 include("HanChronicleData")
+include("HanRelics")
 include("HanEventsData")
 include("HanEventsEffects")
+include("HanEventsDebug")
 -- 触发器放在弹窗同一 Context 里：它推事件时用的 LuaEvents.HanEvents_Show
 -- 由本文件的监听器接收，两者必须活在同一个 Lua state。
 include("HanEventsTrigger")
@@ -45,61 +49,120 @@ end
 
 --==========================================================================================================================
 -- 显示
+--
+--   只用工程内两个已能正常工作的弹窗（Han_HistEvents / HanEraChangePopup）
+--   用过的控件方法：SetText / SetTexture / SetHide / IsHidden /
+--   RegisterCallback / SetToolTipString。
+--   另外两点经验：
+--     · 不用 Label:SetColor(Vector4(...))——全工程没有先例；灰字改用独立 Label 显隐
+--     · 每一步单独 pcall，某一项失败只跳过它并记下行号，不许整条事件渲染失败
 --==========================================================================================================================
-local function SetOption(slot, phraseKey, effectText, selectable)
-	local btn = Controls["Option" .. slot]
-	local tag = Controls["Option" .. slot .. "Tag"]
-	local ph = Controls["Option" .. slot .. "Phrase"]
-	local ef = Controls["Option" .. slot .. "Effect"]
-	local lock = Controls["Lock" .. slot]
-	local lockTxt = Controls["Lock" .. slot .. "Text"]
+local g_Step = "?"
 
-	tag:SetText(slot == "A" and T("TXT_KEY_HAN_EVT_TAG_A") or T("TXT_KEY_HAN_EVT_TAG_B"))
-	ph:SetText(T(phraseKey))
-	ef:SetText(effectText)
+local function Try(name, fn, ...)
+	g_Step = name
+	local ok, err = pcall(fn, ...)
+	if not ok then
+		print("[Han] Events: 步骤失败 [" .. name .. "] " .. tostring(err))
+	end
+	return ok
+end
+
+local function SetOption(slot, phraseKey, effectText, selectable, tipKey)
+	local ph   = Controls["Option" .. slot .. "Phrase"]
+	local lock = Controls["Option" .. slot .. "Lock"]
+	local btn  = Controls["Option" .. slot]
+
+	if ph == nil or lock == nil then
+		print("[Han] Events: 控件缺失 Option" .. tostring(slot))
+		return
+	end
+
+	local phrase = T(phraseKey)
+
+	Try("phrase" .. slot, function() ph:SetText(phrase) end)
 
 	if selectable then
-		btn:SetHide(false)
-		lock:SetHide(true)
-		ph:SetColor(Vector4(0.89, 0.84, 0.71, 1), 0)
-		ef:SetColor(Vector4(0.59, 0.56, 0.47, 1), 0)
+		Try("phraseShow" .. slot, function() ph:SetHide(false) end)
+		Try("lockHide" .. slot, function() lock:SetHide(true) end)
 	else
-		-- 不可选：整块压暗 + 显示「尚不可用」
-		btn:SetHide(false)
-		lock:SetHide(false)
-		lockTxt:SetText(T("TXT_KEY_HAN_EVT_LOCKED"))
+		-- 不可用：灰字盖在同一位置
+		Try("lockText" .. slot, function()
+			lock:SetText(phrase .. "　" .. T("TXT_KEY_HAN_EVT_LOCKED"))
+		end)
+		Try("lockShow" .. slot, function() lock:SetHide(false) end)
+		Try("phraseHide" .. slot, function() ph:SetHide(true) end)
 	end
+
+	-- 效果只在 tooltip：短语 + 换行 + 效果（含 [ICON_x] 与数值）
+	Try("tip" .. slot, function()
+		if btn and btn.SetToolTipString then
+			btn:SetToolTipString(T(tipKey))
+		end
+	end)
 end
 
 local function Render(id)
 	local ev = HanEventsData.Get(id)
-	if not ev then return false end
+	if not ev then
+		print("[Han] Events: 找不到事件 " .. tostring(id)
+			.. "（已加载 " .. tostring(HanEventsData.COUNT) .. " 条）")
+		return false
+	end
 	g_EventId = id
 
-	Controls.EventImage:SetTexture(ev.img)
+	local tPoemName = T(K("_POEMNAME", id))
+	local tTitle    = T(K("_TITLE", id))
+	local tPoem     = T(K("_POEM", id))
+	local tSrc      = T(K("_SRC", id))
+	-- 副标题：事件名 · 纪名
+	-- 纪名优先取 XML 的 TXT_KEY_HAN_EVT_<id>_ERA；取不到再退回数据层的纪年表，
+	-- 这样正常运行时文本全走 XML，Lua 里的中文只在异常时兜底。
+	local tEra = ""
+	local okEra, vEra = pcall(function() return T(K("_ERA", id)) end)
+	if okEra and vEra and vEra ~= "" and vEra ~= K("_ERA", id) then
+		tEra = vEra
+	else
+		tEra = HanEventsData.EraName(ev.era) or ""
+	end
 
-	Controls.PoemNameLabel:SetText(T(K("_POEMNAME", id)))
-	Controls.EventTitleLabel:SetText(T(K("_TITLE", id)) .. "　·　"
-		.. T("TXT_KEY_HAN_EVT_CAPTION"))
-
-	local poem = T(K("_POEM", id))
-	local src = T(K("_SRC", id))
-	Controls.PoemLabel:SetText(poem)
-	Controls.SourceLabel:SetText("—— " .. src .. " ——")
+	Try("image", function() Controls.EventImage:SetTexture(ev.img) end)
+	Try("poemname", function() Controls.PoemNameLabel:SetText(tPoemName) end)
+	Try("title", function()
+		Controls.EventTitleLabel:SetText(tTitle .. "　·　" .. tEra)
+	end)
+	Try("poem", function() Controls.PoemLabel:SetText(tPoem) end)
+	Try("source", function() Controls.SourceLabel:SetText("—— " .. tSrc .. " ——") end)
 
 	SetOption("A", K("_A_PHRASE", id), T(K("_A", id)),
-		HanEventsEffects.IsSelectable(ev.a))
+		HanEventsEffects.IsSelectable(ev.a), K("_A_TIP", id))
 	SetOption("B", K("_B_PHRASE", id), T(K("_B", id)),
-		HanEventsEffects.IsSelectable(ev.b))
+		HanEventsEffects.IsSelectable(ev.b), K("_B_TIP", id))
 
 	-- 提前达成提示：事件已达成触发条件但纪年未到
 	local early = HanEventsData.CurrentEra() < ev.era
-	if early then
-		Controls.EarlyHint:SetText(T("TXT_KEY_HAN_EVT_EARLY"))
-		Controls.EarlyHint:SetHide(false)
-	else
-		Controls.EarlyHint:SetHide(true)
-	end
+	Try("early", function()
+		if early then
+			Controls.EarlyHint:SetText(T("TXT_KEY_HAN_EVT_EARLY"))
+			Controls.EarlyHint:SetHide(false)
+		else
+			Controls.EarlyHint:SetHide(true)
+		end
+	end)
+
+	-- 顶部徽记：用【文明彩色图标】，不是领袖头像、也不用 Alpha 图集。
+	-- 本文明在 Civilizations 表里是 IconAtlas = 'SP_HAN_ATLAS'（Han_IconAtlas064.dds 等），
+	-- AlphaIconAtlas 是单色剪影版，用在这里会变成灰白云纹。
+	Try("icon", function()
+		local p = Players[Game.GetActivePlayer()]
+		local civ = GameInfo.Civilizations[p:GetCivilizationType()]
+		if civ and IconHookup and civ.PortraitIndex ~= nil then
+			IconHookup(civ.PortraitIndex, 64, civ.IconAtlas, Controls.CivIconBG)
+		end
+	end)
+
+	print(string.format("[Han] Event render %s tex=%s poem='%s' title='%s' src='%s'",
+		id, tostring(ev.img), tostring(tPoemName), tostring(tTitle), tostring(tSrc)))
 
 	return true
 end
@@ -114,12 +177,21 @@ local function Chosen(opt)
 	if not ev then return end
 
 	local eff = (opt == 1) and ev.a or ev.b
-	local ok = HanEventsEffects.Apply(eff)
 
-	if not ok then
-		-- 不可选的效果（宝物未实装）：不记录，让玩家选另一项
-		print("[Han] Events: 选项不可用 " .. tostring(eff))
+	-- 不可选的效果（宝物未实装）：忽略这次点击，弹窗留着让玩家选另一项。
+	-- 判定用 IsSelectable，而不是事后看 Apply 的返回值——
+	-- 后者会把「效果执行失败」也当成不可选，导致选项点不动、弹窗卡死
+	-- （战功选项就是这么卡住的）。
+	if not HanEventsEffects.IsSelectable(eff) then
+		print("[Han] Events: 该选项不可用 " .. tostring(eff))
 		return
+	end
+
+	local okApply, errApply = pcall(HanEventsEffects.Apply, eff)
+	if not (okApply and errApply) then
+		-- 只记日志，不阻断：玩家已经做了选择，卡在弹窗上比少发一次收益更糟
+		print("[Han] Events: 效果执行未成功（仍记录并关闭） "
+			.. tostring(eff) .. " / " .. tostring(errApply))
 	end
 
 	-- 记录
@@ -128,15 +200,26 @@ local function Chosen(opt)
 	HanEventsData.SaveDone(done)
 	HanEventsData.Dequeue(id)
 
-	-- 提前达成：额外给该纪年进度 +1
+	-- 提前达成：该纪年额外 +1 进度（SVC_EVENT 每点计 1 分）
 	if HanEventsData.CurrentEra() < ev.era then
-		pcall(function() HanChronicleData.AddWarPoints(1) end)
+		pcall(function() HanChronicleData.AddCounter("SVC_EVENT", 1) end)
 	end
 
 	print(string.format("[Han] Event %s 选 %s", id, opt == 1 and "甲" or "乙"))
 	LuaEvents.HanEvents_Chosen(id, opt)
 
 	Hide()
+
+	-- 调试：连点浏览下一条未完成事件
+	if HanEventsDebug and HanEventsDebug.ENABLE and HanEventsDebug.CHAIN then
+		pcall(function()
+			local nextId = HanEventsTrigger.ShowFirstUnfinished()
+			if nextId then
+				print("[Han] DEBUG chain -> " .. nextId)
+				Show(nextId)
+			end
+		end)
+	end
 end
 
 --==========================================================================================================================
@@ -158,8 +241,56 @@ end
 Hide = HideEventPopup
 
 function Show(id)
-	if g_Open then return end
-	if not Render(id) then return end
+	print("[Han] Event show-request: " .. tostring(id)
+		.. " open=" .. tostring(g_Open)
+		.. " hidden=" .. tostring(ContextPtr and ContextPtr:IsHidden()))
+
+	-- g_Open 可能是「僵尸」：上次 Show 置了 true，但弹窗被别的途径关掉
+	-- （切城市、UIManager 出队、Esc…），此后所有 Show 都会在这里提前 return，
+	-- 表现为「永远不弹窗」。用 Context 的真实可见性纠正。
+	if g_Open and ContextPtr and ContextPtr:IsHidden() then
+		print("[Han] Event: 修正残留 g_Open")
+		g_Open = false
+		if g_TimerHeld and UI.decTurnTimerSemaphore then
+			UI.decTurnTimerSemaphore()
+			g_TimerHeld = false
+		end
+	end
+
+	if g_Open then
+		print("[Han] Event: 已有弹窗，跳过 " .. tostring(id))
+		return
+	end
+
+	-- 渲染失败必须直接放弃：若在 QueuePopup / incTurnTimerSemaphore 之后再抛错，
+	-- 回合计时器信号量不会被释放，游戏会卡在「等待弹窗」而锁死。
+	-- 只跑一次，失败时用 xpcall 的 handler 拿到真实错误文本。
+	-- 注意：Lua 5.1 的 xpcall 只接受 (f, handler)，不接受额外参数
+	-- （传参是 Lua 5.2 才加的）。直接写 xpcall(Render, h, id) 会让 Render 收到 nil，
+	-- 表现为「找不到事件 nil」，弹窗永远是空框。必须用闭包把参数带进去。
+	--
+	-- 处理器本身必须绝不出错：游戏沙箱里没有 debug 库，
+	-- 之前用 debug.traceback 导致处理器自己抛错，日志只剩 "error in error handling"，
+	-- 真正的渲染错误反而看不到。
+	local ok, ret = xpcall(function() return Render(id) end, function(e)
+		return tostring(e)
+	end)
+	if not ok then
+		print("[Han] Events: 渲染异常 " .. tostring(id))
+		print("[Han] Events: " .. tostring(ret))
+		-- 有 debug 库时再补一条调用栈；没有就跳过，绝不让它影响主流程
+		pcall(function()
+			if debug and debug.traceback then
+				print("[Han] Events: " .. tostring(debug.traceback("", 2)))
+			end
+		end)
+		return
+	end
+	if ret == false then
+		-- Render 返回 false 表示「这条事件不存在」，此时绝不能弹空框
+		print("[Han] Events: 渲染未成功，放弃弹出 " .. tostring(id))
+		return
+	end
 
 	ContextPtr:SetHide(false)
 	UIManager:QueuePopup(ContextPtr, PopupPriority.InGameUtmost)
@@ -191,8 +322,15 @@ function InputHandler(uiMsg, wParam, lParam)
 end
 ContextPtr:SetInputHandler(InputHandler)
 
--- 外部推入
+-- 外部推入。不要在这里 pcall 吞掉错误——Show 内部已经对渲染做了 xpcall，
+-- 外层再包一层只会把真实异常藏起来（排查时表现为「什么都不发生」）。
 LuaEvents.HanEvents_Show.Add(function(id) Show(id) end)
+print("[Han] EventPopup listener registered")
+
+-- 调试：外部可 FireLuaEvent("HanEvents_DebugShow", "JY1") 直接调出任意一条
+LuaEvents.HanEvents_DebugShow.Add(function(id)
+	if id and id ~= "" then Show(id) end
+end)
 
 -- 编年数据变化时若正打开则重绘
 LuaEvents.HanChronicle_Updated.Add(function()
@@ -200,6 +338,86 @@ LuaEvents.HanChronicle_Updated.Add(function()
 end)
 
 Events.SerialEventEnterCityScreen.Add(Hide)
+
+--==========================================================================================================================
+-- 调试入口
+--==========================================================================================================================
+-- 进游戏后按配置弹事件，不必等触发条件，便于验证弹窗与配图。
+-- 挂三个入口是因为读档、进城、换回合都可能绕过其中之一。
+-- 三个开关都关闭时这里完全不动作，也不打日志——默认行为就该是「什么都不发生」，
+-- 由玩家点「测」按钮或真实条件触发来决定何时弹。
+local g_DebugTried = false
+
+local function DebugKick(reason)
+	local D = HanEventsDebug
+	if not (D and D.ENABLE) then return end
+
+	local wantForce = (D.FORCE_ID and D.FORCE_ID ~= "")
+	local wantAll = D.SHOW_ALL
+	if not (wantForce or wantAll) then return end     -- 未配置：静默返回
+	if g_DebugTried then return end
+
+	g_DebugTried = true
+	print("[Han] DEBUG kick (" .. tostring(reason) .. ")")
+
+	if wantForce then
+		print("[Han] DEBUG force show " .. D.FORCE_ID)
+		Show(D.FORCE_ID)
+	elseif wantAll then
+		local id = HanEventsTrigger.ShowFirstUnfinished()
+		print("[Han] DEBUG show all -> " .. tostring(id))
+	end
+end
+
+Events.LoadScreenClose.Add(function() pcall(DebugKick, "loadscreen") end)
+Events.ActivePlayerTurnStart.Add(function() pcall(DebugKick, "turnstart") end)
+Events.GameplaySetActivePlayer.Add(function() pcall(DebugKick, "setplayer") end)
+
+--==========================================================================================================================
+-- 调试：常驻按钮的两个动作
+--==========================================================================================================================
+local g_DebugIdx = 0
+
+-- 调出下一条未完成事件；全部完成则从头再走一遍（调试用，不影响正常触发）
+function DebugNextEvent()
+	if g_Open then HideEventPopup() end
+
+	local list = HanEventsData.LIST
+	local n = #list
+	if n == 0 then return nil end
+
+	for _ = 1, n do
+		g_DebugIdx = g_DebugIdx % n + 1
+		local ev = list[g_DebugIdx]
+		if not HanEventsData.IsDone(ev.id) then
+			print("[Han] DEBUG next -> " .. ev.id)
+			Show(ev.id)
+			return ev.id
+		end
+	end
+
+	-- 全部完成了：从头重放，方便反复看版式
+	g_DebugIdx = 0
+	HanEventsData.SaveDone({})
+	print("[Han] DEBUG 全部已完成，已清空记录从头开始")
+	g_DebugIdx = 1
+	local ev = list[1]
+	Show(ev.id)
+	return ev.id
+end
+
+function DebugResetEvents()
+	if g_Open then HideEventPopup() end
+	HanEventsData.SaveDone({})
+	HanEventsData.SaveQueue({})
+	HanEventsData.SaveVars({})
+	pcall(function() HanEventsTrigger.ReloadVars() end)
+	g_DebugIdx = 0
+	print("[Han] DEBUG 事件记录已清空")
+end
+
+LuaEvents.HanEvents_DebugNext.Add(function() pcall(DebugNextEvent) end)
+LuaEvents.HanEvents_DebugReset.Add(function() pcall(DebugResetEvents) end)
 
 ContextPtr:SetHide(true)
 print("[Han] EventPopup loaded")

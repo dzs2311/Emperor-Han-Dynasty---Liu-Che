@@ -57,12 +57,15 @@ local function ReplaceValue(data, prefix, value)
 	return data .. prefix .. value .. ";"
 end
 
--- 宝物件数：宝物系统尚未接入，先读存档段；未写入按 0 处理。
+-- 宝物件数：统一从 HanRelics 取（它读 HANBOX= 位掩码）。
+-- 原先这里自己读 HANBOX= 的整数，与 HanRelics 会成为两套口径，故改为转调。
 function P.GetTreasureCount()
-	local p = ActivePlayer()
-	if not p then return 0 end
-	local raw = FindValue(p:GetScriptData() or "", TREASURE_PREFIX)
-	return math.max(0, math.floor(tonumber(raw) or 0))
+	if HanRelics and HanRelics.Count then
+		local ok, n = pcall(HanRelics.Count)
+		if ok and type(n) == "number" then return n end
+	end
+	-- 兜底：HanRelics 未加载时按 0 处理（不影响政策槽下限）
+	return 0
 end
 
 -- 当前可用槽数

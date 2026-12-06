@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context ColorSet="Beige_Black" Font="TwCenMT14" FontStyle="Shadow">
+
+	<!-- 事件系统调试按钮（仅 HanEventsDebug.ENABLE = true 时显示）
+
+	     左侧屏幕中部两个小方块：
+	       测  调出下一条未完成事件
+	       清  清空全部事件记录，从头再来
+
+	     放屏幕左侧中部而不是底部：底部是单位面板与迷你地图的地盘，
+	     角落还叠着小地图按钮，容易点不到或遮挡。
+	-->
+	<Grid ID="BtnRoot" Anchor="L,C" Offset="10,0" Size="46,104" ConsumeMouse="0">
+
+		<GridButton ID="NextBtn" Anchor="L,T" Offset="0,0" Size="46,46"
+		            Style="BaseButton" ConsumeMouse="1">
+			<Label ID="NextLabel" Anchor="C,C" Offset="0,0" Size="42,22"
+			       Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black"/>
+		</GridButton>
+
+		<GridButton ID="ResetBtn" Anchor="L,T" Offset="0,54" Size="46,46"
+		            Style="BaseButton" ConsumeMouse="1">
+			<Label ID="ResetLabel" Anchor="C,C" Offset="0,0" Size="42,22"
+			       Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black"/>
+		</GridButton>
+
+	</Grid>
+
+</Context>

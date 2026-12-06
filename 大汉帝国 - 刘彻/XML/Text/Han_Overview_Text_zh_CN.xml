@@ -113,34 +113,34 @@
 		<Text>已藏 {1_Num} / 10　秘府：长安</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_1">
-		<Text>传国玉玺</Text>
+		<Text>赤帝子斩蛇剑</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_2">
-		<Text>轮台诏书</Text>
+		<Text>素纱襌衣</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_3">
-		<Text>卫青长戟</Text>
+		<Text>王莽头</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_4">
-		<Text>玄甲</Text>
+		<Text>受命于天</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_5">
-		<Text>汾阴宝鼎</Text>
+		<Text>苏武持节</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_6">
-		<Text>五经简册</Text>
+		<Text>铜虎符</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_7">
-		<Text>天马弓</Text>
+		<Text>长信宫灯</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_8">
-		<Text>昭明镜</Text>
+		<Text>祭天金人</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_9">
-		<Text>都护符节</Text>
+		<Text>泗水捞鼎</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_10">
-		<Text>汉家玉印</Text>
+		<Text>玉匣金缕</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_RELIC_NONE">
 		<Text>未得</Text>

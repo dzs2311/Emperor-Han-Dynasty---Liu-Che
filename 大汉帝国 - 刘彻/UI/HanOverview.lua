@@ -7,6 +7,8 @@
 include("FLuaVector")
 include("InstanceManager")
 include("HanChronicleData")
+include("HanRelics")
+include("HanEventsData")
 include("HanMeritData")
 include("HanHou")
 include("HanCivGate")
@@ -245,7 +247,7 @@ local RELIC_KEYS = {
 	"TXT_KEY_HAN_OVW_RELIC_7", "TXT_KEY_HAN_OVW_RELIC_8", "TXT_KEY_HAN_OVW_RELIC_9",
 	"TXT_KEY_HAN_OVW_RELIC_10",
 }
-local RELIC_GLYPH = { "玺", "简", "戈", "甲", "鼎", "书", "弓", "镜", "符", "印" }
+local RELIC_GLYPH = { "剑", "衣", "首", "玺", "节", "符", "灯", "人", "鼎", "匣" }
 
 local SET_ITEMS = {
 	{ need = 3, key = "TXT_KEY_HAN_OVW_SET_3", desc = "TXT_KEY_HAN_OVW_SET_3_D" },
@@ -257,6 +259,15 @@ local function RenderTreasurePage()
 	local got = 0
 	pcall(function() got = HanChroniclePolicies.GetTreasureCount() end)
 	Controls.TreasureCount:SetText(T("TXT_KEY_HAN_OVW_TREASURE_SUM", got))
+
+	-- 按 HanRelics 的真实拥有列表渲染，而不是「前 N 格点亮」。
+	-- 宝物可以任意顺序获得（不同事件给不同件），只看数量会显示错格子。
+	local owned = {}
+	pcall(function()
+		for _, it in ipairs(HanRelics.List()) do
+			owned[it.id] = it
+		end
+	end)
 
 	if not g_RelicIM then
 		g_RelicIM = InstanceManager:new("OvRelicCell", "RelicRoot", Controls.RelicStackA)
@@ -271,11 +282,44 @@ local function RenderTreasurePage()
 	for i = 1, 10 do
 		local im = (i <= 5) and g_RelicIM or g_RelicIM2
 		local row = im:GetInstance()
-		local has = (i <= got)
-		row.RelicIcon:SetHide(true)
+
+		local def = HanRelics.DEFS[i]
+		local it = def and owned[def.id]
+		local has = (it ~= nil and it.got == true)
+
+		-- 有图就用图（原版杰作同款做法），没图才退回单字字形
+		local artFile = nil
+		if has and def and def.art then artFile = def.art end
+		if artFile then
+			local okArt = pcall(function()
+				row.RelicIcon:SetTextureAndResize(artFile)
+				row.RelicIcon:SetHide(false)
+			end)
+			if not okArt then
+				row.RelicIcon:SetHide(true)
+			end
+		else
+			row.RelicIcon:SetHide(true)
+		end
 		row.RelicGlyph:SetText(has and RELIC_GLYPH[i] or "？")
 		row.RelicName:SetText(has and T(RELIC_KEYS[i]) or T("TXT_KEY_HAN_OVW_RELIC_NONE"))
-		row.RelicSrc:SetText(has and "" or "—")
+
+		-- 来源：显示该宝物出自哪条事件的诗名，未得则留占位
+		local srcText = "—"
+		if has and def and def.src then
+			local ok, evName = pcall(function()
+				local ev = HanEventsData.Get(def.src)
+				if ev then
+					-- 前缀拆开写：静态检查会把整串字面量当成一个键名去查
+					local pre = "TXT_KEY_" .. "HAN_EVT_"
+					return T(pre .. ev.id .. "_POEMNAME")
+				end
+				return nil
+			end)
+			if ok and evName and evName ~= "" then srcText = evName end
+		end
+		row.RelicSrc:SetText(srcText)
+
 		row.RelicGlyph:SetColor(has and Vector4(0.85, 0.74, 0.47, 1)
 			or Vector4(0.25, 0.26, 0.22, 1), 0)
 		row.RelicName:SetColor(has and Vector4(0.85, 0.78, 0.58, 1)

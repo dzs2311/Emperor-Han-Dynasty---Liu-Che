@@ -17,149 +17,247 @@ HanEventsData = HanEventsData or {}
 
 local E = HanEventsData
 
-local EVT_PREFIX = "HANEVT="
-local QUEUE_PREFIX = "HANEVTQ="
-
 -- 纪年表（与编年系统一致，索引从 0 起）
-local ERAS = {
-	"建元", "元光", "元朔", "元狩", "元鼎", "元封",
-	"太初", "天汉", "太始", "征和", "后元",
-}
+-- 纪年数（11 个）与显示名统一由 HanChronicleData 提供，
+-- 这里只保留数量，不再复制中文名。
+local ERA_COUNT = 11
 
 --==========================================================================================================================
 -- 事件表
---   { id, era, poem, title, trig, a, b, img }
---   era 为该纪年在 ERAS 中的索引（0 起）
---   a / b 为效果描述字符串；由 HanEventsEffects 解析执行
+--   { id, era, trig, a, b }
+--     id    事件 ID（TXT_KEY_HAN_EVT_<id>_* 的后缀）
+--     era   纪年在 ERAS 中的索引（0 起）
+--     trig  触发条件键（HanEventsTrigger 的 COND 表里判定）
+--     a / b 甲乙效果串（HanEventsEffects.Parse 解析执行）
+--
+--   诗名 / 事件名 / 诗句 / 出处 / 纪名一律在 XML 文本表：
+--     TXT_KEY_HAN_EVT_<id>_POEMNAME / _TITLE / _POEM / _SRC / _ERA
+--   下面每行上方的中文注释只是便于人工对照，不参与任何逻辑。
 --==========================================================================================================================
 local T = {
 	-- ============ 建元（0）============
-	{ "JY1", 0, "大风起兮日", "高祖歌大风", "BUILDING_FIRST_MONUMENT",
-	  "金+50/城", "黄金时代+3回合" },
-	{ "JY2", 0, "大隐金门者", "东方朔上书", "POLICY_FIRST",
-	  "文化+50/城", "政策+1" },
-	{ "JY3", 0, "皑如山上雪", "卓文君当垆", "TRADE_ROUTE_FIRST",
-	  "金+80/城", "文化+20/城" },
-	{ "JY4", 0, "日出东南隅", "罗敷采桑时", "CITY_COUNT_3",
-	  "食物+30/城", "黄金时代+3回合" },
-	{ "JY5", 0, "卫娘发薄时", "卫子夫为后", "POLICY_FIRST",
-	  "文化+50/城", "黄金时代+3回合" },
-	{ "JY6", 0, "昼短苦夜长", "淮南王求仙", "BUILDING_FIRST_TEMPLE",
-	  "信仰+50/城", "黄金时代+3回合" },
-
+	-- JY1 大风起兮日 · 高祖歌大风
+	{ id = "JY1", era = 0, trig = "BUILDING_FIRST_MONUMENT",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "treasure", id = "T01" } },
+	-- JY2 大隐金门者 · 东方朔上书
+	{ id = "JY2", era = 0, trig = "POLICY_FIRST",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "policy", n = 1 } },
+	-- JY3 皑如山上雪 · 卓文君当垆
+	{ id = "JY3", era = 0, trig = "TRADE_ROUTE_FIRST",
+	  a = { y = "gold", n = 80, per = true },
+	  b = { y = "culture", n = 20, per = true } },
+	-- JY4 日出东南隅 · 罗敷采桑时
+	{ id = "JY4", era = 0, trig = "CITY_COUNT_3",
+	  a = { y = "food", n = 30, per = true },
+	  b = { k = "goldenAge", n = 3 } },
+	-- JY5 卫娘发薄时 · 卫子夫为后
+	{ id = "JY5", era = 0, trig = "POLICY_FIRST",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "goldenAge", n = 3 } },
+	-- JY6 昼短苦夜长 · 淮南王求仙
+	{ id = "JY6", era = 0, trig = "BUILDING_FIRST_TEMPLE",
+	  a = { y = "faith", n = 50, per = true },
+	  b = { k = "goldenAge", n = 3 } },
 	-- ============ 元光（1）============
-	{ "YG1", 1, "龙城飞将在", "李广出雁门", "KILL_10",
-	  "经验+40", "黄金时代+3回合" },
-	{ "YG2", 1, "卫青不败时", "卫青出上谷", "UNIT_MOUNTED_FIRST",
-	  "晋升:骑术一级（所有骑乘单位）", "经验+40" },
-	{ "YG3", 1, "子虚赋初奏", "相如奏子虚", "BUILDING_FIRST_GARDEN",
-	  "文化+50/城", "政策+1" },
-	{ "YG4", 1, "战城南郭北", "士卒死塞外", "LOSE_3",
-	  "经验+40", "金+50/城" },
-
+	-- YG1 龙城飞将在 · 李广出雁门
+	{ id = "YG1", era = 1, trig = "KILL_10",
+	  a = { k = "experience", n = 40 },
+	  b = { k = "goldenAge", n = 3 } },
+	-- YG2 卫青不败时 · 卫青出上谷
+	{ id = "YG2", era = 1, trig = "UNIT_MOUNTED_FIRST",
+	  a = { k = "promotion", id = "PROMOTION_HAN_CHRON_RIDE1", scope = "mounted" },
+	  b = { k = "experience", n = 40 } },
+	-- YG3 子虚赋初奏 · 相如奏子虚
+	{ id = "YG3", era = 1, trig = "BUILDING_FIRST_GARDEN",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "policy", n = 1 } },
+	-- YG4 战城南郭北 · 士卒死塞外
+	{ id = "YG4", era = 1, trig = "LOSE_3",
+	  a = { k = "experience", n = 40 },
+	  b = { y = "gold", n = 50, per = true } },
 	-- ============ 元朔（2）============
-	{ "YS1", 2, "直到夜郎西", "唐蒙通夜郎", "DECLARE_WAR_ANY",
-	  "影响+100", "地块+2" },
-	{ "YS2", 2, "无处问张骞", "张骞初凿空", "ALLY_1",
-	  "影响+100", "金+50/城" },
-	{ "YS3", 2, "夜半虚前席", "宣室问鬼神", "BUILDING_FIRST_TEMPLE",
-	  "信仰+50/城", "黄金时代+3回合" },
-	{ "YS4", 2, "十五从军征", "老兵还故乡", "LOSE_5",
-	  "文化+50/城", "食物+30/城" },
-	{ "YS5", 2, "会稽愚妇轻", "朱买臣负薪", "BUILDING_FIRST_GRANARY",
-	  "金+50/城", "文化+20/城" },
-	{ "YS6", 2, "长安有狭斜", "推恩令初下", "CITY_COUNT_8",
-	  "金+50/城", "政策+1" },
-
+	-- YS1 直到夜郎西 · 唐蒙通夜郎
+	{ id = "YS1", era = 2, trig = "DECLARE_WAR_ANY",
+	  a = { k = "influence", n = 100 },
+	  b = { k = "treasure", id = "T06" } },
+	-- YS2 无处问张骞 · 张骞初凿空
+	{ id = "YS2", era = 2, trig = "ALLY_1",
+	  a = { k = "influence", n = 100 },
+	  b = { y = "gold", n = 50, per = true } },
+	-- YS3 夜半虚前席 · 宣室问鬼神
+	{ id = "YS3", era = 2, trig = "BUILDING_FIRST_TEMPLE",
+	  a = { y = "faith", n = 50, per = true },
+	  b = { k = "goldenAge", n = 3 } },
+	-- YS4 十五从军征 · 老兵还故乡
+	{ id = "YS4", era = 2, trig = "LOSE_5",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { y = "food", n = 30, per = true } },
+	-- YS5 会稽愚妇轻 · 朱买臣负薪
+	{ id = "YS5", era = 2, trig = "BUILDING_FIRST_GRANARY",
+	  a = { y = "gold", n = 50, per = true },
+	  b = { y = "culture", n = 20, per = true } },
+	-- YS6 长安有狭斜 · 推恩令初下
+	{ id = "YS6", era = 2, trig = "CITY_COUNT_8",
+	  a = { y = "gold", n = 50, per = true },
+	  b = { k = "policy", n = 1 } },
 	-- ============ 元狩（3）============
-	{ "YX1", 3, "封狼居胥处", "霍去病出塞", "KILL_25",
-	  "战功+5", "黄金时代+3回合" },
-	{ "YX2", 3, "长杨羽猎时", "上林苑校猎", "BUILDING_FIRST_GARDEN",
-	  "经验+40", "黄金时代+3回合" },
-	{ "YX3", 3, "出东门不顾", "贫士迫饥寒", "CITY_COUNT_5",
-	  "食物+30/城", "金+50/城" },
-	{ "YX4", 3, "驱车上东门", "人生如朝露", "LOSE_ELITE",
-	  "文化+50/城", "信仰+50/城" },
-
+	-- YX1 封狼居胥处 · 霍去病出塞
+	{ id = "YX1", era = 3, trig = "KILL_25",
+	  a = { k = "warPoints", n = 5 },
+	  b = { k = "goldenAge", n = 3 } },
+	-- YX2 长杨羽猎时 · 上林苑校猎
+	{ id = "YX2", era = 3, trig = "BUILDING_FIRST_GARDEN",
+	  a = { k = "experience", n = 40 },
+	  b = { k = "goldenAge", n = 3 } },
+	-- YX3 出东门不顾 · 贫士迫饥寒
+	{ id = "YX3", era = 3, trig = "CITY_COUNT_5",
+	  a = { y = "food", n = 30, per = true },
+	  b = { y = "gold", n = 50, per = true } },
+	-- YX4 驱车上东门 · 人生如朝露
+	{ id = "YX4", era = 3, trig = "LOSE_ELITE",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "treasure", id = "T08" } },
 	-- ============ 元鼎（4）============
-	{ "YD1", 4, "昆明池水功", "昆明池初成", "CITY_COUNT_7",
-	  "金+50/城", "地块+2" },
-	{ "YD2", 4, "太液芙蓉开", "太液池三山", "BUILDING_FIRST_WONDER",
-	  "文化+50/城", "黄金时代+4回合" },
-	{ "YD3", 4, "江南可采莲", "江南采莲时", "ALLY_3",
-	  "食物+30/城", "金+50/城" },
-	{ "YD4", 4, "秋风起兮时", "武帝秋风辞", "TECH_5",
-	  "文化+50/城", "黄金时代+4回合" },
-
+	-- YD1 昆明池水功 · 昆明池初成
+	{ id = "YD1", era = 4, trig = "CITY_COUNT_7",
+	  a = { y = "gold", n = 50, per = true },
+	  b = { k = "plots", n = 2 } },
+	-- YD2 太液芙蓉开 · 太液池三山
+	{ id = "YD2", era = 4, trig = "BUILDING_FIRST_WONDER",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "goldenAge", n = 4 } },
+	-- YD3 江南可采莲 · 江南采莲时
+	{ id = "YD3", era = 4, trig = "ALLY_3",
+	  a = { y = "food", n = 30, per = true },
+	  b = { y = "gold", n = 50, per = true } },
+	-- YD4 秋风起兮时 · 武帝秋风辞
+	{ id = "YD4", era = 4, trig = "TECH_5",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "goldenAge", n = 4 } },
 	-- ============ 元封（5）============
-	{ "YF1", 5, "一览众山小", "封禅泰山礼", "ERA_REACHED_5",
-	  "黄金时代+4回合", "宝物:T07" },
-	{ "YF2", 5, "北方有佳人", "李延年新声", "ALLY_2",
-	  "文化+50/城", "黄金时代+3回合" },
-	{ "YF3", 5, "金屋无人时", "金屋藏娇事", "BUILDING_FIRST_PALACE",
-	  "文化+50/城", "政策+1" },
-	{ "YF4", 5, "少壮不努力", "劝学惜寸阴", "TECH_8",
-	  "科技+50/城", "政策+1" },
-	{ "YF5", 5, "盐商十五年", "盐铁均输法", "GOLD_800",
-	  "金+50/城", "黄金时代+3回合" },
-
+	-- YF1 一览众山小 · 封禅泰山礼
+	{ id = "YF1", era = 5, trig = "ERA_REACHED_5",
+	  a = { k = "goldenAge", n = 4 },
+	  b = { k = "treasure", id = "T04" } },
+	-- YF2 北方有佳人 · 李延年新声
+	{ id = "YF2", era = 5, trig = "ALLY_2",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "treasure", id = "T02" } },
+	-- YF3 金屋无人时 · 金屋藏娇事
+	{ id = "YF3", era = 5, trig = "POP_CAPITAL_15",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "policy", n = 1 } },
+	-- YF4 少壮不努力 · 劝学惜寸阴
+	{ id = "YF4", era = 5, trig = "TECH_8",
+	  a = { y = "science", n = 50, per = true },
+	  b = { k = "policy", n = 1 } },
+	-- YF5 盐商十五年 · 盐铁均输法
+	{ id = "YF5", era = 5, trig = "GOLD_800",
+	  a = { y = "gold", n = 50, per = true },
+	  b = { k = "goldenAge", n = 3 } },
 	-- ============ 太初（6）============
-	{ "TC1", 6, "天马徕西极", "汗血马入汉", "RESOURCE_HORSE_3",
-	  "移动+1（骑乘单位）", "金+50/城" },
-	{ "TC2", 6, "宝鼎出兮时", "汾阴得宝鼎", "BUILDING_FIRST_TEMPLE",
-	  "文化+50/城", "宝物:T04" },
-	{ "TC3", 6, "孔雀东南飞", "焦刘殉情事", "PEACE_3",
-	  "文化+50/城", "黄金时代+3回合" },
-	{ "TC4", 6, "山无陵乃敢", "誓言不相负", "ALLY_3_2",
-	  "影响+100", "文化+20/城" },
-	{ "TC5", 6, "空见蒲桃入", "贰师伐大宛", "KILL_40",
-	  "战功+5", "金+50/城" },
-
+	-- TC1 天马徕西极 · 汗血马入汉
+	{ id = "TC1", era = 6, trig = "RESOURCE_HORSE_3",
+	  a = { k = "moves", n = 1, scope = "mounted" },
+	  b = { y = "gold", n = 50, per = true } },
+	-- TC2 宝鼎出兮时 · 汾阴得宝鼎
+	{ id = "TC2", era = 6, trig = "BUILDING_FIRST_TEMPLE",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "treasure", id = "T09" } },
+	-- TC3 孔雀东南飞 · 焦刘殉情事
+	{ id = "TC3", era = 6, trig = "PEACE_3",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "goldenAge", n = 3 } },
+	-- TC4 山无陵乃敢 · 誓言不相负
+	{ id = "TC4", era = 6, trig = "ALLY_3_2",
+	  a = { k = "influence", n = 100 },
+	  b = { y = "culture", n = 20, per = true } },
+	-- TC5 空见蒲桃入 · 贰师伐大宛
+	{ id = "TC5", era = 6, trig = "KILL_40",
+	  a = { k = "warPoints", n = 5 },
+	  b = { y = "gold", n = 50, per = true } },
 	-- ============ 天汉（7）============
-	{ "TH1", 7, "陇上羊归时", "苏武牧北海", "ALLY_ATTACKED",
-	  "影响+100", "宝物:T10" },
-	{ "TH2", 7, "径万里度沙", "李陵降匈奴", "LOSE_3_2",
-	  "经验+40", "金+50/城" },
-	{ "TH3", 7, "独留青冢在", "昭君出塞外", "PEACE_2",
-	  "影响+100", "文化+20/城" },
-	{ "TH4", 7, "薤上露易晞", "王公挽歌起", "LOSE_ELITE_2",
-	  "文化+50/城", "信仰+50/城" },
-
+	-- TH1 陇上羊归时 · 苏武牧北海
+	{ id = "TH1", era = 7, trig = "ALLY_ATTACKED",
+	  a = { k = "influence", n = 100 },
+	  b = { k = "treasure", id = "T05" } },
+	-- TH2 径万里度沙 · 李陵降匈奴
+	{ id = "TH2", era = 7, trig = "LOSE_3_2",
+	  a = { k = "experience", n = 40 },
+	  b = { y = "gold", n = 50, per = true } },
+	-- TH3 独留青冢在 · 昭君出塞外
+	{ id = "TH3", era = 7, trig = "PEACE_2",
+	  a = { k = "influence", n = 100 },
+	  b = { y = "culture", n = 20, per = true } },
+	-- TH4 薤上露易晞 · 王公挽歌起
+	{ id = "TH4", era = 7, trig = "LOSE_ELITE_2",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "treasure", id = "T10" } },
 	-- ============ 太始（8）============
-	{ "TS1", 8, "吾家嫁我兮", "细君嫁乌孙", "PEACE_3_2",
-	  "影响+100", "信仰+50/城" },
-	{ "TS2", 8, "新裂齐纨素", "班婕妤退居", "BUILDING_FIRST_PALACE",
-	  "文化+50/城", "黄金时代+3回合" },
-	{ "TS3", 8, "是邪非邪否", "李夫人之殇", "GREAT_PEOPLE_15",
-	  "文化+50/城", "信仰+50/城" },
-	{ "TS4", 8, "有所思海南", "相思隔山海", "ALLY_3_3",
-	  "影响+100", "黄金时代+3回合" },
-	{ "TS5", 8, "飞燕倚新妆", "赵飞燕入宫", "BUILDING_FIRST_PALACE",
-	  "文化+50/城", "黄金时代+3回合" },
-
+	-- TS1 吾家嫁我兮 · 细君嫁乌孙
+	{ id = "TS1", era = 8, trig = "PEACE_3_2",
+	  a = { k = "influence", n = 100 },
+	  b = { y = "faith", n = 50, per = true } },
+	-- TS2 新裂齐纨素 · 班婕妤退居
+	{ id = "TS2", era = 8, trig = "POLICY_COUNT_8",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "treasure", id = "T07" } },
+	-- TS3 是邪非邪否 · 李夫人之殇
+	{ id = "TS3", era = 8, trig = "GREAT_PEOPLE_15",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { y = "faith", n = 50, per = true } },
+	-- TS4 有所思海南 · 相思隔山海
+	{ id = "TS4", era = 8, trig = "ALLY_3_3",
+	  a = { k = "influence", n = 100 },
+	  b = { k = "goldenAge", n = 3 } },
+	-- TS5 飞燕倚新妆 · 赵飞燕入宫
+	{ id = "TS5", era = 8, trig = "GREAT_PEOPLE_12",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "goldenAge", n = 3 } },
 	-- ============ 征和（9）============
-	{ "ZH1", 9, "瓠子决兮时", "瓠子治黄河", "CITY_COUNT_10",
-	  "食物+30/城", "金+50/城" },
-	{ "ZH2", 9, "日月星辰和", "柏梁台联句", "POLICY_10",
-	  "文化+50/城", "政策+1" },
-	{ "ZH3", 9, "涉江采芙蓉", "采芳寄所思", "CITY_COUNT_12",
-	  "文化+20/城", "黄金时代+3回合" },
-	{ "ZH4", 9, "迢迢牵牛星", "牛女隔银河", "GREAT_PEOPLE_20",
-	  "伟人点+30/城", "文化+20/城" },
-	{ "ZH5", 9, "史家之绝唱", "司马迁著书", "POLICY_10_2",
-	  "文化+50/城", "政策+1" },
-
+	-- ZH1 瓠子决兮时 · 瓠子治黄河
+	{ id = "ZH1", era = 9, trig = "CITY_COUNT_10",
+	  a = { y = "food", n = 30, per = true },
+	  b = { y = "gold", n = 50, per = true } },
+	-- ZH2 日月星辰和 · 柏梁台联句
+	{ id = "ZH2", era = 9, trig = "POLICY_10",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "policy", n = 1 } },
+	-- ZH3 涉江采芙蓉 · 采芳寄所思
+	{ id = "ZH3", era = 9, trig = "CITY_COUNT_12",
+	  a = { y = "culture", n = 20, per = true },
+	  b = { k = "goldenAge", n = 3 } },
+	-- ZH4 迢迢牵牛星 · 牛女隔银河
+	{ id = "ZH4", era = 9, trig = "GREAT_PEOPLE_20",
+	  a = { y = "greatPeople", n = 30, per = true },
+	  b = { y = "culture", n = 20, per = true } },
+	-- ZH5 史家之绝唱 · 司马迁著书
+	{ id = "ZH5", era = 9, trig = "POLICY_10_2",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "policy", n = 1 } },
 	-- ============ 后元（10）============
-	{ "HY1", 10, "白圭之玷也", "轮台罪己诏", "ERA_REACHED_10",
-	  "黄金时代+4回合", "食物+30/城" },
-	{ "HY2", 10, "行行重行行", "游子远别离", "LOSE_5_2",
-	  "文化+20/城", "经验+40" },
-	{ "HY3", 10, "青青河畔草", "思妇望远人", "CAPITAL_POP_20",
-	  "食物+30/城", "文化+20/城" },
-	{ "HY4", 10, "西北有高楼", "知音何处寻", "BUILDING_FIRST_WONDER",
-	  "文化+50/城", "伟人点+30/城" },
-	{ "HY5", 10, "泪下一何翩", "钩弋夫人死", "GREAT_PEOPLE_15_2",
-	  "文化+50/城", "信仰+50/城" },
+	-- HY1 白圭之玷也 · 轮台罪己诏
+	{ id = "HY1", era = 10, trig = "ERA_REACHED_10",
+	  a = { k = "goldenAge", n = 4 },
+	  b = { y = "food", n = 30, per = true } },
+	-- HY2 行行重行行 · 游子远别离
+	{ id = "HY2", era = 10, trig = "LOSE_5_2",
+	  a = { y = "culture", n = 20, per = true },
+	  b = { k = "experience", n = 40 } },
+	-- HY3 青青河畔草 · 思妇望远人
+	{ id = "HY3", era = 10, trig = "CAPITAL_POP_20",
+	  a = { y = "food", n = 30, per = true },
+	  b = { y = "culture", n = 20, per = true } },
+	-- HY4 西北有高楼 · 知音何处寻
+	{ id = "HY4", era = 10, trig = "BUILDING_FIRST_WONDER",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { y = "greatPeople", n = 30, per = true } },
+	-- HY5 泪下一何翩 · 钩弋夫人死
+	{ id = "HY5", era = 10, trig = "GREAT_PEOPLE_15_2",
+	  a = { y = "culture", n = 50, per = true },
+	  b = { k = "treasure", id = "T03" } },
 }
 
 -- 建立索引
@@ -167,15 +265,14 @@ E.LIST = {}
 E.BY_ID = {}
 E.BY_ERA = {}
 for i, row in ipairs(T) do
-	E.LIST[i] = { id = row[1], era = row[2], poem = row[3], title = row[4],
-	              trig = row[5], a = row[6], b = row[7],
-	              img = "Han_Evt_" .. row[1] .. ".dds" }
-	E.BY_ID[row[1]] = E.LIST[i]
-	E.BY_ERA[row[2]] = E.BY_ERA[row[2]] or {}
-	table.insert(E.BY_ERA[row[2]], E.LIST[i])
+	row.img = "Han_Evt_" .. row.id .. ".dds"
+	E.LIST[i] = row
+	E.BY_ID[row.id] = row
+	E.BY_ERA[row.era] = E.BY_ERA[row.era] or {}
+	table.insert(E.BY_ERA[row.era], row)
 end
 
-E.ERAS = ERAS
+E.ERA_COUNT = ERA_COUNT
 E.COUNT = #E.LIST
 
 function E.Get(id)
@@ -183,87 +280,139 @@ function E.Get(id)
 end
 
 function E.EraName(index)
-	return ERAS[index + 1] or ""
+	-- 显示名取编年的 nameKey（XML 文本），语言无关
+	local ok, v = pcall(function()
+		local e = HanChronicleData and HanChronicleData.ERAS
+			and HanChronicleData.ERAS[(index or 0) + 1]
+		if e and e.nameKey and Locale then
+			return Locale.ConvertTextKey(e.nameKey)
+		end
+		return nil
+	end)
+	if ok and v and v ~= "" then return v end
+	return ""
 end
 
 --==========================================================================================================================
 -- 存档读写
+--
+--   玩家 script data 里共存三段，靠各自的 "PREFIX=" 标识：
+--     HANEVT=ID:opt:turn;ID:opt:turn;        已完成事件
+--     HANEVTQ=ID;ID;                         待选队列
+--     HANVAR=key=数字,key=数字;              累计计数与标志
+--
+--   段与段之间没有任何分隔符（都是直接拼接），所以不能拿「第一个分号」
+--   当段落结尾——HANEVT / HANEVTQ 段内部本身就有分号。
+--   正确做法：段的结尾 = 下一个已知前缀出现处（或字符串末尾）。
+--   旧实现正是踩了这个坑，导致 53 条记录只有第一条能被读回来。
 --==========================================================================================================================
+local PREFIXES = { "HANEVT=", "HANEVTQ=", "HANVAR=" }
+
+-- 段落结束标记。
+--   为什么需要它：同一份 script data 里还有编年（HANCHRON=）、都护等别的模块在写，
+--   而「下一个已知前缀」只能认出本模块的三个前缀，遇到 HANCHRON= 之类会一路吞下去
+--   ——实际表现就是队列里读出一整串 "HANCHRON=WAR_HOU=0,..."，然后报「找不到事件」。
+--   '#' 不会出现在任何段的正文里（ID、数字、冒号、等号、逗号、分号），做终止符最稳。
+local END_MARK = "#"
+
+-- 返回 body, start, stop：data:sub(start, stop - 1) 是整段（含前缀与终止符）
+local function BlockSpan(data, prefix)
+	local a = string.find(data, prefix, 1, true)
+	if not a then return nil end
+	local from = a + #prefix
+
+	-- 新格式：前缀 正文 #
+	local h = string.find(data, END_MARK, from, true)
+	if h then
+		return string.sub(data, from, h - 1), a, h + 1
+	end
+
+	-- 旧格式兜底（没有终止符的老存档）：到下一个已知前缀或末尾
+	local stop = #data + 1
+	for _, mk in ipairs(PREFIXES) do
+		local p = string.find(data, mk, from, true)
+		if p and p < stop then stop = p end
+	end
+	local body = string.sub(data, from, stop - 1)
+	if string.sub(body, -1) == ";" then
+		body = string.sub(body, 1, -2)
+	end
+	return body, a, stop
+end
+
+-- 替换或追加一段
+local function PutBlock(data, prefix, body)
+	local block = prefix .. body .. END_MARK
+
+	local _, a, stop = BlockSpan(data, prefix)
+	if not a then
+		return data .. block
+	end
+	return string.sub(data, 1, a - 1) .. block .. string.sub(data, stop)
+end
+
 local function Player()
 	return Players[Game.GetActivePlayer()]
+end
+
+local function GetData()
+	local p = Player()
+	if not p then return "" end
+	local ok, d = pcall(function() return p:GetScriptData() end)
+	return (ok and d) or ""
+end
+
+local function SetData(d)
+	local p = Player()
+	if not p then return end
+	pcall(function() p:SetScriptData(d) end)
 end
 
 -- 解析存档：返回 { [id] = {opt=, turn=} }
 function E.GetDone()
 	local out = {}
-	local p = Player()
-	if not p then return out end
-	pcall(function()
-		local data = p:GetScriptData() or ""
-		local s = 1
-		while true do
-			local a = string.find(data, EVT_PREFIX, s, true)
-			if not a then break end
-			local b = string.find(data, ";", a + #EVT_PREFIX, true) or (#data + 1)
-			local seg = string.sub(data, a + #EVT_PREFIX, b - 1)
-			for rec in string.gmatch(seg, "[^;]+") do
-				local id, opt, turn = string.match(rec, "^(%w+):(%d+):(%d+)$")
-				if id then
-					out[id] = { opt = tonumber(opt), turn = tonumber(turn) or 0 }
-				end
-			end
-			s = b + 1
+	local body = BlockSpan(GetData(), "HANEVT=")
+	if not body then return out end
+
+	for rec in string.gmatch(body, "[^;]+") do
+		local id, opt, turn = string.match(rec, "^(%w+):(%d+):(%d+)$")
+		if id then
+			out[id] = { opt = tonumber(opt), turn = tonumber(turn) or 0 }
 		end
-	end)
+	end
 	return out
 end
 
--- 写回（整段重建，避免增量拼接出错）
+-- 写回（按事件表顺序重建，保证存档稳定可读）
 function E.SaveDone(tbl)
-	local p = Player()
-	if not p then return end
 	local parts = {}
 	for _, ev in ipairs(E.LIST) do
 		local rec = tbl[ev.id]
 		if rec then
-			table.insert(parts, string.format("%s:%d:%d", ev.id, rec.opt or 0, rec.turn or 0))
+			parts[#parts + 1] = string.format("%s:%d:%d",
+				ev.id, rec.opt or 0, rec.turn or 0)
 		end
 	end
-	local block = EVT_PREFIX .. table.concat(parts, ";")
-	if #parts > 0 then block = block .. ";" end
-
-	local data = p:GetScriptData() or ""
-	local a = string.find(data, EVT_PREFIX, 1, true)
-	if a then
-		local b = string.find(data, ";", a + #EVT_PREFIX, true)
-		-- 找到该段结束（下一个大写前缀或末尾）
-		local nxt = string.find(data, "|", a, true)
-		local stop = nxt or (#data + 1)
-		-- 简化：整段替换到 stop 前
-		local head = string.sub(data, 1, a - 1)
-		local tail = string.sub(data, stop)
-		data = head .. block .. tail
-	else
-		data = data .. block
-	end
-	p:SetScriptData(data)
+	SetData(PutBlock(GetData(), "HANEVT=", table.concat(parts, ";")))
 end
 
 -- 待选队列
 function E.GetQueue()
 	local out = {}
-	local p = Player()
-	if not p then return out end
-	pcall(function()
-		local data = p:GetScriptData() or ""
-		local a = string.find(data, QUEUE_PREFIX, 1, true)
-		if not a then return end
-		local b = string.find(data, ";", a + #QUEUE_PREFIX, true) or (#data + 1)
-		for id in string.gmatch(string.sub(data, a + #QUEUE_PREFIX, b - 1), "[^;]+") do
+	local body = BlockSpan(GetData(), "HANEVTQ=")
+	if not body then return out end
+	for id in string.gmatch(body, "[^;]+") do
+		-- 只接受合法 ID（如 JY1 / YS12）。老存档或其他模块的数据混进来时直接丢弃，
+		-- 否则会拿 "HANCHRON=..." 这种串去查事件表，日志里全是「找不到事件」。
+		if string.match(id, "^[A-Z]+%d+$") then
 			out[#out + 1] = id
 		end
-	end)
+	end
 	return out
+end
+
+function E.SaveQueue(q)
+	SetData(PutBlock(GetData(), "HANEVTQ=", table.concat(q, ";")))
 end
 
 function E.Enqueue(id)
@@ -271,7 +420,7 @@ function E.Enqueue(id)
 	for _, v in ipairs(q) do
 		if v == id then return end
 	end
-	table.insert(q, id)
+	q[#q + 1] = id
 	E.SaveQueue(q)
 end
 
@@ -281,21 +430,6 @@ function E.Dequeue(id)
 		if q[i] == id then table.remove(q, i) end
 	end
 	E.SaveQueue(q)
-end
-
-function E.SaveQueue(q)
-	local p = Player()
-	if not p then return end
-	local block = QUEUE_PREFIX .. table.concat(q, ";") .. ";"
-	local data = p:GetScriptData() or ""
-	local a = string.find(data, QUEUE_PREFIX, 1, true)
-	if a then
-		local stop = string.find(data, "|", a, true) or (#data + 1)
-		data = string.sub(data, 1, a - 1) .. block .. string.sub(data, stop)
-	else
-		data = data .. block
-	end
-	p:SetScriptData(data)
 end
 
 --==========================================================================================================================
@@ -309,28 +443,17 @@ end
 --   格式：HANVAR=kills=0,lost=0,flag_temple=0,...
 --   统一一张扁平表，读写都走同一处，避免两套格式各自漂移。
 --==========================================================================================================================
-local VAR_PREFIX = "HANVAR="
-
 function E.GetVars()
 	local out = {}
-	local p = Player()
-	if not p then return out end
-	pcall(function()
-		local data = p:GetScriptData() or ""
-		local a = string.find(data, VAR_PREFIX, 1, true)
-		if not a then return end
-		local b = string.find(data, ";", a + #VAR_PREFIX, true) or (#data + 1)
-		local seg = string.sub(data, a + #VAR_PREFIX, b - 1)
-		for k, v in string.gmatch(seg, "([%w_]+)=(%-?%d+)") do
-			out[k] = tonumber(v) or 0
-		end
-	end)
+	local body = BlockSpan(GetData(), "HANVAR=")
+	if not body then return out end
+	for k, v in string.gmatch(body, "([%w_]+)=(%-?%d+)") do
+		out[k] = tonumber(v) or 0
+	end
 	return out
 end
 
 function E.SaveVars(tbl)
-	local p = Player()
-	if not p then return end
 	local keys = {}
 	for k in pairs(tbl) do keys[#keys + 1] = k end
 	table.sort(keys)                       -- 稳定顺序，便于肉眼比对存档
@@ -338,18 +461,7 @@ function E.SaveVars(tbl)
 	for _, k in ipairs(keys) do
 		parts[#parts + 1] = string.format("%s=%d", k, math.floor(tonumber(tbl[k]) or 0))
 	end
-	local block = VAR_PREFIX .. table.concat(parts, ",") .. ";"
-
-	local data = p:GetScriptData() or ""
-	local a = string.find(data, VAR_PREFIX, 1, true)
-	if a then
-		local stop = string.find(data, ";", a + #VAR_PREFIX, true)
-		local tail = stop and string.sub(data, stop + 1) or ""
-		data = string.sub(data, 1, a - 1) .. block .. tail
-	else
-		data = data .. block
-	end
-	p:SetScriptData(data)
+	SetData(PutBlock(GetData(), "HANVAR=", table.concat(parts, ",")))
 end
 
 
@@ -382,7 +494,7 @@ end
 function E.DoneByEra()
 	local done = E.GetDone()
 	local out = {}
-	for i = 0, #ERAS - 1 do
+	for i = 0, ERA_COUNT - 1 do
 		local list = {}
 		for _, ev in ipairs(E.BY_ERA[i] or {}) do
 			local rec = done[ev.id]

@@ -6,6 +6,7 @@
 include("FLuaVector")
 include("InstanceManager")
 include("HanChronicleData")
+include("HanRelics")
 include("HanMeritData")
 include("HanHou")
 include("HanCivGate")

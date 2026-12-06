@@ -9,6 +9,9 @@
 --   改动后：只在这里维护一次
 --============================================================================================================
 
+-- 爵位晋升数值表（HanMeritNums.lua 由 SQL/Han_Merit.sql 生成）
+include("HanMeritNums")
+
 HanMeritData = {}
 
 --============================================================================================================
@@ -101,8 +104,9 @@ function HanMeritData.WuName(lv)
 end
 
 --============================================================================================================
--- 六、效果解析
---     数据源是各阶晋升的 _HELP 文本（中文），用模式匹配累加
+-- 六、效果汇总
+--     数值来源：HanMeritNums（由 SQL/Han_Merit.sql 自动生成），只查表不做文本解析。
+--     下面 MilEff / MilEffCum 只负责**原样显示**晋升说明文字，不参与数值计算。
 --============================================================================================================
 
 -- 单阶效果原文
@@ -121,119 +125,137 @@ function HanMeritData.MilEffCum(lv)
 	return table.concat(t, "；")
 end
 
--- 累计数值 → 一行文本（爵位面板顶部用）
-function HanMeritData.MilSum(lv)
-	if lv <= 0 then return "—" end
-	local atk, def, mv, hp, sp, heal, sight, dr = 0, 0, 0, 0, 0, 0, 0, 0
-	local sp1, sp2, sp3, full, half = false, false, false, false, false
-	for i = 1, math.min(lv, HanMeritData.MIL_MAX) do
-		local t = Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_" .. i .. "_HELP")
-		local n
-		n = t:match("攻击 %+(%d+)%%");  if n then atk   = atk   + tonumber(n) end
-		n = t:match("防御 %+(%d+)%%");  if n then def   = def   + tonumber(n) end
-		n = t:match("移动 %+(%d+)");    if n then mv    = mv    + tonumber(n) end
-		n = t:match("生命上限 %+(%d+)");if n then hp    = hp    + tonumber(n) end
-		n = t:match("生命 %+(%d+)");    if n then hp    = hp    + tonumber(n) end
-		n = t:match("溅射 (%d+)");      if n then sp    = sp    + tonumber(n) end
-		n = t:match("击杀回血 (%d+)");  if n then heal  = heal  + tonumber(n) end
-		n = t:match("视野 %+(%d+)");    if n then sight = sight + tonumber(n) end
-		n = t:match("免伤 (%d+)%%");    if n then dr    = dr    + tonumber(n) end
-		if t:find("无视地形", 1, true) then sp1  = true end
-		if t:find("无视森林", 1, true) then sp2  = true end
-		if t:find("穿越山地", 1, true) then sp3  = true end
-		if t:find("满血",     1, true) then full = true end
-		if t:find("半血",     1, true) then half = true end
+--==========================================================================================================================
+-- 大汉爵位 · 累计效果汇总（查询式，不解析任何文本）
+--
+--   数据来源：HanMeritNums（由 SQL/Han_Merit.sql 自动生成）
+--   之前这里用正则从中文 HELP 说明里抠数字，英文环境下会全部失配。
+--   现在只查表，语言无关。
+--==========================================================================================================================
+
+-- 把一条晋升的数值映射成显示片段
+local NUM_ROWS = {
+	{ col = "MeleeAttackModifier",          key = "攻击",  pct = true  },
+	{ col = "MeleeDefenseMod",              key = "防御",  pct = true  },
+	{ col = "MovesChange",                  key = "移动",  pct = false },
+	{ col = "VisibilityChange",             key = "视野",  pct = false },
+	{ col = "MaxHitPointsChange",           key = "生命",  pct = false },
+	{ col = "AOEDamageOnKill",              key = "溅射",  pct = false },
+	{ col = "HPHealedIfDestroyEnemyGlobal", key = "回血",  pct = false },
+	{ col = "IgnoreDamageChance",           key = "免伤",  pct = true  },
+	{ col = "AttackFullyHealedMod",         key = "满血",  pct = true  },
+	{ col = "AttackBelowEqual50HealthMod",  key = "半血",  pct = true  },
+	{ col = "AoEWhileFortified",            key = "驻守",  pct = true  },
+}
+
+local FLAG_ROWS = {
+	{ col = "IgnoreTerrainDamage", key = "无视地形" },
+	{ col = "IgnoreFeatureDamage", key = "无视森林" },
+	{ col = "CanCrossMountains",   key = "可穿山"   },
+}
+
+-- 汇总某个前缀（MIL_ / WU_）到 lv 级的累计值
+local function Accumulate(prefix, lv, maxLv)
+	local sum, flags = {}, {}
+	for i = 1, math.min(lv, maxLv) do
+		local row = HanMeritNums and HanMeritNums[prefix .. i]
+		if row then
+			for _, r in ipairs(NUM_ROWS) do
+				local v = row[r.col]
+				if type(v) == "number" and v ~= 0 then
+					sum[r.col] = (sum[r.col] or 0) + v
+				end
+			end
+			for _, f in ipairs(FLAG_ROWS) do
+				if row[f.col] and row[f.col] ~= 0 then flags[f.col] = true end
+			end
+		end
 	end
+	return sum, flags
+end
+
+-- 维护费单独处理（SQL 里是负数）
+local function MaintenanceSum(prefix, lv, maxLv)
+	local n = 0
+	for i = 1, math.min(lv, maxLv) do
+		local row = HanMeritNums and HanMeritNums[prefix .. i]
+		if row and type(row.MaintenanceCost) == "number" then
+			n = n + row.MaintenanceCost
+		end
+	end
+	return n
+end
+
+local function BuildText(sum, flags, maint)
 	local p = {}
-	if mv    > 0 then p[#p + 1] = "移动+" .. mv end
-	if atk   > 0 then p[#p + 1] = "攻击+" .. atk .. "%" end
-	if def   > 0 then p[#p + 1] = "防御+" .. def .. "%" end
-	if hp    > 0 then p[#p + 1] = "生命+" .. hp end
-	if sp    > 0 then p[#p + 1] = "溅射" .. sp end
-	if heal  > 0 then p[#p + 1] = "回血" .. heal end
-	if sight > 0 then p[#p + 1] = "视野+" .. sight end
-	if dr    > 0 then p[#p + 1] = "免伤" .. dr .. "%" end
-	if full  then p[#p + 1] = "满血+15%" end
-	if half  then p[#p + 1] = "半血+20%" end
-	if sp1   then p[#p + 1] = "无视地形" end
-	if sp2   then p[#p + 1] = "无视森林" end
-	if sp3   then p[#p + 1] = "可穿山" end
+	if maint and maint < 0 then p[#p + 1] = "维护费 −" .. (-maint) end
+	for _, r in ipairs(NUM_ROWS) do
+		local v = sum[r.col]
+		if v and v ~= 0 then
+			p[#p + 1] = r.key .. "+" .. v .. (r.pct and "%" or "")
+		end
+	end
+	for _, f in ipairs(FLAG_ROWS) do
+		if flags[f.col] then p[#p + 1] = f.key end
+	end
 	return table.concat(p, "  ")
 end
 
--- 累计效果 → 12 项数组（爵位卡 3×4 网格用）
-function HanMeritData.MilEffects(lv)
-	local mv, atk, def, hp, sp, heal, sight, dr = 0, 0, 0, 0, 0, 0, 0, 0
-	local full, half, ter, forest, mount = false, false, false, false, false
-	for i = 1, math.min(lv, HanMeritData.WU_MAX) do
-		local t = Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_" .. i .. "_HELP")
-		local n
-		n = t:match("移动 %+(%d+)");    if n then mv    = mv    + tonumber(n) end
-		n = t:match("攻击 %+(%d+)%%");  if n then atk   = atk   + tonumber(n) end
-		n = t:match("防御 %+(%d+)%%");  if n then def   = def   + tonumber(n) end
-		n = t:match("生命上限 %+(%d+)");if n then hp    = hp    + tonumber(n) end
-		n = t:match("生命 %+(%d+)");    if n then hp    = hp    + tonumber(n) end
-		n = t:match("溅射 (%d+)");      if n then sp    = sp    + tonumber(n) end
-		n = t:match("击杀回血 (%d+)");  if n then heal  = heal  + tonumber(n) end
-		n = t:match("视野 %+(%d+)");    if n then sight = sight + tonumber(n) end
-		n = t:match("免伤 (%d+)%%");    if n then dr    = dr    + tonumber(n) end
-		if t:find("无视地形", 1, true) then ter    = true end
-		if t:find("无视森林", 1, true) then forest = true end
-		if t:find("穿越山地", 1, true) then mount  = true end
-		if t:find("满血",     1, true) then full   = true end
-		if t:find("半血",     1, true) then half   = true end
-	end
-	local o = {}
-	o[1]  = mv    > 0 and ("移动+" .. mv)      or nil
-	o[2]  = atk   > 0 and ("攻击+" .. atk .. "%") or nil
-	o[3]  = def   > 0 and ("防御+" .. def .. "%") or nil
-	o[4]  = hp    > 0 and ("生命+" .. hp)      or nil
-	o[5]  = sp    > 0 and ("溅射" .. sp)       or nil
-	o[6]  = heal  > 0 and ("回血" .. heal)     or nil
-	o[7]  = sight > 0 and ("视野+" .. sight)   or nil
-	o[8]  = full  and "满血+15%"               or nil
-	o[9]  = half  and "半血+20%"               or nil
-	o[10] = ter   and "无视地形"                or nil
-	o[11] = forest and "无视森林"               or nil
-	o[12] = mount and "可穿山"                  or nil
-	return o
+-- 累计数值 → 一行文本（爵位面板顶部用）
+function HanMeritData.MilSum(lv)
+	if lv <= 0 then return "—" end
+	local sum, flags = Accumulate("MIL_", lv, HanMeritData.MIL_MAX)
+	local maint = MaintenanceSum("MIL_", lv, HanMeritData.MIL_MAX)
+	local s = BuildText(sum, flags, maint)
+	return s ~= "" and s or "—"
 end
 
--- 武功爵累计效果 → 条目数组（{kind=..., text=...}）
-function HanMeritData.WUItems(lv)
-	local v = { gold = 0, move = 0, attack = 0, defense = 0, hold = 0,
-	            hp = 0, heal = 0, sight = 0, dr = 0, immune = 0 }
-	for i = 1, math.min(lv, HanMeritData.WU_MAX) do
-		local t = Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_" .. i .. "_HELP")
-		for seg in t:gmatch("[^；]+") do
-			local n
-			n = seg:match("维护费 [−%-](%d+)"); if n then v.gold    = v.gold    + tonumber(n) end
-			n = seg:match("移动 %+(%d+)");      if n then v.move    = v.move    + tonumber(n) end
-			n = seg:match("攻击 %+(%d+)%%");    if n then v.attack  = v.attack  + tonumber(n) end
-			n = seg:match("防御 %+(%d+)%%");    if n then v.defense = v.defense + tonumber(n) end
-			n = seg:match("驻守再 %+(%d+)%%");  if n then v.hold    = v.hold    + tonumber(n) end
-			n = seg:match("生命上限 %+(%d+)");  if n then v.hp      = v.hp      + tonumber(n) end
-			n = seg:match("生命 %+(%d+)");      if n then v.hp      = v.hp      + tonumber(n) end
-			n = seg:match("击杀回血 (%d+)");    if n then v.heal    = v.heal    + tonumber(n) end
-			n = seg:match("视野 %+(%d+)");      if n then v.sight   = v.sight   + tonumber(n) end
-			n = seg:match("无视伤害 (%d+)%%");  if n then v.dr      = v.dr      + tonumber(n) end
-			n = seg:match("免伤 (%d+)%%");      if n then v.dr      = v.dr      + tonumber(n) end
-			n = seg:match("免疫 (%d+)%%");      if n then v.immune  = v.immune  + tonumber(n) end
+-- 累计效果 → 数组（爵位卡网格用）
+function HanMeritData.MilEffects(lv)
+	if lv <= 0 then return {} end
+	local sum, flags = Accumulate("MIL_", lv, HanMeritData.MIL_MAX)
+	local maint = MaintenanceSum("MIL_", lv, HanMeritData.MIL_MAX)
+	local out = {}
+	if maint and maint < 0 then
+		out[#out + 1] = { kind = "gold", text = "维护费 −" .. (-maint) }
+	end
+	for _, r in ipairs(NUM_ROWS) do
+		local v = sum[r.col]
+		if v and v ~= 0 then
+			out[#out + 1] = { kind = r.key, text = r.key .. "+" .. v .. (r.pct and "%" or "") }
 		end
 	end
-	local items = {}
-	if v.gold    > 0 then items[#items + 1] = { kind = "gold",    text = "维护费 −" .. v.gold } end
-	if v.move    > 0 then items[#items + 1] = { kind = "move",    text = "移动 +" .. v.move } end
-	if v.attack  > 0 then items[#items + 1] = { kind = "attack",  text = "攻击 +" .. v.attack .. "%" } end
-	if v.defense > 0 then items[#items + 1] = { kind = "defense", text = "防御 +" .. v.defense .. "%" } end
-	if v.hold    > 0 then items[#items + 1] = { kind = "hold",    text = "驻守 +" .. v.hold .. "%" } end
-	if v.hp      > 0 then items[#items + 1] = { kind = "hp",      text = "生命 +" .. v.hp } end
-	if v.heal    > 0 then items[#items + 1] = { kind = "heal",    text = "回血 " .. v.heal } end
-	if v.sight   > 0 then items[#items + 1] = { kind = "sight",   text = "视野 +" .. v.sight } end
-	if v.dr      > 0 then items[#items + 1] = { kind = "dr",      text = "免伤 " .. v.dr .. "%" } end
-	if v.immune  > 0 then items[#items + 1] = { kind = "immune",  text = "免疫 " .. v.immune .. "%" } end
-	return items
+	for _, f in ipairs(FLAG_ROWS) do
+		if flags[f.col] then
+			out[#out + 1] = { kind = "flag", text = f.key }
+		end
+	end
+	return out
 end
+
+-- 武功爵：返回条目数组
+function HanMeritData.WUItems(lv)
+	if lv <= 0 then return {} end
+	local sum, flags = Accumulate("WU_", lv, HanMeritData.WU_MAX)
+	local maint = MaintenanceSum("WU_", lv, HanMeritData.WU_MAX)
+	local out = {}
+	if maint and maint < 0 then
+		out[#out + 1] = { kind = "gold", text = "维护费 −" .. (-maint) }
+	end
+	for _, r in ipairs(NUM_ROWS) do
+		local v = sum[r.col]
+		if v and v ~= 0 then
+			out[#out + 1] = { kind = r.key, text = r.key .. "+" .. v .. (r.pct and "%" or "") }
+		end
+	end
+	for _, f in ipairs(FLAG_ROWS) do
+		if flags[f.col] then
+			out[#out + 1] = { kind = "flag", text = f.key }
+		end
+	end
+	return out
+end
+
 
 --============================================================================================================
 -- 七、派生查询

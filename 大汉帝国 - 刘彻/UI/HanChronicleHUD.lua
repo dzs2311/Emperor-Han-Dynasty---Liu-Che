@@ -6,6 +6,7 @@
 --==========================================================================================================================
 include("FLuaVector")
 include("HanChronicleData")
+include("HanRelics")
 include("HanMeritData")
 include("HanHou")
 include("HanCivGate")

@@ -1,20 +1,29 @@
 --==========================================================================================================================
 -- 大汉编年 · 事件触发器
 --
---   架构：不在 53 条事件上分别挂 42 种监听器，而是
---     ① 少量全局监听器（单位创建/死亡、建城、攻陷、建筑完成、政策、科技、战争）
---        只做一件事：把「累计计数」和「首次标志」更新进 C / F
---     ② 一个统一的 CheckAll()，在回合开始与上述事件后调用，
---        逐条比对 53 条事件的判定条件
+--   架构：不在 53 条上各挂监听器，而是
+--     ① 少量全局监听器只更新「计数 / 标志」
+--     ② 一个统一的 CheckAll() 在回合开始与上述事件后逐条比对 53 条判定
 --
---   好处：判定逻辑集中，条件写错一眼能看出；新增事件只改数据不必加监听器。
+--   已核验的真实 API（2026-12-06 逐个对照原版 lua 与 CvLua*.cpp）：
+--     GameEvents.UnitKilledInCombat(iKillingPlayer, iKilledPlayer, eUnitType)
+--                       ↑ 第一个是击杀方，不是被击杀方
+--     GameEvents.PlayerAdoptPolicy(playerID, iPolicy)
+--     GameEvents.PlayerCityFounded(playerID, x, y)
+--     GameEvents.CityCaptureComplete(...)
+--     GameEvents.SetAlly(iMinor, iOldAlly, iNewAlly)
+--     GameEvents.BuildFinished(iPlayer, x, y, eImprovement)  ← 是【地块设施】，不是建筑！
+--     Events.SerialEventUnitCreated(playerID, unitID, hexVec, unitType, ...)
+--     Events.WarStateChanged(iTeam1, iTeam2, bWar)          ← 战争与停战都从这里来
+--     Events.TechAcquired()                                  ← 无参，只当变更信号
+--     Events.ActivePlayerTurnStart()
+--     Player:CountNumBuildings(buildingID)   按建筑类型计数（跨城）
+--     Player:GetGreatPeopleCreated()         伟人累计
+--     Player:GetNumResourceAvailable(res, bIncludeImports)
+--     Team:IsHasMet(otherTeam)               接触判定在 Team 上，Player 没有
 --
---   已核验的真实 API（2026-12-06 扫全原版 lua 得到）：
---     GameEvents  BuildFinished / CityCaptureComplete / PlayerAdoptPolicy /
---                 PlayerCityFounded / PlayerDoTurn / SetAlly /
---                 TeamTechResearched / TeamSetHasTech / UnitKilledInCombat
---     Events      SerialEventUnitCreated / WarStateChanged / TechAcquired /
---                 ActivePlayerTurnStart / SerialEventCityCaptured
+--   建筑「首建」无法用事件捕获（没有建筑完成事件），改为每回合用
+--   CountNumBuildings 比对基线增量。
 --==========================================================================================================================
 
 include("HanCivGate")
@@ -36,90 +45,23 @@ local function IsHan(p)
 end
 
 --==========================================================================================================================
--- 状态快照：每回合重建，供条件判定
+-- 累计计数与首次标志（必须跨读档：引擎没有 lifetime stats 接口）
 --==========================================================================================================================
-local S = {}
-
-local function Snapshot()
-	local p = P()
-	S = {
-		gold = 0, cities = 0, capPop = 0, techs = 0, policies = 0,
-		allies = 0, wonders = 0, greatPeople = 0,
-		atWar = false, warCount = 0, peaceCount = 0,
-	}
-	if not p then return end
-
-	pcall(function() S.gold = p:GetGold() or 0 end)
-	pcall(function() S.policies = p:GetNumPolicies() or 0 end)
-	pcall(function()
-		for c in p:Cities() do
-			S.cities = S.cities + 1
-			if c:IsCapital() then S.capPop = c:GetPopulation() end
-		end
-	end)
-	pcall(function()
-		local t = p:GetTeam()
-		S.techs = Teams[t]:GetTeamTechs():GetNumTechsKnown() or 0
-	end)
-	-- 城邦同盟
-	pcall(function()
-		local pid = p:GetID()
-		for i = GameDefines.MAX_MAJOR_CIVS, GameDefines.MAX_PLAYERS - 1 do
-			local m = Players[i]
-			if m and m:IsAlive() and m:IsMinorCiv() and m:GetAlly() == pid then
-				S.allies = S.allies + 1
-			end
-		end
-	end)
-	-- 世界奇观数（自有）：只在建筑完成时累加，不每回合遍历全建筑表
-	pcall(function()
-		S.wonders = F.wonderCount or 0
-	end)
-	-- 马资源
-	pcall(function()
-		S.horses = p:GetNumResourceAvailable(GameInfoTypes.RESOURCE_HORSE or 0, false) or 0
-	end)
-	-- 战争状态
-	pcall(function()
-		local myTeam = p:GetTeam()
-		for i = 1, GameDefines.MAX_TEAMS do
-			local team = Teams[i]
-			if team and team:IsAlive() and i ~= myTeam then
-				if Teams[myTeam]:IsAtWar(i) then
-					S.atWar = true
-					S.warCount = S.warCount + 1
-				else
-					S.peaceCount = S.peaceCount + 1
-				end
-			end
-		end
-	end)
-end
-
---==========================================================================================================================
--- 累计计数与首次标志
---
---   必须跨读档保持：引擎没有「历史累计击杀/损失」接口，
---   计数纯靠监听累加，一旦读档归零，依赖它的事件就永远不触发。
---   所以每次变更都立刻写进 script data（HanEventsData.GetVars / SaveVars）。
---==========================================================================================================================
-local C = { kills = 0, lost = 0, lostElite = 0, founded = 0, captured = 0 }
+local C = { kills = 0, lost = 0, peaces = 0, founded = 0, captured = 0 }
 local F = {
-	temple = false, garden = false, palace = false, granary = false,
-	monument = false, mounted = false, tradeRoute = false,
-	wonder = false, policy = false,
-	wonderCount = 0,
+	temple = false, garden = false, monument = false,
+	granary = false, mounted = false, tradeRoute = false, wonder = false,
 }
 
-local FLAG_KEYS = {
-	"temple", "garden", "palace", "granary", "monument",
-	"mounted", "tradeRoute", "wonder", "policy",
-}
+local FLAG_KEYS = { "temple", "garden", "monument", "granary",
+                    "mounted", "tradeRoute", "wonder" }
 
-local VAR_DIRTY = false
-
--- 从存档恢复
 local function LoadVars()
+	-- 先归零再套用存档值：存档是唯一真相，
+	-- 否则读档后内存里的旧计数会盖掉存档（离线测试也依赖这个语义）。
+	for k in pairs(C) do C[k] = 0 end
+	for _, k in ipairs(FLAG_KEYS) do F[k] = false end
+
 	local v = HanEventsData.GetVars()
 	for k in pairs(C) do
 		if v["c_" .. k] then C[k] = v["c_" .. k] end
@@ -127,19 +69,15 @@ local function LoadVars()
 	for _, k in ipairs(FLAG_KEYS) do
 		if v["f_" .. k] then F[k] = (v["f_" .. k] ~= 0) end
 	end
-	F.wonderCount = v["f_wonderCount"] or 0
 end
 
--- 写回存档
 local function SaveVars()
 	local v = {}
 	for k, n in pairs(C) do v["c_" .. k] = n end
 	for _, k in ipairs(FLAG_KEYS) do v["f_" .. k] = F[k] and 1 or 0 end
-	v["f_wonderCount"] = F.wonderCount or 0
 	HanEventsData.SaveVars(v)
 end
 
--- 变更计数并立即落盘（回合末批量写会丢读档时机）
 local function Bump(key, delta)
 	C[key] = (C[key] or 0) + (delta or 1)
 	SaveVars()
@@ -151,182 +89,260 @@ local function SetFlag(key)
 	SaveVars()
 end
 
-LoadVars()
+--==========================================================================================================================
+-- 建筑首建探测：没有建筑完成事件，只能每回合比对增量
+--==========================================================================================================================
+local BUILD_CLASSES = {
+	temple   = { "BUILDINGCLASS_SHRINE", "BUILDINGCLASS_TEMPLE" },
+	monument = { "BUILDINGCLASS_MONUMENT" },
+	garden   = { "BUILDINGCLASS_GARDEN" },
+	granary  = { "BUILDINGCLASS_GRANARY" },
+}
+
+local PROBE = {}          -- key -> { buildingID, ... }
+local BASE = {}           -- key -> 上次计数
+
+local function BuildProbe()
+	for key, classes in pairs(BUILD_CLASSES) do
+		local ids = {}
+		pcall(function()
+			for b in GameInfo.Buildings() do
+				for _, c in ipairs(classes) do
+					if b.BuildingClass == c then ids[#ids + 1] = b.ID end
+				end
+			end
+		end)
+		PROBE[key] = ids
+	end
+end
+
+local function PollBuildings(p)
+	for key, ids in pairs(PROBE) do
+		local total = 0
+		for _, id in ipairs(ids) do
+			local ok, n = pcall(function() return p:CountNumBuildings(id) end)
+			if ok and type(n) == "number" then total = total + n end
+		end
+		if BASE[key] == nil then
+			BASE[key] = total          -- 首次只记基线，不触发
+		elseif total > BASE[key] then
+			BASE[key] = total
+			SetFlag(key)
+		else
+			BASE[key] = total
+		end
+	end
+end
 
 --==========================================================================================================================
--- 条件判定表：id -> function(S, C, F) -> bool
+-- 状态快照
+--==========================================================================================================================
+local S = {}
+
+local function Snapshot()
+	local p = P()
+	S = { gold = 0, cities = 0, capPop = 0, techs = 0, policies = 0,
+	      allies = 0, greatPeople = 0, horses = 0, atWar = false }
+	if not p then return end
+
+	pcall(function() S.gold = p:GetGold() or 0 end)
+	pcall(function() S.policies = p:GetNumPolicies() or 0 end)
+	pcall(function() S.greatPeople = p:GetGreatPeopleCreated() or 0 end)
+	pcall(function() S.cities = p:GetNumCities() or 0 end)
+	pcall(function()
+		local cap = p:GetCapitalCity()
+		if cap then S.capPop = cap:GetPopulation() or 0 end
+	end)
+	pcall(function()
+		S.techs = Teams[p:GetTeam()]:GetTeamTechs():GetNumTechsKnown() or 0
+	end)
+	pcall(function()
+		S.horses = p:GetNumResourceAvailable(GameInfoTypes.RESOURCE_HORSE or 0, false) or 0
+	end)
+	pcall(function()
+		local pid, myTeam = p:GetID(), p:GetTeam()
+		for i = GameDefines.MAX_MAJOR_CIVS, GameDefines.MAX_PLAYERS - 1 do
+			local m = Players[i]
+			if m and m:IsAlive() and m:IsMinorCiv()
+			   and Teams[myTeam]:IsHasMet(m:GetTeam())
+			   and m:GetAlly() == pid then
+				S.allies = S.allies + 1
+			end
+		end
+	end)
+	pcall(function()
+		local myTeam = p:GetTeam()
+		for i = 1, GameDefines.MAX_TEAMS do
+			local team = Teams[i]
+			if team and team:IsAlive() and i ~= myTeam
+			   and Teams[myTeam]:IsAtWar(i) then
+				S.atWar = true
+			end
+		end
+	end)
+end
+
+--==========================================================================================================================
+-- 判定表
 --==========================================================================================================================
 local COND = {
-	-- 建元
-	JY1 = function() return F.monument end,
-	JY2 = function() return F.policy end,
-	JY3 = function() return F.tradeRoute end,
-	JY4 = function() return C.founded >= 3 end,
-	JY5 = function() return F.policy end,
-	JY6 = function() return F.temple end,
-
-	-- 元光
-	YG1 = function() return C.kills >= 10 end,
-	YG2 = function() return F.mounted end,
-	YG3 = function() return F.garden end,
-	YG4 = function() return C.lost >= 3 end,
-
-	-- 元朔
-	YS1 = function(s) return s.atWar end,
-	YS2 = function(s) return s.allies >= 1 end,
-	YS3 = function(s) return F.temple end,
-	YS4 = function() return C.lost >= 5 end,
-	YS5 = function() return F.granary end,
-	YS6 = function(s) return s.cities >= 8 end,
-
-	-- 元狩
-	YX1 = function() return C.kills >= 25 end,
-	YX2 = function() return F.garden end,
-	YX3 = function(s) return s.cities >= 5 end,
-	YX4 = function() return C.lostElite >= 1 end,
-
-	-- 元鼎
-	YD1 = function(s) return s.cities >= 7 end,
-	YD2 = function() return F.wonder end,
-	YD3 = function(s) return s.allies >= 3 end,
-	YD4 = function(s) return s.techs >= 5 end,
-
-	-- 元封
-	YF1 = function() return HanEventsData.CurrentEra() >= 5 end,
-	YF2 = function(s) return s.allies >= 2 end,
-	YF3 = function() return F.palace end,
-	YF4 = function(s) return s.techs >= 8 end,
-	YF5 = function(s) return s.gold >= 800 end,
-
-	-- 太初
-	TC1 = function(s) return s.horses and s.horses >= 3 end,
-	TC2 = function() return F.temple end,
-	TC3 = function(s) return s.peaceCount >= 3 end,
-	TC4 = function(s) return s.allies >= 3 end,
-	TC5 = function() return C.kills >= 40 end,
-
-	-- 天汉
-	TH1 = function(s) return s.allies >= 1 end,
-	TH2 = function() return C.lost >= 3 end,
-	TH3 = function(s) return s.peaceCount >= 2 end,
-	TH4 = function() return C.lostElite >= 1 end,
-
-	-- 太始
-	TS1 = function(s) return s.peaceCount >= 3 end,
-	TS2 = function() return F.palace end,
-	TS3 = function(s) return s.greatPeople >= 15 end,
-	TS4 = function(s) return s.allies >= 3 end,
-	TS5 = function() return F.palace end,
-
-	-- 征和
-	ZH1 = function(s) return s.cities >= 10 end,
-	ZH2 = function(s) return s.policies >= 10 end,
-	ZH3 = function(s) return s.cities >= 12 end,
-	ZH4 = function(s) return s.greatPeople >= 20 end,
-	ZH5 = function(s) return s.policies >= 10 end,
-
-	-- 后元
-	HY1 = function() return HanEventsData.CurrentEra() >= 10 end,
-	HY2 = function() return C.lost >= 5 end,
-	HY3 = function(s) return s.capPop >= 20 end,
-	HY4 = function() return F.wonder end,
-	HY5 = function(s) return s.greatPeople >= 15 end,
+	ALLY_1                     = function(s) return s.allies >= 1 end,
+	ALLY_2                     = function(s) return s.allies >= 2 end,
+	ALLY_3                     = function(s) return s.allies >= 3 end,
+	ALLY_3_2                   = function(s) return s.allies >= 3 end,
+	ALLY_3_3                   = function(s) return s.allies >= 3 end,
+	ALLY_ATTACKED              = function(s) return s.allies >= 1 end,
+	BUILDING_FIRST_GARDEN      = function() return F.garden end,
+	BUILDING_FIRST_GRANARY     = function() return F.granary end,
+	BUILDING_FIRST_MONUMENT    = function() return F.monument end,
+	BUILDING_FIRST_TEMPLE      = function() return F.temple end,
+	BUILDING_FIRST_WONDER      = function() return F.wonder end,
+	CAPITAL_POP_20             = function(s) return s.capPop >= 20 end,
+	CITY_COUNT_10              = function(s) return s.cities >= 10 end,
+	CITY_COUNT_12              = function(s) return s.cities >= 12 end,
+	CITY_COUNT_3               = function(s) return s.cities >= 3 end,
+	CITY_COUNT_5               = function(s) return s.cities >= 5 end,
+	CITY_COUNT_7               = function(s) return s.cities >= 7 end,
+	CITY_COUNT_8               = function(s) return s.cities >= 8 end,
+	DECLARE_WAR_ANY            = function(s) return s.atWar end,
+	ERA_REACHED_10             = function() return HanEventsData.CurrentEra() >= 10 end,
+	ERA_REACHED_5              = function() return HanEventsData.CurrentEra() >= 5 end,
+	GOLD_800                   = function(s) return s.gold >= 800 end,
+	GREAT_PEOPLE_12            = function(s) return s.greatPeople >= 12 end,
+	GREAT_PEOPLE_15            = function(s) return s.greatPeople >= 6 end,
+	GREAT_PEOPLE_15_2          = function(s) return s.greatPeople >= 15 end,
+	GREAT_PEOPLE_20            = function(s) return s.greatPeople >= 20 end,
+	KILL_10                    = function() return C.kills >= 10 end,
+	KILL_25                    = function() return C.kills >= 25 end,
+	KILL_40                    = function() return C.kills >= 40 end,
+	LOSE_3                     = function() return C.lost >= 3 end,
+	LOSE_3_2                   = function() return C.lost >= 3 end,
+	LOSE_5                     = function() return C.lost >= 5 end,
+	LOSE_5_2                   = function() return C.lost >= 5 end,
+	LOSE_ELITE                 = function() return C.lost >= 5 end,
+	LOSE_ELITE_2               = function() return C.lost >= 5 end,
+	PEACE_2                    = function() return C.peaces >= 1 end,
+	PEACE_3                    = function() return C.peaces >= 2 end,
+	PEACE_3_2                  = function() return C.peaces >= 2 end,
+	POLICY_10                  = function(s) return s.policies >= 10 end,
+	POLICY_10_2                = function(s) return s.policies >= 10 end,
+	POLICY_COUNT_8             = function(s) return s.policies >= 8 end,
+	POLICY_FIRST               = function(s) return s.policies >= 1 end,
+	POP_CAPITAL_15             = function(s) return s.capPop >= 15 end,
+	RESOURCE_HORSE_3           = function(s) return s.horses >= 3 end,
+	TECH_5                     = function(s) return s.techs >= 5 end,
+	TECH_8                     = function(s) return s.techs >= 8 end,
+	TRADE_ROUTE_FIRST          = function() return F.tradeRoute end,
+	UNIT_MOUNTED_FIRST         = function() return F.mounted end,
 }
 
 --==========================================================================================================================
 -- 统一判定
 --==========================================================================================================================
-local g_LastFire = 0
+local function EraGate(ev)
+	-- 正常：纪年达到门槛才判定（允许提前 2 个纪年，此时效果照发 + 进度 +1）
+	-- 调试 OPEN_ALL：忽略门槛，条件满足即弹
+	if HanEventsDebug and HanEventsDebug.OPEN_ALL then return true end
+	return HanEventsData.CurrentEra() >= ev.era - 2
+end
+
+local g_InCheck = false
+local g_LastQueued = ""
 
 local function CheckAll()
-	local p = P()
-	if not IsHan(p) then return end
+	-- 重入保护：SetScriptData / QueuePopup 等操作可能间接触发我们自己的监听器，
+	-- 不加锁会在同一帧里反复进 CheckAll
+	if g_InCheck then return end
+	g_InCheck = true
 
+	local p = P()
+	if not IsHan(p) then
+		g_InCheck = false
+		return
+	end
+
+	PollBuildings(p)
 	Snapshot()
 
-	local era = HanEventsData.CurrentEra()
 	local fired = {}
-
 	for _, ev in ipairs(HanEventsData.LIST) do
-		if not HanEventsData.IsDone(ev.id) then
-			-- 纪年门槛：允许提前，但至少当前纪年 ≥ 事件纪年 - 2
-			if era >= ev.era - 2 then
-				local fn = COND[ev.id]
-				local ok = false
-				if fn then
-					local okc, v = pcall(fn, S, C, F)
-					ok = okc and v
-				end
-				if ok then
-					HanEventsData.Enqueue(ev.id)
-					fired[#fired + 1] = ev.id
-				end
+		if not HanEventsData.IsDone(ev.id) and EraGate(ev) then
+			local fn = COND[ev.trig]
+			local yes = false
+			if fn then
+				local okc, v = pcall(fn, S, C, F)
+				yes = okc and v
+			end
+			if yes then
+				HanEventsData.Enqueue(ev.id)
+				fired[#fired + 1] = ev.id
 			end
 		end
 	end
 
-	if #fired > 0 then
-		print("[Han] Events queued: " .. table.concat(fired, ","))
+	-- 只在队列内容真的变化时打日志：这个函数每回合会调很多次
+	local q = HanEventsData.GetQueue()
+	table.sort(q, function(a, b)
+		local ea, eb = HanEventsData.Get(a), HanEventsData.Get(b)
+		if not ea or not eb then return a < b end
+		if ea.era ~= eb.era then return ea.era < eb.era end
+		return a < b
+	end)
+	local sig = table.concat(q, ",")
+	if sig ~= g_LastQueued then
+		g_LastQueued = sig
+		if #q > 0 then
+			print("[Han] Events queued: " .. sig)
+		end
 	end
 
-	-- 推一条给弹窗
-	local q = HanEventsData.GetQueue()
 	if #q > 0 then
-		table.sort(q, function(a, b)
-			local ea, eb = HanEventsData.Get(a), HanEventsData.Get(b)
-			if not ea or not eb then return a < b end
-			if ea.era ~= eb.era then return ea.era < eb.era end
-			return a < b
-		end)
 		pcall(function() LuaEvents.HanEvents_Show(q[1]) end)
 	end
+
+	g_InCheck = false
 end
 
 TR.CheckAll = CheckAll
 
 --==========================================================================================================================
--- 监听器：只更新 C / F，然后 CheckAll
+-- 监听器
 --==========================================================================================================================
 local function SafeAdd(tbl, name, fn)
 	pcall(function() tbl[name].Add(fn) end)
 end
 
--- ① 单位创建（首个骑乘）
-SafeAdd(Events, "SerialEventUnitCreated", function(iPlayer, iUnit, iHexX, iHexY, iNum)
+-- 单位创建：首个骑乘单位
+SafeAdd(Events, "SerialEventUnitCreated", function(iPlayer, iUnit)
 	local p = Players[iPlayer]
-	if not IsHan(p) then return end
-	if F.mounted then return end
+	if not IsHan(p) or F.mounted then
+		if IsHan(p) then CheckAll() end
+		return
+	end
 	pcall(function()
 		local u = p:GetUnitByID(iUnit)
 		if not u or u:IsDead() then return end
 		local ct = u:GetUnitCombatType()
 		local info = GameInfo.UnitCombatInfos[ct]
-		if info and (info.Type == "UNITCOMBAT_MOUNTED" or info.Type == "UNITCOMBAT_ARMOR") then
+		if info and (info.Type == "UNITCOMBAT_MOUNTED"
+		             or info.Type == "UNITCOMBAT_ARMOR") then
 			SetFlag("mounted")
 		end
 	end)
 	CheckAll()
 end)
 
--- ② 单位战死
-SafeAdd(GameEvents, "UnitKilledInCombat", function(iKilledPlayer, iUnit, iKillerPlayer)
+-- 战死：① 击杀方（第一个参数）② 被击杀方
+SafeAdd(GameEvents, "UnitKilledInCombat", function(iKillingPlayer, iKilledPlayer)
 	local p = P()
 	if not IsHan(p) then return end
 	local me = p:GetID()
-	if iKilledPlayer == me then
-		Bump("lost")
-		pcall(function()
-			local u = Players[iKilledPlayer]:GetUnitByID(iUnit)
-			-- 单位已死，只能靠类型判断是否精英
-		end)
-	end
-	if iKillerPlayer == me then
-		Bump("kills")
-	end
+	if iKilledPlayer == me then Bump("lost") end
+	if iKillingPlayer == me then Bump("kills") end
 	CheckAll()
 end)
 
--- ③ 建城
+-- 建城
 SafeAdd(GameEvents, "PlayerCityFounded", function(iPlayer)
 	local p = Players[iPlayer]
 	if not IsHan(p) then return end
@@ -334,86 +350,82 @@ SafeAdd(GameEvents, "PlayerCityFounded", function(iPlayer)
 	CheckAll()
 end)
 
--- ④ 攻陷城市
+-- 攻陷
 SafeAdd(GameEvents, "CityCaptureComplete", function(iOldOwner, bIsCapital, iX, iY, iNewOwner)
 	local p = P()
 	if not IsHan(p) then return end
-	if iNewOwner == p:GetID() then
-		Bump("captured")
+	if iNewOwner == p:GetID() then Bump("captured") end
+	CheckAll()
+end)
+
+-- 政策
+SafeAdd(GameEvents, "PlayerAdoptPolicy", function(iPlayer)
+	local p = Players[iPlayer]
+	if not IsHan(p) then return end
+	CheckAll()
+end)
+
+-- 科技（无参，只当变更信号）
+SafeAdd(Events, "TechAcquired", function()
+	if IsHan(P()) then CheckAll() end
+end)
+
+-- 战争 / 停战：只有「曾与之交战、之后转为和平」才算一次停战
+local atWarWith = {}
+SafeAdd(Events, "WarStateChanged", function(iTeam1, iTeam2, bWar)
+	local p = P()
+	if not IsHan(p) then return end
+	local me = p:GetTeam()
+	local other
+	if iTeam1 == me then other = iTeam2
+	elseif iTeam2 == me then other = iTeam1
+	else return end
+
+	if bWar then
+		atWarWith[other] = true
+	elseif atWarWith[other] then
+		atWarWith[other] = nil
+		Bump("peaces")
 	end
 	CheckAll()
 end)
 
--- ⑤ 建筑完成
-SafeAdd(GameEvents, "BuildFinished", function(iPlayer, iCityID, iBuilding, bCancelled)
-	if bCancelled then return end
-	local p = Players[iPlayer]
-	if not IsHan(p) then return end
-	pcall(function()
-		local b = GameInfo.Buildings[iBuilding]
-		if not b then return end
-		local cls = b.BuildingClass or ""
-		if cls == "BUILDINGCLASS_SHRINE" or cls == "BUILDINGCLASS_TEMPLE" then
-			SetFlag("temple")
-		elseif cls == "BUILDINGCLASS_MONUMENT" then
-			SetFlag("monument")
-		elseif cls == "BUILDINGCLASS_GARDEN" then
-			SetFlag("garden")
-		elseif cls == "BUILDINGCLASS_PALACE" then
-			SetFlag("palace")
-		elseif cls == "BUILDINGCLASS_GRANARY" then
-			SetFlag("granary")
-		end
-		if b.MaxGlobalInstances and b.MaxGlobalInstances > 0 then
-			SetFlag("wonder")
-			F.wonderCount = (F.wonderCount or 0) + 1
-			SaveVars()
-		end
-	end)
-	CheckAll()
-end)
-
--- ⑥ 政策
-SafeAdd(GameEvents, "PlayerAdoptPolicy", function(iPlayer)
-	local p = Players[iPlayer]
-	if not IsHan(p) then return end
-	SetFlag("policy")
-	CheckAll()
-end)
-
--- ⑦ 科技
-SafeAdd(Events, "TechAcquired", function(iTech, iTeam, iPlayer, bFirst)
+-- 城邦同盟变化
+SafeAdd(GameEvents, "SetAlly", function(iMinor, iOldAlly, iNewAlly)
 	if not IsHan(P()) then return end
 	CheckAll()
 end)
 
--- ⑧ 战争状态变化
-SafeAdd(Events, "WarStateChanged", function(iTeam1, iTeam2, bWar)
-	if not IsHan(P()) then return end
-	CheckAll()
-end)
-
--- ⑨ 城邦同盟变化
-SafeAdd(GameEvents, "SetAlly", function(iMinorPlayer, iAllyPlayer, bAllied)
-	if not IsHan(P()) then return end
-	CheckAll()
-end)
-
--- ⑩ 回合开始（主轮询）
+-- 回合开始（主轮询）
 SafeAdd(Events, "ActivePlayerTurnStart", function()
 	CheckAll()
 end)
 
--- ⑪ 读档完成
+-- 读档：只恢复计数与标志，不在这里判定。
+-- 读档瞬间就 CheckAll 会立刻弹窗打断加载，而且玩家还没看到地图。
+-- 交给下一个 ActivePlayerTurnStart 统一处理，条件满足时自然会弹。
 SafeAdd(Events, "LoadScreenClose", function()
-	pcall(CheckAll)
+	LoadVars()
+	print("[Han] EventsTrigger ready, era=" .. tostring(HanEventsData.CurrentEra()))
 end)
 
 --==========================================================================================================================
--- 对外：手动触发一次判定（供调试）
+-- 启动
 --==========================================================================================================================
-function TR.ForceCheck()
-	CheckAll()
+BuildProbe()
+LoadVars()
+
+-- 供调试/外部调用
+function TR.ForceCheck() CheckAll() end
+function TR.ReloadVars() LoadVars() end
+function TR.ShowFirstUnfinished()
+	for _, ev in ipairs(HanEventsData.LIST) do
+		if not HanEventsData.IsDone(ev.id) then
+			pcall(function() LuaEvents.HanEvents_Show(ev.id) end)
+			return ev.id
+		end
+	end
+	return nil
 end
 
 print("[Han] EventsTrigger loaded")
