@@ -359,7 +359,8 @@ VALUES		('POLICY_SP_HAN_HIST_EVENT2', 	'TXT_KEY_EVENTS_HAN_HISTORY2_TITLE'),
 
 INSERT INTO Policy_FreePromotions 
 			(PolicyType, 					PromotionType)
-VALUES		('POLICY_SP_HAN_HIST_EVENT2', 	'PROMOTION_HAN_HISTORY2');		
+VALUES		('POLICY_SP_HAN_HIST_EVENT2', 	'PROMOTION_HAN_HISTORY2'),
+			('POLICY_SP_HAN_HIST_EVENT3', 	'PROMOTION_HAN_HISTORY1');		
 --==========================================================================================================================
 -- AUDIO
 --==========================================================================================================================	

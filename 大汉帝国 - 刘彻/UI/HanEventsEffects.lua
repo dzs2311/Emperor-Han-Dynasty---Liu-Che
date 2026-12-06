@@ -10,11 +10,20 @@
 --     { k = "experience", n = 40 }            全国经验
 --     { k = "warPoints", n = 5 }              编年战功
 --     { k = "treasure", id = "T01" }          宝物入库
---     { k = "promotion", name = "...", scope = "..." }
---     { k = "moves", n = 1, scope = "..." }
+--     { k = "grantPolicy", id = "POLICY_X" }  授予假政策（承载全单位晋升）
+--     { k = "moves", n = 1, scope = "..." }   移动力
+--
+--   晋升为什么用「假政策」而不是逐个 SetHasPromotion：
+--     游戏里 SetHasPromotion 只影响当时已存在的单位。
+--     要让「现在和以后所有该类型单位」都带晋升，正确链路是
+--       Policy_FreePromotions（政策授予晋升 → 引擎对新单位自动下发）。
+--     工程里 POLICY_SP_HAN_HIST_EVENT2 已经配好这层关系
+--     （Policy_FreePromotions → PROMOTION_HAN_HISTORY2），
+--     而 PROMOTION_HAN_HISTORY2 在 UnitPromotions_UnitCombats 里
+--     已限定为 UNITCOMBAT_MOUNTED / UNITCOMBAT_ARMOR，
+--     所以授予该政策 = 只给骑乘与装甲单位，且含未来单位。
 --
 --   数据由 gen_events_lua.py 从 EVENTS_55_PLAN.md 生成。
---   这样：英文环境下不会失效；改效果不涉及改文本；执行路径里没有中文匹配。
 --==========================================================================================================================
 
 HanEventsEffects = HanEventsEffects or {}
@@ -58,12 +67,12 @@ F.YIELD_NAME = {
 	production = "产能", food = "食物", greatPeople = "伟人点",
 }
 
--- 晋升已由数据层直接给出 Type，这里不再做中文名对照
+function F.TreasureImplemented()
+	return true
+end
 
--- 该效果当前是否可执行（宝物始终可执行；未知结构不可执行）
 function F.IsSelectable(eff)
 	if type(eff) ~= "table" then return false end
-	if eff.k == "treasure" then return true end
 	return true
 end
 
@@ -98,37 +107,25 @@ local function ApplyInfluence(p, amount)
 	return true
 end
 
-local function ApplyPromotion(p, eff)
-	-- eff.id 是晋升 Type（如 PROMOTION_HAN_CHRON_RIDE1），不是中文名
+-- 授予假政策：政策携带 Policy_FreePromotions，引擎自动给现在与未来的合规单位
+local function ApplyGrantPolicy(p, eff)
 	local pid = eff.id
 	if not pid then
-		print("[Han] Events: 晋升效果缺 id")
+		print("[Han] Events: grantPolicy 缺 id")
 		return true
 	end
 	local pidID = GameInfoTypes[pid]
 	if not pidID then
-		print("[Han] Events: DB 里没有晋升 " .. tostring(pid))
+		print("[Han] Events: DB 里没有政策 " .. tostring(pid))
 		return true
 	end
-
-	local mountedOnly = (eff.scope == "mounted")
-
-	pcall(function()
-		for u in p:Units() do
-			if not u:IsDead() then
-				local allow = true
-				if mountedOnly then
-					local ok2, isMounted = pcall(function()
-						local info = GameInfo.UnitCombatInfos[u:GetUnitCombatType()]
-						return info and (info.Type == "UNITCOMBAT_MOUNTED"
-							or info.Type == "UNITCOMBAT_ARMOR")
-					end)
-					allow = ok2 and isMounted
-				end
-				if allow then u:SetHasPromotion(pidID, true) end
-			end
-		end
-	end)
+	if p:HasPolicy(pidID) then
+		print("[Han] Events: 已有政策 " .. tostring(pid) .. "，跳过")
+		return true
+	end
+	-- 第三个参数 true = bFree，不涨政策阈值
+	pcall(function() p:SetHasPolicy(pidID, true, true) end)
+	print("[Han] Events: 授予政策 " .. tostring(pid))
 	return true
 end
 
@@ -141,7 +138,6 @@ function F.Apply(eff)
 	local p = P()
 	if not p then return false end
 
-	-- 产出类
 	if eff.y then return ApplyYield(p, eff) end
 
 	local k = eff.k
@@ -152,6 +148,8 @@ function F.Apply(eff)
 			print("[Han] Events: 宝物入库失败 " .. tostring(eff.id))
 		end
 		return ok and res == true
+	elseif k == "grantPolicy" then
+		return ApplyGrantPolicy(p, eff)
 	elseif k == "policy" then
 		return pcall(function() p:ChangeNumFreePolicies(eff.n or 1) end)
 	elseif k == "goldenAge" then
@@ -167,8 +165,6 @@ function F.Apply(eff)
 		return pcall(function()
 			HanChronicleData.AddCounter("WAR_LEVEL", eff.n or 0)
 		end)
-	elseif k == "promotion" then
-		return ApplyPromotion(p, eff)
 	elseif k == "moves" then
 		pcall(function()
 			for u in p:Units() do
@@ -180,11 +176,6 @@ function F.Apply(eff)
 
 	print("[Han] Events: 未知效果类型 " .. tostring(k))
 	return false
-end
-
--- 姓名（供 HanRelics 等处复用；不再自建表）
-function F.TreasureImplemented()
-	return true
 end
 
 print("[Han] EventsEffects loaded")

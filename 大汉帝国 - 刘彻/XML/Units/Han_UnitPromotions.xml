@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Created by ModBuddy on 2023/5/17 21:15:33 -->
 <GameData>
 	<UnitPromotions>
@@ -25,8 +25,8 @@
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>promoHan_atlas</IconAtlas>
 			<!-- <StopAttacker>1</StopAttacker> -->
-			<ExtraHappinessCombatModifier>1</ExtraHappinessCombatModifier>
-			<ExtraHappinessCombatModifierMax>25</ExtraHappinessCombatModifierMax>
+			<ExtraHappinessCombatModifier>2</ExtraHappinessCombatModifier>
+			<ExtraHappinessCombatModifierMax>50</ExtraHappinessCombatModifierMax>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_HAN_HISTORY1</PediaEntry>
 			<CannotBeChosen>true</CannotBeChosen>
@@ -37,10 +37,10 @@
 			<Description>TXT_KEY_PROMOTION_HAN_HISTORY2</Description>
 			<Help>TXT_KEY_PROMOTION_HAN_HISTORY2_HELP</Help>
 			<Sound>AS2D_IF_LEVELUP</Sound>
-			<MovesChange>1</MovesChange>
+			<MovesChange>2</MovesChange>
 			<ExtraResourceType>RESOURCE_HORSE</ExtraResourceType>
-			<ExtraResourceCombatModifier>1</ExtraResourceCombatModifier>
-			<ExtraResourceCombatModifierMax>25</ExtraResourceCombatModifierMax>
+			<ExtraResourceCombatModifier>2</ExtraResourceCombatModifier>
+			<ExtraResourceCombatModifierMax>50</ExtraResourceCombatModifierMax>
 			<PortraitIndex>3</PortraitIndex>
 			<IconAtlas>promoHan_atlas</IconAtlas>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
@@ -292,6 +292,23 @@
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_HAN_ELITE_RIDER2</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<!--六郡良家子：陇西等六郡良家子弟，补边骑与材官-->
+		<Row>
+			<PromotionType>PROMOTION_HAN_HISTORY1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_HAN_HISTORY1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_HAN_HISTORY1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_HAN_HISTORY1</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 		</Row>
 		<!--西极天马-->

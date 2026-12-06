@@ -218,7 +218,7 @@
 		<Text>林暗引弓</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG1_A">
-		<Text>全国新单位经验 +40</Text>
+		<Text>战功 +3</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG1_B_PHRASE">
 		<Text>胡马不度</Text>
@@ -227,13 +227,13 @@
 		<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG1_A_TIP">
-		<Text>林暗引弓[NEWLINE]全国新单位经验 +40</Text>
+		<Text>林暗引弓[NEWLINE]战功 +3</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG1_B_TIP">
 		<Text>胡马不度[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG2_POEMNAME">
-		<Text>卫青不败时</Text>
+		<Text>牙璋辞凤阙</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG2_TITLE">
 		<Text>卫青出上谷</Text>
@@ -242,28 +242,28 @@
 		<Text>元光</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG2_SRC">
-		<Text>唐·王维·老将行</Text>
+		<Text>唐·杨炯·从军行</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG2_POEM">
-		<Text>卫青不败由天幸，[NEWLINE]李广无功缘数奇。</Text>
+		<Text>牙璋辞凤阙，[NEWLINE]铁骑绕龙城。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG2_A_PHRASE">
-		<Text>教习骑术</Text>
+		<Text>简选良家</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG2_A">
-		<Text>所有骑乘单位获得晋升：骑术一级</Text>
+		<Text>近战、弓弩、骑乘与装甲单位（现有与未来）获得晋升：六郡良家子</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG2_B_PHRASE">
-		<Text>藏戟纪功</Text>
+		<Text>赏功酬劳</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG2_B">
-		<Text>全国新单位经验 +40</Text>
+		<Text>战功 +5</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG2_A_TIP">
-		<Text>教习骑术[NEWLINE]所有骑乘单位获得晋升：骑术一级</Text>
+		<Text>简选良家[NEWLINE]近战、弓弩、骑乘与装甲单位（现有与未来）获得晋升：六郡良家子</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG2_B_TIP">
-		<Text>藏戟纪功[NEWLINE]全国新单位经验 +40</Text>
+		<Text>赏功酬劳[NEWLINE]战功 +5</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG3_POEMNAME">
 		<Text>子虚赋初奏</Text>
@@ -314,22 +314,22 @@
 		<Text>战城南，死郭北，[NEWLINE]野死不葬乌可食。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_A_PHRASE">
-		<Text>简阅士卒</Text>
+		<Text>抚恤遗属</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_A">
-		<Text>全国新单位经验 +40</Text>
+		<Text>[ICON_FOOD] +30/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_B_PHRASE">
-		<Text>抚恤死事</Text>
+		<Text>赙赠钱帛</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_B">
 		<Text>[ICON_GOLD] +50/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_A_TIP">
-		<Text>简阅士卒[NEWLINE]全国新单位经验 +40</Text>
+		<Text>抚恤遗属[NEWLINE][ICON_FOOD] +30/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_B_TIP">
-		<Text>抚恤死事[NEWLINE][ICON_GOLD] +50/城</Text>
+		<Text>赙赠钱帛[NEWLINE][ICON_GOLD] +50/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS1_POEMNAME">
 		<Text>直到夜郎西</Text>
@@ -977,7 +977,7 @@
 		<Text>天马西来</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC1_A">
-		<Text>mounted移动 +1</Text>
+		<Text>骑乘与装甲单位（现有与未来）获得晋升：西极天马</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC1_B_PHRASE">
 		<Text>悬弓纪功</Text>
@@ -986,7 +986,7 @@
 		<Text>[ICON_GOLD] +50/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC1_A_TIP">
-		<Text>天马西来[NEWLINE]mounted移动 +1</Text>
+		<Text>天马西来[NEWLINE]骑乘与装甲单位（现有与未来）获得晋升：西极天马</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC1_B_TIP">
 		<Text>悬弓纪功[NEWLINE][ICON_GOLD] +50/城</Text>
@@ -1175,7 +1175,7 @@
 		<Text>力战穷沙</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH2_A">
-		<Text>全国新单位经验 +40</Text>
+		<Text>战功 +3</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH2_B_PHRASE">
 		<Text>赎还离散</Text>
@@ -1184,7 +1184,7 @@
 		<Text>[ICON_GOLD] +50/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH2_A_TIP">
-		<Text>力战穷沙[NEWLINE]全国新单位经验 +40</Text>
+		<Text>力战穷沙[NEWLINE]战功 +3</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH2_B_TIP">
 		<Text>赎还离散[NEWLINE][ICON_GOLD] +50/城</Text>
@@ -1244,7 +1244,7 @@
 		<Text>[ICON_CULTURE] +50/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH4_B_PHRASE">
-		<Text>立祠致祭</Text>
+		<Text>岁时奉祀</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH4_B">
 		<Text>宝物「玉匣金缕」</Text>
@@ -1253,7 +1253,7 @@
 		<Text>挽歌送葬[NEWLINE][ICON_CULTURE] +50/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH4_B_TIP">
-		<Text>立祠致祭[NEWLINE]宝物「玉匣金缕」</Text>
+		<Text>岁时奉祀[NEWLINE]宝物「玉匣金缕」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS1_POEMNAME">
 		<Text>吾家嫁我兮</Text>
@@ -1640,16 +1640,16 @@
 		<Text>[ICON_CULTURE] +20/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY2_B_PHRASE">
-		<Text>征夫还乡</Text>
+		<Text>资遣归乡</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY2_B">
-		<Text>全国新单位经验 +40</Text>
+		<Text>[ICON_FAITH] +50/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY2_A_TIP">
 		<Text>远道相思[NEWLINE][ICON_CULTURE] +20/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY2_B_TIP">
-		<Text>征夫还乡[NEWLINE]全国新单位经验 +40</Text>
+		<Text>资遣归乡[NEWLINE][ICON_FAITH] +50/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY3_POEMNAME">
 		<Text>青青河畔草</Text>

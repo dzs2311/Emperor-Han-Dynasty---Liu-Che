@@ -63,19 +63,19 @@ local T = {
 	-- ============ 元光（1）============
 	-- YG1 龙城飞将在 · 李广出雁门
 	{ id = "YG1", era = 1, trig = "KILL_10",
-	  a = { k = "experience", n = 40 },
+	  a = { k = "warPoints", n = 3 },
 	  b = { k = "goldenAge", n = 3 } },
-	-- YG2 卫青不败时 · 卫青出上谷
+	-- YG2 牙璋辞凤阙 · 卫青出上谷
 	{ id = "YG2", era = 1, trig = "UNIT_MOUNTED_FIRST",
-	  a = { k = "promotion", id = "PROMOTION_HAN_CHRON_RIDE1", scope = "mounted" },
-	  b = { k = "experience", n = 40 } },
+	  a = { k = "grantPolicy", id = "POLICY_SP_HAN_HIST_EVENT3", label = "六郡良家子" },
+	  b = { k = "warPoints", n = 5 } },
 	-- YG3 子虚赋初奏 · 相如奏子虚
 	{ id = "YG3", era = 1, trig = "BUILDING_FIRST_GARDEN",
 	  a = { y = "culture", n = 50, per = true },
 	  b = { k = "policy", n = 1 } },
 	-- YG4 战城南郭北 · 士卒死塞外
 	{ id = "YG4", era = 1, trig = "LOSE_3",
-	  a = { k = "experience", n = 40 },
+	  a = { y = "food", n = 30, per = true },
 	  b = { y = "gold", n = 50, per = true } },
 	-- ============ 元朔（2）============
 	-- YS1 直到夜郎西 · 唐蒙通夜郎
@@ -160,7 +160,7 @@ local T = {
 	-- ============ 太初（6）============
 	-- TC1 天马徕西极 · 汗血马入汉
 	{ id = "TC1", era = 6, trig = "RESOURCE_HORSE_3",
-	  a = { k = "moves", n = 1, scope = "mounted" },
+	  a = { k = "grantPolicy", id = "POLICY_SP_HAN_HIST_EVENT2", label = "西极天马" },
 	  b = { y = "gold", n = 50, per = true } },
 	-- TC2 宝鼎出兮时 · 汾阴得宝鼎
 	{ id = "TC2", era = 6, trig = "BUILDING_FIRST_TEMPLE",
@@ -185,7 +185,7 @@ local T = {
 	  b = { k = "treasure", id = "T05" } },
 	-- TH2 径万里度沙 · 李陵降匈奴
 	{ id = "TH2", era = 7, trig = "LOSE_3_2",
-	  a = { k = "experience", n = 40 },
+	  a = { k = "warPoints", n = 3 },
 	  b = { y = "gold", n = 50, per = true } },
 	-- TH3 独留青冢在 · 昭君出塞外
 	{ id = "TH3", era = 7, trig = "PEACE_2",
@@ -245,7 +245,7 @@ local T = {
 	-- HY2 行行重行行 · 游子远别离
 	{ id = "HY2", era = 10, trig = "LOSE_5_2",
 	  a = { y = "culture", n = 20, per = true },
-	  b = { k = "experience", n = 40 } },
+	  b = { y = "faith", n = 50, per = true } },
 	-- HY3 青青河畔草 · 思妇望远人
 	{ id = "HY3", era = 10, trig = "CAPITAL_POP_20",
 	  a = { y = "food", n = 30, per = true },

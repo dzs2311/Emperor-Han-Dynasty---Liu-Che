@@ -212,7 +212,7 @@
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY1_HELP">
 			<Text>
-				[ICON_BULLET]文明每点额外的快乐度提供+1%[ICON_STRENGHTH]战斗力，最高25%。
+				[ICON_BULLET]文明每点额外的快乐度提供+2%[ICON_STRENGHTH]战斗力，最高50%。
 				[NEWLINE][ICON_BULLET]防御时能够使进攻的单位失去全部[ICON_MOVES]移动力。
 			</Text>
 		</Row>
@@ -221,8 +221,8 @@
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY2_HELP">
 			<Text>
-				[ICON_BULLET]文明每点额外的马匹资源提供+1%[ICON_STRENGHTH]战斗力，最高25%。
-				[NEWLINE][ICON_BULLET]+1[ICON_MOVES]移动力。
+				[ICON_BULLET]文明每点额外的马匹资源提供+2%[ICON_STRENGHTH]战斗力，最高50%。
+				[NEWLINE][ICON_BULLET]+2[ICON_MOVES]移动力。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY4">

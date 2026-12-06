@@ -102,10 +102,12 @@ local function AddPoints(u, pts)
 	if g_Unit and g_Unit:GetID() == u:GetID() then RefreshAll() end
 end
 
-local ROLE_ATTACKER = GameInfoTypes["BATTLEROLE_ATTACKER"]
-local ROLE_DEFENDER = GameInfoTypes["BATTLEROLE_DEFENDER"]
-local ROLE_INTERCEPTOR = GameInfoTypes["BATTLEROLE_INTERCEPTOR"]
-print("[Han] Merit battle roles", tostring(ROLE_ATTACKER), tostring(ROLE_DEFENDER), tostring(ROLE_INTERCEPTOR))
+-- BattleJoined 的 iRole 是 C++ 枚举 BattleUnitTypes 的序号（见 CustomMods.h），
+-- 不是 DB 里的 Type。原来写 GameInfoTypes["BATTLEROLE_*"] 取到 nil，
+-- 三个分支永不成立 → 战功永远记不上。
+local ROLE_ATTACKER    = 0   -- BATTLE_UNIT_ATTACKER
+local ROLE_DEFENDER    = 1   -- BATTLE_UNIT_DEFENDER
+local ROLE_INTERCEPTOR = 2   -- BATTLE_UNIT_INTERCEPTOR
 local g_Battle = nil
 
 local function OnBattleStarted(iType, x, y)
