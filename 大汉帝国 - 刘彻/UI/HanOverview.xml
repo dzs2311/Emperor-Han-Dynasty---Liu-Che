@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Context ColorSet="Beige_Black" Font="TwCenMT14" FontStyle="Shadow">
 
 	<!-- 大汉总览：HUD 下方五段（爵位/功勋/宝物/都护/侯国）的统一入口
@@ -121,6 +121,18 @@
 			<!-- 5 列 × 2 行：5×170 + 4×12 = 898 ≤ 920 -->
 			<Stack ID="RelicStackA" Anchor="L,T" Offset="40,136" StackGrowth="Right" Padding="12"/>
 			<Stack ID="RelicStackB" Anchor="L,T" Offset="40,286" StackGrowth="Right" Padding="12"/>
+
+			<!-- 主题组合提示 -->
+			<Label ID="RelicTheme" Anchor="L,T" Offset="40,438" Size="920,18" Font="TwCenMT16"
+			       ColorSet="Beige_Black_Alpha"/>
+
+			<!-- 整理秘府：收回被挪到别处的宝物并按序重排 -->
+			<GridButton ID="RelicTidy" Anchor="L,T" Offset="40,462" Size="150,30"
+			            Style="BaseButton" ConsumeMouse="1">
+				<Label ID="RelicTidyLabel" Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black"/>
+			</GridButton>
+			<Label ID="RelicTidyMsg" Anchor="L,T" Offset="200,468" Size="760,18" Font="TwCenMT16"
+			       ColorSet="Beige_Black_Alpha"/>
 
 			<Label Anchor="L,T" Offset="40,452" Size="600,18" Font="TwCenMT16"
 			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_SET"/>

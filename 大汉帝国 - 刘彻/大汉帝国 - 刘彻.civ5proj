@@ -142,6 +142,11 @@
         <Type>UpdateDatabase</Type>
         <FileName>SQL/Han_Merit.sql</FileName>
       </Action>
+    <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>SQL/Han_Relics.sql</FileName>
+      </Action>
       <Action>
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
@@ -171,6 +176,11 @@
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
         <FileName>XML/Text/Han_Overview_Text_zh_CN.xml</FileName>
+      </Action>
+    <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>XML/Text/Han_Relics_Text_zh_CN.xml</FileName>
       </Action>
       <Action>
         <Set>OnModActivated</Set>
@@ -244,6 +254,12 @@
         <Name>HanEvents</Name>
         <Description>HanEvents</Description>
         <FileName>UI/HanEvents.xml</FileName>
+      </Content>
+    <Content>
+        <Type>InGameUIAddin</Type>
+        <Name>HanRelicPopup</Name>
+        <Description>HanRelicPopup</Description>
+        <FileName>UI/HanRelicPopup.xml</FileName>
       </Content>
       <Content>
         <Type>InGameUIAddin</Type>
@@ -1176,6 +1192,10 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
+    <Content Include="SQL\Han_Relics.sql">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
     <Content Include="SQL\Han_Merit.sql">
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
@@ -1442,6 +1462,14 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
+    <Content Include="UI\HanRelicPopup.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="UI\HanRelicPopup.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
     <Content Include="UI\HanRelics.lua">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
@@ -1475,6 +1503,10 @@
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
     <Content Include="UI\HanOverview.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="XML\Text\Han_Relics_Text_zh_CN.xml">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>

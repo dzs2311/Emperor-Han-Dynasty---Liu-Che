@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_zh_CN>
+		<!-- 秘府建筑 -->
+		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU">
+			<Text>秘府</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_HELP">
+			<Text>收藏汉家十件国宝。[NEWLINE][ICON_BULLET]每件宝物提供基础文化与旅游[NEWLINE][ICON_BULLET]宝物产出可被政策与建筑加成[NEWLINE][ICON_BULLET]秘府内杰作旅游 +50%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_PEDIA">
+			<Text>秘府者，汉家藏书藏宝之所。《汉书·艺文志》云：「于是建藏书之策，置写书之官，下及诸子传说，皆充秘府。」刘向校书于天禄阁，扬雄校书于石渠阁，皆秘府之属也。后世以「秘府」泛指皇家藏珍之地。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_STRATEGY">
+			<Text>秘府由编年事件中获取宝物时自动设立，不可建造。十件宝物皆为可吃加成之杰作，宜早集齐以享主题加成与政策乘算。</Text>
+		</Row>
+
+		<!-- 十件杰作名（与原版杰作列表对应） -->
+		<Row Tag="TXT_KEY_HAN_GW_T01">
+			<Text>赤帝子斩蛇剑</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T02">
+			<Text>素纱襌衣</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T03">
+			<Text>王莽头</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T04">
+			<Text>受命于天</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T05">
+			<Text>苏武持节</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T06">
+			<Text>铜虎符</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T07">
+			<Text>长信宫灯</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T08">
+			<Text>祭天金人</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T09">
+			<Text>泗水捞鼎</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T10">
+			<Text>玉匣金缕</Text>
+		</Row>
+
+		<!-- 主题加成 -->
+		<Row Tag="TXT_KEY_HAN_MIFU_THEME_1">
+			<Text>汉家同代：秘府内同一时代文物三件以上</Text>
+		</Row>
+
+		<!-- 宝库界面：整理按钮 -->
+		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY">
+			<Text>整理秘府</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_TIP">
+			<Text>将散落各城的汉家宝物收回秘府，并按收藏顺序排列。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_OK">
+			<Text>整理完毕：收回 {1_Num} 件</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_NONE">
+			<Text>秘府井然，无需整理</Text>
+		</Row>
+
+		<!-- 主题组合（Lua 判定） -->
+		<Row Tag="TXT_KEY_HAN_THEME_SANBAO">
+			<Text>汉室三宝：赤帝子斩蛇剑 · 王莽头 · 受命于天　[ICON_CULTURE] +4/回合</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_THEME_KAIBIAN">
+			<Text>武帝开边：苏武持节 · 铜虎符 · 祭天金人 · 泗水捞鼎　[ICON_CULTURE] +3/回合</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_THEME_QYONG">
+			<Text>器用之美：素纱襌衣 · 长信宫灯 · 玉匣金缕　[ICON_CULTURE] +2/回合</Text>
+		</Row>
+	</Language_zh_CN>
+</GameData>

@@ -255,6 +255,9 @@ local SET_ITEMS = {
 	{ need = 10, key = "TXT_KEY_HAN_OVW_SET_10", desc = "TXT_KEY_HAN_OVW_SET_10_D" },
 }
 
+local RefreshRelicTheme   -- 前向声明：函数体在本函数之后
+local RelicClicked         -- 同上：宝物格点击
+
 local function RenderTreasurePage()
 	local got = 0
 	pcall(function() got = HanChroniclePolicies.GetTreasureCount() end)
@@ -302,6 +305,17 @@ local function RenderTreasurePage()
 			row.RelicIcon:SetHide(true)
 		end
 		row.RelicGlyph:SetText(has and RELIC_GLYPH[i] or "？")
+
+		-- 已获得的格子可点击，弹原版杰作窗看大图
+		if row.RelicRoot and has then
+			local rid = def.id
+			pcall(function()
+				row.RelicRoot:SetConsumeMouse(1)
+				row.RelicRoot:RegisterCallback(Mouse.eLClick, function()
+					RelicClicked(rid)
+				end)
+			end)
+		end
 		row.RelicName:SetText(has and T(RELIC_KEYS[i]) or T("TXT_KEY_HAN_OVW_RELIC_NONE"))
 
 		-- 来源：显示该宝物出自哪条事件的诗名，未得则留占位
@@ -346,6 +360,59 @@ local function RenderTreasurePage()
 	end
 	Controls.SetStack:CalculateSize()
 	Controls.SetStack:ReprocessAnchoring()
+	pcall(RefreshRelicTheme)
+end
+
+--==========================================================================================================================
+-- 宝物页：主题进度 + 整理秘府
+--==========================================================================================================================
+function RefreshRelicTheme()
+	if not Controls.RelicTheme then return end
+	local ok = pcall(function()
+		local act = HanRelics.ActiveThemes()
+		if #act == 0 then
+			Controls.RelicTheme:SetText("")
+			return
+		end
+		local t = {}
+		for _, th in ipairs(act) do
+			t[#t + 1] = Locale.ConvertTextKey(th.key)
+		end
+		Controls.RelicTheme:SetText(table.concat(t, "　　"))
+	end)
+	if not ok then Controls.RelicTheme:SetText("") end
+end
+
+-- 点击某件宝物 → 弹原版杰作窗（HanRelicPopup）
+function RelicClicked(relicId)
+	if not relicId or not HanRelics then return end
+	local idx = HanRelics.GreatWorkIndexOf(relicId)
+	if idx and idx >= 0 then
+		pcall(function() LuaEvents.HanRelics_ShowGreatWork(idx) end)
+	end
+end
+
+local function OnRelicTidy()
+	local moved, ok = 0, false
+	pcall(function() moved, ok = HanRelics.Tidy() end)
+	if not Controls.RelicTidyMsg then return end
+	if not ok then
+		Controls.RelicTidyMsg:SetText("")
+		return
+	end
+	if moved > 0 then
+		Controls.RelicTidyMsg:SetText(
+			Locale.ConvertTextKey("TXT_KEY_HAN_OVW_RELIC_TIDY_OK", moved))
+	else
+		Controls.RelicTidyMsg:SetText(
+			Locale.ConvertTextKey("TXT_KEY_HAN_OVW_RELIC_TIDY_NONE"))
+	end
+	pcall(RenderTreasurePage)
+end
+
+if Controls.RelicTidy then
+	Controls.RelicTidy:RegisterCallback(Mouse.eLClick, OnRelicTidy)
+	Controls.RelicTidyLabel:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_OVW_RELIC_TIDY"))
 end
 
 --==========================================================================================================================
