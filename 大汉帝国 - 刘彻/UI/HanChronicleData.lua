@@ -328,6 +328,9 @@ function HanChronicleData.GetCounters()
 	return counters
 end
 
+-- 这些键已有专属记录（爵位晋升 M、编年事件 E），不再重复记功勋
+local MERIT_LOG_SKIP = { WAR_LEVEL = true, SVC_EVENT = true }
+
 function HanChronicleData.AddCounter(key, n)
 	if COUNTER_DEFS[key] == nil then
 		return nil
@@ -349,6 +352,11 @@ function HanChronicleData.AddCounter(key, n)
 	counters[key] = CleanNumber(counters[key] + delta)
 	if not SaveCounterState(counters, data) then
 		return nil
+	end
+
+	-- 功勋增加时记入年表（爵位/事件已有专属记录，跳过）
+	if delta > 0 and not MERIT_LOG_SKIP[key] then
+		pcall(function() HanChronicleData.NoteMerit(key) end)
 	end
 
 	HanChronicleData.NotifyChanged()
@@ -532,18 +540,19 @@ function HanChronicleData.SyncWonders()
 
 	local counters, data, rok = ReadCounterState()
 	if not rok then return false end
-	local changed = false
-	if nWonder > counters.SVC_WONDER then
-		counters.SVC_WONDER = nWonder
-		changed = true
-	end
-	if nNWonder > counters.SVC_NWONDER then
-		counters.SVC_NWONDER = nNWonder
-		changed = true
-	end
-	if not changed then return true end
 
+	local dW = nWonder - (counters.SVC_WONDER or 0)
+	local dN = nNWonder - (counters.SVC_NWONDER or 0)
+	if dW <= 0 and dN <= 0 then return true end
+
+	counters.SVC_WONDER = nWonder
+	counters.SVC_NWONDER = nNWonder
 	if not SaveCounterState(counters, data) then return false end
+
+	-- 落盘成功后再记年表，避免存档与记录不一致
+	for _ = 1, dW do pcall(function() HanChronicleData.NoteMerit("SVC_WONDER") end) end
+	for _ = 1, dN do pcall(function() HanChronicleData.NoteMerit("SVC_NWONDER") end) end
+
 	HanChronicleData.NotifyChanged()
 	return true
 end
@@ -565,8 +574,10 @@ function HanChronicleData.SyncCities()
 	local counters, data, rok = ReadCounterState()
 	if not rok then return false end
 	if n <= counters.SVC_CITY then return true end
+	local dC = n - (counters.SVC_CITY or 0)
 	counters.SVC_CITY = n
 	if not SaveCounterState(counters, data) then return false end
+	for _ = 1, dC do pcall(function() HanChronicleData.NoteMerit("SVC_CITY") end) end
 	HanChronicleData.NotifyChanged()
 	return true
 end
@@ -617,6 +628,7 @@ function HanChronicleData.RecordEnfeoffment(slot)
 	data = ReplaceChronicleSegment(data, SerializeCounters(counters))
 	data = ReplaceSegment(data, HOU_MASK_PREFIX, HOU_MASK_PREFIX .. tostring(mask) .. ";")
 	if not SafeWriteScriptData(data) then return false end
+	pcall(function() HanChronicleData.NoteMerit("WAR_HOU") end)
 	HanChronicleData.NotifyChanged()
 	return true
 end
@@ -634,6 +646,7 @@ function HanChronicleData.RecordAlliance(iMinor)
 	local ids = (payload == "" and "" or payload .. ",") .. tostring(iMinor)
 	data = ReplaceSegment(data, ALLY_PREFIX, ALLY_PREFIX .. ids .. ";")
 	if not SafeWriteScriptData(data) then return false end
+	pcall(function() HanChronicleData.NoteMerit("SVC_ALLY") end)
 	HanChronicleData.NotifyChanged()
 	return true
 end
@@ -833,4 +846,167 @@ function HanChronicleData.NotifyChanged()
 		end
 	end)
 	return ok
+end
+
+--==========================================================================================================================
+-- 大汉编年 · 年表（事件与功绩按发生顺序）
+--
+--   存储：HANCHRON_LOG=  条目以 ; 分隔，每条 kind:turn:era:参数
+--     E:turn:era:id        编年事件（id 对应 TXT_KEY_HAN_EVT_<id>_POEMNAME/_TITLE）
+--     M:turn:era:kind:lv   爵位晋升（kind = MIL / WU，lv = 阶数）
+--     S:turn:era:key       其它纪事（key 为文本键后缀）
+--
+--   为什么存参数而不存显示文本：
+--     显示文本一律从 XML 取，换语言不用迁移存档。
+--
+--   排序：按 turn 升序；同回合按写入顺序（table 是数组，天然稳定）。
+--==========================================================================================================================
+
+local LOG_PREFIX = "HANCHRON_LOG="
+local LOG_MAX = 200          -- 上限，避免存档无限膨胀
+
+local function ActivePlayer()
+	return Players[Game.GetActivePlayer()]
+end
+
+local function FindValue(data, prefix)
+	local from = 1
+	while true do
+		local a, b = string.find(data, prefix, from, true)
+		if not a then return nil end
+		if a == 1 or string.sub(data, a - 1, a - 1) == ";" then
+			local vs = b + 1
+			local e = string.find(data, ";", vs, true) or (#data + 1)
+			return string.sub(data, vs, e - 1)
+		end
+		from = b + 1
+	end
+end
+
+local function ReplaceValue(data, prefix, value)
+	local from = 1
+	while true do
+		local a, b = string.find(data, prefix, from, true)
+		if not a then break end
+		if a == 1 or string.sub(data, a - 1, a - 1) == ";" then
+			local vs = b + 1
+			local e = string.find(data, ";", vs, true) or (#data + 1)
+			return string.sub(data, 1, a - 1) .. prefix .. value
+				.. ";" .. string.sub(data, e + 1)
+		end
+		from = b + 1
+	end
+	if data ~= "" and string.sub(data, -1) ~= ";" then data = data .. ";" end
+	return data .. prefix .. value .. ";"
+end
+
+-- 当前纪年索引（失败时 0）
+local function CurEra()
+	local ok, v = pcall(function() return HanChronicleData.GetEraIndex() end)
+	if ok and type(v) == "number" then return v end
+	return 0
+end
+
+------------------------------------------------------------------------------------------------------------------------
+-- 读
+------------------------------------------------------------------------------------------------------------------------
+-- 返回 { {kind=, turn=, era=, a=, b=} ... }，按回合升序
+function HanChronicleData.GetLog()
+	local out = {}
+	local p = ActivePlayer()
+	if not p then return out end
+
+	local body = FindValue(p:GetScriptData() or "", LOG_PREFIX)
+	if not body or body == "" then return out end
+
+	-- 条目用 | 分隔（存档整体用 ; 分段，值内不能再出现 ;）
+	for rec in string.gmatch(body, "[^|]+") do
+		local kind, turn, era, a, b =
+			string.match(rec, "^(%a):(%d+):(%d+):([^:]*):?(.*)$")
+		if kind then
+			out[#out + 1] = {
+				kind = kind,
+				turn = tonumber(turn) or 0,
+				era = tonumber(era) or 0,
+				a = a or "",
+				b = b or "",
+			}
+		end
+	end
+	return out
+end
+
+local function SaveLog(list)
+	local p = ActivePlayer()
+	if not p then return false end
+	local parts = {}
+	for _, e in ipairs(list) do
+		parts[#parts + 1] = string.format("%s:%d:%d:%s:%s",
+			e.kind, e.turn or 0, e.era or 0, e.a or "", e.b or "")
+	end
+	local ok = pcall(function()
+		p:SetScriptData(ReplaceValue(p:GetScriptData() or "",
+			LOG_PREFIX, table.concat(parts, "|")))
+	end)
+	return ok
+end
+
+------------------------------------------------------------------------------------------------------------------------
+-- 写
+------------------------------------------------------------------------------------------------------------------------
+-- 通用追加：kind / a / b
+function HanChronicleData.AddLog(kind, a, b)
+	local p = ActivePlayer()
+	if not p then return false end
+
+	local list = HanChronicleData.GetLog()
+
+	-- 去重：事件同 id 只记一次
+	if kind == "E" then
+		for _, e in ipairs(list) do
+			if e.kind == "E" and e.a == a then return true end
+		end
+	end
+
+	list[#list + 1] = {
+		kind = kind or "S",
+		turn = Game.GetGameTurn(),
+		era = CurEra(),
+		a = tostring(a or ""),
+		b = tostring(b or ""),
+	}
+
+	-- 超限时丢最早的
+	while #list > LOG_MAX do
+		table.remove(list, 1)
+	end
+
+	return SaveLog(list)
+end
+
+-- 事件完成
+function HanChronicleData.AddEventLog(id)
+	return HanChronicleData.AddLog("E", id, "")
+end
+
+-- 爵位晋升
+function HanChronicleData.AddMeritLog(kind, lv)
+	return HanChronicleData.AddLog("M", kind, tostring(lv))
+end
+
+-- 功勋来源（战功 / 勤务的 10 个计数器）记一笔
+--   与爵位晋升（M）、编年事件（E）区分：功勋用 W（战功）/ S（勤务）
+function HanChronicleData.NoteMerit(key)
+	if type(key) ~= "string" then return false end
+	local kind = (string.sub(key, 1, 4) == "SVC_") and "S" or "W"
+	return HanChronicleData.AddLog(kind, key, "")
+end
+
+-- 清空（调试用）
+function HanChronicleData.ResetLog()
+	local p = ActivePlayer()
+	if not p then return false end
+	return pcall(function()
+		p:SetScriptData(ReplaceValue(p:GetScriptData() or "", LOG_PREFIX, ""))
+	end)
 end

@@ -200,6 +200,9 @@ local function Chosen(opt)
 	HanEventsData.SaveDone(done)
 	HanEventsData.Dequeue(id)
 
+	-- 年表：记下这次事件（含回合与纪年），供纪事长卷按序展示
+	pcall(function() HanChronicleData.AddEventLog(id) end)
+
 	-- 提前达成：该纪年额外 +1 进度（SVC_EVENT 每点计 1 分）
 	if HanEventsData.CurrentEra() < ev.era then
 		pcall(function() HanChronicleData.AddCounter("SVC_EVENT", 1) end)

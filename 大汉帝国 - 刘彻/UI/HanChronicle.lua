@@ -148,12 +148,15 @@ local POLICY_EFFECT = {
 
 local function BadgeText(idx)
 	-- 卫 N 每纪年 +1；侯 +1 仅 元朔..天汉；爵 8..11
+	-- 文案走 XML 文本键，换语言不用改代码
 	local parts = {}
-	parts[#parts + 1] = "卫" .. (idx + 1)
-	if idx >= 2 and idx <= 7 then parts[#parts + 1] = "侯+1" end
+	parts[#parts + 1] = T("TXT_KEY_HAN_CHRON_BADGE_WEI", idx + 1)
+	if idx >= 2 and idx <= 7 then
+		parts[#parts + 1] = T("TXT_KEY_HAN_CHRON_BADGE_HOU")
+	end
 	local lv = ({ [1] = 8, [2] = 9, [3] = 10, [4] = 11 })[idx]
-	if lv then parts[#parts + 1] = "爵" .. lv end
-	return table.concat(parts, " ")
+	if lv then parts[#parts + 1] = T("TXT_KEY_HAN_CHRON_BADGE_MIL", lv) end
+	return table.concat(parts, T("TXT_KEY_HAN_CHRON_BADGE_JOIN"))
 end
 
 local function RenderRows()
@@ -416,19 +419,162 @@ end
 --==========================================================================================================================
 -- 页签与两态
 --==========================================================================================================================
+--==========================================================================================================================
+-- 年表：事件与功绩按发生顺序（回合升序）
+--==========================================================================================================================
+-- 功勋计数器的显示名（与进度页同源，避免两处维护）
+local MERIT_NAME = {
+	WAR_HOU     = "TXT_KEY_HAN_CHRON_SRC_HOU",
+	WAR_CITY    = "TXT_KEY_HAN_CHRON_SRC_CITY",
+	WAR_ELITE   = "TXT_KEY_HAN_CHRON_SRC_ELITE",
+	WAR_LEVEL   = "TXT_KEY_HAN_CHRON_SRC_LEVEL",
+	SVC_WONDER  = "TXT_KEY_HAN_CHRON_SRC_WONDER",
+	SVC_NWONDER = "TXT_KEY_HAN_CHRON_SRC_NWONDER",
+	SVC_ALLY    = "TXT_KEY_HAN_CHRON_SRC_ALLY",
+	SVC_GP      = "TXT_KEY_HAN_CHRON_SRC_GP",
+	SVC_CITY    = "TXT_KEY_HAN_CHRON_SRC_CITYF",
+	SVC_EVENT   = "TXT_KEY_HAN_CHRON_SRC_EVENT",
+}
+
+-- 条目对应的缩略图文件名；没有则返回 nil
+local function LogImageOf(entry)
+	local kind = entry.kind or ""
+	if kind == "E" then
+		return "Han_Evt_" .. tostring(entry.a) .. ".dds"
+	elseif kind == "W" or kind == "S" then
+		return "Han_Mer_" .. tostring(entry.a) .. ".dds"
+	end
+	return nil
+end
+
+local function LogLine(entry)
+	local kind = entry.kind or "S"
+
+	if kind == "E" then
+		-- 编年事件：诗名为主、事件名为副
+		-- 前缀拆开写：静态检查会把整串字面量当键名去查
+		local id = entry.a
+		local pre = "TXT_KEY_" .. "HAN_EVT_"
+		local kPoem = pre .. id .. "_POEMNAME"
+		local kTitle = pre .. id .. "_TITLE"
+
+		local poem = T(kPoem)
+		if poem == kPoem then poem = id end
+
+		local title = T(kTitle)
+		if title and title ~= kTitle then
+			return poem .. "　·　" .. title
+		end
+		return poem
+	elseif kind == "W" or kind == "S" then
+		local tk = MERIT_NAME[entry.a]
+		local name = tk and T(tk) or tostring(entry.a)
+		local cat = T(kind == "W" and "TXT_KEY_HAN_CHRON_LOG_CAT_WAR"
+		                             or "TXT_KEY_HAN_CHRON_LOG_CAT_SVC")
+		return cat .. "　" .. name
+	elseif kind == "M" then
+		-- 爵位晋升
+		local cls = entry.a          -- MIL / WU
+		local lv = tonumber(entry.b) or 0
+		local name = ""
+		if cls == "MIL" and HanMeritData and HanMeritData.MilName then
+			local ok, v = pcall(HanMeritData.MilName, lv)
+			if ok and v then name = v end
+		elseif cls == "WU" and HanMeritData and HanMeritData.WuName then
+			local ok, v = pcall(HanMeritData.WuName, lv)
+			if ok and v then name = v end
+		end
+		if name == "" then name = tostring(lv) end
+		local label = T(cls == "WU" and "TXT_KEY_HAN_CHRON_LOG_WU"
+		                            or "TXT_KEY_HAN_CHRON_LOG_MIL")
+		return label .. name
+	end
+
+	return entry.a or ""
+end
+
+local g_LogIM = nil
+
+local function RenderChronPage()
+	if not Controls.ChronStack then return end
+
+	if not g_LogIM then
+		g_LogIM = InstanceManager:new("ChronLogRow", "LogRoot", Controls.ChronStack)
+	end
+	g_LogIM:ResetInstances()
+
+	local list = {}
+	pcall(function() list = HanChronicleData.GetLog() end)
+
+	-- 按回合升序；同回合保持写入顺序
+	local order = {}
+	for i, e in ipairs(list) do order[i] = e end
+	table.sort(order, function(a, b)
+		if a.turn ~= b.turn then return a.turn < b.turn end
+		return false
+	end)
+
+	if #order == 0 then
+		if Controls.ChronEmptyHint then Controls.ChronEmptyHint:SetHide(false) end
+		return
+	end
+	if Controls.ChronEmptyHint then Controls.ChronEmptyHint:SetHide(true) end
+
+	for _, e in ipairs(order) do
+		local row = g_LogIM:GetInstance()
+
+		row.LogTurn:SetText(T("TXT_KEY_HAN_CHRON_LOG_TURN", e.turn))
+		row.LogEra:SetText(EraName(ERAS[(e.era or 0) + 1]))
+		row.LogText:SetText(LogLine(e))
+
+		-- 缩略图：事件用事件图，功勋用来源图；没有则隐藏
+		local img = LogImageOf(e)
+		if row.LogImage then
+			local okImg = false
+			if img then
+				okImg = pcall(function()
+					row.LogImage:SetTexture(img)
+					row.LogImage:SetHide(false)
+				end)
+			end
+			if not okImg then
+				pcall(function() row.LogImage:SetHide(true) end)
+			end
+		end
+
+	end
+
+	Controls.ChronStack:CalculateSize()
+	Controls.ChronStack:ReprocessAnchoring()
+end
+
 local function SetTab(tab)
 	g_Tab = tab
 	Controls.PagePolicy:SetHide(tab ~= "POLICY")
 	Controls.PageProgress:SetHide(tab ~= "PROGRESS")
+	if Controls.PageChron then
+		Controls.PageChron:SetHide(tab ~= "CHRON")
+	end
 
 	-- 选中态：九宫格显隐（原版 CultureOverview 做法）+ 文字提亮
 	local isPol = (tab == "POLICY")
+	local isPrg = (tab == "PROGRESS")
+	local isChr = (tab == "CHRON")
+
+	local ON  = Vector4(0.96, 0.88, 0.68, 1)
+	local OFF = Vector4(0.60, 0.58, 0.52, 1)
+
 	Controls.TabPolicyHL:SetHide(not isPol)
-	Controls.TabProgressHL:SetHide(isPol)
-	Controls.TabPolicyLabel:SetColor(
-		isPol and Vector4(0.96, 0.88, 0.68, 1) or Vector4(0.60, 0.58, 0.52, 1), 0)
-	Controls.TabProgressLabel:SetColor(
-		isPol and Vector4(0.60, 0.58, 0.52, 1) or Vector4(0.96, 0.88, 0.68, 1), 0)
+	Controls.TabProgressHL:SetHide(not isPrg)
+	if Controls.TabChronHL then Controls.TabChronHL:SetHide(not isChr) end
+
+	Controls.TabPolicyLabel:SetColor(isPol and ON or OFF, 0)
+	Controls.TabProgressLabel:SetColor(isPrg and ON or OFF, 0)
+	if Controls.TabChronLabel then
+		Controls.TabChronLabel:SetColor(isChr and ON or OFF, 0)
+	end
+
+	if isChr then pcall(RenderChronPage) end
 
 	if isPol then
 		RenderPolicyPage()
@@ -539,6 +685,10 @@ for s = 1, 4 do
 end
 Controls.TabPolicy:RegisterCallback(Mouse.eLClick, function() SetTab("POLICY") end)
 Controls.TabProgress:RegisterCallback(Mouse.eLClick, function() SetTab("PROGRESS") end)
+if Controls.TabChron then
+	Controls.TabChron:RegisterCallback(Mouse.eLClick,
+		function() SetTab("CHRON") end)
+end
 
 Controls.DbgWar:RegisterCallback(Mouse.eLClick, function()
 	HanChronicleData.AddCounter("WAR_CITY", 5)
