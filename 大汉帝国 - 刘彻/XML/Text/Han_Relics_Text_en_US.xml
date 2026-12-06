@@ -73,5 +73,29 @@
 		<Row Tag="TXT_KEY_HAN_GW_T10">
 			<Text>Jade Suit Sewn with Gold Thread</Text>
 		</Row>
+		<Row Tag="TXT_KEY_HAN_MIFU_THEME_1">
+			<Text>汉家同代：秘府内同一时代文物三件以上</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY">
+			<Text>整理秘府</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_TIP">
+			<Text>将散落各城的汉家宝物收回秘府，并按收藏顺序排列。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_OK">
+			<Text>整理完毕：收回 {1_Num} 件</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_NONE">
+			<Text>秘府井然，无需整理</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_THEME_SANBAO">
+			<Text>汉室三宝：赤帝子斩蛇剑 · 王莽头 · 受命于天　[ICON_CULTURE] +4/回合</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_THEME_KAIBIAN">
+			<Text>武帝开边：苏武持节 · 铜虎符 · 祭天金人 · 泗水捞鼎　[ICON_CULTURE] +3/回合</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_THEME_QYONG">
+			<Text>器用之美：素纱襌衣 · 长信宫灯 · 玉匣金缕　[ICON_CULTURE] +2/回合</Text>
+		</Row>
 	</Language_en_US>
 </GameData>

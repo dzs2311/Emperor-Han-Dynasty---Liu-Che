@@ -212,7 +212,7 @@
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY1_HELP">
 			<Text>
-				[ICON_BULLET]文明每点额外的快乐度提供+2%[ICON_STRENGHTH]战斗力，最高50%。
+				[ICON_BULLET]文明每点额外的快乐度提供+2%[ICON_STRENGTH]战斗力，最高50%。
 				[NEWLINE][ICON_BULLET]防御时能够使进攻的单位失去全部[ICON_MOVES]移动力。
 			</Text>
 		</Row>
@@ -221,7 +221,7 @@
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY2_HELP">
 			<Text>
-				[ICON_BULLET]文明每点额外的马匹资源提供+2%[ICON_STRENGHTH]战斗力，最高50%。
+				[ICON_BULLET]文明每点额外的马匹资源提供+2%[ICON_STRENGTH]战斗力，最高50%。
 				[NEWLINE][ICON_BULLET]+2[ICON_MOVES]移动力。
 			</Text>
 		</Row>
@@ -231,7 +231,7 @@
 		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY4_HELP">
 			<Text>
 				[ICON_BULLET]先手远程打击火力的伤害比例提升。
-				[NEWLINE][ICON_BULLET]1格内的每个拥有[COLOR_POSITIVE_TEXT]佽飞射士彍强弩[ENDCOLOR]晋升的单位为[COLOR_POSITIVE_TEXT]东方军团[ENDCOLOR]增加5%[ICON_STRENTH]战斗力（上限50%）。
+				[NEWLINE][ICON_BULLET]1格内的每个拥有[COLOR_POSITIVE_TEXT]佽飞射士彍强弩[ENDCOLOR]晋升的单位为[COLOR_POSITIVE_TEXT]东方军团[ENDCOLOR]增加5%[ICON_STRENGTH]战斗力（上限50%）。
 			</Text>
 		</Row>
 		<!--*******************************历史加成系统2：汉室宝物*******************************-->
@@ -263,7 +263,7 @@
 			</Text>
 		</Row>
 		<!-- [NEWLINE][ICON_BULLET]盟友城邦人口增长、诞生军事单位时，文化/航海/军事/商业/宗教城邦分别为本城提供[ICON_CULTURE]文化/[ICON_FOOD]粮食/[ICON_PRODUCTION]工业/[ICON_GOLD]金币/[ICON_PEACE]信仰产出。 -->
-		<!-- [NEWLINE][ICON_BULLET]盟友城邦+50[ICON_STRENTH]城防，+5全产出。 -->
+		<!-- [NEWLINE][ICON_BULLET]盟友城邦+50[ICON_STRENGTH]城防，+5全产出。 -->
 
 		<Row Tag="TXT_KEY_BUILDING_DUHU_PEDIA">
 			<Text>
@@ -409,8 +409,8 @@
 		<Row Tag="TXT_KEY_UNIT_HAN_VASSAL_MOUNTEDXBOW_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]乌孙弓骑兵[ENDCOLOR]是大汉特有的的古典陆军轻骑兵辅助单位，死亡时不会造成人口损失，只能在完成城邦任务时获得，可以建造[COLOR_POSITIVE_TEXT]汉塞[ENDCOLOR]。
-				[NEWLINE][ICON_BULLET]3格内的每个[COLOR_POSITIVE_TEXT]冠军骠骑[ENDCOLOR]为[COLOR_POSITIVE_TEXT]乌孙弓骑兵[ENDCOLOR]增加15%[ICON_STRENTH]战斗力。
-				[NEWLINE][ICON_BULLET]每个新产生的[COLOR_POSITIVE_TEXT]冠军骠骑[ENDCOLOR]或新发现的城邦增加1点基础[ICON_STRENTH]战斗力，升级后可保留。
+				[NEWLINE][ICON_BULLET]3格内的每个[COLOR_POSITIVE_TEXT]冠军骠骑[ENDCOLOR]为[COLOR_POSITIVE_TEXT]乌孙弓骑兵[ENDCOLOR]增加15%[ICON_STRENGTH]战斗力。
+				[NEWLINE][ICON_BULLET]每个新产生的[COLOR_POSITIVE_TEXT]冠军骠骑[ENDCOLOR]或新发现的城邦增加1点基础[ICON_STRENGTH]战斗力，升级后可保留。
 				[NEWLINE][ICON_BULLET]可通过远程攻击中立或友方单位获取相当于造成伤害的[ICON_PEACE]信仰，随时代增加。
 				[NEWLINE][ICON_BULLET]可通过远程攻击敌方单位获取相当于造成伤害的[ICON_RESEARCH]科研，随时代增加。
 				[NEWLINE][ICON_BULLET]每次近战攻击回复2[ICON_MOVES]移动力，每次远程攻击回复10血量。
@@ -426,8 +426,8 @@
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_VASSAL_MOUNTEDXBOW_HELP">
 			<Text>
-				[ICON_BULLET]3格内的每个拥有[COLOR_POSITIVE_TEXT]初随骠骑战渔阳[ENDCOLOR]晋升的单位为[COLOR_POSITIVE_TEXT]乌孙弓骑兵[ENDCOLOR]增加15%[ICON_STRENTH]战斗力（上限100%）。
-				[NEWLINE][ICON_BULLET]每个新产生的[COLOR_POSITIVE_TEXT]冠军骠骑[ENDCOLOR]或新发现的城邦增加1点基础[ICON_STRENTH]战斗力，升级后可保留。
+				[ICON_BULLET]3格内的每个拥有[COLOR_POSITIVE_TEXT]初随骠骑战渔阳[ENDCOLOR]晋升的单位为[COLOR_POSITIVE_TEXT]乌孙弓骑兵[ENDCOLOR]增加15%[ICON_STRENGTH]战斗力（上限100%）。
+				[NEWLINE][ICON_BULLET]每个新产生的[COLOR_POSITIVE_TEXT]冠军骠骑[ENDCOLOR]或新发现的城邦增加1点基础[ICON_STRENGTH]战斗力，升级后可保留。
 				[NEWLINE][ICON_BULLET]可通过远程攻击中立或友方单位根据造成的伤害获取[ICON_PEACE]信仰，随时代增加。
 				[NEWLINE][ICON_BULLET]可通过远程攻击敌方单位根据造成的伤害获取[ICON_RESEARCH]科研，随时代增加。
 				[NEWLINE][ICON_BULLET]每次近战攻击回复2[ICON_MOVES]移动力，每次远程攻击回复10血量。
@@ -443,7 +443,7 @@
 				[COLOR_POSITIVE_TEXT]丝路驿站[ENDCOLOR]是大汉的特色设施，不可相邻建造，不可修建于资源之上，建成后不会移除地貌。[NEWLINE]
 				[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]驻扎[ENDCOLOR]于此的单位[ICON_STRENGTH]战斗力+25%，且附近友军每回合额外回复5点血量。
 				[NEWLINE][ICON_BULLET]每条经过[COLOR_POSITIVE_TEXT]丝路驿站[ENDCOLOR]的商路提供1点[ICON_GOLD]金钱和[ICON_CULTURE]文化。
-				[NEWLINE][ICON_BULLET]若与[ICON_PROMOTION_PROMO_VP_03_53][COLOR_POSITIVE_TEXT]河流[ENDCOLOR]相邻，则额外+1[ICON_FOOD]食物、[ICON_GOLD]金钱。
+				[NEWLINE][ICON_BULLET]若与[COLOR_POSITIVE_TEXT]河流[ENDCOLOR]相邻，则额外+1[ICON_FOOD]食物、[ICON_GOLD]金钱。
 				[NEWLINE][ICON_BULLET]若在[ICON_SGM_GROUP_OFF][COLOR_POSITIVE_TEXT]道路[ENDCOLOR]/[ICON_SGM_GROUP_OFF][COLOR_POSITIVE_TEXT]铁路[ENDCOLOR]上，则额外+1/+2[ICON_CULTURE]文化。
 			</Text>
 		</Row>
@@ -859,7 +859,7 @@
 			<Text>[ICON_STRENGTH] 城防 +{1_Num}/城（驻军 +{2_Num}）</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD">
-			<Text>[ICON_MOVES] 距 {1_Num} 格　[ICON_STRENGTH] 城防 {2_Num}　[ICON_RES_TROOPS] 兵 {3_Num}</Text>
+			<Text>[ICON_MOVES] 距 {1_Num} 格　[ICON_STRENGTH] 城防 {2_Num}　[ICON_RES_MANPOWER] 兵 {3_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_MARK_GUARD">
 			<Text>[ICON_STRENGTH] 城防 +{1_Num}</Text>
@@ -883,7 +883,7 @@
 			<Text>[ICON_STRENGTH] 城防 +{1_Num}（都护府 +{2_Num} · 驻军 +{3_Num}）</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_ROW_GUARD_FULL">
-			<Text>[ICON_STRENGTH] 城防 {1_Num}　[ICON_RES_TROOPS] 兵 {2_Num}</Text>
+			<Text>[ICON_STRENGTH] 城防 {1_Num}　[ICON_RES_MANPOWER] 兵 {2_Num}</Text>
 		</Row>
 </Language_zh_CN>
 

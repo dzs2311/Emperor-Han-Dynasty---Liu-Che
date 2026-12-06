@@ -311,7 +311,7 @@
 			<Text>[ICON_GREAT_PEOPLE]+25%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_5">
-			<Text>[ICON_FAITH]+2 · [ICON_HAPPINESS_1]+1</Text>
+			<Text>[ICON_PEACE]+2 · [ICON_HAPPINESS_1]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_6">
 			<Text>[ICON_STRENGTH]+15 经验</Text>

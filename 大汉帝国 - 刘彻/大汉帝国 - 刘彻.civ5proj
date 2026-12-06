@@ -157,6 +157,11 @@
         <Type>UpdateDatabase</Type>
         <FileName>XML/Text/Han_Merit_Labels_zh_CN.xml</FileName>
       </Action>
+    <Action>
+      <Set>OnModActivated</Set>
+      <Type>UpdateDatabase</Type>
+      <FileName>XML/Text/Han_Merit_Labels_en_US.xml</FileName>
+    </Action>
       <Action>
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
@@ -196,6 +201,11 @@
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
         <FileName>XML/Text/Han_Events_Text_zh_CN.xml</FileName>
+      </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>XML/Text/Han_Events_Text_en_US.xml</FileName>
       </Action>
     </ModActions>
     <ModContent>
@@ -1590,7 +1600,15 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="XML\Text\Han_Events_Text_zh_CN.xml">
+        <Content Include="XML\Text\Han_Events_Text_en_US.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+    <Content Include="XML\Text\Han_Merit_Labels_en_US.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+<Content Include="XML\Text\Han_Events_Text_zh_CN.xml">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
