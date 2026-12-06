@@ -43,7 +43,7 @@ local ERAS = {
 	{
 		name = "Yuanguang",
 		nameKey = "TXT_KEY_HAN_CHRON_ERA_1",
-		threshold = 12,
+		threshold = 24,
 		eraType = "ERA_CLASSICAL",
 		historyKey = "TXT_KEY_HAN_CHRON_HIST_1",
 		policyKey = "TXT_KEY_HAN_CHRON_POLICY_1",
@@ -54,7 +54,7 @@ local ERAS = {
 	{
 		name = "Yuanshuo",
 		nameKey = "TXT_KEY_HAN_CHRON_ERA_2",
-		threshold = 21,
+		threshold = 42,
 		eraType = "ERA_MEDIEVAL",
 		historyKey = "TXT_KEY_HAN_CHRON_HIST_2",
 		policyKey = "TXT_KEY_HAN_CHRON_POLICY_2",
@@ -65,7 +65,7 @@ local ERAS = {
 	{
 		name = "Yuanshou",
 		nameKey = "TXT_KEY_HAN_CHRON_ERA_3",
-		threshold = 30,
+		threshold = 60,
 		eraType = "ERA_RENAISSANCE",
 		historyKey = "TXT_KEY_HAN_CHRON_HIST_3",
 		policyKey = "TXT_KEY_HAN_CHRON_POLICY_3",
@@ -76,7 +76,7 @@ local ERAS = {
 	{
 		name = "Yuanding",
 		nameKey = "TXT_KEY_HAN_CHRON_ERA_4",
-		threshold = 40,
+		threshold = 80,
 		eraType = "ERA_INDUSTRIAL",
 		historyKey = "TXT_KEY_HAN_CHRON_HIST_4",
 		policyKey = "TXT_KEY_HAN_CHRON_POLICY_4",
@@ -87,7 +87,7 @@ local ERAS = {
 	{
 		name = "Yuanfeng",
 		nameKey = "TXT_KEY_HAN_CHRON_ERA_5",
-		threshold = 51,
+		threshold = 102,
 		eraType = "ERA_MODERN",
 		historyKey = "TXT_KEY_HAN_CHRON_HIST_5",
 		policyKey = "TXT_KEY_HAN_CHRON_POLICY_5",
@@ -98,7 +98,7 @@ local ERAS = {
 	{
 		name = "Taichu",
 		nameKey = "TXT_KEY_HAN_CHRON_ERA_6",
-		threshold = 60,
+		threshold = 120,
 		eraType = "ERA_WORLDWAR",
 		historyKey = "TXT_KEY_HAN_CHRON_HIST_6",
 		policyKey = "TXT_KEY_HAN_CHRON_POLICY_6",
@@ -109,7 +109,7 @@ local ERAS = {
 	{
 		name = "Tianhan",
 		nameKey = "TXT_KEY_HAN_CHRON_ERA_7",
-		threshold = 70,
+		threshold = 140,
 		eraType = "ERA_POSTMODERN",
 		historyKey = "TXT_KEY_HAN_CHRON_HIST_7",
 		policyKey = "TXT_KEY_HAN_CHRON_POLICY_7",
@@ -120,7 +120,7 @@ local ERAS = {
 	{
 		name = "Taishi",
 		nameKey = "TXT_KEY_HAN_CHRON_ERA_8",
-		threshold = 80,
+		threshold = 160,
 		eraType = "ERA_INFORMATION",
 		historyKey = "TXT_KEY_HAN_CHRON_HIST_8",
 		policyKey = "TXT_KEY_HAN_CHRON_POLICY_8",
@@ -131,7 +131,7 @@ local ERAS = {
 	{
 		name = "Zhenghe",
 		nameKey = "TXT_KEY_HAN_CHRON_ERA_9",
-		threshold = 90,
+		threshold = 180,
 		eraType = nil,
 		historyKey = "TXT_KEY_HAN_CHRON_HIST_9",
 		policyKey = "TXT_KEY_HAN_CHRON_POLICY_9",
@@ -142,7 +142,7 @@ local ERAS = {
 	{
 		name = "Houyuan",
 		nameKey = "TXT_KEY_HAN_CHRON_ERA_10",
-		threshold = 104,
+		threshold = 208,
 		eraType = "ERA_FUTURE",
 		historyKey = "TXT_KEY_HAN_CHRON_HIST_10",
 		policyKey = "TXT_KEY_HAN_CHRON_POLICY_10",
@@ -331,7 +331,8 @@ end
 -- 这些键已有专属记录（爵位晋升 M、编年事件 E），不再重复记功勋
 local MERIT_LOG_SKIP = { WAR_LEVEL = true, SVC_EVENT = true }
 
-function HanChronicleData.AddCounter(key, n)
+-- silent = true 时不写年表（调试按钮用：调试不该写正史）
+function HanChronicleData.AddCounter(key, n, ctx, silent)
 	if COUNTER_DEFS[key] == nil then
 		return nil
 	end
@@ -355,8 +356,8 @@ function HanChronicleData.AddCounter(key, n)
 	end
 
 	-- 功勋增加时记入年表（爵位/事件已有专属记录，跳过）
-	if delta > 0 and not MERIT_LOG_SKIP[key] then
-		pcall(function() HanChronicleData.NoteMerit(key) end)
+	if delta > 0 and not silent and not MERIT_LOG_SKIP[key] then
+		pcall(function() HanChronicleData.NoteMerit(key, ctx) end)
 	end
 
 	HanChronicleData.NotifyChanged()
@@ -394,6 +395,7 @@ end
 
 local function ScanOwnedWonders(p)
 	local nWonder, nNWonder = 0, 0
+	local namesW, namesN = {}, {}
 	local ok = pcall(function()
 		local ids = WonderIds()
 		for c in p:Cities() do
@@ -401,17 +403,19 @@ local function ScanOwnedWonders(p)
 				if c:IsHasBuilding(id)
 					and (not c.GetBuildingOriginalOwner or c:GetBuildingOriginalOwner(id) == p:GetID()) then
 					nWonder = nWonder + 1
+					namesW[#namesW + 1] = Locale.Lookup(GameInfo.Buildings[id].Description)
 				end
 			end
 			for _, id in ipairs(ids.gn) do
 				if c:IsHasBuilding(id)
 					and (not c.GetBuildingOriginalOwner or c:GetBuildingOriginalOwner(id) == p:GetID()) then
 					nNWonder = nNWonder + 1
+					namesN[#namesN + 1] = Locale.Lookup(GameInfo.Buildings[id].Description)
 				end
 			end
 		end
 	end)
-	return ok, nWonder, nNWonder
+	return ok, nWonder, nNWonder, namesW, namesN
 end
 
 -- 同一城邦首次与当前玩家结盟才计 1 点；失去后重新结盟不重复计。
@@ -535,7 +539,7 @@ function HanChronicleData.SyncWonders()
 	if not p then return false end
 
 	local ids = WonderIds()   -- 保持缓存初始化，分类仍按原始建成者过滤
-	local ok, nWonder, nNWonder = ScanOwnedWonders(p)
+	local ok, nWonder, nNWonder, namesW, namesN = ScanOwnedWonders(p)
 	if not ok then return false end
 
 	local counters, data, rok = ReadCounterState()
@@ -550,8 +554,17 @@ function HanChronicleData.SyncWonders()
 	if not SaveCounterState(counters, data) then return false end
 
 	-- 落盘成功后再记年表，避免存档与记录不一致
-	for _ = 1, dW do pcall(function() HanChronicleData.NoteMerit("SVC_WONDER") end) end
-	for _ = 1, dN do pcall(function() HanChronicleData.NoteMerit("SVC_NWONDER") end) end
+	-- 新增的奇观取名字列表末尾 dW / dN 个（遍历顺序稳定，新增项在尾部）
+	local nW = #namesW
+	for i = 1, dW do
+		local nm = namesW[nW - dW + i] or ""
+		pcall(function() HanChronicleData.NoteMerit("SVC_WONDER", nm) end)
+	end
+	local nN = #namesN
+	for i = 1, dN do
+		local nm = namesN[nN - dN + i] or ""
+		pcall(function() HanChronicleData.NoteMerit("SVC_NWONDER", nm) end)
+	end
 
 	HanChronicleData.NotifyChanged()
 	return true
@@ -562,10 +575,12 @@ function HanChronicleData.SyncCities()
 	local p = Players[Game.GetActivePlayer()]
 	if not p then return false end
 	local n = 0
+	local cityNames = {}
 	local ok = pcall(function()
 		for c in p:Cities() do
 			if not c:IsOriginalCapital() and c:GetOriginalOwner() == p:GetID() then
 				n = n + 1
+				cityNames[#cityNames + 1] = c:GetName()
 			end
 		end
 	end)
@@ -577,7 +592,11 @@ function HanChronicleData.SyncCities()
 	local dC = n - (counters.SVC_CITY or 0)
 	counters.SVC_CITY = n
 	if not SaveCounterState(counters, data) then return false end
-	for _ = 1, dC do pcall(function() HanChronicleData.NoteMerit("SVC_CITY") end) end
+	local nc = #cityNames
+	for i = 1, dC do
+		local nm = cityNames[nc - dC + i] or ""
+		pcall(function() HanChronicleData.NoteMerit("SVC_CITY", nm) end)
+	end
 	HanChronicleData.NotifyChanged()
 	return true
 end
@@ -615,7 +634,7 @@ function HanChronicleData.GetServiceBreakdown()
 end
 
 -- 每个侯位终身只计一次封侯战功，褫夺后重封不重复计。
-function HanChronicleData.RecordEnfeoffment(slot)
+function HanChronicleData.RecordEnfeoffment(slot, houName)
 	if type(slot) ~= "number" or slot < 1 or slot > 7 then return false end
 	local counters, data, ok = ReadCounterState()
 	if not ok then return false end
@@ -628,7 +647,7 @@ function HanChronicleData.RecordEnfeoffment(slot)
 	data = ReplaceChronicleSegment(data, SerializeCounters(counters))
 	data = ReplaceSegment(data, HOU_MASK_PREFIX, HOU_MASK_PREFIX .. tostring(mask) .. ";")
 	if not SafeWriteScriptData(data) then return false end
-	pcall(function() HanChronicleData.NoteMerit("WAR_HOU") end)
+	pcall(function() HanChronicleData.NoteMerit("WAR_HOU", houName or "") end)
 	HanChronicleData.NotifyChanged()
 	return true
 end
@@ -646,7 +665,9 @@ function HanChronicleData.RecordAlliance(iMinor)
 	local ids = (payload == "" and "" or payload .. ",") .. tostring(iMinor)
 	data = ReplaceSegment(data, ALLY_PREFIX, ALLY_PREFIX .. ids .. ";")
 	if not SafeWriteScriptData(data) then return false end
-	pcall(function() HanChronicleData.NoteMerit("SVC_ALLY") end)
+	local minorName = ""
+	pcall(function() minorName = Players[iMinor]:GetName() end)
+	pcall(function() HanChronicleData.NoteMerit("SVC_ALLY", minorName) end)
 	HanChronicleData.NotifyChanged()
 	return true
 end
@@ -985,21 +1006,31 @@ function HanChronicleData.AddLog(kind, a, b)
 end
 
 -- 事件完成
-function HanChronicleData.AddEventLog(id)
-	return HanChronicleData.AddLog("E", id, "")
+function HanChronicleData.AddEventLog(id, pts)
+	-- b 存本次事件实际产生的功勋（0 = 无，1 = 提前达成奖励），
+	-- 长卷直接显示这个值，不再自己推算。
+	return HanChronicleData.AddLog("E", id, tostring(tonumber(pts) or 0))
 end
 
 -- 爵位晋升
-function HanChronicleData.AddMeritLog(kind, lv)
+function HanChronicleData.AddMeritLog(kind, lv, ctx)
+	-- b 字段同时承载「等级」和「对象名」：lv~ctx（无 ctx 时只写 lv）
+	local name = (type(ctx) == "string") and string.gsub(ctx, "[|:]", " ") or ""
+	if name ~= "" then
+		return HanChronicleData.AddLog("M", kind, tostring(lv) .. "~" .. name)
+	end
 	return HanChronicleData.AddLog("M", kind, tostring(lv))
 end
 
 -- 功勋来源（战功 / 勤务的 10 个计数器）记一笔
 --   与爵位晋升（M）、编年事件（E）区分：功勋用 W（战功）/ S（勤务）
-function HanChronicleData.NoteMerit(key)
+function HanChronicleData.NoteMerit(key, ctx)
 	if type(key) ~= "string" then return false end
 	local kind = (string.sub(key, 1, 4) == "SVC_") and "S" or "W"
-	return HanChronicleData.AddLog(kind, key, "")
+	-- ctx = 相关对象名（城市 / 奇观 / 城邦 / 侯国），存进 b 字段供长卷显示
+	local name = (type(ctx) == "string") and ctx or ""
+	name = string.gsub(name, "[|:]", " ")      -- 存档分隔符不能出现
+	return HanChronicleData.AddLog(kind, key, name)
 end
 
 -- 清空（调试用）

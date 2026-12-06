@@ -238,5 +238,11 @@
 	<Row Tag="TXT_KEY_HAN_OVW_SEAT_LOCKED_N">
 		<Text>{1_Num} more seats unlock later (next era: {2_Str})</Text>
 	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_OPEN_SCROLL">
+		<Text>Open Chronicle Scroll</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAB_SCROLL">
+		<Text>Scroll</Text>
+	</Row>
 </Language_en_US>
 </GameData>

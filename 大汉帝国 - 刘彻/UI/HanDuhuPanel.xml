@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- 都护府：城旗旁徽记按钮 + 两栏管理面板（720×520）
      设计约束：
      1) 标记用 Button + Texture（原版 BuildCityButton 写法），不要 GridButton + 子 Image
@@ -93,7 +93,7 @@
 			<!-- 左栏：城邦列表（行模板在 Context 顶层） -->
 			<Box Anchor="L,T" Size="336,1" Offset="30,175" Color="230,206,150,90"/>
 			<ScrollPanel ID="DuhuListScroll" Anchor="L,T" Offset="30,181" Size="336,268" Vertical="1">
-				<ScrollBar Style="VertSlider" Length="246" Offset="0.0" Anchor="R,T" AnchorSide="O,I" />
+				<ScrollBar Style="VertSlider" Length="232" Offset="0.0" Anchor="R,T" AnchorSide="O,I" />
 				<UpButton Offset="0.0" Style="ScrollBarUp" Anchor="R,T" AnchorSide="O,I" />
 				<DownButton Offset="0.0" Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I" />
 				<Stack ID="DuhuList" Anchor="L,T" Offset="0,0" Size="320,268" StackGrowth="Bottom" Padding="4"/>

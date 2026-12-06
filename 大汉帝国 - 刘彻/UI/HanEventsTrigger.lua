@@ -56,6 +56,11 @@ local F = {
 local FLAG_KEYS = { "temple", "garden", "monument", "granary",
                     "mounted", "tradeRoute", "wonder" }
 
+-- E[key] = 该标志「最近一次达成」时的纪年。
+-- 粘性标志永久为真，但事件的纪元门控要求"在此纪年才达成"，
+-- 因此判定时必须同时看达成纪年，否则早期达成会在后期白送一次。
+local E = {}
+
 local function LoadVars()
 	-- 先归零再套用存档值：存档是唯一真相，
 	-- 否则读档后内存里的旧计数会盖掉存档（离线测试也依赖这个语义）。
@@ -68,13 +73,17 @@ local function LoadVars()
 	end
 	for _, k in ipairs(FLAG_KEYS) do
 		if v["f_" .. k] then F[k] = (v["f_" .. k] ~= 0) end
+		E[k] = v["fe_" .. k]          -- nil = 从未达成
 	end
 end
 
 local function SaveVars()
 	local v = {}
 	for k, n in pairs(C) do v["c_" .. k] = n end
-	for _, k in ipairs(FLAG_KEYS) do v["f_" .. k] = F[k] and 1 or 0 end
+	for _, k in ipairs(FLAG_KEYS) do
+		v["f_" .. k] = F[k] and 1 or 0
+		if E[k] then v["fe_" .. k] = E[k] end
+	end
 	HanEventsData.SaveVars(v)
 end
 
@@ -83,15 +92,32 @@ local function Bump(key, delta)
 	SaveVars()
 end
 
+-- 达成一次：置真并记录纪年。
+-- 注意这里**不**在已为真时提前返回 —— 计数类标志每次增量都要刷新纪年，
+-- 否则「元鼎年间建的神庙」会被记成「建元年间建的」。
 local function SetFlag(key)
-	if F[key] then return end
 	F[key] = true
+	local ok, era = pcall(function() return HanEventsData.CurrentEra() end)
+	if ok and type(era) == "number" then E[key] = era end
 	SaveVars()
+end
+
+-- 事件是否可凭该标志触发：必须「在该事件开始判定之后」达成过
+local function FreshFlag(key, ev)
+	local gate = (ev.era or 0) - 2
+	local era = E[key]
+	if era == nil then return false end
+	return era >= gate
 end
 
 --==========================================================================================================================
 -- 建筑首建探测：没有建筑完成事件，只能每回合比对增量
 --==========================================================================================================================
+-- 注意：世界奇观与商路不能放进这张表。
+--   · 奇观：每个奇观各有独立的 BuildingClass，无法穷举 → 用 GetNumWorldWonders
+--   · 商路：不是建筑 → 用 GetTradeRoutes
+--   2026-12-06：这三项里的 wonder / tradeRoute 曾经没有任何设置点，
+--   导致 BUILDING_FIRST_WONDER、TRADE_ROUTE_FIRST 永不触发。
 local BUILD_CLASSES = {
 	temple   = { "BUILDINGCLASS_SHRINE", "BUILDINGCLASS_TEMPLE" },
 	monument = { "BUILDINGCLASS_MONUMENT" },
@@ -131,6 +157,31 @@ local function PollBuildings(p)
 		else
 			BASE[key] = total
 		end
+	end
+end
+
+-- 世界奇观与商路：走专用接口，不走建筑计数
+--   奇观：GetNumWorldWonders() 只数玩家自己的世界奇观
+--   商路：GetTradeRoutes() 返回表，非空即视为已建
+local g_WonderSeen = nil      -- 上次数到的奇观数（用于识别「新增」）
+
+local function PollSpecials(p)
+	local ok, n = pcall(function() return p:GetNumWorldWonders() end)
+	if ok and type(n) == "number" then
+		if g_WonderSeen == nil then
+			g_WonderSeen = n          -- 首次只记基线
+			if n > 0 then SetFlag("wonder") end
+		elseif n > g_WonderSeen then
+			g_WonderSeen = n
+			SetFlag("wonder")         -- 新增奇观：刷新达成纪年
+		else
+			g_WonderSeen = n
+		end
+	end
+
+	if not F.tradeRoute then
+		local ok2, t = pcall(function() return p:GetTradeRoutes() end)
+		if ok2 and type(t) == "table" and #t > 0 then SetFlag("tradeRoute") end
 	end
 end
 
@@ -174,7 +225,10 @@ local function Snapshot()
 		local myTeam = p:GetTeam()
 		for i = 1, GameDefines.MAX_TEAMS do
 			local team = Teams[i]
+			-- 必须排除蛮族：每个玩家从第 0 回合起就永久与蛮族交战，
+			-- 若算进来，「宣战」类事件（如 YS1 唐蒙通夜郎）会在开局立刻触发。
 			if team and team:IsAlive() and i ~= myTeam
+			   and not team:IsBarbarian()
 			   and Teams[myTeam]:IsAtWar(i) then
 				S.atWar = true
 			end
@@ -246,6 +300,17 @@ local function EraGate(ev)
 	return HanEventsData.CurrentEra() >= ev.era - 2
 end
 
+-- 哪些触发器依赖「粘性标志」（需要额外检查达成纪年）
+local STICKY_FLAG = {
+	BUILDING_FIRST_WONDER  = "wonder",
+	BUILDING_FIRST_TEMPLE  = "temple",
+	BUILDING_FIRST_GARDEN  = "garden",
+	BUILDING_FIRST_MONUMENT = "monument",
+	BUILDING_FIRST_GRANARY = "granary",
+	TRADE_ROUTE_FIRST      = "tradeRoute",
+	UNIT_MOUNTED_FIRST     = "mounted",
+}
+
 local g_InCheck = false
 local g_LastQueued = ""
 
@@ -262,6 +327,7 @@ local function CheckAll()
 	end
 
 	PollBuildings(p)
+	PollSpecials(p)
 	Snapshot()
 
 	local fired = {}
@@ -272,6 +338,11 @@ local function CheckAll()
 			if fn then
 				local okc, v = pcall(fn, S, C, F)
 				yes = okc and v
+			end
+			-- 粘性标志：还要求「在该事件门槛之后」才达成过，
+			-- 否则早期达成会在后期凭空触发一次
+			if yes and STICKY_FLAG[ev.trig] then
+				yes = FreshFlag(STICKY_FLAG[ev.trig], ev)
 			end
 			if yes then
 				HanEventsData.Enqueue(ev.id)

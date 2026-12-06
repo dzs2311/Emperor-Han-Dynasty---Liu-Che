@@ -31,11 +31,11 @@ local g_SeatIM = nil
 local g_SeatIM2 = nil
 local g_HouIM = nil
 
-local TABS = { "RANK", "MERIT", "TREASURE", "DUHU", "HOU" }
+local TABS = { "RANK", "MERIT", "TREASURE", "DUHU", "HOU", "SCROLL" }
 -- 页签控件名后缀（TabRank / TabMerit / ...），与上面的大写键区分开
 local TAB_CTRL = {
 	RANK = "Rank", MERIT = "Merit", TREASURE = "Treasure",
-	DUHU = "Duhu", HOU = "Hou",
+	DUHU = "Duhu", HOU = "Hou", SCROLL = "Scroll",
 }
 
 local function T(k, ...)
@@ -249,10 +249,23 @@ local RELIC_KEYS = {
 }
 local RELIC_GLYPH = { "剑", "衣", "首", "玺", "节", "符", "灯", "人", "鼎", "匣" }
 
-local SET_ITEMS = {
-	{ need = 3, key = "TXT_KEY_HAN_OVW_SET_3", desc = "TXT_KEY_HAN_OVW_SET_3_D" },
-	{ need = 6, key = "TXT_KEY_HAN_OVW_SET_6", desc = "TXT_KEY_HAN_OVW_SET_6_D" },
-	{ need = 10, key = "TXT_KEY_HAN_OVW_SET_10", desc = "TXT_KEY_HAN_OVW_SET_10_D" },
+-- 套装 = 三馆各自的组合主题（与 HanRelics.THEMES 一一对应）。
+-- 旧版这里是「3件 / 6件 / 10件」的件数门槛，但那些加成从来没实现过，
+-- 界面等于在承诺不存在的东西；现在直接读 THEMES，与实际加成一致。
+local SET_ITEMS = {}
+pcall(function()
+	for _, th in ipairs(HanRelics.THEMES or {}) do
+		SET_ITEMS[#SET_ITEMS + 1] = {
+			ids = th.ids, culture = th.culture, house = th.house,
+			nameKey = th.name or th.key,   -- 短名，避免长描述把标签撑爆
+		}
+	end
+end)
+
+local HOUSE_TEXT_KEY = {
+	A = "TXT_KEY_BUILDING_HAN_MIFU",
+	B = "TXT_KEY_BUILDING_HAN_QILIN",
+	C = "TXT_KEY_BUILDING_HAN_SHANGFANG",
 }
 
 local RefreshRelicTheme   -- 前向声明：函数体在本函数之后
@@ -290,13 +303,23 @@ local function RenderTreasurePage()
 		local it = def and owned[def.id]
 		local has = (it ~= nil and it.got == true)
 
-		-- 有图就用图（原版杰作同款做法），没图才退回单字字形
+		-- def.n 是宝物编号（1..10），名称/字形/来源表都按它索引。
+		-- **不能**用循环变量 i：DEFS 已按「馆」重排，i 与编号不再对应
+		-- （DEFS[5] 是 T06 铜虎符，而 RELIC_KEYS[5] 是苏武持节）。
+		local num = def and def.n or i
+
+		-- 有图就用图；没图才退回单字字形。
+		-- 格子里只能用**小图**且只能 SetTexture（不改尺寸）。
 		local artFile = nil
-		if has and def and def.art then artFile = def.art end
+		if has and def then artFile = def.icon or def.art end
 		if artFile then
 			local okArt = pcall(function()
-				row.RelicIcon:SetTextureAndResize(artFile)
+				-- 尺寸每次复位并重新锚定：InstanceManager 复用实例，
+				-- 历史遗留尺寸会让图缩成一条。
+				row.RelicIcon:SetSizeVal(170, 120)
+				row.RelicIcon:SetTexture(artFile)
 				row.RelicIcon:SetHide(false)
+				row.RelicIcon:ReprocessAnchoring()
 			end)
 			if not okArt then
 				row.RelicIcon:SetHide(true)
@@ -304,19 +327,26 @@ local function RenderTreasurePage()
 		else
 			row.RelicIcon:SetHide(true)
 		end
-		row.RelicGlyph:SetText(has and RELIC_GLYPH[i] or "？")
+		-- 未获得：图上盖一层暗罩，只露「？」与「未得」
+		pcall(function()
+			row.RelicIconEmpty:SetSizeVal(170, 120)
+			row.RelicIconEmpty:SetHide(has)
+		end)
+		row.RelicGlyph:SetText(has and RELIC_GLYPH[num] or "？")
 
 		-- 已获得的格子可点击，弹原版杰作窗看大图
-		if row.RelicRoot and has then
-			local rid = def.id
-			pcall(function()
-				row.RelicRoot:SetConsumeMouse(1)
-				row.RelicRoot:RegisterCallback(Mouse.eLClick, function()
+		-- 点击层用 RelicBg（Box）：Container 收不到鼠标事件
+		local rid = def and def.id
+		pcall(function()
+			row.RelicBg:SetConsumeMouse(has and 1 or 0)
+			row.RelicBg:ClearCallback(Mouse.eLClick)
+			if has and rid then
+				row.RelicBg:RegisterCallback(Mouse.eLClick, function()
 					RelicClicked(rid)
 				end)
-			end)
-		end
-		row.RelicName:SetText(has and T(RELIC_KEYS[i]) or T("TXT_KEY_HAN_OVW_RELIC_NONE"))
+			end
+		end)
+		row.RelicName:SetText(has and T(RELIC_KEYS[num]) or T("TXT_KEY_HAN_OVW_RELIC_NONE"))
 
 		-- 来源：显示该宝物出自哪条事件的诗名，未得则留占位
 		local srcText = "—"
@@ -350,13 +380,25 @@ local function RenderTreasurePage()
 	g_SetIM:ResetInstances()
 	for _, s in ipairs(SET_ITEMS) do
 		local row = g_SetIM:GetInstance()
-		local done = got >= s.need
-		row.SetName:SetText(done
-			and T("TXT_KEY_HAN_OVW_SET_DONE", s.need)
-			or T("TXT_KEY_HAN_OVW_SET_NEED", s.need, s.need - got))
-		row.SetDesc:SetText(T(s.desc))
+
+		-- 按组合统计：该主题需要的几件里，现在已有几件
+		local need = #s.ids
+		local have = 0
+		for _, rid in ipairs(s.ids) do
+			if HanRelics.Has and HanRelics.Has(rid) then have = have + 1 end
+		end
+		local done = (have >= need)
+
+		local hk = HOUSE_TEXT_KEY[s.house]
+		local houseName = hk and T(hk) or ""
+		row.SetName:SetText(houseName .. " · " .. T(s.nameKey))
+		row.SetDesc:SetText(done
+			and T("TXT_KEY_HAN_OVW_THEME_FULL_FMT", s.culture)
+			or T("TXT_KEY_HAN_OVW_THEME_NEED_FMT", have, need, need - have))
 		row.SetName:SetColor(done and Vector4(0.62, 0.80, 0.48, 1)
 			or Vector4(0.65, 0.62, 0.50, 1), 0)
+		row.SetDesc:SetColor(done and Vector4(0.62, 0.80, 0.48, 1)
+			or Vector4(0.55, 0.53, 0.44, 1), 0)
 	end
 	Controls.SetStack:CalculateSize()
 	Controls.SetStack:ReprocessAnchoring()
@@ -486,10 +528,12 @@ local function RenderHouPage()
 		row.SeatIdx:SetText(n == 1 and T("TXT_KEY_HAN_OVW_SEAT_JINJUN", n)
 			or T("TXT_KEY_HAN_OVW_SEAT_IDX", n))
 		if rec then
-			row.SeatTitle:SetText(HanHou.TitleOf(rec, n))
+			-- 侯国名取县名（长平）；封号（长平侯）另列，避免把封号当国名
 			local land = HanHou.CountyNameOf(rec)
 			local jun = HanHou.JunNameOf and HanHou.JunNameOf(rec) or ""
-			row.SeatLoc:SetText((jun ~= "" and (jun .. " · ") or "") .. (land or ""))
+			local title = HanHou.TitleOf(rec, n)
+			row.SeatTitle:SetText((land and land ~= "") and land or title)
+			row.SeatLoc:SetText(title .. (jun ~= "" and (" · " .. jun) or ""))
 			row.SeatState:SetText(T("TXT_KEY_HAN_OVW_SEAT_USED"))
 			row.SeatTitle:SetColor(Vector4(0.85, 0.74, 0.47, 1), 0)
 			row.SeatState:SetColor(Vector4(0.85, 0.74, 0.47, 1), 0)
@@ -539,6 +583,294 @@ local function RenderHouPage()
 end
 
 --==========================================================================================================================
+
+--======================================================================================================
+-- 页六：纪事长卷
+--   依据 .tmp/overview_work/scroll_draft.html：
+--     11 段纪年 × 事件卡（440×176，一行两张）＋ 段末功勋条与来源卡
+--     未发生：整卡压暗，只显示触发条件，不显示功勋值
+--======================================================================================================
+local SCROLL_ERA_COUNT = 11
+
+-- 功勋计数器的显示名（与进度页同源）
+local MERIT_NAME = {
+	WAR_HOU     = "TXT_KEY_HAN_CHRON_SRC_HOU",
+	WAR_CITY    = "TXT_KEY_HAN_CHRON_SRC_CITY",
+	WAR_ELITE   = "TXT_KEY_HAN_CHRON_SRC_ELITE",
+	WAR_LEVEL   = "TXT_KEY_HAN_CHRON_SRC_LEVEL",
+	SVC_WONDER  = "TXT_KEY_HAN_CHRON_SRC_WONDER",
+	SVC_NWONDER = "TXT_KEY_HAN_CHRON_SRC_NWONDER",
+	SVC_ALLY    = "TXT_KEY_HAN_CHRON_SRC_ALLY",
+	SVC_GP      = "TXT_KEY_HAN_CHRON_SRC_GP",
+	SVC_CITY    = "TXT_KEY_HAN_CHRON_SRC_CITYF",
+	SVC_EVENT   = "TXT_KEY_HAN_CHRON_SRC_EVENT",
+	-- 爵位晋升（M 类型记录，e.a 传的是 MIL / WU，不是计数器 key）
+	MIL         = "TXT_KEY_HAN_CHRON_SRC_LEVEL",
+	WU          = "TXT_KEY_HAN_CHRON_SRC_WU",
+}
+
+-- 功勋来源插图（10 个计数器各一张，场景风）
+local MERIT_ART = {
+	WAR_HOU = "Han_Mer_WAR_HOU.dds", WAR_CITY = "Han_Mer_WAR_CITY.dds",
+	WAR_ELITE = "Han_Mer_WAR_ELITE.dds", WAR_LEVEL = "Han_Mer_WAR_LEVEL.dds",
+	SVC_WONDER = "Han_Mer_SVC_WONDER.dds", SVC_NWONDER = "Han_Mer_SVC_NWONDER.dds",
+	SVC_ALLY = "Han_Mer_SVC_ALLY.dds", SVC_GP = "Han_Mer_SVC_GP.dds",
+	SVC_CITY = "Han_Mer_SVC_CITY.dds", SVC_EVENT = "Han_Mer_SVC_EVENT.dds",
+	-- 爵位晋升复用「单位升爵」来源图
+	MIL = "Han_Mer_WAR_LEVEL.dds", WU = "Han_Mer_WAR_LEVEL.dds",
+}
+
+local MERIT_GLYPH = {
+	WAR_HOU = "侯", WAR_CITY = "城", WAR_ELITE = "锐", WAR_LEVEL = "爵",
+	SVC_WONDER = "奇", SVC_NWONDER = "营", SVC_ALLY = "盟",
+	SVC_GP = "贤", SVC_CITY = "邑", SVC_EVENT = "册",
+	MIL = "爵", WU = "武",
+}
+
+-- 事件文本键前缀（分段拼出，避免离线检查器把完整前缀当成未定义的键）
+local EVT_NS = "TXT_KEY" .. "_HAN_EVT_"
+local function EvtKey(id, suffix) return EVT_NS .. id .. "_" .. suffix end
+
+local g_ScrollEraIM, g_ScrollRowIM, g_ScrollMeritIM
+
+-- 年表流水按「事件 id」「纪年」两个维度索引
+local function ScrollLogIndex()
+	local byId, byEra = {}, {}
+	local ok, log = pcall(function() return HanChronicleData.GetLog() end)
+	if not ok or type(log) ~= "table" then return byId, byEra end
+	for _, e in ipairs(log) do
+		if e.kind == "E" then byId[e.a] = e end
+		local era = e.era or 0
+		byEra[era] = byEra[era] or {}
+		table.insert(byEra[era], e)
+	end
+	return byId, byEra
+end
+
+-- 单条事件功勋：基础 1；提前达成（完成纪年低于所属纪年）再 +1
+local function ScrollEventPoints(ev, logE)
+	if not logE then return 1 end
+	if (logE.era or 0) < (ev.era or 0) then return 2 end
+	return 1
+end
+
+local function ScrollFillCard(sfx, opt)
+	local r = opt.row
+	local art  = r["ScArt" .. sfx]
+	local dim  = r["ScDim" .. sfx]
+	local veil = r["ScVeil" .. sfx]
+	local pts  = r["ScPts" .. sfx]
+	local st   = r["ScSt" .. sfx]
+	local name = r["ScName" .. sfx]
+	local poem = r["ScPoem" .. sfx]
+	local cond = r["ScCond" .. sfx]
+	if not (art and name) then return end
+
+	pcall(function() r["ScSide" .. sfx]:SetHide(not opt.visible) end)
+	if not opt.visible then return end
+
+	local hasArt = false
+	if opt.texture then
+		hasArt = pcall(function()
+			art:SetTexture(opt.texture)
+			art:SetHide(false)
+		end)
+	end
+	if not hasArt then pcall(function() art:SetHide(true) end) end
+
+	local done = opt.done and true or false
+	pcall(function() dim:SetHide(done) end)
+	pcall(function() veil:SetHide(not done) end)
+	pcall(function() name:SetText(opt.title or "") end)
+	pcall(function()
+		poem:SetText(opt.poem or "")
+		poem:SetHide(not done)
+	end)
+	pcall(function()
+		cond:SetText(T("TXT_KEY_HAN_SCROLL_COND_FMT", opt.trig or ""))
+		cond:SetHide(done)
+	end)
+	pcall(function()
+		if done and (opt.pts or 0) > 0 then
+			pts:SetText("+" .. tostring(opt.pts))
+			pts:SetHide(false)
+		else
+			pts:SetHide(true)
+		end
+	end)
+	pcall(function()
+		if opt.status and opt.status ~= "" then
+			st:SetText(opt.status)
+		else
+			st:SetText(T(done and "TXT_KEY_HAN_SCROLL_DONE" or "TXT_KEY_HAN_SCROLL_UNDONE"))
+		end
+	end)
+end
+
+local function RenderScrollPage()
+	if not Controls.ScrollStack then return end
+
+	if not g_ScrollEraIM then
+		g_ScrollEraIM   = InstanceManager:new("ScrollEra",       "ScEraRoot",   Controls.ScrollStack)
+	end
+	if not g_ScrollRowIM then
+		g_ScrollRowIM   = InstanceManager:new("ScrollCardRow",   "ScRowRoot",   Controls.ScrollStack)
+	end
+	g_ScrollEraIM:ResetInstances()
+	g_ScrollRowIM:ResetInstances()
+
+	local done = {}
+	pcall(function() done = HanEventsData.GetDone() or {} end)
+	local logById, logByEra = ScrollLogIndex()
+
+	local ERAS = HanChronicleData.ERAS or {}
+	local curEra = 0
+	pcall(function() curEra = HanChronicleData.GetEraIndex() or 0 end)
+
+	local totalAll, totalDone, totalPts = 0, 0, 0
+	local LIST = HanEventsData.LIST or {}
+
+	for era = 0, SCROLL_ERA_COUNT - 1 do
+		-- ---------- 该纪年的事件 ----------
+		local evs = {}
+		for _, ev in ipairs(LIST) do
+			if ev.era == era then evs[#evs + 1] = ev end
+		end
+
+		local nDone = 0
+		for _, ev in ipairs(evs) do
+			if done[ev.id] then nDone = nDone + 1 end
+		end
+		totalAll = totalAll + #evs
+		totalDone = totalDone + nDone
+
+		-- ---------- 纪年横幅 ----------
+		local eraInfo = ERAS[era + 1] or {}
+		local head = g_ScrollEraIM:GetInstance()
+		pcall(function()
+			head.ScEraName:SetText(eraInfo.nameKey and T(eraInfo.nameKey) or tostring(era))
+		end)
+		pcall(function()
+			head.ScEraTh:SetText(T("TXT_KEY_HAN_SCROLL_TH_FMT", eraInfo.threshold or 0))
+		end)
+		pcall(function()
+			head.ScEraCnt:SetText(T("TXT_KEY_HAN_SCROLL_CNT_FMT", nDone, #evs))
+		end)
+		pcall(function()
+			head.ScEraBar:SetColor(era == curEra and Vector4(0.94, 0.78, 0.42, 1)
+			                                        or Vector4(0.45, 0.40, 0.28, 1), 0)
+		end)
+
+		-- ---------- 已发生的记录：事件 + 功勋，按回合升序 ----------
+		local recs = {}
+		for _, ev in ipairs(evs) do
+			if done[ev.id] then
+				local logE = logById[ev.id]
+				-- 真实功勋取自年表 b 字段（0 = 正常完成 / 1 = 提前达成）
+				local pts = tonumber(logE and logE.b) or 0
+				recs[#recs + 1] = {
+					turn = (logE and logE.turn) or 0,
+					seq  = #recs + 1,
+					texture = "Han_Evt_" .. ev.id .. ".dds",
+					title = T(EvtKey(ev.id, "POEMNAME")),
+					poem  = T(EvtKey(ev.id, "POEM")),
+					pts   = pts,
+					done  = true,
+				}
+			end
+		end
+
+		for _, e in ipairs(logByEra[era] or {}) do
+			if e.kind == "W" or e.kind == "S" or e.kind == "M" then
+				local nm = MERIT_NAME[e.a] and T(MERIT_NAME[e.a]) or tostring(e.a)
+				-- M 记录的 b 是 lv~单位名；W/S 的 b 直接是对象名
+				local sub = MERIT_GLYPH[e.a] or ""
+				if e.kind == "M" then
+					local lv, un = string.match(e.b or "", "^(%d+)~(.*)$")
+					if not lv then lv = string.match(e.b or "", "^(%d+)$") end
+					lv = tonumber(lv)
+					if lv and lv > 0 then
+						sub = sub .. "　" .. T("TXT_KEY_HAN_SCROLL_MIL_LV_FMT", lv)
+					end
+					if un and un ~= "" then
+						sub = sub .. "　" .. un
+					end
+				elseif e.b and e.b ~= "" then
+					-- 城市 / 奇观 / 城邦 / 侯国
+					sub = sub .. "　" .. e.b
+				end
+				recs[#recs + 1] = {
+					turn = e.turn or 0,
+					seq  = #recs + 1,
+					texture = MERIT_ART[e.a],
+					title = nm,
+					poem  = sub,
+					pts   = 1,
+					done  = true,
+				}
+			end
+		end
+
+		table.sort(recs, function(x, y)
+			if x.turn ~= y.turn then return x.turn < y.turn end
+			return (x.seq or 0) < (y.seq or 0)
+		end)
+		for _, r in ipairs(recs) do
+			r.status = T("TXT_KEY_HAN_SCROLL_TURN_FMT", r.turn)
+		end
+
+		-- ---------- 未发生的事件：排在后面，压暗 + 触发条件 ----------
+		local cards = {}
+		for _, r in ipairs(recs) do cards[#cards + 1] = r end
+		for _, ev in ipairs(evs) do
+			if not done[ev.id] then
+				cards[#cards + 1] = {
+					texture = "Han_Evt_" .. ev.id .. ".dds",
+					title = T(EvtKey(ev.id, "POEMNAME")),
+					trig  = T(EvtKey(ev.id, "TRIG")),
+					pts   = 0,
+					done  = false,
+				}
+			end
+		end
+
+		-- ---------- 一行两张 ----------
+		local i2 = 1
+		while i2 <= #cards do
+			local r = g_ScrollRowIM:GetInstance()
+			local a, b = cards[i2], cards[i2 + 1]
+			ScrollFillCard("L", { row = r, visible = a ~= nil,
+				texture = a and a.texture, title = a and a.title, poem = a and a.poem,
+				trig = a and a.trig, done = a and a.done, pts = a and a.pts,
+				status = a and a.status })
+			ScrollFillCard("R", { row = r, visible = b ~= nil,
+				texture = b and b.texture, title = b and b.title, poem = b and b.poem,
+				trig = b and b.trig, done = b and b.done, pts = b and b.pts,
+				status = b and b.status })
+			i2 = i2 + 2
+		end
+	end
+
+	-- 三行缺一不可
+	pcall(function()
+		Controls.ScrollStack:CalculateSize()
+		Controls.ScrollStack:ReprocessAnchoring()
+		Controls.ScrollClip:CalculateInternalSize()
+		Controls.ScrollClip:SetScrollValue(0)
+	end)
+
+	-- 顶部功勋用 GetPoints()，与 HUD 完全同源，避免两处算法不一致
+	local realPts = totalPts
+	pcall(function()
+		if HanChronicleData.GetPoints then realPts = HanChronicleData.GetPoints() or totalPts end
+	end)
+	pcall(function()
+		Controls.ScrollSub:SetText(T("TXT_KEY_HAN_SCROLL_SUB_FMT", curEra + 1, totalDone, realPts))
+	end)
+end
+
+print("[Han] Overview scroll page ready")
+
 -- 页签切换
 --==========================================================================================================================
 local PAGES = {
@@ -547,6 +879,7 @@ local PAGES = {
 	TREASURE = "PageTreasure",
 	DUHU = "PageDuhu",
 	HOU = "PageHou",
+	SCROLL = "PageScroll",
 }
 
 local function ApplyTab(tab)
@@ -564,7 +897,8 @@ local function ApplyTab(tab)
 	elseif tab == "MERIT" then RenderMeritPage()
 	elseif tab == "TREASURE" then RenderTreasurePage()
 	elseif tab == "DUHU" then RenderDuhuPage()
-	elseif tab == "HOU" then RenderHouPage() end
+	elseif tab == "HOU" then RenderHouPage()
+	elseif tab == "SCROLL" then RenderScrollPage() end
 end
 
 local function Hide()

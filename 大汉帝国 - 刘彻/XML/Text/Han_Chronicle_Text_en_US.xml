@@ -77,7 +77,7 @@
 		<Text>Policy · </Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WEI">
-		<Text>Guard slots {1_Num}</Text>
+		<Text>Guards {1_Num}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK">
 		<Text>Ranks {1_Num}</Text>

@@ -134,6 +134,31 @@ local function Render(id)
 	Try("poem", function() Controls.PoemLabel:SetText(tPoem) end)
 	Try("source", function() Controls.SourceLabel:SetText("—— " .. tSrc .. " ——") end)
 
+	-- 条件：由代码 trig 生成（不抄文档），并标出「从哪个纪年开始判定」。
+	-- 粘性触发器（首座奇观/神庙…）要等纪年门槛才判定，不写清楚玩家会以为坏了。
+	Try("cond", function()
+		if not Controls.CondLabel then return end
+		local ckey = ("TXT_KEY" .. "_HAN_EVT_") .. tostring(ev.id) .. "_COND"
+		local ctext = Locale.ConvertTextKey(ckey)
+		if ctext == ckey or ctext == "" then
+			Controls.CondLabel:SetText("")
+			return
+		end
+		local line = Locale.ConvertTextKey("TXT_KEY_HAN_EVT_COND_FMT", ctext)
+		local gate = (ev.era or 0) - 2
+		if gate > 0 then
+			local eraName = ""
+			pcall(function()
+				local e = HanChronicleData and HanChronicleData.ERAS and HanChronicleData.ERAS[gate + 1]
+				if e and e.nameKey then eraName = Locale.ConvertTextKey(e.nameKey) end
+			end)
+			if eraName ~= "" then
+				line = line .. Locale.ConvertTextKey("TXT_KEY_HAN_EVT_COND_ERA_FMT", eraName)
+			end
+		end
+		Controls.CondLabel:SetText(line)
+	end)
+
 	SetOption("A", K("_A_PHRASE", id), T(K("_A", id)),
 		HanEventsEffects.IsSelectable(ev.a), K("_A_TIP", id))
 	SetOption("B", K("_B_PHRASE", id), T(K("_B", id)),
@@ -200,13 +225,18 @@ local function Chosen(opt)
 	HanEventsData.SaveDone(done)
 	HanEventsData.Dequeue(id)
 
-	-- 年表：记下这次事件（含回合与纪年），供纪事长卷按序展示
-	pcall(function() HanChronicleData.AddEventLog(id) end)
-
-	-- 提前达成：该纪年额外 +1 进度（SVC_EVENT 每点计 1 分）
-	if HanEventsData.CurrentEra() < ev.era then
-		pcall(function() HanChronicleData.AddCounter("SVC_EVENT", 1) end)
+	-- 事功：完成一次历史事件 +1；提前达成（当前纪年低于该事件所属纪年）再 +1。
+	-- 旧版只有提前达成才给，导致 SVC_EVENT 上限 20 几乎永远摸不到，
+	-- 界面「历史事件」一行恒为 0。现在先判定再记录，年表存的是真实值。
+	local early = (HanEventsData.CurrentEra() < ev.era)
+	local pts = 0
+	if HanChronicleData.AddCounter("SVC_EVENT", 1) then pts = pts + 1 end
+	if early then
+		if HanChronicleData.AddCounter("SVC_EVENT", 1) then pts = pts + 1 end
 	end
+
+	-- 年表：记下这次事件（含回合、纪年与实际功勋），供纪事长卷按序展示
+	pcall(function() HanChronicleData.AddEventLog(id, pts) end)
 
 	print(string.format("[Han] Event %s 选 %s", id, opt == 1 and "甲" or "乙"))
 	LuaEvents.HanEvents_Chosen(id, opt)

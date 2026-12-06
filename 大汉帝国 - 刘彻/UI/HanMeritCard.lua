@@ -4,6 +4,7 @@ include("InstanceManager")
 include("HanHou")
 include("HanMeritData")
 include("HanCivGate")
+include("HanChronicleData")
 print("[Han] MeritCard loading")
 
 local ATLAS=HanMeritData.ATLAS   -- 显示用主图集；fill 版只作进度填充
@@ -1241,12 +1242,27 @@ local function DbgApply(fn)
 	if not g_Unit or g_DbgBusy then return end
 	g_DbgBusy=true
 	local d=GetD(g_Unit)
+	local oldMil = d.MIL or 0
 	fn(d)
 	d.MIL=math.max(0, math.min(11, d.MIL or 0))
 	d.WU=math.max(0, math.min(11, d.WU or 0))
 	d.PTS=math.max(0, d.PTS or 0)
 	pcall(function() SetD(g_Unit, d) end)
 	pcall(function() SyncPromos(g_Unit, d) end)
+
+	-- 修改器升爵也计入战功与年表（与自然升爵走同一条记账链路）。
+	-- 自然升爵在 HanMerit.AddPoints 里做：AddCounter("WAR_LEVEL", 级数差)
+	-- + AddMeritLog("MIL", 等级, 单位名)；这里照同一口径补上。
+	local delta = (d.MIL or 0) - oldMil
+	if delta > 0 and HanChronicleData then
+		local un = ""
+		pcall(function() un = g_Unit:GetName() end)
+		pcall(function() HanChronicleData.AddCounter("WAR_LEVEL", delta, un) end)
+		pcall(function() HanChronicleData.AddMeritLog("MIL", d.MIL, un) end)
+		print(string.format("[Han] DbgApply: MIL %d->%d 记战功 %d",
+			oldMil, d.MIL, delta))
+	end
+
 	pcall(function() Render(g_Unit) end)
 	pcall(function() RefreshDbg() end)
 	g_DbgBusy=false

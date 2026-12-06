@@ -36,17 +36,54 @@ local function CountRanks(p)
 	return ok and n or 0
 end
 
--- 都护府数量：与总览同源（辖区半径内有城邦的城市），
--- 不读 HAN_DUHU= 存档段——那个段全工程没有任何地方写入，计数恒为 0。
+-- 都护府数量 = 真正建了都护府建筑的城市数
+--   2026-12-06 修：原来用 #HanDuhuData.GetDuhuCities()，
+--   那个函数只判断「城市周边半径内有没有城邦」，根本没有检查都护府建筑，
+--   于是挨着城邦的城市不管建没建都护府都被算进去 —— 就是「程序自己推算」。
+--   现在与 HanDuhuClaims 用同一个判据：IsHasBuilding(BUILDING_DUHU)。
 local function CountDuhu(p)
 	local n = 0
 	pcall(function()
-		n = #HanDuhuData.GetDuhuCities(p:GetID())
+		local bid = GameInfoTypes.BUILDING_DUHU
+		if not bid then return end
+		for c in p:Cities() do
+			if not c:IsPuppet() and c:IsHasBuilding(bid) then
+				n = n + 1
+			end
+		end
 	end)
 	return n
 end
 
+-- 都护府实际管辖的城邦数（仅统计已建都护府、且城邦是己方盟友的）
+local function CountDuhuStates(p)
+	local n = 0
+	pcall(function()
+		local bid = GameInfoTypes.BUILDING_DUHU
+		if not bid then return end
+		for c in p:Cities() do
+			if not c:IsPuppet() and c:IsHasBuilding(bid) then
+				local ok, list = pcall(function()
+					return HanDuhuData.GetNearbyCityStates(c)
+				end)
+				if ok and type(list) == "table" then
+					for _, st in ipairs(list) do
+						if st.ally then n = n + 1 end
+					end
+				end
+			end
+		end
+	end)
+	return n
+end
+
+-- 顶栏几何（与 HanChronicleHUD.xml 严格一致，改一处必须改另一处）
+--   内容宽 374：左边距 16 → 右边界 390
+local BAR_X, BAR_W = 16, 374
+local DOT_X0, DOT_PITCH, DOT_W, DOT_LAST_W = 16, 34, 26, 34
+
 local g_EraPopupOpen = false
+local g_DiagCount = 0
 local g_FirstShownLogged = false
 
 --==========================================================================================================================
@@ -89,13 +126,13 @@ local function Refresh()
 		local base = cur.threshold
 		ratio = math.max(0, math.min(1, (points - base) / math.max(1, nxt.threshold - base)))
 	end
-	Controls.ProgressFill:SetSizeVal(math.floor(328 * ratio), 3)
+	Controls.ProgressFill:SetSizeVal(math.floor(BAR_W * ratio), 3)
 
 	for i = 0, 10 do
 		local dot = Controls["Dot" .. i]
-		local width = (i == 10) and 38 or 26
+		local width = (i == 10) and DOT_LAST_W or DOT_W
 		dot:SetSizeVal(width, (i == current) and 5 or 3)
-		dot:SetOffsetVal(16 + i * 29, (i == current) and 44 or 45)
+		dot:SetOffsetVal(DOT_X0 + i * DOT_PITCH, (i == current) and 44 or 45)
 		if i < current then dot:SetColor(Vector4(0.55, 0.44, 0.25, 1))
 		elseif i == current then dot:SetColor(Vector4(0.88, 0.77, 0.54, 1))
 		else dot:SetColor(Vector4(0.35, 0.31, 0.24, 0.75)) end
@@ -103,8 +140,14 @@ local function Refresh()
 
 	Controls.InfoRankText:SetText(T("TXT_KEY_HAN_CHRON_STRIP_RANK", CountRanks(p)))
 	Controls.InfoMeritText:SetText(T("TXT_KEY_HAN_CHRON_STRIP_MERIT", Fmt(points)))
-	Controls.InfoTreasureText:SetText(T("TXT_KEY_HAN_CHRON_STRIP_TREASURE", 0))
-	Controls.InfoDuhuText:SetText(T("TXT_KEY_HAN_CHRON_STRIP_DUHU", CountDuhu(p)))
+	-- 宝物数走真实计数（Defs 里 10 件，按位掩码统计）
+	local relicN = 0
+	pcall(function()
+		if HanRelics and HanRelics.Count then relicN = HanRelics.Count() end
+	end)
+	Controls.InfoTreasureText:SetText(T("TXT_KEY_HAN_CHRON_STRIP_TREASURE", relicN))
+	local duhuN = CountDuhu(p)
+	Controls.InfoDuhuText:SetText(T("TXT_KEY_HAN_CHRON_STRIP_DUHU", duhuN))
 	Controls.InfoHouText:SetText(T("TXT_KEY_HAN_CHRON_STRIP_HOU", HanHou.UsedCount()))
 
 	Controls.InfoRankText:SetColor(Vector4(0.55, 0.72, 0.92, 1), 0)
@@ -120,6 +163,25 @@ local function Refresh()
 	Controls.InfoTreasure:SetToolTipString(T("TXT_KEY_HAN_CHRON_STRIP_TREASURE_TIP"))
 	Controls.InfoDuhu:SetToolTipString(T("TXT_KEY_HAN_CHRON_STRIP_DUHU_TIP"))
 	Controls.InfoHou:SetToolTipString(T("TXT_KEY_HAN_CHRON_STRIP_HOU_TIP"))
+
+	-- 诊断：前 3 次刷新把五段数据连同存档段一起打出来，
+	-- 数字与界面不符时，看 Lua.log 这一行就能定位是"没数据"还是"算错"。
+	if (g_DiagCount or 0) < 3 then
+		g_DiagCount = (g_DiagCount or 0) + 1
+		local houSeg, duhuSeg = "", ""
+		pcall(function()
+			local sd = p:GetScriptData() or ""
+			houSeg = sd:match("HANHOU=([^;]*)") or ""
+			duhuSeg = sd:match("HAN_HDUHU=([^;]*)") or ""
+		end)
+		local okHou, used = pcall(function() return HanHou.UsedCount() end)
+		local okCap, cap = pcall(function() return HanHou.GetUnlockedMax() end)
+		print(string.format(
+			"[Han] HUD diag: rank=%d merit=%s treasure=%d duhu=%d states=%d hou=%s/%s | HANHOU len=%d rec=%d",
+			CountRanks(p), tostring(Fmt(points)), relicN, duhuN, CountDuhuStates(p),
+			okHou and tostring(used) or "ERR", okCap and tostring(cap) or "ERR",
+			#houSeg, select(2, houSeg:gsub("[^|]+", "")), #duhuSeg))
+	end
 end
 
 --==========================================================================================================================
@@ -134,6 +196,13 @@ end)
 Controls.InfoRank:RegisterCallback(Mouse.eLClick, function()
 	LuaEvents.HanOverview_Open("RANK")
 end)
+
+-- 长卷：总览的第六个页签（与 HUD 六段一一对应）
+if Controls.InfoScroll then
+	Controls.InfoScroll:RegisterCallback(Mouse.eLClick, function()
+		pcall(function() LuaEvents.HanOverview_Open("SCROLL") end)
+	end)
+end
 Controls.InfoMerit:RegisterCallback(Mouse.eLClick, function()
 	LuaEvents.HanOverview_Open("MERIT")
 end)

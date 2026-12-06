@@ -83,7 +83,12 @@ function D.GetDuhuCities(iPlayer)
 			if not c:IsPuppet() then
 				local states = D.GetNearbyCityStates(c)
 				if #states > 0 then
-					out[#out + 1] = { city = c, states = states, count = #states }
+					-- hasDuhu：与 HUD 计数统一口径
+					local has = false
+					pcall(function() has = c:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) end)
+					out[#out + 1] = {
+						city = c, states = states, count = #states, hasDuhu = has,
+					}
 				end
 			end
 		end

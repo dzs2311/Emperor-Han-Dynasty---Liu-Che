@@ -21,14 +21,48 @@ include("IconSupport")
 include("InfoTooltipInclude")
 include("CommonBehaviors")
 
+-- 必须自己 include：每个 InGameUIAddin 是独立 Lua State，
+-- 别处（HanOverview/HanEvents）里的 HanRelics 在本 Context 里不可见。
+-- 少了这一行，Render 里 HanRelics.DEFS 为 nil，取不到图 → 弹窗空白。
+include("HanRelics")
+
 local iconTextureOffsets = {
 	GREAT_WORK_ART = { u = 128, v = 0 },
 	GREAT_WORK_MUSIC = { u = 0, v = 128 },
 	GREAT_WORK_LITERATURE = { u = 128, v = 128 },
 }
 
-local g_Data = nil            -- { index = 杰作实例索引 }
+local g_Data = nil            -- { index = 杰作实例索引, id = 宝物 id, house = 馆 }
 local g_AnimUpdate = nil
+
+-- 大图尺寸兜底上限（**不是**主要手段）
+--   Civ5 不会自动缩放插图：Image:SetTextureAndResize() 会把控件设成纹理原生像素。
+--   所以尺寸首先由图片本身决定 —— 宝物图已按 320×411 出（见 pack 脚本），
+--   弹窗随之变成 353×498。这里只防止将来换成大图时再次撑爆屏幕。
+local MAX_SPLASH_W, MAX_SPLASH_H = 480, 560
+local g_TimerHeld = false        -- 回合计时器是否已由本 Context 持有
+
+-- 同一次显示只渲染一次。
+-- 之前 ShowFor 既 SetHide(false) 又直接调 Render，QueuePopup 还会再触发一次
+-- ShowHideHandler，导致同一帧里 SetTextureAndResize 跑了 3 次 ——
+-- DX11 纹理停在未完成状态，画面就变成一整块红色。原版只由 handler 渲染一次。
+local g_RenderedFor = nil
+
+-- SetHide(false) 与 QueuePopup 都可能触发 ShowHideHandler，
+-- 用布尔标记保证加减配对，避免回合结束被卡住。
+local function AcquireTimer()
+	if not g_TimerHeld and UI and UI.incTurnTimerSemaphore then
+		UI.incTurnTimerSemaphore()
+		g_TimerHeld = true
+	end
+end
+
+local function ReleaseTimer()
+	if g_TimerHeld and UI and UI.decTurnTimerSemaphore then
+		UI.decTurnTimerSemaphore()
+		g_TimerHeld = false
+	end
+end
 local m_fOriginalSizeX, m_fOriginalSizeY = 0, 0
 
 local gwsWidth, gwsHeight = Controls.GreatWorkSplash:GetSizeVal()
@@ -39,9 +73,29 @@ local deltaHeight = windowHeight - gwsHeight
 --==========================================================================================================================
 -- 显示入口
 --==========================================================================================================================
-local function ShowFor(index)
-	if not index or index < 0 then return end
-	g_Data = { index = index }
+-- 前向声明：ShowFor 要用 Render，而 Render 定义在下面
+local Render
+
+local function ShowFor(idOrIndex, maybeIndex)
+	-- 新签名 ShowFor(relicId, gwIdx)；旧签名 ShowFor(gwIdx) 仍兼容
+	local relicId, index
+	if type(idOrIndex) == "string" then
+		relicId = idOrIndex
+		index = maybeIndex
+	else
+		index = idOrIndex
+	end
+	if not index or index < 0 then index = -1 end
+	print(string.format("[Han] RelicPopup show: id=%s index=%s",
+		tostring(relicId), tostring(index)))
+	g_Data = { index = index, id = relicId }
+
+	-- 标准弹窗顺序（与原版一致）：先解除隐藏（触发 ShowHideHandler 渲染），
+	-- 再入队。**不要**两个都调两遍，否则会重复入队，
+	-- 残留项会挡住后续所有 popup（包括原版奇观完成弹窗）。
+	-- 只解除隐藏：由 ShowHideHandler 渲染（与原版一致，且只渲染一次）。
+	-- 不要再在这里直接调 Render —— 那会和 handler 各加载一次纹理。
+	ContextPtr:SetHide(false)
 	UIManager:QueuePopup(ContextPtr, PopupPriority.GreatWorkPopup)
 end
 LuaEvents.HanRelics_ShowGreatWork.Add(ShowFor)
@@ -50,15 +104,33 @@ LuaEvents.HanRelics_ShowGreatWork.Add(ShowFor)
 local function ShowForRelicId(id)
 	if not HanRelics then return end
 	local idx = HanRelics.GreatWorkIndexOf and HanRelics.GreatWorkIndexOf(id)
-	if idx and idx >= 0 then ShowFor(idx) end
+	ShowFor(id, idx or -1)
 end
 LuaEvents.HanRelics_ShowByRelicId.Add(ShowForRelicId)
+
+-- 馆落成插画：宝物弹窗优先，正在显示时直接跳过（三馆同时建只显示第一个）
+local function ShowHouse(house)
+	if not house then return end
+	if g_Data then
+		print("[Han] RelicPopup showHouse 跳过（宝物优先）: " .. tostring(house))
+		return
+	end
+	print("[Han] RelicPopup showHouse: " .. tostring(house))
+	g_Data = { kind = "house", house = house }
+	ContextPtr:SetHide(false)
+	UIManager:QueuePopup(ContextPtr, PopupPriority.GreatWorkPopup)
+end
+LuaEvents.HanRelics_ShowHouse.Add(ShowHouse)
 
 --==========================================================================================================================
 -- 关闭
 --==========================================================================================================================
 local function OnClose()
+	-- 兜底：即使 DequeuePopup 没生效（例如没走过正常入队路径），
+	-- 也直接把窗口藏起来并释放计时器，避免出现「关不掉的弹窗」。
 	UIManager:DequeuePopup(ContextPtr)
+	ContextPtr:SetHide(true)
+	ReleaseTimer()
 end
 Controls.CloseButton:RegisterCallback(Mouse.eLClick, OnClose)
 
@@ -75,46 +147,117 @@ ContextPtr:SetInputHandler(InputHandler)
 --==========================================================================================================================
 -- 渲染（沿用原版逻辑，去掉 Firaxis 遗留的调试输出）
 --==========================================================================================================================
-function ShowHideHandler(bIsHide, bInitState)
-	if bInitState then return end
-
-	if bIsHide then
-		UI.decTurnTimerSemaphore()
-		ContextPtr:ClearUpdate()
-		pcall(function() Controls.GreatWorkSplash:UnloadTexture() end)
-		g_Data = nil
-		return
+-- 渲染主体。既由 ShowFor 直接调用，也由 ShowHideHandler 兜底调用。
+Render = function()
+	if not g_Data then
+		print("[Han] RelicPopup render: g_Data 为空，跳过")
+		return false
 	end
-
-	UI.incTurnTimerSemaphore()
-
-	if not g_Data then return end
+	if g_RenderedFor == g_Data then
+		-- 同一次显示重复调用：直接返回，避免重复加载纹理
+		return true
+	end
+	g_RenderedFor = g_Data
 	local iGWIndex = g_Data.index
+	local relicId = g_Data.id
+	local houseKey = g_Data.house
 
-	local eGWType
-	local okT = pcall(function() eGWType = Game.GetGreatWorkType(iGWIndex) end)
-	if not okT or not eGWType then
-		OnClose()
-		return
+	-- 馆插画模式：直接用 HOUSES 里的 splash 与 nameKey
+	if houseKey and HanRelics and HanRelics.HOUSES then
+		local H = HanRelics.HOUSES[houseKey]
+		if H and H.splash then
+			local image = H.splash
+			pcall(function() Controls.GreatWorkSplash:SetTextureAndResize(image) end)
+			print("[Han] RelicPopup house texture=" .. tostring(image))
+			do
+				local w, h = Controls.GreatWorkSplash:GetSizeVal()
+				if w and h and w > 0 and h > 0 then
+					local scale = math.min(1, MAX_SPLASH_W / w, MAX_SPLASH_H / h)
+					if scale < 1 then
+						w = math.floor(w * scale); h = math.floor(h * scale)
+						Controls.GreatWorkSplash:SetSizeVal(w, h)
+					end
+				end
+			end
+			m_fOriginalSizeX, m_fOriginalSizeY = Controls.GreatWorkSplash:GetSizeVal()
+			Controls.Window:SetSizeVal(m_fOriginalSizeX + deltaWidth,
+			                           m_fOriginalSizeY + deltaHeight)
+			Controls.GreatWorkSplashClip:SetSizeVal(m_fOriginalSizeX, m_fOriginalSizeY)
+			Controls.GreatWorkSplashContainer:SetSizeVal(m_fOriginalSizeX, m_fOriginalSizeY)
+			Controls.GreatWorkSplashClip:ReprocessAnchoring()
+			Controls.GreatWorkSplashContainer:ReprocessAnchoring()
+			if H.nameKey then
+				pcall(function() Controls.Title:LocalizeAndSetText(H.nameKey) end)
+			end
+			pcall(function() Controls.LowerCaption:SetText("") end)
+			pcall(function() Controls.LowerCaptionFrame:SetSizeVal(10, 46) end)
+			pcall(function() Controls.Quote:SetHide(true) end)
+			pcall(function() Controls.TopIcon:SetHide(true) end)
+			return true
+		end
+	end
+	pcall(function() Controls.TopIcon:SetHide(false) end)
+
+	-- 宝物 id 是我们自己的主线数据，优先用它取类型/图/标题；
+	-- 只有「创作者」需要实例索引，取不到就留空。
+	-- 不再依赖 Game.GetGreatWorkType（日志实测它对实例 0 返回 0，
+	-- 而 GameInfo.GreatWorks[0] 查不到，导致整段渲染中断）。
+	local eGWType, imageFile, titleKey
+	if relicId and HanRelics and HanRelics.DEFS then
+		local num = tonumber(string.match(tostring(relicId), "T(%d+)"))
+		if num then
+			pcall(function()
+				eGWType = GameInfoTypes[string.format("GREAT_WORK_HAN_T%02d", num)]
+			end)
+			titleKey = string.format("TXT_KEY_HAN_GW_T%02d", num)
+		end
+		for _, d in ipairs(HanRelics.DEFS) do
+			if d.id == relicId then
+				imageFile = d.art
+				break
+			end
+		end
 	end
 
-	local greatWork
-	local okW = pcall(function() greatWork = GameInfo.GreatWorks[eGWType] end)
-	if not okW or not greatWork then
+	if not imageFile then
+		print("[Han] RelicPopup render: 拿不到宝物图 id=" .. tostring(relicId))
 		OnClose()
-		return
+		return false
 	end
 
-	-- 大图
-	local image = greatWork.Image
-	if image == nil then image = "GW_Starry_Night.dds" end
+	-- 引文：我们的杰作没有 Quote，保持隐藏即可
+	local greatWork = nil
+	if eGWType then
+		pcall(function() greatWork = GameInfo.GreatWorks[eGWType] end)
+	end
 
-	local off = iconTextureOffsets[greatWork.GreatWorkClassType]
+	-- 大图（直接用宝物自己的插画，不查数据库）
+	local image = imageFile
+
+	-- 左上角类别图标：我们的宝物统一按「艺术品」显示
+	local off = iconTextureOffsets["GREAT_WORK_ART"]
 	if off ~= nil then
 		pcall(function() Controls.TopIcon:SetTextureOffsetVal(off.u, off.v) end)
 	end
 
-	pcall(function() Controls.GreatWorkSplash:SetTextureAndResize(image) end)
+	-- 纹理加载诊断：失败时 Lua.log 能直接看出是找不到图还是解码失败
+	local okTex, errTex = pcall(function()
+		Controls.GreatWorkSplash:SetTextureAndResize(image)
+	end)
+	print(string.format("[Han] RelicPopup texture=%s ok=%s %s",
+		tostring(image), tostring(okTex), tostring(errTex or "")))
+	-- 等比缩到上限内
+	do
+		local w, h = Controls.GreatWorkSplash:GetSizeVal()
+		if w and h and w > 0 and h > 0 then
+			local scale = math.min(1, MAX_SPLASH_W / w, MAX_SPLASH_H / h)
+			if scale < 1 then
+				w = math.floor(w * scale)
+				h = math.floor(h * scale)
+				Controls.GreatWorkSplash:SetSizeVal(w, h)
+			end
+		end
+	end
 	m_fOriginalSizeX, m_fOriginalSizeY = Controls.GreatWorkSplash:GetSizeVal()
 
 	Controls.Window:SetSizeVal(m_fOriginalSizeX + deltaWidth,
@@ -132,11 +275,10 @@ function ShowHideHandler(bIsHide, bInitState)
 		end
 	end)
 
-	-- 标题：原版用创作者名；我们的杰作创作者是「汉家」，
-	-- 与其显示「汉家」不如直接显示宝物名（Description），更有辨识度。
-	pcall(function()
-		Controls.Title:LocalizeAndSetText(greatWork.Description)
-	end)
+	-- 标题：直接用宝物自己的文本键（不依赖数据库记录）
+	if titleKey then
+		pcall(function() Controls.Title:LocalizeAndSetText(titleKey) end)
+	end
 
 	-- 下方题名：原版放 Description；这里放创作者/类别说明
 	local lcMaxWidth = m_fOriginalSizeX + deltaWidth - 34
@@ -159,14 +301,37 @@ function ShowHideHandler(bIsHide, bInitState)
 	Controls.GreatWorkSplashContainer:SetSizeVal(m_fOriginalSizeX, m_fOriginalSizeY)
 	Controls.GreatWorkSplashContainer:ReprocessAnchoring()
 
-	if greatWork.Quote ~= nil then
+	if greatWork ~= nil and greatWork.Quote ~= nil then
 		Controls.Quote:LocalizeAndSetText(greatWork.Quote)
 		Controls.Quote:SetHide(false)
 	else
 		Controls.Quote:SetHide(true)
 	end
+	return true
+end
+
+-- 引擎触发的显示路径（入队后被真正 Show 出来）也要能渲染
+function ShowHideHandler(bIsHide, bInitState)
+	if bInitState then return end
+
+	if bIsHide then
+		ReleaseTimer()
+		ContextPtr:ClearUpdate()
+		pcall(function() Controls.GreatWorkSplash:UnloadTexture() end)
+		g_AnimUpdate = nil
+		g_Data = nil
+		g_RenderedFor = nil
+		return
+	end
+
+	AcquireTimer()
+	Render()
 end
 ContextPtr:SetShowHideHandler(ShowHideHandler)
+
+-- 本文件被注册为 InGameUIAddin，Context 一加载就会渲染；
+-- 必须显式隐藏，否则开局就看到一个空的「Wonders Name」窗口。
+ContextPtr:SetHide(true)
 
 Events.GameplaySetActivePlayer.Add(OnClose)
 

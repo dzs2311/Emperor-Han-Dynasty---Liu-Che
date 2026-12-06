@@ -1543,8 +1543,9 @@ local function HanChronicleTarget(iPlayer)
 	return p:GetCivilizationType() == GameInfoTypes.CIVILIZATION_SP_HAN
 end
 
-local function HanChronicleBump(key, n)
-	if not HanChronicleData.AddCounter(key, n or 1) then
+local function HanChronicleBump(key, n, ctx)
+	-- ctx = 相关对象名（城市/奇观/伟人），写进年表供长卷显示
+	if not HanChronicleData.AddCounter(key, n or 1, ctx) then
 		print("[Han] Chronicle counter write failed: " .. tostring(key))
 	end
 end
@@ -1552,7 +1553,13 @@ end
 GameEvents.CityCaptureComplete.Add(function(iOldOwner, bIsCapital, iX, iY, iNewOwner,
 	iOldPopulation, bConquest, iGWPresent, iGWXferred, iCityID)
 	if bConquest and iOldOwner ~= iNewOwner and HanChronicleTarget(iNewOwner) then
-		HanChronicleBump("WAR_CITY")
+		local cname = ""
+		pcall(function()
+			local pl = Map.GetPlot(iX, iY)
+			local ct = pl and pl:GetPlotCity()
+			if ct then cname = ct:GetName() end
+		end)
+		HanChronicleBump("WAR_CITY", 1, cname)
 	end
 end)
 
@@ -1562,10 +1569,12 @@ GameEvents.CityConstructed.Add(function(iPlayer, iCity, iBuilding, bGold, bFaith
 	if info and info.BuildingClass == "BUILDINGCLASS_PALACE" then return end
 	local cls = info and GameInfo.BuildingClasses[info.BuildingClass]
 	if not cls then return end
+	local bname = ""
+	pcall(function() bname = Locale.Lookup(info.Description) end)
 	if (cls.MaxGlobalInstances or 0) == 1 then
-		HanChronicleBump("SVC_WONDER")
+		HanChronicleBump("SVC_WONDER", 1, bname)
 	elseif (cls.MaxPlayerInstances or 0) == 1 then
-		HanChronicleBump("SVC_NWONDER")
+		HanChronicleBump("SVC_NWONDER", 1, bname)
 	end
 end)
 
@@ -1575,7 +1584,17 @@ GameEvents.PlayerCityFounded.Add(function(iPlayer, x, y)
 	local city = plot and plot:GetPlotCity()
 	if city and city:GetOwner() == iPlayer and not city:IsOriginalCapital()
 	and city:GetOriginalOwner() == iPlayer then
-		HanChronicleBump("SVC_CITY")
+		local cname = ""
+		pcall(function() cname = city:GetName() end)
+		print(string.format("[Han] Chronicle 自建城 %s (%d,%d) 原主=%s",
+			tostring(cname), x, y, tostring(city:GetOriginalOwner())))
+		HanChronicleBump("SVC_CITY", 1, cname)
+	else
+		print(string.format("[Han] Chronicle 建城未计数 (%d,%d) city=%s owner=%s origOwner=%s isOrigCap=%s",
+			x, y, tostring(city ~= nil),
+			city and tostring(city:GetOwner()) or "-",
+			city and tostring(city:GetOriginalOwner()) or "-",
+			city and tostring(city:IsOriginalCapital()) or "-"))
 	end
 end)
 
@@ -1588,7 +1607,11 @@ end)
 GameEvents.UnitCreated.Add(function(iPlayer, iUnit, iUnitType, x, y)
 	if not HanChronicleTarget(iPlayer) then return end
 	local u = Players[iPlayer]:GetUnitByID(iUnit)
-	if u and not u:IsDead() and u:IsGreatPerson() then HanChronicleBump("SVC_GP") end
+	if u and not u:IsDead() and u:IsGreatPerson() then
+		local uname = ""
+		pcall(function() uname = u:GetName() end)
+		HanChronicleBump("SVC_GP", 1, uname)
+	end
 end)
 
 GameEvents.CityCreated.Add(function(iPlayer, iCity, iProject, bGold, bFaith)
@@ -1597,7 +1620,9 @@ GameEvents.CityCreated.Add(function(iPlayer, iCity, iProject, bGold, bFaith)
 	local t = info and info.Type
 	if t == "PROJECT_HAN_ELITE_RIDER_TRAINING"
 	or t == "PROJECT_HAN_ELITE_MECH_TRAINING" then
-		HanChronicleBump("WAR_ELITE")
+		local pname = ""
+		pcall(function() pname = Locale.Lookup(info.Description) end)
+		HanChronicleBump("WAR_ELITE", 1, pname)
 	end
 end)
 
@@ -1608,6 +1633,10 @@ GameEvents.PlayerDoTurn.Add(function(iPlayer)
 	if HanChronicleTarget(iPlayer) then
 		HanChroniclePolicies.ApplyTurnEffects()
 		HanChroniclePolicies.SyncMayiPromotions()
+		-- 每回合对账自建城：PlayerCityFounded 有静默漏计的可能
+		-- （此前只在读档时对账一次，中途建的城永远补不上）。
+		-- 只遍历自己的城市，开销可忽略。
+		pcall(HanChronicleData.SyncCities)
 		HanChronicleData.NotifyChanged()
 	end
 end)

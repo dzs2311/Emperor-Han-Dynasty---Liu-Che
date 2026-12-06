@@ -1156,8 +1156,11 @@ if Game.GetGameTurn and Game.GetGameTurn() > 0 then RefreshMarks() end
 
 --==========================================================================================================================
 -- 对外接口：供「大汉总览」的都护页读取，避免总览自己重复实现辖区判定
---   都护府的真实含义是「辖区内有城邦的城市」，不是「拥有 BUILDING_DUHU」——
---   后者由 Trait_FreeBuilding 发给每座城，无法用来区分。
+--   2026-12-06 更正：这条注释原先写着「BUILDING_DUHU 由 Trait_FreeBuilding
+--   免费发给每座城，无法用来区分」——实际全工程既没有 Trait_FreeBuilding，
+--   也没有 Building_FreeBuilding 发放它。都护府是玩家手动建造的 UB
+--   （Cost 25 / 前置 TECH_ANIMAL_HUSBANDRY），所以「是否拥有建筑」
+--   就是最准确的判据，HUD 计数已改为按建筑统计。
 --==========================================================================================================================
 HanDuhu = HanDuhu or {}
 
@@ -1181,12 +1184,22 @@ function HanDuhu.GetDuhuCities(iPlayer)
 			if not c:IsPuppet() then
 				local states = getNearbyCityStates(c)
 				if states and #states > 0 then
-					out[#out + 1] = { city = c, states = states, count = #states }
+					-- hasDuhu：该城是否真的建了都护府（不是「挨着城邦」就算）
+					local has = false
+					pcall(function() has = c:IsHasBuilding(g_DuhuID) end)
+					out[#out + 1] = {
+						city = c, states = states, count = #states,
+						hasDuhu = has,
+					}
 				end
 			end
 		end
 	end)
-	table.sort(out, function(a, b) return a.count > b.count end)
+	table.sort(out, function(a, b)
+		-- 已建都护府的排前面，其次按辖区城邦数
+		if a.hasDuhu ~= b.hasDuhu then return a.hasDuhu end
+		return a.count > b.count
+	end)
 	return out
 end
 

@@ -68,7 +68,7 @@
 		<Text>保底</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_BADGE_HOU">
-		<Text>侯国 +1</Text>
+		<Text>侯国+1</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WU">
 		<Text>武功爵 {1_Num} · {2_Str}</Text>
@@ -77,7 +77,7 @@
 		<Text>政策 · </Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WEI">
-		<Text>军卫名额 {1_Num}</Text>
+		<Text>军卫{1_Num}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK">
 		<Text>爵位{1_Num}</Text>

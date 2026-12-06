@@ -92,9 +92,17 @@ local function AddPoints(u, pts)
 	SetD(u, d)
 	if d.MIL > oldMil then
 		-- 一次战斗可能连升数级，按实际级数计数，而不是每次战斗只算 1。
-		HanChronicleData.AddCounter("WAR_LEVEL", d.MIL - oldMil)
+		local okC, resC = pcall(function()
+			return HanChronicleData.AddCounter("WAR_LEVEL", d.MIL - oldMil)
+		end)
+		print(string.format("[Han] LEVELUP diag: unit=%s %d->%d counter=%s ok=%s",
+			tostring(u:GetName()), oldMil, d.MIL, tostring(resC), tostring(okC)))
 		LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", d.MIL)
-		pcall(function() HanChronicleData.AddMeritLog("MIL", d.MIL) end)
+		pcall(function()
+		local un = ""
+		pcall(function() un = u:GetName() end)
+		HanChronicleData.AddMeritLog("MIL", d.MIL, un)
+	end)
 	end
 	if g_Unit and g_Unit:GetID() == u:GetID() then RefreshAll() end
 end
@@ -413,7 +421,11 @@ function BuyLevel(lv)
 			GrantWu(u, lv)
 			SetD(u, d)
 			LuaEvents.HanMerit_LevelUp(u:GetID(), "WU", lv)
-			pcall(function() HanChronicleData.AddMeritLog("WU", lv) end)
+			pcall(function()
+		local un = ""
+		pcall(function() un = u:GetName() end)
+		HanChronicleData.AddMeritLog("WU", lv, un)
+	end)
 			CloseConfirm()
 			RefreshAll()
 		end)
@@ -436,7 +448,11 @@ local function Convert()
 			end
 			SetD(u, d)
 			LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", d.MIL)
-			pcall(function() HanChronicleData.AddMeritLog("MIL", d.MIL) end)
+			pcall(function()
+		local un = ""
+		pcall(function() un = u:GetName() end)
+		HanChronicleData.AddMeritLog("MIL", d.MIL, un)
+	end)
 			CloseConfirm()
 			RefreshAll()
 		end)

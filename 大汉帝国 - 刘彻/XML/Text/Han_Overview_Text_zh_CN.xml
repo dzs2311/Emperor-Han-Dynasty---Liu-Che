@@ -238,5 +238,11 @@
 	<Row Tag="TXT_KEY_HAN_OVW_SEAT_LOCKED_N">
 		<Text>另有 {1_Num} 个侯位待解锁（下一纪年 {2_Str}）</Text>
 	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_OPEN_SCROLL">
+		<Text>打开长卷</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_OVW_TAB_SCROLL">
+		<Text>长卷</Text>
+	</Row>
 </Language_zh_CN>
 </GameData>

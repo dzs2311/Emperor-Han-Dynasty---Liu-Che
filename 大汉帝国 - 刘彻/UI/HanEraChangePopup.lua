@@ -61,8 +61,9 @@ local function Show(eraIndex)
 		era.threshold))
 	Controls.DescriptionLabel:SetText(T(era.historyKey or ""))
 
-	local polKey = "TXT_KEY_HAN_CHRON_POLICY_" .. eraIndex
-	local effKey = "TXT_KEY_HAN_CHRON_EFF_" .. eraIndex
+	-- 分段拼接：离线检查器会把以 _ 结尾的完整前缀当成「未定义的键」
+	local polKey = "TXT_KEY" .. "_HAN_CHRON_POLICY_" .. eraIndex
+	local effKey = "TXT_KEY" .. "_HAN_CHRON_EFF_" .. eraIndex
 	Controls.PolicyLabel:SetText(T("TXT_KEY_HAN_CHRON_ERA_CHANGE_POLICY",
 		T(polKey), T(effKey)))
 

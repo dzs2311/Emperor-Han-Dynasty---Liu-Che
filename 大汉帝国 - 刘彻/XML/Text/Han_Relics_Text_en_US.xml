@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_en_US>
+		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU">
+			<Text>Luoyang Arsenal</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_HELP">
+			<Text>Holds three Han treasures: the Serpent-Slaying Sword, the head of Wang Mang, and the Seal of the Mandate of Heaven.[NEWLINE][ICON_BULLET]Each treasure grants base Culture and Tourism.[NEWLINE][ICON_BULLET]Completing all three grants bonus Culture.[NEWLINE][ICON_BULLET]+50% Tourism from Great Works.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_PEDIA">
+			<Text>The Luoyang Arsenal stored the Han imperial arms and regalia. According to the Book of Han, Emperor Gaozu slew the white serpent believing himself the son of the Red Emperor; his sword was kept there beside the imperial seal and the head of Wang Mang as tokens of the Han mandate.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_STRATEGY">
+			<Text>The Luoyang Arsenal is established automatically when you obtain a treasure from a chronicle event; it cannot be built.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN">
+			<Text>Qilin Pavilion</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_HELP">
+			<Text>Holds four tokens of Emperor Wu's frontier campaigns: Su Wu's staff, the bronze tiger tally, the gilded heaven-offering statue, and the cauldron recovered from the Si River.[NEWLINE][ICON_BULLET]Each grants base Culture and Tourism.[NEWLINE][ICON_BULLET]All four share an era: +3 Culture theme bonus.[NEWLINE][ICON_BULLET]+50% Tourism from Great Works.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_PEDIA">
+			<Text>The Qilin Pavilion stood within the Weiyang Palace. In 51 BC Emperor Xuan commissioned portraits of eleven meritorious officials there, among them Huo Guang and Su Wu, to commemorate the restoration of Han power.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_STRATEGY">
+			<Text>The Qilin Pavilion is established automatically when you obtain a treasure from a chronicle event; it cannot be built.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG">
+			<Text>Shangfang</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_HELP">
+			<Text>Holds three imperial artefacts: the plain silk gauze robe, the Changxin Palace lamp, and the jade-suit sewn with gold thread.[NEWLINE][ICON_BULLET]Each grants base Culture and Tourism.[NEWLINE][ICON_BULLET]The three span three eras: +3 Culture theme bonus.[NEWLINE][ICON_BULLET]+50% Tourism from Great Works.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_PEDIA">
+			<Text>Shangfang was an office under the Privy Treasury responsible for making imperial swords, vessels and fine wares. According to the Book of Han, all carriages, robes, gold and jade for the throne came from its workshops.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_STRATEGY">
+			<Text>Shangfang is established automatically when you obtain a treasure from a chronicle event; it cannot be built.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_QILIN_THEME_1">
+			<Text>Qilin Pavilion · Same Era</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SHANGFANG_THEME_1">
+			<Text>Shangfang · Diverse Eras</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T01">
+			<Text>Sword of the Red Emperor's Son</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T02">
+			<Text>Plain Silk Gauze Robe</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T03">
+			<Text>Head of Wang Mang</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T04">
+			<Text>Seal of the Mandate of Heaven</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T05">
+			<Text>Su Wu's Staff</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T06">
+			<Text>Bronze Tiger Tally</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T07">
+			<Text>Changxin Palace Lamp</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T08">
+			<Text>Gilded Heaven-Offering Statue</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T09">
+			<Text>Cauldron Recovered from the Si River</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_GW_T10">
+			<Text>Jade Suit Sewn with Gold Thread</Text>
+		</Row>
+	</Language_en_US>
+</GameData>

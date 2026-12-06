@@ -202,13 +202,12 @@ function RefreshHouFlags()
 				local m = g_MarkIM:GetInstance()
 				local unit = FounderUnit(rec)
 
-				-- 县名（禁军位用封号）
+				-- 侯国名优先用县名（长平），无封地时才回退到封号（长平侯）
+				-- 2026-12-06：原来禁军位直接显封号，地图上就出现「长平侯」当国名
 				if m.CountyLabel then
-					local nm = ""
-					if slot == 1 then
+					local nm = HanHou.CountyNameOf(rec)
+					if nm == nil or nm == "" then
 						nm = HanHou.TitleOf(rec, slot)
-					else
-						nm = HanHou.CountyNameOf(rec)
 					end
 					m.CountyLabel:SetText(nm)
 				end

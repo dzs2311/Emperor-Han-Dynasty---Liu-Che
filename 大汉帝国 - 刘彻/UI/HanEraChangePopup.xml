@@ -1,17 +1,19 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- 结构照抄原版 NewEraPopup。数值按 924×394 插图 + Grid9DetailThree140 实测边框重算：
+       标题带必须正好 44：MenuTitleCaption 是 Offset 0,20，文字占 20..44。
+       2026-12-06 修：原来写 70，多出 26px 空行（绿条与插图之间）。
        实测底边可见边框占「距底 16..40」（外金线 16..19 / 墨绿 20..33 / 内金线 34..40），
        41px 以上才是透明内腔。所以说明条底缘必须落在距底 40，才能紧贴边框、
        既不压边框也不留透明缝。
-       面板 604 = 标题 70 + 插图 394 + 说明条 100 + 距底 40 -->
+       面板 578 = 标题 44 + 插图 394 + 说明条 100 + 距底 40 -->
 <Context Font="TwCenMT14" FontStyle="Base" Color="Beige" Color1="Black" >
   <Box Style="BGBlock_ClearTopBar" />
 
-  <Box Anchor="C,C" Offset="0,-35" Size="924.394" Color="255,255,255,0" >
+  <Box Anchor="C,C" Offset="0,-48" Size="924.394" Color="255,255,255,0" >
     <Image Anchor="C,C" Offset="0,0" Size="924.394" Hidden="0" ID="EraImage"/>
   </Box>
 
-  <Grid Size="958,604" Anchor="C,C" Offset="0,0" Style="Grid9DetailThree140" >
+  <Grid Size="958,578" Anchor="C,C" Offset="0,0" Style="Grid9DetailThree140" >
 
     <Label Style="MenuTitleCaption" String="TXT_KEY_HAN_CHRON_ERA_CHANGE_TITLE" ID="TitleLabel"/>
 

@@ -215,7 +215,7 @@
 			<Label ID="HouPickCol4" Anchor="L,T" Offset="460,148" Size="50,16" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 			<Box Anchor="L,T" Offset="30,166" Size="540,1" Color="150,120,74,150"/>
 			<ScrollPanel ID="HouPickScroll" Anchor="L,T" Offset="30,174" Size="540,272" Vertical="1">
-				<ScrollBar Style="VertSlider" Length="272" Offset="0.18" Anchor="R,T" AnchorSide="O,I"/>
+				<ScrollBar Style="VertSlider" Length="236" Offset="0.18" Anchor="R,T" AnchorSide="O,I"/>
 				<UpButton   Offset="0.0" Style="ScrollBarUp"   Anchor="R,T" AnchorSide="O,I"/>
 				<DownButton Offset="0.0" Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I"/>
 				<Stack ID="HouPickStack" Anchor="L,T" Offset="0,0" StackGrowth="Bottom" Padding="0"/>

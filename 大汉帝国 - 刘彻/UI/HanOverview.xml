@@ -18,27 +18,33 @@
 		<!-- ==================== 页签：纯文字 + 下划线 ==================== -->
 		<Box Anchor="L,T" Offset="30,44" Size="940,1" Color="141,119,72,90"/>
 
-		<Button ID="TabRank" Anchor="L,T" Offset="170,44" Size="132,30" ConsumeMouse="1">
+		<Button ID="TabScroll" Anchor="L,T" Offset="764,44" Size="132,30" ConsumeMouse="1">
+			<Label ID="TabScrollLabel" Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha"
+			       Font="TwCenMT14" String="TXT_KEY_HAN_OVW_TAB_SCROLL"/>
+			<Box ID="TabScrollLine" Anchor="C,B" Offset="0,-1" Size="100,2" Color="232,212,154,255" Hidden="True"/>
+		</Button>
+
+		<Button ID="TabRank" Anchor="L,T" Offset="104,44" Size="132,30" ConsumeMouse="1">
 			<Label ID="TabRankLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT14"
 			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_TAB_RANK"/>
 			<Box ID="TabRankLine" Anchor="C,B" Offset="0,-1" Size="100,2" Color="232,212,154,255" Hidden="True"/>
 		</Button>
-		<Button ID="TabMerit" Anchor="L,T" Offset="302,44" Size="132,30" ConsumeMouse="1">
+		<Button ID="TabMerit" Anchor="L,T" Offset="236,44" Size="132,30" ConsumeMouse="1">
 			<Label ID="TabMeritLabel" Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha"
 			       String="TXT_KEY_HAN_OVW_TAB_MERIT"/>
 			<Box ID="TabMeritLine" Anchor="C,B" Offset="0,-1" Size="100,2" Color="232,212,154,255" Hidden="True"/>
 		</Button>
-		<Button ID="TabTreasure" Anchor="L,T" Offset="434,44" Size="132,30" ConsumeMouse="1">
+		<Button ID="TabTreasure" Anchor="L,T" Offset="368,44" Size="132,30" ConsumeMouse="1">
 			<Label ID="TabTreasureLabel" Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha"
 			       String="TXT_KEY_HAN_OVW_TAB_TREASURE"/>
 			<Box ID="TabTreasureLine" Anchor="C,B" Offset="0,-1" Size="100,2" Color="232,212,154,255" Hidden="True"/>
 		</Button>
-		<Button ID="TabDuhu" Anchor="L,T" Offset="566,44" Size="132,30" ConsumeMouse="1">
+		<Button ID="TabDuhu" Anchor="L,T" Offset="500,44" Size="132,30" ConsumeMouse="1">
 			<Label ID="TabDuhuLabel" Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha"
 			       String="TXT_KEY_HAN_OVW_TAB_DUHU"/>
 			<Box ID="TabDuhuLine" Anchor="C,B" Offset="0,-1" Size="100,2" Color="232,212,154,255" Hidden="True"/>
 		</Button>
-		<Button ID="TabHou" Anchor="L,T" Offset="698,44" Size="132,30" ConsumeMouse="1">
+		<Button ID="TabHou" Anchor="L,T" Offset="632,44" Size="132,30" ConsumeMouse="1">
 			<Label ID="TabHouLabel" Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha"
 			       String="TXT_KEY_HAN_OVW_TAB_HOU"/>
 			<Box ID="TabHouLine" Anchor="C,B" Offset="0,-1" Size="100,2" Color="232,212,154,255" Hidden="True"/>
@@ -64,9 +70,9 @@
 			<!-- 军功爵最多 12 行：给固定可视高（152..376，共 224 = 7 行），超出的滚动，
 			     否则 12 行会一直排到 y=510，压住下面的武功爵区块。 -->
 			<ScrollPanel ID="RankMilScroll" Anchor="L,T" Offset="36,152" Size="928,224" Vertical="1">
-				<ScrollBar Style="VertSlider" Length="206" Offset="0,18" Anchor="R,T"/>
-				<UpButton Style="ScrollBarUp" Offset="0,0" Anchor="R,T"/>
-				<DownButton Style="ScrollBarDown" Offset="0,0" Anchor="R,B"/>
+				<ScrollBar Style="VertSlider" Length="188" Offset="0,18" Anchor="R,T" AnchorSide="O,I"/>
+				<UpButton Style="ScrollBarUp" Offset="0,0" Anchor="R,T" AnchorSide="O,I"/>
+				<DownButton Style="ScrollBarDown" Offset="0,0" Anchor="R,B" AnchorSide="O,I"/>
 				<Stack ID="RankMilStack" Anchor="L,T" Size="909,224" StackGrowth="Bottom" Padding="2"/>
 			</ScrollPanel>
 
@@ -82,9 +88,9 @@
 			       String="TXT_KEY_HAN_OVW_STATE"/>
 			<!-- 武功爵最多 11 行，同样给固定可视高（434..652，共 218 = 6 行） -->
 			<ScrollPanel ID="RankWuScroll" Anchor="L,T" Offset="36,434" Size="928,218" Vertical="1">
-				<ScrollBar Style="VertSlider" Length="200" Offset="0,18" Anchor="R,T"/>
-				<UpButton Style="ScrollBarUp" Offset="0,0" Anchor="R,T"/>
-				<DownButton Style="ScrollBarDown" Offset="0,0" Anchor="R,B"/>
+				<ScrollBar Style="VertSlider" Length="182" Offset="0,18" Anchor="R,T" AnchorSide="O,I"/>
+				<UpButton Style="ScrollBarUp" Offset="0,0" Anchor="R,T" AnchorSide="O,I"/>
+				<DownButton Style="ScrollBarDown" Offset="0,0" Anchor="R,B" AnchorSide="O,I"/>
 				<Stack ID="RankWuStack" Anchor="L,T" Size="909,218" StackGrowth="Bottom" Padding="2"/>
 			</ScrollPanel>
 		</Container>
@@ -110,6 +116,10 @@
 
 			<GridButton ID="OpenChronicle" Anchor="L,T" Offset="40,362" Size="200,30" Style="BaseButton" ConsumeMouse="1">
 				<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_OPEN_CHRON"/>
+			</GridButton>
+
+			<GridButton ID="OpenScroll" Anchor="L,T" Offset="40,402" Size="200,30" Style="BaseButton" ConsumeMouse="1">
+				<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_OPEN_SCROLL"/>
 			</GridButton>
 		</Container>
 
@@ -172,10 +182,87 @@
 			<Stack ID="HouStack" Anchor="L,T" Offset="40,388" StackGrowth="Bottom" Padding="2"/>
 		</Container>
 
+		<!-- ==================== 页六：长卷（纪事长卷）====================
+		     440×176 事件卡一行两张：440+40+440 = 920，与 Stack 同宽。
+		     行模板全部放在 Context 顶层（Civ5 要求 Instance 深度 1）。 -->
+		<Container ID="PageScroll" Anchor="L,T" Offset="0,0" Size="1000,664" Hidden="True">
+			<Label ID="ScrollSub" Anchor="L,T" Offset="40,84" Size="920,18" ColorSet="Beige_Black_Alpha"/>
+
+			<ScrollPanel ID="ScrollClip" Anchor="L,T" Offset="36,112" Size="928,516" Vertical="1">
+				<ScrollBar Style="VertSlider" Length="480" Offset="0,18" Anchor="R,T" AnchorSide="O,I"/>
+				<UpButton Style="ScrollBarUp" Offset="0,0" Anchor="R,T" AnchorSide="O,I"/>
+				<DownButton Style="ScrollBarDown" Offset="0,0" Anchor="R,B" AnchorSide="O,I"/>
+				<Stack ID="ScrollStack" Anchor="L,T" Size="920,516" StackGrowth="Bottom" Padding="0"/>
+			</ScrollPanel>
+		</Container>
+
+
+
 		<GridButton ID="CloseBtn" Anchor="C,B" AnchorSide="I.O" Offset="0,0" Size="180,34" Style="BaseButton" ConsumeMouse="1">
 			<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_CLOSE"/>
 		</GridButton>
-	</Grid>
+
+</Grid>
+
+	<!-- ==================== 长卷行模板 ==================== -->
+	<Instance Name="ScrollEra">
+		<Container ID="ScEraRoot" Size="920,60">
+			<Box ID="ScEraBg" Anchor="L,T" Offset="0,4" Size="920,52" Color="0,0,0,70"/>
+			<Box ID="ScEraBar" Anchor="L,T" Offset="0,4" Size="3,52" Color="200,168,106,255"/>
+			<Label ID="ScEraName" Anchor="L,T" Offset="16,17" Size="150,26" Font="TwCenMT20"
+			       ColorSet="Beige_Black"/>
+			<Label ID="ScEraTh" Anchor="L,T" Offset="172,23" Size="180,16"
+			       ColorSet="Beige_Black_Alpha"/>
+			<Label ID="ScEraCnt" Anchor="R,T" Offset="16,23" Size="240,16"
+			       ColorSet="Beige_Black_Alpha"/>
+			<Box Anchor="L,T" Offset="0,59" Size="920,1" Color="141,119,72,110"/>
+		</Container>
+	</Instance>
+
+	<Instance Name="ScrollCardRow">
+		<Container ID="ScRowRoot" Size="920,192">
+			<Container ID="ScSideL" Anchor="L,T" Offset="0,0" Size="440,176">
+				<Image ID="ScArtL" Anchor="L,T" Offset="0,0" Size="440,176"/>
+				<Box ID="ScDimL" Anchor="L,T" Offset="0,0" Size="440,176" Color="0,0,0,150" Hidden="True"/>
+				<Box ID="ScVeilL" Anchor="L,T" Offset="0,98" Size="440,78" Color="0,0,0,185"/>
+				<Label ID="ScPtsL" Anchor="L,T" Offset="10,8" Size="90,18" ColorSet="Beige_Black"/>
+				<Label ID="ScStL" Anchor="R,T" Offset="10,8" Size="120,18" ColorSet="Beige_Black_Alpha"/>
+				<Label ID="ScNameL" Anchor="L,T" Offset="12,120" Size="416,20" Font="TwCenMT16"
+				       ColorSet="Beige_Black"/>
+				<Label ID="ScPoemL" Anchor="L,T" Offset="12,142" Size="416,30" WrapWidth="412"
+				       ColorSet="Beige_Black_Alpha"/>
+				<Label ID="ScCondL" Anchor="L,T" Offset="12,142" Size="416,30" WrapWidth="412"
+				       ColorSet="Beige_Black_Alpha" Hidden="True"/>
+			</Container>
+			<Container ID="ScSideR" Anchor="L,T" Offset="480,0" Size="440,176">
+				<Image ID="ScArtR" Anchor="L,T" Offset="0,0" Size="440,176"/>
+				<Box ID="ScDimR" Anchor="L,T" Offset="0,0" Size="440,176" Color="0,0,0,150" Hidden="True"/>
+				<Box ID="ScVeilR" Anchor="L,T" Offset="0,98" Size="440,78" Color="0,0,0,185"/>
+				<Label ID="ScPtsR" Anchor="L,T" Offset="10,8" Size="90,18" ColorSet="Beige_Black"/>
+				<Label ID="ScStR" Anchor="R,T" Offset="10,8" Size="120,18" ColorSet="Beige_Black_Alpha"/>
+				<Label ID="ScNameR" Anchor="L,T" Offset="12,120" Size="416,20" Font="TwCenMT16"
+				       ColorSet="Beige_Black"/>
+				<Label ID="ScPoemR" Anchor="L,T" Offset="12,142" Size="416,30" WrapWidth="412"
+				       ColorSet="Beige_Black_Alpha"/>
+				<Label ID="ScCondR" Anchor="L,T" Offset="12,142" Size="416,30" WrapWidth="412"
+				       ColorSet="Beige_Black_Alpha" Hidden="True"/>
+			</Container>
+		</Container>
+	</Instance>
+
+	<Instance Name="ScrollMeritLine">
+		<Container ID="ScMeritRoot" Size="920,44">
+			<Box Anchor="L,T" Offset="0,0" Size="920,36" Color="200,168,106,26"/>
+			<Box Anchor="L,T" Offset="0,0" Size="2,36" Color="200,168,106,170"/>
+			<Label ID="ScMeritLbl" Anchor="L,T" Offset="14,9" Size="90,18"
+			       ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_SCROLL_MERIT"/>
+			<Label ID="ScMeritVal" Anchor="L,T" Offset="106,7" Size="70,20" Font="TwCenMT16"
+			       ColorSet="Beige_Black"/>
+			<Label ID="ScMeritBrk" Anchor="L,T" Offset="182,10" Size="700,16"
+			       ColorSet="Beige_Black_Alpha"/>
+		</Container>
+	</Instance>
+
 
 	<!-- ==================== 模板 ==================== -->
 
@@ -211,16 +298,21 @@
 	</Instance>
 
 	<Instance Name="OvRelicCell">
-		<Container ID="RelicRoot" Size="170,146">
-			<Box ID="RelicBg" Anchor="L,T" Offset="0,0" Size="170,146" Color="0,0,0,110"/>
+		<Container ID="RelicRoot" Size="170,176">
+			<!-- 点击层：Container 不接收鼠标事件，必须用 Box + ConsumeMouse -->
+			<Box ID="RelicBg" Anchor="L,T" Offset="0,0" Size="170,176"
+			     Color="0,0,0,110" ConsumeMouse="1"/>
 			<Box Anchor="L,T" Offset="0,0" Size="170,1" Color="141,119,72,110"/>
-			<Box Anchor="L,T" Offset="0,145" Size="170,1" Color="141,119,72,110"/>
-			<Image ID="RelicIcon" Anchor="C,T" Offset="0,6" Size="170,120"/>
-			<Label ID="RelicGlyph" Anchor="C,B" Offset="-8,24" Size="40,20" Font="TwCenMT16"
+			<Box Anchor="L,T" Offset="0,175" Size="170,1" Color="141,119,72,110"/>
+			<!-- 图占上部 120 高（格子加高到 176，文字排在图下方，互不重叠） -->
+			<Image ID="RelicIcon" Anchor="C,T" Offset="0,0" Size="170,120"/>
+			<Box ID="RelicIconEmpty" Anchor="C,T" Offset="0,0" Size="170,120"
+			     Color="0,0,0,150"/>
+			<Label ID="RelicGlyph" Anchor="R,T" Offset="6,96" Size="40,20" Font="TwCenMT16"
 			       ColorSet="Beige_Black_Alpha"/>
-			<Label ID="RelicName" Anchor="C,T" Offset="0,84" Size="164,18"
+			<Label ID="RelicName" Anchor="C,T" Offset="0,122" Size="164,18"
 			       ColorSet="Beige_Black_Alpha"/>
-			<Label ID="RelicSrc" Anchor="C,T" Offset="0,104" Size="164,16"
+			<Label ID="RelicSrc" Anchor="C,T" Offset="0,144" Size="164,16"
 			       ColorSet="Beige_Black_Alpha"/>
 		</Container>
 	</Instance>

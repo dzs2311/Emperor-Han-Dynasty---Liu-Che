@@ -798,7 +798,10 @@ function HanHou.Enfeoff(unit, slot, cand)
 
 	-- 册封即列侯；编年计数在侯国数据落档后追加，保留 HANHOU 段。
 	EnsureLiehou(p, t[slot])
-	local counted = HanChronicleData.RecordEnfeoffment(slot)
+	-- 传侯国名（县名），让长卷能记录「封了哪个侯国」
+	local houName = ""
+	pcall(function() houName = HanHou.CountyNameOf(t[slot]) end)
+	local counted = HanChronicleData.RecordEnfeoffment(slot, houName)
 	if not counted then
 		-- 写入失败不静默吞掉：回滚侯国数据，避免玩家误以为册封已完成。
 		t[slot] = nil
