@@ -248,8 +248,12 @@ function R.EnsureMifu(p)
 				local ok3 = pcall(function() city:SetNumRealBuilding(bid, 1) end)
 				if ok3 then
 					print("[Han] Relics: " .. HOUSES[house].building .. " 立于首都")
-					-- 新馆落成 → 请求显示该馆插画（宝物优先，见 HanRelicPopup.ShowHouse）
-					pcall(function() LuaEvents.HanRelics_ShowHouse(house) end)
+					-- 新馆落成 → 请求显示该馆插画。
+					-- 但「因获得宝物而建馆」时不弹：紧接着就要弹宝物窗，
+					-- 馆插画会被当场顶掉，玩家只看到一闪。
+					if not R._granting then
+						pcall(function() LuaEvents.HanRelics_ShowHouse(house) end)
+					end
 				else
 					print("[Han] Relics: " .. HOUSES[house].building .. " 建立失败")
 				end
@@ -431,8 +435,11 @@ function R.Grant(id)
 		return true                     -- 已拥有，幂等
 	end
 
-	-- 先落杰作，再记账：这样即使杰作失败也能看出问题
+	-- 先落杰作，再记账：这样即使杰作失败也能看出问题。
+	-- _granting 期间抑制馆落成插画，避免与宝物窗抢占。
+	R._granting = true
 	R.PlaceGreatWork(Player(), id)
+	R._granting = false
 
 	R.SetMask(m + bit)
 	print(string.format("[Han] Relics: 获得 %s（%s），共 %d 件",

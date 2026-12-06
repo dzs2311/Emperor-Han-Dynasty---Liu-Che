@@ -118,9 +118,6 @@
 				<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_OPEN_CHRON"/>
 			</GridButton>
 
-			<GridButton ID="OpenScroll" Anchor="L,T" Offset="40,402" Size="200,30" Style="BaseButton" ConsumeMouse="1">
-				<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_OPEN_SCROLL"/>
-			</GridButton>
 		</Container>
 
 		<!-- ==================== 页三：宝物 ==================== -->
@@ -130,23 +127,23 @@
 			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_MIFU"/>
 			<!-- 5 列 × 2 行：5×170 + 4×12 = 898 ≤ 920 -->
 			<Stack ID="RelicStackA" Anchor="L,T" Offset="40,136" StackGrowth="Right" Padding="12"/>
-			<Stack ID="RelicStackB" Anchor="L,T" Offset="40,286" StackGrowth="Right" Padding="12"/>
+			<Stack ID="RelicStackB" Anchor="L,T" Offset="40,304" StackGrowth="Right" Padding="12"/>
 
 			<!-- 主题组合提示 -->
-			<Label ID="RelicTheme" Anchor="L,T" Offset="40,438" Size="920,18" Font="TwCenMT16"
+			<Label ID="RelicTheme" Anchor="L,T" Offset="40,558" Size="920,18" Font="TwCenMT16"
 			       ColorSet="Beige_Black_Alpha"/>
 
 			<!-- 整理秘府：收回被挪到别处的宝物并按序重排 -->
-			<GridButton ID="RelicTidy" Anchor="L,T" Offset="40,462" Size="150,30"
+			<GridButton ID="RelicTidy" Anchor="L,T" Offset="40,580" Size="150,30"
 			            Style="BaseButton" ConsumeMouse="1">
 				<Label ID="RelicTidyLabel" Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black"/>
 			</GridButton>
-			<Label ID="RelicTidyMsg" Anchor="L,T" Offset="200,468" Size="760,18" Font="TwCenMT16"
+			<Label ID="RelicTidyMsg" Anchor="L,T" Offset="200,586" Size="760,18" Font="TwCenMT16"
 			       ColorSet="Beige_Black_Alpha"/>
 
-			<Label Anchor="L,T" Offset="40,452" Size="600,18" Font="TwCenMT16"
+			<Label Anchor="L,T" Offset="40,476" Size="600,18" Font="TwCenMT16"
 			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_SET"/>
-			<Stack ID="SetStack" Anchor="L,T" Offset="40,476" StackGrowth="Right" Padding="12"/>
+			<Stack ID="SetStack" Anchor="L,T" Offset="40,496" StackGrowth="Right" Padding="12"/>
 		</Container>
 
 		<!-- ==================== 页四：都护 ==================== -->
@@ -298,12 +295,12 @@
 	</Instance>
 
 	<Instance Name="OvRelicCell">
-		<Container ID="RelicRoot" Size="170,176">
+		<Container ID="RelicRoot" Size="170,164">
 			<!-- 点击层：Container 不接收鼠标事件，必须用 Box + ConsumeMouse -->
-			<Box ID="RelicBg" Anchor="L,T" Offset="0,0" Size="170,176"
+			<Box ID="RelicBg" Anchor="L,T" Offset="0,0" Size="170,164"
 			     Color="0,0,0,110" ConsumeMouse="1"/>
 			<Box Anchor="L,T" Offset="0,0" Size="170,1" Color="141,119,72,110"/>
-			<Box Anchor="L,T" Offset="0,175" Size="170,1" Color="141,119,72,110"/>
+			<Box Anchor="L,T" Offset="0,163" Size="170,1" Color="141,119,72,110"/>
 			<!-- 图占上部 120 高（格子加高到 176，文字排在图下方，互不重叠） -->
 			<Image ID="RelicIcon" Anchor="C,T" Offset="0,0" Size="170,120"/>
 			<Box ID="RelicIconEmpty" Anchor="C,T" Offset="0,0" Size="170,120"
@@ -312,7 +309,7 @@
 			       ColorSet="Beige_Black_Alpha"/>
 			<Label ID="RelicName" Anchor="C,T" Offset="0,122" Size="164,18"
 			       ColorSet="Beige_Black_Alpha"/>
-			<Label ID="RelicSrc" Anchor="C,T" Offset="0,144" Size="164,16"
+			<Label ID="RelicSrc" Anchor="C,T" Offset="0,142" Size="164,16"
 			       ColorSet="Beige_Black_Alpha"/>
 		</Container>
 	</Instance>

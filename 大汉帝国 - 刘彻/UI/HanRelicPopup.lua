@@ -89,13 +89,17 @@ local function ShowFor(idOrIndex, maybeIndex)
 	print(string.format("[Han] RelicPopup show: id=%s index=%s",
 		tostring(relicId), tostring(index)))
 	g_Data = { index = index, id = relicId }
+	g_RenderedFor = nil              -- 新内容，允许重新渲染
 
-	-- 标准弹窗顺序（与原版一致）：先解除隐藏（触发 ShowHideHandler 渲染），
-	-- 再入队。**不要**两个都调两遍，否则会重复入队，
-	-- 残留项会挡住后续所有 popup（包括原版奇观完成弹窗）。
-	-- 只解除隐藏：由 ShowHideHandler 渲染（与原版一致，且只渲染一次）。
-	-- 不要再在这里直接调 Render —— 那会和 handler 各加载一次纹理。
-	ContextPtr:SetHide(false)
+	-- 已经在显示（例如刚弹过馆插画）：直接换内容。
+	-- 此时 SetHide(false) 是空操作，不会触发 ShowHideHandler，
+	-- 若不显式调 Render，画面会停在上一张图上。
+	if not ContextPtr:IsHidden() then
+		Render()
+		return
+	end
+
+	ContextPtr:SetHide(false)        -- 触发 ShowHideHandler → Render
 	UIManager:QueuePopup(ContextPtr, PopupPriority.GreatWorkPopup)
 end
 LuaEvents.HanRelics_ShowGreatWork.Add(ShowFor)
@@ -111,12 +115,13 @@ LuaEvents.HanRelics_ShowByRelicId.Add(ShowForRelicId)
 -- 馆落成插画：宝物弹窗优先，正在显示时直接跳过（三馆同时建只显示第一个）
 local function ShowHouse(house)
 	if not house then return end
-	if g_Data then
-		print("[Han] RelicPopup showHouse 跳过（宝物优先）: " .. tostring(house))
+	if not ContextPtr:IsHidden() then
+		print("[Han] RelicPopup showHouse 跳过（已在显示）: " .. tostring(house))
 		return
 	end
 	print("[Han] RelicPopup showHouse: " .. tostring(house))
 	g_Data = { kind = "house", house = house }
+	g_RenderedFor = nil
 	ContextPtr:SetHide(false)
 	UIManager:QueuePopup(ContextPtr, PopupPriority.GreatWorkPopup)
 end
@@ -319,8 +324,13 @@ function ShowHideHandler(bIsHide, bInitState)
 		ContextPtr:ClearUpdate()
 		pcall(function() Controls.GreatWorkSplash:UnloadTexture() end)
 		g_AnimUpdate = nil
-		g_Data = nil
-		g_RenderedFor = nil
+		-- 关键：**不清空 g_Data**。
+		--   原版 GreatWorkPopup 的 g_PopupInfo 只在 OnPopup 里设置一次，
+		--   隐藏分支（L168-176）里从不清空。因为本弹窗被更高优先级的窗口
+		--   （如历史事件弹窗）盖住时会经历一次 hide→show，
+		--   若这时把数据清了，重新显示出来就是一块空白。
+		--   实测日志：texture ok=true 之后 "g_Data 为空，跳过"，正是此因。
+		g_RenderedFor = nil          -- 但要允许下次显示重新渲染（纹理已卸载）
 		return
 	end
 

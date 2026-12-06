@@ -332,7 +332,16 @@ local function RenderTreasurePage()
 			row.RelicIconEmpty:SetSizeVal(170, 120)
 			row.RelicIconEmpty:SetHide(has)
 		end)
-		row.RelicGlyph:SetText(has and RELIC_GLYPH[num] or "？")
+		-- 有插画就把单字藏起来：字压在图上会糊，插画本身已经说明器物
+		pcall(function()
+			if artFile then
+				row.RelicGlyph:SetText("")
+				row.RelicGlyph:SetHide(true)
+			else
+				row.RelicGlyph:SetText("？")
+				row.RelicGlyph:SetHide(false)
+			end
+		end)
 
 		-- 已获得的格子可点击，弹原版杰作窗看大图
 		-- 点击层用 RelicBg（Box）：Container 收不到鼠标事件
