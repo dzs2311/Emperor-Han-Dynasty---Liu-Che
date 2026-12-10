@@ -59,13 +59,6 @@ UPDATE UnitPromotions SET IgnoreDamageChance = 15, MaxHitPointsChange = 60 WHERE
 UPDATE UnitPromotions SET MeleeDefenseMod = 25, IgnoreDamageChance = 20, MeleeAttackModifier = 10 WHERE Type = 'PROMOTION_HAN_WU_11';
 
 -- 图标图集：8×8，五档
-INSERT OR REPLACE INTO IconTextureAtlases (Atlas, IconSize, Filename, IconsPerRow, IconsPerColumn)
-VALUES
-	('Han_Merit_fill_atlas', 160, 'Han_Merit_fill_160.dds', 8, 8),
-	('Han_Merit_fill_atlas', 96,  'Han_Merit_fill_96.dds',  8, 8),
-	('Han_Merit_fill_atlas', 80,  'Han_Merit_fill_80.dds',  8, 8),
-	('Han_Merit_fill_atlas', 64,  'Han_Merit_fill_64.dds',  8, 8),
-	('Han_Merit_fill_atlas', 32,  'Han_Merit_fill_32.dds',  8, 8);
 
 INSERT OR REPLACE INTO IconTextureAtlases (Atlas, IconSize, Filename, IconsPerRow, IconsPerColumn)
 VALUES
