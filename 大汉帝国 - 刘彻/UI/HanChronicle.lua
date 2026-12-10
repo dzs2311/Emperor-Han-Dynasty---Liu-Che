@@ -408,8 +408,13 @@ local function RenderProgressPage()
 
 	Controls.WarValue:SetText(Fmt(war))
 	Controls.ServiceValue:SetText(Fmt(svc))
-	Controls.WarFill:SetSizeVal(math.floor(440 * math.min(1, war / 138)), 5)
-	Controls.ServiceFill:SetSizeVal(math.floor(440 * math.min(1, svc / 124)), 5)
+	-- 分母取自 COUNTER_DEFS 的 cap×points 合计，不再硬编码 138 / 124
+	local maxWar = HanChronicleData.GetMaxWarPoints and HanChronicleData.GetMaxWarPoints() or 138
+	local maxSvc = HanChronicleData.GetMaxServicePoints and HanChronicleData.GetMaxServicePoints() or 124
+	if maxWar <= 0 then maxWar = 138 end
+	if maxSvc <= 0 then maxSvc = 124 end
+	Controls.WarFill:SetSizeVal(math.floor(440 * math.min(1, war / maxWar)), 5)
+	Controls.ServiceFill:SetSizeVal(math.floor(440 * math.min(1, svc / maxSvc)), 5)
 
 	RenderBreakdown()
 

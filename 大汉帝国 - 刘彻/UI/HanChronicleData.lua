@@ -177,11 +177,33 @@ local COUNTER_DEFS = {
 	SVC_ALLY = { points = 1, cap = 16 },
 	SVC_GP = { points = 1, cap = 25 },
 	SVC_CITY = { points = 1, cap = 12 },
-	SVC_EVENT = { points = 1, cap = 20 },
+	-- 事件共 53 条；cap 是次数上限，必须 ≥ 53 否则后面的条目完全不计。
+	-- points 由 1 降到 0.5，使事功满值仍约 26.5，总功勋 262 → 268.5，
+	-- 末代阈值 208 的占比 79.4% → 77.5%，阈值无需调整。
+	SVC_EVENT = { points = 0.5, cap = 53 },
 }
 
 HanChronicleData.COUNTER_ORDER = COUNTER_ORDER
 HanChronicleData.COUNTER_DEFS = COUNTER_DEFS
+
+-- 战功 / 勤功的**理论满值**（cap × points），供 UI 画进度条分母。
+-- UI 不写死数字：以后调整 COUNTER_DEFS 不用再改界面。
+-- 注意 SVC_WONDER 的 overflowPoints 属于溢出奖励，不计入本满值。
+local function maxPointsByPrefix(prefix)
+	local t = 0
+	for k, d in pairs(COUNTER_DEFS) do
+		if string.sub(k, 1, #prefix) == prefix then
+			t = t + d.cap * d.points
+		end
+	end
+	return t
+end
+
+function HanChronicleData.GetMaxWarPoints() return maxPointsByPrefix("WAR_") end
+function HanChronicleData.GetMaxServicePoints() return maxPointsByPrefix("SVC_") end
+function HanChronicleData.GetMaxMeritPoints()
+	return HanChronicleData.GetMaxWarPoints() + HanChronicleData.GetMaxServicePoints()
+end
 
 local SCRIPT_PREFIX = "HANCHRON="
 local ALLY_PREFIX = "HANCHRON_ALLIES="
