@@ -22,6 +22,7 @@ include("HanEventsTrigger")
 
 local g_EventId = nil       -- 当前显示的事件 ID
 local g_Open = false
+local g_SkipLogged = nil    -- 上一次打印「已有弹窗」的事件 id（日志节流用）
 local g_TimerHeld = false
 local g_FirstShown = false
 
@@ -241,7 +242,7 @@ local function Chosen(opt)
 	print(string.format("[Han] Event %s 选 %s", id, opt == 1 and "甲" or "乙"))
 	LuaEvents.HanEvents_Chosen(id, opt)
 
-	Hide()
+	Hide(true)      -- 接力：队列里还有就直接弹下一条
 
 	-- 调试：连点浏览下一条未完成事件
 	if HanEventsDebug and HanEventsDebug.ENABLE and HanEventsDebug.CHAIN then
@@ -260,7 +261,10 @@ end
 --==========================================================================================================================
 -- 对外暴露为全局：其他 Context 与离线测试需要能关掉弹窗。
 -- （Context 内的 local 函数在测试桩里不可见）
-function HideEventPopup()
+-- bChain = true 时，关闭后自动接上队列里的下一条。
+--   只有「选项已确认」才传 true；按 Esc 关闭不接力（玩家主动中断），
+--   队列保留，等下一次 CheckAll 再弹。
+function HideEventPopup(bChain)
 	if not g_Open then return end
 	UIManager:DequeuePopup(ContextPtr)
 	if g_TimerHeld and UI.decTurnTimerSemaphore then
@@ -268,8 +272,15 @@ function HideEventPopup()
 		g_TimerHeld = false
 	end
 	g_Open = false
+	g_SkipLogged = nil
 	ContextPtr:SetHide(true)
 	pcall(function() LuaEvents.HanOverlayVisibility("event", false) end)
+
+	-- 纪年跳级/多条同时达成时，CheckAll 会一次入队多条；
+	-- 若不在这里接上，要等下一个游戏事件（可能很久）才弹下一条。
+	if bChain and HanEventsTrigger and HanEventsTrigger.ShowQueued then
+		pcall(function() HanEventsTrigger.ShowQueued() end)
+	end
 end
 Hide = HideEventPopup
 
@@ -291,7 +302,13 @@ function Show(id)
 	end
 
 	if g_Open then
-		print("[Han] Event: 已有弹窗，跳过 " .. tostring(id))
+		-- 日志节流：CheckAll 由 10 个游戏事件驱动（单位创建、击杀、建城……），
+		-- 弹窗开着时它们都会走到这里，每次打印会刷屏（实测一帧 73 行）。
+		-- 同一 id 只记一次，Show 成功时重置。
+		if g_SkipLogged ~= id then
+			g_SkipLogged = id
+			print("[Han] Event: 已有弹窗，跳过 " .. tostring(id))
+		end
 		return
 	end
 

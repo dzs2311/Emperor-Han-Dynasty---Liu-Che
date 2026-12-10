@@ -489,6 +489,23 @@ LoadVars()
 -- 供调试/外部调用
 function TR.ForceCheck() CheckAll() end
 function TR.ReloadVars() LoadVars() end
+-- 弹窗关闭后调用：队列里还有内容就按 CheckAll 的同一规则弹下一条。
+-- 排序与 CheckAll 保持一致（era 升序，同 era 按 id），否则接续顺序会乱。
+function TR.ShowQueued()
+	local q = HanEventsData.GetQueue()
+	if not q or #q == 0 then return nil end
+	table.sort(q, function(a, b)
+		local ea, eb = HanEventsData.Get(a), HanEventsData.Get(b)
+		if not ea or not eb then return a < b end
+		if ea.era ~= eb.era then return ea.era < eb.era end
+		return a < b
+	end)
+	local id = q[1]
+	print("[Han] Event: 接力弹下一条 " .. tostring(id) .. "（队列余 " .. #q .. "）")
+	pcall(function() LuaEvents.HanEvents_Show(id) end)
+	return id
+end
+
 function TR.ShowFirstUnfinished()
 	for _, ev in ipairs(HanEventsData.LIST) do
 		if not HanEventsData.IsDone(ev.id) then
