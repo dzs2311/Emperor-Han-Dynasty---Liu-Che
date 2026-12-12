@@ -5,7 +5,7 @@
 			<Text>Luoyang Arsenal</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_HELP">
-			<Text>Holds three Han treasures: the Serpent-Slaying Sword, the head of Wang Mang, and the Seal of the Mandate of Heaven.[NEWLINE][ICON_BULLET]Each treasure grants base Culture and Tourism.[NEWLINE][ICON_BULLET]Completing all three grants bonus Culture.[NEWLINE][ICON_BULLET]+50% Tourism from Great Works.</Text>
+			<Text>Holds three Han treasures: the Serpent-Slaying Sword, the head of Wang Mang, and the Seal of the Mandate of Heaven.[NEWLINE][ICON_BULLET]Each treasure grants base Culture and Tourism.[NEWLINE][ICON_BULLET]Completing all three grants bonus Culture.[NEWLINE][ICON_BULLET]+50% Tourism from Great Works.[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied city-state.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_PEDIA">
 			<Text>The Luoyang Arsenal stored the Han imperial arms and regalia. According to the Book of Han, Emperor Gaozu slew the white serpent believing himself the son of the Red Emperor; his sword was kept there beside the imperial seal and the head of Wang Mang as tokens of the Han mandate.</Text>
@@ -17,7 +17,7 @@
 			<Text>Qilin Pavilion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_HELP">
-			<Text>Holds four tokens of Emperor Wu's frontier campaigns: Su Wu's staff, the bronze tiger tally, the gilded heaven-offering statue, and the cauldron recovered from the Si River.[NEWLINE][ICON_BULLET]Each grants base Culture and Tourism.[NEWLINE][ICON_BULLET]All four share an era: +3 Culture theme bonus.[NEWLINE][ICON_BULLET]+50% Tourism from Great Works.</Text>
+			<Text>Holds four tokens of Emperor Wu's frontier campaigns: Su Wu's staff, the bronze tiger tally, the gilded heaven-offering statue, and the cauldron recovered from the Si River.[NEWLINE][ICON_BULLET]Each grants base Culture and Tourism.[NEWLINE][ICON_BULLET]All four share an era: +3 Culture theme bonus.[NEWLINE][ICON_BULLET]+50% Tourism from Great Works.[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied city-state.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_PEDIA">
 			<Text>The Qilin Pavilion stood within the Weiyang Palace. In 51 BC Emperor Xuan commissioned portraits of eleven meritorious officials there, among them Huo Guang and Su Wu, to commemorate the restoration of Han power.</Text>
@@ -29,7 +29,7 @@
 			<Text>Shangfang</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_HELP">
-			<Text>Holds three imperial artefacts: the plain silk gauze robe, the Changxin Palace lamp, and the jade-suit sewn with gold thread.[NEWLINE][ICON_BULLET]Each grants base Culture and Tourism.[NEWLINE][ICON_BULLET]The three span three eras: +3 Culture theme bonus.[NEWLINE][ICON_BULLET]+50% Tourism from Great Works.</Text>
+			<Text>Holds three imperial artefacts: the plain silk gauze robe, the Changxin Palace lamp, and the jade-suit sewn with gold thread.[NEWLINE][ICON_BULLET]Each grants base Culture and Tourism.[NEWLINE][ICON_BULLET]The three span three eras: +3 Culture theme bonus.[NEWLINE][ICON_BULLET]+50% Tourism from Great Works.[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied city-state.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_PEDIA">
 			<Text>Shangfang was an office under the Privy Treasury responsible for making imperial swords, vessels and fine wares. According to the Book of Han, all carriages, robes, gold and jade for the throne came from its workshops.</Text>

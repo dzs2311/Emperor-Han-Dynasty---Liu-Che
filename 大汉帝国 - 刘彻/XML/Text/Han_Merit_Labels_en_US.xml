@@ -295,5 +295,35 @@
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_COND">
 			<Text>诞生 15 位伟人</Text>
 		</Row>
+		<Row Tag="TXT_KEY_HAN_PRESTIGE_TIP_1">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied city-state.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_PRESTIGE_TIP_3">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE] +3 Prestige: all three houses grant three more allies.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_5_PRESTIGE">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE] +1 extra Prestige</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_7_PRESTIGE">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE] +1 extra Prestige</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_8_PRESTIGE">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE] +1 extra Prestige</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_10_PRESTIGE">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE] +1 extra Prestige</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_PRESTIGE_SUM">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE] Prestige {1_Num}   Allies {2_Num}/{3_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_PRESTIGE_HELP">
+			<Text>Prestige caps how many city-state allies you can sustain.[NEWLINE]Base equals your current game era; each of the three treasure houses grants +1; the Yuanfeng, Tianhan, Taishi and Houyuan chronicle eras grant +1 each.[NEWLINE]Exceeding your Prestige accelerates influence decay and causes unhappiness.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_PRESTIGE_SHORT">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE]Prestige</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_PRESTIGE_ALLY_SHORT">
+			<Text>Ally</Text>
+		</Row>
 	</Language_en_US>
 </GameData>

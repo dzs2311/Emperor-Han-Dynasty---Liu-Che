@@ -53,6 +53,20 @@
 		<!--==================================================================================-->
 
 		<!--==================================================================================-->
+
+		<!--==================================================================================-->
+
+		<!--==================================================================================-->
+
+		<!--==================================================================================-->
+
+		<!--==================================================================================-->
+
+		<!--==================================================================================-->
+
+		<!--==================================================================================-->
+
+		<!--==================================================================================-->
 		<!-- 爵位 · 累计效果（自动生成，勿手改）                                         -->
 		<!--   数据源：SQL/Han_Merit.sql 的 UPDATE UnitPromotions                        -->
 		<!--   生成器：.tmp/overview_work/gen_merit_sum_text.py                          -->
@@ -325,6 +339,36 @@
 		</Row>
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_COND">
 			<Text>诞生 15 位伟人</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_PRESTIGE_TIP_1">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_PRESTIGE_TIP_3">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE] 威望 +3：三馆齐备，可多维持 3 个同盟城邦。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_5_PRESTIGE">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE] 额外威望 +1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_7_PRESTIGE">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE] 额外威望 +1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_8_PRESTIGE">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE] 额外威望 +1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_10_PRESTIGE">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE] 额外威望 +1</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_PRESTIGE_SUM">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE] 威望 {1_Num}　盟友 {2_Num}/{3_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_PRESTIGE_HELP">
+			<Text>威望决定可维持的同盟城邦数量。[NEWLINE]基础 = 当前游戏时代；秘府三馆各 +1；元封、天汉、太始、后元各 +1。[NEWLINE]同盟数超过威望时，城邦影响力会加速衰减并带来不满。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_PRESTIGE_SHORT">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE]威望</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_PRESTIGE_ALLY_SHORT">
+			<Text>盟</Text>
 		</Row>
 	</Language_zh_CN>
 </GameData>

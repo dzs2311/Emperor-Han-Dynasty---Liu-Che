@@ -78,9 +78,10 @@ local function CountDuhuStates(p)
 end
 
 -- 顶栏几何（与 HanChronicleHUD.xml 严格一致，改一处必须改另一处）
---   内容宽 374：左边距 16 → 右边界 390
-local BAR_X, BAR_W = 16, 374
-local DOT_X0, DOT_PITCH, DOT_W, DOT_LAST_W = 16, 34, 26, 34
+--   进度条 16 → 326（宽 310），右侧 332..390 留给威望标签
+--   11 个纪年点：pitch 28、点宽 18、末点 30 → Dot10 在 296，结束 326
+local BAR_X, BAR_W = 16, 310
+local DOT_X0, DOT_PITCH, DOT_W, DOT_LAST_W = 16, 28, 18, 30
 
 local g_EraPopupOpen = false
 local g_DiagCount = 0
@@ -89,6 +90,22 @@ local g_FirstShownLogged = false
 --==========================================================================================================================
 -- 刷新
 --==========================================================================================================================
+-- 右对齐辅助：Civ5 的 Label 不支持 TextAnchor，也没有文字宽度 API。
+-- 正确做法（原版 CityBanner 同款）：Label 不给 Size 让引擎自适应，
+-- 再用 Stack:CalculateSize() 量出真实宽度，据此设置 Stack 的 Offset。
+local RIGHT_EDGE = 390      -- 与底部横线（16..390）右缘一致
+
+-- 把 Stack 的右缘对齐到基准线；失败时保持原位，不影响其它逻辑
+local function AlignStackRight(stack, y)
+	if not stack then return end
+	pcall(function()
+		stack:CalculateSize()
+		local w = stack:GetSizeX() or 0
+		if w <= 0 then return end
+		stack:SetOffsetVal(RIGHT_EDGE - w, y)
+	end)
+end
+
 local function Refresh()
 	local p = Players[Game.GetActivePlayer()]
 
@@ -115,7 +132,32 @@ local function Refresh()
 	Controls.EraName:SetText(EraName(cur))
 	Controls.NextEra:SetText(nxt and ("→ " .. EraName(nxt)) or "")
 	local function Fmt(n) return string.format("%g", n or 0) end
-	Controls.Points:SetText(nxt and (Fmt(points) .. " / " .. nxt.threshold) or Fmt(points))
+	local ptxt = nxt and (Fmt(points) .. " / " .. nxt.threshold) or Fmt(points)
+	Controls.Points:SetText(ptxt)
+	AlignStackRight(Controls.PointsStack, 12)
+
+	-- 威望（SP 的 Diplomatic Prestige）：决定可维持的同盟城邦数。
+	-- 大汉通过秘府三馆(+3)与四个后期编年(+4)给 +7 额外威望，
+	-- 原生只出现在城邦 tooltip 里，不在这里显示玩家不会知道来源。
+	-- 只给数值：「盟 5/12」太长；超额时补 ! 告警。
+	if Controls.Prestige then
+		local okP, pretxt = pcall(function()
+			local pl = p
+			if not pl or not pl.GetDiplomaticPrestige then return nil end
+			local prestige = pl:GetDiplomaticPrestige() or 0
+			local over = 0
+			if pl.GetDiplomaticOverextensionCount then
+				over = pl:GetDiplomaticOverextensionCount() or 0
+			end
+			local fmt = over > 0 and "%s%d!" or "%s%d"
+			return string.format(fmt,
+				Locale.ConvertTextKey("TXT_KEY_HAN_PRESTIGE_SHORT"), prestige)
+		end)
+		if okP and pretxt and pretxt ~= "" then
+			Controls.Prestige:SetText(pretxt)
+			AlignStackRight(Controls.PrestigeStack, 34)
+		end
+	end
 
 	Controls.EraName:SetColor(Vector4(0.88, 0.72, 0.40, 1), 0)
 	Controls.NextEra:SetColor(Vector4(0.62, 0.58, 0.47, 1), 0)

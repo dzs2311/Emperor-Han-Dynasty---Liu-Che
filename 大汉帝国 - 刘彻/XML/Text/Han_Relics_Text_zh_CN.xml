@@ -6,7 +6,7 @@
 			<Text>洛阳武库</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_HELP">
-			<Text>收藏汉家三件国宝：赤帝子斩蛇剑、王莽头、受命于天玺。[NEWLINE][ICON_BULLET]每件宝物提供基础文化与旅游。[NEWLINE][ICON_BULLET]三宝齐聚时额外获得文化。[NEWLINE][ICON_BULLET]武库内杰作旅游 +50%。</Text>
+			<Text>收藏汉家三件国宝：赤帝子斩蛇剑、王莽头、受命于天玺。[NEWLINE][ICON_BULLET]每件宝物提供基础文化与旅游。[NEWLINE][ICON_BULLET]三宝齐聚时额外获得文化。[NEWLINE][ICON_BULLET]武库内杰作旅游 +50%。[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_PEDIA">
 			<Text>洛阳武库者，汉家藏兵纳宝之所。《汉书·高帝纪》载高祖醉斩白蛇，自以为赤帝子；及定天下，藏其剑于武库，与传国玺、王莽首同列，为汉室受命之征。</Text>
@@ -80,7 +80,7 @@
 			<Text>麒麟阁</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_HELP">
-			<Text>收藏武帝开边四件信物：苏武持节、铜虎符、祭天金人、泗水捞鼎。[NEWLINE][ICON_BULLET]每件宝物提供基础文化与旅游。[NEWLINE][ICON_BULLET]四件同代，主题加成 +3 文化。[NEWLINE][ICON_BULLET]阁内杰作旅游 +50%。</Text>
+			<Text>收藏武帝开边四件信物：苏武持节、铜虎符、祭天金人、泗水捞鼎。[NEWLINE][ICON_BULLET]每件宝物提供基础文化与旅游。[NEWLINE][ICON_BULLET]四件同代，主题加成 +3 文化。[NEWLINE][ICON_BULLET]阁内杰作旅游 +50%。[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_PEDIA">
 			<Text>麒麟阁在未央宫中，汉宣帝甘露三年图画霍光、苏武等十一功臣于阁上，以彰中兴之业。后世以「功在麒麟」喻勋名不朽。</Text>
@@ -92,7 +92,7 @@
 			<Text>尚方</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_HELP">
-			<Text>收藏汉家三件御用器物：素纱襌衣、长信宫灯、玉匣金缕。[NEWLINE][ICON_BULLET]每件宝物提供基础文化与旅游。[NEWLINE][ICON_BULLET]三件跨越三代，主题加成 +3 文化。[NEWLINE][ICON_BULLET]尚方内杰作旅游 +50%。</Text>
+			<Text>收藏汉家三件御用器物：素纱襌衣、长信宫灯、玉匣金缕。[NEWLINE][ICON_BULLET]每件宝物提供基础文化与旅游。[NEWLINE][ICON_BULLET]三件跨越三代，主题加成 +3 文化。[NEWLINE][ICON_BULLET]尚方内杰作旅游 +50%。[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_PEDIA">
 			<Text>尚方者，少府属官，掌御用刀剑器物之造作。《汉书·百官公卿表》载尚方令丞，凡乘舆服御、金玉珍玩，皆出其手。</Text>

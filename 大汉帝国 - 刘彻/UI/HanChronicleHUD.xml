@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Context ColorSet="Beige_Black" Font="TwCenMT14" FontStyle="Shadow">
 
 	<!-- 编年折叠条 406×88
@@ -29,26 +29,37 @@
 		<!-- Points 固定为左上定位 + 显式 Size：
 		     右锚且不给 Size 时，Civ5 会以锚点为左边界向右扩，文字溢出框外。
 		     312..392（框内 16px 边距），最宽用例「104 / 104」约 66px，不会越界。 -->
-		<Label ID="Points" Anchor="L,T" Offset="312,12" Size="80,18" Font="TwCenMT16" ColorSet="Beige_Black"/>
+		<!-- Points：Label 不给 Size，由 Stack:CalculateSize() 测出文字真实宽度，
+		     再由 Lua 把 Stack 右缘对齐到 390（原版 CityBanner 的做法） -->
+		<Stack ID="PointsStack" Anchor="L,T" Offset="310,12" StackGrowth="Right">
+			<Label ID="Points" Anchor="L,T" Offset="0,0"
+			       Font="TwCenMT16" ColorSet="Beige_Black"/>
+		</Stack>
 
 		<!-- 进度条：3px 细槽，宽 374 -->
-		<Box Anchor="L,T" Offset="16,36" Size="374,3" Color="8,13,11,235"/>
-		<Box Anchor="L,T" Offset="16,36" Size="374,1" Color="72,64,48,200"/>
-		<Box ID="ProgressFill" Anchor="L,T" Offset="16,36" Size="0,3" Color="224,184,96,255"/>
+		<Box Anchor="L,T" Offset="16,36" Size="310,3" Color="8,13,11,235"/>
+		<Box Anchor="L,T" Offset="16,36" Size="310,1" Color="72,64,48,200"/>
+		<Box ID="ProgressFill" Anchor="L,T" Offset="16,36" Size="310,3" Color="224,184,96,255"/>
 
 		<!-- 11 段纪年点：间距 34，已完成(暗金) / 当前(亮金加高) / 未达(深灰)
 		     坐标由 Lua 按 X0 + i*PITCH 重设，此处给初始值 -->
-		<Box ID="Dot0"   Anchor="L,T" Offset="16,45"  Size="26,3" Color="150,120,70,255"/>
-		<Box ID="Dot1"   Anchor="L,T" Offset="50,45"  Size="26,3" Color="150,120,70,255"/>
-		<Box ID="Dot2"   Anchor="L,T" Offset="84,44"  Size="26,5" Color="236,198,112,255"/>
-		<Box ID="Dot3"   Anchor="L,T" Offset="118,45" Size="26,3" Color="58,54,44,255"/>
-		<Box ID="Dot4"   Anchor="L,T" Offset="152,45" Size="26,3" Color="58,54,44,255"/>
-		<Box ID="Dot5"   Anchor="L,T" Offset="186,45" Size="26,3" Color="58,54,44,255"/>
-		<Box ID="Dot6"   Anchor="L,T" Offset="220,45" Size="26,3" Color="58,54,44,255"/>
-		<Box ID="Dot7"   Anchor="L,T" Offset="254,45" Size="26,3" Color="58,54,44,255"/>
-		<Box ID="Dot8"   Anchor="L,T" Offset="288,45" Size="26,3" Color="58,54,44,255"/>
-		<Box ID="Dot9"   Anchor="L,T" Offset="322,45" Size="26,3" Color="58,54,44,255"/>
-		<Box ID="Dot10"  Anchor="L,T" Offset="356,45" Size="34,3" Color="58,54,44,255"/>
+		<Box ID="Dot0"   Anchor="L,T" Offset="16,45"  Size="18,3" Color="150,120,70,255"/>
+		<Box ID="Dot1"   Anchor="L,T" Offset="44,45"  Size="18,3" Color="150,120,70,255"/>
+		<Box ID="Dot2"   Anchor="L,T" Offset="72,44"  Size="18,5" Color="236,198,112,255"/>
+		<Box ID="Dot3"   Anchor="L,T" Offset="100,45" Size="18,3" Color="58,54,44,255"/>
+		<Box ID="Dot4"   Anchor="L,T" Offset="128,45" Size="18,3" Color="58,54,44,255"/>
+		<Box ID="Dot5"   Anchor="L,T" Offset="156,45" Size="18,3" Color="58,54,44,255"/>
+		<Box ID="Dot6"   Anchor="L,T" Offset="184,45" Size="18,3" Color="58,54,44,255"/>
+		<Box ID="Dot7"   Anchor="L,T" Offset="212,45" Size="18,3" Color="58,54,44,255"/>
+		<Box ID="Dot8"   Anchor="L,T" Offset="240,45" Size="18,3" Color="58,54,44,255"/>
+		<Box ID="Dot9"   Anchor="L,T" Offset="268,45" Size="18,3" Color="58,54,44,255"/>
+		<!-- Prestige：同上，宽度自适应后右对齐到 390 -->
+		<Stack ID="PrestigeStack" Anchor="L,T" Offset="332,34" StackGrowth="Right">
+			<Label ID="Prestige" Anchor="L,T" Offset="0,0"
+			       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
+		</Stack>
+
+		<Box ID="Dot10"  Anchor="L,T" Offset="296,45" Size="30,3" Color="58,54,44,255"/>
 
 		<Box Anchor="L,T" Offset="16,55" Size="374,1" Color="150,122,72,175"/>
 
