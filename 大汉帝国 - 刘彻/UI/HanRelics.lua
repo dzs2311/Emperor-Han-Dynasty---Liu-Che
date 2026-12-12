@@ -444,6 +444,11 @@ function R.Grant(id)
 	R.SetMask(m + bit)
 	print(string.format("[Han] Relics: 获得 %s（%s），共 %d 件",
 		id, R.Name(id), R.Count()))
+	-- 珍宝入库给「奇观完成」那一档的音效：
+	-- 库存里没有「获得宝物」专用键，奇观完成是最贴近「珍贵藏品到手」的一个。
+	-- 本文件会被 HanRelicPopup 之类没 include HanChronicleData 的 Context 复用，
+	-- 所以这里只调引擎接口，不依赖任何我们自己的模块。
+	pcall(function() Events.AudioPlay2DSound("AS2D_INTERFACE_WONDER_COMPLETED") end)
 	pcall(function() LuaEvents.HanRelics_Changed() end)
 
 	-- 弹原版杰作窗（HanRelicPopup）。Events are Context 间唯一的通信方式。

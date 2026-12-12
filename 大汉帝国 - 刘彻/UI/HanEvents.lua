@@ -358,6 +358,9 @@ function Show(id)
 
 	ContextPtr:SetHide(false)
 	UIManager:QueuePopup(ContextPtr, PopupPriority.InGameUtmost)
+	-- 弹窗出现：用「通知」那一档轻提示音。
+	-- 放在 QueuePopup 之后，确保是「真的弹出来了」才响。
+	pcall(function() Events.AudioPlay2DSound("AS2D_INTERFACE_NOTIFICATION") end)
 	if UI.incTurnTimerSemaphore then
 		UI.incTurnTimerSemaphore()
 		g_TimerHeld = true

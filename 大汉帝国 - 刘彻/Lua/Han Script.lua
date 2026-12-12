@@ -315,64 +315,122 @@ GameEvents.PlayerCompletedQuest.Add(HanPlayerCompletedMinorCivQuest)
 --------------------------------------------------------------
 -- 乌孙弓骑兵攻击友方单位
 --------------------------------------------------------------
+-- 乌孙弓骑兵可以射击「非交战方」的单位（中立/友方/自己），用于刷信仰。
+--
+-- 原先的实现有三处会让这个功能「偶尔失效」：
+--   ① 只看 pPlot:GetUnit(0) —— 格子上有多个单位时，取到哪一个取决于遍历顺序，
+--      第一个若不是可射击目标就直接判 false；
+--   ② 对自家单位额外要求 unitCount == 1 —— 自家单位叠放时一律失败；
+--   ③ 没有 nil 保护 —— GetUnitByID / GetUnit(0) 返回 nil 时整个回调抛错，
+--      引擎把「回调出错」当成「不允许」，表现就是偶尔点不动。
+-- 另外「格子上只有平民（BaseCombatStrength = 0）」时返回 true 也没意义：
+-- 伤害循环会全部跳过，玩家看到的就是「点了没反应」。
+-- 现在改为：遍历整格，只要存在一个「非交战方且能受伤」的作战单位就放行。
 function OnHanSakaCanRangeAttackAt(iPlayer, iUnit, iX, iY, bNeedWar)
-	local pPlayer = Players[iPlayer]
-	local pUnit = pPlayer:GetUnitByID(iUnit)
-	local pUnitInfo = GameInfo.Units[pUnit:GetUnitType()]
+	local ok, allow = pcall(function()
+		local pPlayer = Players[iPlayer]
+		if not pPlayer then return false end
+		local pUnit = pPlayer:GetUnitByID(iUnit)
+		if not pUnit then return false end
+		if not pUnit:IsHasPromotion(HanSakaID) then return false end
 
-	if pUnit:IsHasPromotion(HanSakaID)
-	then
 		local pPlot = Map.GetPlot(iX, iY)
-		local ePlayer = nil
-		local Range = pUnitInfo.Range
+		if not pPlot then return false end
+		if pPlot == pUnit:GetPlot() then return false end          -- 不能射击自己所在格
 
-		local unitCount = pPlot:GetNumUnits()
-		if Range > 0 and unitCount > 0 and pPlot ~= pUnit:GetPlot() then
-			local pFoundUnit = pPlot:GetUnit(0)
-			ePlayer = Players[pFoundUnit:GetOwner()]
-			if ePlayer and not ePlayer:IsAtWar(pPlayer:GetID())
-			then
-				if pFoundUnit:GetOwner() ~= iPlayer then
-					return true
-				elseif pFoundUnit:GetOwner() == iPlayer and unitCount == 1 then
-					return true
+		local myTeam = pPlayer:GetTeam()
+		local unitCount = pPlot:GetNumUnits() or 0
+		if unitCount <= 0 then return false end
+
+		for i = 0, unitCount - 1 do
+			local u = pPlot:GetUnit(i)
+			if u then
+				local owner = u:GetOwner()
+				-- 只考虑能受伤的作战单位：平民射击没有伤害，等于白点
+				local canHurt = false
+				pcall(function() canHurt = (u:GetBaseCombatStrength() or 0) > 0 end)
+				if canHurt then
+					local other = Players[owner]
+					local atWar = true
+					pcall(function()
+						atWar = Teams[myTeam]:IsAtWar(other:GetTeam())
+					end)
+					-- 交战方由引擎正常处理，不走本回调；这里只放行非交战方
+					if not atWar then return true end
 				end
 			end
 		end
+		return false
+	end)
+	if not ok then
+		print("[Han] Saka CanRangeAttackAt 回调异常: " .. tostring(allow))
+		return false
 	end
-
-	return false
+	return allow == true
 end
 GameEvents.UnitCanRangeAttackAt.Add(OnHanSakaCanRangeAttackAt)
+-- 射击结算：对目标格上所有「作战单位」逐个造成伤害，并按伤害换算信仰。
+-- 同样加了 nil 保护：GetUnitByID / Map.GetPlot / GameInfo.Units 任一为空时
+-- 原先会在这里抛错，整段结算被跳过（表现为「打了但没伤害、没信仰」）。
 function OnHanSakaRangeAttackAt(iPlayer, iUnit, iX, iY)
-	local pPlayer = Players[iPlayer]
-	local pUnit = Players[iPlayer]:GetUnitByID(iUnit)
-	local pPlot = Map.GetPlot(iX, iY)
-	local pUnitInfo = GameInfo.Units[pUnit:GetUnitType()]
-	local iEraID = pPlayer:GetCurrentEra()
+	local ok, err = pcall(function()
+		local pPlayer = Players[iPlayer]
+		if not pPlayer then return end
+		local pUnit = pPlayer:GetUnitByID(iUnit)
+		if not pUnit then return end
+		if not pUnit:IsHasPromotion(HanSakaID) then return end
 
-	-- 乌孙弓骑兵
-	if pUnit:IsHasPromotion(HanSakaID) then
-		local unitCount = pPlot:GetNumUnits()
+		local pPlot = Map.GetPlot(iX, iY)
+		if not pPlot then return end
+
+		local pUnitInfo = GameInfo.Units[pUnit:GetUnitType()]
+		local iEraID = pPlayer:GetCurrentEra() or 0
+		local iXP = (pUnitInfo and pUnitInfo.XPValueAttack) or 2
+
+		local unitCount = pPlot:GetNumUnits() or 0
 		local iFaith = 0
-		if unitCount > 0 then
-			for i = 0, unitCount - 1, 1 do
-				local pFoundUnit = pPlot:GetUnit(i)
-				if pFoundUnit and pFoundUnit:GetBaseCombatStrength() > 0 then
-					local iPrivateerDamage = pUnit:GetRangeCombatDamage(pFoundUnit, nil, false)
-					iPrivateerDamage = math.min(pFoundUnit:GetCurrHitPoints() - 1, iPrivateerDamage)
-					pFoundUnit:ChangeDamage(iPrivateerDamage)
-					pUnit:ChangeExperience(pUnitInfo.XPValueAttack)
-					iFaith = iFaith + math.ceil(math.log(2*iPrivateerDamage+1)) * (1 + iEraID)
+		local iHit = 0
+		for i = 0, unitCount - 1 do
+			local u = pPlot:GetUnit(i)
+			if u then
+				local dmg = 0
+				local hurtable = false
+				pcall(function()
+					hurtable = (u:GetBaseCombatStrength() or 0) > 0
+				end)
+				if hurtable then
+					pcall(function()
+						local d = pUnit:GetRangeCombatDamage(u, nil, false) or 0
+						-- 至少留 1 点血：射友方不该把单位打死
+						d = math.min((u:GetCurrHitPoints() or 1) - 1, d)
+						if d > 0 then
+							u:ChangeDamage(d)
+							dmg = d
+						end
+					end)
+					if dmg > 0 then
+						iHit = iHit + 1
+						pcall(function() pUnit:ChangeExperience(iXP) end)
+						iFaith = iFaith + math.ceil(math.log(2 * dmg + 1)) * (1 + iEraID)
+					end
 				end
 			end
 		end
-		pPlayer:ChangeFaith(iFaith)
 
-		local hex = ToHexFromGrid(Vector2(iX, iY))
-		Events.AddPopupTextEvent(HexToWorld(hex), Locale.ConvertTextKey("+{1_Num}[ICON_PEACE]",iFaith))
+		if iFaith > 0 then
+			pPlayer:ChangeFaith(iFaith)
+			pcall(function()
+				local hex = ToHexFromGrid(Vector2(iX, iY))
+				Events.AddPopupTextEvent(HexToWorld(hex),
+					Locale.ConvertTextKey("+{1_Num}[ICON_PEACE]", iFaith))
+			end)
+		end
+		print(string.format("[Han] Saka 射击 %d 格 / 命中 %d 个单位 / +%d 信仰",
+			unitCount, iHit, iFaith))
+	end)
+	if not ok then
+		print("[Han] Saka RangeAttackAt 回调异常: " .. tostring(err))
 	end
-
 	return 1
 end
 GameEvents.UnitRangeAttackAt.Add(OnHanSakaRangeAttackAt)

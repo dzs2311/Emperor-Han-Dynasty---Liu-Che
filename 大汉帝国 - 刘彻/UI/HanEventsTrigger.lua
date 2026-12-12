@@ -379,6 +379,12 @@ local MAX_PER_TURN = 1
 local g_FiredTurn = -1      -- 本回合计数归属的回合号
 local g_FiredCount = 0      -- 本回合已入队条数
 
+-- 读档抑制：LoadScreenClose 之后引擎会立刻再发一次 ActivePlayerTurnStart，
+-- 此时队列里若还留着存档前的「待选事件」（玩家在弹窗开着时存档就会这样），
+-- 弹窗会直接盖在读档画面上，看着像是读档把事件又弹了一遍。
+-- 记下读档时的回合号，同一回合内只入队、不弹窗；下一回合起恢复正常。
+local g_LoadTurn = nil
+
 local function FireBudgetLeft()
 	local turn = 0
 	pcall(function() turn = Game.GetGameTurn() or 0 end)
@@ -389,6 +395,37 @@ local function FireBudgetLeft()
 	return MAX_PER_TURN - g_FiredCount
 end
 local g_LastQueued = ""
+
+-- 读档后是否允许在本回合自动弹窗
+local function CanAutoShow()
+	if g_LoadTurn == nil then return true end
+	local ok, t = pcall(function() return Game.GetGameTurn() end)
+	if not ok then return true end
+	if t == g_LoadTurn then return false end   -- 仍是读档那一回合：只入队
+	g_LoadTurn = nil                            -- 已经换回合：恢复正常
+	return true
+end
+
+-- 队列清洗：丢掉「已完成」与「不在事件表里」的残留 ID。
+-- 老存档里可能留着已完成的事件（例如旧版队列没清干净），
+-- 若不清掉，CheckAll 会拿它去 Show，弹出一个已经做过的事件。
+local function SanitizeQueue()
+	local q = HanEventsData.GetQueue()
+	local keep = {}
+	local dropped = 0
+	for _, id in ipairs(q) do
+		if HanEventsData.Get(id) and not HanEventsData.IsDone(id) then
+			keep[#keep + 1] = id
+		else
+			dropped = dropped + 1
+		end
+	end
+	if dropped > 0 then
+		HanEventsData.SaveQueue(keep)
+		print(string.format("[Han] Events: 读档清洗队列，丢弃 %d 条残留（队列余 %d）",
+			dropped, #keep))
+	end
+end
 
 local function CheckAll()
 	-- 重入保护：SetScriptData / QueuePopup 等操作可能间接触发我们自己的监听器，
@@ -443,7 +480,11 @@ local function CheckAll()
 	end
 
 	if #q > 0 then
-		pcall(function() LuaEvents.HanEvents_Show(q[1]) end)
+		if CanAutoShow() then
+			pcall(function() LuaEvents.HanEvents_Show(q[1]) end)
+		else
+			print("[Han] Events: 读档同回合只入队，不弹窗（" .. tostring(q[1]) .. "）")
+		end
 	end
 
 	g_InCheck = false
@@ -552,6 +593,9 @@ end)
 -- 交给下一个 ActivePlayerTurnStart 统一处理，条件满足时自然会弹。
 SafeAdd(Events, "LoadScreenClose", function()
 	LoadVars()
+	-- 记下读档回合，供 CanAutoShow 抑制同回合自动弹窗
+	pcall(function() g_LoadTurn = Game.GetGameTurn() end)
+	SanitizeQueue()
 	print("[Han] EventsTrigger ready, era=" .. tostring(HanEventsData.CurrentEra()))
 end)
 

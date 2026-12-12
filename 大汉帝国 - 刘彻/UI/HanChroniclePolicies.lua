@@ -167,7 +167,12 @@ local function SetPolicy(idx, enabled)
 		p:SetHasPolicy(pid, enabled and true or false, true)
 	end)
 	if not ok then return false end
-	return p:HasPolicy(pid) == (enabled and true or false)
+	local changed = (p:HasPolicy(pid) == (enabled and true or false))
+	-- 只在「激活」时给音效；撤销是静默操作，不需要声音
+	if changed and enabled then
+		pcall(function() Events.AudioPlay2DSound("AS2D_INTERFACE_POLICY") end)
+	end
+	return changed
 end
 
 -- 该纪年应自动填到第几个基线槽

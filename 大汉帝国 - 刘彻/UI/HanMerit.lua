@@ -98,6 +98,8 @@ local function AddPoints(u, pts)
 		end)
 		print(string.format("[Han] LEVELUP diag: unit=%s %d->%d counter=%s ok=%s",
 			tostring(u:GetName()), oldMil, d.MIL, tostring(resC), tostring(okC)))
+		-- 升爵音效：用单位晋升那一档，语义完全对应
+		pcall(function() Events.AudioPlay2DSound("AS2D_INTERFACE_UNIT_PROMOTION") end)
 		LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", d.MIL)
 		pcall(function()
 		local un = ""
@@ -424,6 +426,15 @@ function BuyLevel(lv)
 			d.WU = lv
 			GrantWu(u, lv)
 			SetD(u, d)
+			-- 花金币买爵：用购买音；买到顶点（12 级列侯）再补一记奇观完成音
+			pcall(function()
+				Events.AudioPlay2DSound("AS2D_INTERFACE_CITY_SCREEN_PURCHASE")
+			end)
+			if lv >= 11 then
+				pcall(function()
+					Events.AudioPlay2DSound("AS2D_INTERFACE_WONDER_COMPLETED")
+				end)
+			end
 			LuaEvents.HanMerit_LevelUp(u:GetID(), "WU", lv)
 			pcall(function()
 		local un = ""

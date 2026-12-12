@@ -113,6 +113,21 @@ local function ResolveYieldAmount(p, eff, era)
 				cost = p:GetResearchCost(tech) or 0
 			end
 		end)
+		if cost <= 0 then
+			-- 玩家没选科技时 GetCurrentResearch() 返回 -1，成本取不到，
+			-- 原先会直接给出 0（选项显示「科技 +0」）。
+			-- 退而用「当前科研产出 × 8 回合」——这正是大科学家
+			-- BaseBeakersTurnsToCount = 8 的口径，与其它产出同基准。
+			pcall(function()
+				local rate = p:GetScience() or 0
+				if rate > 0 then cost = rate * 8 end
+			end)
+		end
+		if cost <= 0 then
+			-- 科研也是 0（开局第一回合）：给一个随时代增长的下限，
+			-- 保证选项永远能兑付出正数，不出现 0。
+			cost = 300 + 150 * era
+		end
 		return cost * eff.tech / 100
 	end
 
@@ -161,6 +176,10 @@ local function ApplyYield(p, eff)
 
 	local n = ResolveYieldAmount(p, eff, era)
 	n = math.floor(n + 0.5)
+
+	-- 百分比类产出至少给 1：科技/政策成本很低时（开局或刚换科技）
+	-- cost × pct% 会向下取整成 0，卡片写着「科技 +50」却什么都没给。
+	if n < 1 and (eff.merch or eff.tech or eff.pct) then n = 1 end
 
 	-- 记录实际给量，便于日志核对（调试用，不影响逻辑）
 	if eff.merch or eff.tech or eff.pct then
@@ -215,7 +234,9 @@ function F.Preview(eff)
 
 	-- 政策成本 / 科技成本 / 大商人
 	if eff.pct or eff.tech or eff.merch then
-		return math.floor(ResolveYieldAmount(p, eff, era) + 0.5)
+		local n = math.floor(ResolveYieldAmount(p, eff, era) + 0.5)
+		-- 与 ApplyYield 保持一致：百分比类产出至少 1，不为 0
+		return (n < 1) and 1 or n
 	end
 
 	if eff.y then

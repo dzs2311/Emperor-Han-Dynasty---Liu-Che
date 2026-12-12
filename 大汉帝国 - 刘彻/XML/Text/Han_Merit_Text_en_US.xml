@@ -79,7 +79,7 @@
 			<Text>取消</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_MERIT_NO_RANK">
-			<Text>无爵</Text>
+			<Text>士伍</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_MERIT_PROMOTE">
 			<Text>晋爵：%s（军功爵 %d 级）</Text>

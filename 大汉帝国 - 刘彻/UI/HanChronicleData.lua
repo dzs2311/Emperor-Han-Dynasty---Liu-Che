@@ -783,6 +783,8 @@ function HanChronicleData.CheckEraChange()
 	if cur > last then
 		WriteLastEra(cur)
 		LuaEvents.HanChronicle_EraChanged(cur)
+		-- 改元是编年里最重的一次反馈，给一个明确的声音
+		pcall(function() Events.AudioPlay2DSound("AS2D_INTERFACE_NEW_ERA") end)
 		return true
 	end
 

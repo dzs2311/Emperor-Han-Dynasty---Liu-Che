@@ -415,6 +415,8 @@ local function EnsureLiehou(p, r)
 		local pid = GameInfoTypes["PROMOTION_HAN_MIL_" .. i]
 		if pid then u:SetHasPromotion(pid, true) end
 	end
+	-- 封侯是爵位体系的顶点：补一记奇观完成音，与「只升一级爵位」区分开
+	pcall(function() Events.AudioPlay2DSound("AS2D_INTERFACE_WONDER_COMPLETED") end)
 	print("[Han] liehou granted  unit=" .. tostring(r.founder)
 		.. " slot founderType=" .. tostring(r.founderType))
 	return true
