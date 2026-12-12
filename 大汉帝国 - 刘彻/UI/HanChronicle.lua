@@ -1,6 +1,6 @@
 --==========================================================================================================================
 -- 大汉编年 · 详情面板
---   1040 宽贴顶两态：收起 136 / 展开 620
+--   1100 宽贴顶两态：收起 136 / 展开 620
 --   骏马轴（EraAxis）位置恒定，展开区（DetailArea）向下生长
 --==========================================================================================================================
 include("FLuaVector")
@@ -26,9 +26,47 @@ local g_SuspendedForEraPopup = false
 local Refresh
 local RenderPolicyPage      -- 回调先注册，函数体在后面赋值，避免 Lua 5.1 的 local 作用域陷阱
 
+-- 面板宽度与右栏进度条宽度：与 UI/HanChronicle.xml 的 Root / WarFill 保持一致。
+-- 1100 是按「实测文案最长 363px」倒推出来的，改小会让效果文案压到相邻列。
+local PANEL_W = 1100
+local BAR_W   = 488
+-- 顶部点数条：与 HanChronicle.xml 的 Offset="660,128" Size="340,4" 一致
+local PTS_W   = 340
 local COLLAPSED_H = 136
 local EXPANDED_H = 620
 local TOP_OFFSET = 126
+
+--==========================================================================================================================
+-- 纵向自适应
+--
+--   XML 里的坐标是按 620 高写死的。但 620 在 1080p / 1440p 上会白白空出一截，
+--   而内容本身又嫌挤（政策清单只看得见 4 行）。所以初始化时按屏幕实际高度
+--   把余量分给三块滚动区：
+--
+--     可用高度 = 屏幕高 - TOP_OFFSET - 底部留白
+--     目标高度 = clamp(620, 可用, 700)
+--     extra    = 目标 - 基准
+--
+--   给 extra 加上限 700：面板是 C,T 锚定的浮层，超宽屏上拉满会失去「浮层」感；
+--   也不低于 620：任何屏幕都不会比改动前更差（矮屏直接退化为现在的样子）。
+--==========================================================================================================================
+local BASE_DETAIL_H  = 484      -- DetailArea 高
+local BASE_LEFT_BG   = 432      -- 左栏底色块高
+local BASE_RIGHT_BG  = 432      -- 右栏底色块高
+local BASE_ERA_H     = 404      -- 左栏滚动区高
+local BASE_POL_H     = 216      -- 政策清单滚动区高
+local BASE_PROG_H    = 258      -- 进度清单滚动区高
+local BASE_BAR_Y     = 436      -- 底部分隔线 Y
+local BASE_FOOT_Y    = 444      -- 底部提示文字 Y
+local BASE_CLOSE_Y   = 440      -- 关闭按钮 Y
+local BASE_FLOOR_Y   = 398      -- 进度页底注 Y
+local BASE_MID_LEN   = 420      -- 中缝线高
+local BASE_ERA_BAR   = 368      -- 左栏滚动条长
+local BASE_POL_BAR   = 170      -- 政策滚动条长
+local BASE_PROG_BAR  = 222      -- 进度滚动条长
+local BG_X           = 580      -- 右栏 X（资源配置用）
+local H_MIN, H_MAX   = 620, 700
+local BOTTOM_MARGIN  = 44       -- 面板底部至少留这么多（原版底部有世界追踪器等）
 
 local ERAS = HanChronicleData.ERAS
 
@@ -48,9 +86,74 @@ local function Fmt(n)
 end
 
 --==========================================================================================================================
+-- 纵向自适应：把 extra 应用到各控件
+--   extra = 0 时什么都不做（等价于 XML 原样）
+--==========================================================================================================================
+-- 滚动条只有 SetSizeVal / SetSize，没有 SetLength。
+-- 宽度取它当前值（VertSlider 实测 18），只改高度。
+local function GrowBar(c, baseLen, extra)
+	if not c then return end
+	local w = 18
+	pcall(function()
+		local ok, v = pcall(function() return c:GetSize() end)
+		if ok and type(v) == "number" and v > 0 then w = v end
+	end)
+	c:SetSizeVal(w, baseLen + extra)
+end
+
+local function ApplyExtraHeight(extra)
+	if not extra or extra <= 0 then return end
+
+	if Controls.DetailArea then Controls.DetailArea:SetSizeVal(PANEL_W, BASE_DETAIL_H + extra) end
+
+	-- 左栏
+	if Controls.LeftBg    then Controls.LeftBg:SetSizeVal(556, BASE_LEFT_BG + extra) end
+	if Controls.MidLine   then Controls.MidLine:SetSizeVal(1, BASE_MID_LEN + extra) end
+	if Controls.EraScroll then Controls.EraScroll:SetSizeVal(544, BASE_ERA_H + extra) end
+	if Controls.EraStack  then Controls.EraStack:SetSizeVal(525, BASE_ERA_H + extra) end
+	GrowBar(Controls.EraBar, BASE_ERA_BAR, extra)
+
+	-- 右栏：底色块、政策清单、进度页滚动区一起长
+	if Controls.RightBg then Controls.RightBg:SetSizeVal(504, BASE_RIGHT_BG + extra) end
+	if Controls.PolScroll     then Controls.PolScroll:SetSizeVal(488, BASE_POL_H + extra) end
+	if Controls.PolicyStack   then Controls.PolicyStack:SetSizeVal(469, BASE_POL_H + extra) end
+	GrowBar(Controls.PolBar, BASE_POL_BAR, extra)
+	if Controls.ProgressScroll then Controls.ProgressScroll:SetSizeVal(488, BASE_PROG_H + extra) end
+	if Controls.ProgressStack  then Controls.ProgressStack:SetSizeVal(469, BASE_PROG_H + extra) end
+	GrowBar(Controls.ProgBar, BASE_PROG_BAR, extra)
+	if Controls.FloorText      then Controls.FloorText:SetOffsetVal(BG_X, BASE_FLOOR_Y + extra) end
+
+	-- 底部操作条整体下移
+	if Controls.BottomLine then Controls.BottomLine:SetOffsetVal(16, BASE_BAR_Y + extra) end
+	if Controls.FootText   then Controls.FootText:SetOffsetVal(20, BASE_FOOT_Y + extra) end
+	if Controls.CloseBtn   then Controls.CloseBtn:SetOffsetVal(16, BASE_CLOSE_Y + extra) end
+
+	-- 调试按钮（默认隐藏，但位置也要跟，打开调试时才不会错位）
+	local dbgX = { DbgWar = 610, DbgReset = 692, DbgEra = 774, DbgSync = 870 }
+	for id, x in pairs(dbgX) do
+		local c = Controls[id]
+		if c then c:SetOffsetVal(x, BASE_CLOSE_Y + extra) end
+	end
+
+	EXPANDED_H = BASE_DETAIL_H + 136 + extra
+	print(string.format("[Han] Chronicle 纵向自适应：+%d（面板高 %d）", extra, EXPANDED_H))
+end
+
+-- 按屏幕高度算一次 extra；拿不到屏幕尺寸就返回 0（保持 XML 基准）
+local function ComputeExtraHeight()
+	local ok, _, screenY = pcall(function()
+		return UIManager:GetScreenSizeVal()
+	end)
+	if not ok or type(screenY) ~= "number" or screenY <= 0 then return 0 end
+	local avail  = screenY - TOP_OFFSET - BOTTOM_MARGIN
+	local target = math.min(H_MAX, math.max(H_MIN, avail))
+	return math.max(0, target - H_MIN)
+end
+
+--==========================================================================================================================
 -- 骏马轴
 --==========================================================================================================================
-local NODE_GAP, NODE_LEFT = 90, 20   -- 1040 宽、11 节点：20 + 10×90 + 66 = 986
+local NODE_GAP, NODE_LEFT = 97, 20   -- 1100 宽、11 节点：20 + 10×97 + 66 = 1056，右留 44
 
 local function RenderAxis()
 	if not g_NodeIM then
@@ -116,12 +219,12 @@ local function RenderAxis()
 		Controls.AxisPoints:SetText(Fmt(points) .. " / " .. nxt.threshold)
 		local ratio = math.max(0, math.min(1,
 			(points - cur.threshold) / math.max(1, nxt.threshold - cur.threshold)))
-		Controls.AxisPointsFill:SetSizeVal(math.floor(240 * ratio), 4)
+		Controls.AxisPointsFill:SetSizeVal(math.floor(PTS_W * ratio), 4)
 		Controls.AxisRemain:SetText(T("TXT_KEY_HAN_CHRON_REMAIN_FMT",
 			Fmt(math.max(0, nxt.threshold - points))))
 	else
 		Controls.AxisPoints:SetText(Fmt(points))
-		Controls.AxisPointsFill:SetSizeVal(240, 4)
+		Controls.AxisPointsFill:SetSizeVal(PTS_W, 4)
 		Controls.AxisRemain:SetText(T("TXT_KEY_HAN_CHRON_LAST_ERA"))
 	end
 end
@@ -414,8 +517,8 @@ local function RenderProgressPage()
 	local maxSvc = HanChronicleData.GetMaxServicePoints and HanChronicleData.GetMaxServicePoints() or 124
 	if maxWar <= 0 then maxWar = 138 end
 	if maxSvc <= 0 then maxSvc = 124 end
-	Controls.WarFill:SetSizeVal(math.floor(440 * math.min(1, war / maxWar)), 5)
-	Controls.ServiceFill:SetSizeVal(math.floor(440 * math.min(1, svc / maxSvc)), 5)
+	Controls.WarFill:SetSizeVal(math.floor(BAR_W * math.min(1, war / maxWar)), 5)
+	Controls.ServiceFill:SetSizeVal(math.floor(BAR_W * math.min(1, svc / maxSvc)), 5)
 
 	RenderBreakdown()
 
@@ -447,8 +550,8 @@ end
 
 local function ApplyExpanded()
 	-- 收起 = 根容器压到 136，展开区隐藏；展开 = 620
-	Controls.Root:SetSizeVal(1040, g_Expanded and EXPANDED_H or COLLAPSED_H)
-	Controls.PanelBg:SetSizeVal(1040, g_Expanded and EXPANDED_H or COLLAPSED_H)
+	Controls.Root:SetSizeVal(PANEL_W, g_Expanded and EXPANDED_H or COLLAPSED_H)
+	Controls.PanelBg:SetSizeVal(PANEL_W, g_Expanded and EXPANDED_H or COLLAPSED_H)
 	Controls.DetailArea:SetHide(not g_Expanded)
 	Controls.ToggleLabel:SetText(T(g_Expanded
 		and "TXT_KEY_HAN_CHRON_COLLAPSE" or "TXT_KEY_HAN_CHRON_EXPAND"))
@@ -641,6 +744,9 @@ end)
 Events.SerialEventEnterCityScreen.Add(function()
 	if g_Open then Hide() end
 end)
+
+-- 纵向自适应：只做一次，改的是静态布局，与展开/收起状态无关。
+pcall(function() ApplyExtraHeight(ComputeExtraHeight()) end)
 
 ContextPtr:SetHide(true)
 print("[Han] Chronicle panel loaded (two-state)")
