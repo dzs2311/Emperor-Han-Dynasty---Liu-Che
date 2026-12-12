@@ -101,10 +101,20 @@ local function GrowBar(c, baseLen, extra)
 	c:SetSizeVal(w, baseLen + extra)
 end
 
-local function ApplyExtraHeight(extra)
+-- 记录算出来的 extra，渲染之后再套一遍用（见 ReapplyLayout）
+local g_ExtraH = 0
+
+local function ApplyExtraHeight(extra, quiet)
 	if not extra or extra <= 0 then return end
+	g_ExtraH = extra
 
 	if Controls.DetailArea then Controls.DetailArea:SetSizeVal(PANEL_W, BASE_DETAIL_H + extra) end
+
+	-- 两个"页"容器是右栏滚动区的父级，也是真正的裁剪边界。
+	-- 不跟着长的话，PolScroll 长出去的部分会被 484 高的 PagePolicy 裁掉
+	-- （左栏 EraScroll 直接挂在 DetailArea 下，所以没这个问题）。
+	if Controls.PagePolicy   then Controls.PagePolicy:SetSizeVal(PANEL_W, BASE_DETAIL_H + extra) end
+	if Controls.PageProgress then Controls.PageProgress:SetSizeVal(PANEL_W, BASE_DETAIL_H + extra) end
 
 	-- 左栏
 	if Controls.LeftBg    then Controls.LeftBg:SetSizeVal(556, BASE_LEFT_BG + extra) end
@@ -136,7 +146,23 @@ local function ApplyExtraHeight(extra)
 	end
 
 	EXPANDED_H = BASE_DETAIL_H + 136 + extra
-	print(string.format("[Han] Chronicle 纵向自适应：+%d（面板高 %d）", extra, EXPANDED_H))
+	if quiet then return end
+
+	-- 首次套用时打一条，附实测尺寸，便于确认到底吃没吃进去
+	local polH, pageH = "?", "?"
+	pcall(function()
+		if Controls.PolScroll then polH = tostring(Controls.PolScroll:GetSizeY()) end
+		if Controls.PagePolicy then pageH = tostring(Controls.PagePolicy:GetSizeY()) end
+	end)
+	print(string.format("[Han] Chronicle 纵向自适应：+%d（面板高 %d）PolScroll=%s PagePolicy=%s",
+		extra, EXPANDED_H, tostring(polH), tostring(pageH)))
+end
+
+-- 渲染之后再套一遍：RenderPolicyPool / RenderEraList 末尾都会调
+-- CalculateSize / CalculateInternalSize，可能把尺寸算回基准值。
+-- ApplyExtraHeight 是幂等的（写的是绝对值），重复调用安全。
+local function ReapplyLayout()
+	if g_ExtraH > 0 then ApplyExtraHeight(g_ExtraH, true) end
 end
 
 -- 按屏幕高度算一次 extra；拿不到屏幕尺寸就返回 0（保持 XML 基准）
@@ -314,6 +340,7 @@ local function RenderRows()
 	Controls.EraStack:CalculateSize()
 	Controls.EraStack:ReprocessAnchoring()
 	Controls.EraScroll:CalculateInternalSize()
+	ReapplyLayout()
 end
 
 --==========================================================================================================================
@@ -366,8 +393,10 @@ local function RenderPolicySlots()
 				nm:SetText(T(POLICY_OF_ERA[idx + 1]))
 				ef:SetText(T(POLICY_EFFECT[idx + 1]))
 				logo:SetHide(false)
-				logo:SetTexture("HanPolicyAtlas40.dds")
-				logo:SetTextureOffsetVal(AtlasOffset(idx, 40))
+				-- 槽卡 Logo 控件是 20×20（XML），必须配 20px 一格的图集；
+				-- 用 HanPolicyAtlas40 会只截到 40px 格子的左上四分之一。
+				logo:SetTexture("HanPolicyAtlas20.dds")
+				logo:SetTextureOffsetVal(AtlasOffset(idx, 20))
 				clear:SetHide(false)
 				empty:SetHide(true)
 				mark:SetHide(false)          -- E：启用角饰
@@ -436,6 +465,7 @@ local function RenderPolicyPool()
 	Controls.PolicyStack:CalculateSize()
 	Controls.PolicyStack:ReprocessAnchoring()
 	Controls.PolScroll:CalculateInternalSize()
+	ReapplyLayout()
 end
 
 RenderPolicyPage = function()
@@ -504,6 +534,7 @@ local function RenderBreakdown()
 	Controls.ProgressStack:CalculateSize()
 	Controls.ProgressStack:ReprocessAnchoring()
 	Controls.ProgressScroll:CalculateInternalSize()
+	ReapplyLayout()
 end
 
 local function RenderProgressPage()
