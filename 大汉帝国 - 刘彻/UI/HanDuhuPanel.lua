@@ -458,14 +458,18 @@ local tRelText = {
 -- 与引擎同一套公式：按本城的管辖份结算 / 维护费
 local function LocalDuhuCityYields(iPlayer, iCity, tByCity)
 	local player = Players[iPlayer]
+	if player == nil then return 0, 0, 0 end
 	local iEra = player:GetCurrentEra()
 	local iCulture, iFood, iProd = 0, 0, 0
 	local tMine = (tByCity and tByCity[iCity]) or {}
 	for k = 1, #tMine do
 		local iMinor = tMine[k].minor
-		local pCapCity = Players[iMinor]:GetCapitalCity()
+		-- 城邦可能已在「占领记录」之后灭亡：Players[iMinor] 会变成 nil，
+		-- 内联索引 nil 会抛 "attempt to index field '?'"，整段结算被打断。
+		local pMinor = Players[iMinor]
+		local pCapCity = pMinor and pMinor:GetCapitalCity() or nil
 		local iPop = pCapCity and pCapCity:GetPopulation() or 1
-		local iUnits = Players[iMinor]:GetNumUnits()
+		local iUnits = (pMinor and pMinor:GetNumUnits()) or 0
 		iCulture = iCulture + 3 * (1 + iEra)
 		iFood = iFood + 3 * math.ceil(math.log(iPop + 1)) * (1 + iEra)
 		iProd = iProd + 3 * math.ceil(math.log(iUnits + 1)) * (1 + iEra)
@@ -694,7 +698,12 @@ end
 
 local function rebuild()
 	local iPlayer = Game.GetActivePlayer()
-	local pCity = Players[iPlayer]:GetCityByID(g_iCityID)
+	local player = Players[iPlayer]
+	if player == nil then
+		Controls.DuhuList:DestroyAllChildren()
+		return
+	end
+	local pCity = player:GetCityByID(g_iCityID)
 	Controls.DuhuList:DestroyAllChildren()
 	if not pCity then return end
 
@@ -1073,15 +1082,27 @@ function RefreshSubjMarks()
 	end
 end
 
-function RefreshMarks()
+-- 刷新函数每回合/每帧都会被调用，一次异常会刷满整个日志。
+-- 这里整体 pcall：任何一处（城被摧毁、城邦灭亡、读档瞬态）出错时只丢徽章，
+-- 不打断调用方，也不重复抛错。
+local function RefreshMarksInner()
 	g_MarkIM:ResetInstances()
 	g_Marks = {}
 
 	local iPlayer = Game.GetActivePlayer()
-	for pCity in Players[iPlayer]:Cities() do
+	-- 与 RefreshCsMarks 保持一致的取法：先把 player / team 取出来判空。
+	-- 原先在循环里内联 Players[iPlayer]:GetTeam()，一旦 active player 无效
+	-- （观战、读档瞬态、被消灭）就会在 Players[iPlayer] 上索引 nil 抛错，
+	-- 日志表现为「HanDuhuPanel.lua:1084: attempt to index field '?'」。
+	local player = Players[iPlayer]
+	if player == nil then return end
+	local iTeam = player:GetTeam()
+	if iTeam == nil then return end
+
+	for pCity in player:Cities() do
 		if pCity:IsHasBuilding(g_DuhuID) and not pCity:IsPuppet() then
 			local pPlotMk = Map.GetPlot(pCity:GetX(), pCity:GetY())
-			if pPlotMk ~= nil and pPlotMk:IsVisible(Players[iPlayer]:GetTeam()) then
+			if pPlotMk ~= nil and pPlotMk:IsVisible(iTeam) then
 			local m = g_MarkIM:GetInstance()
 			local iCid = pCity:GetID()
 			local sName = Locale.ConvertTextKey(pCity:GetName())
@@ -1108,6 +1129,13 @@ function RefreshMarks()
 	UpdateMarkPositions()
 	RefreshCsMarks()
 	RefreshSubjMarks()
+end
+
+function RefreshMarks()
+	local ok, err = pcall(RefreshMarksInner)
+	if not ok then
+		print("[Han] DuhuPanel RefreshMarks 异常: " .. tostring(err))
+	end
 end
 
 
