@@ -103,6 +103,10 @@ local function SetFlag(key)
 end
 
 -- 事件是否可凭该标志触发：必须「在该事件开始判定之后」达成过
+-- ⚠ 已废弃：不再参与触发判定。
+-- 原逻辑要求「粘性标志的达成纪年 >= 事件门槛」，
+-- 与「条件达成即触发」的设计冲突，已从 CheckAll 移除。
+-- 保留函数体仅为兼容可能的调试调用。
 local function FreshFlag(key, ev)
 	local gate = (ev.era or 0) - 2
 	local era = E[key]
@@ -241,23 +245,76 @@ end
 --==========================================================================================================================
 local COND = {
 	ALLY_1                     = function(s) return s.allies >= 1 end,
-	ALLY_2                     = function(s) return s.allies >= 2 end,
-	ALLY_3                     = function(s) return s.allies >= 3 end,
-	ALLY_3_2                   = function(s) return s.allies >= 3 end,
-	ALLY_3_3                   = function(s) return s.allies >= 3 end,
-	ALLY_ATTACKED              = function(s) return s.allies >= 1 end,
+	ALLY_2                     = function(s) return s.allies >= 3 end,
+	ALLY_3                     = function(s) return s.allies >= 5 end,
+	ALLY_3_2                   = function(s) return s.allies >= 8 end,
+	ALLY_3_3                   = function(s) return s.allies >= 10 end,
+	ALLY_ATTACKED              = function(s) return s.allies >= 7 end,
 	BUILDING_FIRST_GARDEN      = function() return F.garden end,
 	BUILDING_FIRST_GRANARY     = function() return F.granary end,
 	BUILDING_FIRST_MONUMENT    = function() return F.monument end,
 	BUILDING_FIRST_TEMPLE      = function() return F.temple end,
+	-- 以下四个「累计第 N 座」条件，用于把共用同一触发点的事件错开，
+	-- 避免一次达成（如首个政策）连着弹两条。
+	-- 直接查当前数量，不走 PollBuildings 的粘性标志。
+	-- 世界奇观计数：不依赖「达成时机」，只看当前有几座。
+	-- 用于高纪元事件——「首座奇观」的粘性标志在低纪元就达成，
+	-- 配合 FreshFlag 的纪年检查会让高纪元事件永不触发。
+	BUILDING_WONDER_2 = function()
+		local p = P()
+		local n = 0
+		pcall(function() n = p:GetNumWorldWonders() or 0 end)
+		return n >= 2
+	end,
+	BUILDING_WONDER_4 = function()
+		local p = P()
+		local n = 0
+		pcall(function() n = p:GetNumWorldWonders() or 0 end)
+		return n >= 4
+	end,
+	BUILDING_TEMPLE_2 = function()
+		local p = P()
+		local n = 0
+		pcall(function()
+			for _, id in ipairs(PROBE.temple or {}) do
+				local ok, c = pcall(function() return p:CountNumBuildings(id) end)
+				if ok and type(c) == "number" then n = n + c end
+			end
+		end)
+		return n >= 2
+	end,
+	BUILDING_TEMPLE_3 = function()
+		local p = P()
+		local n = 0
+		pcall(function()
+			for _, id in ipairs(PROBE.temple or {}) do
+				local ok, c = pcall(function() return p:CountNumBuildings(id) end)
+				if ok and type(c) == "number" then n = n + c end
+			end
+		end)
+		return n >= 3
+	end,
+	BUILDING_GARDEN_2 = function()
+		local p = P()
+		local n = 0
+		pcall(function()
+			for _, id in ipairs(PROBE.garden or {}) do
+				local ok, c = pcall(function() return p:CountNumBuildings(id) end)
+				if ok and type(c) == "number" then n = n + c end
+			end
+		end)
+		return n >= 2
+	end,
+	POLICY_COUNT_2 = function(s) return s.policies >= 3 end,
+	POLICY_COUNT_12 = function(s) return s.policies >= 16 end,
 	BUILDING_FIRST_WONDER      = function() return F.wonder end,
 	CAPITAL_POP_20             = function(s) return s.capPop >= 20 end,
-	CITY_COUNT_10              = function(s) return s.cities >= 10 end,
+	CITY_COUNT_10              = function(s) return s.cities >= 9 end,
 	CITY_COUNT_12              = function(s) return s.cities >= 12 end,
 	CITY_COUNT_3               = function(s) return s.cities >= 3 end,
 	CITY_COUNT_5               = function(s) return s.cities >= 5 end,
 	CITY_COUNT_7               = function(s) return s.cities >= 7 end,
-	CITY_COUNT_8               = function(s) return s.cities >= 8 end,
+	CITY_COUNT_8               = function(s) return s.cities >= 4 end,
 	DECLARE_WAR_ANY            = function(s) return s.atWar end,
 	ERA_REACHED_10             = function() return HanEventsData.CurrentEra() >= 10 end,
 	ERA_REACHED_5              = function() return HanEventsData.CurrentEra() >= 5 end,
@@ -269,16 +326,16 @@ local COND = {
 	KILL_10                    = function() return C.kills >= 10 end,
 	KILL_25                    = function() return C.kills >= 25 end,
 	KILL_40                    = function() return C.kills >= 40 end,
-	LOSE_3                     = function() return C.lost >= 3 end,
-	LOSE_3_2                   = function() return C.lost >= 3 end,
-	LOSE_5                     = function() return C.lost >= 5 end,
-	LOSE_5_2                   = function() return C.lost >= 5 end,
-	LOSE_ELITE                 = function() return C.lost >= 5 end,
-	LOSE_ELITE_2               = function() return C.lost >= 5 end,
+	LOSE_3                     = function() return C.lost >= 4 end,
+	LOSE_3_2                   = function() return C.lost >= 16 end,
+	LOSE_5                     = function() return C.lost >= 8 end,
+	LOSE_5_2                   = function() return C.lost >= 20 end,
+	LOSE_ELITE                 = function() return C.lost >= 12 end,
+	LOSE_ELITE_2               = function() return C.lost >= 25 end,
 	PEACE_2                    = function() return C.peaces >= 1 end,
 	PEACE_3                    = function() return C.peaces >= 2 end,
-	PEACE_3_2                  = function() return C.peaces >= 2 end,
-	POLICY_10                  = function(s) return s.policies >= 10 end,
+	PEACE_3_2                  = function() return C.peaces >= 3 end,
+	POLICY_10                  = function(s) return s.policies >= 12 end,
 	POLICY_10_2                = function(s) return s.policies >= 10 end,
 	POLICY_COUNT_8             = function(s) return s.policies >= 8 end,
 	POLICY_FIRST               = function(s) return s.policies >= 1 end,
@@ -294,10 +351,12 @@ local COND = {
 -- 统一判定
 --==========================================================================================================================
 local function EraGate(ev)
-	-- 正常：纪年达到门槛才判定（允许提前 2 个纪年，此时效果照发 + 进度 +1）
-	-- 调试 OPEN_ALL：忽略门槛，条件满足即弹
-	if HanEventsDebug and HanEventsDebug.OPEN_ALL then return true end
-	return HanEventsData.CurrentEra() >= ev.era - 2
+	-- 设计：**条件达成即触发，不受编年限制**。
+	-- ev.era 只是标签 —— 用于入队排序、卡片副标题、「提前达成」奖励判定，
+	-- 不作为触发门槛。原先的 `CurrentEra >= ev.era - 2` 会让
+	-- 「编年高、条件早期达成」的事件永不触发（如后元的首座奇观类条件）。
+	-- 调试 OPEN_ALL 已无实际作用，保留以兼容老存档的调试开关。
+	return true
 end
 
 -- 哪些触发器依赖「粘性标志」（需要额外检查达成纪年）
@@ -312,6 +371,23 @@ local STICKY_FLAG = {
 }
 
 local g_InCheck = false
+
+-- 每回合限流：条件同时达成时最多入队这么多条，其余留到下回合。
+-- 直接原因是「城数 3/5」「同盟 1/2/3」「损兵 3/5/6」这类阈值间距只有 1~2，
+-- 玩家一次进度跳跃会同时越过多个门槛。
+local MAX_PER_TURN = 1
+local g_FiredTurn = -1      -- 本回合计数归属的回合号
+local g_FiredCount = 0      -- 本回合已入队条数
+
+local function FireBudgetLeft()
+	local turn = 0
+	pcall(function() turn = Game.GetGameTurn() or 0 end)
+	if turn ~= g_FiredTurn then
+		g_FiredTurn = turn
+		g_FiredCount = 0
+	end
+	return MAX_PER_TURN - g_FiredCount
+end
 local g_LastQueued = ""
 
 local function CheckAll()
@@ -339,13 +415,12 @@ local function CheckAll()
 				local okc, v = pcall(fn, S, C, F)
 				yes = okc and v
 			end
-			-- 粘性标志：还要求「在该事件门槛之后」才达成过，
-			-- 否则早期达成会在后期凭空触发一次
-			if yes and STICKY_FLAG[ev.trig] then
-				yes = FreshFlag(STICKY_FLAG[ev.trig], ev)
-			end
-			if yes then
+			-- 粘性标志不再检查「达成时机」：条件达成即触发。
+			-- （原 FreshFlag 要求 E[key] >= ev.era - 2，
+			--   会让早期达成的高纪元事件永不触发。）
+			if yes and FireBudgetLeft() > 0 then
 				HanEventsData.Enqueue(ev.id)
+				g_FiredCount = g_FiredCount + 1
 				fired[#fired + 1] = ev.id
 			end
 		end

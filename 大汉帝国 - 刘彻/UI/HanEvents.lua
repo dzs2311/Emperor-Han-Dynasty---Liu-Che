@@ -69,7 +69,18 @@ local function Try(name, fn, ...)
 	return ok
 end
 
-local function SetOption(slot, phraseKey, effectText, selectable, tipKey)
+-- 把文本里的 {N} 换成该选项的实际给量。
+-- 动态量（政策成本 / 科技成本 / 首都人口 / 时代）只能运行时算，
+-- 所以文本里留占位符，这里用 HanEventsEffects.Preview 填入。
+local function FillAmount(text, eff)
+	if not text or not text:find("{N}") then return text end
+	local n = nil
+	local ok, v = pcall(function() return HanEventsEffects.Preview(eff) end)
+	if ok and v then n = v end
+	return (text:gsub("{N}", tostring(n or "?")))
+end
+
+local function SetOption(slot, phraseKey, effectText, selectable, tipKey, eff)
 	local ph   = Controls["Option" .. slot .. "Phrase"]
 	local lock = Controls["Option" .. slot .. "Lock"]
 	local btn  = Controls["Option" .. slot]
@@ -79,7 +90,7 @@ local function SetOption(slot, phraseKey, effectText, selectable, tipKey)
 		return
 	end
 
-	local phrase = T(phraseKey)
+	local phrase = FillAmount(T(phraseKey), eff)
 
 	Try("phrase" .. slot, function() ph:SetText(phrase) end)
 
@@ -98,7 +109,7 @@ local function SetOption(slot, phraseKey, effectText, selectable, tipKey)
 	-- 效果只在 tooltip：短语 + 换行 + 效果（含 [ICON_x] 与数值）
 	Try("tip" .. slot, function()
 		if btn and btn.SetToolTipString then
-			btn:SetToolTipString(T(tipKey))
+			btn:SetToolTipString(FillAmount(T(tipKey), eff))
 		end
 	end)
 end
@@ -161,9 +172,9 @@ local function Render(id)
 	end)
 
 	SetOption("A", K("_A_PHRASE", id), T(K("_A", id)),
-		HanEventsEffects.IsSelectable(ev.a), K("_A_TIP", id))
+		HanEventsEffects.IsSelectable(ev.a), K("_A_TIP", id), ev.a)
 	SetOption("B", K("_B_PHRASE", id), T(K("_B", id)),
-		HanEventsEffects.IsSelectable(ev.b), K("_B_TIP", id))
+		HanEventsEffects.IsSelectable(ev.b), K("_B_TIP", id), ev.b)
 
 	-- 提前达成提示：事件已达成触发条件但纪年未到
 	local early = HanEventsData.CurrentEra() < ev.era

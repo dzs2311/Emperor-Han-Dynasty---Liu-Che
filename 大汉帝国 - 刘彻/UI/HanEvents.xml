@@ -66,12 +66,17 @@
 		<Label ID="CondLabel" Anchor="C,T" Offset="0,348" Size="440,16"
 		       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
 
+		<!-- 产出随时代提升：一次性产出由 ApplyYield 按 GetCurrentEra() 缩放 -->
+		<Label ID="YieldNote" Anchor="C,T" Offset="0,364" Size="440,14"
+		       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"
+		       String="TXT_KEY_HAN_EVT_YIELD_NOTE"/>
+
 		<!-- 分隔线（正文与选项之间） -->
-		<Image ID="Divider" Anchor="C,T" Offset="0,370" Size="340,1"
+		<Image ID="Divider" Anchor="C,T" Offset="0,384" Size="340,1"
 		       Texture="bar340x2.dds"/>
 
 		<!-- ============ 甲：单行居中 ============ -->
-		<GridButton ID="OptionA" Anchor="C,T" Offset="0,382" Size="440,34"
+		<GridButton ID="OptionA" Anchor="C,T" Offset="0,396" Size="440,34"
 		            Style="BaseButton" ConsumeMouse="1">
 			<Label ID="OptionAPhrase" Anchor="C,C" Offset="0,-1" Size="410,24"
 			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
@@ -81,7 +86,7 @@
 		</GridButton>
 
 		<!-- ============ 乙：单行居中 ============ -->
-		<GridButton ID="OptionB" Anchor="C,T" Offset="0,428" Size="440,34"
+		<GridButton ID="OptionB" Anchor="C,T" Offset="0,442" Size="440,34"
 		            Style="BaseButton" ConsumeMouse="1">
 			<Label ID="OptionBPhrase" Anchor="C,C" Offset="0,-1" Size="410,24"
 			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
@@ -90,7 +95,7 @@
 		</GridButton>
 
 		<!-- 提前达成提示：紧跟乙按钮下方 6px，与按钮同宽居中，默认隐藏 -->
-		<Label ID="EarlyHint" Anchor="C,T" Offset="0,468" Size="440,18" Hidden="True"
+		<Label ID="EarlyHint" Anchor="C,T" Offset="0,482" Size="440,18" Hidden="True"
 		       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
 
 	</Grid>

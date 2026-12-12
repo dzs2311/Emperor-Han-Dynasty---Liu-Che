@@ -38,225 +38,225 @@ local T = {
 	-- ============ 建元（0）============
 	-- JY1 大风起兮日 · 高祖歌大风
 	{ id = "JY1", era = 0, trig = "BUILDING_FIRST_MONUMENT",
-	  a = { y = "culture", n = 50, per = true },
+	  a = { y = "culture", pct = 50 },
 	  b = { k = "treasure", id = "T01" } },
 	-- JY2 大隐金门者 · 东方朔上书
 	{ id = "JY2", era = 0, trig = "POLICY_FIRST",
-	  a = { y = "culture", n = 50, per = true },
-	  b = { k = "policy", n = 1 } },
+	  a = { y = "culture", pct = 50 },
+	  b = { y = "science", tech = 50 } },
 	-- JY3 皑如山上雪 · 卓文君当垆
 	{ id = "JY3", era = 0, trig = "TRADE_ROUTE_FIRST",
-	  a = { y = "gold", n = 80, per = true },
-	  b = { y = "culture", n = 20, per = true } },
+	  a = { y = "gold", merch = 50 },
+	  b = { y = "culture", pct = 25 } },
 	-- JY4 日出东南隅 · 罗敷采桑时
 	{ id = "JY4", era = 0, trig = "CITY_COUNT_3",
-	  a = { y = "food", n = 30, per = true },
-	  b = { k = "goldenAge", n = 3 } },
+	  a = { k = "popGrowth", n = 12 },
+	  b = { k = "goldenAge", n = 6 } },
 	-- JY5 卫娘发薄时 · 卫子夫为后
-	{ id = "JY5", era = 0, trig = "POLICY_FIRST",
-	  a = { y = "culture", n = 50, per = true },
-	  b = { k = "goldenAge", n = 3 } },
+	{ id = "JY5", era = 0, trig = "POLICY_COUNT_2",
+	  a = { y = "faith", pct = 50 },
+	  b = { y = "gold", merch = 50 } },
 	-- JY6 昼短苦夜长 · 淮南王求仙
 	{ id = "JY6", era = 0, trig = "BUILDING_FIRST_TEMPLE",
-	  a = { y = "faith", n = 50, per = true },
-	  b = { k = "goldenAge", n = 3 } },
+	  a = { y = "faith", pct = 50 },
+	  b = { k = "goldenAge", n = 6 } },
 	-- ============ 元光（1）============
 	-- YG1 龙城飞将在 · 李广出雁门
 	{ id = "YG1", era = 1, trig = "KILL_10",
 	  a = { k = "warPoints", n = 3 },
-	  b = { k = "goldenAge", n = 3 } },
+	  b = { k = "goldenAge", n = 6 } },
 	-- YG2 牙璋辞凤阙 · 卫青出上谷
 	{ id = "YG2", era = 1, trig = "UNIT_MOUNTED_FIRST",
 	  a = { k = "grantPolicy", id = "POLICY_SP_HAN_HIST_EVENT3", label = "六郡良家子" },
 	  b = { k = "warPoints", n = 5 } },
 	-- YG3 子虚赋初奏 · 相如奏子虚
 	{ id = "YG3", era = 1, trig = "BUILDING_FIRST_GARDEN",
-	  a = { y = "culture", n = 50, per = true },
-	  b = { k = "policy", n = 1 } },
+	  a = { y = "culture", pct = 50 },
+	  b = { y = "gold", merch = 50 } },
 	-- YG4 战城南郭北 · 士卒死塞外
 	{ id = "YG4", era = 1, trig = "LOSE_3",
-	  a = { y = "food", n = 30, per = true },
-	  b = { y = "gold", n = 50, per = true } },
+	  a = { k = "popGrowth", n = 12 },
+	  b = { y = "gold", merch = 50 } },
 	-- ============ 元朔（2）============
 	-- YS1 直到夜郎西 · 唐蒙通夜郎
 	{ id = "YS1", era = 2, trig = "DECLARE_WAR_ANY",
-	  a = { k = "influence", n = 100 },
+	  a = { k = "influence", n = 45 },
 	  b = { k = "treasure", id = "T06" } },
 	-- YS2 无处问张骞 · 张骞初凿空
 	{ id = "YS2", era = 2, trig = "ALLY_1",
-	  a = { k = "influence", n = 100 },
-	  b = { y = "gold", n = 50, per = true } },
+	  a = { k = "influence", n = 45 },
+	  b = { k = "building", id = "BUILDING_STABLE" } },
 	-- YS3 夜半虚前席 · 宣室问鬼神
-	{ id = "YS3", era = 2, trig = "BUILDING_FIRST_TEMPLE",
-	  a = { y = "faith", n = 50, per = true },
-	  b = { k = "goldenAge", n = 3 } },
+	{ id = "YS3", era = 2, trig = "BUILDING_TEMPLE_2",
+	  a = { y = "faith", pct = 50 },
+	  b = { y = "science", tech = 50 } },
 	-- YS4 十五从军征 · 老兵还故乡
 	{ id = "YS4", era = 2, trig = "LOSE_5",
-	  a = { y = "culture", n = 50, per = true },
-	  b = { y = "food", n = 30, per = true } },
+	  a = { y = "gold", merch = 50 },
+	  b = { k = "popGrowth", n = 12 } },
 	-- YS5 会稽愚妇轻 · 朱买臣负薪
 	{ id = "YS5", era = 2, trig = "BUILDING_FIRST_GRANARY",
-	  a = { y = "gold", n = 50, per = true },
-	  b = { y = "culture", n = 20, per = true } },
+	  a = { y = "gold", merch = 50 },
+	  b = { y = "science", tech = 50 } },
 	-- YS6 长安有狭斜 · 推恩令初下
 	{ id = "YS6", era = 2, trig = "CITY_COUNT_8",
-	  a = { y = "gold", n = 50, per = true },
-	  b = { k = "policy", n = 1 } },
+	  a = { y = "gold", merch = 50 },
+	  b = { y = "science", tech = 50 } },
 	-- ============ 元狩（3）============
 	-- YX1 封狼居胥处 · 霍去病出塞
 	{ id = "YX1", era = 3, trig = "KILL_25",
 	  a = { k = "warPoints", n = 5 },
-	  b = { k = "goldenAge", n = 3 } },
+	  b = { k = "goldenAge", n = 6 } },
 	-- YX2 长杨羽猎时 · 上林苑校猎
-	{ id = "YX2", era = 3, trig = "BUILDING_FIRST_GARDEN",
+	{ id = "YX2", era = 3, trig = "BUILDING_GARDEN_2",
 	  a = { k = "experience", n = 40 },
-	  b = { k = "goldenAge", n = 3 } },
+	  b = { y = "greatPeople", n = 10, per = true } },
 	-- YX3 出东门不顾 · 贫士迫饥寒
 	{ id = "YX3", era = 3, trig = "CITY_COUNT_5",
-	  a = { y = "food", n = 30, per = true },
-	  b = { y = "gold", n = 50, per = true } },
+	  a = { k = "popGrowth", n = 12 },
+	  b = { y = "gold", merch = 50 } },
 	-- YX4 驱车上东门 · 人生如朝露
 	{ id = "YX4", era = 3, trig = "LOSE_ELITE",
-	  a = { y = "culture", n = 50, per = true },
+	  a = { y = "faith", pct = 50 },
 	  b = { k = "treasure", id = "T08" } },
 	-- ============ 元鼎（4）============
 	-- YD1 昆明池水功 · 昆明池初成
 	{ id = "YD1", era = 4, trig = "CITY_COUNT_7",
-	  a = { y = "gold", n = 50, per = true },
-	  b = { k = "plots", n = 2 } },
+	  a = { k = "building", id = "BUILDING_GRANARY" },
+	  b = { y = "production", hurry = 50 } },
 	-- YD2 太液芙蓉开 · 太液池三山
-	{ id = "YD2", era = 4, trig = "BUILDING_FIRST_WONDER",
-	  a = { y = "culture", n = 50, per = true },
-	  b = { k = "goldenAge", n = 4 } },
+	{ id = "YD2", era = 4, trig = "BUILDING_WONDER_2",
+	  a = { y = "production", hurry = 50 },
+	  b = { k = "goldenAge", n = 6 } },
 	-- YD3 江南可采莲 · 江南采莲时
 	{ id = "YD3", era = 4, trig = "ALLY_3",
-	  a = { y = "food", n = 30, per = true },
-	  b = { y = "gold", n = 50, per = true } },
+	  a = { k = "popGrowth", n = 12 },
+	  b = { y = "gold", merch = 50 } },
 	-- YD4 秋风起兮时 · 武帝秋风辞
 	{ id = "YD4", era = 4, trig = "TECH_5",
-	  a = { y = "culture", n = 50, per = true },
-	  b = { k = "goldenAge", n = 4 } },
+	  a = { y = "culture", pct = 50 },
+	  b = { y = "science", tech = 50 } },
 	-- ============ 元封（5）============
 	-- YF1 一览众山小 · 封禅泰山礼
 	{ id = "YF1", era = 5, trig = "ERA_REACHED_5",
-	  a = { k = "goldenAge", n = 4 },
+	  a = { k = "goldenAge", n = 6 },
 	  b = { k = "treasure", id = "T04" } },
 	-- YF2 北方有佳人 · 李延年新声
 	{ id = "YF2", era = 5, trig = "ALLY_2",
-	  a = { y = "culture", n = 50, per = true },
+	  a = { y = "culture", pct = 50 },
 	  b = { k = "treasure", id = "T02" } },
 	-- YF3 金屋无人时 · 金屋藏娇事
 	{ id = "YF3", era = 5, trig = "POP_CAPITAL_15",
-	  a = { y = "culture", n = 50, per = true },
-	  b = { k = "policy", n = 1 } },
+	  a = { y = "gold", merch = 50 },
+	  b = { y = "faith", pct = 50 } },
 	-- YF4 少壮不努力 · 劝学惜寸阴
 	{ id = "YF4", era = 5, trig = "TECH_8",
-	  a = { y = "science", n = 50, per = true },
-	  b = { k = "policy", n = 1 } },
+	  a = { y = "science", tech = 50 },
+	  b = { y = "culture", pct = 50 } },
 	-- YF5 盐商十五年 · 盐铁均输法
 	{ id = "YF5", era = 5, trig = "GOLD_800",
-	  a = { y = "gold", n = 50, per = true },
-	  b = { k = "goldenAge", n = 3 } },
+	  a = { k = "building", id = "BUILDING_MARKET" },
+	  b = { y = "production", hurry = 50 } },
 	-- ============ 太初（6）============
 	-- TC1 天马徕西极 · 汗血马入汉
 	{ id = "TC1", era = 6, trig = "RESOURCE_HORSE_3",
 	  a = { k = "grantPolicy", id = "POLICY_SP_HAN_HIST_EVENT2", label = "西极天马" },
-	  b = { y = "gold", n = 50, per = true } },
+	  b = { k = "unit", id = "UNIT_HAN_VASSAL_MOUNTEDXBOW" } },
 	-- TC2 宝鼎出兮时 · 汾阴得宝鼎
-	{ id = "TC2", era = 6, trig = "BUILDING_FIRST_TEMPLE",
-	  a = { y = "culture", n = 50, per = true },
+	{ id = "TC2", era = 6, trig = "BUILDING_TEMPLE_3",
+	  a = { y = "faith", pct = 50 },
 	  b = { k = "treasure", id = "T09" } },
 	-- TC3 孔雀东南飞 · 焦刘殉情事
 	{ id = "TC3", era = 6, trig = "PEACE_3",
-	  a = { y = "culture", n = 50, per = true },
-	  b = { k = "goldenAge", n = 3 } },
+	  a = { y = "greatPeople", n = 10, per = true },
+	  b = { y = "gold", merch = 50 } },
 	-- TC4 山无陵乃敢 · 誓言不相负
 	{ id = "TC4", era = 6, trig = "ALLY_3_2",
-	  a = { k = "influence", n = 100 },
-	  b = { y = "culture", n = 20, per = true } },
+	  a = { k = "influence", n = 45 },
+	  b = { y = "gold", merch = 50 } },
 	-- TC5 空见蒲桃入 · 贰师伐大宛
 	{ id = "TC5", era = 6, trig = "KILL_40",
 	  a = { k = "warPoints", n = 5 },
-	  b = { y = "gold", n = 50, per = true } },
+	  b = { k = "unit", id = "UNIT_HAN_VASSAL_MOUNTEDXBOW" } },
 	-- ============ 天汉（7）============
 	-- TH1 陇上羊归时 · 苏武牧北海
 	{ id = "TH1", era = 7, trig = "ALLY_ATTACKED",
-	  a = { k = "influence", n = 100 },
+	  a = { k = "influence", n = 45 },
 	  b = { k = "treasure", id = "T05" } },
 	-- TH2 径万里度沙 · 李陵降匈奴
 	{ id = "TH2", era = 7, trig = "LOSE_3_2",
 	  a = { k = "warPoints", n = 3 },
-	  b = { y = "gold", n = 50, per = true } },
+	  b = { k = "unit", id = "UNIT_HAN_CROSSBOWMAN" } },
 	-- TH3 独留青冢在 · 昭君出塞外
 	{ id = "TH3", era = 7, trig = "PEACE_2",
-	  a = { k = "influence", n = 100 },
-	  b = { y = "culture", n = 20, per = true } },
+	  a = { k = "influence", n = 45 },
+	  b = { y = "culture", pct = 25 } },
 	-- TH4 薤上露易晞 · 王公挽歌起
 	{ id = "TH4", era = 7, trig = "LOSE_ELITE_2",
-	  a = { y = "culture", n = 50, per = true },
+	  a = { y = "faith", pct = 50 },
 	  b = { k = "treasure", id = "T10" } },
 	-- ============ 太始（8）============
 	-- TS1 吾家嫁我兮 · 细君嫁乌孙
 	{ id = "TS1", era = 8, trig = "PEACE_3_2",
-	  a = { k = "influence", n = 100 },
-	  b = { y = "faith", n = 50, per = true } },
+	  a = { k = "influence", n = 45 },
+	  b = { y = "faith", pct = 50 } },
 	-- TS2 新裂齐纨素 · 班婕妤退居
 	{ id = "TS2", era = 8, trig = "POLICY_COUNT_8",
-	  a = { y = "culture", n = 50, per = true },
+	  a = { y = "culture", pct = 50 },
 	  b = { k = "treasure", id = "T07" } },
 	-- TS3 是邪非邪否 · 李夫人之殇
 	{ id = "TS3", era = 8, trig = "GREAT_PEOPLE_15",
-	  a = { y = "culture", n = 50, per = true },
-	  b = { y = "faith", n = 50, per = true } },
+	  a = { y = "culture", pct = 50 },
+	  b = { y = "faith", pct = 50 } },
 	-- TS4 有所思海南 · 相思隔山海
 	{ id = "TS4", era = 8, trig = "ALLY_3_3",
-	  a = { k = "influence", n = 100 },
-	  b = { k = "goldenAge", n = 3 } },
+	  a = { k = "influence", n = 45 },
+	  b = { k = "goldenAge", n = 6 } },
 	-- TS5 飞燕倚新妆 · 赵飞燕入宫
 	{ id = "TS5", era = 8, trig = "GREAT_PEOPLE_12",
-	  a = { y = "culture", n = 50, per = true },
-	  b = { k = "goldenAge", n = 3 } },
+	  a = { y = "gold", merch = 50 },
+	  b = { y = "greatPeople", n = 10, per = true } },
 	-- ============ 征和（9）============
 	-- ZH1 瓠子决兮时 · 瓠子治黄河
 	{ id = "ZH1", era = 9, trig = "CITY_COUNT_10",
-	  a = { y = "food", n = 30, per = true },
-	  b = { y = "gold", n = 50, per = true } },
+	  a = { k = "popGrowth", n = 12 },
+	  b = { k = "building", id = "BUILDING_AQUEDUCT" } },
 	-- ZH2 日月星辰和 · 柏梁台联句
 	{ id = "ZH2", era = 9, trig = "POLICY_10",
-	  a = { y = "culture", n = 50, per = true },
-	  b = { k = "policy", n = 1 } },
+	  a = { y = "culture", pct = 50 },
+	  b = { y = "gold", merch = 50 } },
 	-- ZH3 涉江采芙蓉 · 采芳寄所思
 	{ id = "ZH3", era = 9, trig = "CITY_COUNT_12",
-	  a = { y = "culture", n = 20, per = true },
-	  b = { k = "goldenAge", n = 3 } },
+	  a = { y = "faith", pct = 50 },
+	  b = { y = "gold", merch = 50 } },
 	-- ZH4 迢迢牵牛星 · 牛女隔银河
 	{ id = "ZH4", era = 9, trig = "GREAT_PEOPLE_20",
-	  a = { y = "greatPeople", n = 30, per = true },
-	  b = { y = "culture", n = 20, per = true } },
+	  a = { y = "greatPeople", n = 10, per = true },
+	  b = { y = "faith", pct = 50 } },
 	-- ZH5 史家之绝唱 · 司马迁著书
-	{ id = "ZH5", era = 9, trig = "POLICY_10_2",
-	  a = { y = "culture", n = 50, per = true },
-	  b = { k = "policy", n = 1 } },
+	{ id = "ZH5", era = 9, trig = "POLICY_COUNT_12",
+	  a = { y = "culture", pct = 50 },
+	  b = { y = "science", tech = 50 } },
 	-- ============ 后元（10）============
 	-- HY1 白圭之玷也 · 轮台罪己诏
 	{ id = "HY1", era = 10, trig = "ERA_REACHED_10",
-	  a = { k = "goldenAge", n = 4 },
-	  b = { y = "food", n = 30, per = true } },
+	  a = { k = "goldenAge", n = 6 },
+	  b = { k = "popGrowth", n = 12 } },
 	-- HY2 行行重行行 · 游子远别离
 	{ id = "HY2", era = 10, trig = "LOSE_5_2",
-	  a = { y = "culture", n = 20, per = true },
-	  b = { y = "faith", n = 50, per = true } },
+	  a = { y = "culture", pct = 25 },
+	  b = { y = "faith", pct = 50 } },
 	-- HY3 青青河畔草 · 思妇望远人
 	{ id = "HY3", era = 10, trig = "CAPITAL_POP_20",
-	  a = { y = "food", n = 30, per = true },
-	  b = { y = "culture", n = 20, per = true } },
+	  a = { k = "popGrowth", n = 12 },
+	  b = { y = "culture", pct = 25 } },
 	-- HY4 西北有高楼 · 知音何处寻
-	{ id = "HY4", era = 10, trig = "BUILDING_FIRST_WONDER",
-	  a = { y = "culture", n = 50, per = true },
-	  b = { y = "greatPeople", n = 30, per = true } },
+	{ id = "HY4", era = 10, trig = "BUILDING_WONDER_4",
+	  a = { y = "culture", pct = 50 },
+	  b = { y = "greatPeople", n = 10, per = true } },
 	-- HY5 泪下一何翩 · 钩弋夫人死
 	{ id = "HY5", era = 10, trig = "GREAT_PEOPLE_15_2",
-	  a = { y = "culture", n = 50, per = true },
+	  a = { y = "faith", pct = 50 },
 	  b = { k = "treasure", id = "T03" } },
 }
 

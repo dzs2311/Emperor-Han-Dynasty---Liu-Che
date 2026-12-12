@@ -76,24 +76,164 @@ function F.IsSelectable(eff)
 	return true
 end
 
+
 --==========================================================================================================================
 -- 执行
 --==========================================================================================================================
+-- 一次事件的产出统一按「半个伟人」标定。
+--
+-- 伟人消耗收益（C++ 实测，见 CvUnit.cpp / Units 表）：
+--   大商人   BaseGold(300) + NumGoldPerEra(100) × GetCurrentEra()
+--   大工程师 BaseHurry(300) + HurryMultiplier(30) × 城市人口
+--   大科学家 最近 8 回合科技总和（BaseBeakersTurnsToCount = 8）
+--   大作家   最近 8 回合文化总和（BaseCultureTurnsToCount = 8）
+--
+-- ⚠ GetScienceYieldFromPreviousTurns / GetCultureYieldFromPreviousTurns
+--   没有 Lua 绑定，拿不到「8 回合产出」，故科技/文化改用成本百分比近似。
+--
+-- 参数（互斥，优先级从上到下）：
+--   merch = 50  大商人百分比： (300 + 100×era) × 50%   → 半个大商人
+--   tech  = 40  当前科技成本百分比： GetResearchCost × 40%  ≈ 4 回合科技
+--   pct   = 33  下一政策成本百分比： GetNextPolicyCost × 33% ≈ 4 回合文化
+--   旧写法 n / per 仍可用（自动按时代缩放），保留兼容
+local function ResolveYieldAmount(p, eff, era)
+	local fn_era = 1 + era * 0.5
+
+	if eff.merch then
+		-- 半个大商人 = (300 + 100×era) × pct%
+		return (300 + 100 * era) * eff.merch / 100
+	end
+
+	if eff.tech then
+		-- 当前研究中的科技：成本 × pct% ≈ 4 回合科技
+		local cost = 0
+		pcall(function()
+			local tech = p:GetCurrentResearch()
+			if tech and tech >= 0 then
+				cost = p:GetResearchCost(tech) or 0
+			end
+		end)
+		return cost * eff.tech / 100
+	end
+
+	if eff.pct then
+		-- 下一政策成本 × pct% ≈ 4 回合文化（一个政策约 12 回合）
+		local cost = 0
+		pcall(function() cost = p:GetNextPolicyCost() or 0 end)
+		return cost * eff.pct / 100
+	end
+
+	-- 旧写法：固定值 × 时代系数（× 城数）
+	local n = (eff.n or 0) * fn_era
+	if eff.per then
+		n = n * math.max(1, #Cities(p))
+	end
+	return n
+end
+
 local function ApplyYield(p, eff)
+	-- 产能只给首都：对标大工程师（单城加速，不是全国）。
+	--   大工程师：BaseHurry(300) + HurryMultiplier(30) × 城市人口
+	--   hurry = 50 → 半个大工程师
+	-- 单独处理而非走 YIELD_DISPATCH，因为那张表是「所有城市各加」。
+	if eff.hurry then
+		local cap = p:GetCapitalCity()
+		if not cap then return false end
+		local pop = 1
+		pcall(function() pop = cap:GetPopulation() or 1 end)
+		local n = math.floor((300 + 30 * pop) * eff.hurry / 100 + 0.5)
+		pcall(function()
+			print(string.format("[Han] Event yield production(capital) = %d (pop=%d hurry=%s)",
+				n, pop, tostring(eff.hurry)))
+		end)
+		pcall(function() cap:ChangeProduction(n) end)
+		return true
+	end
+
 	local fn = YIELD_DISPATCH[eff.y]
 	if not fn then
 		print("[Han] Events: 未登记的产出 " .. tostring(eff.y))
 		return false
 	end
-	local n = eff.n or 0
-	if eff.per then
-		n = n * math.max(1, #Cities(p))
+
+	local era = 0
+	pcall(function() era = p:GetCurrentEra() or 0 end)
+
+	local n = ResolveYieldAmount(p, eff, era)
+	n = math.floor(n + 0.5)
+
+	-- 记录实际给量，便于日志核对（调试用，不影响逻辑）
+	if eff.merch or eff.tech or eff.pct then
+		pcall(function()
+			print(string.format("[Han] Event yield %s = %d (era=%d%s)",
+				tostring(eff.y), n, era,
+				eff.merch and (" merch=" .. eff.merch) or
+				eff.tech and (" tech=" .. eff.tech) or
+				(" pct=" .. eff.pct)))
+		end)
 	end
+
 	pcall(fn, p, n)
 	return true
 end
 
-local function ApplyInfluence(p, amount)
+-- 预估该选项此刻会给多少（供卡片显示具体数值）
+-- 动态量：政策成本 / 科技成本 / 首都人口 / 时代 —— 只能运行时算
+function F.Preview(eff)
+	if type(eff) ~= "table" then return 0 end
+	local p = P()
+	if not p then return 0 end
+
+	local era = 0
+	pcall(function() era = p:GetCurrentEra() or 0 end)
+
+	-- 首都产能（大工程师）
+	if eff.hurry then
+		local pop = 1
+		pcall(function()
+			local cap = p:GetCapitalCity()
+			if cap then pop = cap:GetPopulation() or 1 end
+		end)
+		return math.floor((300 + 30 * pop) * eff.hurry / 100 + 0.5)
+	end
+
+	-- 首都人口
+	if eff.k == "popGrowth" then
+		local pop = 1
+		pcall(function()
+			local cap = p:GetCapitalCity()
+			if cap then pop = cap:GetPopulation() or 1 end
+		end)
+		local pct = eff.n or 12
+		return math.max(1, math.floor(pop * pct / 100 + 0.5))
+	end
+
+	-- 影响力：45 起，随时代 +5（作用于所有已见城邦）
+	if eff.k == "influence" then
+		return (eff.n or 45) + 5 * era
+	end
+
+	-- 政策成本 / 科技成本 / 大商人
+	if eff.pct or eff.tech or eff.merch then
+		return math.floor(ResolveYieldAmount(p, eff, era) + 0.5)
+	end
+
+	if eff.y then
+		local n = (eff.n or 0) * (1 + era * 0.5)
+		if eff.per then n = n * math.max(1, #Cities(p)) end
+		return math.floor(n + 0.5)
+	end
+
+	return 0
+end
+
+-- 影响力：作用于**所有已见城邦**各加 amount（不是单个城邦）
+-- 随游戏时代递增：45 + 5 × era（era 0 = 45，era 10 = 95）
+-- 参照：大商人 Trade Mission 给单个城邦固定 30（原版不随时代）
+local function ApplyInfluence(p, base)
+	local era = 0
+	pcall(function() era = p:GetCurrentEra() or 0 end)
+	local amount = (base or 45) + 5 * era
 	local myTeam = p:GetTeam()
 	pcall(function()
 		for i = 0, GameDefines.MAX_PLAYERS - 1 do
@@ -153,9 +293,91 @@ function F.Apply(eff)
 	elseif k == "policy" then
 		return pcall(function() p:ChangeNumFreePolicies(eff.n or 1) end)
 	elseif k == "goldenAge" then
-		return pcall(function() p:ChangeGoldenAgeTurns(eff.n or 0) end)
+		-- 黄金时代时长必须随游戏速度缩放（原版 CvGame::goldenAgeLength 如此）：
+		--   快速 80% / 标准 100% / 史诗 125% / 马拉松 200%
+		-- 不缩放的话，马拉松下 3 回合黄金时代的相对价值只有标准的 1/2。
+		local base = eff.n or 0
+		local pct = 100
+		pcall(function()
+			local eSpeed = Game.GetGameSpeedType()
+			local info = eSpeed and GameInfo.GameSpeeds[eSpeed]
+			if info and info.GoldenAgePercent and info.GoldenAgePercent > 0 then
+				pct = info.GoldenAgePercent
+			end
+		end)
+		local turns = math.max(1, math.floor(base * pct / 100 + 0.5))
+		return pcall(function() p:ChangeGoldenAgeTurns(turns) end)
 	elseif k == "influence" then
 		return ApplyInfluence(p, eff.n or 0)
+	elseif k == "building" then
+		-- 赠送原版建筑给首都。已拥有该建筑时改给金币，避免白选。
+		local bt = GameInfoTypes[eff.id]
+		if not bt then
+			print("[Han] Events: 未知建筑 " .. tostring(eff.id))
+			return false
+		end
+		local okB = false
+		pcall(function()
+			local cap = p:GetCapitalCity()
+			if not cap then return end
+			local have = cap:GetNumRealBuilding(bt) or 0
+			if have == 0 then
+				cap:SetNumRealBuilding(bt, 1)
+				okB = true
+			end
+		end)
+		if not okB then
+			local era = 0
+			pcall(function() era = p:GetCurrentEra() or 0 end)
+			local gold = 300 + 100 * era
+			print(string.format("[Han] Events: 建筑 %s 已有或不可用，改给 %d 金币",
+				tostring(eff.id), gold))
+			pcall(function() p:ChangeGold(gold) end)
+		else
+			print("[Han] Events: 赠送建筑 " .. tostring(eff.id))
+		end
+		return true
+	elseif k == "unit" then
+		-- 赠送模组特有单位到首都。InitUnit(type, x, y) 返回 unit 或 nil。
+		-- 首都坐标被占时引擎会就近找空位；若仍失败则保底给金币，
+		-- 避免玩家选了却什么都没拿到。
+		local ut = GameInfoTypes[eff.id]
+		if not ut then
+			print("[Han] Events: 未知单位 " .. tostring(eff.id))
+			return false
+		end
+		local okU = false
+		pcall(function()
+			local cap = p:GetCapitalCity()
+			if not cap then return end
+			local u = p:InitUnit(ut, cap:GetX(), cap:GetY())
+			okU = (u ~= nil)
+		end)
+		if not okU then
+			local era = 0
+			pcall(function() era = p:GetCurrentEra() or 0 end)
+			local gold = 300 + 100 * era
+			print(string.format("[Han] Events: 单位 %s 生成失败，改给 %d 金币",
+				tostring(eff.id), gold))
+			pcall(function() p:ChangeGold(gold) end)
+		else
+			print("[Han] Events: 赠送单位 " .. tostring(eff.id))
+		end
+		return true
+	elseif k == "popGrowth" then
+		-- 首都人口按「当前人口的百分比」增加，最少 +1。
+		-- 食物没有对应伟人（无「大农夫」），故直接给人口，避免食物箱溢出。
+		-- 用百分比而非固定值：玩家后期首都可达 100 人口，
+		-- 固定 +4 只占 4%，等于没有；按 12% 则后期给 +12，全程约占 10~15%。
+		-- eff.n 若显式给出，视为「百分比」（默认 12）。
+		return pcall(function()
+			local cap = p:GetCapitalCity()
+			if not cap then return end
+			local pct = eff.n or 12
+			local pop = cap:GetPopulation() or 1
+			local add = math.max(1, math.floor(pop * pct / 100 + 0.5))
+			cap:ChangePopulation(add, true)
+		end)
 	elseif k == "plots" then
 		return pcall(function() p:ChangeNumPlotsBought(eff.n or 0) end)
 	elseif k == "experience" then

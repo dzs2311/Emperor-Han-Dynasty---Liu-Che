@@ -23,7 +23,7 @@
 		<Text>置酒沛宫</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY1_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY1_B_PHRASE">
 		<Text>击筑自歌</Text>
@@ -32,7 +32,7 @@
 		<Text>宝物「赤帝子斩蛇剑」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY1_A_TIP">
-		<Text>置酒沛宫[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>置酒沛宫[NEWLINE][ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY1_B_TIP">
 		<Text>击筑自歌[NEWLINE]宝物「赤帝子斩蛇剑」</Text>
@@ -59,19 +59,19 @@
 		<Text>长揖直谏</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY2_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY2_B_PHRASE">
 		<Text>举贤对策</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY2_B">
-		<Text>免费社会政策 +1</Text>
+		<Text>[ICON_RESEARCH] 科技 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY2_A_TIP">
-		<Text>长揖直谏[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>长揖直谏[NEWLINE][ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY2_B_TIP">
-		<Text>举贤对策[NEWLINE]免费社会政策 +1</Text>
+		<Text>举贤对策[NEWLINE][ICON_RESEARCH] 科技 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY3_POEMNAME">
 		<Text>皑如山上雪</Text>
@@ -95,19 +95,19 @@
 		<Text>临邛卖酒</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY3_A">
-		<Text>[ICON_GOLD] +80/城</Text>
+		<Text>[ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY3_B_PHRASE">
 		<Text>琴心相挑</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY3_B">
-		<Text>[ICON_CULTURE] +20/城</Text>
+		<Text>[ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY3_A_TIP">
-		<Text>临邛卖酒[NEWLINE][ICON_GOLD] +80/城</Text>
+		<Text>临邛卖酒[NEWLINE][ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY3_B_TIP">
-		<Text>琴心相挑[NEWLINE][ICON_CULTURE] +20/城</Text>
+		<Text>琴心相挑[NEWLINE][ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY4_POEMNAME">
 		<Text>日出东南隅</Text>
@@ -131,19 +131,19 @@
 		<Text>采桑城南</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY4_A">
-		<Text>[ICON_FOOD] +30/城</Text>
+		<Text>[ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY4_B_PHRASE">
 		<Text>陌上逢迎</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY4_B">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>[ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY4_A_TIP">
-		<Text>采桑城南[NEWLINE][ICON_FOOD] +30/城</Text>
+		<Text>采桑城南[NEWLINE][ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY4_B_TIP">
-		<Text>陌上逢迎[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>陌上逢迎[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY5_POEMNAME">
 		<Text>卫娘发薄时</Text>
@@ -167,19 +167,19 @@
 		<Text>歌筵承宠</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY5_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY5_B_PHRASE">
 		<Text>椒房专宠</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY5_B">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>[ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY5_A_TIP">
-		<Text>歌筵承宠[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>歌筵承宠[NEWLINE][ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY5_B_TIP">
-		<Text>椒房专宠[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>椒房专宠[NEWLINE][ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY6_POEMNAME">
 		<Text>昼短苦夜长</Text>
@@ -203,19 +203,19 @@
 		<Text>招致方士</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY6_A">
-		<Text>[ICON_PEACE] +50/城</Text>
+		<Text>[ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY6_B_PHRASE">
 		<Text>著书立言</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY6_B">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>[ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY6_A_TIP">
-		<Text>招致方士[NEWLINE][ICON_PEACE] +50/城</Text>
+		<Text>招致方士[NEWLINE][ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY6_B_TIP">
-		<Text>著书立言[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>著书立言[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG1_POEMNAME">
 		<Text>龙城飞将在</Text>
@@ -245,13 +245,13 @@
 		<Text>胡马不度</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG1_B">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>[ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG1_A_TIP">
 		<Text>林暗引弓[NEWLINE]战功 +3</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG1_B_TIP">
-		<Text>胡马不度[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>胡马不度[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG2_POEMNAME">
 		<Text>牙璋辞凤阙</Text>
@@ -311,19 +311,19 @@
 		<Text>献赋陈情</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG3_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG3_B_PHRASE">
 		<Text>擢为郎官</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG3_B">
-		<Text>免费社会政策 +1</Text>
+		<Text>[ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG3_A_TIP">
-		<Text>献赋陈情[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>献赋陈情[NEWLINE][ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG3_B_TIP">
-		<Text>擢为郎官[NEWLINE]免费社会政策 +1</Text>
+		<Text>擢为郎官[NEWLINE][ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_POEMNAME">
 		<Text>战城南郭北</Text>
@@ -347,19 +347,19 @@
 		<Text>抚恤遗属</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_A">
-		<Text>[ICON_FOOD] +30/城</Text>
+		<Text>[ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_B_PHRASE">
 		<Text>赙赠钱帛</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_B">
-		<Text>[ICON_GOLD] +50/城</Text>
+		<Text>[ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_A_TIP">
-		<Text>抚恤遗属[NEWLINE][ICON_FOOD] +30/城</Text>
+		<Text>抚恤遗属[NEWLINE][ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_B_TIP">
-		<Text>赙赠钱帛[NEWLINE][ICON_GOLD] +50/城</Text>
+		<Text>赙赠钱帛[NEWLINE][ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS1_POEMNAME">
 		<Text>直到夜郎西</Text>
@@ -383,7 +383,7 @@
 		<Text>远通夜郎</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS1_A">
-		<Text>[ICON_INFLUENCE] 城邦影响力 +100</Text>
+		<Text>[ICON_INFLUENCE] 各城邦影响力 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS1_B_PHRASE">
 		<Text>开道置吏</Text>
@@ -392,7 +392,7 @@
 		<Text>宝物「铜虎符」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS1_A_TIP">
-		<Text>远通夜郎[NEWLINE][ICON_INFLUENCE] 城邦影响力 +100</Text>
+		<Text>远通夜郎[NEWLINE][ICON_INFLUENCE] 各城邦影响力 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS1_B_TIP">
 		<Text>开道置吏[NEWLINE]宝物「铜虎符」</Text>
@@ -419,19 +419,19 @@
 		<Text>凿空西域</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS2_A">
-		<Text>[ICON_INFLUENCE] 城邦影响力 +100</Text>
+		<Text>[ICON_INFLUENCE] 各城邦影响力 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS2_B_PHRASE">
 		<Text>通商互市</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS2_B">
-		<Text>[ICON_GOLD] +50/城</Text>
+		<Text>首都赠送「马厩」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS2_A_TIP">
-		<Text>凿空西域[NEWLINE][ICON_INFLUENCE] 城邦影响力 +100</Text>
+		<Text>凿空西域[NEWLINE][ICON_INFLUENCE] 各城邦影响力 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS2_B_TIP">
-		<Text>通商互市[NEWLINE][ICON_GOLD] +50/城</Text>
+		<Text>通商互市[NEWLINE]首都赠送「马厩」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS3_POEMNAME">
 		<Text>夜半虚前席</Text>
@@ -455,19 +455,19 @@
 		<Text>设坛问神</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS3_A">
-		<Text>[ICON_PEACE] +50/城</Text>
+		<Text>[ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS3_B_PHRASE">
 		<Text>受厘宣室</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS3_B">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>[ICON_RESEARCH] 科技 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS3_A_TIP">
-		<Text>设坛问神[NEWLINE][ICON_PEACE] +50/城</Text>
+		<Text>设坛问神[NEWLINE][ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS3_B_TIP">
-		<Text>受厘宣室[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>受厘宣室[NEWLINE][ICON_RESEARCH] 科技 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS4_POEMNAME">
 		<Text>十五从军征</Text>
@@ -491,19 +491,19 @@
 		<Text>录其战功</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS4_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS4_B_PHRASE">
 		<Text>免其赋役</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS4_B">
-		<Text>[ICON_FOOD] +30/城</Text>
+		<Text>[ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS4_A_TIP">
-		<Text>录其战功[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>录其战功[NEWLINE][ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS4_B_TIP">
-		<Text>免其赋役[NEWLINE][ICON_FOOD] +30/城</Text>
+		<Text>免其赋役[NEWLINE][ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS5_POEMNAME">
 		<Text>会稽愚妇轻</Text>
@@ -527,19 +527,19 @@
 		<Text>负薪读书</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS5_A">
-		<Text>[ICON_GOLD] +50/城</Text>
+		<Text>[ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS5_B_PHRASE">
 		<Text>拜为太守</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS5_B">
-		<Text>[ICON_CULTURE] +20/城</Text>
+		<Text>[ICON_RESEARCH] 科技 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS5_A_TIP">
-		<Text>负薪读书[NEWLINE][ICON_GOLD] +50/城</Text>
+		<Text>负薪读书[NEWLINE][ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS5_B_TIP">
-		<Text>拜为太守[NEWLINE][ICON_CULTURE] +20/城</Text>
+		<Text>拜为太守[NEWLINE][ICON_RESEARCH] 科技 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS6_POEMNAME">
 		<Text>长安有狭斜</Text>
@@ -563,19 +563,19 @@
 		<Text>分封子弟</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS6_A">
-		<Text>[ICON_GOLD] +50/城</Text>
+		<Text>[ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS6_B_PHRASE">
 		<Text>削其国邑</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS6_B">
-		<Text>免费社会政策 +1</Text>
+		<Text>[ICON_RESEARCH] 科技 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS6_A_TIP">
-		<Text>分封子弟[NEWLINE][ICON_GOLD] +50/城</Text>
+		<Text>分封子弟[NEWLINE][ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS6_B_TIP">
-		<Text>削其国邑[NEWLINE]免费社会政策 +1</Text>
+		<Text>削其国邑[NEWLINE][ICON_RESEARCH] 科技 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX1_POEMNAME">
 		<Text>封狼居胥处</Text>
@@ -605,13 +605,13 @@
 		<Text>玄甲入藏</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX1_B">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>[ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX1_A_TIP">
 		<Text>封山勒石[NEWLINE]战功 +5</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX1_B_TIP">
-		<Text>玄甲入藏[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>玄甲入藏[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX2_POEMNAME">
 		<Text>长杨羽猎时</Text>
@@ -641,13 +641,13 @@
 		<Text>骋游长杨</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX2_B">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>[ICON_GREAT_PEOPLE] +10/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX2_A_TIP">
 		<Text>讲武习射[NEWLINE]全国新单位经验 +40</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX2_B_TIP">
-		<Text>骋游长杨[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>骋游长杨[NEWLINE][ICON_GREAT_PEOPLE] +10/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX3_POEMNAME">
 		<Text>出东门不顾</Text>
@@ -671,19 +671,19 @@
 		<Text>开仓赈饥</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX3_A">
-		<Text>[ICON_FOOD] +30/城</Text>
+		<Text>[ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX3_B_PHRASE">
 		<Text>赐帛赡贫</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX3_B">
-		<Text>[ICON_GOLD] +50/城</Text>
+		<Text>[ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX3_A_TIP">
-		<Text>开仓赈饥[NEWLINE][ICON_FOOD] +30/城</Text>
+		<Text>开仓赈饥[NEWLINE][ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX3_B_TIP">
-		<Text>赐帛赡贫[NEWLINE][ICON_GOLD] +50/城</Text>
+		<Text>赐帛赡贫[NEWLINE][ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX4_POEMNAME">
 		<Text>驱车上东门</Text>
@@ -707,7 +707,7 @@
 		<Text>厚葬其亲</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX4_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX4_B_PHRASE">
 		<Text>立祠致祭</Text>
@@ -716,7 +716,7 @@
 		<Text>宝物「祭天金人」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX4_A_TIP">
-		<Text>厚葬其亲[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>厚葬其亲[NEWLINE][ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX4_B_TIP">
 		<Text>立祠致祭[NEWLINE]宝物「祭天金人」</Text>
@@ -743,19 +743,19 @@
 		<Text>穿池习战</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD1_A">
-		<Text>[ICON_GOLD] +50/城</Text>
+		<Text>首都赠送「粮仓」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD1_B_PHRASE">
 		<Text>凿地通渠</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD1_B">
-		<Text>免费地块 +2</Text>
+		<Text>[ICON_PRODUCTION] 首都产能 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD1_A_TIP">
-		<Text>穿池习战[NEWLINE][ICON_GOLD] +50/城</Text>
+		<Text>穿池习战[NEWLINE]首都赠送「粮仓」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD1_B_TIP">
-		<Text>凿地通渠[NEWLINE]免费地块 +2</Text>
+		<Text>凿地通渠[NEWLINE][ICON_PRODUCTION] 首都产能 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD2_POEMNAME">
 		<Text>太液芙蓉开</Text>
@@ -779,19 +779,19 @@
 		<Text>池象神山</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD2_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_PRODUCTION] 首都产能 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD2_B_PHRASE">
 		<Text>泛舟太液</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD2_B">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +4 回合</Text>
+		<Text>[ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD2_A_TIP">
-		<Text>池象神山[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>池象神山[NEWLINE][ICON_PRODUCTION] 首都产能 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD2_B_TIP">
-		<Text>泛舟太液[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +4 回合</Text>
+		<Text>泛舟太液[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD3_POEMNAME">
 		<Text>江南可采莲</Text>
@@ -815,19 +815,19 @@
 		<Text>采莲南塘</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD3_A">
-		<Text>[ICON_FOOD] +30/城</Text>
+		<Text>[ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD3_B_PHRASE">
 		<Text>鱼戏莲叶</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD3_B">
-		<Text>[ICON_GOLD] +50/城</Text>
+		<Text>[ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD3_A_TIP">
-		<Text>采莲南塘[NEWLINE][ICON_FOOD] +30/城</Text>
+		<Text>采莲南塘[NEWLINE][ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD3_B_TIP">
-		<Text>鱼戏莲叶[NEWLINE][ICON_GOLD] +50/城</Text>
+		<Text>鱼戏莲叶[NEWLINE][ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD4_POEMNAME">
 		<Text>秋风起兮时</Text>
@@ -851,19 +851,19 @@
 		<Text>横汾击棹</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD4_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD4_B_PHRASE">
 		<Text>玉印传家</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD4_B">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +4 回合</Text>
+		<Text>[ICON_RESEARCH] 科技 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD4_A_TIP">
-		<Text>横汾击棹[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>横汾击棹[NEWLINE][ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD4_B_TIP">
-		<Text>玉印传家[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +4 回合</Text>
+		<Text>玉印传家[NEWLINE][ICON_RESEARCH] 科技 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF1_POEMNAME">
 		<Text>一览众山小</Text>
@@ -887,7 +887,7 @@
 		<Text>登封泰山</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF1_A">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +4 回合</Text>
+		<Text>[ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF1_B_PHRASE">
 		<Text>奉玺受命</Text>
@@ -896,7 +896,7 @@
 		<Text>宝物「受命于天」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF1_A_TIP">
-		<Text>登封泰山[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +4 回合</Text>
+		<Text>登封泰山[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF1_B_TIP">
 		<Text>奉玺受命[NEWLINE]宝物「受命于天」</Text>
@@ -923,7 +923,7 @@
 		<Text>新声变曲</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF2_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF2_B_PHRASE">
 		<Text>歌舞倾城</Text>
@@ -932,7 +932,7 @@
 		<Text>宝物「素纱襌衣」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF2_A_TIP">
-		<Text>新声变曲[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>新声变曲[NEWLINE][ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF2_B_TIP">
 		<Text>歌舞倾城[NEWLINE]宝物「素纱襌衣」</Text>
@@ -959,19 +959,19 @@
 		<Text>金屋贮娇</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF3_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF3_B_PHRASE">
 		<Text>立为皇后</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF3_B">
-		<Text>免费社会政策 +1</Text>
+		<Text>[ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF3_A_TIP">
-		<Text>金屋贮娇[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>金屋贮娇[NEWLINE][ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF3_B_TIP">
-		<Text>立为皇后[NEWLINE]免费社会政策 +1</Text>
+		<Text>立为皇后[NEWLINE][ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF4_POEMNAME">
 		<Text>少壮不努力</Text>
@@ -995,19 +995,19 @@
 		<Text>劝学兴教</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF4_A">
-		<Text>[ICON_RESEARCH] +50/城</Text>
+		<Text>[ICON_RESEARCH] 科技 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF4_B_PHRASE">
 		<Text>藏简秘阁</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF4_B">
-		<Text>免费社会政策 +1</Text>
+		<Text>[ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF4_A_TIP">
-		<Text>劝学兴教[NEWLINE][ICON_RESEARCH] +50/城</Text>
+		<Text>劝学兴教[NEWLINE][ICON_RESEARCH] 科技 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF4_B_TIP">
-		<Text>藏简秘阁[NEWLINE]免费社会政策 +1</Text>
+		<Text>藏简秘阁[NEWLINE][ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF5_POEMNAME">
 		<Text>盐商十五年</Text>
@@ -1031,19 +1031,19 @@
 		<Text>尽榷盐铁</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF5_A">
-		<Text>[ICON_GOLD] +50/城</Text>
+		<Text>首都赠送「市场」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF5_B_PHRASE">
 		<Text>均输平准</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF5_B">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>[ICON_PRODUCTION] 首都产能 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF5_A_TIP">
-		<Text>尽榷盐铁[NEWLINE][ICON_GOLD] +50/城</Text>
+		<Text>尽榷盐铁[NEWLINE]首都赠送「市场」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF5_B_TIP">
-		<Text>均输平准[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>均输平准[NEWLINE][ICON_PRODUCTION] 首都产能 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC1_POEMNAME">
 		<Text>天马徕西极</Text>
@@ -1073,13 +1073,13 @@
 		<Text>悬弓纪功</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC1_B">
-		<Text>[ICON_GOLD] +50/城</Text>
+		<Text>赠送「乌孙弓骑兵」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC1_A_TIP">
 		<Text>天马西来[NEWLINE]骑乘与装甲单位（现有与未来）获得晋升：西极天马</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC1_B_TIP">
-		<Text>悬弓纪功[NEWLINE][ICON_GOLD] +50/城</Text>
+		<Text>悬弓纪功[NEWLINE]赠送「乌孙弓骑兵」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC2_POEMNAME">
 		<Text>宝鼎出兮时</Text>
@@ -1103,7 +1103,7 @@
 		<Text>迎鼎甘泉</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC2_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC2_B_PHRASE">
 		<Text>宝鼎镇国</Text>
@@ -1112,7 +1112,7 @@
 		<Text>宝物「泗水捞鼎」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC2_A_TIP">
-		<Text>迎鼎甘泉[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>迎鼎甘泉[NEWLINE][ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC2_B_TIP">
 		<Text>宝鼎镇国[NEWLINE]宝物「泗水捞鼎」</Text>
@@ -1139,19 +1139,19 @@
 		<Text>结发同穴</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC3_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_GREAT_PEOPLE] +10/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC3_B_PHRASE">
 		<Text>连理相守</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC3_B">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>[ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC3_A_TIP">
-		<Text>结发同穴[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>结发同穴[NEWLINE][ICON_GREAT_PEOPLE] +10/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC3_B_TIP">
-		<Text>连理相守[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>连理相守[NEWLINE][ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC4_POEMNAME">
 		<Text>山无陵乃敢</Text>
@@ -1175,19 +1175,19 @@
 		<Text>山盟海誓</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC4_A">
-		<Text>[ICON_INFLUENCE] 城邦影响力 +100</Text>
+		<Text>[ICON_INFLUENCE] 各城邦影响力 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC4_B_PHRASE">
 		<Text>信义相孚</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC4_B">
-		<Text>[ICON_CULTURE] +20/城</Text>
+		<Text>[ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC4_A_TIP">
-		<Text>山盟海誓[NEWLINE][ICON_INFLUENCE] 城邦影响力 +100</Text>
+		<Text>山盟海誓[NEWLINE][ICON_INFLUENCE] 各城邦影响力 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC4_B_TIP">
-		<Text>信义相孚[NEWLINE][ICON_CULTURE] +20/城</Text>
+		<Text>信义相孚[NEWLINE][ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC5_POEMNAME">
 		<Text>空见蒲桃入</Text>
@@ -1217,13 +1217,13 @@
 		<Text>取其天马</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC5_B">
-		<Text>[ICON_GOLD] +50/城</Text>
+		<Text>赠送「乌孙弓骑兵」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC5_A_TIP">
 		<Text>远征大宛[NEWLINE]战功 +5</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC5_B_TIP">
-		<Text>取其天马[NEWLINE][ICON_GOLD] +50/城</Text>
+		<Text>取其天马[NEWLINE]赠送「乌孙弓骑兵」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH1_POEMNAME">
 		<Text>陇上羊归时</Text>
@@ -1247,7 +1247,7 @@
 		<Text>持节不屈</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH1_A">
-		<Text>[ICON_INFLUENCE] 城邦影响力 +100</Text>
+		<Text>[ICON_INFLUENCE] 各城邦影响力 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH1_B_PHRASE">
 		<Text>符节归汉</Text>
@@ -1256,7 +1256,7 @@
 		<Text>宝物「苏武持节」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH1_A_TIP">
-		<Text>持节不屈[NEWLINE][ICON_INFLUENCE] 城邦影响力 +100</Text>
+		<Text>持节不屈[NEWLINE][ICON_INFLUENCE] 各城邦影响力 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH1_B_TIP">
 		<Text>符节归汉[NEWLINE]宝物「苏武持节」</Text>
@@ -1289,13 +1289,13 @@
 		<Text>赎还离散</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH2_B">
-		<Text>[ICON_GOLD] +50/城</Text>
+		<Text>赠送「佽飞射士」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH2_A_TIP">
 		<Text>力战穷沙[NEWLINE]战功 +3</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH2_B_TIP">
-		<Text>赎还离散[NEWLINE][ICON_GOLD] +50/城</Text>
+		<Text>赎还离散[NEWLINE]赠送「佽飞射士」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH3_POEMNAME">
 		<Text>独留青冢在</Text>
@@ -1319,19 +1319,19 @@
 		<Text>出塞和亲</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH3_A">
-		<Text>[ICON_INFLUENCE] 城邦影响力 +100</Text>
+		<Text>[ICON_INFLUENCE] 各城邦影响力 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH3_B_PHRASE">
 		<Text>保塞请盟</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH3_B">
-		<Text>[ICON_CULTURE] +20/城</Text>
+		<Text>[ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH3_A_TIP">
-		<Text>出塞和亲[NEWLINE][ICON_INFLUENCE] 城邦影响力 +100</Text>
+		<Text>出塞和亲[NEWLINE][ICON_INFLUENCE] 各城邦影响力 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH3_B_TIP">
-		<Text>保塞请盟[NEWLINE][ICON_CULTURE] +20/城</Text>
+		<Text>保塞请盟[NEWLINE][ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH4_POEMNAME">
 		<Text>薤上露易晞</Text>
@@ -1355,7 +1355,7 @@
 		<Text>挽歌送葬</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH4_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH4_B_PHRASE">
 		<Text>岁时奉祀</Text>
@@ -1364,7 +1364,7 @@
 		<Text>宝物「玉匣金缕」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH4_A_TIP">
-		<Text>挽歌送葬[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>挽歌送葬[NEWLINE][ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH4_B_TIP">
 		<Text>岁时奉祀[NEWLINE]宝物「玉匣金缕」</Text>
@@ -1391,19 +1391,19 @@
 		<Text>远嫁乌孙</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS1_A">
-		<Text>[ICON_INFLUENCE] 城邦影响力 +100</Text>
+		<Text>[ICON_INFLUENCE] 各城邦影响力 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS1_B_PHRASE">
 		<Text>设祠望乡</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS1_B">
-		<Text>[ICON_PEACE] +50/城</Text>
+		<Text>[ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS1_A_TIP">
-		<Text>远嫁乌孙[NEWLINE][ICON_INFLUENCE] 城邦影响力 +100</Text>
+		<Text>远嫁乌孙[NEWLINE][ICON_INFLUENCE] 各城邦影响力 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS1_B_TIP">
-		<Text>设祠望乡[NEWLINE][ICON_PEACE] +50/城</Text>
+		<Text>设祠望乡[NEWLINE][ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS2_POEMNAME">
 		<Text>新裂齐纨素</Text>
@@ -1427,7 +1427,7 @@
 		<Text>纨扇题诗</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS2_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS2_B_PHRASE">
 		<Text>照镜怀人</Text>
@@ -1436,7 +1436,7 @@
 		<Text>宝物「长信宫灯」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS2_A_TIP">
-		<Text>纨扇题诗[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>纨扇题诗[NEWLINE][ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS2_B_TIP">
 		<Text>照镜怀人[NEWLINE]宝物「长信宫灯」</Text>
@@ -1463,19 +1463,19 @@
 		<Text>图其形貌</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS3_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS3_B_PHRASE">
 		<Text>招魂致祭</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS3_B">
-		<Text>[ICON_PEACE] +50/城</Text>
+		<Text>[ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS3_A_TIP">
-		<Text>图其形貌[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>图其形貌[NEWLINE][ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS3_B_TIP">
-		<Text>招魂致祭[NEWLINE][ICON_PEACE] +50/城</Text>
+		<Text>招魂致祭[NEWLINE][ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS4_POEMNAME">
 		<Text>有所思海南</Text>
@@ -1499,19 +1499,19 @@
 		<Text>投珠赠远</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS4_A">
-		<Text>[ICON_INFLUENCE] 城邦影响力 +100</Text>
+		<Text>[ICON_INFLUENCE] 各城邦影响力 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS4_B_PHRASE">
 		<Text>烧之扬灰</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS4_B">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>[ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS4_A_TIP">
-		<Text>投珠赠远[NEWLINE][ICON_INFLUENCE] 城邦影响力 +100</Text>
+		<Text>投珠赠远[NEWLINE][ICON_INFLUENCE] 各城邦影响力 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS4_B_TIP">
-		<Text>烧之扬灰[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>烧之扬灰[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS5_POEMNAME">
 		<Text>飞燕倚新妆</Text>
@@ -1535,19 +1535,19 @@
 		<Text>掌上起舞</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS5_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS5_B_PHRASE">
 		<Text>宠冠六宫</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS5_B">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>[ICON_GREAT_PEOPLE] +10/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS5_A_TIP">
-		<Text>掌上起舞[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>掌上起舞[NEWLINE][ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS5_B_TIP">
-		<Text>宠冠六宫[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>宠冠六宫[NEWLINE][ICON_GREAT_PEOPLE] +10/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH1_POEMNAME">
 		<Text>瓠子决兮时</Text>
@@ -1571,19 +1571,19 @@
 		<Text>负薪塞河</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH1_A">
-		<Text>[ICON_FOOD] +30/城</Text>
+		<Text>[ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH1_B_PHRASE">
 		<Text>沉璧祷神</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH1_B">
-		<Text>[ICON_GOLD] +50/城</Text>
+		<Text>首都赠送「引水渠」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH1_A_TIP">
-		<Text>负薪塞河[NEWLINE][ICON_FOOD] +30/城</Text>
+		<Text>负薪塞河[NEWLINE][ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH1_B_TIP">
-		<Text>沉璧祷神[NEWLINE][ICON_GOLD] +50/城</Text>
+		<Text>沉璧祷神[NEWLINE]首都赠送「引水渠」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH2_POEMNAME">
 		<Text>日月星辰和</Text>
@@ -1607,19 +1607,19 @@
 		<Text>君臣联句</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH2_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH2_B_PHRASE">
 		<Text>登台赋诗</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH2_B">
-		<Text>免费社会政策 +1</Text>
+		<Text>[ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH2_A_TIP">
-		<Text>君臣联句[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>君臣联句[NEWLINE][ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH2_B_TIP">
-		<Text>登台赋诗[NEWLINE]免费社会政策 +1</Text>
+		<Text>登台赋诗[NEWLINE][ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH3_POEMNAME">
 		<Text>涉江采芙蓉</Text>
@@ -1643,19 +1643,19 @@
 		<Text>涉江采芳</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH3_A">
-		<Text>[ICON_CULTURE] +20/城</Text>
+		<Text>[ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH3_B_PHRASE">
 		<Text>遗所思兮</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH3_B">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>[ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH3_A_TIP">
-		<Text>涉江采芳[NEWLINE][ICON_CULTURE] +20/城</Text>
+		<Text>涉江采芳[NEWLINE][ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH3_B_TIP">
-		<Text>遗所思兮[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+		<Text>遗所思兮[NEWLINE][ICON_GOLD] 金币 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH4_POEMNAME">
 		<Text>迢迢牵牛星</Text>
@@ -1679,19 +1679,19 @@
 		<Text>河汉迢迢</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH4_A">
-		<Text>[ICON_GREAT_PEOPLE] +30/城</Text>
+		<Text>[ICON_GREAT_PEOPLE] +10/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH4_B_PHRASE">
 		<Text>鹊桥相会</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH4_B">
-		<Text>[ICON_CULTURE] +20/城</Text>
+		<Text>[ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH4_A_TIP">
-		<Text>河汉迢迢[NEWLINE][ICON_GREAT_PEOPLE] +30/城</Text>
+		<Text>河汉迢迢[NEWLINE][ICON_GREAT_PEOPLE] +10/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH4_B_TIP">
-		<Text>鹊桥相会[NEWLINE][ICON_CULTURE] +20/城</Text>
+		<Text>鹊桥相会[NEWLINE][ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH5_POEMNAME">
 		<Text>史家之绝唱</Text>
@@ -1715,19 +1715,19 @@
 		<Text>忍辱著书</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH5_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH5_B_PHRASE">
 		<Text>藏之名山</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH5_B">
-		<Text>免费社会政策 +1</Text>
+		<Text>[ICON_RESEARCH] 科技 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH5_A_TIP">
-		<Text>忍辱著书[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>忍辱著书[NEWLINE][ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH5_B_TIP">
-		<Text>藏之名山[NEWLINE]免费社会政策 +1</Text>
+		<Text>藏之名山[NEWLINE][ICON_RESEARCH] 科技 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY1_POEMNAME">
 		<Text>白圭之玷也</Text>
@@ -1751,19 +1751,19 @@
 		<Text>深陈既往</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY1_A">
-		<Text>[ICON_GOLDEN_AGE] 黄金时代 +4 回合</Text>
+		<Text>[ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY1_B_PHRASE">
 		<Text>藏诏秘府</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY1_B">
-		<Text>[ICON_FOOD] +30/城</Text>
+		<Text>[ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY1_A_TIP">
-		<Text>深陈既往[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +4 回合</Text>
+		<Text>深陈既往[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY1_B_TIP">
-		<Text>藏诏秘府[NEWLINE][ICON_FOOD] +30/城</Text>
+		<Text>藏诏秘府[NEWLINE][ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY2_POEMNAME">
 		<Text>行行重行行</Text>
@@ -1787,19 +1787,19 @@
 		<Text>远道相思</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY2_A">
-		<Text>[ICON_CULTURE] +20/城</Text>
+		<Text>[ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY2_B_PHRASE">
 		<Text>资遣归乡</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY2_B">
-		<Text>[ICON_PEACE] +50/城</Text>
+		<Text>[ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY2_A_TIP">
-		<Text>远道相思[NEWLINE][ICON_CULTURE] +20/城</Text>
+		<Text>远道相思[NEWLINE][ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY2_B_TIP">
-		<Text>资遣归乡[NEWLINE][ICON_PEACE] +50/城</Text>
+		<Text>资遣归乡[NEWLINE][ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY3_POEMNAME">
 		<Text>青青河畔草</Text>
@@ -1823,19 +1823,19 @@
 		<Text>登楼远望</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY3_A">
-		<Text>[ICON_FOOD] +30/城</Text>
+		<Text>[ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY3_B_PHRASE">
 		<Text>园柳郁青</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY3_B">
-		<Text>[ICON_CULTURE] +20/城</Text>
+		<Text>[ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY3_A_TIP">
-		<Text>登楼远望[NEWLINE][ICON_FOOD] +30/城</Text>
+		<Text>登楼远望[NEWLINE][ICON_FOOD] 首都人口 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY3_B_TIP">
-		<Text>园柳郁青[NEWLINE][ICON_CULTURE] +20/城</Text>
+		<Text>园柳郁青[NEWLINE][ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY4_POEMNAME">
 		<Text>西北有高楼</Text>
@@ -1859,19 +1859,19 @@
 		<Text>弦歌感人</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY4_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY4_B_PHRASE">
 		<Text>知音难遇</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY4_B">
-		<Text>[ICON_GREAT_PEOPLE] +30/城</Text>
+		<Text>[ICON_GREAT_PEOPLE] +10/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY4_A_TIP">
-		<Text>弦歌感人[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>弦歌感人[NEWLINE][ICON_CULTURE] 文化 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY4_B_TIP">
-		<Text>知音难遇[NEWLINE][ICON_GREAT_PEOPLE] +30/城</Text>
+		<Text>知音难遇[NEWLINE][ICON_GREAT_PEOPLE] +10/城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY5_POEMNAME">
 		<Text>泪下一何翩</Text>
@@ -1895,7 +1895,7 @@
 		<Text>立其子嗣</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY5_A">
-		<Text>[ICON_CULTURE] +50/城</Text>
+		<Text>[ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY5_B_PHRASE">
 		<Text>赐死云阳</Text>
@@ -1904,7 +1904,7 @@
 		<Text>宝物「王莽头」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY5_A_TIP">
-		<Text>立其子嗣[NEWLINE][ICON_CULTURE] +50/城</Text>
+		<Text>立其子嗣[NEWLINE][ICON_PEACE] 信仰 +{N}</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY5_B_TIP">
 		<Text>赐死云阳[NEWLINE]宝物「王莽头」</Text>
@@ -1917,6 +1917,9 @@
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_CAPTION">
 		<Text>大汉编年</Text>
+	</Row>
+	<Row Tag="TXT_KEY_HAN_EVT_YIELD_NOTE">
+		<Text>※ 产出随游戏时代递增，每个时代 +50%</Text>
 	</Row>
 </Language_zh_CN>
 </GameData>
