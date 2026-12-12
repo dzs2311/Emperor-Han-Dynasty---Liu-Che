@@ -219,35 +219,6 @@ local function UpdatePlaque()
 	return
 end
 
-local function UpdatePlaqueOld()
-	if not g_Unit then
-		Controls.Plaque:SetHide(true)
-		return
-	end
-	local d = GetD(g_Unit)
-	local idx
-	if d.MIL > 0 then idx = d.MIL - 1
-	elseif d.WU > 0 then idx = 11 + d.WU
-	else idx = 0 end
-	IconHookup(idx, 45, ATLAS, Controls.PlaqueIcon)
-
-	local line1, line2
-	if d.MIL > 0 then
-		local nxt = MIL_CUM[d.MIL + 1]
-		line1 = Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL") .. " · " .. MilName(d.MIL)
-		line2 = d.PTS .. " / " .. (nxt or "—") .. " · " .. Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NEXT") .. " " .. (nxt and MilName(d.MIL + 1) or Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MAX"))
-	elseif d.WU > 0 then
-		line1 = Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU") .. " · " .. WuName(d.WU)
-		line2 = (d.WU == 7 and d.CONV == 0) and "战功冻结 · 可折算" or "战功冻结 · 只能买爵"
-	else
-		line1 = Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NO_RANK")
-		line2 = "0 / 2 · 攒战功或买爵"
-	end
-	Controls.PlaqueName:SetText(line1)
-	Controls.PlaqueSub:SetText(line2)
-	Controls.Plaque:SetHide(false)
-end
-
 local function RenderCard()
 	if not HanCiv.ActiveIsHan() then return end
 	if not g_Unit then return end

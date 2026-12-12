@@ -129,10 +129,22 @@ local function Update()
 			pct = 1
 		end
 	else
+		-- 无爵（士伍）：必须和爵位卡用同一套算法，否则两边进度对不上。
+		-- 原先这里把 "0 / 2" 和 pct = 0 写死了，卡片按 d.PTS 算，
+		-- 于是同一支部队卡片显示 1/2、牌子显示 0/2。
 		idx = 0
 		line1 = Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NO_RANK")
-		line2 = "0 / 2 · 攒战功或买爵"
-		pct = 0
+		local nxt0 = MIL_CUM[1]
+		local pts0 = d.PTS or 0
+		if nxt0 and nxt0 > 0 then
+			line2 = pts0 .. " / " .. nxt0 .. " · "
+				.. Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NEXT") .. " "
+				.. Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_MIL_1")
+			pct = math.min(1, pts0 / nxt0)
+		else
+			line2 = pts0 .. " / — · " .. Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MAX")
+			pct = 0
+		end
 	end
 
 	if d.MIL == 0 and d.WU == 0 then
