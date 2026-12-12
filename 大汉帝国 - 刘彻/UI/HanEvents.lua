@@ -73,11 +73,14 @@ end
 -- 动态量（政策成本 / 科技成本 / 首都人口 / 时代）只能运行时算，
 -- 所以文本里留占位符，这里用 HanEventsEffects.Preview 填入。
 local function FillAmount(text, eff)
-	if not text or not text:find("{N}") then return text end
+	-- 占位符用 #N# 而不是 {N}：
+	--   Civ5 的 Locale.ConvertTextKey 会把 {..} 当参数占位符剥掉，
+	--   {N} 传进来时只剩字母 N，gsub 就匹配不到了。
+	if not text or not text:find("#N#", 1, true) then return text end
 	local n = nil
 	local ok, v = pcall(function() return HanEventsEffects.Preview(eff) end)
 	if ok and v then n = v end
-	return (text:gsub("{N}", tostring(n or "?")))
+	return (text:gsub("#N#", tostring(n or "?")))
 end
 
 local function SetOption(slot, phraseKey, effectText, selectable, tipKey, eff)
