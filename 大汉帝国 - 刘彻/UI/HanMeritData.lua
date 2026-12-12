@@ -51,19 +51,27 @@ end
 --============================================================================================================
 HanMeritData.Elite = {}
 
-local function AddElite(t)
-	local id = GameInfoTypes[t]
-	if id then HanMeritData.Elite[id] = true end
+-- 精英判定改为数据驱动，不再硬编码名单：
+--   单位的 ProjectPrereq 指向一个「全局只能完成一次」的项目（MaxGlobalInstances == 1）
+--   → 该单位是唯一精英。
+--   这样自动覆盖我们自己的（期门禁军/承影机甲/玄女战机）与 SP 的全部限量单位，
+--   同时排除核弹（曼哈顿计划 MaxGlobal=-1）、海军探索（卡拉维尔/护卫舰）等
+--   「需项目但不限量」的普通单位。
+for info in GameInfo.Units() do
+	local pj = info.ProjectPrereq
+	if pj and pj ~= "" and pj ~= "NULL" then
+		local proj = GameInfo.Projects[pj]
+		if proj and proj.MaxGlobalInstances == 1 then
+			HanMeritData.Elite[info.ID] = true
+		end
+	end
 end
 
-AddElite("UNIT_HAN_ELITE_RIDER")
-AddElite("UNIT_HAN_ELITE_MECH")
-AddElite("UNIT_HAN_XUANNV")
-AddElite("UNIT_HAN_CROSSBOWMAN")
-for info in GameInfo.Units() do
-	if info.Type:sub(1, 11) == "UNIT_ELITE_" then
-		AddElite(info.Type)
-	end
+-- 次级：可重复获得的特供单位，出生给 2 级
+HanMeritData.Junior = {}
+for _, t in ipairs({ "UNIT_HAN_CROSSBOWMAN", "UNIT_HAN_VASSAL_MOUNTEDXBOW" }) do
+	local id = GameInfoTypes[t]
+	if id then HanMeritData.Junior[id] = true end
 end
 
 --============================================================================================================

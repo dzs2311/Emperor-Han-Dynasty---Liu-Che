@@ -24,6 +24,7 @@ local WU_PRICE = HanMeritData.WU_PRICE
 local ERA_NEED = HanMeritData.ERA_NEED
 local g_PromMil, g_PromWu = HanMeritData.PromMil, HanMeritData.PromWu
 local g_Elite  = HanMeritData.Elite
+local g_Junior = HanMeritData.Junior or {}
 local SMALL = OptionsManager.GetSmallUIAssets() and not UI.IsTouchScreenEnabled()
 
 local g_Unit = nil
@@ -169,13 +170,16 @@ local function OnUnitCreated(playerID, unitID, hexVec, unitType)
 	if not p then return end
 	local u = p:GetUnitByID(unitID)
 	if not u or not u:IsCombatUnit() then return end
-	if not g_Elite[u:GetUnitType()] then return end
+	local ut = u:GetUnitType()
+	local birth = g_Elite[ut] and 5 or (g_Junior[ut] and 2 or 0)
+	if birth == 0 then return end
 	local d = GetD(u)
 	if d.MIL > 0 then return end
-	d.MIL = 9
-	d.PTS = 88
+	d.MIL = birth
+	d.PTS = MIL_CUM[birth] or 0
 	SetD(u, d)
-	GrantMil(u, 9)
+	GrantMil(u, birth)
+	print("[Han] Merit birth rank " .. birth .. " unit=" .. tostring(u:GetName()))
 end
 
 --==========================================================================================================================
