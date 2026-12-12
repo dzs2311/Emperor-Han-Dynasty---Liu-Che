@@ -1029,7 +1029,11 @@ end
 --======================================================================================================================
 -- 都护府自检：把关键状态写进 Lua.log（前缀 [HanDBG]），避免反复试错
 --======================================================================================================================
-g_bDuhuDebug = true      -- 改成 false 可关闭
+-- 受总开关控制：UI/HanDebug.lua 的 HanDebug.ENABLE。
+-- 本文件是独立的 InGameUIAddin Context，不能直接 include UI/ 下的模块，
+-- 所以这里只有「调试打印」一行；其余作弊入口由 HanDebug.ENABLE 统一关闭。
+-- 需要看都护府自检日志时，把下面这行改成 true（或把 HanDebug.ENABLE 打开）。
+g_bDuhuDebug = false
 
 local function HanGetBuildingDefense(iBuilding)
 	if iBuilding == nil then return "nil" end

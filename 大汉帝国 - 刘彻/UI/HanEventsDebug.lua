@@ -10,11 +10,16 @@
 --   SHOW_ALL    进游戏后按顺序连弹全部未完成事件（不看条件）
 --
 --   左侧「测」「清」两个按钮不受这些开关影响，只要 ENABLE = true 就在。
---   正式发布前把 ENABLE 设为 false，按钮会隐藏且所有调试逻辑失效。
+--
+--   ⚠ ENABLE 现在跟随总开关 UI/HanDebug.lua 的 HanDebug.ENABLE：
+--     发布版 HanDebug.ENABLE = false，这两个按钮整个消失、所有调试逻辑失效。
+--     要调试时改 HanDebug.lua 一处即可，不必再动本文件。
 --==========================================================================================================================
 
+include("HanDebug")
+
 HanEventsDebug = {
-	ENABLE   = true,
+	ENABLE   = HanDebug.On("EVENTS_BTN"),
 
 	FORCE_ID = "",
 	CHAIN    = false,

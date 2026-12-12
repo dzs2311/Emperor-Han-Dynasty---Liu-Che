@@ -5,6 +5,7 @@ include("HanHou")
 include("HanMeritData")
 include("HanCivGate")
 include("HanChronicleData")
+include("HanDebug")
 print("[Han] MeritCard loading")
 
 local ATLAS=HanMeritData.ATLAS   -- 显示用主图集；fill 版只作进度填充
@@ -1203,9 +1204,17 @@ end)
 
 
 --==========================================================================================================================
--- 临时调试：军功 / 武功 / 战功（F2 开关）
+-- 临时调试：军功 / 武功 / 战功
+--   受总开关 HanDebug.ENABLE 控制：关闭时 DbgTopBtn 隐藏、所有调试回调不注册。
+--   发布版必须关闭，否则玩家可以直接把爵位点到最高。
 --==========================================================================================================================
 local g_Dbg=false
+local g_DbgOn = HanDebug.On("MERIT_CARD_BTNS")
+if not g_DbgOn then
+	if Controls.DbgTopBtn then Controls.DbgTopBtn:SetHide(true) end
+	if Controls.DbgPanel then Controls.DbgPanel:SetHide(true) end
+	print("[Han] MeritCard debug bar hidden (HanDebug.ENABLE=false)")
+end
 
 local SetD=HanMeritData.Set
 
@@ -1269,11 +1278,13 @@ local function DbgApply(fn)
 end
 
 local function DbgToggle()
+	if not g_DbgOn then return end
 	g_Dbg=not g_Dbg
 	Controls.DbgPanel:SetHide(not g_Dbg)
 	if g_Dbg then RefreshDbg() end
 end
 
+if g_DbgOn then
 Controls.DbgTopBtn:RegisterCallback(Mouse.eLClick,function()
 	DbgToggle()
 end)
@@ -1289,5 +1300,6 @@ Controls.DbgPtsPlus:RegisterCallback(Mouse.eLClick,function()
 	DbgApply(function(d) d.PTS=(d.PTS or 0)+10 end) end)
 Controls.DbgReset:RegisterCallback(Mouse.eLClick,function()
 	DbgApply(function(d) d.MIL=0; d.WU=0; d.PTS=0; d.CONV=0 end) end)
+end
 
 print("[Han] MeritCard loaded")

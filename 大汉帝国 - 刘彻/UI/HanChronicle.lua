@@ -11,6 +11,7 @@ include("HanMeritData")
 include("HanHou")
 include("HanCivGate")
 include("HanChroniclePolicies")
+include("HanDebug")
 
 local g_Open = false
 local g_Expanded = false
@@ -547,6 +548,21 @@ end
 Controls.TabPolicy:RegisterCallback(Mouse.eLClick, function() SetTab("POLICY") end)
 Controls.TabProgress:RegisterCallback(Mouse.eLClick, function() SetTab("PROGRESS") end)
 
+--====================================================================================================
+-- 调试按钮：只在 HanDebug.ENABLE 打开时存在
+--   关闭时整组隐藏，并把底部操作条上的位置让给「关闭」按钮（右对齐不突兀）。
+--   RegisterCallback 也一并不注册，避免误触时还有残留入口。
+--====================================================================================================
+local g_DbgOn = HanDebug.On("CHRONICLE_BTNS")
+if not g_DbgOn then
+	for _, id in ipairs({ "DbgWar", "DbgReset", "DbgEra", "DbgSync" }) do
+		local c = Controls[id]
+		if c then c:SetHide(true) end
+	end
+	print("[Han] Chronicle debug buttons hidden (HanDebug.ENABLE=false)")
+end
+
+if g_DbgOn then
 Controls.DbgWar:RegisterCallback(Mouse.eLClick, function()
 	HanChronicleData.AddCounter("WAR_CITY", 5, "", true)   -- silent：调试不写正史
 	Refresh()
@@ -582,6 +598,7 @@ Controls.DbgSync:RegisterCallback(Mouse.eLClick, function()
 	HanChronicleData.SyncCities()
 	Refresh()
 end)
+end   -- if g_DbgOn
 
 LuaEvents.HanChronicle_Open.Add(Show)
 
