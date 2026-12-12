@@ -15,7 +15,7 @@ local MAX_PLAYERS = GameDefines.MAX_PLAYERS
 
 -- 辖区半径：基础 8 格，赞助政策各 +1
 function D.GetRange(iPlayer)
-	local range = 8
+	local range = 10
 	local p = Players[iPlayer]
 	if p then
 		pcall(function()

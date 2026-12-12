@@ -1,7 +1,7 @@
 --[[ ==========================================================================
   都护府：地图城市标记 + 单城管理面板
   - 标记：己方拥有口BUILDING_DUHU 的城市，在其格子上方显示「都护」按钮（世界坐标锚定）
-  - 面板：该城覆盖的城邦（距离 ≤8）、同盟状态、人口/兵力与单城邦文化加成
+  - 面板：该城覆盖的城邦（距离 ≤10）、同盟状态、人口/兵力与单城邦文化加成
   - 公式与 Han Script.lua 的 HanCityDoInstantYieldFromCityState 一致
 ========================================================================== ]]
 
@@ -92,7 +92,7 @@ local g_SubjIM = InstanceManager:new("DuhuSubjectRow", "Anchor", Controls.DuhuLi
 --==========================================================================================================================
 local function LocalDuhuRange(iPlayer, iCity)
 	local player = Players[iPlayer]
-	local iRange = 8
+	local iRange = 10
 	if player == nil then return iRange end
 	if player:HasPolicy(GameInfoTypes.POLICY_PATRONAGE) then iRange = iRange + 1 end
 	if player:HasPolicy(GameInfoTypes.POLICY_PATRONAGE_FINISHER) then iRange = iRange + 1 end
@@ -817,7 +817,7 @@ local function rebuild()
 	end
 
 	if Controls.DuhuRange then
-		local iRange = 8
+		local iRange = 10
 		if type(LocalDuhuRange) == "function" then
 			local ok, r = pcall(LocalDuhuRange, iPlayer, g_iCityID)
 			if ok and r then iRange = r end

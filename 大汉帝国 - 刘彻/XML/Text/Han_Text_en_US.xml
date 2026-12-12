@@ -255,11 +255,21 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_DUHU_HELP">
 			<Text>
-				都护府是大汉的独特建筑，只能建造在8格内有城邦的非首都城市。
-				[NEWLINE][ICON_BULLET]都护府可以提高城市行政等级一级（最大为[ICON_CITYBANNER_CITY_LV1]一级城市）。
-				[NEWLINE][ICON_BULLET]本城完成建筑建造或购买单元格时根据盟友城邦数量/盟友城邦总人口/盟友城邦单位总数获得[ICON_CULTURE]文化/[ICON_FOOD]粮食/[ICON_PRODUCTION]工业产出。
-				[NEWLINE][ICON_BULLET]本城[ICON_RES_SILK][ICON_RES_INCENSE][ICON_RES_TEA][ICON_RES_JADE]特定奢侈品分别提供额外产出加成。
-				[NEWLINE][ICON_BULLET]修建完成后提供1队[COLOR_POSITIVE_TEXT]佽飞射士[ENDCOLOR]。
+				The Protectorate is a unique Han building: buildable only in a non-capital city within 10 tiles of a City-State capital (puppet cities excluded).
+				[NEWLINE][ICON_BULLET]+1 City Level (up to [ICON_CITYBANNER_CITY_LV1]Level 1 City).
+				[NEWLINE][ICON_BULLET]City-States in range become [COLOR_POSITIVE_TEXT]vassals[/COLOR]. Every time this city completes a building, a unit, or buys a tile, each vassal pays out:
+				[NEWLINE]    [ICON_CULTURE]Culture +4 x (1 + Era)
+				[NEWLINE]    [ICON_FOOD]Food +4 x (1 + Era) x population tier
+				[NEWLINE]    [ICON_PRODUCTION]Production +4 x (1 + Era) x unit tier
+				[NEWLINE]    Population tier = ceil(ln(population + 1)) (1 pop = 1, 2-6 = 2, 7-19 = 3, 20-53 = 4); the unit tier works the same way.
+				[NEWLINE][ICON_BULLET]City-State population decides how many Protectorates may claim it: 1-4 pop = 1, 5-9 pop = 2, 10+ = 3.
+				[NEWLINE][ICON_BULLET]Protected allied City-State cities and subject cities get +25 City Defense.
+				[NEWLINE][ICON_BULLET]Each Protectorate may hold at most 5 [COLOR_POSITIVE_TEXT]subject cities[/COLOR] (puppets), each paying out on the same trigger:
+				[NEWLINE]    [ICON_RESEARCH]Science +3 x (1 + Era)
+				[NEWLINE]    [ICON_GOLD]Gold +3 x (1 + Era) x population tier
+				[NEWLINE][ICON_BULLET]Upkeep: each vassal/subject costs rank (1-3) + 5 x Era [ICON_GOLD].
+				[NEWLINE][ICON_BULLET]Certain luxuries in this city ([ICON_RES_SILK][ICON_RES_INCENSE][ICON_RES_TEA][ICON_RES_JADE]) provide extra yields.
+				[NEWLINE][ICON_BULLET]Grants 1 [COLOR_POSITIVE_TEXT]Cifei Archer[/COLOR] when completed.
 			</Text>
 		</Row>
 		<!-- [NEWLINE][ICON_BULLET]盟友城邦人口增长、诞生军事单位时，文化/航海/军事/商业/宗教城邦分别为本城提供[ICON_CULTURE]文化/[ICON_FOOD]粮食/[ICON_PRODUCTION]工业/[ICON_GOLD]金币/[ICON_PEACE]信仰产出。 -->

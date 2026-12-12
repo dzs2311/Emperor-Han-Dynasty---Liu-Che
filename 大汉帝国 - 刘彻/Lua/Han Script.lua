@@ -741,7 +741,7 @@ Events.SerialEventUnitCreated.Add(SetEliteUnitName)
 -- 都护府：管辖范围（v1 无状态；面板与建造判定共用）
 --==========================================================================================================================
 g_DuhuCfg = {
-	baseRange            = 8,   -- 基础范围（格）
+	baseRange            = 10,  -- 基础范围（格）
 	rangePatronage       = 1,   -- 赞助开门 +1
 	rangePatronageDone   = 1,   -- 赞助完成 +1
 	-- rangeYumenPass   = 1,    -- TODO 玉门关（国家奇观）建成后 +1：等奇观做好再启用
@@ -865,9 +865,9 @@ function HanDuhuCityYields(iPlayer, iCity)
 		local pCapCity = Players[iMinor]:GetCapitalCity()
 		local iPop = pCapCity and pCapCity:GetPopulation() or 1
 		local iUnits = Players[iMinor]:GetNumUnits()
-		iCulture = iCulture + 3 * (1 + iEra)
-		iFood = iFood + 3 * math.ceil(math.log(iPop + 1)) * (1 + iEra)
-		iProd = iProd + 3 * math.ceil(math.log(iUnits + 1)) * (1 + iEra)
+		iCulture = iCulture + 4 * (1 + iEra)
+		iFood = iFood + 4 * math.ceil(math.log(iPop + 1)) * (1 + iEra)
+		iProd = iProd + 4 * math.ceil(math.log(iUnits + 1)) * (1 + iEra)
 	end
 	return iCulture, iFood, iProd, #tMine
 end
