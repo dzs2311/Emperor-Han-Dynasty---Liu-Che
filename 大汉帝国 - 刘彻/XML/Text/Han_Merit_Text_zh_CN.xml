@@ -175,70 +175,70 @@
 			<Text>大上造</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_10_HELP">
-			<Text>生命 +80；维护 −2；击杀回血 30</Text>
+			<Text>相邻友军治疗 +20；可在境外治疗；生命 +80；击杀回血 30；维护费 +1 金</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11">
 			<Text>大庶长</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11_HELP">
-			<Text>移动 +3；免伤 15%；攻击 +12%；溅射 45</Text>
+			<Text>每回合多一次攻击；攻击 +15%；移动 +3；免伤 15%；攻击时溅射 30%；维护费 +1 金</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12">
 			<Text>列侯</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12_HELP">
-			<Text>封地：建立侯国</Text>
+			<Text>封地：建立侯国；生命上限 +150；造成伤害 +5；受到伤害 -5；维护费 +1 金</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_1_HELP">
-			<Text>无视地形伤害；视野 +1</Text>
+			<Text>可穿越山地；复杂地形攻击 +15%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_2">
 			<Text>上造</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_2_HELP">
-			<Text>无视森林丛林伤害；移动 +1</Text>
+			<Text>复杂地形防御 +15%；地形移动消耗减免</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_3">
 			<Text>簪袅</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_3_HELP">
-			<Text>可穿越山地；防御 +12%</Text>
+			<Text>渡河攻击无惩罚；复杂地形攻击 +15%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_4">
 			<Text>不更</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_4_HELP">
-			<Text>防御 +18%；生命上限 +20</Text>
+			<Text>生命上限 +50；复杂地形攻击 +15%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_5">
 			<Text>大夫</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_5_HELP">
-			<Text>攻击 +15%</Text>
+			<Text>攻击 +25%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_6">
 			<Text>官大夫</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_6_HELP">
-			<Text>攻击 +10%；满血 +15%</Text>
+			<Text>攻击 +20%；满血 +25%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_7">
 			<Text>公乘</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_7_HELP">
-			<Text>半血以下 +20%；击杀回血 10</Text>
+			<Text>半血以下 +30%；击杀回血 20；每回合自动回血</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_8">
 			<Text>五大夫</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_8_HELP">
-			<Text>溅射 25；攻击 +5%</Text>
+			<Text>攻击时溅射 40%；攻击 +15%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9">
 			<Text>右庶长</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9_HELP">
-			<Text>移动 +2；攻击 +8%；溅射 30</Text>
+			<Text>攻击后可移动；攻击 +15%；移动 +2；攻击时溅射 30%；维护费 +1 金</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_1">
 			<Text>造士</Text>
@@ -247,64 +247,64 @@
 			<Text>政戾庶长</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_10_HELP">
-			<Text>无视伤害 15%；生命 +60</Text>
+			<Text>免疫溅射；免疫附带伤害；生命上限 +60；维护费 +1 金</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11">
 			<Text>军卫</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11_HELP">
-			<Text>防御 +25%；免伤 20%；攻击 +10%</Text>
+			<Text>受到的最终伤害 -5；防御 +20%；攻击 +10%；维护费 +1 金</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_1_HELP">
-			<Text>维护费 −1</Text>
+			<Text>防御 +10%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_2">
 			<Text>闲舆卫</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_2_HELP">
-			<Text>移动 +1</Text>
+			<Text>移动 +1；视野 +1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_3">
 			<Text>良士</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_3_HELP">
-			<Text>视野 +1；防御 +5%</Text>
+			<Text>防御 +10%；远程防御 +15%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_4">
 			<Text>元戎士</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_4_HELP">
-			<Text>生命上限 +20</Text>
+			<Text>生命上限 +30</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_5">
 			<Text>官首</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_5_HELP">
-			<Text>防御 +10%；驻守再 +10%</Text>
+			<Text>击杀敌军得文化 60；驻防时对周围溅射 10</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_6">
 			<Text>秉铎</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_6_HELP">
-			<Text>击杀回血 10</Text>
+			<Text>击杀敌军得科研 60；击杀回血 10</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_7">
 			<Text>千夫</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_7_HELP">
-			<Text>生命 +40；无视伤害 10%</Text>
+			<Text>击杀敌军得金币 100；生命上限 +40</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_8">
 			<Text>乐卿</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_8_HELP">
-			<Text>维护费 −2；移动 +1</Text>
+			<Text>概率免伤 10%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_9">
 			<Text>执戎</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_9_HELP">
-			<Text>防御 +15%；击杀回血 20</Text>
+			<Text>概率免伤 +10%（累计 20%）；维护费 +1 金</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_MERIT_HOU_TITLE"><Text>列侯 · 侯位</Text></Row>
 		<Row Tag="TXT_KEY_HAN_MERIT_HOU_RULE"><Text>任一轨 11 级 + 空余侯位</Text></Row>
