@@ -296,37 +296,37 @@
 			<Text>Final era reached</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_0">
-			<Text>[ICON_CULTURE]+1 Temple, +2 Taixue</Text>
+			<Text>+1 [ICON_CULTURE]Culture from Library, University, National College · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_1">
-			<Text>[ICON_STRENGTH]+15% Mounted</Text>
+			<Text>+25% [ICON_STRENGTH]Combat for Mounted units · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_2">
-			<Text>[ICON_HAPPINESS_1]+1 per city</Text>
+			<Text>+1 [ICON_HAPPINESS_1]Happiness and +1 [ICON_CULTURE]Culture per City · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_3">
-			<Text>[ICON_GOLD]+20%, Mines +1</Text>
+			<Text>+20% [ICON_GOLD]Gold, +2 [ICON_GOLD]Gold from Mines · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_4">
-			<Text>[ICON_GREAT_PEOPLE]+25%</Text>
+			<Text>+25% [ICON_GREAT_PEOPLE]Great Person rate, +2 Great Scientist points per City · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_5">
-			<Text>[ICON_PEACE]+2, [ICON_HAPPINESS_1]+1</Text>
+			<Text>+3 [ICON_PEACE]Faith per turn, +1 [ICON_PEACE]Faith per Temple, +2 [ICON_HAPPINESS_1]Happiness · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_6">
-			<Text>[ICON_STRENGTH]+15 XP</Text>
+			<Text>+15 XP for Mounted units, +1 [ICON_MOVES]Movement for Mounted units · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_7">
-			<Text>[ICON_INFLUENCE]+2 Allies</Text>
+			<Text>+2 [ICON_INFLUENCE]Influence per turn with Allies, Allies provide [ICON_RESEARCH]Science · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_8">
-			<Text>[ICON_CULTURE]-25% Border</Text>
+			<Text>-40% Culture cost of acquiring tiles · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_9">
-			<Text>[ICON_SPY]+100% Counter</Text>
+			<Text>+100% Counter-espionage, +10% [ICON_RESEARCH]Science · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_10">
-			<Text>[ICON_FOOD]+20%, [ICON_HAPPINESS_1]+1</Text>
+			<Text>+20% [ICON_FOOD]Food, +2 [ICON_HAPPINESS_1]Happiness · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_TITLE">
 			<Text>A New Era</Text>

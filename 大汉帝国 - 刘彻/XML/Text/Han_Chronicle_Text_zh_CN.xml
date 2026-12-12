@@ -296,37 +296,37 @@
 			<Text>编年已至最后</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_0">
-			<Text>[ICON_CULTURE]+1 神庙 · +2 太学</Text>
+			<Text>[ICON_CULTURE]+1 图书馆 · +1 学院 · +1 太学 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_1">
-			<Text>[ICON_STRENGTH]+15% 骑乘</Text>
+			<Text>[ICON_STRENGTH]+25% 骑乘单位战力 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_2">
-			<Text>[ICON_HAPPINESS_1]+1 每城</Text>
+			<Text>[ICON_HAPPINESS_1]+1 每城快乐 · [ICON_CULTURE]+1 每城文化 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_3">
-			<Text>[ICON_GOLD]+20% · 矿场+1</Text>
+			<Text>[ICON_GOLD]+20% 全局金币 · 矿场 +2 [ICON_GOLD]金币 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_4">
-			<Text>[ICON_GREAT_PEOPLE]+25%</Text>
+			<Text>[ICON_GREAT_PEOPLE]+25% 伟人点 · +2 大科学家点每城 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_5">
-			<Text>[ICON_PEACE]+2 · [ICON_HAPPINESS_1]+1</Text>
+			<Text>[ICON_PEACE]+3 信仰每回合 · +1 [ICON_PEACE]信仰每座神庙 · +2 [ICON_HAPPINESS_1]快乐 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_6">
-			<Text>[ICON_STRENGTH]+15 经验</Text>
+			<Text>+15 骑乘单位经验 · +1 骑乘单位[ICON_MOVES]移动 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_7">
-			<Text>[ICON_INFLUENCE]+2 同盟</Text>
+			<Text>+2 [ICON_INFLUENCE]影响力每回合同盟城邦 · 同盟城邦提供[ICON_RESEARCH]科研 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_8">
-			<Text>[ICON_CULTURE]-25% 边境扩张</Text>
+			<Text>文化购地成本 -40% · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_9">
-			<Text>[ICON_SPY]+100% 反间谍</Text>
+			<Text>反间谍强度 +100% · [ICON_RESEARCH]+10% 全局科研 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_10">
-			<Text>[ICON_FOOD]+20% · [ICON_HAPPINESS_1]+1</Text>
+			<Text>[ICON_FOOD]+20% 全局食物 · +2 [ICON_HAPPINESS_1]快乐 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_TITLE">
 			<Text>改　　元</Text>

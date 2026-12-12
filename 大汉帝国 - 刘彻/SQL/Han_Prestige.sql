@@ -21,15 +21,24 @@ UPDATE Buildings SET DiplomaticPrestige = 1
 WHERE Type IN ('BUILDING_HAN_MIFU', 'BUILDING_HAN_QILIN', 'BUILDING_HAN_SHANGFANG');
 
 --==========================================================================================================================
--- 二、编年政策：四个后期编年各 +1（共 +4）
---   这些政策由 HanChroniclePolicies.lua 的 SetHasPolicy 自动授予，
---   门槛是功勋，所以天然限速 —— 玩家不可能早期拿到。
---     POLICY_HAN_CHRON_5   元封   功勋 102
---     POLICY_HAN_CHRON_7   天汉   功勋 120   （此前无任何效果，正好填上）
---     POLICY_HAN_CHRON_8   太始   功勋 160
---     POLICY_HAN_CHRON_10  后元   功勋 208
---   合计：三馆 3 + 编年 4 = 额外 +7
+-- 二、编年政策：全部 11 个各 +1（共 +11）
+--   这些政策由 HanChroniclePolicies.lua 按功勋自动授予，玩家不可能早期拿全，
+--   所以每级 +1 是「随编年推进逐步扩张盟友位」的自然节奏。
+--     POLICY_HAN_CHRON_0   独尊儒术   常驻
+--     POLICY_HAN_CHRON_1   马邑之谋   功勋  24
+--     POLICY_HAN_CHRON_2   推恩令     功勋  42
+--     POLICY_HAN_CHRON_3   盐铁官营   功勋  60
+--     POLICY_HAN_CHRON_4   察举制     功勋  80
+--     POLICY_HAN_CHRON_5   封禅       功勋 102
+--     POLICY_HAN_CHRON_6   天马       功勋 120
+--     POLICY_HAN_CHRON_7   苏武持节   功勋 140
+--     POLICY_HAN_CHRON_8   都护府     功勋 160
+--     POLICY_HAN_CHRON_9   巫蛊       功勋 180
+--     POLICY_HAN_CHRON_10  轮台诏     功勋 208
+--   合计：三馆 3 + 编年 11 = 额外 +14
 --==========================================================================================================================
 UPDATE Policies SET DiplomaticPrestige = 1
-WHERE Type IN ('POLICY_HAN_CHRON_5', 'POLICY_HAN_CHRON_7',
-               'POLICY_HAN_CHRON_8', 'POLICY_HAN_CHRON_10');
+WHERE Type IN ('POLICY_HAN_CHRON_0',  'POLICY_HAN_CHRON_1',  'POLICY_HAN_CHRON_2',
+               'POLICY_HAN_CHRON_3',  'POLICY_HAN_CHRON_4',  'POLICY_HAN_CHRON_5',
+               'POLICY_HAN_CHRON_6',  'POLICY_HAN_CHRON_7',  'POLICY_HAN_CHRON_8',
+               'POLICY_HAN_CHRON_9',  'POLICY_HAN_CHRON_10');

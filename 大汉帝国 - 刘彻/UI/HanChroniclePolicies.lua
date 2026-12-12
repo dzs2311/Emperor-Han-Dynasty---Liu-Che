@@ -359,7 +359,9 @@ function P.ApplyTurnEffects()
 	local p = ActivePlayer()
 	if not p or not HanCiv.IsHan(p) or not p:IsHuman() then return end
 
-	if P.IsActive(5) then p:ChangeFaith(2) end
+	-- 封禅：+3 信仰/回合（另有每座神庙 +1 信仰由 SQL 的
+	-- Policy_BuildingClassYieldChanges 提供，不在这里重复发放）
+	if P.IsActive(5) then p:ChangeFaith(3) end
 
 	if P.IsActive(7) then
 		for i = 0, GameDefines.MAX_CIV_PLAYERS - 1 do
