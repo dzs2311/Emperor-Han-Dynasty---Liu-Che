@@ -924,17 +924,64 @@ end
 --==========================================================================================================================
 local g_CsIM = InstanceManager:new("DuhuCsMark", "Anchor", Controls.DuhuCsMarks)
 
+--======================================================================================================
+-- 徽章实例池：按实体 ID 复用，不再销毁重建
+--
+--   以前三个 Refresh*Marks 一进来就 ResetInstances()，然后重新 GetInstance()。
+--   而 Events.SerialEventCityInfoDirty 在过回合时会连着触发几十次
+--   （每个城市的城防/人口/产出变化都发一次），于是所有 WorldAnchor
+--   被反复销毁再创建 —— 玩家看到的就是徽章在过回合时闪烁。
+--
+--   改成按 ID 取用固定实例：位置、提示、回调都在原控件上更新，控件本身不重建。
+--   不再需要的实例用 SetHide(true) 藏起来，下次用到再显示。
+--   这样即使一帧里刷十次，画面上也不会有任何一帧缺徽章。
+--======================================================================================================
+local g_MarkPool = {}       -- 都护府城市徽章：cityID -> instance
+local g_CsPool   = {}       -- 城邦管辖徽章：minorPlayerID -> instance
+local g_SubjPool = {}       -- 属国徽章：cityID -> instance
+
+-- 取（或首次创建）实例，并确保可见
+local function PoolGet(pool, im, key)
+	local m = pool[key]
+	if m == nil then
+		m = im:GetInstance()
+		pool[key] = m
+	end
+	if m.Anchor and m.Anchor.SetHide then m.Anchor:SetHide(false) end
+	return m
+end
+
+-- 把本轮没用到的实例藏起来（不销毁）
+local function PoolHideUnused(pool, used)
+	for key, m in pairs(pool) do
+		if not used[key] and m.Anchor and m.Anchor.SetHide then
+			m.Anchor:SetHide(true)
+		end
+	end
+end
+
+-- 把整个池都藏起来（例如进了城市界面）
+local function PoolHideAll(pool)
+	for _, m in pairs(pool) do
+		if m.Anchor and m.Anchor.SetHide then m.Anchor:SetHide(true) end
+	end
+end
+
 function RefreshCsMarks()
 	if not g_CsIM then return end
-	g_CsIM:ResetInstances()
-	if UI.IsCityScreenUp() then return end
+	if UI.IsCityScreenUp() then PoolHideAll(g_CsPool); return end
 	local iPlayer = Game.GetActivePlayer()
 	local player = Players[iPlayer]
-	if player == nil then return end
+	if player == nil then PoolHideAll(g_CsPool); return end
 	local iTeam = player:GetTeam()
 	if type(LocalDuhuClaims) ~= "function" then return end
 	local ok, claims = pcall(LocalDuhuClaims, iPlayer)
-	if not ok or not claims or not claims.byCity then return end
+	if not ok or not claims or not claims.byCity then
+		PoolHideAll(g_CsPool)
+		return
+	end
+
+	local used = {}
 
 	-- 城邦 -> { {city=, slice=}, ... }
 	local tByMinor = {}
@@ -961,7 +1008,8 @@ function RefreshCsMarks()
 			if pCapCity ~= nil then
 				local pPlot = Map.GetPlot(pCapCity:GetX(), pCapCity:GetY())
 				if pPlot ~= nil and pPlot:IsVisible(iTeam) then
-					local m = g_CsIM:GetInstance()
+					local m = PoolGet(g_CsPool, g_CsIM, iMinor)
+					used[iMinor] = true
 					local hex = ToHexFromGrid(Vector2(pPlot:GetX(), pPlot:GetY()))
 					m.Anchor:SetWorldPosition(VecAdd(HexToWorld(hex), g_WorldOffset))
 
@@ -1008,27 +1056,35 @@ function RefreshCsMarks()
 						end
 						m.CsButton:SetToolTipString(table.concat(tLines, "[NEWLINE]"))
 					end
-					local iOpen = tFirst[1] and tFirst[1].city or -1
-					m.CsButton:RegisterCallback(Mouse.eLClick, function()
-						if iOpen >= 0 then show(iOpen) end
-					end)
+					-- 点击打开「第一个管辖它的都护府」。管辖方会变（换城、分治），
+					-- 所以把当前目标存在实例上、回调里现读，避免闭包捕获过期值。
+					m.__openCity = tFirst[1] and tFirst[1].city or -1
+					if m.CsButton and not m.__wired then
+						m.__wired = true
+						m.CsButton:RegisterCallback(Mouse.eLClick, function()
+							local iOpen = m.__openCity
+							if iOpen and iOpen >= 0 then show(iOpen) end
+						end)
+					end
 				end
 			end
 		end
 	end
+
+	PoolHideUnused(g_CsPool, used)
 end
 
 -- 属国徽章：本方被领护的傀儡城，挂铜印黄绶
 function RefreshSubjMarks()
 	if not g_SubjMarkIM then return end
-	g_SubjMarkIM:ResetInstances()
-	if UI.IsCityScreenUp() then return end
+	if UI.IsCityScreenUp() then PoolHideAll(g_SubjPool); return end
 
 	local iPlayer = Game.GetActivePlayer()
 	local player = Players[iPlayer]
-	if player == nil then return end
+	if player == nil then PoolHideAll(g_SubjPool); return end
 	local iTeam = player:GetTeam()
 	local tAll = LocalDuhuPuppetClaims(iPlayer)
+	local used = {}
 
 	-- 反向表：城 -> 领护它的各都护府（分治时有多条），避免同城出多个徽章
 	local tByCity = {}
@@ -1044,7 +1100,8 @@ function RefreshSubjMarks()
 		local pSubj = player:GetCityByID(cid)
 		local pPlot = pSubj and Map.GetPlot(pSubj:GetX(), pSubj:GetY()) or nil
 		if pSubj ~= nil and pPlot ~= nil and pPlot:IsVisible(iTeam) then
-			local m = g_SubjMarkIM:GetInstance()
+			local m = PoolGet(g_SubjPool, g_SubjMarkIM, cid)
+			used[cid] = true
 			m.Anchor:SetWorldPosition(VecAdd(
 				HexToWorld(ToHexFromGrid(Vector2(pSubj:GetX(), pSubj:GetY()))), g_WorldOffset))
 			if m.SubjButton and m.SubjButton.SetOffsetVal then
@@ -1070,9 +1127,12 @@ function RefreshSubjMarks()
 				m.SubjButton:SetToolTipString(table.concat(tST, "[NEWLINE]"))
 			end
 			-- 点击属国徽章：打开第一个领护它的都护府面板
-			local iOpenCity = tLeads[1] and tLeads[1].duhu or -1
-			if m.SubjButton and m.SubjButton.RegisterCallback then
+			-- 领护方会变（分治重分配），所以目标存在实例上、回调里现读。
+			m.__openCity = tLeads[1] and tLeads[1].duhu or -1
+			if m.SubjButton and m.SubjButton.RegisterCallback and not m.__wired then
+				m.__wired = true
 				m.SubjButton:RegisterCallback(Mouse.eLClick, function()
+					local iOpenCity = m.__openCity
 					if iOpenCity ~= nil and iOpenCity >= 0 then
 						if g_bOpen and g_iCityID == iOpenCity then hide() else show(iOpenCity) end
 					end
@@ -1080,14 +1140,16 @@ function RefreshSubjMarks()
 			end
 		end
 	end
+
+	PoolHideUnused(g_SubjPool, used)
 end
 
 -- 刷新函数每回合/每帧都会被调用，一次异常会刷满整个日志。
 -- 这里整体 pcall：任何一处（城被摧毁、城邦灭亡、读档瞬态）出错时只丢徽章，
 -- 不打断调用方，也不重复抛错。
 local function RefreshMarksInner()
-	g_MarkIM:ResetInstances()
 	g_Marks = {}
+	local used = {}
 
 	local iPlayer = Game.GetActivePlayer()
 	-- 与 RefreshCsMarks 保持一致的取法：先把 player / team 取出来判空。
@@ -1095,16 +1157,17 @@ local function RefreshMarksInner()
 	-- （观战、读档瞬态、被消灭）就会在 Players[iPlayer] 上索引 nil 抛错，
 	-- 日志表现为「HanDuhuPanel.lua:1084: attempt to index field '?'」。
 	local player = Players[iPlayer]
-	if player == nil then return end
+	if player == nil then PoolHideAll(g_MarkPool); return end
 	local iTeam = player:GetTeam()
-	if iTeam == nil then return end
+	if iTeam == nil then PoolHideAll(g_MarkPool); return end
 
 	for pCity in player:Cities() do
 		if pCity:IsHasBuilding(g_DuhuID) and not pCity:IsPuppet() then
 			local pPlotMk = Map.GetPlot(pCity:GetX(), pCity:GetY())
 			if pPlotMk ~= nil and pPlotMk:IsVisible(iTeam) then
-			local m = g_MarkIM:GetInstance()
 			local iCid = pCity:GetID()
+			local m = PoolGet(g_MarkPool, g_MarkIM, iCid)
+			used[iCid] = true
 			local sName = Locale.ConvertTextKey(pCity:GetName())
 			-- 按该城旗的真实宽度贴到右侧（宽旗不会压旗）
 			if m.MarkButton and m.MarkButton.SetOffsetVal then
@@ -1113,19 +1176,25 @@ local function RefreshMarksInner()
 			if m.MarkButton.SetToolTipString then
 				m.MarkButton:SetToolTipString(markTooltip(pCity))
 			end
-			m.MarkButton:RegisterCallback(Mouse.eMouseEnter, function()
-				UpdateClaimHighlight(iCid)
-			end)
-			m.MarkButton:RegisterCallback(Mouse.eMouseExit, function()
-				if not g_bOpen then ClearClaimHighlight() end
-			end)
-			m.MarkButton:RegisterCallback(Mouse.eLClick, function()
-				if g_bOpen then hide() else show(iCid) end
-			end)
+			-- 回调只在首次创建时注册一次；iCid 与实例一一对应，捕获它是安全的
+			if m.MarkButton and not m.__wired then
+				m.__wired = true
+				m.MarkButton:RegisterCallback(Mouse.eMouseEnter, function()
+					UpdateClaimHighlight(iCid)
+				end)
+				m.MarkButton:RegisterCallback(Mouse.eMouseExit, function()
+					if not g_bOpen then ClearClaimHighlight() end
+				end)
+				m.MarkButton:RegisterCallback(Mouse.eLClick, function()
+					if g_bOpen then hide() else show(iCid) end
+				end)
+			end
 			table.insert(g_Marks, { anchor = m.Anchor, x = pCity:GetX(), y = pCity:GetY() })
 			end
 		end
 	end
+
+	PoolHideUnused(g_MarkPool, used)
 	UpdateMarkPositions()
 	RefreshCsMarks()
 	RefreshSubjMarks()
