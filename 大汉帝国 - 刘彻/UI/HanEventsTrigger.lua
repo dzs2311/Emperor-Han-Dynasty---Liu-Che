@@ -386,7 +386,40 @@ local g_FiredCount = 0      -- 本回合已入队条数
 --   一次越过多个门槛时，没排上的事件要等下回合；一旦条件变假
 --   （城邦解盟、金币花掉、丢城、饥荒掉人口），就永久错过了。
 --   锁定后由入队轮次慢慢消费，不再依赖条件持续为真。
-local g_EverTrue = {}       -- ev.id -> true
+--   这个表要跨读档保存（见 LoadLocks / SaveLock）：
+--   否则读档后条件若已变假，该事件仍然会永久错过。
+local g_EverTrue = nil      -- ev.id -> true（懒加载，见 Locks()）
+
+-- 从存档读回已锁定的事件（HANVAR= 里 lk_<id>=1）
+local function LoadLocks()
+	local out = {}
+	local ok, vars = pcall(function()
+		return HanEventsData and HanEventsData.GetVars and HanEventsData.GetVars()
+	end)
+	if not ok or type(vars) ~= "table" then return out end
+	for k, v in pairs(vars) do
+		local id = string.match(k, "^lk_(%w+)$")
+		if id and v == 1 then out[id] = true end
+	end
+	return out
+end
+
+local function Locks()
+	if g_EverTrue == nil then
+		g_EverTrue = LoadLocks()
+	end
+	return g_EverTrue
+end
+
+-- 把一个事件记成「已锁定」并写回存档。锁定最多 53 次（事件总数），开销可忽略。
+local function SaveLock(id)
+	pcall(function()
+		if not (HanEventsData and HanEventsData.GetVars and HanEventsData.SaveVars) then return end
+		local vars = HanEventsData.GetVars()
+		vars["lk_" .. id] = 1
+		HanEventsData.SaveVars(vars)
+	end)
+end
 
 -- 读档抑制：LoadScreenClose 之后引擎会立刻再发一次 ActivePlayerTurnStart，
 -- 此时队列里若还留着存档前的「待选事件」（玩家在弹窗开着时存档就会这样），
@@ -455,8 +488,9 @@ local function CheckAll()
 	local fired = {}
 	for _, ev in ipairs(HanEventsData.LIST) do
 		if not HanEventsData.IsDone(ev.id) and EraGate(ev) then
-			-- 已经锁定过的直接视为成立，不再看当前值
-			local yes = g_EverTrue[ev.id] and true or false
+			-- 已经锁定过的直接视为成立，不再看当前值（锁定状态跨读档保存）
+			local lk = Locks()
+			local yes = lk[ev.id] and true or false
 			if not yes then
 				local fn = COND[ev.trig]
 				if fn then
@@ -464,7 +498,8 @@ local function CheckAll()
 					yes = (okc and v) and true or false
 				end
 				if yes then
-					g_EverTrue[ev.id] = true
+					lk[ev.id] = true
+					SaveLock(ev.id)
 					print("[Han] Events: 条件达成并锁定 " .. tostring(ev.id))
 				end
 			end
