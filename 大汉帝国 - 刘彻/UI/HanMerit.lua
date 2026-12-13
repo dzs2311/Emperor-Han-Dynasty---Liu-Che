@@ -710,8 +710,10 @@ local function OnUnitUpgraded(iPlayer, iOldID, iNewID, bGoodyHut)
 		return
 	end
 	local oldD = GetD(old)
-	if (oldD.MIL or 0) <= 0 and (oldD.WU or 0) <= 0 then
-		return                                  -- 本来就没爵位，不用管
+	-- 注意也要看 PTS：无爵（MIL=0）但已经攒了零头战功的单位很常见，
+	--   原来只判断 MIL/WU，这类单位升级时直接 return，攒的点数就丢了。
+	if (oldD.MIL or 0) <= 0 and (oldD.WU or 0) <= 0 and (oldD.PTS or 0) <= 0 then
+		return                                  -- 什么记录都没有，不用管
 	end
 
 	local new = p:GetUnitByID(iNewID)
