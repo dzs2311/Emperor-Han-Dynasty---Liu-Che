@@ -245,11 +245,11 @@ end
 --==========================================================================================================================
 local COND = {
 	ALLY_1                     = function(s) return s.allies >= 1 end,
-	ALLY_2                     = function(s) return s.allies >= 3 end,
+	ALLY_2                     = function(s) return s.allies >= 6 end,
 	ALLY_3                     = function(s) return s.allies >= 5 end,
 	ALLY_3_2                   = function(s) return s.allies >= 8 end,
 	ALLY_3_3                   = function(s) return s.allies >= 10 end,
-	ALLY_ATTACKED              = function(s) return s.allies >= 7 end,
+	ALLY_ATTACKED              = function(s) return s.allies >= 9 end,
 	BUILDING_FIRST_GARDEN      = function() return F.garden end,
 	BUILDING_FIRST_GRANARY     = function() return F.granary end,
 	BUILDING_FIRST_MONUMENT    = function() return F.monument end,
@@ -321,7 +321,7 @@ local COND = {
 	GOLD_800                   = function(s) return s.gold >= 800 end,
 	GREAT_PEOPLE_12            = function(s) return s.greatPeople >= 12 end,
 	GREAT_PEOPLE_15            = function(s) return s.greatPeople >= 6 end,
-	GREAT_PEOPLE_15_2          = function(s) return s.greatPeople >= 15 end,
+	GREAT_PEOPLE_15_2          = function(s) return s.greatPeople >= 24 end,
 	GREAT_PEOPLE_20            = function(s) return s.greatPeople >= 20 end,
 	KILL_10                    = function() return C.kills >= 10 end,
 	KILL_25                    = function() return C.kills >= 25 end,
@@ -329,11 +329,11 @@ local COND = {
 	LOSE_3                     = function() return C.lost >= 4 end,
 	LOSE_3_2                   = function() return C.lost >= 16 end,
 	LOSE_5                     = function() return C.lost >= 8 end,
-	LOSE_5_2                   = function() return C.lost >= 20 end,
+	LOSE_5_2                   = function() return C.lost >= 30 end,
 	LOSE_ELITE                 = function() return C.lost >= 12 end,
 	LOSE_ELITE_2               = function() return C.lost >= 25 end,
-	PEACE_2                    = function() return C.peaces >= 1 end,
-	PEACE_3                    = function() return C.peaces >= 2 end,
+	PEACE_2                    = function() return C.peaces >= 2 end,
+	PEACE_3                    = function() return C.peaces >= 1 end,
 	PEACE_3_2                  = function() return C.peaces >= 3 end,
 	POLICY_10                  = function(s) return s.policies >= 12 end,
 	POLICY_10_2                = function(s) return s.policies >= 10 end,
@@ -378,6 +378,15 @@ local g_InCheck = false
 local MAX_PER_TURN = 1
 local g_FiredTurn = -1      -- 本回合计数归属的回合号
 local g_FiredCount = 0      -- 本回合已入队条数
+
+-- 「达成即锁定」：条件第一次成立就永久记住，之后不再重新判定。
+--
+--   为什么需要：上面 MAX_PER_TURN 限制每回合只入队 1 条；而不少条件读的是**当前值**
+--   （当前盟友数 / 当前金币 / 当前城数 / 首都人口 / 当前政策数）。
+--   一次越过多个门槛时，没排上的事件要等下回合；一旦条件变假
+--   （城邦解盟、金币花掉、丢城、饥荒掉人口），就永久错过了。
+--   锁定后由入队轮次慢慢消费，不再依赖条件持续为真。
+local g_EverTrue = {}       -- ev.id -> true
 
 -- 读档抑制：LoadScreenClose 之后引擎会立刻再发一次 ActivePlayerTurnStart，
 -- 此时队列里若还留着存档前的「待选事件」（玩家在弹窗开着时存档就会这样），
@@ -446,11 +455,18 @@ local function CheckAll()
 	local fired = {}
 	for _, ev in ipairs(HanEventsData.LIST) do
 		if not HanEventsData.IsDone(ev.id) and EraGate(ev) then
-			local fn = COND[ev.trig]
-			local yes = false
-			if fn then
-				local okc, v = pcall(fn, S, C, F)
-				yes = okc and v
+			-- 已经锁定过的直接视为成立，不再看当前值
+			local yes = g_EverTrue[ev.id] and true or false
+			if not yes then
+				local fn = COND[ev.trig]
+				if fn then
+					local okc, v = pcall(fn, S, C, F)
+					yes = (okc and v) and true or false
+				end
+				if yes then
+					g_EverTrue[ev.id] = true
+					print("[Han] Events: 条件达成并锁定 " .. tostring(ev.id))
+				end
 			end
 			-- 粘性标志不再检查「达成时机」：条件达成即触发。
 			-- （原 FreshFlag 要求 E[key] >= ev.era - 2，
