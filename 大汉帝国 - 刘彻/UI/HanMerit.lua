@@ -138,14 +138,28 @@ local function OnBattleJoined(iPlayer, iUnitOrCity, iRole, bIsCity)
 	end
 end
 
+-- 攻城战的攻方单位：攻城时 BattleJoined 只报城市守方、没有 defUnit，
+-- 而 SerialEventCityCaptured 触发时 UI 的选中单位往往已经切走了，
+-- 所以在这里先把攻方记下来，破城时再结算军功。
+local g_CityAttacker = {}      -- playerID -> { unit = unitID, turn = turn }
+
 local function OnBattleFinished()
 	local b = g_Battle
 	g_Battle = nil
 	if not b or b.attPlayer ~= Game.GetActivePlayer() then return end
-	if b.attUnit < 0 or b.defUnit < 0 then return end
+	if b.attUnit < 0 then return end
 	local p = Players[b.attPlayer]
 	local u = p and p:GetUnitByID(b.attUnit)
 	if not u or u:IsDead() then return end
+
+	-- 攻城战：只记攻方，等 CityCaptured 再给军功
+	if b.bCity then
+		g_CityAttacker[b.attPlayer] = { unit = b.attUnit, turn = Game.GetGameTurn() }
+		print("[Han] Merit city attack recorded unit=" .. tostring(b.attUnit))
+		return
+	end
+
+	if b.defUnit < 0 then return end
 	local dp = Players[b.defPlayer]
 	local du = dp and dp:GetUnitByID(b.defUnit)
 	if du and not du:IsDead() then return end
@@ -159,11 +173,46 @@ local function OnCityCaptured(hexPos, playerID, cityID, newPlayerID)
 	if newPlayerID ~= Game.GetActivePlayer() then return end
 	local p = Players[newPlayerID]
 	local c = p and p:GetCityByID(cityID)
-	local u = UI.GetHeadSelectedUnit()
-	if c and u and u:IsCombatUnit() and u:GetX() == c:GetX() and u:GetY() == c:GetY() then
-		AddPoints(u, 8 + math.floor(c:GetPopulation() / 4))
-		print("[Han] Merit city captured", cityID, c:GetPopulation())
+	if not c then return end
+
+	-- ① 优先用刚才攻城的那个单位。
+	--    原来这里只看 UI.GetHeadSelectedUnit()，但破城瞬间游戏会把选中切走
+	--    （通常切成刚占的城市），条件几乎永远不成立 —— 所以"下城不加军功"。
+	local u = nil
+	local rec = g_CityAttacker[newPlayerID]
+	g_CityAttacker[newPlayerID] = nil
+	if rec then
+		local pu = p and p:GetUnitByID(rec.unit)
+		if pu and not pu:IsDead() then u = pu end
 	end
+
+	-- ② 兜底：城格上的本方作战单位（近战破城后会站在城里）
+	if not u then
+		local plot = Map.GetPlot(c:GetX(), c:GetY())
+		if plot then
+			for i = 0, plot:GetNumUnits() - 1 do
+				local cand = plot:GetUnit(i)
+				if cand and cand:GetOwner() == newPlayerID and cand:IsCombatUnit() then
+					u = cand
+					break
+				end
+			end
+		end
+	end
+
+	-- ③ 再兜底：当前选中单位
+	if not u then
+		local sel = UI.GetHeadSelectedUnit()
+		if sel and not sel:IsDead() and sel:IsCombatUnit() then u = sel end
+	end
+
+	if not u then
+		print("[Han] Merit city captured 但找不到攻方单位 city=" .. tostring(cityID))
+		return
+	end
+
+	AddPoints(u, 8 + math.floor(c:GetPopulation() / 4))
+	print("[Han] Merit city captured", cityID, c:GetPopulation(), "unit", u:GetID())
 end
 
 local function OnUnitCreated(playerID, unitID, hexVec, unitType)

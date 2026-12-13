@@ -812,7 +812,7 @@
 			<Text>[ICON_INFLUENCE] 已由{1_Str}管辖</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_UPKEEP">
-			<Text>[ICON_GOLD] 维护费 −{1_Num} 金/回合</Text>
+			<Text>[ICON_GOLD] 本城维护费 −{1_Num} 金/回合</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_DESC">
 			<Text>都护府维护费</Text>

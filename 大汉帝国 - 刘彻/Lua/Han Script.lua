@@ -1384,6 +1384,23 @@ GameEvents.CityConstructed.Add(function(iPlayer, iCity, iBuilding)
 	HanDuhuRefreshUpkeep(iPlayer)
 	HanDuhuRefreshGuard(iPlayer)
 end)
+-- 城市刚变成傀儡：护城建筑要立刻跟上。
+--   CityCaptureComplete 触发时城市还没定傀儡（要等玩家在对话框里选），
+--   IsPuppet() 仍为 false，HanDuhuPuppetClaims 不会把它算进辖区，
+--   于是城防要等到下一回合 PlayerDoTurn 才补上 —— 表现为"更新不及时"。
+--   MPDLL 提供了专门的 CityPuppeted 事件，但要在 CustomModOptions 里打开
+--   （SQL/Han_MainCode.sql 已置 EVENTS_CITY_PUPPETED = 1）。
+GameEvents.CityPuppeted.Add(function(iPlayer, iCity)
+	if iPlayer == nil then return end
+	HanDuhuRefreshUpkeep(iPlayer)
+	HanDuhuRefreshGuard(iPlayer)
+	if iPlayer == Game.GetActivePlayer() then
+		pcall(function() HanDuhuRefreshGuard(iPlayer) end)
+	end
+	print("[Han] 城市转傀儡，都护府刷新 player=" .. tostring(iPlayer)
+		.. " city=" .. tostring(iCity))
+end)
+
 GameEvents.CityCaptureComplete.Add(function(iOldOwner, bIsCapital, iX, iY, iNewOwner)
 	-- MPDLL 的第 1 参是旧主人，第 5 参才是新主人。
 	HanDuhuRefreshUpkeep(iOldOwner)

@@ -16,6 +16,7 @@ UPDATE CustomModOptions SET Value = 1 WHERE Name = 'DEFENSE_MOVES_BONUS';				-- 
 UPDATE CustomModOptions SET Value = 1 WHERE Name = 'PROMOTIONS_EXTRARES_BONUS';			-- 开启资源/笑脸加成
 UPDATE CustomModOptions SET Value = 1 WHERE Name = 'EVENTS_REBASE';						-- 开启飞机转场事件
 UPDATE CustomModOptions SET Value = 1 WHERE Name = 'PROMOTION_AURA_PROMOTION';			-- 开启光环
+UPDATE CustomModOptions SET Value = 1 WHERE Name = 'EVENTS_CITY_PUPPETED';			-- 开启城市变傀儡事件（都护府城防要立刻跟上）
 --==========================================================================================================================
 -- Civilizations
 --==========================================================================================================================

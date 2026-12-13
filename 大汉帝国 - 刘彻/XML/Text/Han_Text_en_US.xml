@@ -812,7 +812,7 @@
 			<Text>[ICON_INFLUENCE] Administered by {1_Str}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_UPKEEP">
-			<Text>[ICON_GOLD] Upkeep −{1_Num} per turn</Text>
+			<Text>[ICON_GOLD] City upkeep −{1_Num} per turn</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_DESC">
 			<Text>Protectorate Upkeep</Text>

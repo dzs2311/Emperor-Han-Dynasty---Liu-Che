@@ -818,9 +818,15 @@ local function rebuild()
 	end
 
 	if Controls.DuhuUpkeep then
+		-- 只统计「本城」的份。
+		-- tAllClaims.byCity 是"所有都护府"的表，直接传进去会把全帝国的
+		-- 维护费加起来 —— 面板原本显示的就是这个总和，不是本城的。
 		local iUpkeep = 0
 		if tAllClaims and tAllClaims.byCity then
-			iUpkeep = LocalDuhuUpkeep(iPlayer, tAllClaims.byCity)
+			local tMine = tAllClaims.byCity[g_iCityID]
+			if tMine and #tMine > 0 then
+				iUpkeep = LocalDuhuUpkeep(iPlayer, { [g_iCityID] = tMine })
+			end
 		end
 		Controls.DuhuUpkeep:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_UPKEEP", iUpkeep))
 	end
