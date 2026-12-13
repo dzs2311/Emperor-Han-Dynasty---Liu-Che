@@ -142,19 +142,6 @@ local function ApplyExtraHeight(extra, quiet)
 	GrowBar(Controls.ProgBar, BASE_PROG_BAR, extra)
 	if Controls.FloorText      then Controls.FloorText:SetOffsetVal(BG_X, BASE_FLOOR_Y + extra) end
 
-	-- 细金框：上下两条 Y 跟随面板高，左右两条跟着拉长
-	local H = 620 + extra
-	if Controls.FrameBottom      then Controls.FrameBottom:SetOffsetVal(0, H - 2) end
-	if Controls.FrameLeft        then Controls.FrameLeft:SetSizeVal(2, H) end
-	if Controls.FrameRight       then Controls.FrameRight:SetSizeVal(2, H) end
-	if Controls.FrameInnerBottom then Controls.FrameInnerBottom:SetOffsetVal(2, H - 3) end
-	if Controls.FrameInnerLeft   then Controls.FrameInnerLeft:SetSizeVal(1, H - 4) end
-	if Controls.FrameInnerRight  then Controls.FrameInnerRight:SetSizeVal(1, H - 4) end
-	if Controls.FrameC3a         then Controls.FrameC3a:SetOffsetVal(0, H - 3) end
-	if Controls.FrameC3b         then Controls.FrameC3b:SetOffsetVal(0, H - 24) end
-	if Controls.FrameC4a         then Controls.FrameC4a:SetOffsetVal(1076, H - 3) end
-	if Controls.FrameC4b         then Controls.FrameC4b:SetOffsetVal(1097, H - 24) end
-
 	-- 底部操作条整体下移
 	if Controls.BottomLine then Controls.BottomLine:SetOffsetVal(16, BASE_BAR_Y + extra) end
 	if Controls.FootText   then Controls.FootText:SetOffsetVal(20, BASE_FOOT_Y + extra) end
