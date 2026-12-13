@@ -23,15 +23,13 @@
        中缝 392
        右栏 400..1092 = 692（内容 688，留 4 给滑条）
 
-     金框：不要在这里手绘。
-           背景的 Grid9FrameBlack 贴图本身就带一圈 2~3px 暖金褐边，
-           实测旧版截图面板左缘：x=118 (120,105,85) → x=120 (120,99,60)
-           → x=121 (84,64,22) → x=122 (17,21,17 内部)。
-           2026-12-13 曾在上面又叠 4 条亮金 Box，纯属重复，已删。
-           要改边框就换 PanelBg 的 Style，不要再叠图元。
+     细金框：不用九宫格贴图，用 Box 画 4 条 2px 金线。
+             这样可以精确控制粗细，也不新增任何美术文件。
+             注意框线必须画在内容之后（XML 顺序即层级），才会压在内容上。
+             内容一律从 x=8 / y=8 起，不会被 2px 框线盖住。
 
      纵向自适应：ApplyExtraHeight 会把 extra 加进 DetailArea / 三个滚动区 /
-                 底部操作条；XML 里写的是 620 基准值。
+                 底部操作条 / 框线；XML 里写的是 620 基准值。
 ========================================================================================================================== -->
 <Context ColorSet="Beige_Black" Font="TwCenMT18" FontStyle="Shadow">
 
@@ -342,7 +340,26 @@
 			</GridButton>
 		</Container>
 
-</Container>
+		<!-- ==================== 细金框（必须画在最后，压住内容边缘） ==================== -->
+		<Box ID="FrameTop"    Anchor="L,T" Offset="0,0"     Size="1100,2" Color="201,169,110,255"/>
+		<Box ID="FrameBottom" Anchor="L,T" Offset="0,618"   Size="1100,2" Color="201,169,110,255"/>
+		<Box ID="FrameLeft"   Anchor="L,T" Offset="0,0"     Size="2,620"  Color="201,169,110,255"/>
+		<Box ID="FrameRight"  Anchor="L,T" Offset="1098,0"  Size="2,620"  Color="201,169,110,255"/>
+		<!-- 内衬暗线，让金框显得薄而不是一块金块 -->
+		<Box ID="FrameInnerTop"    Anchor="L,T" Offset="2,2"    Size="1096,1" Color="120,100,64,190"/>
+		<Box ID="FrameInnerBottom" Anchor="L,T" Offset="2,617"  Size="1096,1" Color="120,100,64,190"/>
+		<Box ID="FrameInnerLeft"   Anchor="L,T" Offset="2,2"    Size="1,616"  Color="120,100,64,190"/>
+		<Box ID="FrameInnerRight"  Anchor="L,T" Offset="1097,2" Size="1,616"  Color="120,100,64,190"/>
+		<!-- 四角加厚（对照 DoM 屏的四角装饰） -->
+		<Box ID="FrameC1a" Anchor="L,T" Offset="0,0"     Size="24,3" Color="232,204,140,255"/>
+		<Box ID="FrameC1b" Anchor="L,T" Offset="0,0"     Size="3,24" Color="232,204,140,255"/>
+		<Box ID="FrameC2a" Anchor="L,T" Offset="1076,0"  Size="24,3" Color="232,204,140,255"/>
+		<Box ID="FrameC2b" Anchor="L,T" Offset="1097,0"  Size="3,24" Color="232,204,140,255"/>
+		<Box ID="FrameC3a" Anchor="L,T" Offset="0,617"   Size="24,3" Color="232,204,140,255"/>
+		<Box ID="FrameC3b" Anchor="L,T" Offset="0,596"   Size="3,24" Color="232,204,140,255"/>
+		<Box ID="FrameC4a" Anchor="L,T" Offset="1076,617" Size="24,3" Color="232,204,140,255"/>
+		<Box ID="FrameC4b" Anchor="L,T" Offset="1097,596" Size="3,24" Color="232,204,140,255"/>
+	</Container>
 
 	<!-- ==================== 模板 ==================== -->
 
