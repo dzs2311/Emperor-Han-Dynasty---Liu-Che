@@ -110,7 +110,7 @@ local T = {
 	-- YX2 长杨羽猎时 · 上林苑校猎
 	{ id = "YX2", era = 3, trig = "BUILDING_GARDEN_2",
 	  a = { k = "experience", n = 40 },
-	  b = { y = "greatPeople", n = 10, per = true } },
+	  b = { y = "greatPeople", n = 10, per = true, gp = "ENGINEER" } },
 	-- YX3 出东门不顾 · 贫士迫饥寒
 	{ id = "YX3", era = 3, trig = "CITY_COUNT_5",
 	  a = { k = "popGrowth", n = 12 },
@@ -123,10 +123,10 @@ local T = {
 	-- YD1 昆明池水功 · 昆明池初成
 	{ id = "YD1", era = 4, trig = "CITY_COUNT_7",
 	  a = { k = "building", id = "BUILDING_GRANARY" },
-	  b = { y = "production", hurry = 50 } },
+	  b = { y = "production", hurry = 10 } },
 	-- YD2 太液芙蓉开 · 太液池三山
 	{ id = "YD2", era = 4, trig = "BUILDING_WONDER_2",
-	  a = { y = "production", hurry = 50 },
+	  a = { y = "production", hurry = 10 },
 	  b = { k = "goldenAge", n = 6 } },
 	-- YD3 江南可采莲 · 江南采莲时
 	{ id = "YD3", era = 4, trig = "ALLY_3",
@@ -156,7 +156,7 @@ local T = {
 	-- YF5 盐商十五年 · 盐铁均输法
 	{ id = "YF5", era = 5, trig = "GOLD_800",
 	  a = { k = "building", id = "BUILDING_MARKET" },
-	  b = { y = "production", hurry = 50 } },
+	  b = { y = "production", hurry = 10 } },
 	-- ============ 太初（6）============
 	-- TC1 天马徕西极 · 汗血马入汉
 	{ id = "TC1", era = 6, trig = "RESOURCE_HORSE_3",
@@ -168,7 +168,7 @@ local T = {
 	  b = { k = "treasure", id = "T09" } },
 	-- TC3 孔雀东南飞 · 焦刘殉情事
 	{ id = "TC3", era = 6, trig = "PEACE_3",
-	  a = { y = "greatPeople", n = 10, per = true },
+	  a = { y = "greatPeople", n = 10, per = true, gp = "WRITER" },
 	  b = { y = "gold", merch = 50 } },
 	-- TC4 山无陵乃敢 · 誓言不相负
 	{ id = "TC4", era = 6, trig = "ALLY_3_2",
@@ -215,7 +215,7 @@ local T = {
 	-- TS5 飞燕倚新妆 · 赵飞燕入宫
 	{ id = "TS5", era = 8, trig = "GREAT_PEOPLE_12",
 	  a = { y = "gold", merch = 50 },
-	  b = { y = "greatPeople", n = 10, per = true } },
+	  b = { y = "greatPeople", n = 10, per = true, gp = "ARTIST" } },
 	-- ============ 征和（9）============
 	-- ZH1 瓠子决兮时 · 瓠子治黄河
 	{ id = "ZH1", era = 9, trig = "CITY_COUNT_10",
@@ -231,7 +231,7 @@ local T = {
 	  b = { y = "gold", merch = 50 } },
 	-- ZH4 迢迢牵牛星 · 牛女隔银河
 	{ id = "ZH4", era = 9, trig = "GREAT_PEOPLE_20",
-	  a = { y = "greatPeople", n = 10, per = true },
+	  a = { y = "greatPeople", n = 10, per = true, gp = "WRITER" },
 	  b = { y = "faith", pct = 50 } },
 	-- ZH5 史家之绝唱 · 司马迁著书
 	{ id = "ZH5", era = 9, trig = "POLICY_COUNT_12",
@@ -253,7 +253,7 @@ local T = {
 	-- HY4 西北有高楼 · 知音何处寻
 	{ id = "HY4", era = 10, trig = "BUILDING_WONDER_4",
 	  a = { y = "culture", pct = 50 },
-	  b = { y = "greatPeople", n = 10, per = true } },
+	  b = { y = "greatPeople", n = 10, per = true, gp = "MUSICIAN" } },
 	-- HY5 泪下一何翩 · 钩弋夫人死
 	{ id = "HY5", era = 10, trig = "GREAT_PEOPLE_15_2",
 	  a = { y = "faith", pct = 50 },

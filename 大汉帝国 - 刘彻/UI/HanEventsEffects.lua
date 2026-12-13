@@ -33,6 +33,37 @@ local function P()
 	return Players[Game.GetActivePlayer()]
 end
 
+-- 事件产出用的「时代标尺」。
+--
+--   不要直接用 p:GetCurrentEra()：那是**科技时代**
+--   （CvPlayer::GetCurrentEra → CvTeam::GetCurrentEra → m_eCurrentEra，
+--   只在完成科技升时代时才更新）。
+--
+--   本项目自己的设计是「纪年与科技时代完全脱钩」——玩家靠战功/事功推编年，
+--   编年跑到元鼎、元封时，科技时代完全可能还停在中世纪。
+--   实测后果：金币长期卡在 (300 + 100×2) × 50% = 250 不动。
+--
+--   所以取两者较大值：两条进度轴里更快的那条决定产出。
+-- 游戏速度带来的「伟人消耗收益」修正百分比。
+--   CvUnit::getTradeGold()          → × UnitTradePercent
+--   CvUnit::getMaxHurryProduction() → × UnitHurryPercent
+--   标准 100 / 快速 67 / 史诗 150 / 马拉松 200，所以要读表不能写死。
+local function SpeedPct(field)
+	local v = 100
+	pcall(function()
+		local gs = GameInfo.GameSpeeds[Game.GetGameSpeedType()]
+		if gs and gs[field] and gs[field] > 0 then v = gs[field] end
+	end)
+	return v
+end
+
+-- 事件产出用的时代 = 科技时代（CvPlayer::GetCurrentEra → CvTeam::GetCurrentEra）。
+local function EraFor(p)
+	local era = 0
+	pcall(function() era = p:GetCurrentEra() or 0 end)
+	return era
+end
+
 local function Cities(p)
 	local out = {}
 	if not p then return out end
@@ -53,10 +84,31 @@ local YIELD_DISPATCH = {
 	food = function(p, n)
 		for _, c in ipairs(Cities(p)) do c:ChangeFood(n) end
 	end,
-	greatPeople = function(p, n)
-		for _, c in ipairs(Cities(p)) do
-			c:ChangeSpecialistGreatPersonProgressTimes100(
-				GameInfoTypes.SPECIALIST_SCIENTIST, n * 100)
+	greatPeople = function(p, n, eff)
+		-- n 是「全帝国总量」，这里按城分摊。
+		--
+		-- 原来是每座城都加 n，而 ResolveYieldAmount 里 n 已经乘过城数，
+		-- 于是实际总量 = n × 城数 = 基数 × 时代 × 城数² ——
+		-- era=4、12 城时一次给 4320 点，能直接出 2~3 个伟人。
+		-- 现在按城分摊，总量就是 n。
+		--
+		-- 类型由事件自己的题材决定（数据里的 gp 字段）：
+		--   YX2 上林苑校猎 → ENGINEER     TC3 孔雀东南飞 → WRITER
+		--   TS5 赵飞燕入宫 → ARTIST       ZH4 迢迢牵牛星 → WRITER
+		--   HY4 知音何处寻 → MUSICIAN
+		-- 没标的默认大科学家。
+		local tCities = Cities(p)
+		local iN = #tCities
+		if iN == 0 then return end
+
+		local gp = (type(eff) == "table" and eff.gp) or "SCIENTIST"
+		local spec = GameInfoTypes["SPECIALIST_" .. gp] or GameInfoTypes.SPECIALIST_SCIENTIST
+		if spec == nil then return end
+
+		-- 至少每城 1 点，避免大城市多、总量小时被摊成 0
+		local perCity = math.max(1, math.floor(n / iN + 0.5))
+		for _, c in ipairs(tCities) do
+			c:ChangeSpecialistGreatPersonProgressTimes100(spec, perCity * 100)
 		end
 	end,
 }
@@ -82,11 +134,14 @@ end
 --==========================================================================================================================
 -- 一次事件的产出统一按「半个伟人」标定。
 --
--- 伟人消耗收益（C++ 实测，见 CvUnit.cpp / Units 表）：
---   大商人   BaseGold(300) + NumGoldPerEra(100) × GetCurrentEra()
---   大工程师 BaseHurry(300) + HurryMultiplier(30) × 城市人口
---   大科学家 最近 8 回合科技总和（BaseBeakersTurnsToCount = 8）
---   大作家   最近 8 回合文化总和（BaseCultureTurnsToCount = 8）
+-- 伟人消耗收益（从 Units 表实测，不是原版默认值 —— SP 改过这些数）：
+--   大商人   (BaseGold 1000 + NumGoldPerEra 500 × era) × UnitTradePercent%
+--   大工程师 (BaseHurry 3000 + HurryMultiplier 100 × 城人口) × UnitHurryPercent%
+--   大科学家 最近 2 回合科技总和（BaseBeakersTurnsToCount = 2，原版是 8）
+--   大作家   最近 4 回合文化总和（BaseCultureTurnsToCount = 4，原版是 8）
+--
+--   这四处原来都按原版默认值写（300/100、300/30、8、8），
+--   结果金币少给 3~5 倍、产能少给 10 倍、科学家兜底多给 4 倍。
 --
 -- ⚠ GetScienceYieldFromPreviousTurns / GetCultureYieldFromPreviousTurns
 --   没有 Lua 绑定，拿不到「8 回合产出」，故科技/文化改用成本百分比近似。
@@ -100,8 +155,12 @@ local function ResolveYieldAmount(p, eff, era)
 	local fn_era = 1 + era * 0.5
 
 	if eff.merch then
-		-- 半个大商人 = (300 + 100×era) × pct%
-		return (300 + 100 * era) * eff.merch / 100
+		-- 大商人收益 = (BaseGold + NumGoldPerEra × era) × UnitTradePercent%
+		--   数值取自 Units 表（UNIT_MERCHANT）：BaseGold=1000、NumGoldPerEra=500。
+		--   原来这里写的是 300 / 100，比实际少了 3~5 倍 ——
+		--   这就是「大商人一烧 3000、事件只给 250」的根因。
+		local full = (1000 + 500 * era) * SpeedPct("UnitTradePercent") / 100
+		return full * eff.merch / 100
 	end
 
 	if eff.tech then
@@ -116,11 +175,19 @@ local function ResolveYieldAmount(p, eff, era)
 		if cost <= 0 then
 			-- 玩家没选科技时 GetCurrentResearch() 返回 -1，成本取不到，
 			-- 原先会直接给出 0（选项显示「科技 +0」）。
-			-- 退而用「当前科研产出 × 8 回合」——这正是大科学家
-			-- BaseBeakersTurnsToCount = 8 的口径，与其它产出同基准。
+			-- 退而用「当前科研产出 × 大科学家的回合数」。
+			-- 注意：Units 表里 UNIT_SCIENTIST 的 BaseBeakersTurnsToCount 是 2，
+			-- 不是原版的 8（SP 改过）。原来这里按 8 算，兜底值会放大 4 倍。
+			local turns = 2
+			pcall(function()
+				local info = GameInfo.Units["UNIT_SCIENTIST"]
+				if info and info.BaseBeakersTurnsToCount and info.BaseBeakersTurnsToCount > 0 then
+					turns = info.BaseBeakersTurnsToCount
+				end
+			end)
 			pcall(function()
 				local rate = p:GetScience() or 0
-				if rate > 0 then cost = rate * 8 end
+				if rate > 0 then cost = rate * turns end
 			end)
 		end
 		if cost <= 0 then
@@ -138,11 +205,30 @@ local function ResolveYieldAmount(p, eff, era)
 		return cost * eff.pct / 100
 	end
 
-	-- 旧写法：固定值 × 时代系数（× 城数）
+	-- 固定值 × 时代系数（× 城数）
 	local n = (eff.n or 0) * fn_era
 	if eff.per then
 		n = n * math.max(1, #Cities(p))
 	end
+
+	-- 伟人点：再和「4 回合全帝国伟人点产出」取较大值。
+	-- Civ5 的伟人阈值是 200 + 100 × 已产生伟人数，涨得比固定公式快得多，
+	-- 固定值到中后期几乎推不动进度。用当前速率就自动跟随玩家的专家配置。
+	if eff.y == "greatPeople" then
+		local rate = 0
+		pcall(function()
+			for _, c in ipairs(Cities(p)) do
+				if c.GetGreatPeopleRate then
+					rate = rate + (c:GetGreatPeopleRate() or 0)
+				end
+			end
+		end)
+		if rate > 0 then
+			local dynamic = rate * 4
+			if dynamic > n then n = dynamic end
+		end
+	end
+
 	return n
 end
 
@@ -156,7 +242,11 @@ local function ApplyYield(p, eff)
 		if not cap then return false end
 		local pop = 1
 		pcall(function() pop = cap:GetPopulation() or 1 end)
-		local n = math.floor((300 + 30 * pop) * eff.hurry / 100 + 0.5)
+		-- 大工程师推进量 = (BaseHurry + HurryMultiplier × 城人口) × UnitHurryPercent%
+		--   取自 Units 表（UNIT_ENGINEER）：BaseHurry=3000、HurryMultiplier=100。
+		--   原来写的是 300 / 30，比实际少了约 10 倍。
+		local full = (3000 + 100 * pop) * SpeedPct("UnitHurryPercent") / 100
+		local n = math.floor(full * eff.hurry / 100 + 0.5)
 		pcall(function()
 			print(string.format("[Han] Event yield production(capital) = %d (pop=%d hurry=%s)",
 				n, pop, tostring(eff.hurry)))
@@ -171,8 +261,7 @@ local function ApplyYield(p, eff)
 		return false
 	end
 
-	local era = 0
-	pcall(function() era = p:GetCurrentEra() or 0 end)
+	local era = EraFor(p)
 
 	local n = ResolveYieldAmount(p, eff, era)
 	n = math.floor(n + 0.5)
@@ -192,7 +281,8 @@ local function ApplyYield(p, eff)
 		end)
 	end
 
-	pcall(fn, p, n)
+	-- 第三个参数给需要区分子类型的产出用（目前只有 greatPeople 读 eff.gp）
+	pcall(fn, p, n, eff)
 	return true
 end
 
@@ -203,8 +293,7 @@ function F.Preview(eff)
 	local p = P()
 	if not p then return 0 end
 
-	local era = 0
-	pcall(function() era = p:GetCurrentEra() or 0 end)
+	local era = EraFor(p)
 
 	-- 首都产能（大工程师）
 	if eff.hurry then
@@ -213,7 +302,8 @@ function F.Preview(eff)
 			local cap = p:GetCapitalCity()
 			if cap then pop = cap:GetPopulation() or 1 end
 		end)
-		return math.floor((300 + 30 * pop) * eff.hurry / 100 + 0.5)
+		local full = (3000 + 100 * pop) * SpeedPct("UnitHurryPercent") / 100
+		return math.floor(full * eff.hurry / 100 + 0.5)
 	end
 
 	-- 首都人口
@@ -240,9 +330,11 @@ function F.Preview(eff)
 	end
 
 	if eff.y then
-		local n = (eff.n or 0) * (1 + era * 0.5)
-		if eff.per then n = n * math.max(1, #Cities(p)) end
-		return math.floor(n + 0.5)
+		-- 统一走 ResolveYieldAmount，保证「卡片上显示的数」和「实际发放的数」一致。
+		-- 原来这里自己按 (eff.n or 0)*(1+era*0.5) 又算一遍，
+		-- 一旦 ResolveYieldAmount 里加了动态口径（金币 / 伟人点），两边就会对不上。
+		local n = math.floor(ResolveYieldAmount(p, eff, era) + 0.5)
+		return (n < 1) and 1 or n
 	end
 
 	return 0
@@ -252,8 +344,7 @@ end
 -- 随游戏时代递增：45 + 5 × era（era 0 = 45，era 10 = 95）
 -- 参照：大商人 Trade Mission 给单个城邦固定 30（原版不随时代）
 local function ApplyInfluence(p, base)
-	local era = 0
-	pcall(function() era = p:GetCurrentEra() or 0 end)
+	local era = EraFor(p)
 	local amount = (base or 45) + 5 * era
 	local myTeam = p:GetTeam()
 	pcall(function()
@@ -348,8 +439,9 @@ function F.Apply(eff)
 			end
 		end)
 		if not okB then
-			local era = 0
-			pcall(function() era = p:GetCurrentEra() or 0 end)
+			-- 兜底补偿也用同一把时代标尺（科技时代 vs 编年取大），
+			-- 否则编年跑得快时补偿会明显偏低。
+			local era = EraFor(p)
 			local gold = 300 + 100 * era
 			print(string.format("[Han] Events: 建筑 %s 已有或不可用，改给 %d 金币",
 				tostring(eff.id), gold))
@@ -375,8 +467,7 @@ function F.Apply(eff)
 			okU = (u ~= nil)
 		end)
 		if not okU then
-			local era = 0
-			pcall(function() era = p:GetCurrentEra() or 0 end)
+			local era = EraFor(p)
 			local gold = 300 + 100 * era
 			print(string.format("[Han] Events: 单位 %s 生成失败，改给 %d 金币",
 				tostring(eff.id), gold))

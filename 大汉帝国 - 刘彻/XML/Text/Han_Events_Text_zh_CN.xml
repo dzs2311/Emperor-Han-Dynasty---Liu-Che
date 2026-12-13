@@ -641,13 +641,13 @@
 		<Text>骋游长杨</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX2_B">
-		<Text>[ICON_GREAT_PEOPLE] +10/城</Text>
+		<Text>[ICON_GREAT_ENGINEER] 大工程师点 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX2_A_TIP">
 		<Text>讲武习射[NEWLINE]全国新单位经验 +40</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX2_B_TIP">
-		<Text>骋游长杨[NEWLINE][ICON_GREAT_PEOPLE] +10/城</Text>
+		<Text>骋游长杨[NEWLINE][ICON_GREAT_ENGINEER] 大工程师点 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX3_POEMNAME">
 		<Text>出东门不顾</Text>
@@ -1139,7 +1139,7 @@
 		<Text>结发同穴</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC3_A">
-		<Text>[ICON_GREAT_PEOPLE] +10/城</Text>
+		<Text>[ICON_GREAT_WRITER] 大作家点 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC3_B_PHRASE">
 		<Text>连理相守</Text>
@@ -1148,7 +1148,7 @@
 		<Text>[ICON_GOLD] 金币 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC3_A_TIP">
-		<Text>结发同穴[NEWLINE][ICON_GREAT_PEOPLE] +10/城</Text>
+		<Text>结发同穴[NEWLINE][ICON_GREAT_WRITER] 大作家点 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC3_B_TIP">
 		<Text>连理相守[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
@@ -1541,13 +1541,13 @@
 		<Text>宠冠六宫</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS5_B">
-		<Text>[ICON_GREAT_PEOPLE] +10/城</Text>
+		<Text>[ICON_GREAT_ARTIST] 大艺术家点 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS5_A_TIP">
 		<Text>掌上起舞[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS5_B_TIP">
-		<Text>宠冠六宫[NEWLINE][ICON_GREAT_PEOPLE] +10/城</Text>
+		<Text>宠冠六宫[NEWLINE][ICON_GREAT_ARTIST] 大艺术家点 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH1_POEMNAME">
 		<Text>瓠子决兮时</Text>
@@ -1679,7 +1679,7 @@
 		<Text>河汉迢迢</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH4_A">
-		<Text>[ICON_GREAT_PEOPLE] +10/城</Text>
+		<Text>[ICON_GREAT_WRITER] 大作家点 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH4_B_PHRASE">
 		<Text>鹊桥相会</Text>
@@ -1688,7 +1688,7 @@
 		<Text>[ICON_PEACE] 信仰 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH4_A_TIP">
-		<Text>河汉迢迢[NEWLINE][ICON_GREAT_PEOPLE] +10/城</Text>
+		<Text>河汉迢迢[NEWLINE][ICON_GREAT_WRITER] 大作家点 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH4_B_TIP">
 		<Text>鹊桥相会[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
@@ -1865,13 +1865,13 @@
 		<Text>知音难遇</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY4_B">
-		<Text>[ICON_GREAT_PEOPLE] +10/城</Text>
+		<Text>[ICON_GREAT_MUSICIAN] 大音乐家点 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY4_A_TIP">
 		<Text>弦歌感人[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY4_B_TIP">
-		<Text>知音难遇[NEWLINE][ICON_GREAT_PEOPLE] +10/城</Text>
+		<Text>知音难遇[NEWLINE][ICON_GREAT_MUSICIAN] 大音乐家点 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY5_POEMNAME">
 		<Text>泪下一何翩</Text>
