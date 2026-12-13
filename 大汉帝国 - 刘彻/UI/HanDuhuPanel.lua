@@ -544,8 +544,13 @@ local function UpdateClaimHighlight(iCityID)
 	if type(LocalDuhuPuppetClaims) == "function" then
 		local okP, tPupAll = pcall(LocalDuhuPuppetClaims, iPlayer)
 		if okP and tPupAll then
+			-- 只取当前这座都护府的领护名单。
+			--   原来直接 pairs(tPupAll) 遍历了**所有**都护府，
+			--   于是悬停任意一座都护府都会把所有傀儡点亮（看起来「不分辖区」）。
+			--   LocalDuhuPuppetClaims 的返回是 out[都护城ID] = { 领护的傀儡... }。
+			local tOnly = tPupAll[iCityID]
 			local tSeen = {}
-			for _cid, tPups in pairs(tPupAll) do
+			for _cid, tPups in pairs(tOnly and { [iCityID] = tOnly } or {}) do
 				for k = 1, #tPups do
 					local iCid = tPups[k].city
 					if not tSeen[iCid] then
