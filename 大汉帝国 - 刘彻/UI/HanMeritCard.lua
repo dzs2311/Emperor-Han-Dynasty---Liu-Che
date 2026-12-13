@@ -104,15 +104,46 @@ local function PaintStageBar(route, lv)
 	end
 end
 
+-- UTF-8 按「字符」计数与截断。
+--   Lua 5.1 的 # 和 string.sub 都是按**字节**，中文一个字 3 字节，
+--   直接 sub(1, 22) 会把某个汉字的 UTF-8 序列劈成两半 → 界面显示乱码
+--   （爵位卡「11 级」下面那行就是这个原因：大庶长的效果文本被切在第 8 个字的中间）。
+local function utf8CharLen(b)
+	if b >= 0xF0 then return 4
+	elseif b >= 0xE0 then return 3
+	elseif b >= 0xC0 then return 2
+	end
+	return 1
+end
+
+local function Utf8Len(s)
+	local i, n = 1, 0
+	while i <= #s do
+		i = i + utf8CharLen(s:byte(i))
+		n = n + 1
+	end
+	return n
+end
+
+-- 取前 n 个字符
+local function Utf8Sub(s, n)
+	local i, c = 1, 0
+	while i <= #s and c < n do
+		i = i + utf8CharLen(s:byte(i))
+		c = c + 1
+	end
+	return s:sub(1, i - 1)
+end
+
 -- 单行爵位效果：超长按 "；" 截断（中文 14pt 在 460 宽约 22 字）
 local function ShortEffect(key)
 	local txt = Locale.ConvertTextKey(key)
 	if not txt or txt == key or txt == "" then return "" end
-	if #txt <= 22 then return txt end
-	local cut = txt:sub(1, 24)
+	if Utf8Len(txt) <= 22 then return txt end
+	local cut = Utf8Sub(txt, 24)
 	local p = cut:match("^(.+)[；;]")
 	if p then return p end
-	return txt:sub(1, 22) .. "…"
+	return Utf8Sub(txt, 22) .. "…"
 end
 
 local function ShowPromosInner(route, lv)
