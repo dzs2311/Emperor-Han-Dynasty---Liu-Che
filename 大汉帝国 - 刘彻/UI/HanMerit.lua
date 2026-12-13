@@ -532,6 +532,69 @@ local function EnsureElite(u)
 	end
 end
 
+--==================================================================================================
+-- 单位升级：军功与爵位要跟着走
+--
+--   军功和爵位都存在单位的 ScriptData 里（HanMeritData.Get / Set）。
+--   Civ5 的升级是「销毁旧单位 → 创建新单位」，新单位既没有旧单位的
+--   ScriptData，也没有旧单位的晋升 —— 于是升级后军功归零、爵位消失。
+--
+--   GameEvents.UnitUpgraded(iPlayer, iOldUnit, iNewUnit, bGoodyHut)
+--   （CustomMods.h：参数类型 "iiib"）
+--==================================================================================================
+local function MergeMerit(oldD, newD)
+	-- 以旧单位为权威；但新单位可能已被「出生授爵」写过数据（精英 5 级），
+	-- 所以遇到更大的值就采纳，避免事件顺序不同导致等级倒退。
+	-- MIL / WU 是双轨互斥，保证合并后只有一个 > 0。
+	local out = {
+		MIL  = oldD.MIL  or 0,
+		PTS  = oldD.PTS  or 0,
+		WU   = oldD.WU   or 0,
+		CONV = oldD.CONV or 0,
+	}
+	local nMil = newD.MIL or 0
+	local nWu  = newD.WU  or 0
+	if nMil > out.MIL and out.WU == 0 then out.MIL = nMil end
+	if nWu  > out.WU  and out.MIL == 0 then out.WU = nWu end
+	if (newD.PTS or 0) > out.PTS then out.PTS = newD.PTS end
+	return out
+end
+
+local function OnUnitUpgraded(iPlayer, iOldID, iNewID, bGoodyHut)
+	local p = Players[iPlayer]
+	if not p then return end
+
+	local old = p:GetUnitByID(iOldID)
+	if not old then
+		-- 旧单位已被移除：无法迁移。升级链路上这是唯一的信息来源，
+		-- 拿不到就只能放弃（并在日志里留痕，便于排查）。
+		print("[Han] Merit upgrade: 旧单位已移除，军功未迁移 old=" .. tostring(iOldID))
+		return
+	end
+	local oldD = GetD(old)
+	if (oldD.MIL or 0) <= 0 and (oldD.WU or 0) <= 0 then
+		return                                  -- 本来就没爵位，不用管
+	end
+
+	local new = p:GetUnitByID(iNewID)
+	if not new then
+		print("[Han] Merit upgrade: 新单位不存在 new=" .. tostring(iNewID))
+		return
+	end
+
+	local d = MergeMerit(oldD, GetD(new))
+	SetD(new, d)
+	if d.MIL > 0 then GrantMil(new, d.MIL) end
+	if d.WU  > 0 then GrantWu(new, d.WU)  end
+
+	print(string.format("[Han] Merit upgrade 迁移: %d→%d  MIL=%d WU=%d PTS=%d",
+		iOldID, iNewID, d.MIL, d.WU, d.PTS))
+end
+
+GameEvents.UnitUpgraded.Add(function(iPlayer, iOldID, iNewID, bGoodyHut)
+	pcall(OnUnitUpgraded, iPlayer, iOldID, iNewID, bGoodyHut)
+end)
+
 local function OnSelectionChanged(playerID, unitID, x, y, z, isSelected)
 	if playerID ~= Game.GetActivePlayer() or not isSelected then
 		g_Unit = nil
