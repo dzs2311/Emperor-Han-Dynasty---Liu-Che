@@ -176,6 +176,10 @@ local function OnBattleJoined(iPlayer, iUnitOrCity, iRole, bIsCity)
 	if bIsCity then
 		g_Battle.bCity = true
 		g_Battle.defPlayer = iPlayer
+		-- 城战时 iUnitOrCity 是【城市 ID】。必须记下来，
+		-- 否则破城时无法知道「刚才打的是哪座城」，只能按玩家取最近一次攻城，
+		-- 攻打多座城时会记给错城的攻方。
+		g_Battle.defUnit = iUnitOrCity
 	elseif iRole == ROLE_ATTACKER then
 		g_Battle.attPlayer = iPlayer
 		g_Battle.attUnit = iUnitOrCity
@@ -224,8 +228,15 @@ local function OnBattleFinished()
 					print("[Han] Merit siege dmg=" .. dmgPts .. " unit=" .. tostring(b.attUnit))
 				end
 			end
+			-- 按【城市 ID】记：同一玩家可能同时围几座城，按玩家记会被互相覆盖。
+			local iCityID = b.defUnit
+			if iCityID and iCityID >= 0 then
+				g_CityAttacker[iCityID] = { unit = b.attUnit, turn = Game.GetGameTurn() }
+			end
+			-- 保留按玩家记的一份作兼容兜底（老存档路径 / 城战未报城市 ID 时）
 			g_CityAttacker[b.attPlayer] = { unit = b.attUnit, turn = Game.GetGameTurn() }
-			print("[Han] Merit city attack recorded unit=" .. tostring(b.attUnit))
+			print("[Han] Merit city attack recorded unit=" .. tostring(b.attUnit)
+				.. " city=" .. tostring(iCityID))
 			return
 		end
 
@@ -307,27 +318,45 @@ local function OnCityCaptured(iOldOwner, bIsCapital, iX, iY, iNewOwner,
 		return
 	end
 
-	-- ① 优先用刚才攻城的那个单位。
-	--    原来这里只看 UI.GetHeadSelectedUnit()，但破城瞬间游戏会把选中切走
-	--    （通常切成刚占的城市），条件几乎永远不成立 —— 所以"下城不加军功"。
+	-- 取功顺序（越靠前越准）：
+	--   ① 按【城市 ID】查这一座城的攻方 —— 最准，多线围城也不会串
+	--   ② 按【玩家】查最近一次攻城 —— 兼容城战未上报城市 ID 的情况
+	--   ③ 城格上的本方作战单位 —— CityCaptureComplete 在单位入城之前触发，
+	--      这一级常常落空，只作补充
+	--   找不到就不记功（宁缺毋滥）。
 	--
-	--    加时效检查：记录的是「最近一次攻城」，若已经过去太久（围城期间转头占了
-	--    另一座早被打残的城），那个单位不该记这笔功 —— 交给②按城格位置找。
-	local u = nil
-	local rec = g_CityAttacker[newPlayerID]
-	g_CityAttacker[newPlayerID] = nil
-	if rec and (Game.GetGameTurn() - (rec.turn or 0)) <= 3 then
+	--   ⚠ 原来还有第 ④ 级「当前选中单位」，那是错的：
+	--     选中单位与下城没有任何因果关系，破城瞬间选中往往已经切到别的单位，
+	--     于是功勋记给了路过的部队。整级已删除。
+	local iTurnNow = Game.GetGameTurn()
+
+	local function pickFrom(rec)
+		if not rec then return nil end
+		if (iTurnNow - (rec.turn or 0)) > 3 then return nil end   -- 太久，视为失效
 		local pu = p and p:GetUnitByID(rec.unit)
-		if pu and not pu:IsDead() then u = pu end
+		if pu and not pu:IsDead() then return pu end
+		return nil
 	end
 
-	-- ② 兜底：城格上的本方作战单位（近战破城后会站在城里）
+	local u = nil
+	-- ① 城市 ID
+	if type(iCityID) == "number" and iCityID >= 0 then
+		u = pickFrom(g_CityAttacker[iCityID])
+		g_CityAttacker[iCityID] = nil
+	end
+	-- ② 玩家
+	if not u then
+		u = pickFrom(g_CityAttacker[newPlayerID])
+		g_CityAttacker[newPlayerID] = nil
+	end
+	-- ③ 城格上的本方作战单位
 	if not u then
 		local plot = Map.GetPlot(c:GetX(), c:GetY())
 		if plot then
 			for i = 0, plot:GetNumUnits() - 1 do
 				local cand = plot:GetUnit(i)
-				if cand and cand:GetOwner() == newPlayerID and cand:IsCombatUnit() then
+				if cand and cand:GetOwner() == newPlayerID and cand:IsCombatUnit()
+				   and not cand:IsDead() then
 					u = cand
 					break
 				end
@@ -335,14 +364,9 @@ local function OnCityCaptured(iOldOwner, bIsCapital, iX, iY, iNewOwner,
 		end
 	end
 
-	-- ③ 再兜底：当前选中单位
 	if not u then
-		local sel = UI.GetHeadSelectedUnit()
-		if sel and not sel:IsDead() and sel:IsCombatUnit() then u = sel end
-	end
-
-	if not u then
-		print("[Han] Merit city captured 但找不到攻方单位 city=" .. tostring(c:GetID()))
+		print("[Han] Merit city captured 但找不到攻方单位 city=" .. tostring(c:GetID())
+			.. "（不记功，避免记给无关单位）")
 		return
 	end
 
