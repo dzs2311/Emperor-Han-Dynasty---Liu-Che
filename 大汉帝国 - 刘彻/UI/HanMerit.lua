@@ -213,8 +213,17 @@ local function OnBattleFinished()
 		local p = Players[b.attPlayer]
 		local u = p and p:GetUnitByID(b.attUnit)
 
-		-- 攻城战：只记攻方，等 CityCaptureComplete 再结算
+		-- 攻城战：先记伤害分，再把攻方记下来等 CityCaptureComplete 结算破城功。
+		--   原来这里先 return 了，导致「攻城造成的伤害」一分不算。
+		--   攻城打的是城市，同样是实打实的战功；只是不给斩首分（城不是单位）。
 		if b.bCity then
+			if u and not u:IsDead() then
+				local dmgPts = BattleDamagePoints(b)
+				if dmgPts > 0 then
+					AddPoints(u, dmgPts)
+					print("[Han] Merit siege dmg=" .. dmgPts .. " unit=" .. tostring(b.attUnit))
+				end
+			end
 			g_CityAttacker[b.attPlayer] = { unit = b.attUnit, turn = Game.GetGameTurn() }
 			print("[Han] Merit city attack recorded unit=" .. tostring(b.attUnit))
 			return
@@ -264,29 +273,50 @@ end
 
 -- 下城结算：用 GameEvents.CityCaptureComplete，不用 Events.SerialEventCityCaptured。
 --   SerialEventCityCaptured 是 UI 事件，且触发时 UI 选中单位已被切走（原来②③兜底几乎总是失败）；
---   CityCaptureComplete 由 CvPlayer.cpp 通过 LuaSupport::CallHook 触发，UI 与无头运行都会到。
---   参数：(iOldOwner, bIsCapital, iX, iY, iNewOwner, iNewPlayer, iPopulation, iEra)
-local function OnCityCaptured(iOldOwner, bIsCapital, iX, iY, iNewOwner, iNewPlayer, iPopulation, iEra)
-	if iNewPlayer ~= Game.GetActivePlayer() then return end
-	local newPlayerID = iNewPlayer
+--   CityCaptureComplete 由 CvPlayer.cpp:3820-3837 通过 LuaSupport::CallHook 触发。
+--
+--   ⚠ 参数以 C++ 的 Push 顺序为准（没有独立的 iNewPlayer）：
+--       (iOldOwner, bIsCapital, iX, iY, iNewOwner,
+--        iOldPopulation, bConquest, iNumGreatWorks, iGreatWorksCaptured, iCityID)
+--     第 5 个就是新所有者。之前误用第 6 个当新所有者，拿到的是「旧人口」，
+--     于是 `旧人口 ~= GetActivePlayer()` 恒成立 → 每次都提前 return，永远不结算。
+local function OnCityCaptured(iOldOwner, bIsCapital, iX, iY, iNewOwner,
+	iOldPopulation, bConquest, iNumGreatWorks, iGreatWorksCaptured, iCityID)
+	if iNewOwner ~= Game.GetActivePlayer() then return end
+	local newPlayerID = iNewOwner
 	local p = Players[newPlayerID]
 	if not p then return end
-	local c = Map.GetPlot(iX, iY) and Map.GetPlot(iX, iY):GetPlotCity()
+	local c = nil
+	-- 优先用第 10 个参数直接取城（最可靠）
+	if type(iCityID) == "number" and iCityID >= 0 then
+		local ok, got = pcall(function() return p:GetCityByID(iCityID) end)
+		if ok then c = got end
+	end
+	-- 兜底：按坐标找
 	if c == nil then
-		-- 兜底：按坐标找不到就用玩家城列表里最接近的（极少发生）
+		c = Map.GetPlot(iX, iY) and Map.GetPlot(iX, iY):GetPlotCity()
+	end
+	if c == nil then
 		for pc in p:Cities() do
 			if pc:GetX() == iX and pc:GetY() == iY then c = pc; break end
 		end
 	end
-	if not c then return end
+	if not c then
+		print("[Han] Merit city captured 但找不到城市 x=" .. tostring(iX)
+			.. " y=" .. tostring(iY) .. " cid=" .. tostring(iCityID))
+		return
+	end
 
 	-- ① 优先用刚才攻城的那个单位。
 	--    原来这里只看 UI.GetHeadSelectedUnit()，但破城瞬间游戏会把选中切走
 	--    （通常切成刚占的城市），条件几乎永远不成立 —— 所以"下城不加军功"。
+	--
+	--    加时效检查：记录的是「最近一次攻城」，若已经过去太久（围城期间转头占了
+	--    另一座早被打残的城），那个单位不该记这笔功 —— 交给②按城格位置找。
 	local u = nil
 	local rec = g_CityAttacker[newPlayerID]
 	g_CityAttacker[newPlayerID] = nil
-	if rec then
+	if rec and (Game.GetGameTurn() - (rec.turn or 0)) <= 3 then
 		local pu = p and p:GetUnitByID(rec.unit)
 		if pu and not pu:IsDead() then u = pu end
 	end
@@ -855,9 +885,15 @@ Events.SerialEventUnitCreated.Add(OnUnitCreated)
 GameEvents.BattleStarted.Add(OnBattleStarted)
 GameEvents.BattleJoined.Add(OnBattleJoined)
 GameEvents.BattleFinished.Add(OnBattleFinished)
--- 下城：CityCaptureComplete 是 GameEvents，UI 与无头都能触发
-GameEvents.CityCaptureComplete.Add(function(iOldOwner, bIsCapital, iX, iY, iNewOwner, iNewPlayer, iPopulation, iEra)
-	pcall(OnCityCaptured, iOldOwner, bIsCapital, iX, iY, iNewOwner, iNewPlayer, iPopulation, iEra)
+-- 下城：CityCaptureComplete 是 GameEvents，UI 与无头都能触发。
+--   用 pcall 兜住异常，但要把错误打出来 —— 静默吞掉会让「下城不涨军功」这类问题无法定位。
+GameEvents.CityCaptureComplete.Add(function(iOldOwner, bIsCapital, iX, iY, iNewOwner,
+	iOldPopulation, bConquest, iNumGreatWorks, iGreatWorksCaptured, iCityID)
+	local ok, err = pcall(OnCityCaptured, iOldOwner, bIsCapital, iX, iY, iNewOwner,
+		iOldPopulation, bConquest, iNumGreatWorks, iGreatWorksCaptured, iCityID)
+	if not ok then
+		print("[Han] Merit CityCaptureComplete 异常: " .. tostring(err))
+	end
 end)
 
 -- 伤害计功：BattleCustomDamage 是「返回值」事件，Lua 侧不返回值 = 不改伤害
