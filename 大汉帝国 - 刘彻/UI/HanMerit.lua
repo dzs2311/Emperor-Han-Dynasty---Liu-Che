@@ -620,7 +620,9 @@ local function EnsureElite(u)
 	local d = GetD(u)
 	if d.MIL == 0 and d.WU == 0 then
 		d.MIL = 9
-		d.PTS = 88
+		-- 必须用 MIL_CUM[9] 而不是硬编码：门槛下调过（旧 lv9=88，现 lv9=46），
+		-- 写死会让精英出生时「PTS 已够 11 级但 MIL 只有 9」，要打一仗才跳级。
+		d.PTS = MIL_CUM[9] or 0
 		SetD(u, d)
 		GrantMil(u, 9)
 		print("[Han] Merit elite start", ut, u:GetID())
