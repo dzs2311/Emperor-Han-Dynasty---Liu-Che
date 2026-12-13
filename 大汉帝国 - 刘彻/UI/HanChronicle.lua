@@ -15,31 +15,23 @@ include("HanDebug")
 
 local g_Open = false
 local g_Expanded = false
-local g_Tab = "DETAIL"          -- "DETAIL" | "POLICY" | "PROGRESS"
+local g_Tab = "POLICY"          -- "POLICY" | "PROGRESS"
 local g_NodeIM = nil
 local g_RowIM = nil
 local g_PolIM = nil
 local g_SelectedSlot = 1
--- 详情页显示哪个纪年：点左栏导航切换；-1 表示跟随"当前纪年"
-local g_SelEra = -1
 local g_FirstShownLogged = false
 local g_ProgressIM = nil
 local g_SuspendedForEraPopup = false
 local Refresh
--- 下面这些都「先声明、后赋值」：RenderRows 的回调里要用到它们，
--- 而 Lua 5.1 的 local 只有在声明之后才可见，直接在后面用会取到全局 nil。
-local RenderPolicyPage
-local RenderDetailPage
-local SetTab
+local RenderPolicyPage      -- 回调先注册，函数体在后面赋值，避免 Lua 5.1 的 local 作用域陷阱
 
 -- 面板宽度与右栏进度条宽度：与 UI/HanChronicle.xml 的 Root / WarFill 保持一致。
 -- 1100 是按「实测文案最长 363px」倒推出来的，改小会让效果文案压到相邻列。
 local PANEL_W = 1100
-local BAR_W   = 688     -- 右栏进度条：与 XML 的 Offset="404,72" Size="688,5" 一致
+local BAR_W   = 488
 -- 顶部点数条：与 HanChronicle.xml 的 Offset="660,128" Size="340,4" 一致
 local PTS_W   = 340
--- 左栏纪年导航行高 56 + Stack Padding 2 = 58 步进（与 XML 的 ChronEraRow 一致）
-local NAV_ROW_H, NAV_PAD = 56, 2
 local COLLAPSED_H = 136
 local EXPANDED_H = 620
 local TOP_OFFSET = 126
@@ -59,20 +51,20 @@ local TOP_OFFSET = 126
 --   也不低于 620：任何屏幕都不会比改动前更差（矮屏直接退化为现在的样子）。
 --==========================================================================================================================
 local BASE_DETAIL_H  = 484      -- DetailArea 高
-local BASE_LEFT_BG   = 468      -- 左栏底色块高
-local BASE_RIGHT_BG  = 468      -- 右栏底色块高
-local BASE_ERA_H     = 436      -- 左栏纪年导航滚动区高
-local BASE_POL_H     = 196      -- 政策清单滚动区高
-local BASE_PROG_H    = 266      -- 进度清单滚动区高
+local BASE_LEFT_BG   = 432      -- 左栏底色块高
+local BASE_RIGHT_BG  = 432      -- 右栏底色块高
+local BASE_ERA_H     = 404      -- 左栏滚动区高
+local BASE_POL_H     = 216      -- 政策清单滚动区高
+local BASE_PROG_H    = 258      -- 进度清单滚动区高
 local BASE_BAR_Y     = 436      -- 底部分隔线 Y
 local BASE_FOOT_Y    = 444      -- 底部提示文字 Y
 local BASE_CLOSE_Y   = 440      -- 关闭按钮 Y
-local BASE_FLOOR_Y   = 428      -- 进度页底注 Y
-local BASE_MID_LEN   = 460      -- 中缝线高
-local BASE_ERA_BAR   = 400      -- 左栏滚动条长
-local BASE_POL_BAR   = 160      -- 政策滚动条长
-local BASE_PROG_BAR  = 230      -- 进度滚动条长
-local BG_X           = 400      -- 右栏左缘（页签与滚动区的 X）
+local BASE_FLOOR_Y   = 398      -- 进度页底注 Y
+local BASE_MID_LEN   = 420      -- 中缝线高
+local BASE_ERA_BAR   = 368      -- 左栏滚动条长
+local BASE_POL_BAR   = 170      -- 政策滚动条长
+local BASE_PROG_BAR  = 222      -- 进度滚动条长
+local BG_X           = 580      -- 右栏 X（资源配置用）
 local H_MIN, H_MAX   = 620, 700
 local BOTTOM_MARGIN  = 44       -- 面板底部至少留这么多（原版底部有世界追踪器等）
 
@@ -118,42 +110,28 @@ local function ApplyExtraHeight(extra, quiet)
 
 	if Controls.DetailArea then Controls.DetailArea:SetSizeVal(PANEL_W, BASE_DETAIL_H + extra) end
 
-	-- 三个"页"容器都是右栏滚动区的父级，也是真正的裁剪边界。
-	-- 不跟着长的话，子控件长出去的部分会被裁掉。
-	for _, id in ipairs({ "PageDetail", "PagePolicy", "PageProgress" }) do
-		local c = Controls[id]
-		if c then c:SetSizeVal(PANEL_W, BASE_DETAIL_H + extra) end
-	end
+	-- 两个"页"容器是右栏滚动区的父级，也是真正的裁剪边界。
+	-- 不跟着长的话，PolScroll 长出去的部分会被 484 高的 PagePolicy 裁掉
+	-- （左栏 EraScroll 直接挂在 DetailArea 下，所以没这个问题）。
+	if Controls.PagePolicy   then Controls.PagePolicy:SetSizeVal(PANEL_W, BASE_DETAIL_H + extra) end
+	if Controls.PageProgress then Controls.PageProgress:SetSizeVal(PANEL_W, BASE_DETAIL_H + extra) end
 
 	-- 左栏
-	if Controls.LeftBg    then Controls.LeftBg:SetSizeVal(372, BASE_LEFT_BG + extra) end
+	if Controls.LeftBg    then Controls.LeftBg:SetSizeVal(556, BASE_LEFT_BG + extra) end
 	if Controls.MidLine   then Controls.MidLine:SetSizeVal(1, BASE_MID_LEN + extra) end
-	if Controls.EraScroll then Controls.EraScroll:SetSizeVal(356, BASE_ERA_H + extra) end
-	if Controls.EraStack  then Controls.EraStack:SetSizeVal(337, BASE_ERA_H + extra) end
+	if Controls.EraScroll then Controls.EraScroll:SetSizeVal(544, BASE_ERA_H + extra) end
+	if Controls.EraStack  then Controls.EraStack:SetSizeVal(525, BASE_ERA_H + extra) end
 	GrowBar(Controls.EraBar, BASE_ERA_BAR, extra)
 
 	-- 右栏：底色块、政策清单、进度页滚动区一起长
-	if Controls.RightBg then Controls.RightBg:SetSizeVal(692, BASE_RIGHT_BG + extra) end
-	if Controls.PolScroll     then Controls.PolScroll:SetSizeVal(688, BASE_POL_H + extra) end
-	if Controls.PolicyStack   then Controls.PolicyStack:SetSizeVal(669, BASE_POL_H + extra) end
+	if Controls.RightBg then Controls.RightBg:SetSizeVal(504, BASE_RIGHT_BG + extra) end
+	if Controls.PolScroll     then Controls.PolScroll:SetSizeVal(488, BASE_POL_H + extra) end
+	if Controls.PolicyStack   then Controls.PolicyStack:SetSizeVal(469, BASE_POL_H + extra) end
 	GrowBar(Controls.PolBar, BASE_POL_BAR, extra)
-	if Controls.ProgressScroll then Controls.ProgressScroll:SetSizeVal(688, BASE_PROG_H + extra) end
-	if Controls.ProgressStack  then Controls.ProgressStack:SetSizeVal(669, BASE_PROG_H + extra) end
+	if Controls.ProgressScroll then Controls.ProgressScroll:SetSizeVal(488, BASE_PROG_H + extra) end
+	if Controls.ProgressStack  then Controls.ProgressStack:SetSizeVal(469, BASE_PROG_H + extra) end
 	GrowBar(Controls.ProgBar, BASE_PROG_BAR, extra)
 	if Controls.FloorText      then Controls.FloorText:SetOffsetVal(BG_X, BASE_FLOOR_Y + extra) end
-
-	-- 细金框：上下两条 Y 跟随面板高，左右两条跟着拉长
-	local H = 620 + extra
-	if Controls.FrameBottom      then Controls.FrameBottom:SetOffsetVal(0, H - 2) end
-	if Controls.FrameLeft        then Controls.FrameLeft:SetSizeVal(2, H) end
-	if Controls.FrameRight       then Controls.FrameRight:SetSizeVal(2, H) end
-	if Controls.FrameInnerBottom then Controls.FrameInnerBottom:SetOffsetVal(2, H - 3) end
-	if Controls.FrameInnerLeft   then Controls.FrameInnerLeft:SetSizeVal(1, H - 4) end
-	if Controls.FrameInnerRight  then Controls.FrameInnerRight:SetSizeVal(1, H - 4) end
-	if Controls.FrameC3a         then Controls.FrameC3a:SetOffsetVal(0, H - 3) end
-	if Controls.FrameC3b         then Controls.FrameC3b:SetOffsetVal(0, H - 24) end
-	if Controls.FrameC4a         then Controls.FrameC4a:SetOffsetVal(1076, H - 3) end
-	if Controls.FrameC4b         then Controls.FrameC4b:SetOffsetVal(1097, H - 24) end
 
 	-- 底部操作条整体下移
 	if Controls.BottomLine then Controls.BottomLine:SetOffsetVal(16, BASE_BAR_Y + extra) end
@@ -319,62 +297,43 @@ local function RenderRows()
 
 	local current = HanChronicleData.GetEraIndex()
 	local points = HanChronicleData.GetPoints()
-	local sel = (g_SelEra >= 0) and g_SelEra or current
 
-	-- 导航行只保留三个字段：纪年 / 政策名 / 状态。
-	-- 原来一行塞了 7 项（纪年+政策+军卫+侯国+爵位+状态+效果文案），
-	-- 是"数据表"的密度，不是 Civ5 列表的密度。其余信息都给详情页。
 	for i, era in ipairs(ERAS) do
 		local idx = i - 1
 		local row = g_RowIM:GetInstance()
 
+		row.EraArt:SetTexture("HanEra" .. idx .. ".dds")
 		row.EraName:SetText(EraName(era))
 		row.EraPolicy:SetText(T(POLICY_OF_ERA[i] or ""))
+		row.EraEffect:SetText(T(POLICY_EFFECT[i] or ""))
+		-- 徽标只保留有意义的：卫固定显示，侯/爵按纪年出现
+		row.EraBadges:SetText(BadgeText(idx))
 		row.CurrentMark:SetHide(idx ~= current)
 
-		-- 状态文字：已达 / 当前 / 差 N / 门槛值
 		if idx < current then
 			row.EraStatus:SetText(T("TXT_KEY_HAN_CHRON_REACHED"))
 			row.EraStatus:SetColor(Vector4(0.50, 0.65, 0.39, 1), 0)
+			row.EraName:SetColor(Vector4(0.74, 0.64, 0.43, 1), 0)
+			row.RowBg:SetColor((i % 2 == 0) and Vector4(0, 0, 0, 0.30)
+				or Vector4(0.06, 0.10, 0.07, 0.28))
 		elseif idx == current then
 			row.EraStatus:SetText(T("TXT_KEY_HAN_CHRON_CURRENT"))
 			row.EraStatus:SetColor(Vector4(0.91, 0.77, 0.49, 1), 0)
+			row.EraName:SetColor(Vector4(0.97, 0.88, 0.65, 1), 0)
+			row.RowBg:SetColor(Vector4(0.34, 0.27, 0.12, 0.42))
 		elseif idx == current + 1 then
 			row.EraStatus:SetText(T("TXT_KEY_HAN_CHRON_SHORT_REMAIN",
 				Fmt(math.max(0, era.threshold - points))))
 			row.EraStatus:SetColor(Vector4(0.74, 0.70, 0.56, 1), 0)
+			row.EraName:SetColor(Vector4(0.82, 0.78, 0.64, 1), 0)
+			row.RowBg:SetColor((i % 2 == 0) and Vector4(0, 0, 0, 0.24)
+				or Vector4(0, 0, 0, 0))
 		else
 			row.EraStatus:SetText(tostring(era.threshold))
-			row.EraStatus:SetColor(Vector4(0.42, 0.40, 0.35, 1), 0)
-		end
-
-		-- 文字明暗按"已达成 / 未达成"两档，不再用四档灰度（层次太多反而乱）
-		local reached = (idx <= current)
-		if idx == sel then
-			row.EraName:SetColor(Vector4(0.98, 0.89, 0.64, 1), 0)
-			row.EraPolicy:SetColor(Vector4(0.90, 0.86, 0.72, 1), 0)
-			row.RowBg:SetColor(Vector4(0.36, 0.28, 0.13, 0.55))
-		elseif reached then
-			row.EraName:SetColor(Vector4(0.78, 0.68, 0.46, 1), 0)
-			row.EraPolicy:SetColor(Vector4(0.66, 0.63, 0.52, 1), 0)
-			row.RowBg:SetColor(Vector4(0, 0, 0, 0))
-		else
-			row.EraName:SetColor(Vector4(0.46, 0.44, 0.38, 1), 0)
-			row.EraPolicy:SetColor(Vector4(0.40, 0.38, 0.33, 1), 0)
-			row.RowBg:SetColor(Vector4(0, 0, 0, 0))
-		end
-
-		-- 点击：切到详情页并显示这一纪年
-		if row.EraHit and row.EraHit.RegisterCallback then
-			row.EraHit:RegisterCallback(Mouse.eLClick, function()
-				g_SelEra = idx
-				if g_Tab ~= "DETAIL" then
-					SetTab("DETAIL")
-				else
-					RenderDetailPage()
-					RenderRows()
-				end
-			end)
+			row.EraStatus:SetColor(Vector4(0.36, 0.34, 0.30, 1), 0)
+			row.EraName:SetColor(Vector4(0.50, 0.48, 0.42, 1), 0)
+			row.RowBg:SetColor((i % 2 == 0) and Vector4(0, 0, 0, 0.24)
+				or Vector4(0, 0, 0, 0))
 		end
 	end
 
@@ -382,60 +341,6 @@ local function RenderRows()
 	Controls.EraStack:ReprocessAnchoring()
 	Controls.EraScroll:CalculateInternalSize()
 	ReapplyLayout()
-end
-
---======================================================================================================
--- 详情页：大图 + 效果 + 条件
---
---   大图用 HanEraBig{n}.dds（924×394），缩到 400×170 是缩小，不会糊。
---   效果文案在文本表里是「A · B · C」一行，这里把 " · " 换成换行，
---   一行一条，比挤在 14px 一行里好读得多。
---======================================================================================================
-RenderDetailPage = function()
-	local current = HanChronicleData.GetEraIndex()
-	local idx = (g_SelEra >= 0) and g_SelEra or current
-	if idx < 0 then idx = 0 end
-
-	local era = ERAS[idx + 1]
-	local slots = { HanChroniclePolicies.GetActiveSlots() }
-
-	Controls.DetailArt:SetTexture("HanEraBig" .. idx .. ".dds")
-	Controls.DetailEra:SetText(EraName(era))
-	Controls.DetailPolicy:SetText(T(POLICY_OF_ERA[idx + 1] or ""))
-
-	-- 军卫 / 侯国 / 爵位：沿用原来的 BadgeText，但拆成两行
-	local wei = T("TXT_KEY_HAN_CHRON_BADGE_WEI", idx + 1)
-	local hou = (idx >= 2 and idx <= 7) and T("TXT_KEY_HAN_CHRON_BADGE_HOU") or ""
-	local milLv = ({ [1] = 8, [2] = 9, [3] = 10, [4] = 11 })[idx]
-	local mil = milLv and T("TXT_KEY_HAN_CHRON_BADGE_MIL", milLv) or ""
-	local meta = wei
-	if hou ~= "" then meta = meta .. "[NEWLINE]" .. hou end
-	if mil ~= "" then meta = meta .. "[NEWLINE]" .. mil end
-	Controls.DetailMeta:SetText(meta)
-
-	-- 效果：一行一条
-	-- 文本表里效果是「A · B · C」一行，这里把 " · " 换成换行，一行一条
-	local eff = T(POLICY_EFFECT[idx + 1] or "")
-	Controls.DetailEffect:SetText((eff:gsub(" %· ", "[NEWLINE]")))
-
-	-- 条件 + 是否已装备
-	local req = {}
-	req[#req + 1] = T("TXT_KEY_HAN_CHRON_DETAIL_REQ_FMT", Fmt(era.threshold))
-	if idx <= current then
-		req[#req + 1] = T("TXT_KEY_HAN_CHRON_DETAIL_REACHED")
-	else
-		req[#req + 1] = T("TXT_KEY_HAN_CHRON_SHORT_REMAIN",
-			Fmt(math.max(0, era.threshold - HanChronicleData.GetPoints())))
-	end
-	local slotTxt = T("TXT_KEY_HAN_CHRON_DETAIL_UNSLOTTED")
-	for s = 1, 4 do
-		if slots[s] == idx then
-			slotTxt = T("TXT_KEY_HAN_CHRON_DETAIL_SLOTTED", s)
-			break
-		end
-	end
-	req[#req + 1] = slotTxt
-	Controls.DetailReq:SetText(table.concat(req, "[NEWLINE]"))
 end
 
 --==========================================================================================================================
@@ -654,28 +559,20 @@ end
 --==========================================================================================================================
 -- 页签与两态
 --==========================================================================================================================
-SetTab = function(tab)
+local function SetTab(tab)
 	g_Tab = tab
-	Controls.PageDetail:SetHide(tab ~= "DETAIL")
 	Controls.PagePolicy:SetHide(tab ~= "POLICY")
 	Controls.PageProgress:SetHide(tab ~= "PROGRESS")
-
 	-- 选中态：九宫格显隐（原版 CultureOverview 做法）+ 文字提亮
-	local BRIGHT = Vector4(0.96, 0.88, 0.68, 1)
-	local DIMC   = Vector4(0.60, 0.58, 0.52, 1)
-	for _, t in ipairs({ { "DETAIL", "TabDetail" },
-	                     { "POLICY", "TabPolicy" },
-	                     { "PROGRESS", "TabProgress" } }) do
-		local on = (tab == t[1])
-		local hl = Controls[t[2] .. "HL"]
-		local lb = Controls[t[2] .. "Label"]
-		if hl then hl:SetHide(not on) end
-		if lb then lb:SetColor(on and BRIGHT or DIMC, 0) end
-	end
+	local isPol = (tab == "POLICY")
+	Controls.TabPolicyHL:SetHide(not isPol)
+	Controls.TabProgressHL:SetHide(isPol)
+	Controls.TabPolicyLabel:SetColor(
+		isPol and Vector4(0.96, 0.88, 0.68, 1) or Vector4(0.60, 0.58, 0.52, 1), 0)
+	Controls.TabProgressLabel:SetColor(
+		isPol and Vector4(0.60, 0.58, 0.52, 1) or Vector4(0.96, 0.88, 0.68, 1), 0)
 
-	if tab == "DETAIL" then
-		RenderDetailPage()
-	elseif tab == "POLICY" then
+	if isPol then
 		RenderPolicyPage()
 	else
 		RenderProgressPage()
@@ -782,7 +679,6 @@ for s = 1, 4 do
 		RenderPolicyPage()
 	end)
 end
-Controls.TabDetail:RegisterCallback(Mouse.eLClick, function() SetTab("DETAIL") end)
 Controls.TabPolicy:RegisterCallback(Mouse.eLClick, function() SetTab("POLICY") end)
 Controls.TabProgress:RegisterCallback(Mouse.eLClick, function() SetTab("PROGRESS") end)
 

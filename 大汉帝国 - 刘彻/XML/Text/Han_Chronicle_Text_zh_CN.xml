@@ -373,20 +373,5 @@
 		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_LOCKED">
 			<Text>未解锁</Text>
 		</Row>
-		<Row Tag="TXT_KEY_HAN_CHRON_TAB_DETAIL">
-			<Text>纪年详情</Text>
-		</Row>
-		<Row Tag="TXT_KEY_HAN_CHRON_DETAIL_REQ_FMT">
-			<Text>解锁条件　功勋 {1_Num}</Text>
-		</Row>
-		<Row Tag="TXT_KEY_HAN_CHRON_DETAIL_REACHED">
-			<Text>已达成</Text>
-		</Row>
-		<Row Tag="TXT_KEY_HAN_CHRON_DETAIL_SLOTTED">
-			<Text>已装备　{1_Num} 号槽</Text>
-		</Row>
-		<Row Tag="TXT_KEY_HAN_CHRON_DETAIL_UNSLOTTED">
-			<Text>未装备</Text>
-		</Row>
 </Language_zh_CN>
 </GameData>
