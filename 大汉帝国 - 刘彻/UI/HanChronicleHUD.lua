@@ -258,27 +258,46 @@ Controls.InfoHou:RegisterCallback(Mouse.eLClick, function()
 	LuaEvents.HanOverview_Open("HOU")
 end)
 
---==========================================================================================================================
+--==================================================================================================
 -- 事件
---==========================================================================================================================
-LuaEvents.HanChronicle_Updated.Add(Refresh)
-LuaEvents.HanHou_Changed.Add(Refresh)
-LuaEvents.HanMerit_Refresh.Add(Refresh)
-Events.ActivePlayerTurnStart.Add(Refresh)
-Events.SerialEventResearchDirty.Add(Refresh)
-Events.SerialEventCityInfoDirty.Add(Refresh)
-Events.LoadScreenClose.Add(Refresh)
+--
+--   全部改成「脏标记 + 每帧合并」，而不是直连 Refresh。
+--   原因：SerialEventCityInfoDirty 在过回合时每座城都会发一次、
+--   SerialEventResearchDirty 每回合多次，一回合能触发几十上百次。
+--   而 Refresh 里要做多次 Locale.ConvertTextKey / string.format /
+--   CalculateSize / 11 个纪年点的属性设置 —— 每次都是大量字符串分配，
+--   Civ5 的 Lua GC 追不上这个分配速度，内存会一路涨到
+--   Memory Allocation Error。
+--
+--   Refresh 的行为不变，只是同一帧内的 N 次调用合并成 1 次。
+--==================================================================================================
+local g_Dirty = true
+local function MarkDirty() g_Dirty = true end
+
+LuaEvents.HanChronicle_Updated.Add(MarkDirty)
+LuaEvents.HanHou_Changed.Add(MarkDirty)
+LuaEvents.HanMerit_Refresh.Add(MarkDirty)
+Events.ActivePlayerTurnStart.Add(MarkDirty)
+Events.SerialEventResearchDirty.Add(MarkDirty)
+Events.SerialEventCityInfoDirty.Add(MarkDirty)
+Events.LoadScreenClose.Add(MarkDirty)
+
+ContextPtr:SetUpdate(function()
+	if not g_Dirty then return end
+	g_Dirty = false
+	Refresh()
+end)
 
 -- HUD 与详情可同时显示；改元模态弹窗期间才暂时让位。
 LuaEvents.HanChronicle_EraPopupVisibility.Add(function(isOpen)
 	g_EraPopupOpen = isOpen and true or false
-	Refresh()
+	g_Dirty = true
 end)
 
 Events.SerialEventEnterCityScreen.Add(function()
 	Controls.HUDRoot:SetHide(true)
 end)
-Events.SerialEventExitCityScreen.Add(Refresh)
+Events.SerialEventExitCityScreen.Add(MarkDirty)
 
 ContextPtr:SetHide(false)
 Refresh()

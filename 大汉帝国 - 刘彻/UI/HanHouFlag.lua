@@ -182,24 +182,45 @@ local function UpdatePositions()
 	end
 end
 
+-- 实例池：slot → mark。按槽位复用，不再 ResetInstances 销毁重建。
+--   WorldAnchor 是 3D 世界层控件，创建/销毁成本最高；
+--   本函数挂在 UnitSelectionChanged 上（每次选单位都触发），
+--   原来每次选单位就把所有侯国旗标销毁重建一遍 —— 与都护府徽章同一个病根。
+local g_FlagPool = {}
+local g_LastMarkCount = -1
+
 function RefreshHouFlags()
 	if not g_MarkIM then return end
-	g_MarkIM:ResetInstances()
 	g_Marks = {}
 	g_FlagByCache = {}
 	ClearHighlight()
 
 	local p = HanHou.Player()
-	if not p then return end
+	if not p then
+		for _, m in pairs(g_FlagPool) do
+			if m.Anchor and m.Anchor.SetHide then m.Anchor:SetHide(true) end
+		end
+		return
+	end
 	local slots = HanHou.Slots()
 
+	local used = {}
 	for slot = 1, HanHou.GetMax() do
 		local rec = slots[slot]
+		local shown = false
 		if rec and (rec.plotX or -1) >= 0 then
 			local plot = HanHou.PlotOf(rec)
 			-- 只画自己领土上、可见的侯国
 			if plot and plot:GetOwner() == p:GetID() then
-				local m = g_MarkIM:GetInstance()
+				local m = g_FlagPool[slot]
+				if m == nil then
+					m = g_MarkIM:GetInstance()
+					g_FlagPool[slot] = m
+				end
+				if m.Anchor and m.Anchor.SetHide then m.Anchor:SetHide(false) end
+				used[slot] = true
+				shown = true
+
 				local unit = FounderUnit(rec)
 
 				-- 侯国名优先用县名（长平），无封地时才回退到封号（长平侯）
@@ -213,47 +234,61 @@ function RefreshHouFlags()
 				end
 
 				-- 旗面图标（列侯印，索引 11 = PROMOTION_HAN_MIL_12）
-				-- iconSize 必须等于图集档位（52），控件 Size 也是 52×52
-				if m.FlagIcon then
+				-- iconSize 必须等于图鉴档位（52），控件 Size 也是 52×52
+				-- 同一个 slot 的图标永远一样，只在首次创建时设置，避免高频 IconHookup
+				if m.FlagIcon and not m.__iconSet then
+					m.__iconSet = true
 					IconHookup(11, 52, "Han_Merit_atlas", m.FlagIcon)
 				end
 
 				-- 填悬停浮层
 				FillTip(m, rec, slot, unit)
 
-				-- 悬停：显示浮层 + 高亮（县名条常驻，不参与显隐）
-				if m.FlagBtn then
+				m.__plot = plot
+				m.__slot = slot
+
+				-- 回调只在首次创建时注册一次；目标 plot/rec 存在实例上、回调里现读，
+				-- 避免闭包捕获过期的 plot（封地被移动后旧 plot 会失效）
+				if m.FlagBtn and not m.__wired then
+					m.__wired = true
 					m.FlagBtn:RegisterCallback(Mouse.eMouseEnter, function()
 						if m.TipPanel then m.TipPanel:SetHide(false) end
-						MarkHighlight(plot)
+						if m.__plot then pcall(MarkHighlight, m.__plot) end
 					end)
 					m.FlagBtn:RegisterCallback(Mouse.eMouseExit, function()
 						if m.TipPanel then m.TipPanel:SetHide(true) end
-						ClearHighlight()
+						pcall(ClearHighlight)
 					end)
-					-- 点击：跳转并选中受封单位
 					m.FlagBtn:RegisterCallback(Mouse.eLClick, function()
-						local u = FounderUnit(rec)
+						local sl = HanHou.Slots()[m.__slot]
+						local u = FounderUnit(sl)
 						if u then
 							pcall(function() UI.LookAt(u:GetPlot(), 1) end)
 							pcall(function() UI.SelectUnit(u) end)
-						else
+						elseif m.__plot then
 							-- 单位已故：只把镜头移到封地
-							pcall(function() UI.LookAt(plot, 1) end)
+							pcall(function() UI.LookAt(m.__plot, 1) end)
 						end
 					end)
 				end
-
 
 				g_Marks[#g_Marks + 1] = { anchor = m.Anchor,
 					x = plot:GetX(), y = plot:GetY() }
 				g_FlagByCache[slot] = m
 			end
 		end
+		if not shown then
+			local m = g_FlagPool[slot]
+			if m and m.Anchor and m.Anchor.SetHide then m.Anchor:SetHide(true) end
+		end
 	end
 
 	UpdatePositions()
-	print("[Han] HouFlag marks: " .. #g_Marks)
+	-- 日志限流：这个函数挂在选单位事件上，每次打就是刷屏（日志也吃内存）
+	if #g_Marks ~= g_LastMarkCount then
+		g_LastMarkCount = #g_Marks
+		print("[Han] HouFlag marks: " .. #g_Marks)
+	end
 end
 
 --============================================================================================================

@@ -210,26 +210,39 @@ Events.ActivePlayerTurnEnd.Add(function()
 	g_AIProcessing=true
 	if Controls.Plaque then Controls.Plaque:SetHide(true) end
 end)
+-- 脏标记：所有事件只置位，真正的渲染交给下面的 SetUpdate 合并成一帧一次。
+--   SerialEventUnitInfoDirty 在单位选中/移动/受伤/行动时都会发，
+--   一回合几百次；直接接 Update 会做几百次 ConvertTextKey + IconHookup，
+--   字符串分配量足以让 Civ5 的 Lua GC 跟不上。
+local g_Dirty = true
+local function MarkDirty() g_Dirty = true end
+
 Events.ActivePlayerTurnStart.Add(function()
 	g_AIProcessing=false
-	Update()
+	g_Dirty=true
 end)
 Events.LoadScreenClose.Add(function()
 	g_AIProcessing=false
-	Update()
+	g_Dirty=true
 end)
-Events.SerialEventUnitInfoDirty.Add(Update)
-Events.UnitSelectionChanged.Add(Update)
-Events.LoadScreenClose.Add(Update)
-Events.ActivePlayerTurnStart.Add(Update)
-LuaEvents.HanMerit_Refresh.Add(Update)
-Update()
+Events.SerialEventUnitInfoDirty.Add(MarkDirty)
+Events.UnitSelectionChanged.Add(MarkDirty)
+LuaEvents.HanMerit_Refresh.Add(MarkDirty)
+g_Dirty = true
 
 -- 常驻刷新：回合结束 / 面板被父级隐藏后，一旦重新选中战斗单位就恢复显示
 local g_iFrame = 0
 local g_iRestore = 0
 ContextPtr:SetUpdate(function()
 	ToastTick()
+
+	-- 事件置的脏标记：每帧最多消费一次
+	if g_Dirty then
+		g_Dirty = false
+		Update()
+		return
+	end
+
 	g_iFrame = g_iFrame + 1
 	if g_iFrame % 10 ~= 0 then return end
 

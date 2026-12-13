@@ -499,6 +499,10 @@ local g_HlColor = Vector4(0.95, 0.34, 0.28, 0.95)   -- 地块边缘染色（引�
 local g_RingIM = InstanceManager:new("DuhuHlRing", "Anchor", Controls.DuhuRings)
 local g_RingList = {}
 local g_RingPhase = 0
+-- 当前高亮对应的城市 ID。用来去重：徽章常驻后鼠标会一直悬停，
+-- eMouseEnter 反复触发，若不判重就会反复 ResetInstances + 重建金环，
+-- 表现为内存暴涨（Memory Allocation Error 刷屏）。
+local g_HlCityID = nil
 
 local function ClearClaimHighlight()
 	for i = 1, #g_HlHexes do
@@ -507,6 +511,7 @@ local function ClearClaimHighlight()
 	g_HlHexes = {}
 	if g_RingIM then g_RingIM:ResetInstances() end
 	g_RingList = {}
+	g_HlCityID = nil
 end
 
 local g_CsExtra = 52        -- 城邦徽章：旗半宽之外再偏这么多（含右圆片/间隙/徽章半宽）
@@ -514,8 +519,18 @@ local g_HlEdge = false       -- 是否给地块边缘染色（现在只留呼吸
 local g_HlMode = "border"    -- 若开启："border" = 领地边界一圈；"capital" = 只亮首都格
 
 local function UpdateClaimHighlight(iCityID)
+	-- 同一座城已经画好高亮：什么都不做。
+	-- 金环是呼吸动画（UpdateRingPulse 每帧改 alpha），不需要重建。
+	-- 这一条是必需的：徽章改成实例池后鼠标会一直停在同一枚徽章上，
+	-- eMouseEnter 会反复触发；每次都 ResetInstances + 重建的话，
+	-- WorldAnchor 控件会被无限销毁新建，直接把内存吃光。
+	if iCityID ~= nil and iCityID >= 0 and g_HlCityID == iCityID and #g_RingList > 0 then
+		return
+	end
+
 	ClearClaimHighlight()
 	if iCityID == nil or iCityID < 0 then return end
+	g_HlCityID = iCityID
 	local iPlayer = Game.GetActivePlayer()
 	local player = Players[iPlayer]
 	if player == nil then return end
@@ -583,7 +598,12 @@ local function UpdateClaimHighlight(iCityID)
 					if m.Ring then g_RingList[#g_RingList + 1] = m.Ring end
 				end
 			end
-			if g_HlMode == "capital" then
+			-- g_HlEdge 为 false 时整段边界遍历都是白跑：AddPlot 只往 tHex 塞 key，
+			-- 而 tHex 在 g_HlEdge=false 时没有任何消费者。直接跳过，省掉
+			-- 每个城邦「地块数 × 6 方向」的 PlotDirection 调用。
+			if not g_HlEdge then
+				-- 什么都不做
+			elseif g_HlMode == "capital" then
 				local pCap = pMinor:GetCapitalCity()
 				if pCap ~= nil then
 					AddPlot(Map.GetPlot(pCap:GetX(), pCap:GetY()))
@@ -872,7 +892,13 @@ end
 local function show(iCityID)
 	g_iCityID = iCityID
 	g_bOpen = true
-	rebuild()
+	-- rebuild 出错时也要把面板显示出来。
+	-- 否则 g_bOpen 残留 true，之后每次点徽章都会走 hide()，
+	-- 表现为「主徽章点不进面板」。
+	local okR, errR = pcall(rebuild)
+	if not okR then
+		print("[Han] DuhuPanel rebuild 异常: " .. tostring(errR))
+	end
 	Controls.DuhuFrame:SetHide(false)
 	UpdateClaimHighlight(iCityID)
 	pcall(function() LuaEvents.HanOverlayVisibility("duhu", true) end)
@@ -1185,11 +1211,13 @@ local function RefreshMarksInner()
 			-- 回调只在首次创建时注册一次；iCid 与实例一一对应，捕获它是安全的
 			if m.MarkButton and not m.__wired then
 				m.__wired = true
+				-- 两个悬停回调都包 pcall：高亮只是装饰，
+				-- 任何异常都不该影响点击，也不该污染日志。
 				m.MarkButton:RegisterCallback(Mouse.eMouseEnter, function()
-					UpdateClaimHighlight(iCid)
+					pcall(UpdateClaimHighlight, iCid)
 				end)
 				m.MarkButton:RegisterCallback(Mouse.eMouseExit, function()
-					if not g_bOpen then ClearClaimHighlight() end
+					if not g_bOpen then pcall(ClearClaimHighlight) end
 				end)
 				m.MarkButton:RegisterCallback(Mouse.eLClick, function()
 					if g_bOpen then hide() else show(iCid) end
@@ -1206,12 +1234,23 @@ local function RefreshMarksInner()
 	RefreshSubjMarks()
 end
 
+-- 脏标记：RefreshMarks 挂在 SerialEventCityInfoDirty 上，过回合时每座城
+-- 信息变化都会触发一次。每次都要跑 markTooltip（遍历全部城邦）、
+-- RefreshCsMarks、RefreshSubjMarks、UpdateMarkPositions。
+-- 改成「事件只置位、每帧合并一次」，同一帧内不管触发多少次都只刷一遍。
+local g_MarksDirty = true
+
 function RefreshMarks()
 	local ok, err = pcall(RefreshMarksInner)
 	if not ok then
 		print("[Han] DuhuPanel RefreshMarks 异常: " .. tostring(err))
 	end
 end
+
+local function MarkMarksDirty() g_MarksDirty = true end
+
+-- 注意：ContextPtr:SetUpdate 是覆盖语义，一个 Context 只有一个更新回调。
+-- 这里只定义函数，真正的合并发生在下面 UpdateRingPulse 那一处的 SetUpdate。
 
 
 
@@ -1231,12 +1270,30 @@ local function UpdateRingPulse()
 	g_RingPhase = g_RingPhase + 0.06
 	if g_RingPhase > 6.2832 then g_RingPhase = g_RingPhase - 6.2832 end
 	local a = 0.55 + 0.45 * (0.5 + 0.5 * math.sin(g_RingPhase))
-	for i = 1, #g_RingList do
-		local c = g_RingList[i]
-		if c ~= nil and c.SetAlpha ~= nil then c:SetAlpha(a) end
+	-- 这是每帧调用的。控件可能已被 ResetInstances 销毁而引用还在，
+	-- 那样每帧都会抛一次错（每秒几十条日志）。
+	-- 出错就整体放弃并清空列表，等下次高亮重建。
+	local ok = pcall(function()
+		for i = 1, #g_RingList do
+			local c = g_RingList[i]
+			if c ~= nil and c.SetAlpha ~= nil then c:SetAlpha(a) end
+		end
+	end)
+	if not ok then
+		g_RingList = {}
+		g_HlCityID = nil
 	end
 end
-ContextPtr:SetUpdate(UpdateRingPulse)
+
+-- 唯一的每帧回调：先消费脏标记（地图徽章合并刷新），再跑金环呼吸。
+-- 两件事都必须在同一个 SetUpdate 里，因为 ContextPtr:SetUpdate 是覆盖语义。
+ContextPtr:SetUpdate(function()
+	if g_MarksDirty then
+		g_MarksDirty = false
+		RefreshMarks()
+	end
+	UpdateRingPulse()
+end)
 
 -- ---------------- 生命周期 ----------------
 Controls.DuhuFrame:SetHide(true)
@@ -1264,11 +1321,11 @@ Events.SerialEventExitCityScreen.Add(function()
 	Controls.DuhuSubjMarks:SetHide(false)
 	RefreshMarks()
 end)
-Events.LoadScreenClose.Add(RefreshMarks)
-Events.ActivePlayerTurnStart.Add(RefreshMarks)
-Events.SerialEventCityInfoDirty.Add(RefreshMarks)
-GameEvents.CityConstructed.Add(RefreshMarks)
-GameEvents.CityCaptureComplete.Add(RefreshMarks)
+Events.LoadScreenClose.Add(MarkMarksDirty)
+Events.ActivePlayerTurnStart.Add(MarkMarksDirty)
+Events.SerialEventCityInfoDirty.Add(MarkMarksDirty)
+GameEvents.CityConstructed.Add(MarkMarksDirty)
+GameEvents.CityCaptureComplete.Add(MarkMarksDirty)
 
 LuaEvents.HanDuhuPanel_Show.Add(function()
 	local pCity = UI.GetHeadSelectedCity()
