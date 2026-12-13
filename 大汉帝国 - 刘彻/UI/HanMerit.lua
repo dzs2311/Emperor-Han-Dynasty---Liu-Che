@@ -25,6 +25,16 @@ local ERA_NEED = HanMeritData.ERA_NEED
 local g_PromMil, g_PromWu = HanMeritData.PromMil, HanMeritData.PromWu
 local g_Elite  = HanMeritData.Elite
 local g_Junior = HanMeritData.Junior or {}
+
+-- 出生授爵等级：精英 5 级（大夫）、次级 2 级（上造）、普通 0（无爵）。
+--   精英与次级的出生授爵有两条路径（单位创建时的 OnUnitCreated、选中时的 EnsureElite），
+--   两条必须用同一套等级，否则同一个精英单位会因为「什么时候被检查到」而拿到 5 级或 9 级。
+--   2026-12-14：EnsureElite 原先固定给 9 级，与 OnUnitCreated 的 5 级不一致，已统一到本函数。
+local function BirthRank(ut)
+	if g_Elite[ut] then return 5 end
+	if g_Junior[ut] then return 2 end
+	return 0
+end
 local SMALL = OptionsManager.GetSmallUIAssets() and not UI.IsTouchScreenEnabled()
 
 local g_Unit = nil
@@ -317,7 +327,7 @@ local function OnUnitCreated(playerID, unitID, hexVec, unitType)
 	local u = p:GetUnitByID(unitID)
 	if not u or not u:IsCombatUnit() then return end
 	local ut = u:GetUnitType()
-	local birth = g_Elite[ut] and 5 or (g_Junior[ut] and 2 or 0)
+	local birth = BirthRank(ut)
 	if birth == 0 then return end
 	local d = GetD(u)
 	if d.MIL > 0 then return end
@@ -616,16 +626,17 @@ end
 local function EnsureElite(u)
 	if not u:IsCombatUnit() then return end
 	local ut = u:GetUnitType()
-	if not g_Elite[ut] then return end
+	-- 与 OnUnitCreated 同一套出生等级（精英 5 / 次级 2）。
+	--   原来这里是精英固定 9 级，导致「新建的精英 5 级、旧存档 MIL=0 的精英补到 9 级」。
+	local birth = BirthRank(ut)
+	if birth == 0 then return end
 	local d = GetD(u)
 	if d.MIL == 0 and d.WU == 0 then
-		d.MIL = 9
-		-- 必须用 MIL_CUM[9] 而不是硬编码：门槛下调过（旧 lv9=88，现 lv9=46），
-		-- 写死会让精英出生时「PTS 已够 11 级但 MIL 只有 9」，要打一仗才跳级。
-		d.PTS = MIL_CUM[9] or 0
+		d.MIL = birth
+		d.PTS = MIL_CUM[birth] or 0
 		SetD(u, d)
-		GrantMil(u, 9)
-		print("[Han] Merit elite start", ut, u:GetID())
+		GrantMil(u, birth)
+		print("[Han] Merit birth rank (ensure) " .. birth .. " unit=" .. tostring(u:GetName()))
 	end
 end
 
