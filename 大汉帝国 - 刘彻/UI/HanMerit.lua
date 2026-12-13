@@ -129,8 +129,12 @@ local ROLE_INTERCEPTOR = 2   -- BATTLE_UNIT_INTERCEPTOR
 local g_Battle = nil
 
 local function OnBattleStarted(iType, x, y)
+	-- x,y 是战斗目标格（攻方打的那一格）。攻城时就是城格坐标 ——
+	-- 破城后城市 ID 会变（acquireCity 重建城市对象），但坐标不变，
+	-- 所以战后用坐标确认「这座城现在是不是我的」。
 	g_Battle = { attPlayer = -1, attUnit = -1, defPlayer = -1, defUnit = -1, defType = -1,
-	             bCity = false, attDmg = 0, defDmg = 0, dmgDone = false }
+	             bCity = false, attDmg = 0, defDmg = 0, dmgDone = false,
+	             x = x, y = y }
 end
 
 --==================================================================================================
@@ -191,10 +195,7 @@ local function OnBattleJoined(iPlayer, iUnitOrCity, iRole, bIsCity)
 	end
 end
 
--- 攻城战的攻方单位：攻城时 BattleJoined 只报城市守方、没有 defUnit，
--- 而 SerialEventCityCaptured 触发时 UI 的选中单位往往已经切走了，
--- 所以在这里先把攻方记下来，破城时再结算军功。
-local g_CityAttacker = {}      -- playerID -> { unit = unitID, turn = turn }
+-- 攻城记账已并入 OnBattleFinished（战后城格归属判定），不再需要全局表
 
 -- 出战分：造成伤害 + 承受伤害，每 25 点 1 分，单次战斗封顶 6 分。
 --   攻守双方都给 —— 顶阵线的肉盾、远程支援、抗住猛攻同样是军功。
@@ -221,22 +222,28 @@ local function OnBattleFinished()
 		--   原来这里先 return 了，导致「攻城造成的伤害」一分不算。
 		--   攻城打的是城市，同样是实打实的战功；只是不给斩首分（城不是单位）。
 		if b.bCity then
-			if u and not u:IsDead() then
-				local dmgPts = BattleDamagePoints(b)
-				if dmgPts > 0 then
-					AddPoints(u, dmgPts)
-					print("[Han] Merit siege dmg=" .. dmgPts .. " unit=" .. tostring(b.attUnit))
+			if u == nil or u:IsDead() then return end
+
+			-- ① 攻城伤害分（打城同样是战功）
+			local dmgPts = BattleDamagePoints(b)
+			if dmgPts > 0 then
+				AddPoints(u, dmgPts)
+				print("[Han] Merit siege dmg=" .. dmgPts .. " unit=" .. tostring(b.attUnit))
+			end
+
+			-- ② 破城功：BattleFinished 在「攻方入城」之后触发，
+			--    此时城格上若已有我方城市，就是这一仗打下来的。
+			--    用坐标判定（城市 ID 破城后会变），攻方直接就是 b.attUnit。
+			if b.x and b.y then
+				local plot = Map.GetPlot(b.x, b.y)
+				local c = plot and plot:GetPlotCity()
+				if c and c:GetOwner() == iMe then
+					local pts = 15 + math.floor(c:GetPopulation() / 4)
+					AddPoints(u, pts)
+					print(string.format("[Han] Merit city captured %s pop=%d +%d unit=%d",
+						tostring(c:GetName()), c:GetPopulation(), pts, b.attUnit))
 				end
 			end
-			-- 按【城市 ID】记：同一玩家可能同时围几座城，按玩家记会被互相覆盖。
-			local iCityID = b.defUnit
-			if iCityID and iCityID >= 0 then
-				g_CityAttacker[iCityID] = { unit = b.attUnit, turn = Game.GetGameTurn() }
-			end
-			-- 保留按玩家记的一份作兼容兜底（老存档路径 / 城战未报城市 ID 时）
-			g_CityAttacker[b.attPlayer] = { unit = b.attUnit, turn = Game.GetGameTurn() }
-			print("[Han] Merit city attack recorded unit=" .. tostring(b.attUnit)
-				.. " city=" .. tostring(iCityID))
 			return
 		end
 
@@ -280,98 +287,6 @@ local function OnBattleFinished()
 			end
 		end
 	end
-end
-
--- 下城结算：用 GameEvents.CityCaptureComplete，不用 Events.SerialEventCityCaptured。
---   SerialEventCityCaptured 是 UI 事件，且触发时 UI 选中单位已被切走（原来②③兜底几乎总是失败）；
---   CityCaptureComplete 由 CvPlayer.cpp:3820-3837 通过 LuaSupport::CallHook 触发。
---
---   ⚠ 参数以 C++ 的 Push 顺序为准（没有独立的 iNewPlayer）：
---       (iOldOwner, bIsCapital, iX, iY, iNewOwner,
---        iOldPopulation, bConquest, iNumGreatWorks, iGreatWorksCaptured, iCityID)
---     第 5 个就是新所有者。之前误用第 6 个当新所有者，拿到的是「旧人口」，
---     于是 `旧人口 ~= GetActivePlayer()` 恒成立 → 每次都提前 return，永远不结算。
-local function OnCityCaptured(iOldOwner, bIsCapital, iX, iY, iNewOwner,
-	iOldPopulation, bConquest, iNumGreatWorks, iGreatWorksCaptured, iCityID)
-	if iNewOwner ~= Game.GetActivePlayer() then return end
-	local newPlayerID = iNewOwner
-	local p = Players[newPlayerID]
-	if not p then return end
-	local c = nil
-	-- 优先用第 10 个参数直接取城（最可靠）
-	if type(iCityID) == "number" and iCityID >= 0 then
-		local ok, got = pcall(function() return p:GetCityByID(iCityID) end)
-		if ok then c = got end
-	end
-	-- 兜底：按坐标找
-	if c == nil then
-		c = Map.GetPlot(iX, iY) and Map.GetPlot(iX, iY):GetPlotCity()
-	end
-	if c == nil then
-		for pc in p:Cities() do
-			if pc:GetX() == iX and pc:GetY() == iY then c = pc; break end
-		end
-	end
-	if not c then
-		print("[Han] Merit city captured 但找不到城市 x=" .. tostring(iX)
-			.. " y=" .. tostring(iY) .. " cid=" .. tostring(iCityID))
-		return
-	end
-
-	-- 取功顺序（越靠前越准）：
-	--   ① 按【城市 ID】查这一座城的攻方 —— 最准，多线围城也不会串
-	--   ② 按【玩家】查最近一次攻城 —— 兼容城战未上报城市 ID 的情况
-	--   ③ 城格上的本方作战单位 —— CityCaptureComplete 在单位入城之前触发，
-	--      这一级常常落空，只作补充
-	--   找不到就不记功（宁缺毋滥）。
-	--
-	--   ⚠ 原来还有第 ④ 级「当前选中单位」，那是错的：
-	--     选中单位与下城没有任何因果关系，破城瞬间选中往往已经切到别的单位，
-	--     于是功勋记给了路过的部队。整级已删除。
-	local iTurnNow = Game.GetGameTurn()
-
-	local function pickFrom(rec)
-		if not rec then return nil end
-		if (iTurnNow - (rec.turn or 0)) > 3 then return nil end   -- 太久，视为失效
-		local pu = p and p:GetUnitByID(rec.unit)
-		if pu and not pu:IsDead() then return pu end
-		return nil
-	end
-
-	local u = nil
-	-- ① 城市 ID
-	if type(iCityID) == "number" and iCityID >= 0 then
-		u = pickFrom(g_CityAttacker[iCityID])
-		g_CityAttacker[iCityID] = nil
-	end
-	-- ② 玩家
-	if not u then
-		u = pickFrom(g_CityAttacker[newPlayerID])
-		g_CityAttacker[newPlayerID] = nil
-	end
-	-- ③ 城格上的本方作战单位
-	if not u then
-		local plot = Map.GetPlot(c:GetX(), c:GetY())
-		if plot then
-			for i = 0, plot:GetNumUnits() - 1 do
-				local cand = plot:GetUnit(i)
-				if cand and cand:GetOwner() == newPlayerID and cand:IsCombatUnit()
-				   and not cand:IsDead() then
-					u = cand
-					break
-				end
-			end
-		end
-	end
-
-	if not u then
-		print("[Han] Merit city captured 但找不到攻方单位 city=" .. tostring(c:GetID())
-			.. "（不记功，避免记给无关单位）")
-		return
-	end
-
-	AddPoints(u, 15 + math.floor(c:GetPopulation() / 4))
-	print("[Han] Merit city captured", c:GetID(), c:GetPopulation(), "unit", u:GetID())
 end
 
 local function OnUnitCreated(playerID, unitID, hexVec, unitType)
@@ -911,16 +826,8 @@ Events.SerialEventUnitCreated.Add(OnUnitCreated)
 GameEvents.BattleStarted.Add(OnBattleStarted)
 GameEvents.BattleJoined.Add(OnBattleJoined)
 GameEvents.BattleFinished.Add(OnBattleFinished)
--- 下城：CityCaptureComplete 是 GameEvents，UI 与无头都能触发。
---   用 pcall 兜住异常，但要把错误打出来 —— 静默吞掉会让「下城不涨军功」这类问题无法定位。
-GameEvents.CityCaptureComplete.Add(function(iOldOwner, bIsCapital, iX, iY, iNewOwner,
-	iOldPopulation, bConquest, iNumGreatWorks, iGreatWorksCaptured, iCityID)
-	local ok, err = pcall(OnCityCaptured, iOldOwner, bIsCapital, iX, iY, iNewOwner,
-		iOldPopulation, bConquest, iNumGreatWorks, iGreatWorksCaptured, iCityID)
-	if not ok then
-		print("[Han] Merit CityCaptureComplete 异常: " .. tostring(err))
-	end
-end)
+-- 下城结算已并入 OnBattleFinished 的「战后城格归属」判定，不再单独挂 CityCaptureComplete。
+--   （那次事件在 acquireCity 内部触发，破城单位尚未入城，拿不到攻方。）
 
 -- 伤害计功：BattleCustomDamage 是「返回值」事件，Lua 侧不返回值 = 不改伤害
 pcall(function() GameEvents.BattleCustomDamage.Add(OnBattleDamage) end)
