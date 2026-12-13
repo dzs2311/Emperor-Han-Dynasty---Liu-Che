@@ -119,7 +119,46 @@ local ROLE_INTERCEPTOR = 2   -- BATTLE_UNIT_INTERCEPTOR
 local g_Battle = nil
 
 local function OnBattleStarted(iType, x, y)
-	g_Battle = { attPlayer = -1, attUnit = -1, defPlayer = -1, defUnit = -1, defType = -1, bCity = false }
+	g_Battle = { attPlayer = -1, attUnit = -1, defPlayer = -1, defUnit = -1, defType = -1,
+	             bCity = false, attDmg = 0, defDmg = 0, dmgDone = false }
+end
+
+--==================================================================================================
+-- 伤害计功：GameEvents.BattleCustomDamage
+--
+--   为什么需要它：原来只按斩首给分（普通+1/精英+3），一个单位一辈子最多打 10~30 次仗，
+--   13 回合激战下来全军最高只到 5 级。按「造成伤害 + 承受伤害」计功后，
+--   顶阵线的肉盾、远程支援同样能积累军功，符合西汉军功爵「斩首/破阵/先登/抗敌」的多元口径。
+--
+--   两个必须注意的实现细节（无头实测踩到的）：
+--     1. 这个事件每场战斗触发 2 次（iBattleUnitType=0 攻方视角、=1 守方视角，
+--        两次数值相同）。只取 type==0，否则伤害翻倍。
+--     2. 偶发 31903 这种异常伤害值（SP 的秒杀/溢出机制）。单次 clamp 到 200，
+--        否则一场普通战斗就能刷满封顶分。
+--==================================================================================================
+local DMG_DIVISOR = 25      -- 每 25 点伤害 = 1 分
+local DMG_PER_BATTLE_CAP = 6 -- 单次战斗的伤害分上限
+local DMG_CLAMP = 200       -- 单次数值上限（过滤异常值）
+
+local function clampDmg(v)
+	if v == nil or v < 0 then return 0 end
+	if v > DMG_CLAMP then return DMG_CLAMP end
+	return v
+end
+
+local function OnBattleDamage(iBattleUnitType, iBattleType,
+	iAttP, iAttU, bAttCity, iAttDmg,
+	iDefP, iDefU, bDefCity, iDefDmg)
+	-- 注意：这个事件走引擎的 CallAccumulator，会把所有回调的返回值累加。
+	-- Han Script.lua 里已有 HanBattleCustomDamage 返回伤害修正，这里必须显式返回 0，
+	-- 否则 nil 在累加语义下行为不确定。本函数只做记账，不改伤害。
+	if iBattleUnitType ~= 0 then return 0 end     -- 只取攻方视角，避免重复
+	if not g_Battle then return 0 end
+	if g_Battle.dmgDone then return 0 end
+	g_Battle.dmgDone = true
+	g_Battle.attDmg = clampDmg(iAttDmg)
+	g_Battle.defDmg = clampDmg(iDefDmg)
+	return 0
 end
 
 local function OnBattleJoined(iPlayer, iUnitOrCity, iRole, bIsCity)
@@ -143,36 +182,92 @@ end
 -- 所以在这里先把攻方记下来，破城时再结算军功。
 local g_CityAttacker = {}      -- playerID -> { unit = unitID, turn = turn }
 
+-- 出战分：造成伤害 + 承受伤害，每 25 点 1 分，单次战斗封顶 6 分。
+--   攻守双方都给 —— 顶阵线的肉盾、远程支援、抗住猛攻同样是军功。
+local function BattleDamagePoints(b)
+	local n = math.floor((b.attDmg + b.defDmg) / DMG_DIVISOR)
+	if n > DMG_PER_BATTLE_CAP then n = DMG_PER_BATTLE_CAP end
+	return n
+end
+
 local function OnBattleFinished()
 	local b = g_Battle
 	g_Battle = nil
-	if not b or b.attPlayer ~= Game.GetActivePlayer() then return end
-	if b.attUnit < 0 then return end
-	local p = Players[b.attPlayer]
-	local u = p and p:GetUnitByID(b.attUnit)
-	if not u or u:IsDead() then return end
+	if not b then return end
+	local iMe = Game.GetActivePlayer()
 
-	-- 攻城战：只记攻方，等 CityCaptured 再给军功
-	if b.bCity then
-		g_CityAttacker[b.attPlayer] = { unit = b.attUnit, turn = Game.GetGameTurn() }
-		print("[Han] Merit city attack recorded unit=" .. tostring(b.attUnit))
+	--============================================================
+	-- 情况一：我方是攻方
+	--============================================================
+	if b.attPlayer == iMe and b.attUnit >= 0 then
+		local p = Players[b.attPlayer]
+		local u = p and p:GetUnitByID(b.attUnit)
+
+		-- 攻城战：只记攻方，等 CityCaptureComplete 再结算
+		if b.bCity then
+			g_CityAttacker[b.attPlayer] = { unit = b.attUnit, turn = Game.GetGameTurn() }
+			print("[Han] Merit city attack recorded unit=" .. tostring(b.attUnit))
+			return
+		end
+
+		if u and not u:IsDead() then
+			local dmgPts = BattleDamagePoints(b)
+			if dmgPts > 0 then AddPoints(u, dmgPts) end
+
+			-- 斩首分：普通 +3 / 精英 +8
+			if b.defUnit >= 0 then
+				local dp = Players[b.defPlayer]
+				local du = dp and dp:GetUnitByID(b.defUnit)
+				if du == nil or du:IsDead() then
+					local pts = 3
+					if b.defType and b.defType >= 0 and IsEliteType(b.defType) then pts = 8 end
+					AddPoints(u, pts)
+					print("[Han] Merit battle dmg=" .. dmgPts .. " kill=" .. pts
+						.. " att=" .. tostring(b.attUnit) .. " def=" .. tostring(b.defUnit))
+				else
+					if dmgPts > 0 then
+						print("[Han] Merit battle dmg=" .. dmgPts .. " att=" .. tostring(b.attUnit))
+					end
+				end
+			end
+		end
 		return
 	end
 
-	if b.defUnit < 0 then return end
-	local dp = Players[b.defPlayer]
-	local du = dp and dp:GetUnitByID(b.defUnit)
-	if du and not du:IsDead() then return end
-	local pts = 1
-	if b.defType and b.defType >= 0 and IsEliteType(b.defType) then pts = 3 end
-	AddPoints(u, pts)
-	print("[Han] Merit battle kill", b.attUnit, b.defUnit, pts)
+	--============================================================
+	-- 情况二：我方是守方（被打）
+	--   这是「顶住阵线」的路径：原来这里直接 return 了，防守一分不给。
+	--   只记伤害分（防守没有斩首）；单位战死则不给（人没了谈不上晋爵）。
+	--============================================================
+	if b.defPlayer == iMe and b.defUnit and b.defUnit >= 0 and not b.bCity then
+		local p = Players[iMe]
+		local u = p and p:GetUnitByID(b.defUnit)
+		if u and not u:IsDead() then
+			local dmgPts = BattleDamagePoints(b)
+			if dmgPts > 0 then
+				AddPoints(u, dmgPts)
+				print("[Han] Merit battle dmg=" .. dmgPts .. " (def) unit=" .. tostring(b.defUnit))
+			end
+		end
+	end
 end
 
-local function OnCityCaptured(hexPos, playerID, cityID, newPlayerID)
-	if newPlayerID ~= Game.GetActivePlayer() then return end
+-- 下城结算：用 GameEvents.CityCaptureComplete，不用 Events.SerialEventCityCaptured。
+--   SerialEventCityCaptured 是 UI 事件，且触发时 UI 选中单位已被切走（原来②③兜底几乎总是失败）；
+--   CityCaptureComplete 由 CvPlayer.cpp 通过 LuaSupport::CallHook 触发，UI 与无头运行都会到。
+--   参数：(iOldOwner, bIsCapital, iX, iY, iNewOwner, iNewPlayer, iPopulation, iEra)
+local function OnCityCaptured(iOldOwner, bIsCapital, iX, iY, iNewOwner, iNewPlayer, iPopulation, iEra)
+	if iNewPlayer ~= Game.GetActivePlayer() then return end
+	local newPlayerID = iNewPlayer
 	local p = Players[newPlayerID]
-	local c = p and p:GetCityByID(cityID)
+	if not p then return end
+	local c = Map.GetPlot(iX, iY) and Map.GetPlot(iX, iY):GetPlotCity()
+	if c == nil then
+		-- 兜底：按坐标找不到就用玩家城列表里最接近的（极少发生）
+		for pc in p:Cities() do
+			if pc:GetX() == iX and pc:GetY() == iY then c = pc; break end
+		end
+	end
 	if not c then return end
 
 	-- ① 优先用刚才攻城的那个单位。
@@ -207,12 +302,12 @@ local function OnCityCaptured(hexPos, playerID, cityID, newPlayerID)
 	end
 
 	if not u then
-		print("[Han] Merit city captured 但找不到攻方单位 city=" .. tostring(cityID))
+		print("[Han] Merit city captured 但找不到攻方单位 city=" .. tostring(c:GetID()))
 		return
 	end
 
-	AddPoints(u, 8 + math.floor(c:GetPopulation() / 4))
-	print("[Han] Merit city captured", cityID, c:GetPopulation(), "unit", u:GetID())
+	AddPoints(u, 15 + math.floor(c:GetPopulation() / 4))
+	print("[Han] Merit city captured", c:GetID(), c:GetPopulation(), "unit", u:GetID())
 end
 
 local function OnUnitCreated(playerID, unitID, hexVec, unitType)
@@ -747,6 +842,12 @@ Events.SerialEventUnitCreated.Add(OnUnitCreated)
 GameEvents.BattleStarted.Add(OnBattleStarted)
 GameEvents.BattleJoined.Add(OnBattleJoined)
 GameEvents.BattleFinished.Add(OnBattleFinished)
-Events.SerialEventCityCaptured.Add(OnCityCaptured)
+-- 下城：CityCaptureComplete 是 GameEvents，UI 与无头都能触发
+GameEvents.CityCaptureComplete.Add(function(iOldOwner, bIsCapital, iX, iY, iNewOwner, iNewPlayer, iPopulation, iEra)
+	pcall(OnCityCaptured, iOldOwner, bIsCapital, iX, iY, iNewOwner, iNewPlayer, iPopulation, iEra)
+end)
+
+-- 伤害计功：BattleCustomDamage 是「返回值」事件，Lua 侧不返回值 = 不改伤害
+pcall(function() GameEvents.BattleCustomDamage.Add(OnBattleDamage) end)
 
 print("[Han] MeritUI loaded")
