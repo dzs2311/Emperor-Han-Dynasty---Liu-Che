@@ -120,9 +120,10 @@ local function AddPoints(u, pts)
 	if g_Unit and g_Unit:GetID() == u:GetID() then RefreshAll() end
 end
 
--- BattleJoined 的 iRole 是 C++ 枚举 BattleUnitTypes 的序号（见 CustomMods.h），
--- 不是 DB 里的 Type。原来写 GameInfoTypes["BATTLEROLE_*"] 取到 nil，
--- 三个分支永不成立 → 战功永远记不上。
+-- BattleJoined / BattleCustomDamage 的角色参数是 C++ 枚举 BattleUnitTypes 的序号
+-- （BATTLE_UNIT_ATTACKER=0 / DEFENDER=1 / INTERCEPTOR=2 / BYSTANDER=3，见 CustomMods.h）。
+-- 数据库里另有 BattleRoles 表（BATTLEROLE_ATTACKER=0 …），GameInfoTypes 也能取到同样的值；
+-- 这里直接用裸数字，避免依赖那张表是否存在。
 local ROLE_ATTACKER    = 0   -- BATTLE_UNIT_ATTACKER
 local ROLE_DEFENDER    = 1   -- BATTLE_UNIT_DEFENDER
 local ROLE_INTERCEPTOR = 2   -- BATTLE_UNIT_INTERCEPTOR
