@@ -775,11 +775,11 @@
 		<!--*********************************** 都护府 ***********************************-->
 
 		<Row Tag="TXT_KEY_HAN_DUHU_TITLE">
-			<Text>西域都护府</Text>
+			<Text>[ICON_HAN_DUHU]西域都护府</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY">
-			<Text>[COLOR_YELLOW]都护府一览[ENDCOLOR]</Text>
+			<Text>[ICON_HAN_DUHU][COLOR_YELLOW]都护府一览[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY_VALUE">
@@ -807,7 +807,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_BUTTON">
-			<Text>都护府</Text>
+			<Text>[ICON_HAN_DUHU]都护府</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_CS_ALLY">
@@ -851,7 +851,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_CITY_TITLE">
-			<Text>{1_Str} · 都护府</Text>
+			<Text>{1_Str} · [ICON_HAN_DUHU]都护府</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_CITY_SUMMARY">
@@ -928,7 +928,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_ROW_ADMIN">
-			<Text>[ICON_INFLUENCE] 已管辖</Text>
+			<Text>[ICON_HAN_VASSAL] 已管辖</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_ROW_NO_ALLY">
@@ -968,7 +968,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_CS_MARK_TIP">
-			<Text>都护府管辖之城邦</Text>
+			<Text>[ICON_HAN_DUHU]管辖之城邦</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_MAX_REACHED">
@@ -1000,7 +1000,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_NONE">
-			<Text>[ICON_PUPPET] 属国　无</Text>
+			<Text>[ICON_HAN_SUBJECT] 属国　无</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_TIP2">

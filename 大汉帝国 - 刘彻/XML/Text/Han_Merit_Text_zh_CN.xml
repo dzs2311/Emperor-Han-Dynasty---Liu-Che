@@ -143,7 +143,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_SOURCE">
-			<Text>战功来源：击杀 %d · 攻城 %d 座（+%d）＝ %d</Text>
+			<Text>[ICON_HAN_WAR]战功来源：击杀 %d · 攻城 %d 座（+%d）＝ %d</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_STATE_BOUGHT">
@@ -167,7 +167,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_STATE_FROZEN">
-			<Text>战功冻结</Text>
+			<Text>[ICON_HAN_WAR]战功冻结</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_STATE_NEED_PREV">

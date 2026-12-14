@@ -86,7 +86,7 @@ Invalid Reference（键名在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_CAT_SVC">
-			<Text>勤功</Text>
+			<Text>事功</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_TITLE">

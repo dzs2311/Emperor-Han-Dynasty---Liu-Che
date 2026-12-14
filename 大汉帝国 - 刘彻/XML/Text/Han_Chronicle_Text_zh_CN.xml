@@ -61,7 +61,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DETAIL">
-			<Text>编年详情 ›</Text>
+			<Text>[ICON_HAN_CHRON]编年详情 ›</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_CURRENT_FMT">

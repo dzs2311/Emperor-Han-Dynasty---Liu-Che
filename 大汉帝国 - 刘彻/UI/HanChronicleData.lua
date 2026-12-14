@@ -186,7 +186,7 @@ local COUNTER_DEFS = {
 HanChronicleData.COUNTER_ORDER = COUNTER_ORDER
 HanChronicleData.COUNTER_DEFS = COUNTER_DEFS
 
--- 战功 / 勤功的**理论满值**（cap × points），供 UI 画进度条分母。
+-- 战功 / 事功的**理论满值**（cap × points），供 UI 画进度条分母。
 -- UI 不写死数字：以后调整 COUNTER_DEFS 不用再改界面。
 -- 注意 SVC_WONDER 的 overflowPoints 属于溢出奖励，不计入本满值。
 local function maxPointsByPrefix(prefix)

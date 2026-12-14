@@ -55,7 +55,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_PROGRESS">
-			<Text>战功进度</Text>
+			<Text>[ICON_HAN_WAR]战功进度</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_MARK">
@@ -95,7 +95,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_MERIT_SUM">
-			<Text>编年功绩 {1_Num}</Text>
+			<Text>[ICON_HAN_CHRON]编年功绩 {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_ERA_FMT">
@@ -111,7 +111,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_OPEN_CHRON">
-			<Text>展开编年详情</Text>
+			<Text>[ICON_HAN_CHRON]展开编年详情</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_COUNT_FMT">
@@ -223,15 +223,15 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_DUHU_LIST">
-			<Text>都护府</Text>
+			<Text>[ICON_HAN_DUHU]都护府</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_DUHU_SUM">
-			<Text>都护府 {1_Num} 座　辖区半径 {2_Num} 格</Text>
+			<Text>[ICON_HAN_DUHU]都护府 {1_Num} 座　辖区半径 {2_Num} 格</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_DUHU_REGION">
-			<Text>都护府</Text>
+			<Text>[ICON_HAN_DUHU]都护府</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_DUHU_LEVEL">
