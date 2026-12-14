@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 由 Han_Merit_Labels_zh_CN.xml 复制而来：暂时沿用中文，避免 Database.log 的
-Invalid Reference（键名在 Language_en_US 里不存在）。
-待英化时逐条替换 <Text> 内容即可，键名与顺序不要动。 -->
+<!-- English translation of Han_Merit_Labels_zh_CN.xml. Key names and their order must stay identical to the zh_CN file; only the <Text> contents were translated. -->
 <GameData>
 	<Language_en_US>
 
@@ -374,7 +372,7 @@ Invalid Reference（键名在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_PRESTIGE_HELP">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE]Prestige caps how many city-state allies you can sustain. [NEWLINE]Base equals your current game era; each of the three treasure houses grants +1; the Yuanfeng, Tianhan, Taishi and Houyuan chronicle eras grant +1 each. [NEWLINE]Exceeding your Prestige accelerates [ICON_INFLUENCE]influence decay and causes unhappiness.</Text>
+			<Text>[ICON_DIPLOMATIC_PRESTIGE]Prestige caps how many allied City-States you can sustain. [NEWLINE]Base equals your current game era; each of the three treasure houses grants +1; the Yuanfeng, Tianhan, Taishi and Houyuan chronicle eras grant +1 each. [NEWLINE]Exceeding your [ICON_DIPLOMATIC_PRESTIGE]Prestige accelerates [ICON_INFLUENCE]influence decay and brings unhappiness.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_PRESTIGE_SHORT">

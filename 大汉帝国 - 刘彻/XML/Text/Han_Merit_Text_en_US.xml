@@ -133,7 +133,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_10_HELP">
-			<Text>Adjacent friendly units heal +20; heals outside friendly territory; +80 HP; heal 30 on kill; unit maintenance +1 gold</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Adjacent[ENDCOLOR] friendly units heal +20; heals in [COLOR_POSITIVE_TEXT]foreign territory[ENDCOLOR]; +80 HP; heal 30 on kill; unit maintenance +1 gold</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11">
@@ -141,7 +141,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11_HELP">
-			<Text>One extra attack per turn; +15% attack; +3 movement; 15% damage reduction; 30% splash on attack; unit maintenance +1 gold</Text>
+			<Text>One extra attack per turn; +15% attack; +3 movement; 15% damage reduction; 30% [COLOR_POSITIVE_TEXT]splash[ENDCOLOR] on attack; unit maintenance +1 gold</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12">
@@ -153,7 +153,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_1_HELP">
-			<Text>Can cross mountains; +15% attack on rough terrain</Text>
+			<Text>Can cross [COLOR_POSITIVE_TEXT]mountains[ENDCOLOR]; +15% attack on rough terrain</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_2">
@@ -209,7 +209,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_8_HELP">
-			<Text>40% splash damage on attack; +15% attack</Text>
+			<Text>40% [COLOR_POSITIVE_TEXT]splash[ENDCOLOR] damage on attack; +15% attack</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9">
@@ -217,7 +217,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9_HELP">
-			<Text>May move after attacking; +15% attack; +2 movement; 30% splash on attack; unit maintenance +1 gold</Text>
+			<Text>May move after attacking; +15% attack; +2 movement; 30% [COLOR_POSITIVE_TEXT]splash[ENDCOLOR] on attack; unit maintenance +1 gold</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_1">
@@ -229,7 +229,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_10_HELP">
-			<Text>Immune to splash and collateral damage; +60 max HP; unit maintenance +1 gold</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Immune[ENDCOLOR] to [COLOR_POSITIVE_TEXT]splash[ENDCOLOR]; [COLOR_POSITIVE_TEXT]immune[ENDCOLOR] to collateral damage; +60 max HP; unit maintenance +1 gold</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11">
@@ -273,7 +273,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_5_HELP">
-			<Text>Gain 60 [ICON_CULTURE]culture per kill; 10 splash when fortified</Text>
+			<Text>Gain 60 [ICON_CULTURE]Culture per kill; 10 [COLOR_POSITIVE_TEXT]splash[ENDCOLOR] to nearby enemies while [COLOR_POSITIVE_TEXT]fortified[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_6">
@@ -637,7 +637,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_PV_NOTE">
-			<Text>The plot becomes the fief; one slot is used. [ICON_HAN_HOU]Enfeoffment is permanent.</Text>
+			<Text>The plot becomes the fief; one slot is used. [ICON_HAN_HOU]A marquis may not be re-enfeoffed elsewhere, but may develop strategic resources.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_CHANGPING_COUNTY">

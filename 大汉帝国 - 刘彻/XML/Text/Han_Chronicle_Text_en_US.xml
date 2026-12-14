@@ -7,7 +7,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SUBTITLE">
-			<Text>[ICON_HAN_CHRON]Progress = [ICON_HAN_WAR]war merit + [ICON_HAN_SVC]service merit; chronicle eras are independent of technology eras.</Text>
+			<Text>[ICON_HAN_CHRON]Progress = [ICON_HAN_WAR]war merit + [ICON_HAN_SVC]service merit; [ICON_HAN_CHRON]chronicle eras are fully decoupled from technology eras.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
@@ -51,7 +51,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_RULES">
-			<Text>[ICON_HAN_WAR]War and service merit advance the [ICON_HAN_CHRON]chronicle; technology eras provide no floor. [NEWLINE][ICON_HAN_HOU]Enfeoffment, conquest, construction and historical events all advance eras.</Text>
+			<Text>[ICON_HAN_WAR]War and service merit together advance the [ICON_HAN_CHRON]chronicle; technology eras provide no floor. [NEWLINE][ICON_HAN_HOU]Enfeoffment, conquest, construction and historical events all advance [ICON_HAN_CHRON]eras.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DETAIL">
@@ -399,11 +399,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_0">
-			<Text>+1 [ICON_CULTURE]Culture from Library, University, National College · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Library[ENDCOLOR], [COLOR_POSITIVE_TEXT]University[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Taixue[ENDCOLOR] each +1 [ICON_CULTURE]Culture · [ICON_DIPLOMATIC_PRESTIGE]+1 Prestige</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_1">
-			<Text>+25% [ICON_STRENGTH]Combat for Mounted units · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Mounted units[ENDCOLOR] +25% [ICON_STRENGTH]Combat · [ICON_DIPLOMATIC_PRESTIGE]+1 Prestige</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_2">
@@ -411,7 +411,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_3">
-			<Text>+20% [ICON_GOLD]Gold, +2 [ICON_GOLD]Gold from Mines · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>+20% [ICON_GOLD]Gold empire-wide · [COLOR_POSITIVE_TEXT]Mines[ENDCOLOR] +2 [ICON_GOLD]Gold · [ICON_DIPLOMATIC_PRESTIGE]+1 Prestige</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_4">
@@ -419,11 +419,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_5">
-			<Text>+3 [ICON_PEACE]Faith per turn, +1 [ICON_PEACE]Faith per Temple, +2 [ICON_HAPPINESS_1]Happiness · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>+3 [ICON_PEACE]Faith per turn · +1 [ICON_PEACE]Faith per [COLOR_POSITIVE_TEXT]Temple[ENDCOLOR] · +2 [ICON_HAPPINESS_1]Happiness · [ICON_DIPLOMATIC_PRESTIGE]+1 Prestige</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_6">
-			<Text>+15 XP for Mounted units, +1 [ICON_MOVES]Movement for Mounted units · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Mounted units[ENDCOLOR] +15 XP, +1 [ICON_MOVES]Movement · [ICON_DIPLOMATIC_PRESTIGE]+1 Prestige</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_7">

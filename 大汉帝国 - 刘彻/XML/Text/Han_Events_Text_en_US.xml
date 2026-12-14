@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 由 Han_Events_Text_zh_CN.xml 复制而来：暂时沿用中文，避免 Database.log 的
-Invalid Reference（键在 Language_en_US 里不存在）。
-英化时只替换 <Text> 内容，键名与顺序不要动。 -->
+<!-- English translation of Han_Events_Text_zh_CN.xml. Key names and their order must stay identical to the zh_CN file; only the <Text> contents were translated. -->
 <GameData>
 	<Language_en_US>
 
@@ -186,7 +184,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_B">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_A_TIP">
@@ -194,7 +192,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_B_TIP">
-			<Text>Meet on the Road[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>Meet on the Road[NEWLINE][ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_POEMNAME">
@@ -282,7 +280,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_B">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_A_TIP">
@@ -290,7 +288,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_B_TIP">
-			<Text>Write Books and Founding Words[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>Write Books and Founding Words[NEWLINE][ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_POEMNAME">
@@ -322,7 +320,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_A">
-			<Text>[ICON_HAN_WAR]War merit +0</Text>
+			<Text>[ICON_HAN_WAR]War merit +3</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_B_PHRASE">
@@ -330,15 +328,15 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_B">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_A_TIP">
-			<Text>Draw the Bow in Dark Woods[NEWLINE][ICON_HAN_WAR]War merit +0</Text>
+			<Text>Draw the Bow in Dark Woods[NEWLINE][ICON_HAN_WAR]War merit +3</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_B_TIP">
-			<Text>No Barbarian Horse Crosses[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>No Barbarian Horse Crosses[NEWLINE][ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_POEMNAME">
@@ -378,7 +376,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_B">
-			<Text>[ICON_HAN_WAR]War merit +0</Text>
+			<Text>[ICON_HAN_WAR]War merit +5</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_A_TIP">
@@ -386,7 +384,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_B_TIP">
-			<Text>Reward Merit[NEWLINE][ICON_HAN_WAR]War merit +0</Text>
+			<Text>Reward Merit[NEWLINE][ICON_HAN_WAR]War merit +5</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_POEMNAME">
@@ -554,7 +552,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_TRIG">
-			<Text>Ally with 1 [ICON_CITY_STATE]City-State</Text>
+			<Text>[ICON_INFLUENCE]Ally with 1 [ICON_CITY_STATE]City-State</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_A_PHRASE">
@@ -802,7 +800,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_A">
-			<Text>[ICON_HAN_WAR]War merit +0</Text>
+			<Text>[ICON_HAN_WAR]War merit +5</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_B_PHRASE">
@@ -810,15 +808,15 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_B">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_A_TIP">
-			<Text>Seal the Mountain[NEWLINE][ICON_HAN_WAR]War merit +0</Text>
+			<Text>Seal the Mountain[NEWLINE][ICON_HAN_WAR]War merit +5</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_B_TIP">
-			<Text>Black Armour to the Vaults[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>Black Armour to the Vaults[NEWLINE][ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_POEMNAME">
@@ -850,7 +848,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_A">
-			<Text>Experience for all new units +0</Text>
+			<Text>Experience for all new units +40</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_B_PHRASE">
@@ -862,7 +860,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_A_TIP">
-			<Text>Drill Arms and Archers[NEWLINE]Experience for all new units +0</Text>
+			<Text>Drill Arms and Archers[NEWLINE]Experience for all new units +40</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_B_TIP">
@@ -1050,7 +1048,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_B">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_A_TIP">
@@ -1058,7 +1056,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_B_TIP">
-			<Text>Boat on Taiye[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>Boat on Taiye[NEWLINE][ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_POEMNAME">
@@ -1186,7 +1184,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_A">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_B_PHRASE">
@@ -1198,7 +1196,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_A_TIP">
-			<Text>Ascend and Seal Mount Tai[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>Ascend and Seal Mount Tai[NEWLINE][ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_B_TIP">
@@ -1226,7 +1224,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_TRIG">
-			<Text>Ally with 2 [ICON_CITY_STATE]City-States</Text>
+			<Text>[ICON_INFLUENCE]Ally with 2 [ICON_CITY_STATE]City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_A_PHRASE">
@@ -1562,7 +1560,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_TRIG">
-			<Text>Ally with 3 [ICON_CITY_STATE]City-States</Text>
+			<Text>[ICON_INFLUENCE]Ally with 3 [ICON_CITY_STATE]City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_A_PHRASE">
@@ -1618,7 +1616,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_A">
-			<Text>[ICON_HAN_WAR]War merit +0</Text>
+			<Text>[ICON_HAN_WAR]War merit +5</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_B_PHRASE">
@@ -1630,7 +1628,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_A_TIP">
-			<Text>A Long Campaign to Dayuan[NEWLINE][ICON_HAN_WAR]War merit +0</Text>
+			<Text>A Long Campaign to Dayuan[NEWLINE][ICON_HAN_WAR]War merit +5</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_B_TIP">
@@ -1714,7 +1712,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_A">
-			<Text>[ICON_HAN_WAR]War merit +0</Text>
+			<Text>[ICON_HAN_WAR]War merit +3</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_B_PHRASE">
@@ -1726,7 +1724,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_A_TIP">
-			<Text>Fight Hard in the Barren Sands[NEWLINE][ICON_HAN_WAR]War merit +0</Text>
+			<Text>Fight Hard in the Barren Sands[NEWLINE][ICON_HAN_WAR]War merit +3</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_B_TIP">
@@ -1946,7 +1944,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_TRIG">
-			<Text>Make peace with 3 civilizations</Text>
+			<Text>[ICON_GREAT_PEOPLE]Great People ≥ 15</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_A_PHRASE">
@@ -1994,7 +1992,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_TRIG">
-			<Text>Ally with 3 [ICON_CITY_STATE]City-States</Text>
+			<Text>[ICON_INFLUENCE]Ally with 3 [ICON_CITY_STATE]City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_A_PHRASE">
@@ -2010,7 +2008,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_B">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_A_TIP">
@@ -2018,7 +2016,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_B_TIP">
-			<Text>Burn Them, Scatter the Ash[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>Burn Them, Scatter the Ash[NEWLINE][ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_POEMNAME">
@@ -2042,7 +2040,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_TRIG">
-			<Text>Birth 12 Great People</Text>
+			<Text>[ICON_GREAT_PEOPLE]Great People ≥ 12</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_A_PHRASE">
@@ -2234,7 +2232,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_TRIG">
-			<Text>Birth 20 Great People</Text>
+			<Text>[ICON_GREAT_PEOPLE]Great People ≥ 20</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_A_PHRASE">
@@ -2338,7 +2336,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_A">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_B_PHRASE">
@@ -2350,7 +2348,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_A_TIP">
-			<Text>Lay Bare the Past[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
+			<Text>Lay Bare the Past[NEWLINE][ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_B_TIP">
@@ -2522,7 +2520,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_TRIG">
-			<Text>Birth 15 Great People</Text>
+			<Text>[ICON_GREAT_PEOPLE]Great People ≥ 15</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_A_PHRASE">

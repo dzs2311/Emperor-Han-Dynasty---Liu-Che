@@ -278,7 +278,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_DUHU_HELP">
-			<Text>[ICON_HAN_DUHU]The Protectorate is a unique Han building: buildable only in a non-capital [ICON_CITY_STATE]City-State-adjacent city within 10 tiles of a City-State capital (puppet cities excluded). [NEWLINE][ICON_BULLET]+1 City Level (up to Level 1 City). [NEWLINE][ICON_BULLET]City-States in range become [COLOR_POSITIVE_TEXT]vassals[ENDCOLOR]. Every time this city completes a building, a unit, or buys a tile, each vassal pays out: [NEWLINE] [ICON_CULTURE]Culture +4 x (1 + Era) [NEWLINE] [ICON_FOOD]Food +4 x (1 + Era) x population tier [NEWLINE] [ICON_PRODUCTION]Production +4 x (1 + Era) x unit tier [NEWLINE] Population tier = ceil(ln(population + 1)) (1 pop = 1, 2-6 = 2, 7-19 = 3, 20-53 = 4); the unit tier works the same way. [NEWLINE][ICON_BULLET]City-State population decides how many Protectorates may claim it: 1-4 pop = 1, 5-9 pop = 2, 10+ = 3. [NEWLINE][ICON_BULLET]Protected allied City-State cities and subject cities get +25 City Defense. [NEWLINE][ICON_BULLET]Each Protectorate may hold at most 5 [COLOR_POSITIVE_TEXT]subject cities[ENDCOLOR] (puppets), each paying out on the same trigger: [NEWLINE] [ICON_RESEARCH]Science +3 x (1 + Era) [NEWLINE] [ICON_GOLD]Gold +3 x (1 + Era) x population tier [NEWLINE][ICON_BULLET]Upkeep: each vassal/subject costs rank (1-3) + 5 x Era [ICON_GOLD]. [NEWLINE][ICON_BULLET]Certain luxuries in this city ([ICON_RES_SILK][ICON_RES_INCENSE][ICON_RES_TEA][ICON_RES_JADE]) provide extra yields. [NEWLINE][ICON_BULLET]Grants 1 [COLOR_POSITIVE_TEXT]Cifei Archer[ENDCOLOR] when completed.</Text>
+			<Text>[ICON_HAN_DUHU]The Protectorate can only be built in a non-capital city within 10 tiles of an [ICON_CITY_STATE]City-State capital. [NEWLINE][ICON_BULLET]+1 City Level for this city. [NEWLINE][ICON_BULLET]Allied City-States in range become [COLOR_POSITIVE_TEXT][ICON_HAN_VASSAL]vassals[ENDCOLOR]. [NEWLINE][ICON_BULLET]Whenever this city completes a building, trains a unit or buys a tile, each vassal pays out once: [NEWLINE]   [ICON_CULTURE]Culture +4, [ICON_FOOD]Food +4, [ICON_PRODUCTION]Production +4, rising with era; Food and Production scale further with the City-State's population and unit count. [NEWLINE][ICON_BULLET]At most 5 [COLOR_POSITIVE_TEXT][ICON_HAN_SUBJECT]client cities[ENDCOLOR] (puppets) may be held; each pays [ICON_RESEARCH]Science +3 and [ICON_GOLD]Gold +3, also rising with era and population. [NEWLINE][ICON_BULLET]Protected City-States and client cities gain +25 [ICON_STRENGTH]City Defense. [NEWLINE][ICON_BULLET]Each vassal and each client city costs [ICON_GOLD]gold upkeep; higher rank and later era cost more. [NEWLINE][ICON_BULLET]Grants 1 [COLOR_POSITIVE_TEXT]Cifei Archer[ENDCOLOR] when completed.</Text>
 		</Row>
 		<!-- [NEWLINE][ICON_BULLET]When an allied City-State grows in population or trains a military unit, Cultural/Maritime/Militaristic/Mercantile/Religious City-States grant this city [ICON_CULTURE]Culture/[ICON_FOOD]Food/[ICON_PRODUCTION]Production/[ICON_GOLD]Gold/[ICON_PEACE]Faith respectively. -->
 		<!-- [NEWLINE][ICON_BULLET]Allied City-States gain +50 [ICON_STRENGTH]City Defense and +5 to all yields. -->
@@ -712,7 +712,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_CS">
-			<Text>[ICON_HAN_VASSAL][ICON_INFLUENCE] Administered {1_Num} Allied {2_Num}</Text>
+			<Text>[ICON_HAN_VASSAL] Administered {1_Num} · Allied {2_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_REWARD">
@@ -772,7 +772,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_ROW_ADMIN">
-			<Text>[ICON_HAN_VASSAL][ICON_INFLUENCE] Administered</Text>
+			<Text>[ICON_HAN_VASSAL] Administered</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_ROW_NO_ALLY">
@@ -820,15 +820,15 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_NO_NEAR_CS">
-			<Text>Nothing to administer: no City-State capital within {1_Num} tiles. The [ICON_HAN_DUHU]Protectorate was cancelled and its cost refunded.</Text>
+			<Text>Nothing to administer: no [ICON_HAN_VASSAL]vassal City-State capital within {1_Num} tiles. The [ICON_HAN_DUHU]Protectorate was cancelled and its cost refunded.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SEC_CS">
-			<Text>[ICON_INFLUENCE] Dependencies</Text>
+			<Text>[ICON_INFLUENCE] Vassals</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SEC_SUBJ">
-			<Text>[ICON_HAN_SUBJECT][ICON_PUPPET] Client Cities</Text>
+			<Text>[ICON_HAN_SUBJECT] Client Cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_META">
@@ -840,11 +840,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_LINE">
-			<Text>[ICON_HAN_SUBJECT][ICON_PUPPET] Clients {1_Num} +{2_Num}[ICON_RESEARCH] +{3_Num}[ICON_GOLD]</Text>
+			<Text>[ICON_HAN_SUBJECT] Clients {1_Num} +{2_Num}[ICON_RESEARCH] +{3_Num}[ICON_GOLD]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_NONE">
-			<Text>[ICON_HAN_SUBJECT][ICON_PUPPET] Clients none</Text>
+			<Text>[ICON_HAN_SUBJECT] Clients none</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_TIP2">
@@ -852,7 +852,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY4">
-			<Text>{1_Name} [ICON_CITIZEN] Pop {2_Num} [ICON_INFLUENCE] [ICON_HAN_VASSAL]Dependencies {3_Num} (shared {4_Num}) [ICON_PUPPET] [ICON_HAN_SUBJECT]Clients {5_Num}</Text>
+			<Text>{1_Name} [ICON_CITIZEN] Pop {2_Num} [ICON_HAN_VASSAL] Vassals {3_Num} (shared {4_Num}) [ICON_HAN_SUBJECT] Clients {5_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_DESC">
@@ -864,7 +864,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_HELP">
-			<Text>Allied [ICON_HAN_DUHU]Protectorate City-States and [ICON_HAN_SUBJECT]Client client cities under the [ICON_HAN_DUHU]Protectorate gain city defense (+25 per level, rising with era and garrison).</Text>
+			<Text>Allied City-States and [ICON_HAN_SUBJECT]client cities protected by the [ICON_HAN_DUHU]Protectorate gain city defense (+25 per share, rising with era and garrison).</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_GUARD">

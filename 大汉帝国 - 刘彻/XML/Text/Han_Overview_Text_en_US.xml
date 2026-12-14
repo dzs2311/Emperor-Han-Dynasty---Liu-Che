@@ -99,7 +99,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_ERA_FMT">
-			<Text>Era {1_Num} · {2_Num} to next [ICON_HAN_CHRON]era</Text>
+			<Text>{1_Num} [ICON_HAN_CHRON]eras elapsed · {2_Num} to the next [ICON_HAN_CHRON]era</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_ERA_LAST">
