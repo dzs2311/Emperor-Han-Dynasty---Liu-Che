@@ -12,15 +12,15 @@
 
 	     2026-12-06 教训：加宽容器后必须同步重排内部元素，
 	     否则进度条与纪年点停在旧宽度，Points 也会因右锚无 Size 而溢出框外。 -->
-	<Container ID="HUDRoot" Anchor="C,T" Offset="0,34" Size="470,88">
+	<Container ID="HUDRoot" Anchor="C,T" Offset="0,34" Size="486,88">
 
 		<!-- 背景用原版 Grid9FrameBlack（纯黑九宫格，切角 8px）
 		     不用 BaseButton：它的中间区是浅青绿，浅色文字对比度不足 -->
-		<Grid ID="HUDFrame" Anchor="L,T" Offset="0,0" Size="470,88"
+		<Grid ID="HUDFrame" Anchor="L,T" Offset="0,0" Size="486,88"
 		      Style="Grid9FrameBlack"/>
 
 		<!-- 上半区：点击展开纪年列表 -->
-		<Button ID="HUDToggle" Anchor="L,T" Offset="0,0" Size="470,48"
+		<Button ID="HUDToggle" Anchor="L,T" Offset="0,0" Size="486,48"
 		        Texture="Han_Blank.dds" ConsumeMouse="1"/>
 
 		<Label ID="EraName" Anchor="L,T" Offset="16,10" Size="76,24" Font="TwCenMT20" ColorSet="Beige_Black"/>
@@ -31,15 +31,15 @@
 		     312..392（框内 16px 边距），最宽用例「104 / 104」约 66px，不会越界。 -->
 		<!-- Points：Label 不给 Size，由 Stack:CalculateSize() 测出文字真实宽度，
 		     再由 Lua 把 Stack 右缘对齐到 390（原版 CityBanner 的做法） -->
-		<Stack ID="PointsStack" Anchor="L,T" Offset="374,12" StackGrowth="Right">
+		<Stack ID="PointsStack" Anchor="L,T" Offset="380,12" StackGrowth="Right">
 			<Label ID="Points" Anchor="L,T" Offset="0,0"
 			       Font="TwCenMT16" ColorSet="Beige_Black"/>
 		</Stack>
 
 		<!-- 进度条：3px 细槽，宽 374 -->
-		<Box Anchor="L,T" Offset="16,36" Size="374,3" Color="8,13,11,235"/>
-		<Box Anchor="L,T" Offset="16,36" Size="374,1" Color="72,64,48,200"/>
-		<Box ID="ProgressFill" Anchor="L,T" Offset="16,36" Size="374,3" Color="224,184,96,255"/>
+		<Box Anchor="L,T" Offset="16,36" Size="454,3" Color="8,13,11,235"/>
+		<Box Anchor="L,T" Offset="16,36" Size="454,1" Color="72,64,48,200"/>
+		<Box ID="ProgressFill" Anchor="L,T" Offset="16,36" Size="454,3" Color="224,184,96,255"/>
 
 		<!-- 11 段纪年点：间距 34，已完成(暗金) / 当前(亮金加高) / 未达(深灰)
 		     坐标由 Lua 按 X0 + i*PITCH 重设，此处给初始值 -->
@@ -54,37 +54,37 @@
 		<Box ID="Dot8"   Anchor="L,T" Offset="240,45" Size="18,3" Color="58,54,44,255"/>
 		<Box ID="Dot9"   Anchor="L,T" Offset="268,45" Size="18,3" Color="58,54,44,255"/>
 		<!-- Prestige：同上，宽度自适应后右对齐到 390 -->
-		<Stack ID="PrestigeStack" Anchor="L,T" Offset="396,34" StackGrowth="Right">
+		<Stack ID="PrestigeStack" Anchor="L,T" Offset="402,34" StackGrowth="Right">
 			<Label ID="Prestige" Anchor="L,T" Offset="0,0"
 			       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
 		</Stack>
 
 		<Box ID="Dot10"  Anchor="L,T" Offset="296,45" Size="30,3" Color="58,54,44,255"/>
 
-		<Box Anchor="L,T" Offset="16,55" Size="374,1" Color="150,122,72,175"/>
+		<Box Anchor="L,T" Offset="16,55" Size="454,1" Color="150,122,72,175"/>
 
 		<!-- 六段入口：常驻；颜色由 Lua 按主题色设定。y58..82，底部留 6px -->
-		<Button ID="InfoRank" Anchor="L,T" Offset="18,58" Size="64,24" Texture="Han_Blank.dds" ConsumeMouse="1">
-			<Label ID="InfoRankText" Anchor="C,C" Offset="0,-1" Size="64,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Button ID="InfoRank" Anchor="L,T" Offset="14,58" Size="62,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+			<Label ID="InfoRankText" Anchor="C,C" Offset="0,-1" Size="62,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Button>
-		<Box Anchor="L,T" Offset="72,63" Size="1,14" Color="150,122,72,180"/>
-		<Button ID="InfoMerit" Anchor="L,T" Offset="92,58" Size="70,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+		<Box Anchor="L,T" Offset="83,63" Size="1,14" Color="150,122,72,180"/>
+		<Button ID="InfoMerit" Anchor="L,T" Offset="90,58" Size="70,24" Texture="Han_Blank.dds" ConsumeMouse="1">
 			<Label ID="InfoMeritText" Anchor="C,C" Offset="0,-1" Size="70,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Button>
-		<Box Anchor="L,T" Offset="138,63" Size="1,14" Color="150,122,72,180"/>
-		<Button ID="InfoTreasure" Anchor="L,T" Offset="172,58" Size="78,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+		<Box Anchor="L,T" Offset="167,63" Size="1,14" Color="150,122,72,180"/>
+		<Button ID="InfoTreasure" Anchor="L,T" Offset="174,58" Size="78,24" Texture="Han_Blank.dds" ConsumeMouse="1">
 			<Label ID="InfoTreasureText" Anchor="C,C" Offset="0,-1" Size="78,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Button>
-		<Box Anchor="L,T" Offset="219,63" Size="1,14" Color="150,122,72,180"/>
-		<Button ID="InfoDuhu" Anchor="L,T" Offset="260,58" Size="64,24" Texture="Han_Blank.dds" ConsumeMouse="1">
-			<Label ID="InfoDuhuText" Anchor="C,C" Offset="0,-1" Size="64,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		<Box Anchor="L,T" Offset="259,63" Size="1,14" Color="150,122,72,180"/>
+		<Button ID="InfoDuhu" Anchor="L,T" Offset="266,58" Size="62,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+			<Label ID="InfoDuhuText" Anchor="C,C" Offset="0,-1" Size="62,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Button>
-		<Box Anchor="L,T" Offset="277,63" Size="1,14" Color="150,122,72,180"/>
-		<Button ID="InfoHou" Anchor="L,T" Offset="334,58" Size="74,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+		<Box Anchor="L,T" Offset="335,63" Size="1,14" Color="150,122,72,180"/>
+		<Button ID="InfoHou" Anchor="L,T" Offset="342,58" Size="74,24" Texture="Han_Blank.dds" ConsumeMouse="1">
 			<Label ID="InfoHouText" Anchor="C,C" Offset="0,-1" Size="74,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Button>
-		<Box Anchor="L,T" Offset="342,63" Size="1,14" Color="150,122,72,180"/>
-		<Button ID="InfoScroll" Anchor="L,T" Offset="408,58" Size="52,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+		<Box Anchor="L,T" Offset="423,63" Size="1,14" Color="150,122,72,180"/>
+		<Button ID="InfoScroll" Anchor="L,T" Offset="430,58" Size="46,24" Texture="Han_Blank.dds" ConsumeMouse="1">
 			<Label Anchor="C,C" Offset="0,-1" Size="52,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"
 			       String="TXT_KEY_HAN_HUD_BTN_SCROLL"/>
 		</Button>

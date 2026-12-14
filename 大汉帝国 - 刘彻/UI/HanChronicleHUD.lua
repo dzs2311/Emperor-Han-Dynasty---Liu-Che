@@ -80,8 +80,8 @@ end
 -- 顶栏几何（与 HanChronicleHUD.xml 严格一致，改一处必须改另一处）
 --   进度条 16 → 326（宽 310），右侧 332..390 留给威望标签
 --   11 个纪年点：pitch 28、点宽 18、末点 30 → Dot10 在 296，结束 326
-local BAR_X, BAR_W = 16, 374
-local DOT_X0, DOT_PITCH, DOT_W, DOT_LAST_W = 16, 34, 18, 30
+local BAR_X, BAR_W = 16, 454
+local DOT_X0, DOT_PITCH, DOT_W, DOT_LAST_W = 16, 42, 18, 30
 
 local g_EraPopupOpen = false
 local g_DiagCount = 0
@@ -93,7 +93,7 @@ local g_FirstShownLogged = false
 -- 右对齐辅助：Civ5 的 Label 不支持 TextAnchor，也没有文字宽度 API。
 -- 正确做法（原版 CityBanner 同款）：Label 不给 Size 让引擎自适应，
 -- 再用 Stack:CalculateSize() 量出真实宽度，据此设置 Stack 的 Offset。
-local RIGHT_EDGE = 454      -- 与底部横线（16..454）右缘一致
+local RIGHT_EDGE = 470      -- 与底部横线（16..454）右缘一致
 
 -- 把 Stack 的右缘对齐到基准线；失败时保持原位，不影响其它逻辑
 local function AlignStackRight(stack, y)
