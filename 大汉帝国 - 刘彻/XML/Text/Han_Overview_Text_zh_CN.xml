@@ -211,11 +211,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_SET_3_D">
-			<Text>+2 文化 · +1 旅游</Text>
+			<Text>+2 [ICON_CULTURE]文化 · +1 [ICON_TOURISM]旅游</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_SET_6_D">
-			<Text>再 +2 文化 · +1 快乐</Text>
+			<Text>再 +2 [ICON_CULTURE]文化 · +1 [ICON_HAPPINESS_1]快乐</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_SET_10_D">

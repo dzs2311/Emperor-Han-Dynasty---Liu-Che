@@ -443,7 +443,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_8">
-			<Text>文化购地成本 −40% · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
+			<Text>[ICON_CULTURE]文化购地成本 −40% · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_9">

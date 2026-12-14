@@ -154,7 +154,7 @@ Invalid Reference（键名在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_THEME_FULL_FMT">
-			<Text>已齐　文化 +{1_Num}</Text>
+			<Text>已齐　[ICON_CULTURE]文化 +{1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_THEME_NEED_FMT">

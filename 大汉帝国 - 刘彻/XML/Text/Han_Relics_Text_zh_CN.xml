@@ -10,9 +10,9 @@
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_HELP">
 			<Text>
 				收藏汉家三件国宝：赤帝子斩蛇剑、王莽头、受命于天玺。
-				[NEWLINE][ICON_BULLET]每件宝物提供基础文化与旅游。
-				[NEWLINE][ICON_BULLET]三宝齐聚时额外获得文化。
-				[NEWLINE][ICON_BULLET]武库内杰作旅游 +50%。
+				[NEWLINE][ICON_BULLET]每件宝物提供基础[ICON_CULTURE]文化与[ICON_TOURISM]旅游。
+				[NEWLINE][ICON_BULLET]三宝齐聚时额外获得[ICON_CULTURE]文化。
+				[NEWLINE][ICON_BULLET]武库内杰作[ICON_TOURISM]旅游 +50%。
 				[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。
 			</Text>
 		</Row>
@@ -112,9 +112,9 @@
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_HELP">
 			<Text>
 				收藏武帝开边四件信物：苏武持节、铜虎符、祭天金人、泗水捞鼎。
-				[NEWLINE][ICON_BULLET]每件宝物提供基础文化与旅游。
-				[NEWLINE][ICON_BULLET]四件同代，主题加成 +3 文化。
-				[NEWLINE][ICON_BULLET]阁内杰作旅游 +50%。
+				[NEWLINE][ICON_BULLET]每件宝物提供基础[ICON_CULTURE]文化与[ICON_TOURISM]旅游。
+				[NEWLINE][ICON_BULLET]四件同代，主题加成 +3 [ICON_CULTURE]文化。
+				[NEWLINE][ICON_BULLET]阁内杰作[ICON_TOURISM]旅游 +50%。
 				[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。
 			</Text>
 		</Row>
@@ -134,9 +134,9 @@
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_HELP">
 			<Text>
 				收藏汉家三件御用器物：素纱襌衣、长信宫灯、玉匣金缕。
-				[NEWLINE][ICON_BULLET]每件宝物提供基础文化与旅游。
-				[NEWLINE][ICON_BULLET]三件跨越三代，主题加成 +3 文化。
-				[NEWLINE][ICON_BULLET]尚方内杰作旅游 +50%。
+				[NEWLINE][ICON_BULLET]每件宝物提供基础[ICON_CULTURE]文化与[ICON_TOURISM]旅游。
+				[NEWLINE][ICON_BULLET]三件跨越三代，主题加成 +3 [ICON_CULTURE]文化。
+				[NEWLINE][ICON_BULLET]尚方内杰作[ICON_TOURISM]旅游 +50%。
 				[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。
 			</Text>
 		</Row>

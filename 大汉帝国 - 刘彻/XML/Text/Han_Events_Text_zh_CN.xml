@@ -1622,7 +1622,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_TRIG">
-			<Text>金钱 ≥ 800</Text>
+			<Text>[ICON_GOLD]金钱 ≥ 800</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_A_PHRASE">

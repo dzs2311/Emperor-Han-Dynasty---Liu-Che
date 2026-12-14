@@ -51,10 +51,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_BUY_BODY">
-			<Text>
-				将以 %d 金购买「%s」。
-				购爵后停止累积战功，直到千夫折算或弃爵。
-			</Text>
+			<Text>将以 %d 金购买「%s」。购爵后停止累积战功，直到千夫折算或弃爵。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_CONV">
@@ -62,10 +59,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_CONV_BODY">
-			<Text>
-				千夫（武功爵 7 级）折算为军功爵大夫（5 级），仅一次。
-				折算后军功爵恢复累积，武功爵保留。
-			</Text>
+			<Text>千夫（武功爵 7 级）折算为军功爵大夫（5 级），仅一次。折算后军功爵恢复累积，武功爵保留。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONVERT">

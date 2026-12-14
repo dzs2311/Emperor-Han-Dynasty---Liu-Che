@@ -51,10 +51,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_BUY_BODY">
-			<Text>
-				将以 %d 金购买「%s」。
-				购爵后停止累积战功，直到千夫折算或弃爵。
-			</Text>
+			<Text>将以 %d 金购买「%s」。购爵后停止累积战功，直到千夫折算或弃爵。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_CONV">
@@ -62,10 +59,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_CONV_BODY">
-			<Text>
-				千夫（武功爵 7 级）折算为军功爵大夫（5 级），仅一次。
-				折算后军功爵恢复累积，武功爵保留。
-			</Text>
+			<Text>千夫（武功爵 7 级）折算为军功爵大夫（5 级），仅一次。折算后军功爵恢复累积，武功爵保留。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONVERT">
@@ -89,7 +83,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_GOLD_NOT_ENOUGH">
-			<Text>金钱不足。</Text>
+			<Text>[ICON_GOLD]金钱不足。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_MAX">
@@ -237,7 +231,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_10_HELP">
-			<Text>相邻友军治疗 +20；可在境外治疗；生命 +80；击杀回血 30；维护费 +1 金</Text>
+			<Text>[COLOR_POSITIVE_TEXT]相邻[ENDCOLOR]友军治疗 +20；可在[COLOR_POSITIVE_TEXT]境外[ENDCOLOR]治疗；生命 +80；击杀回血 30；维护费 +1 金</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11">
@@ -245,7 +239,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11_HELP">
-			<Text>每回合多一次攻击；攻击 +15%；移动 +3；免伤 15%；攻击时溅射 30%；维护费 +1 金</Text>
+			<Text>每回合多一次攻击；攻击 +15%；移动 +3；免伤 15%；攻击时[COLOR_POSITIVE_TEXT]溅射[ENDCOLOR] 30%；维护费 +1 金</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12">
@@ -257,7 +251,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_1_HELP">
-			<Text>可穿越山地；复杂地形攻击 +15%</Text>
+			<Text>可穿越[COLOR_POSITIVE_TEXT]山地[ENDCOLOR]；复杂地形攻击 +15%</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_2">
@@ -313,7 +307,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_8_HELP">
-			<Text>攻击时溅射 40%；攻击 +15%</Text>
+			<Text>攻击时[COLOR_POSITIVE_TEXT]溅射[ENDCOLOR] 40%；攻击 +15%</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9">
@@ -321,7 +315,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9_HELP">
-			<Text>攻击后可移动；攻击 +15%；移动 +2；攻击时溅射 30%；维护费 +1 金</Text>
+			<Text>攻击后可移动；攻击 +15%；移动 +2；攻击时[COLOR_POSITIVE_TEXT]溅射[ENDCOLOR] 30%；维护费 +1 金</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_1">
@@ -333,7 +327,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_10_HELP">
-			<Text>免疫溅射；免疫附带伤害；生命上限 +60；维护费 +1 金</Text>
+			<Text>[COLOR_POSITIVE_TEXT]免疫[ENDCOLOR][COLOR_POSITIVE_TEXT]溅射[ENDCOLOR]；[COLOR_POSITIVE_TEXT]免疫[ENDCOLOR]附带伤害；生命上限 +60；维护费 +1 金</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11">
@@ -377,7 +371,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_5_HELP">
-			<Text>击杀敌军得文化 60；驻防时对周围溅射 10</Text>
+			<Text>击杀敌军得[ICON_CULTURE]文化 60；[COLOR_POSITIVE_TEXT]驻防[ENDCOLOR]时对周围[COLOR_POSITIVE_TEXT]溅射[ENDCOLOR] 10</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_6">
@@ -385,7 +379,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_6_HELP">
-			<Text>击杀敌军得科研 60；击杀回血 10</Text>
+			<Text>击杀敌军得[ICON_RESEARCH]科研 60；击杀回血 10</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_7">
@@ -393,7 +387,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_7_HELP">
-			<Text>击杀敌军得金钱 100；生命上限 +40</Text>
+			<Text>击杀敌军得[ICON_GOLD]金钱 100；生命上限 +40</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_8">
