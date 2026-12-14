@@ -27,19 +27,19 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_RANK_SUM">
-			<Text>受爵单位 {1_Num} · 军功爵 {2_Num} · 武功爵 {3_Num}</Text>
+			<Text>受爵单位 {1_Num} · [ICON_HAN_MIL]军功爵 {2_Num} · [ICON_HAN_WU]武功爵 {3_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_GUARD_SUM">
-			<Text>军卫 {1_Num}/{2_Num}　列侯 {3_Num}/{4_Num}</Text>
+			<Text>[ICON_HAN_GUARD]军卫 {1_Num}/{2_Num}　[ICON_HAN_HOU]列侯 {3_Num}/{4_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_MIL_GROUP">
-			<Text>军功爵　依[ICON_HAN_WAR]战功逐级晋升</Text>
+			<Text>[ICON_HAN_MIL]军功爵　依[ICON_HAN_WAR]战功逐级晋升</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_WU_GROUP">
-			<Text>武功爵　花钱购买 · 购买后[ICON_HAN_WAR]战功冻结</Text>
+			<Text>[ICON_HAN_WU]武功爵　花钱购买 · 购买后[ICON_HAN_WAR]战功冻结</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_UNIT">
@@ -67,7 +67,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_TAG_HOU">
-			<Text>列侯</Text>
+			<Text>[ICON_HAN_HOU]列侯</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_TAG_FIELD">
@@ -75,11 +75,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_TAG_WEI">
-			<Text>军卫</Text>
+			<Text>[ICON_HAN_GUARD]军卫</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_TAG_WU">
-			<Text>武功爵</Text>
+			<Text>[ICON_HAN_WU]武功爵</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_WU_FROZEN">
@@ -99,7 +99,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_ERA_FMT">
-			<Text>已历 {1_Num} [ICON_HAN_CHRON]纪年 · 距下一纪年 {2_Num}</Text>
+			<Text>已历 {1_Num} [ICON_HAN_CHRON]纪年 · 距下一[ICON_HAN_CHRON]纪年 {2_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_ERA_LAST">
@@ -259,7 +259,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_SEATS">
-			<Text>侯位　期门一位 + 普通六位</Text>
+			<Text>[ICON_HAN_HOU]侯位　期门一位 + 普通六位</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_HOU_SUM">
@@ -291,7 +291,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_LIEHOU">
-			<Text>列侯</Text>
+			<Text>[ICON_HAN_HOU]列侯</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_HOU_ACTIVE">
@@ -319,7 +319,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_SEAT_LOCKED_N">
-			<Text>另有 {1_Num} 个侯位待解锁（下一[ICON_HAN_CHRON]纪年 {2_Str}）</Text>
+			<Text>另有 {1_Num} 个[ICON_HAN_HOU]侯位待解锁（下一[ICON_HAN_CHRON]纪年 {2_Str}）</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_OPEN_SCROLL">

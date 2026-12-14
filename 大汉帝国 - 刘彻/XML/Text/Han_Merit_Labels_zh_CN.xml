@@ -215,11 +215,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_MIL">
-			<Text>军功爵 · </Text>
+			<Text>[ICON_HAN_MIL]军功爵 · </Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_WU">
-			<Text>武功爵 · </Text>
+			<Text>[ICON_HAN_WU]武功爵 · </Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_CAT_WAR">
@@ -291,7 +291,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_WU">
-			<Text>武功爵</Text>
+			<Text>[ICON_HAN_WU]武功爵</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_MIL_LV_FMT">

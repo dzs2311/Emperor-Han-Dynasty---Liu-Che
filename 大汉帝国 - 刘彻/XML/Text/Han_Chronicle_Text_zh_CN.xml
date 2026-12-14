@@ -7,7 +7,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SUBTITLE">
-			<Text>[ICON_HAN_CHRON]编年进度 = [ICON_HAN_WAR]战功 + [ICON_HAN_SVC]事功；纪年与科技时代完全脱钩。</Text>
+			<Text>[ICON_HAN_CHRON]编年进度 = [ICON_HAN_WAR]战功 + [ICON_HAN_SVC]事功；[ICON_HAN_CHRON]纪年与科技时代完全脱钩。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
@@ -40,7 +40,7 @@
 
 		<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE_TEXT">
 			<Text>
-				封侯 4 分/份（≤7）· 攻陷城市 1 分/座（≤30）
+				[ICON_HAN_HOU]封侯 4 分/份（≤7）· 攻陷城市 1 分/座（≤30）
 				[NEWLINE]精英计划 2 分/次（≤20）· 单位升爵 1 分/级（≤40）
 			</Text>
 		</Row>
@@ -56,7 +56,7 @@
 		<Row Tag="TXT_KEY_HAN_CHRON_RULES">
 			<Text>
 				[ICON_HAN_WAR]战功与事功共同推动[ICON_HAN_CHRON]编年；科技时代不提供任何保底。
-				[NEWLINE]封侯、征战、建设与历史事件都会推进纪年。
+				[NEWLINE][ICON_HAN_HOU]封侯、征战、建设与历史事件都会推进[ICON_HAN_CHRON]纪年。
 			</Text>
 		</Row>
 
@@ -101,11 +101,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_HOU">
-			<Text>侯国+1</Text>
+			<Text>[ICON_HAN_HOU]侯国+1</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WU">
-			<Text>武功爵 {1_Num} · {2_Str}</Text>
+			<Text>[ICON_HAN_WU]武功爵 {1_Num} · {2_Str}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_POLICY">
@@ -113,7 +113,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WEI">
-			<Text>军卫{1_Num}</Text>
+			<Text>[ICON_HAN_GUARD]军卫{1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK">
@@ -125,7 +125,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE">
-			<Text>宝物{1_Num}/10</Text>
+			<Text>[ICON_HAN_RELIC]宝物{1_Num}/10</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_DUHU">
@@ -133,12 +133,12 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_HOU">
-			<Text>封侯{1_Num}/7</Text>
+			<Text>[ICON_HAN_HOU]封侯{1_Num}/7</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK_TIP">
 			<Text>
-				爵位总览；当前军卫名额 {1_Num}。
+				爵位总览；当前[ICON_HAN_GUARD]军卫名额 {1_Num}。
 				[NEWLINE]选择战斗单位后点击查看。
 			</Text>
 		</Row>
@@ -151,7 +151,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE_TIP">
-			<Text>汉家秘府。宝物系统保留，陈列界面后续接入。</Text>
+			<Text>汉家秘府。[ICON_HAN_RELIC]宝物系统保留，陈列界面后续接入。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_DUHU_TIP">
@@ -159,7 +159,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_HOU_TIP">
-			<Text>列侯名册。选择符合册封条件的单位后点击。</Text>
+			<Text>[ICON_HAN_HOU]列侯名册。选择符合册封条件的单位后点击。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_0">
@@ -331,7 +331,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_HOU">
-			<Text>封侯</Text>
+			<Text>[ICON_HAN_HOU]封侯</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_CITY">
@@ -399,11 +399,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_HOU_SHORT">
-			<Text>侯国</Text>
+			<Text>[ICON_HAN_HOU]侯国</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_WEI_SHORT">
-			<Text>军卫</Text>
+			<Text>[ICON_HAN_GUARD]军卫</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LAST_ERA">

@@ -80,7 +80,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_TIP">
-			<Text>将散落各城的汉家宝物收回秘府，并按收藏顺序排列。</Text>
+			<Text>将散落各城的汉家[ICON_HAN_RELIC]宝物收回秘府，并按收藏顺序排列。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_OK">

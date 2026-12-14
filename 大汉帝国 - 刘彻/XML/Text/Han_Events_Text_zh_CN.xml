@@ -29,13 +29,13 @@
 		<Text>击筑自歌</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY1_B">
-		<Text>宝物「赤帝子斩蛇剑」</Text>
+		<Text>[ICON_HAN_RELIC]宝物「赤帝子斩蛇剑」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY1_A_TIP">
 		<Text>置酒沛宫[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY1_B_TIP">
-		<Text>击筑自歌[NEWLINE]宝物「赤帝子斩蛇剑」</Text>
+		<Text>击筑自歌[NEWLINE][ICON_HAN_RELIC]宝物「赤帝子斩蛇剑」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY2_POEMNAME">
 		<Text>大隐金门者</Text>
@@ -389,13 +389,13 @@
 		<Text>开道置吏</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS1_B">
-		<Text>宝物「铜虎符」</Text>
+		<Text>[ICON_HAN_RELIC]宝物「铜虎符」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS1_A_TIP">
 		<Text>远通夜郎[NEWLINE][ICON_INFLUENCE] 各城邦影响力 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS1_B_TIP">
-		<Text>开道置吏[NEWLINE]宝物「铜虎符」</Text>
+		<Text>开道置吏[NEWLINE][ICON_HAN_RELIC]宝物「铜虎符」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS2_POEMNAME">
 		<Text>无处问张骞</Text>
@@ -713,13 +713,13 @@
 		<Text>立祠致祭</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX4_B">
-		<Text>宝物「祭天金人」</Text>
+		<Text>[ICON_HAN_RELIC]宝物「祭天金人」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX4_A_TIP">
 		<Text>厚葬其亲[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX4_B_TIP">
-		<Text>立祠致祭[NEWLINE]宝物「祭天金人」</Text>
+		<Text>立祠致祭[NEWLINE][ICON_HAN_RELIC]宝物「祭天金人」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD1_POEMNAME">
 		<Text>昆明池水功</Text>
@@ -893,13 +893,13 @@
 		<Text>奉玺受命</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF1_B">
-		<Text>宝物「受命于天」</Text>
+		<Text>[ICON_HAN_RELIC]宝物「受命于天」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF1_A_TIP">
 		<Text>登封泰山[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +6 回合</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF1_B_TIP">
-		<Text>奉玺受命[NEWLINE]宝物「受命于天」</Text>
+		<Text>奉玺受命[NEWLINE][ICON_HAN_RELIC]宝物「受命于天」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF2_POEMNAME">
 		<Text>北方有佳人</Text>
@@ -929,13 +929,13 @@
 		<Text>歌舞倾城</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF2_B">
-		<Text>宝物「素纱襌衣」</Text>
+		<Text>[ICON_HAN_RELIC]宝物「素纱襌衣」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF2_A_TIP">
 		<Text>新声变曲[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF2_B_TIP">
-		<Text>歌舞倾城[NEWLINE]宝物「素纱襌衣」</Text>
+		<Text>歌舞倾城[NEWLINE][ICON_HAN_RELIC]宝物「素纱襌衣」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF3_POEMNAME">
 		<Text>金屋无人时</Text>
@@ -1109,13 +1109,13 @@
 		<Text>宝鼎镇国</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC2_B">
-		<Text>宝物「泗水捞鼎」</Text>
+		<Text>[ICON_HAN_RELIC]宝物「泗水捞鼎」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC2_A_TIP">
 		<Text>迎鼎甘泉[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC2_B_TIP">
-		<Text>宝鼎镇国[NEWLINE]宝物「泗水捞鼎」</Text>
+		<Text>宝鼎镇国[NEWLINE][ICON_HAN_RELIC]宝物「泗水捞鼎」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC3_POEMNAME">
 		<Text>孔雀东南飞</Text>
@@ -1253,13 +1253,13 @@
 		<Text>符节归汉</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH1_B">
-		<Text>宝物「苏武持节」</Text>
+		<Text>[ICON_HAN_RELIC]宝物「苏武持节」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH1_A_TIP">
 		<Text>持节不屈[NEWLINE][ICON_INFLUENCE] 各城邦影响力 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH1_B_TIP">
-		<Text>符节归汉[NEWLINE]宝物「苏武持节」</Text>
+		<Text>符节归汉[NEWLINE][ICON_HAN_RELIC]宝物「苏武持节」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH2_POEMNAME">
 		<Text>径万里度沙</Text>
@@ -1361,13 +1361,13 @@
 		<Text>岁时奉祀</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH4_B">
-		<Text>宝物「玉匣金缕」</Text>
+		<Text>[ICON_HAN_RELIC]宝物「玉匣金缕」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH4_A_TIP">
 		<Text>挽歌送葬[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH4_B_TIP">
-		<Text>岁时奉祀[NEWLINE]宝物「玉匣金缕」</Text>
+		<Text>岁时奉祀[NEWLINE][ICON_HAN_RELIC]宝物「玉匣金缕」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS1_POEMNAME">
 		<Text>吾家嫁我兮</Text>
@@ -1433,13 +1433,13 @@
 		<Text>照镜怀人</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS2_B">
-		<Text>宝物「长信宫灯」</Text>
+		<Text>[ICON_HAN_RELIC]宝物「长信宫灯」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS2_A_TIP">
 		<Text>纨扇题诗[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS2_B_TIP">
-		<Text>照镜怀人[NEWLINE]宝物「长信宫灯」</Text>
+		<Text>照镜怀人[NEWLINE][ICON_HAN_RELIC]宝物「长信宫灯」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS3_POEMNAME">
 		<Text>是邪非邪否</Text>
@@ -1901,13 +1901,13 @@
 		<Text>赐死云阳</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY5_B">
-		<Text>宝物「王莽头」</Text>
+		<Text>[ICON_HAN_RELIC]宝物「王莽头」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY5_A_TIP">
 		<Text>立其子嗣[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY5_B_TIP">
-		<Text>赐死云阳[NEWLINE]宝物「王莽头」</Text>
+		<Text>赐死云阳[NEWLINE][ICON_HAN_RELIC]宝物「王莽头」</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_LOCKED">
 		<Text>尚不可用</Text>
