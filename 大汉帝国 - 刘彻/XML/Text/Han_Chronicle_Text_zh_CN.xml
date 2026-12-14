@@ -11,7 +11,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
-			<Text>纪年时间轴</Text>
+			<Text>[ICON_HAN_CHRON]纪年时间轴</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_POINTS">
@@ -299,11 +299,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_FOOT_FMT">
-			<Text>已达 {1_Num} 个纪年　·　距{2_Str}还差 {3_Num} 点</Text>
+			<Text>已达 {1_Num} 个[ICON_HAN_CHRON]纪年　·　距{2_Str}还差 {3_Num} 点</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_FOOT_LAST_FMT">
-			<Text>已达 {1_Num} 个纪年　·　[ICON_HAN_CHRON]编年已至最后</Text>
+			<Text>已达 {1_Num} 个[ICON_HAN_CHRON]纪年　·　编年已至最后</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_LABEL">
@@ -319,7 +319,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_ERA">
-			<Text>推进一纪年</Text>
+			<Text>推进一[ICON_HAN_CHRON]纪年</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_RESET">
@@ -387,7 +387,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_POOL">
-			<Text>纪年政策</Text>
+			<Text>[ICON_HAN_CHRON]纪年政策</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_BREAKDOWN">
@@ -463,11 +463,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_POLICY">
-			<Text>纪年政策　{1_Str}　·　{2_Str}</Text>
+			<Text>[ICON_HAN_CHRON]纪年政策　{1_Str}　·　{2_Str}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_TAB">
-			<Text>纪年政策</Text>
+			<Text>[ICON_HAN_CHRON]纪年政策</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_DESC">

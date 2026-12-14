@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 <Language_zh_CN>
 	<Row Tag="TXT_KEY_HAN_EVT_JY1_POEMNAME">
@@ -1913,7 +1913,7 @@
 		<Text>尚不可用</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_EARLY">
-		<Text>提前达成 · 该纪年进度 +1</Text>
+		<Text>提前达成 · 该[ICON_HAN_CHRON]纪年进度 +1</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_CAPTION">
 		<Text>大汉编年</Text>

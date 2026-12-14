@@ -99,11 +99,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_ERA_FMT">
-			<Text>已历 {1_Num} 纪年 · 距下一纪年 {2_Num}</Text>
+			<Text>已历 {1_Num} [ICON_HAN_CHRON]纪年 · 距下一纪年 {2_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_ERA_LAST">
-			<Text>已至最后纪年</Text>
+			<Text>已至最后[ICON_HAN_CHRON]纪年</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_SUM_FMT">
@@ -219,7 +219,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_SET_10_D">
-			<Text>解锁「受命于天」：纪年政策槽 +1</Text>
+			<Text>解锁「受命于天」：[ICON_HAN_CHRON]纪年政策槽 +1</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_DUHU_LIST">
@@ -319,7 +319,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_SEAT_LOCKED_N">
-			<Text>另有 {1_Num} 个侯位待解锁（下一纪年 {2_Str}）</Text>
+			<Text>另有 {1_Num} 个侯位待解锁（下一[ICON_HAN_CHRON]纪年 {2_Str}）</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_OPEN_SCROLL">

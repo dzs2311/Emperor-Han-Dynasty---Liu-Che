@@ -239,7 +239,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_SUB_FMT">
-			<Text>已历 {1_Num} 纪年　·　已发生 {2_Num} 事　·　功勋 {3_Num}</Text>
+			<Text>已历 {1_Num} [ICON_HAN_CHRON]纪年　·　已发生 {2_Num} 事　·　功勋 {3_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_TH_FMT">
@@ -279,7 +279,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_NOEVENT">
-			<Text>本纪年没有[ICON_HAN_CHRON]编年事件</Text>
+			<Text>本[ICON_HAN_CHRON]纪年没有编年事件</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HUD_BTN_SCROLL">
@@ -423,7 +423,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_COND">
-			<Text>进入第 5 纪年</Text>
+			<Text>进入第 5 [ICON_HAN_CHRON]纪年</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_COND">
@@ -519,7 +519,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_COND">
-			<Text>进入第 10 纪年</Text>
+			<Text>进入第 10 [ICON_HAN_CHRON]纪年</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_COND">

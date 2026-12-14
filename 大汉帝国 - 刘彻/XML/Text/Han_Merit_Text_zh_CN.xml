@@ -79,7 +79,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_FOOT2">
-			<Text>军卫（11 级）另占 1 个名额；名额自建元起每纪年 +1。</Text>
+			<Text>军卫（11 级）另占 1 个名额；名额自建元起每[ICON_HAN_CHRON]纪年 +1。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_GOLD_NOT_ENOUGH">
