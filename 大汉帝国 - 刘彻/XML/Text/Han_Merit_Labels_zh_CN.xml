@@ -518,7 +518,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_PRESTIGE_HELP">
-			<Text>威望决定可维持的同盟城邦数量。[NEWLINE]基础 = 当前游戏时代；秘府三馆各 +1；元封、天汉、太始、后元各 +1。[NEWLINE]同盟数超过威望时，城邦影响力会加速衰减并带来不满。</Text>
+			<Text>
+				威望决定可维持的同盟城邦数量。
+				[NEWLINE]基础 = 当前游戏时代；秘府三馆各 +1；元封、天汉、太始、后元各 +1。
+				[NEWLINE]同盟数超过威望时，城邦影响力会加速衰减并带来不满。
+			</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_PRESTIGE_SHORT">

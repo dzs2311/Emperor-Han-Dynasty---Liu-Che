@@ -422,7 +422,11 @@ Invalid Reference（键名在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_PRESTIGE_HELP">
-			<Text>Prestige caps how many city-state allies you can sustain.[NEWLINE]Base equals your current game era; each of the three treasure houses grants +1; the Yuanfeng, Tianhan, Taishi and Houyuan chronicle eras grant +1 each.[NEWLINE]Exceeding your Prestige accelerates influence decay and causes unhappiness.</Text>
+			<Text>
+				Prestige caps how many city-state allies you can sustain.
+				[NEWLINE]Base equals your current game era; each of the three treasure houses grants +1; the Yuanfeng, Tianhan, Taishi and Houyuan chronicle eras grant +1 each.
+				[NEWLINE]Exceeding your Prestige accelerates influence decay and causes unhappiness.
+			</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_PRESTIGE_SHORT">

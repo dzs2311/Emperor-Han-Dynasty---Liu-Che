@@ -39,15 +39,25 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE_TEXT">
-			<Text>封侯 4 分/份（≤7）· 攻陷城市 1 分/座（≤30）[NEWLINE]精英计划 2 分/次（≤20）· 单位升爵 1 分/级（≤40）</Text>
+			<Text>
+				封侯 4 分/份（≤7）· 攻陷城市 1 分/座（≤30）
+				[NEWLINE]精英计划 2 分/次（≤20）· 单位升爵 1 分/级（≤40）
+			</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SERVICE_SOURCE_TEXT">
-			<Text>世界奇观 1 分/座（≤45，超出后每座 0.3）· 国家奇观 0.5 分/座（≤12）[NEWLINE]首次结盟 1 分/家（≤16）· 伟人诞生 1 分/个（≤25）[NEWLINE]自建城 1 分/座（≤12）· 历史事件 1 分/次（≤20）</Text>
+			<Text>
+				世界奇观 1 分/座（≤45，超出后每座 0.3）· 国家奇观 0.5 分/座（≤12）
+				[NEWLINE]首次结盟 1 分/家（≤16）· 伟人诞生 1 分/个（≤25）
+				[NEWLINE]自建城 1 分/座（≤12）· 历史事件 1 分/次（≤20）
+			</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_RULES">
-			<Text>战功与事功共同推动编年；科技时代不提供任何保底。[NEWLINE]封侯、征战、建设与历史事件都会推进纪年。</Text>
+			<Text>
+				战功与事功共同推动编年；科技时代不提供任何保底。
+				[NEWLINE]封侯、征战、建设与历史事件都会推进纪年。
+			</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DETAIL">
@@ -127,11 +137,17 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK_TIP">
-			<Text>爵位总览；当前军卫名额 {1_Num}。[NEWLINE]选择战斗单位后点击查看。</Text>
+			<Text>
+				爵位总览；当前军卫名额 {1_Num}。
+				[NEWLINE]选择战斗单位后点击查看。
+			</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT_TIP">
-			<Text>战功 {1_Num} + 事功 {2_Num}。[NEWLINE]点击查看编年详情。</Text>
+			<Text>
+				战功 {1_Num} + 事功 {2_Num}。
+				[NEWLINE]点击查看编年详情。
+			</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE_TIP">

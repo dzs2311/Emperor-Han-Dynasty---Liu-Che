@@ -39,15 +39,25 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE_TEXT">
-			<Text>Enfeoffment 4×7 · City capture 1×30[NEWLINE]Elite programme 2×20 · Unit promotion 1×40</Text>
+			<Text>
+				Enfeoffment 4×7 · City capture 1×30
+				[NEWLINE]Elite programme 2×20 · Unit promotion 1×40
+			</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SERVICE_SOURCE_TEXT">
-			<Text>World wonders 1×45 (0.3 each thereafter) · National wonders 0.5×12[NEWLINE]First alliances 1×16 · Great People 1×25[NEWLINE]Founded cities 1×12 · Historical events 1×20</Text>
+			<Text>
+				World wonders 1×45 (0.3 each thereafter) · National wonders 0.5×12
+				[NEWLINE]First alliances 1×16 · Great People 1×25
+				[NEWLINE]Founded cities 1×12 · Historical events 1×20
+			</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_RULES">
-			<Text>War and service merit advance the chronicle; technology eras provide no floor.[NEWLINE]Enfeoffment, conquest, construction and historical events all advance eras.</Text>
+			<Text>
+				War and service merit advance the chronicle; technology eras provide no floor.
+				[NEWLINE]Enfeoffment, conquest, construction and historical events all advance eras.
+			</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DETAIL">
@@ -127,11 +137,17 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK_TIP">
-			<Text>Peerage overview. Guard slots: {1_Num}.[NEWLINE]Select a combat unit first.</Text>
+			<Text>
+				Peerage overview. Guard slots: {1_Num}.
+				[NEWLINE]Select a combat unit first.
+			</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT_TIP">
-			<Text>War {1_Num} + service {2_Num}.[NEWLINE]Click for chronicle details.</Text>
+			<Text>
+				War {1_Num} + service {2_Num}.
+				[NEWLINE]Click for chronicle details.
+			</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE_TIP">
