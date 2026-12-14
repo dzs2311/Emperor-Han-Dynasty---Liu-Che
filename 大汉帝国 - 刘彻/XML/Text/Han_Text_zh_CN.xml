@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- Created by ModBuddy on 2023/5/17 21:14:19 -->
 <GameData>
 	<Language_zh_CN>
@@ -254,25 +254,9 @@
 			<Text>都护府</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_DUHU_HELP">
-			<Text>
-				都护府是大汉的独特建筑，只能建造在城邦首都10格内的非首都城市（不含傀儡城）。
-				[NEWLINE][ICON_BULLET]城市行政等级 +1（最高 [ICON_CITYBANNER_CITY_LV1]一级城市）。
-				[NEWLINE][ICON_BULLET]辖区内的城邦成为[COLOR_POSITIVE_TEXT]藩属[ENDCOLOR]。本城每完成一个建筑、一个单位或购买一格地块时结算一次，每份藩属分别计算：
-				[NEWLINE]　　[ICON_CULTURE]文化 +4×(1+时代)
-				[NEWLINE]　　[ICON_FOOD]食物 +4×(1+时代)×人口档位
-				[NEWLINE]　　[ICON_PRODUCTION]产能 +4×(1+时代)×单位档位
-				[NEWLINE]　　人口档位 = ⌈ln(城邦人口+1)⌉（1 人 = 1，2~6 人 = 2，7~19 人 = 3，20~53 人 = 4）；单位档位同理，按城邦单位数计算。
-				[NEWLINE][ICON_BULLET]城邦人口决定可被几家都护府管辖：1~4 人口 1 家，5~9 人口 2 家，10 以上 3 家。
-				[NEWLINE][ICON_BULLET]受护的同盟城邦城与属国城 +25 城防。
-				[NEWLINE][ICON_BULLET]每座都护府最多领护 5 座[COLOR_POSITIVE_TEXT]属国[ENDCOLOR]（内属傀儡城），同一次结算中每份属国提供：
-				[NEWLINE]　　[ICON_RESEARCH]科研 +3×(1+时代)
-				[NEWLINE]　　[ICON_GOLD]金币 +3×(1+时代)×人口档位
-				[NEWLINE][ICON_BULLET]维护费：每份藩属/属国 = 名次(1~3) + 5×时代 [ICON_GOLD]。
-				[NEWLINE][ICON_BULLET]本城 [ICON_RES_SILK][ICON_RES_INCENSE][ICON_RES_TEA][ICON_RES_JADE]特定奢侈品分别提供额外产出。
-				[NEWLINE][ICON_BULLET]修建完成后提供 1 队[COLOR_POSITIVE_TEXT]佽飞射士[ENDCOLOR]。
-			</Text>
+			<Text>都护府只能建在[ICON_CITY_STATE]城邦首都 10 格内的非首都城市。[NEWLINE][ICON_BULLET]本城城市等级 +1。[NEWLINE][ICON_BULLET]范围内的同盟城邦成为[COLOR_POSITIVE_TEXT]藩属[ENDCOLOR]。[NEWLINE][ICON_BULLET]本城建成建筑、训练单位或购地时，每份藩属结算一次：[NEWLINE]   [ICON_CULTURE]文化 +4、[ICON_FOOD]食物 +4、[ICON_PRODUCTION]产能 +4，随时代增长；食物与产能再按城邦的人口、单位规模加成。[NEWLINE][ICON_BULLET]最多领护 5 座[COLOR_POSITIVE_TEXT]属国[ENDCOLOR]（内属傀儡城），结算时每份提供 [ICON_RESEARCH]科研 +3、[ICON_GOLD]金钱 +3，同样随时代与人口增长。[NEWLINE][ICON_BULLET]受护的城邦与属国 +25 [ICON_STRENGTH]城防。[NEWLINE][ICON_BULLET]每份藩属与属国各计 [ICON_GOLD]维护费，名次越前、时代越晚越贵。[NEWLINE][ICON_BULLET]建成时附赠 1 队[COLOR_POSITIVE_TEXT]佽飞射士[ENDCOLOR]。</Text>
 		</Row>
-		<!-- [NEWLINE][ICON_BULLET]盟友城邦人口增长、诞生军事单位时，文化/航海/军事/商业/宗教城邦分别为本城提供[ICON_CULTURE]文化/[ICON_FOOD]粮食/[ICON_PRODUCTION]工业/[ICON_GOLD]金币/[ICON_PEACE]信仰产出。 -->
+		<!-- [NEWLINE][ICON_BULLET]盟友城邦人口增长、诞生军事单位时，文化/航海/军事/商业/宗教城邦分别为本城提供[ICON_CULTURE]文化/[ICON_FOOD]粮食/[ICON_PRODUCTION]工业/[ICON_GOLD]金钱/[ICON_PEACE]信仰产出。 -->
 		<!-- [NEWLINE][ICON_BULLET]盟友城邦+50[ICON_STRENGTH]城防，+5全产出。 -->
 
 		<Row Tag="TXT_KEY_BUILDING_DUHU_PEDIA">
@@ -340,7 +324,7 @@
 		<Row Tag="TXT_KEY_UNIT_HAN_CROSSBOWMAN_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]佽飞射士[ENDCOLOR]是大汉的特有单位，只能通过驿传赠送获得，可以建造[COLOR_POSITIVE_TEXT]汉塞[ENDCOLOR]。
-				[NEWLINE][ICON_BULLET]驻扎于[COLOR_POSITIVE_TEXT]丝路驿站[ENDCOLOR]时，每回合获得相当于远程最大[ICON_STRENGTH]攻击力/4的[ICON_GOLD]金币。
+				[NEWLINE][ICON_BULLET]驻扎于[COLOR_POSITIVE_TEXT]丝路驿站[ENDCOLOR]时，每回合获得相当于远程最大[ICON_STRENGTH]攻击力/4的[ICON_GOLD]金钱。
 				[NEWLINE][ICON_BULLET]驻扎于[COLOR_POSITIVE_TEXT]汉塞[ENDCOLOR]时，每回合额外回复5点血量，获得相当于基础远程[ICON_STRENGTH]战斗力/10的[ICON_CULTURE]文化。
 				[NEWLINE][ICON_BULLET]根据驻守回合数可造成额外伤害，最多额外增加[COLOR_POSITIVE_TEXT]5[ENDCOLOR]点。
 				[NEWLINE][ICON_BULLET]所攻击的敌人失去全部[ICON_MOVES]移动力。
@@ -358,7 +342,7 @@
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_CROSSBOWMAN_HELP">
 			<Text>
-				[ICON_BULLET]驻扎于[COLOR_POSITIVE_TEXT]丝路驿站[ENDCOLOR]时，每回合获得相当于远程最大[ICON_STRENGTH]攻击力的[ICON_GOLD]金币。
+				[ICON_BULLET]驻扎于[COLOR_POSITIVE_TEXT]丝路驿站[ENDCOLOR]时，每回合获得相当于远程最大[ICON_STRENGTH]攻击力的[ICON_GOLD]金钱。
 				[NEWLINE][ICON_BULLET]驻扎于[COLOR_POSITIVE_TEXT]汉塞[ENDCOLOR]时，每回合额外回复5点血量，获得相当于基础远程[ICON_STRENGTH]战斗力的[ICON_CULTURE]文化。
 				[NEWLINE][ICON_BULLET]根据驻守回合数可造成额外伤害，最多额外增加[COLOR_POSITIVE_TEXT]5[ENDCOLOR]点。
 				[NEWLINE][ICON_BULLET]所攻击的敌人失去全部[ICON_MOVES]移动力。
@@ -851,7 +835,7 @@
 			<Text>[ICON_PUPPET] 属国　无</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_TIP2">
-			<Text>都护府领护之属国：纳贡科研与金币，并受都护府庇护。</Text>
+			<Text>都护府领护之属国：纳贡科研与金钱，并受都护府庇护。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY4">
 			<Text>{1_Name}　[ICON_CITIZEN] 人口 {2_Num}　[ICON_INFLUENCE] 藩属 {3_Num}（分治 {4_Num}）　[ICON_PUPPET] 属国 {5_Num}</Text>

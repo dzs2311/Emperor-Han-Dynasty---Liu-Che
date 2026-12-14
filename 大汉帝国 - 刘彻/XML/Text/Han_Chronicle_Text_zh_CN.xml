@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 <Language_zh_CN>
 	<Row Tag="TXT_KEY_HAN_CHRON_TITLE">
@@ -29,10 +29,10 @@
 		<Text>事功来源</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE_TEXT">
-		<Text>封侯 4×7 · 攻陷城市 1×30[NEWLINE]精英计划 2×20 · 单位升爵 1×40</Text>
+		<Text>封侯 4 分/份（≤7）· 攻陷城市 1 分/座（≤30）[NEWLINE]精英计划 2 分/次（≤20）· 单位升爵 1 分/级（≤40）</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_SERVICE_SOURCE_TEXT">
-		<Text>世界奇观 1×45（之后每次 0.3）· 国家奇观 0.5×12[NEWLINE]首次结盟 1×16 · 伟人诞生 1×25[NEWLINE]自建城 1×12 · 历史事件 1×20</Text>
+		<Text>世界奇观 1 分/座（≤45，超出后每座 0.3）· 国家奇观 0.5 分/座（≤12）[NEWLINE]首次结盟 1 分/家（≤16）· 伟人诞生 1 分/个（≤25）[NEWLINE]自建城 1 分/座（≤12）· 历史事件 1 分/次（≤20）</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_CHRON_RULES">
 		<Text>战功与事功共同推动编年；科技时代不提供任何保底。[NEWLINE]封侯、征战、建设与历史事件都会推进纪年。</Text>
@@ -296,37 +296,37 @@
 			<Text>编年已至最后</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_0">
-			<Text>[ICON_CULTURE]+1 图书馆 · +1 学院 · +1 太学 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>[COLOR_POSITIVE_TEXT]图书馆[ENDCOLOR]、[COLOR_POSITIVE_TEXT]学院[ENDCOLOR]、[COLOR_POSITIVE_TEXT]太学[ENDCOLOR]各 +1 [ICON_CULTURE]文化 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_1">
-			<Text>[ICON_STRENGTH]+25% 骑乘单位战力 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>[COLOR_POSITIVE_TEXT]骑乘单位[ENDCOLOR] [ICON_STRENGTH]战力 +25% · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_2">
-			<Text>[ICON_HAPPINESS_1]+1 每城快乐 · [ICON_CULTURE]+1 每城文化 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>每城 [ICON_HAPPINESS_1]快乐 +1、[ICON_CULTURE]文化 +1 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_3">
-			<Text>[ICON_GOLD]+20% 全局金币 · 矿场 +2 [ICON_GOLD]金币 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>全局 [ICON_GOLD]金钱 +20% · [COLOR_POSITIVE_TEXT]矿场[ENDCOLOR] [ICON_GOLD]金钱 +2 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_4">
-			<Text>[ICON_GREAT_PEOPLE]+25% 伟人点 · +2 大科学家点每城 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>[ICON_GREAT_PEOPLE]伟人点 +25% · 每城 [ICON_GREAT_SCIENTIST]大科学家点 +2 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_5">
-			<Text>[ICON_PEACE]+3 信仰每回合 · +1 [ICON_PEACE]信仰每座神庙 · +2 [ICON_HAPPINESS_1]快乐 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>每回合 [ICON_PEACE]信仰 +3 · 每座[COLOR_POSITIVE_TEXT]神庙[ENDCOLOR] [ICON_PEACE]信仰 +1 · [ICON_HAPPINESS_1]快乐 +2 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_6">
-			<Text>+15 骑乘单位经验 · +1 骑乘单位[ICON_MOVES]移动 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>[COLOR_POSITIVE_TEXT]骑乘单位[ENDCOLOR]经验 +15、[ICON_MOVES]移动 +1 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_7">
-			<Text>+2 [ICON_INFLUENCE]影响力每回合同盟城邦 · 同盟城邦提供[ICON_RESEARCH]科研 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>同盟城邦每回合 [ICON_INFLUENCE]影响力 +2 · 同盟城邦提供 [ICON_RESEARCH]科研 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_8">
-			<Text>文化购地成本 -40% · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>文化购地成本 −40% · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_9">
-			<Text>反间谍强度 +100% · [ICON_RESEARCH]+10% 全局科研 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>反间谍强度 +100% · 全局 [ICON_RESEARCH]科研 +10% · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_10">
-			<Text>[ICON_FOOD]+20% 全局食物 · +2 [ICON_HAPPINESS_1]快乐 · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>全局 [ICON_FOOD]食物 +20% · [ICON_HAPPINESS_1]快乐 +2 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_TITLE">
 			<Text>改　　元</Text>

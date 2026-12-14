@@ -95,7 +95,7 @@
 		<Text>临邛卖酒</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY3_A">
-		<Text>[ICON_GOLD] 金币 +#N#</Text>
+		<Text>[ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY3_B_PHRASE">
 		<Text>琴心相挑</Text>
@@ -104,7 +104,7 @@
 		<Text>[ICON_CULTURE] 文化 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY3_A_TIP">
-		<Text>临邛卖酒[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
+		<Text>临邛卖酒[NEWLINE][ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY3_B_TIP">
 		<Text>琴心相挑[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
@@ -173,13 +173,13 @@
 		<Text>椒房专宠</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY5_B">
-		<Text>[ICON_GOLD] 金币 +#N#</Text>
+		<Text>[ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY5_A_TIP">
 		<Text>歌筵承宠[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY5_B_TIP">
-		<Text>椒房专宠[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
+		<Text>椒房专宠[NEWLINE][ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY6_POEMNAME">
 		<Text>昼短苦夜长</Text>
@@ -317,13 +317,13 @@
 		<Text>擢为郎官</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG3_B">
-		<Text>[ICON_GOLD] 金币 +#N#</Text>
+		<Text>[ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG3_A_TIP">
 		<Text>献赋陈情[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG3_B_TIP">
-		<Text>擢为郎官[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
+		<Text>擢为郎官[NEWLINE][ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_POEMNAME">
 		<Text>战城南郭北</Text>
@@ -353,13 +353,13 @@
 		<Text>赙赠钱帛</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_B">
-		<Text>[ICON_GOLD] 金币 +#N#</Text>
+		<Text>[ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_A_TIP">
 		<Text>抚恤遗属[NEWLINE][ICON_FOOD] 首都人口 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_B_TIP">
-		<Text>赙赠钱帛[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
+		<Text>赙赠钱帛[NEWLINE][ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS1_POEMNAME">
 		<Text>直到夜郎西</Text>
@@ -491,7 +491,7 @@
 		<Text>录其战功</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS4_A">
-		<Text>[ICON_GOLD] 金币 +#N#</Text>
+		<Text>[ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS4_B_PHRASE">
 		<Text>免其赋役</Text>
@@ -500,7 +500,7 @@
 		<Text>[ICON_FOOD] 首都人口 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS4_A_TIP">
-		<Text>录其战功[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
+		<Text>录其战功[NEWLINE][ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS4_B_TIP">
 		<Text>免其赋役[NEWLINE][ICON_FOOD] 首都人口 +#N#</Text>
@@ -527,7 +527,7 @@
 		<Text>负薪读书</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS5_A">
-		<Text>[ICON_GOLD] 金币 +#N#</Text>
+		<Text>[ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS5_B_PHRASE">
 		<Text>拜为太守</Text>
@@ -536,7 +536,7 @@
 		<Text>[ICON_RESEARCH] 科技 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS5_A_TIP">
-		<Text>负薪读书[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
+		<Text>负薪读书[NEWLINE][ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS5_B_TIP">
 		<Text>拜为太守[NEWLINE][ICON_RESEARCH] 科技 +#N#</Text>
@@ -563,7 +563,7 @@
 		<Text>分封子弟</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS6_A">
-		<Text>[ICON_GOLD] 金币 +#N#</Text>
+		<Text>[ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS6_B_PHRASE">
 		<Text>削其国邑</Text>
@@ -572,7 +572,7 @@
 		<Text>[ICON_RESEARCH] 科技 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS6_A_TIP">
-		<Text>分封子弟[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
+		<Text>分封子弟[NEWLINE][ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS6_B_TIP">
 		<Text>削其国邑[NEWLINE][ICON_RESEARCH] 科技 +#N#</Text>
@@ -677,13 +677,13 @@
 		<Text>赐帛赡贫</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX3_B">
-		<Text>[ICON_GOLD] 金币 +#N#</Text>
+		<Text>[ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX3_A_TIP">
 		<Text>开仓赈饥[NEWLINE][ICON_FOOD] 首都人口 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX3_B_TIP">
-		<Text>赐帛赡贫[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
+		<Text>赐帛赡贫[NEWLINE][ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX4_POEMNAME">
 		<Text>驱车上东门</Text>
@@ -821,13 +821,13 @@
 		<Text>鱼戏莲叶</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD3_B">
-		<Text>[ICON_GOLD] 金币 +#N#</Text>
+		<Text>[ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD3_A_TIP">
 		<Text>采莲南塘[NEWLINE][ICON_FOOD] 首都人口 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD3_B_TIP">
-		<Text>鱼戏莲叶[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
+		<Text>鱼戏莲叶[NEWLINE][ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD4_POEMNAME">
 		<Text>秋风起兮时</Text>
@@ -959,7 +959,7 @@
 		<Text>金屋贮娇</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF3_A">
-		<Text>[ICON_GOLD] 金币 +#N#</Text>
+		<Text>[ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF3_B_PHRASE">
 		<Text>立为皇后</Text>
@@ -968,7 +968,7 @@
 		<Text>[ICON_PEACE] 信仰 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF3_A_TIP">
-		<Text>金屋贮娇[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
+		<Text>金屋贮娇[NEWLINE][ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF3_B_TIP">
 		<Text>立为皇后[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
@@ -1025,7 +1025,7 @@
 		<Text>婿作盐商十五年，[NEWLINE]不属州县属天子。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF5_TRIG">
-		<Text>金币 ≥ 800</Text>
+		<Text>金钱 ≥ 800</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF5_A_PHRASE">
 		<Text>尽榷盐铁</Text>
@@ -1145,13 +1145,13 @@
 		<Text>连理相守</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC3_B">
-		<Text>[ICON_GOLD] 金币 +#N#</Text>
+		<Text>[ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC3_A_TIP">
 		<Text>结发同穴[NEWLINE][ICON_GREAT_WRITER] 大作家点 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC3_B_TIP">
-		<Text>连理相守[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
+		<Text>连理相守[NEWLINE][ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC4_POEMNAME">
 		<Text>山无陵乃敢</Text>
@@ -1181,13 +1181,13 @@
 		<Text>信义相孚</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC4_B">
-		<Text>[ICON_GOLD] 金币 +#N#</Text>
+		<Text>[ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC4_A_TIP">
 		<Text>山盟海誓[NEWLINE][ICON_INFLUENCE] 各城邦影响力 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC4_B_TIP">
-		<Text>信义相孚[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
+		<Text>信义相孚[NEWLINE][ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC5_POEMNAME">
 		<Text>空见蒲桃入</Text>
@@ -1535,7 +1535,7 @@
 		<Text>掌上起舞</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS5_A">
-		<Text>[ICON_GOLD] 金币 +#N#</Text>
+		<Text>[ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS5_B_PHRASE">
 		<Text>宠冠六宫</Text>
@@ -1544,7 +1544,7 @@
 		<Text>[ICON_GREAT_ARTIST] 大艺术家点 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS5_A_TIP">
-		<Text>掌上起舞[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
+		<Text>掌上起舞[NEWLINE][ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS5_B_TIP">
 		<Text>宠冠六宫[NEWLINE][ICON_GREAT_ARTIST] 大艺术家点 +#N#</Text>
@@ -1613,13 +1613,13 @@
 		<Text>登台赋诗</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH2_B">
-		<Text>[ICON_GOLD] 金币 +#N#</Text>
+		<Text>[ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH2_A_TIP">
 		<Text>君臣联句[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH2_B_TIP">
-		<Text>登台赋诗[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
+		<Text>登台赋诗[NEWLINE][ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH3_POEMNAME">
 		<Text>涉江采芙蓉</Text>
@@ -1649,13 +1649,13 @@
 		<Text>遗所思兮</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH3_B">
-		<Text>[ICON_GOLD] 金币 +#N#</Text>
+		<Text>[ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH3_A_TIP">
 		<Text>涉江采芳[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH3_B_TIP">
-		<Text>遗所思兮[NEWLINE][ICON_GOLD] 金币 +#N#</Text>
+		<Text>遗所思兮[NEWLINE][ICON_GOLD] 金钱 +#N#</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH4_POEMNAME">
 		<Text>迢迢牵牛星</Text>

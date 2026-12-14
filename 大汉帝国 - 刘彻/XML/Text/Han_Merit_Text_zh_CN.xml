@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_zh_CN>
 		<Row Tag="TXT_KEY_HAN_MERIT_BUY">
@@ -64,7 +64,7 @@
 			<Text>军卫（11 级）另占 1 个名额；名额自建元起每纪年 +1。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_MERIT_GOLD_NOT_ENOUGH">
-			<Text>金币不足。</Text>
+			<Text>金钱不足。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_MERIT_MAX">
 			<Text>已至顶阶</Text>
@@ -292,7 +292,7 @@
 			<Text>千夫</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_7_HELP">
-			<Text>击杀敌军得金币 100；生命上限 +40</Text>
+			<Text>击杀敌军得金钱 100；生命上限 +40</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_8">
 			<Text>乐卿</Text>
@@ -388,22 +388,22 @@
 			<Text>列侯不可改封</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_RULES">
-			<Text>Enfeoffment Rules</Text>
+			<Text>册封规则</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_RULE1">
-			<Text>Commandery seats cannot be enfeoffed</Text>
+			<Text>郡治所在之席不可册封</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_RULE2">
-			<Text>Title = city name + Marquis</Text>
+			<Text>封号 = 县名 + 侯</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_RULE3">
-			<Text>Enfeoffment is permanent</Text>
+			<Text>册封后不可撤销</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_DETAIL_TITLE">
 			<Text>侯国</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_SUB">
-			<Text>ENFEOFFMENT</Text>
+			<Text>册封</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_HOU_KV_FIEF">
 			<Text>封域</Text>
