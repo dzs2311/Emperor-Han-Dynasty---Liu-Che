@@ -438,8 +438,12 @@ function R.Grant(id)
 	-- 先落杰作，再记账：这样即使杰作失败也能看出问题。
 	-- _granting 期间抑制馆落成插画，避免与宝物窗抢占。
 	R._granting = true
-	R.PlaceGreatWork(Player(), id)
+	local okPlace, placed = pcall(R.PlaceGreatWork, Player(), id)
 	R._granting = false
+	if not okPlace or not placed then
+		print("[Han] Relics: 杰作入库失败，不记为已拥有 " .. tostring(id))
+		return false
+	end
 
 	R.SetMask(m + bit)
 	print(string.format("[Han] Relics: 获得 %s（%s），共 %d 件",
@@ -529,14 +533,7 @@ end
 --==========================================================================================================================
 -- 事件挂接
 --==========================================================================================================================
-if not R._inited then
-	R._inited = true
-	local ok = pcall(function()
-		Events.ActivePlayerTurnStart.Add(function()
-			pcall(R.ApplySetBonuses)
-		end)
-	end)
-	if ok then
-		print("[Han] Relics loaded: " .. tostring(R.COUNT_ALL) .. " items")
-	end
-end
+-- 注意：本文件会被多个 InGameUIAddin Context 分别 include，
+-- 而每回合的套装文化只能结算一次。因此这里不再注册事件；
+-- 统一由 Lua/Han Script.lua 的 PlayerDoTurn 钩子调用 ApplySetBonuses。
+print("[Han] Relics loaded: " .. tostring(R.COUNT_ALL) .. " items")

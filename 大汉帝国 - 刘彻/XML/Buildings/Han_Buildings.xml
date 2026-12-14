@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- Created by ModBuddy on 2023/5/18 9:15:11 -->
 <GameData>
 	<BuildingClasses>
@@ -6,7 +6,7 @@
 		<Row>
 			<Type>BUILDINGCLASS_SIXUE</Type>
 			<DefaultBuilding>BUILDING_SIXUE</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_SIXUE_DESC</Description>
+			<Description>TXT_KEY_BUILDING_SIXUE</Description>
 		</Row>
 		<!-- 都护府 -->
 		<Row>
@@ -55,7 +55,7 @@
 			<Help>TXT_KEY_BUILDING_DUHU_HELP</Help>
 			<ArtDefineTag>ART_DEF_BUILDING_CARAVANSARY</ArtDefineTag>
 			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>100</ConquestProb>
+			<ConquestProb>0</ConquestProb>
 			<HurryCostModifier>25</HurryCostModifier>
 			<ArtInfoEraVariation>true</ArtInfoEraVariation>
 			<!-- <SpecialistType>SPECIALIST_MERCHANT</SpecialistType>

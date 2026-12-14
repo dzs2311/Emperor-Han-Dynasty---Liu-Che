@@ -40,7 +40,10 @@ end
 
 local function IsHan(p)
 	if not p then return false end
-	local ok, v = pcall(function() return HanCiv.IsHan(p) end)
+	local ok, v = pcall(function()
+		-- 事件弹窗只服务当前人类汉玩家；AI 汉文明不应替人类触发事件
+		return p:IsHuman() and HanCiv.IsHan(p)
+	end)
 	return ok and v
 end
 
@@ -469,15 +472,9 @@ local function SanitizeQueue()
 	end
 end
 
-local function CheckAll()
-	-- 重入保护：SetScriptData / QueuePopup 等操作可能间接触发我们自己的监听器，
-	-- 不加锁会在同一帧里反复进 CheckAll
-	if g_InCheck then return end
-	g_InCheck = true
-
+local function CheckAllInner()
 	local p = P()
 	if not IsHan(p) then
-		g_InCheck = false
 		return
 	end
 
@@ -537,8 +534,19 @@ local function CheckAll()
 			print("[Han] Events: 读档同回合只入队，不弹窗（" .. tostring(q[1]) .. "）")
 		end
 	end
+end
 
+local function CheckAll()
+	-- 重入保护：SetScriptData / QueuePopup 等操作可能间接触发我们自己的监听器，
+	-- 不加锁会在同一帧里反复进 CheckAll。
+	-- 整段包 pcall：中途抛错若不复位 g_InCheck，事件检查会永久静默停摆。
+	if g_InCheck then return end
+	g_InCheck = true
+	local ok, err = pcall(CheckAllInner)
 	g_InCheck = false
+	if not ok then
+		print("[Han] EventsTrigger CheckAll 异常: " .. tostring(err))
+	end
 end
 
 TR.CheckAll = CheckAll
@@ -646,7 +654,8 @@ SafeAdd(Events, "LoadScreenClose", function()
 	LoadVars()
 	-- 记下读档回合，供 CanAutoShow 抑制同回合自动弹窗
 	pcall(function() g_LoadTurn = Game.GetGameTurn() end)
-	SanitizeQueue()
+	-- 非汉玩家不碰其脚本存档（SanitizeQueue 丢弃残留时会写档）
+	if IsHan(P()) then SanitizeQueue() end
 	print("[Han] EventsTrigger ready, era=" .. tostring(HanEventsData.CurrentEra()))
 end)
 

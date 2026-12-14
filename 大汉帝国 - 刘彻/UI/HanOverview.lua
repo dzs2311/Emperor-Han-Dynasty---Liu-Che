@@ -18,6 +18,9 @@ include("HanDuhuData")
 local g_Tab = "RANK"
 local g_Open = false
 local g_FirstShown = false
+-- 名录行由 InstanceManager 复用：按钮只注册一次，当前单位 ID 存在实例表里动态读取。
+local g_RankRowUid = {}
+local g_RankWired = {}
 
 local g_RankIM = nil
 local g_RankWuIM = nil
@@ -158,9 +161,14 @@ local function RenderRankPage()
 			end
 			row.RankTag:SetText(tag)
 			local uid = it.uid
-			row.RankBtn:RegisterCallback(Mouse.eLClick, function()
-				LuaEvents.HanMerit_Open(uid)
-			end)
+			g_RankRowUid[row] = uid
+			if not g_RankWired[row] then
+				g_RankWired[row] = true
+				row.RankBtn:RegisterCallback(Mouse.eLClick, function()
+					local id = g_RankRowUid[row]
+					if id ~= nil then LuaEvents.HanMerit_Open(id) end
+				end)
+			end
 		end
 	end
 	Controls.RankMilStack:CalculateSize()
@@ -181,9 +189,14 @@ local function RenderRankPage()
 			row.RankProg:SetText(T("TXT_KEY_HAN_OVW_WU_FROZEN"))
 			row.RankTag:SetText(T("TXT_KEY_HAN_OVW_TAG_WU"))
 			local uid = it.uid
-			row.RankBtn:RegisterCallback(Mouse.eLClick, function()
-				LuaEvents.HanMerit_Open(uid)
-			end)
+			g_RankRowUid[row] = uid
+			if not g_RankWired[row] then
+				g_RankWired[row] = true
+				row.RankBtn:RegisterCallback(Mouse.eLClick, function()
+					local id = g_RankRowUid[row]
+					if id ~= nil then LuaEvents.HanMerit_Open(id) end
+				end)
+			end
 		end
 	end
 	Controls.RankWuStack:CalculateSize()
@@ -462,10 +475,8 @@ end
 -- 点击某件宝物 → 弹原版杰作窗（HanRelicPopup）
 function RelicClicked(relicId)
 	if not relicId or not HanRelics then return end
-	local idx = HanRelics.GreatWorkIndexOf(relicId)
-	if idx and idx >= 0 then
-		pcall(function() LuaEvents.HanRelics_ShowGreatWork(idx) end)
-	end
+	-- 弹窗按 (relicId, gwIdx) 渲染；按编号入口会自己查实例索引
+	pcall(function() LuaEvents.HanRelics_ShowByRelicId(relicId) end)
 end
 
 local function OnRelicTidy()
@@ -955,7 +966,7 @@ end
 
 local function Show(tab)
 	local p = Player()
-	if not p or not HanCiv.IsHan(p) then return end
+	if not p or not p:IsHuman() or not HanCiv.IsHan(p) then return end
 	if tab and PAGES[tab] then g_Tab = tab end
 	if not g_Open then
 		g_Open = true

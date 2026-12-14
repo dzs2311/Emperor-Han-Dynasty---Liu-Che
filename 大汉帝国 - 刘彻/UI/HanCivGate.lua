@@ -27,7 +27,8 @@ end
 
 -- 当前玩家是否为汉文明
 function HanCiv.ActiveIsHan()
-	return HanCiv.IsHan(HanCiv.Active())
+	local p = HanCiv.Active()
+	return p ~= nil and p:IsHuman() and HanCiv.IsHan(p)
 end
 
 return HanCiv

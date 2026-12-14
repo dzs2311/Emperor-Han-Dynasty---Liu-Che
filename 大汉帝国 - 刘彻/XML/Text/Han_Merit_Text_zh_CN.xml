@@ -641,11 +641,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_CHANGPING_COUNTY">
-			<Text>长平县</Text>
+			<Text>长平</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_CHAMPION_COUNTY">
-			<Text>冠军县</Text>
+			<Text>冠军</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_TITLE_LABEL">

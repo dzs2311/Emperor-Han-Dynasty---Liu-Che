@@ -19,6 +19,9 @@ local g_Tab = "POLICY"          -- "POLICY" | "PROGRESS"
 local g_NodeIM = nil
 local g_RowIM = nil
 local g_PolIM = nil
+-- InstanceManager 会复用控件；回调只注册一次，行与政策的对应关系动态读取。
+local g_PolRowIdx = {}
+local g_PolWired = {}
 local g_SelectedSlot = 1
 local g_FirstShownLogged = false
 local g_ProgressIM = nil
@@ -457,10 +460,16 @@ local function RenderPolicyPool()
 		end
 
 		row.PolButton:SetHide(passive)
-		row.PolButton:RegisterCallback(Mouse.eLClick, function()
-			HanChroniclePolicies.Toggle(idx, g_SelectedSlot)
-			RenderPolicyPage()
-		end)
+		g_PolRowIdx[row] = idx
+		if not g_PolWired[row] then
+			g_PolWired[row] = true
+			row.PolButton:RegisterCallback(Mouse.eLClick, function()
+				local cur = g_PolRowIdx[row]
+				if cur == nil then return end
+				HanChroniclePolicies.Toggle(cur, g_SelectedSlot)
+				RenderPolicyPage()
+			end)
+		end
 	end
 	Controls.PolicyStack:CalculateSize()
 	Controls.PolicyStack:ReprocessAnchoring()
@@ -635,7 +644,7 @@ local function Show(wantExpanded)
 		return
 	end
 	local p = Players[Game.GetActivePlayer()]
-	if not p or not HanCiv.IsHan(p) then return end
+	if not p or not p:IsHuman() or not HanCiv.IsHan(p) then return end
 	g_Open = true
 	-- 打开时分别对账，任一同步失败都不能阻断政策槽恢复。
 	pcall(function() HanChronicleData.SyncWonders() end)

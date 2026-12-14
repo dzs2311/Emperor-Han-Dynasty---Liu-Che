@@ -113,7 +113,7 @@ local function Refresh()
 	local okCity, cityUp = pcall(function() return UI.IsCityScreenUp() end)
 	if okCity then inCity = cityUp and true or false end
 
-	local isHan = p and HanCiv and HanCiv.IsHan and HanCiv.IsHan(p)
+	local isHan = p and p:IsHuman() and HanCiv and HanCiv.IsHan and HanCiv.IsHan(p)
 	-- 面板打开时也让位给面板
 	-- HUD 与详情面板常驻共存；只有城市界面和改元模态弹窗让位。
 	local show = (p ~= nil) and isHan and not inCity and not g_EraPopupOpen

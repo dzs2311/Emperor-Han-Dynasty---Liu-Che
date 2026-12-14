@@ -299,6 +299,11 @@ end
 Hide = HideEventPopup
 
 function Show(id)
+	-- 只有当前人类汉玩家才弹事件窗（避免 AI 汉或其它文明的玩家误弹）
+	local active = Players[Game.GetActivePlayer()]
+	if not active or not active:IsHuman() or not HanCiv.IsHan(active) then
+		return
+	end
 	print("[Han] Event show-request: " .. tostring(id)
 		.. " open=" .. tostring(g_Open)
 		.. " hidden=" .. tostring(ContextPtr and ContextPtr:IsHidden()))

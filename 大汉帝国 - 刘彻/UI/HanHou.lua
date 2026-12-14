@@ -771,7 +771,7 @@ function HanHou.CanEnfeoff(unit, slot)
 	return true, "OK"
 end
 
--- 落地：铺改良 + 写档（县名与郡名在册封瞬间写入，之后永不重算）
+-- 落地：写档 → 记编年 → 铺改良 + 授列侯（县名与郡名在册封瞬间写入，之后永不重算）
 function HanHou.Enfeoff(unit, slot, cand)
 	local ok, why = HanHou.CanEnfeoff(unit, slot)
 	if not ok then return false, why end
@@ -781,8 +781,6 @@ function HanHou.Enfeoff(unit, slot, cand)
 	if plot:GetOwner() ~= p:GetID() then return false, "NOTMINE" end
 	if plot:IsCity() then return false, "CITY" end
 	if plot:GetImprovementType() ~= -1 then return false, "IMPROVED" end
-
-	plot:SetImprovementType(HOUGUO_ID)
 
 	local utype = unit:GetUnitType()
 	local t = GetPD(p)
@@ -798,18 +796,20 @@ function HanHou.Enfeoff(unit, slot, cand)
 	}
 	SetPD(p, t)
 
-	-- 册封即列侯；编年计数在侯国数据落档后追加，保留 HANHOU 段。
-	EnsureLiehou(p, t[slot])
 	-- 传侯国名（县名），让长卷能记录「封了哪个侯国」
 	local houName = ""
 	pcall(function() houName = HanHou.CountyNameOf(t[slot]) end)
 	local counted = HanChronicleData.RecordEnfeoffment(slot, houName)
 	if not counted then
-		-- 写入失败不静默吞掉：回滚侯国数据，避免玩家误以为册封已完成。
+		-- 编年写入失败：此时还没动地块与单位，只需回滚侯国数据
 		t[slot] = nil
 		SetPD(p, t)
 		return false, "CHRON_WRITE_FAILED"
 	end
+
+	-- 编年计数成功后才铺改良/授列侯，失败回滚不会留下半成品
+	plot:SetImprovementType(HOUGUO_ID)
+	EnsureLiehou(p, t[slot])
 	HanHou.NotifyChanged()
 	return true, "OK"
 end
@@ -832,15 +832,6 @@ local function DemoteLiehou(p, r)
 	local pid = GameInfoTypes["PROMOTION_HAN_MIL_" .. LIEHOU_LV]
 	if pid then u:SetHasPromotion(pid, false) end
 	print("[Han] fief lost, liehou revoked unit=" .. tostring(r.founder))
-end
-
--- 按开国单位反查侯位：返回 slot, rec
-function HanHou.SlotOfUnit(uid)
-	if not uid or uid < 0 then return nil end
-	for slot, r in pairs(HanHou.Slots()) do
-		if (r.founder or -1) == uid then return slot, r end
-	end
-	return nil
 end
 
 function HanHou.Repair(slot)
@@ -880,51 +871,6 @@ function HanHou.Locate(slot)
 	return true
 end
 
--- 每回合校验：地块属己方 + 改良在 + 未掠夺 → NORMAL（状态可自愈）
-function HanHou.Validate()
-	local p = HanHou.Player()
-	if not p then return end
-	local t = GetPD(p)
-	local changed, turn = false, Game.GetGameTurn()
-	local me = p:GetID()
-	for slot, r in pairs(t) do
-		local plot = HanHou.PlotOf(r)
-		local owner = plot and plot:GetOwner() or -1
-		local ours  = plot and owner == me
-		local hasImpr = plot and plot:GetImprovementType() == HOUGUO_ID
-		if not ours then
-			-- 失地：掉爵（名额自动释放），侯国改良留在原地不动
-			if r.state ~= "LOST" then
-				r.state = "LOST"
-				r.lostTurn = turn
-				changed = true
-				DemoteLiehou(p, r)
-			end
-		elseif hasImpr then
-			-- 自己的地 + 侯国在 → 自动复原（含夺回后恢复）
-			if r.state ~= "NORMAL" then
-				r.state = "NORMAL"
-				r.lostTurn = 0
-				changed = true
-				print("[Han] fief restored slot=" .. tostring(slot))
-			end
-		else
-			-- 自己的地但侯国没了：保持 LOST，名额不释放（须褫夺才清）
-			if r.state ~= "LOST" then
-				r.state = "LOST"
-				r.lostTurn = turn
-				changed = true
-				DemoteLiehou(p, r)
-			end
-		end
-	end
-	if changed then SetPD(p, t) end
-	-- 有效侯位的开国单位保持列侯
-	for _, r in pairs(t) do
-		if (r.state or "NORMAL") == "NORMAL" then EnsureLiehou(p, r) end
-	end
-end
-
 -- 褫夺是否已可执行（供界面判断按钮显隐）
 -- 褫夺 = 立即清掉失地记录（不再等 20 回合）
 function HanHou.CanStrip(slot)
@@ -942,30 +888,41 @@ function HanHou.SlotOfUnit(uid)
 	return nil
 end
 
--- 每回合校验：地块属己方 + 改良在 + 未掠夺 → NORMAL（状态可自愈）
+-- 每回合校验：地块属己方 + 侯国改良仍在 + 未被掠夺 → NORMAL（状态可自愈）
+-- 失地或改良被毁 → LOST，封爵者掉回 11 级；失地记录保留到褫夺为止。
 function HanHou.Validate()
 	local p = HanHou.Player()
 	if not p then return end
 	local t = GetPD(p)
 	local changed, turn = false, Game.GetGameTurn()
-	for _, r in pairs(t) do
+	local me = p:GetID()
+	for slot, r in pairs(t) do
 		local plot = HanHou.PlotOf(r)
 		local st
-		if not plot or plot:GetOwner() ~= p:GetID() then
+		if not plot or plot:GetOwner() ~= me then
+			st = "LOST"
+		elseif plot:GetImprovementType() ~= HOUGUO_ID then
 			st = "LOST"
 		elseif plot:IsImprovementPillaged() then
 			st = "PILLAGED"
 		else
 			st = "NORMAL"
 		end
-		if st ~= r.state then
+		local old = r.state or "NORMAL"
+		if st ~= old then
 			r.state = st
 			r.lostTurn = (st == "LOST") and turn or 0
 			changed = true
+			if st == "LOST" then
+				DemoteLiehou(p, r)
+				print("[Han] fief lost slot=" .. tostring(slot))
+			elseif st == "NORMAL" and old == "LOST" then
+				print("[Han] fief restored slot=" .. tostring(slot))
+			end
 		end
 	end
 	if changed then SetPD(p, t) end
-	-- 老存档兼容：已封且状态正常的侯位，把开国单位补到列侯阶
+	-- 有效侯位的开国单位保持列侯（含读档/老档补齐）
 	for _, r in pairs(t) do
 		if (r.state or "NORMAL") == "NORMAL" then
 			EnsureLiehou(p, r)

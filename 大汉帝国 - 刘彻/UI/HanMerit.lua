@@ -42,6 +42,18 @@ local g_PlayerID = -1
 local g_ConfirmQueued = false
 local g_Pending = nil
 
+-- 当前行动玩家必须是汉文明。AI 汉也要能正常获得军功爵等机制（不会弹人类 UI）；
+-- 其它文明则完全跳过，避免这个全局 InGameUIAddin 给别国套用汉爵位。
+local function ActiveHanCiv()
+	local p = Players[Game.GetActivePlayer()]
+	return p ~= nil and p:IsAlive() and HanCiv.IsHan(p)
+end
+
+local function ActiveHumanHan()
+	local p = Players[Game.GetActivePlayer()]
+	return p ~= nil and p:IsHuman() and HanCiv.IsHan(p)
+end
+
 --==========================================================================================================================
 -- 编年 / 时间占位：等编年系统统一接入后替换
 --==========================================================================================================================
@@ -73,8 +85,10 @@ end
 
 local function GrantWu(u, lv)
 	if not u:IsCombatUnit() then return end
-	local id = g_PromWu[lv]
-	if id then u:SetHasPromotion(id, true) end
+	for i = 1, lv do
+		local id = g_PromWu[i]
+		if id and not u:IsHasPromotion(id) then u:SetHasPromotion(id, true) end
+	end
 end
 
 --==========================================================================================================================
@@ -95,6 +109,8 @@ local function AddPoints(u, pts)
 	end
 	SetD(u, d)
 	if d.MIL > oldMil then
+		-- 编年计数/音效/提示只服务于人类汉玩家；AI 汉只获得爵位晋升本身
+		if ActiveHumanHan() then
 		-- 一次战斗可能连升数级，按实际级数计数，而不是每次战斗只算 1。
 		local okC, resC = pcall(function()
 			return HanChronicleData.AddCounter("WAR_LEVEL", d.MIL - oldMil)
@@ -109,6 +125,7 @@ local function AddPoints(u, pts)
 		pcall(function() un = u:GetName() end)
 		HanChronicleData.AddMeritLog("MIL", d.MIL, un)
 	end)
+		end
 	end
 	if g_Unit and g_Unit:GetID() == u:GetID() then RefreshAll() end
 end
@@ -123,6 +140,10 @@ local ROLE_INTERCEPTOR = 2   -- BATTLE_UNIT_INTERCEPTOR
 local g_Battle = nil
 
 local function OnBattleStarted(iType, x, y)
+	if not ActiveHanCiv() then
+		g_Battle = nil
+		return
+	end
 	-- x,y 是战斗目标格（攻方打的那一格）。攻城时就是城格坐标 ——
 	-- 破城后城市 ID 会变（acquireCity 重建城市对象），但坐标不变，
 	-- 所以战后用坐标确认「这座城现在是不是我的」。
@@ -200,6 +221,10 @@ local function BattleDamagePoints(b)
 end
 
 local function OnBattleFinished()
+	if not ActiveHanCiv() then
+		g_Battle = nil
+		return
+	end
 	local b = g_Battle
 	g_Battle = nil
 	if not b then return end
@@ -286,7 +311,7 @@ end
 local function OnUnitCreated(playerID, unitID, hexVec, unitType)
 	if playerID ~= Game.GetActivePlayer() then return end
 	local p = Players[playerID]
-	if not p then return end
+	if not p or not p:IsAlive() or not HanCiv.IsHan(p) then return end
 	local u = p:GetUnitByID(unitID)
 	if not u or not u:IsCombatUnit() then return end
 	local ut = u:GetUnitType()
@@ -426,6 +451,7 @@ end
 
 local function EnsureElite(u)
 	if not u:IsCombatUnit() then return end
+	if not ActiveHanCiv() then return end
 	local ut = u:GetUnitType()
 	-- 与 OnUnitCreated 同一套出生等级（精英 5 / 次级 2）。
 	--   原来这里是精英固定 9 级，导致「新建的精英 5 级、旧存档 MIL=0 的精英补到 9 级」。
@@ -471,7 +497,7 @@ end
 
 local function OnUnitUpgraded(iPlayer, iOldID, iNewID, bGoodyHut)
 	local p = Players[iPlayer]
-	if not p then return end
+	if not p or not p:IsAlive() or not HanCiv.IsHan(p) then return end
 
 	local old = p:GetUnitByID(iOldID)
 	if not old then
@@ -513,6 +539,11 @@ local function OnSelectionChanged(playerID, unitID, x, y, z, isSelected)
 		return
 	end
 	local p = Players[playerID]
+	if not p or not p:IsHuman() or not HanCiv.IsHan(p) then
+		g_Unit = nil
+		HideAll()
+		return
+	end
 	local u = p and p:GetUnitByID(unitID)
 	if not u or u:IsDead() or not u:IsCombatUnit() then
 		g_Unit = nil
@@ -535,6 +566,7 @@ end)
 Controls.ConfirmNo:RegisterCallback(Mouse.eLClick, CloseConfirm)
 
 LuaEvents.HanMerit_CardAction.Add(function(unitID)
+	if not ActiveHanCiv() then return end
 	local p = Players[Game.GetActivePlayer()]
 	local u = p and p:GetUnitByID(unitID)
 	if not u or not u:IsCombatUnit() then return end
@@ -551,6 +583,7 @@ LuaEvents.HanMerit_CardAction.Add(function(unitID)
 end)
 
 LuaEvents.HanMerit_Buy.Add(function(unitID, lv)
+	if not ActiveHanCiv() then return end
 	local p = Players[Game.GetActivePlayer()]
 	local u = p and p:GetUnitByID(unitID)
 	if not u or not u:IsCombatUnit() then return end

@@ -9,6 +9,19 @@ include("HanChronicleData")
 include("HanMeritData")
 include("HanCivGate")
 include("HanChroniclePolicies")
+include("HanRelics")
+include("HanHou")
+--------------------------------------------------------------
+-- 汉文明判定（含 AI 汉）：都护府等机制只对汉文明生效，
+-- 避免其它文明占领带 BUILDING_DUHU 的城市后继续吃汉的都护府收益/城防。
+local function IsHanCivPlayer(iPlayer)
+	local p = Players[iPlayer]
+	if p == nil or not p:IsAlive() then return false end
+	local ok, v = pcall(function()
+		return p:GetCivilizationType() == GameInfoTypes.CIVILIZATION_SP_HAN
+	end)
+	return ok and v == true
+end
 --------------------------------------------------------------
 local KnightID              = GameInfo.UnitPromotions["PROMOTION_KNIGHT_COMBAT"].ID
 local TankID                = GameInfo.UnitPromotions["PROMOTION_TANK_COMBAT"].ID
@@ -302,10 +315,12 @@ function HanPlayerCompletedMinorCivQuest(iMajor, iMinor, iQuestType, iStartTurn,
 			local plotY = capCity:GetY()
 			
 			local NewUnit = pPlayer:InitUnit(unitType, plotX, plotY, GameInfoTypes.UNITAI_ATTACK)
-			NewUnit:JumpToNearestValidPlot()
-			local domainLandID = GameInfoTypes["DOMAIN_LAND"]
-			local LANDTotal =  capCity:GetFreeExperience() + capCity:GetDomainFreeExperience(domainLandID)
-			NewUnit:ChangeExperience(LANDTotal)
+			if NewUnit then
+				NewUnit:JumpToNearestValidPlot()
+				local domainLandID = GameInfoTypes["DOMAIN_LAND"]
+				local LANDTotal =  capCity:GetFreeExperience() + capCity:GetDomainFreeExperience(domainLandID)
+				NewUnit:ChangeExperience(LANDTotal)
+			end
 		end
 	end
 
@@ -1233,6 +1248,7 @@ end
 
 -- 把护城建筑同步到当前状态（签名相同则跳过）
 function HanDuhuRefreshGuard(iPlayer)
+	if not IsHanCivPlayer(iPlayer) then return end
 	if not g_bDuhuGuardEnabled then return end
 	local iGuardB = GameInfoTypes.BUILDING_HAN_DUHU_GUARD
 	if iGuardB == nil then
@@ -1309,6 +1325,7 @@ g_DuhuUpkeepSig = g_DuhuUpkeepSig or {}
 function HanDuhuRefreshUpkeep(iPlayer)
 	local player = Players[iPlayer]
 	if player == nil or not player:IsAlive() then return end
+	if not IsHanCivPlayer(iPlayer) then return end
 	local iUpkeepB = GameInfoTypes.BUILDING_HAN_DUHU_UPKEEP
 	local iDuhuB = GameInfoTypes.BUILDING_DUHU
 	if iUpkeepB == nil or iDuhuB == nil then return end
@@ -1353,6 +1370,7 @@ end
 function HanDuhuCleanPuppetDuhu(iPlayer)
 	local player = Players[iPlayer]
 	if player == nil then return end
+	if not IsHanCivPlayer(iPlayer) then return end
 	local iDuhuB = GameInfoTypes.BUILDING_DUHU
 	if iDuhuB == nil then return end
 	for pCity in player:Cities() do
@@ -1367,6 +1385,7 @@ end
 -- 都护府建造限制：数量随范围涨；且本城范围内必须有城邦首都
 --==========================================================================================================================
 function HanDuhuDoTurn(iPlayer)
+	if not IsHanCivPlayer(iPlayer) then return end
 	HanDuhuCleanPuppetDuhu(iPlayer)
 	HanDuhuRefreshUpkeep(iPlayer)
 	HanDuhuRefreshGuard(iPlayer)
@@ -1402,6 +1421,15 @@ GameEvents.CityPuppeted.Add(function(iPlayer, iCity)
 end)
 
 GameEvents.CityCaptureComplete.Add(function(iOldOwner, bIsCapital, iX, iY, iNewOwner)
+	-- 都护府是汉文明 UB：城市被占领后不保留（XML ConquestProb=0，这里再兜底清理）
+	local iDuhuB = GameInfoTypes.BUILDING_DUHU
+	if iDuhuB ~= nil and iOldOwner ~= iNewOwner then
+		local plot = Map.GetPlot(iX, iY)
+		local city = plot and plot:GetPlotCity()
+		if city ~= nil and city:GetOwner() == iNewOwner and city:IsHasBuilding(iDuhuB) then
+			city:SetNumRealBuilding(iDuhuB, 0)
+		end
+	end
 	-- MPDLL 的第 1 参是旧主人，第 5 参才是新主人。
 	HanDuhuRefreshUpkeep(iOldOwner)
 	HanDuhuRefreshGuard(iOldOwner)
@@ -1419,8 +1447,17 @@ Events.ActivePlayerTurnStart.Add(function()
 	HanDuhuRefreshGuard(Game.GetActivePlayer())
 end)
 Events.LoadScreenClose.Add(function()
+	local iDuhuB = GameInfoTypes.BUILDING_DUHU
 	for i = 0, GameDefines.MAX_PLAYERS - 1 do
 		if Players[i] ~= nil and Players[i]:IsAlive() and Players[i]:IsMajorCiv() then
+			-- 老存档里可能留着被非汉文明占领的都护府，读档时清掉
+			if not IsHanCivPlayer(i) and iDuhuB ~= nil then
+				for pCity in Players[i]:Cities() do
+					if pCity:IsHasBuilding(iDuhuB) then
+						pCity:SetNumRealBuilding(iDuhuB, 0)
+					end
+				end
+			end
 			HanDuhuRefreshUpkeep(i)
 			HanDuhuRefreshGuard(i)
 		end
@@ -1438,6 +1475,7 @@ end)
 
 
 function HanCityDoInstantYieldFromCityState(iPlayer, iCity)
+	if not IsHanCivPlayer(iPlayer) then return end
 	local player = Players[iPlayer]
 	local city = player:GetCityByID(iCity)
 	if city == nil then return end
@@ -1486,6 +1524,7 @@ function HanCityProcessCompleted(iPlayer, iCity)
 	if player == nil or not player:IsMajorCiv() then
 	 	return
 	end
+	if not IsHanCivPlayer(iPlayer) then return end
 	local city = player:GetCityByID(iCity)
 
 	if city:IsHasBuilding(GameInfoTypes["BUILDING_DUHU"]) then
@@ -1717,6 +1756,9 @@ GameEvents.PlayerDoTurn.Add(function(iPlayer)
 		-- 只遍历自己的城市，开销可忽略。
 		pcall(HanChronicleData.SyncCities)
 		HanChronicleData.NotifyChanged()
+		-- 秘府主题套装文化（汉室三宝）与侯国失地/掠夺校验：只在主回合钩子里各跑一次
+		pcall(function() HanRelics.ApplySetBonuses() end)
+		pcall(function() HanHou.Validate() end)
 	end
 end)
 

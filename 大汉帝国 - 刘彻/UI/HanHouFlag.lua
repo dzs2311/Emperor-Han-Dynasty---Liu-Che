@@ -17,6 +17,7 @@ include("IconSupport")
 include("FLuaVector.lua")
 include("HanHou")
 include("HanMeritData")
+include("HanCivGate")
 
 print("[Han] HouFlag loading")
 
@@ -196,7 +197,7 @@ function RefreshHouFlags()
 	ClearHighlight()
 
 	local p = HanHou.Player()
-	if not p then
+	if not p or not p:IsHuman() or not HanCiv.IsHan(p) then
 		for _, m in pairs(g_FlagPool) do
 			if m.Anchor and m.Anchor.SetHide then m.Anchor:SetHide(true) end
 		end
@@ -316,6 +317,9 @@ end)
 pcall(function()
 	Events.UnitSelectionChanged.Add(function() RefreshHouFlags() end)
 end)
+-- AI 回合（含 AI 汉）会让当前玩家不是人类，标记组会隐藏；回到自己回合时恢复
+pcall(function() Events.ActivePlayerTurnStart.Add(RefreshHouFlags) end)
+pcall(function() Events.LoadScreenClose.Add(RefreshHouFlags) end)
 
 --============================================================================================================
 -- 面板打开时隐藏侯国标记

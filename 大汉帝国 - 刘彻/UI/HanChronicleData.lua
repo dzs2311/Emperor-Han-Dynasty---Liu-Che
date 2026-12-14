@@ -1017,8 +1017,10 @@ function HanChronicleData.AddLog(kind, a, b)
 		kind = kind or "S",
 		turn = Game.GetGameTurn(),
 		era = CurEra(),
-		a = tostring(a or ""),
-		b = tostring(b or ""),
+		-- 存档段以 ; 分隔、条目以 | 分隔、字段以 : 分隔、事件块以 # 终止；
+		-- 名称（城市/单位/伟人/奇观）可能来自玩家自定义，必须一并清掉。
+		a = tostring(a or ""):gsub("[|:;#=]", " "),
+		b = tostring(b or ""):gsub("[|:;#=]", " "),
 	}
 
 	-- 超限时丢最早的

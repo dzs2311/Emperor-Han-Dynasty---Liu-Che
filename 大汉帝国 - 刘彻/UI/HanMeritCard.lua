@@ -13,6 +13,9 @@ local MIL_CUM=HanMeritData.MIL_CUM
 local WU_PRICE=HanMeritData.WU_PRICE
 local SMALL=OptionsManager.GetSmallUIAssets() and not UI.IsTouchScreenEnabled()
 local g_Unit=nil; local g_UnitID=-1; local g_Open=false
+-- 这两个 local 在文件后半段才真正赋值；先声明避免 Open() 里解析成全局 nil。
+local g_Dbg=false
+local RefreshDbg
 
 local GetD=HanMeritData.Get
 local MilName=HanMeritData.MilName
@@ -449,7 +452,7 @@ local function Open(unitID)
 	local p=Players[Game.GetActivePlayer()]
 	local u=p and p:GetUnitByID(unitID)
 	if not u or not u:IsCombatUnit() then return end
-	if not HanCiv.ActiveIsHan() then return end
+	if not p or not p:IsHuman() or not HanCiv.IsHan(p) then return end
 	g_Unit=u; g_UnitID=unitID
 	Render(u)
 	if not g_Open then
@@ -500,7 +503,7 @@ if Controls.ActionBtn2 then
 end
 LuaEvents.HanMerit_Open.Add(Open)
 Events.ActivePlayerTurnStart.Add(function()
-	if g_Open then HanHou.Validate() end
+	if g_Open and HanCiv.ActiveIsHan() then HanHou.Validate() end
 end)
 LuaEvents.HanMerit_Refresh.Add(function() if g_Open and g_Unit then Render(g_Unit) end end)
 Events.UnitSelectionChanged.Add(function(playerID,unitID,x,y,z,isSelected)
@@ -1168,12 +1171,7 @@ local function RenderDetail()
 		or (st == "LOST") and "TXT_KEY_HAN_HOU_ST_LOST"
 		or "TXT_KEY_HAN_HOU_ST_NORMAL"
 	local stTxt = Locale.ConvertTextKey(stKey)
-	if st == "LOST" and (r.lostTurn or 0) > 0 then
-		local left = HanHou.StripTurns() - (Game.GetGameTurn() - r.lostTurn)
-		if left > 0 then
-			stTxt = stTxt .. string.format("（%d 回合后可褫夺）", left)
-		end
-	end
+	-- 失地记录现在可立即褫夺（HanHou.CanStrip 不再等待回合数），不再显示倒计时
 	Controls.HouDetState:SetText(stTxt)
 
 	-- 小地图 + 本郡侯国
@@ -1284,7 +1282,6 @@ end)
 --   受总开关 HanDebug.ENABLE 控制：关闭时 DbgTopBtn 隐藏、所有调试回调不注册。
 --   发布版必须关闭，否则玩家可以直接把爵位点到最高。
 --==========================================================================================================================
-local g_Dbg=false
 local g_DbgOn = HanDebug.On("MERIT_CARD_BTNS")
 if not g_DbgOn then
 	if Controls.DbgTopBtn then Controls.DbgTopBtn:SetHide(true) end
@@ -1316,7 +1313,7 @@ local function SyncPromos(u, d)
 	end
 end
 
-local function RefreshDbg()
+function RefreshDbg()
 	if not g_Unit then return end
 	local d=GetD(g_Unit)
 	Controls.DbgInfo:SetText(string.format("M%d  W%d  P%d", d.MIL, d.WU, d.PTS))

@@ -8,6 +8,7 @@
 include("InstanceManager")
 include("FLuaVector.lua")
 include("IconSupport")
+include("HanCivGate")
 
 print("[Han] DuhuPanel loading")
 
@@ -17,6 +18,11 @@ local g_iMaxPlayers = GameDefines.MAX_PLAYERS
 local g_bOpen = false
 local g_iCityID = -1
 local g_Marks = {}          -- { {anchor=control, x=gridX, y=gridY}, ... }
+
+local function ActiveHumanHan()
+	local p = Players[Game.GetActivePlayer()]
+	return p ~= nil and p:IsHuman() and HanCiv.IsHan(p)
+end
 
 -- 徽记：45 档（格 45 / 内容 30 = 2/3），可见宽约 30
 local g_MarkSize = 30
@@ -83,8 +89,11 @@ for k, v in pairs(tJunAdd) do g_JunByCity[k] = v end
 
 local g_MarkIM = InstanceManager:new("DuhuMark", "Anchor", Controls.DuhuMarkers)
 local g_SubjMarkIM = InstanceManager:new("DuhuSubjMark", "Anchor", Controls.DuhuSubjMarks)
-local g_SectionIM = InstanceManager:new("DuhuSection", "Anchor", Controls.DuhuList)
-local g_SubjIM = InstanceManager:new("DuhuSubjectRow", "Anchor", Controls.DuhuList)
+-- 列表内三个实例管理器在每次 rebuild 重建（见 rebuild），不能在建时固定：
+-- rebuild 会 DestroyAllChildren，旧管理器会继续复用已被销毁的控件。
+local g_RowIM = nil
+local g_SectionIM = nil
+local g_SubjIM = nil
 
 --==========================================================================================================================
 -- 说明：Civ5 的每个 InGameUIAddin 各自一个 Lua 状态，
@@ -387,7 +396,7 @@ local function markOffsetX(pCity)
 end
 
 -- ---------------- 数据 ----------------
-local function getNearbyCityStates(pCity)
+local function getNearbyCityStates(pCity, bNoGuard)
 	local iPlayer = pCity:GetOwner()
 	local t = {}
 	for i = g_iMaxMajor, g_iMaxPlayers - 2 do
@@ -407,7 +416,8 @@ local function getNearbyCityStates(pCity)
 						pop = pCap:GetPopulation(),
 						units = pMinor:GetNumMilitaryUnits(),
 						-- 护城数值（仅同盟且受护时显示）
-						guard = g_bDuhuGuardEnabled and LocalDuhuGuardValue(iPlayer, pCap:GetX(), pCap:GetY(), i) or nil,
+						guard = (not bNoGuard) and g_bDuhuGuardEnabled
+							and LocalDuhuGuardValue(iPlayer, pCap:GetX(), pCap:GetY(), i) or nil,
 						-- 城邦图标：用 CivInfo 的 AlphaIconAtlas（与 CityBannerManager 一致）
 						minor = i,
 						civ = GameInfo.Civilizations[pMinor:GetCivilizationType()],
@@ -470,9 +480,10 @@ local function LocalDuhuCityYields(iPlayer, iCity, tByCity)
 		local pCapCity = pMinor and pMinor:GetCapitalCity() or nil
 		local iPop = pCapCity and pCapCity:GetPopulation() or 1
 		local iUnits = (pMinor and pMinor:GetNumUnits()) or 0
-		iCulture = iCulture + 3 * (1 + iEra)
-		iFood = iFood + 3 * math.ceil(math.log(iPop + 1)) * (1 + iEra)
-		iProd = iProd + 3 * math.ceil(math.log(iUnits + 1)) * (1 + iEra)
+		-- 与 Han Script.lua / HanDuhuCityYields 保持一致：每份系数为 4
+		iCulture = iCulture + 4 * (1 + iEra)
+		iFood = iFood + 4 * math.ceil(math.log(iPop + 1)) * (1 + iEra)
+		iProd = iProd + 4 * math.ceil(math.log(iUnits + 1)) * (1 + iEra)
 	end
 	return iCulture, iFood, iProd
 end
@@ -638,9 +649,8 @@ local function UpdateClaimHighlight(iCityID)
 end
 
 local function addRow(cs, bPlain, cl, sAdmin)
-	local t = {}
-	ContextPtr:BuildInstanceForControl("DuhuRow", t, Controls.DuhuList)
-	if not cs then return end
+	if not cs or not g_RowIM then return end
+	local t = g_RowIM:GetInstance()
 
 	if cl and cl.slice then
 		-- 多家管辖：加「南道·」前缀
@@ -730,6 +740,10 @@ local function rebuild()
 	end
 	local pCity = player:GetCityByID(g_iCityID)
 	Controls.DuhuList:DestroyAllChildren()
+	-- 旧实例已被销毁，必须重建管理器，否则下一次打开会复用已销毁的控件
+	g_RowIM = InstanceManager:new("DuhuRow", "Anchor", Controls.DuhuList)
+	g_SectionIM = InstanceManager:new("DuhuSection", "Anchor", Controls.DuhuList)
+	g_SubjIM = InstanceManager:new("DuhuSubjectRow", "Anchor", Controls.DuhuList)
 	if not pCity then return end
 
 	local tCS = getNearbyCityStates(pCity)
@@ -895,6 +909,7 @@ local function rebuild()
 end
 
 local function show(iCityID)
+	if not ActiveHumanHan() then return end
 	g_iCityID = iCityID
 	g_bOpen = true
 	-- rebuild 出错时也要把面板显示出来。
@@ -918,12 +933,13 @@ end
 
 -- ---------------- 地图标记 ----------------
 local function onMarkClick()
+	if not ActiveHumanHan() then return end
 	local iCityID = UI.GetHeadSelectedCity() and UI.GetHeadSelectedCity():GetID() or -1
 	if iCityID >= 0 and not g_bOpen then show(iCityID) end
 end
 
 -- 徽章 tooltip：城名/郡国 + 覆盖城邦 + 同盟 + 收益 + 操作提示
-local function markTooltip(pCity)
+local function markTooltip(pCity, tAllPre)
 	local iPlayer = pCity:GetOwner()
 	local sRaw = pCity:GetName()
 	local sCity = Locale.ConvertTextKey(sRaw)
@@ -931,8 +947,8 @@ local function markTooltip(pCity)
 	local sJun = sJunKey and Locale.ConvertTextKey(sJunKey) or sCity
 
 	-- 与面板/结算同源：按本城的管辖份算
-	local tAll = nil
-	if type(LocalDuhuClaims) == "function" then
+	local tAll = tAllPre
+	if tAll == nil and type(LocalDuhuClaims) == "function" then
 		local ok0, cl = pcall(LocalDuhuClaims, iPlayer)
 		if ok0 then tAll = cl end
 	end
@@ -943,7 +959,7 @@ local function markTooltip(pCity)
 		if ok1 then iCulture, iFood, iProd = c, f, p end
 	end
 	local iAlly = 0
-	for _, cs in ipairs(getNearbyCityStates(pCity)) do
+	for _, cs in ipairs(getNearbyCityStates(pCity, true)) do
 		if cs.ally then iAlly = iAlly + 1 end
 	end
 
@@ -1009,7 +1025,10 @@ function RefreshCsMarks()
 	if UI.IsCityScreenUp() then PoolHideAll(g_CsPool); return end
 	local iPlayer = Game.GetActivePlayer()
 	local player = Players[iPlayer]
-	if player == nil then PoolHideAll(g_CsPool); return end
+	if player == nil or not player:IsHuman() or not HanCiv.IsHan(player) then
+		PoolHideAll(g_CsPool)
+		return
+	end
 	local iTeam = player:GetTeam()
 	if type(LocalDuhuClaims) ~= "function" then return end
 	local ok, claims = pcall(LocalDuhuClaims, iPlayer)
@@ -1118,7 +1137,10 @@ function RefreshSubjMarks()
 
 	local iPlayer = Game.GetActivePlayer()
 	local player = Players[iPlayer]
-	if player == nil then PoolHideAll(g_SubjPool); return end
+	if player == nil or not player:IsHuman() or not HanCiv.IsHan(player) then
+		PoolHideAll(g_SubjPool)
+		return
+	end
 	local iTeam = player:GetTeam()
 	local tAll = LocalDuhuPuppetClaims(iPlayer)
 	local used = {}
@@ -1194,9 +1216,21 @@ local function RefreshMarksInner()
 	-- （观战、读档瞬态、被消灭）就会在 Players[iPlayer] 上索引 nil 抛错，
 	-- 日志表现为「HanDuhuPanel.lua:1084: attempt to index field '?'」。
 	local player = Players[iPlayer]
-	if player == nil then PoolHideAll(g_MarkPool); return end
+	if player == nil or not player:IsHuman() or not HanCiv.IsHan(player) then
+		PoolHideAll(g_MarkPool)
+		PoolHideAll(g_CsPool)
+		PoolHideAll(g_SubjPool)
+		if g_bOpen and hide then hide() end
+		return
+	end
 	local iTeam = player:GetTeam()
 	if iTeam == nil then PoolHideAll(g_MarkPool); return end
+	-- 同一玩家的 claim 结果对所有城相同，整轮只算一次
+	local tAllClaims = nil
+	if type(LocalDuhuClaims) == "function" then
+		local ok0, t = pcall(LocalDuhuClaims, iPlayer)
+		if ok0 then tAllClaims = t end
+	end
 
 	for pCity in player:Cities() do
 		if pCity:IsHasBuilding(g_DuhuID) and not pCity:IsPuppet() then
@@ -1211,7 +1245,7 @@ local function RefreshMarksInner()
 				m.MarkButton:SetOffsetVal(markOffsetX(pCity), 0)
 			end
 			if m.MarkButton.SetToolTipString then
-				m.MarkButton:SetToolTipString(markTooltip(pCity))
+				m.MarkButton:SetToolTipString(markTooltip(pCity, tAllClaims))
 			end
 			-- 回调只在首次创建时注册一次；iCid 与实例一一对应，捕获它是安全的
 			if m.MarkButton and not m.__wired then

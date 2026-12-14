@@ -63,13 +63,18 @@ function Han_SetInputHandler(uiMsg, wParam, lParam)
 	if unitPromotionEmperorFlag == 1 then
 		if uiMsg == MouseEvents.LButtonDown then
 			lButtonDown = true
-			local pPlot = Map.GetPlot(UI.GetMouseOverHex());
-			local pPlayer = Players[Game:GetActivePlayer()];
+			local hex = UI.GetMouseOverHex()
+			local pPlot = hex and Map.GetPlot(hex) or nil
 			local pSelUnit = UI.GetHeadSelectedUnit();
             local uniqueRange = 40
-			if pSelUnit == nil then return end
+			local function Cancel()
+				unitPromotionEmperorFlag = 0
+				Events.ClearHexHighlights()
+			end
+			if pSelUnit == nil or pPlot == nil then Cancel() return false end
 
 			local selUnitPlot = pSelUnit:GetPlot();
+			if selUnitPlot == nil then Cancel() return false end
             local distance = Map.PlotDistance(selUnitPlot:GetX(), selUnitPlot:GetY(), pPlot:GetX(), pPlot:GetY())
 
 			if pSelUnit:IsHasPromotion(HanChengYingID)
@@ -82,8 +87,7 @@ function Han_SetInputHandler(uiMsg, wParam, lParam)
 				Events.GameplayFX(hex.x, hex.y, -1);
 				pSelUnit:SetMoves(0);
 			end
-			Events.ClearHexHighlights();
-			unitPromotionEmperorFlag = 0
+			Cancel()
 		elseif uiMsg == MouseEvents.LButtonUp then
 			if lButtonDown then
 				lButtonDown = false;
@@ -151,21 +155,28 @@ then
 			if unit:HasName() then
 				unitName = unit:GetNameNoDesc();
 			end
+			-- 保留爵位/战功等 ScriptData（新单位不会走 UnitUpgraded 迁移链路）
+			local oldScriptData = unit:GetScriptData();
 			-- unit:PushMission(GameInfoTypes.MISSION_FORTIFY);
 			unit:Kill();
 			local newUnit = nil;
 			newUnit = player:InitUnit(GameInfoTypes.UNIT_ZHUGE_YUANRONGNU, plot:GetX(), plot:GetY());
 
-			newUnit:SetMoves(0);
-			newUnit:SetLevel(unitLevel);
-			newUnit:SetExperience(unitEXP);
-			if #unitPromotions > 0 then
-				for _, unitPromotionID in ipairs(unitPromotions) do
-					newUnit:SetHasPromotion(unitPromotionID, true);
+			if newUnit ~= nil then
+				newUnit:SetMoves(0);
+				newUnit:SetLevel(unitLevel);
+				newUnit:SetExperience(unitEXP);
+				if #unitPromotions > 0 then
+					for _, unitPromotionID in ipairs(unitPromotions) do
+						newUnit:SetHasPromotion(unitPromotionID, true);
+					end
 				end
-			end
-			if unitName then
-				newUnit:SetName(unitName);
+				if unitName then
+					newUnit:SetName(unitName);
+				end
+				if oldScriptData and oldScriptData ~= "" then
+					newUnit:SetScriptData(oldScriptData);
+				end
 			end
 		end
 	};
