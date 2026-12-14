@@ -51,6 +51,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_TAG_HOU">
 		<Text>Marquis</Text>
+	</Row>
 
 	<Row Tag="TXT_KEY_HAN_OVW_TAG_FIELD">
 		<Text>In the field</Text>
