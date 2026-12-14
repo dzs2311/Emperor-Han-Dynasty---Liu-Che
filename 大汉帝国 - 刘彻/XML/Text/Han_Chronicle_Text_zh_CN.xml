@@ -117,7 +117,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK">
-			<Text>[ICON_HAN_MIL]爵位 {1_Num}</Text>
+			<Text>[ICON_HAN_RANKED]受爵 {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT">

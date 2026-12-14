@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_zh_CN>
 		<!--==================================================================================-->
@@ -183,7 +183,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HUD_BTN_SCROLL">
-			<Text>卷</Text>
+			<Text>[ICON_HAN_CHRON]卷</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_TURN_FMT">

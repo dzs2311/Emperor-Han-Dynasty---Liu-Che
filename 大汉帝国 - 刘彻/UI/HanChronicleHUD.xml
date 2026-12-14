@@ -84,8 +84,8 @@
 			<Label ID="InfoHouText" Anchor="C,C" Offset="0,-1" Size="74,18" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</Button>
 		<Box Anchor="L,T" Offset="342,63" Size="1,14" Color="150,122,72,180"/>
-		<Button ID="InfoScroll" Anchor="L,T" Offset="418,58" Size="42,24" Texture="Han_Blank.dds" ConsumeMouse="1">
-			<Label Anchor="C,C" Offset="0,-1" Size="42,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"
+		<Button ID="InfoScroll" Anchor="L,T" Offset="408,58" Size="52,24" Texture="Han_Blank.dds" ConsumeMouse="1">
+			<Label Anchor="C,C" Offset="0,-1" Size="52,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"
 			       String="TXT_KEY_HAN_HUD_BTN_SCROLL"/>
 		</Button>
 	</Container>
