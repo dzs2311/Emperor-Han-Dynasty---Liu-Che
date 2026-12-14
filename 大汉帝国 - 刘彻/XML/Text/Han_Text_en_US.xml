@@ -2,208 +2,195 @@
 <!-- Created by ModBuddy on 2023/5/17 21:14:19 -->
 <GameData>
 	<Language_en_US>
-		<!--*********************************** 文明 ***********************************-->
+		<!--*********************************** Civilization ***********************************-->
 
 		<Row Tag="TXT_KEY_CIV_SP_HAN_DESC">
-			<Text>大汉帝国</Text>
+			<Text>Han Empire</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_CIV_SP_HAN_SHORT_DESC">
-			<Text>大汉</Text>
+			<Text>Han</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_CIV_SP_HAN_ADJECTIVE">
-			<Text>大汉帝国</Text>
+			<Text>Han</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_CIV_SP_HAN_ADJECTIVE_WORD">
-			<Text>大汉帝国</Text>
+			<Text>Han</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_CIV5_SP_HAN_HEADING_1">
-			<Text>历史</Text>
+			<Text>History</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_CIV5_SP_HAN_TEXT_1">
-			<Text>汉朝（前202年-8年,25年-220年）是继秦朝之后的大一统王朝，主要分为西汉、东汉时期，共历29帝，享国四百零五年。秦末天下大乱，刘邦在推翻秦朝后被封为汉王。公元前202年，楚汉之争获胜后称帝建立汉朝，史称西汉；定都长安。汉文帝、汉景帝推行休养生息国策开创“文景之治”；汉武帝即位后开辟丝路、攘夷拓土成就“汉武盛世”；至汉宣帝时期国力达到极盛。公元8年，王莽废西汉末帝，定都常安，史称新朝，西汉灭亡。[NEWLINE][NEWLINE]汉高祖刘邦是沛丰邑中阳里人，平时不参加农业劳动。到青年时代，秦始皇已统一中国，他当上了秦朝的泗水亭长，并与郡县小吏关系非常密切。刘邦在生活上有失检点，但他为人仗义，胸怀大志，待人宽厚，能孚众望。秦二世元年（前209年），秦末农民起义爆发。刘邦也在家乡沛县起兵，称沛公。后加入项氏叔侄的反秦义军。前207年，刘邦率部攻入关中，秦王子婴降，秦亡。秦朝灭亡以后，公元前206年，项羽封刘邦为汉王，后来项羽和刘邦展开了长达四年的楚汉之争。刘邦在手下萧何、韩信、张良、彭越等人的辅助下，在垓下之战打败了项羽，于前202年在定陶正式称皇帝，仍用“汉”号，定都长安（今陕西西安）。[NEWLINE][NEWLINE]汉高祖死后，又经历了吕后专政以及文景之治。虽然内乱接连不断、外敌肆意入侵，但是国家一直朝着良性的方向前进。到了汉武帝刘彻即位后，采取了一系列改革措施，锐意进取，开疆拓土，奠定了汉朝强盛的局面。[NEWLINE][NEWLINE]汉武帝在政治上加强皇权，首创年号，采纳主父偃的建议，施行推恩令，削弱了诸侯王的势力，从此，诸侯王的势力不再能够对中央构成威胁；后又以诸侯献上的黄金成色不纯为由，取消了百余位列侯的爵位，即史书上所称的“酎金失侯”事件。经此二次事件后，中央集权得到了大大的加强。文化上，废除了汉朝以“黄老学说、无为而治”治国的思想，积极治国；并采纳董仲舒的建议，开始重用儒术。尽管刘彻时期兼用儒、法、道、阴阳、纵横等各家人才，汉朝也一直采取集合霸道、王道的治国方针，但汉武帝对儒家的推崇，使儒家思想得到重视，并在以后逐渐成为中国历经二千年的主流思想。军事上，积极对付汉朝的最大外患—匈奴。汉武帝时期大幅提高军人的待遇，在巡视北方时，一次犒赏边防军就达100万匹丝绸和200万钱。这期间汉朝先后出现了卫青、霍去病、李广等优秀将领，终于击溃匈奴，修建外长城之光禄塞、居延塞，收复河套并将河西纳入版图，促使“漠南无王庭”的局面，又先后吞并南越、闽越、夜郎、滇国、卫满朝鲜等国，远征大宛降服西域诸国，使中国成为当时世界上首屈一指的强国。汉武帝时期奠定了汉地范围，也是汉朝走向强盛的重要时期。外交上，两次派张骞出使西域，开辟了丝绸之路。并先后以两位公主刘细君，刘解忧和亲西域乌孙，而达到了离间西域和匈奴，进而控制西域的目的，并开通了长安到中亚的丝绸之路，丝绸之路成为东西方经济文化交流的桥梁。[NEWLINE][NEWLINE]汉宣帝死后，汉元帝刘奭即位，西汉开始走向衰败。汉元帝，柔仁好儒，导致皇权旁落，外戚与宦官势力兴起。汉元帝死后，汉成帝刘骜即位。汉成帝好女色，先后宠爱许皇后、班婕妤和赵氏姐妹（赵飞燕、赵合德），由于赵氏姐妹不能生育，汉成帝与其他妃嫔的子女均为赵飞燕姐妹残害杀死，史称“燕啄皇孙”。由于“酒色侵骨”，汉成帝最后竟死在温柔乡中。汉成帝不理朝政，为外戚王氏集团的兴起提供了条件，皇太后王政君权力急剧膨胀。汉成帝死后，刘欣即位，是为汉哀帝。汉哀帝有断袖之癖，终日与宠男董贤厮混玩耍不理朝政。外戚王氏的权力进一步膨胀。国家已经呈现一片末世之象，民间“再受命”说法四起。公元前1年8月15日，汉哀帝去世。8月17日，太皇太后王政君派王莽接替董贤成为大司马，并迎接刘衎。10月17日，刘衎即位，是为汉平帝。但是，汉平帝已经沦为王莽的傀儡。公元6年2月3日，年仅14岁的汉平帝病死，王莽立仅两岁的刘婴为太子，自任“摄皇帝”。公元8年十二月，王莽废除孺子婴的皇太子之位，建立新朝，西汉灭亡。</Text>
+			<Text>The Han dynasty (202 BC - 8 AD, 25 - 220 AD) was the great unified dynasty that followed the Qin. It is divided chiefly into the Western Han and the Eastern Han; in all twenty-nine emperors reigned, and the dynasty endured four hundred and five years. When the world fell into chaos at the end of the Qin, Liu Bang was enfeoffed as King of Han after overthrowing the Qin. In 202 BC, having won the Chu-Han Contention, he took the imperial title and founded the Han dynasty, known to history as the Western Han, with its capital at Chang'an. Emperor Wen and Emperor Jing pursued a national policy of rest and recuperation, opening the "Rule of Wen and Jing"; Emperor Wu, on his accession, opened the Silk Road and drove back the barbarians to extend the realm, achieving the "Flourishing Age of Wu"; under Emperor Xuan the state's power reached its height. In 8 AD Wang Mang deposed the last Western Han emperor, made Chang'an his capital, and founded what history calls the Xin dynasty, and the Western Han ended.[NEWLINE][NEWLINE]Liu Bang, Emperor Gaozu of Han, was a man of Zhongyang village in Feng township, Pei county, and in ordinary times did no farm work. By his youth the First Emperor of Qin had unified China; he became a pavilion chief of Sishui under the Qin and was on very close terms with the lesser officials of the commandery and county. His conduct in private life was far from faultless, but he was a man of honor, large of ambition, generous to others and able to command men's confidence. In the first year of the Second Emperor of Qin (209 BC) the peasant risings at the end of the Qin broke out. Liu Bang too raised troops in his home county of Pei and styled himself Duke of Pei. He later joined the anti-Qin army of the Xiang uncle and nephew. In 207 BC Liu Bang led his force into the region within the passes; Ziying, king of Qin, surrendered, and the Qin fell. After the Qin's destruction, in 206 BC, Xiang Yu enfeoffed Liu Bang as King of Han, and the two then fought the four-year Chu-Han Contention. With the help of Xiao He, Han Xin, Zhang Liang and Peng Yue, Liu Bang defeated Xiang Yu at the Battle of Gaixia and in 202 BC formally took the title of emperor at Dingtao, keeping "Han" as his dynastic name and fixing his capital at Chang'an (present-day Xi'an, Shaanxi).[NEWLINE][NEWLINE]After the death of Emperor Gaozu came the dictatorship of Empress Dowager Lu and then the Rule of Wen and Jing. Though internal disorder followed hard on internal disorder and foreign enemies invaded as they pleased, the state kept moving in a healthy direction. When Emperor Wu, Liu Che, came to the throne he adopted a series of reforming measures, pressed forward with vigour, opened new territory, and laid the foundations of the Han's greatness.[NEWLINE][NEWLINE]In politics Emperor Wu strengthened imperial power, was the first to institute reign titles, and on the advice of Zhufu Yan enforced the Tuien Edict, which split the vassal kings' lands among their heirs and so weakened them that their power could no longer threaten the center; later, on the grounds that the gold the vassal kings presented was impure, he stripped more than a hundred marquises of their titles - the episode the histories call "losing marquisates over sacrificial gold". After these two blows central authority was greatly strengthened. In culture he abolished the Han's governing ideology of Huang-Lao doctrine and government by non-action, and took an active hand in statecraft; and on the advice of Dong Zhongshu he began to give Confucianism weight. Although in Liu Che's time men of the Confucian, Legalist, Daoist, Yin-Yang and Diplomatist schools were all employed, and the Han consistently combined the methods of the hegemon with those of the true king, Emperor Wu's esteem for Confucianism brought it to prominence, and it gradually became China's mainstream thought for the next two thousand years. In military affairs he struck actively at the Han's greatest foreign danger, the Xiongnu. Emperor Wu greatly raised the treatment of soldiers: on one tour of inspection in the north he rewarded the frontier troops with a million bolts of silk and two million cash at a single stroke. In these years the Han produced outstanding commanders such as Wei Qing, Huo Qubing and Li Guang, and at last crushed the Xiongnu, building the outer walls' Guanglu Fort and Juyan Fort, recovering the Ordos Loop and bringing the Hexi Corridor into the realm, so that "there was no royal court south of the desert"; he also annexed in turn Nanyue, Minyue, Yelang, the kingdom of Dian and Wiman Joseon, sent a distant expedition against Dayuan and brought the states of the Western Regions to submission, making China the foremost power in the world of that day. Emperor Wu's reign fixed the extent of the Han homeland and was the great age in which the Han rose to strength. In diplomacy he twice sent Zhang Qian to the Western Regions, opening the Silk Road; he also gave two princesses, Liu Xijun and Liu Jieyou, in marriage to the Wusun of the Western Regions, achieving the aim of setting the Western Regions against the Xiongnu and so gaining control of them, and opening the Silk Road from Chang'an to Central Asia, which became the bridge of economic and cultural exchange between East and West.[NEWLINE][NEWLINE]After the death of Emperor Xuan, Emperor Yuan, Liu Shi, came to the throne and the Western Han began to decline. Emperor Yuan was mild and benevolent and fond of Confucianism, so imperial authority slipped away and the families of consort kin and the eunuchs rose. After Emperor Yuan's death Emperor Cheng, Liu Ao, succeeded. Emperor Cheng loved women, favoring in turn Empress Xu, the Honorable Lady Ban and the Zhao sisters (Zhao Feiyan and Zhao Hede); since the Zhao sisters bore no children, the children of Emperor Cheng by other consorts were all done to death by them, an episode the histories call "the swallows pecking the imperial grandsons". Wine and women sapped his very bones, and Emperor Cheng died at last in the land of tenderness. Emperor Cheng neglected government, which gave the Wang clan of consort kin their opening, and the power of the Empress Dowager Wang Zhengjun swelled sharply. After Emperor Cheng's death Liu Xin took the throne as Emperor Ai. Emperor Ai was given to the passion of the cut sleeve and spent his days dallying with his favorite Dong Xian, ignoring government, while the power of the Wang clan swelled further. The state already showed every sign of a dying age, and talk of a "renewed mandate" sprang up among the people. On August 15, 1 BC, Emperor Ai died. On August 17 the Grand Empress Dowager Wang Zhengjun sent Wang Mang to replace Dong Xian as Grand Marshal and to welcome Liu Kan. On October 17 Liu Kan took the throne as Emperor Ping. But Emperor Ping had already become Wang Mang's puppet. On February 3, 6 AD Emperor Ping, only fourteen, died of illness; Wang Mang set the two-year-old Liu Ying up as crown prince and took the title "Acting Emperor" himself. In December of 8 AD Wang Mang deposed the infant Ying from the position of crown prince and founded the Xin dynasty, and the Western Han ended.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_CIV5_DOM_SP_HAN_TEXT">
-			<Text>您给了一个民族前所未有的尊严，您树立了一个民族挺立千秋的自信；您的国号，成为一个民族永远的称呼。您被宵小羞辱、被宵小以一些不良手段窃国之后依然照耀于汗青中，而当您王者归来之时，必将惊天动地。您能再次持剑振臂高呼，执敌酋之首悬于槀街蛮夷使馆中吗？您能再次率领汉家精兵扫清寰宇来向世界昭告“明犯强汉者，虽远必诛！”的名言吗？您能带领着汉家子弟来完成后世推背图中征服世界的预言吗？</Text>
+			<Text>You gave a people a dignity it had never known; you gave a people the confidence to stand tall through a thousand ages; and your dynastic name, Han, became the name a people would bear forever. Humiliated by petty men, your realm stolen from you by their base tricks, you still shine on in the pages of history; and when you return as king, heaven and earth will surely tremble. Can you once more take up your sword and cry aloud, and hang the head of the enemy chieftain in the barbarian embassies on Gaostreet? Can you once more lead the elite soldiers of the Han to sweep the world clean and proclaim to all the famous words: "Whoever dares offend the mighty Han, however far away, shall be pursued and slain!"? Can you lead the sons of the Han to fulfill the prophecy of world conquest set down in the Tui Bei Tu of later ages?</Text>
 		</Row>
-		<!--*********************************** 城市 ***********************************-->
-		<!--*********************************** 使者 ***********************************-->
+		<!--*********************************** Cities ***********************************-->
+		<!--*********************************** Envoys ***********************************-->
 
 		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_0">
-			<Text>苏武</Text>
+			<Text>Su Wu</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_1">
-			<Text>常惠</Text>
+			<Text>Chang Hui</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_2">
-			<Text>解忧公主</Text>
+			<Text>Princess Jieyou</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_3">
-			<Text>王昭君</Text>
+			<Text>Wang Zhaojun</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_4">
-			<Text>刘细君</Text>
+			<Text>Liu Xijun</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_5">
-			<Text>终军</Text>
+			<Text>Zhong Jun</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_6">
-			<Text>曹夫人</Text>
+			<Text>Lady Cao</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_7">
-			<Text>慎夫人</Text>
+			<Text>Lady Shen</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_8">
-			<Text>戚夫人</Text>
+			<Text>Lady Qi</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_9">
-			<Text>陈平</Text>
+			<Text>Chen Ping</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_10">
-			<Text>郦食其</Text>
+			<Text>Li Yiji</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_11">
-			<Text>金日磾</Text>
+			<Text>Jin Midi</Text>
 		</Row>
-		<!--*******************************领袖*******************************-->
+		<!--******************************* Leaders *******************************-->
 
 		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE">
-			<Text>刘彻</Text>
+			<Text>Liu Che</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_PEDIA_NAME">
-			<Text>刘彻</Text>
+			<Text>Liu Che</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_PEDIA_SUBTITLE">
-			<Text>汉武帝</Text>
+			<Text>Emperor Wu of Han</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_PEDIA_TITLES_1">
-			<Text>汉世宗</Text>
+			<Text>Emperor Shizong of Han</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_PEDIA_LIVED">
-			<Text>前156年－前87年3月29日</Text>
+			<Text>156 BC - 29 March 87 BC</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_PEDIA_HEADING_1">
-			<Text>人物生平</Text>
+			<Text>Biography</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_PEDIA_TEXT_1">
-			<Text>
-				汉武帝刘彻（前156年－前87年3月29日），西汉第七位皇帝（前141—前87年在位），杰出的政治家、战略家、文学家。汉景帝刘启的儿子，母为王皇后。
-				[NEWLINE]刘彻初封胶东王，七岁被立为皇太子，十六岁继承皇位，在位五十四年，功业甚多：对内，为加强中央集权，颁行推恩令，又制订左官律和附益法，严格禁止诸侯王参与政事；不拘一格录用人才，提拔有才能的士人为侍从，以备顾问；裁抑丞相职权，依靠亲信和近臣参与决策，从而形成内朝（中朝）和外朝的政治体制；设十三州刺史部，加强对郡国的控制；为解决财政困难，改革币制，禁止郡国铸钱，又实行盐铁官营、均输平准等制度；颁布算缗、告缗令，向商人征收重税；建立正规的察举制度，令郡国举孝廉及秀才、贤良方正等；实行尊崇儒术的文化政策，设五经博士，在京师长安兴建太学，又令郡国皆立学官。对外，派卫青、霍去病多次出击匈奴，迫其远徙漠北；命张骞出使西域，沟通汉与西域各族联系；又征服闽越、东瓯、南越、卫氏朝鲜，经营西南夷，在其地设置郡县。
-				[NEWLINE]刘彻迷信神仙，热衷于封禅和郊祀，曾多次巡游各地，挥霍无度。在位晚年，社会矛盾日益尖锐，关东流民达二百万，农民起义频繁。宫廷发生“巫蛊之祸”，导致太子刘据自杀。征和四年（前89年）下轮台诏，拒绝桑弘羊募民屯田轮台的建议。后元二年（前87年），刘彻驾崩，享年七十岁。临终前立幼子刘弗陵为太子。 谥号孝武皇帝，庙号世宗，葬于茂陵。
-			</Text>
+			<Text>Emperor Wu of Han, Liu Che (156 BC - March 29, 87 BC), was the seventh emperor of the Western Han (reigned 141 - 87 BC) and an outstanding statesman, strategist and man of letters. He was a son of Emperor Jing, Liu Qi, and his mother was Empress Wang.[NEWLINE]Liu Che was first enfeoffed as King of Jiaodong, was made crown prince at seven, and succeeded to the throne at sixteen; in fifty-four years of reign his achievements were many. At home, to strengthen central authority he issued the Tuien Edict and drew up the Law of Left Officials and the Law of Attached Profit, strictly forbidding the vassal kings to take part in government; he employed talent without regard to precedent, promoting capable scholars to attend him as advisers; he cut back the powers of the Chancellor and relied on trusted favorites and close ministers in decision-making, thus forming the political system of an inner court (the Zhongchao) and an outer court; he set up the thirteen provincial inspectors' departments to tighten control over the commanderies and principalities; to solve financial difficulties he reformed the coinage, forbidding the commanderies and principalities to mint, and instituted the state monopoly of salt and iron and the systems of equable transport and price stabilization; he issued the suanmin and gaomin edicts, laying heavy taxes on merchants; he established a regular system of recommendation, requiring the commanderies and principalities to put forward filial and incorruptible candidates, flourishing talents, and men of good character and upright conduct; and he carried out a cultural policy honoring Confucianism, appointing Erudites for the Five Classics, building the Taixue in the capital Chang'an, and ordering every commandery and principality to set up schools. Abroad, he sent Wei Qing and Huo Qubing on repeated campaigns against the Xiongnu, forcing them to move far north of the desert; he ordered Zhang Qian on missions to the Western Regions, opening contact between the Han and the peoples there; and he conquered Minyue, Dong'ou, Nanyue and Wiman Joseon, and brought the southwestern Yi into order, setting up commanderies and counties in their lands.[NEWLINE]Liu Che was superstitious about immortals and devoted to the feng and shan sacrifices and to the suburban rites; he toured the realm repeatedly and spent without limit. In his later years social tensions sharpened day by day: refugees east of the passes reached two million and peasant risings were frequent. At court the "witchcraft calamity" broke out, driving the crown prince Liu Ju to suicide. In the fourth year of Zhenghe (89 BC) he issued the Luntai Edict, refusing Sang Hongyang's proposal to settle people as military farmers at Luntai. In the second year of Houyuan (87 BC) Liu Che died at the age of seventy. On his deathbed he made his young son Liu Fuling crown prince. His posthumous title was Emperor Xiaowu and his temple name Shizong; he was buried at Maoling.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_FIRSTGREETING_1">
-			<Text>欢迎来到汉人的国度，我们是为了更加美好的未来努力拼搏的汉人。</Text>
+			<Text>Welcome to the land of the Han, a people who strive and struggle for a finer future.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_FIRSTGREETING_2">
-			<Text>你好，旅行者。看我骑兵是否威猛，军势是否雄壮！</Text>
+			<Text>Greetings, traveler. Look upon my cavalry and see how fierce they are, and how mighty my armies stand!</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_DECLAREWAR_1">
-			<Text>宜悬汝头槀街蛮夷邸间，以示万里。明犯强汉者，虽远必诛！</Text>
+			<Text>Your heads shall hang in the barbarian quarter of Gaostreet, for ten thousand li to witness: whoever dares offend the mighty Han, however far away, shall be destroyed!</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_DECLAREWAR_2">
-			<Text>汝等穷寇可往，吾亦可往！</Text>
+			<Text>If you cornered bandits can march there, then so can I!</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_DEFEATED_1">
-			<Text>天意虽负天汉，但这也只是一个考验。迟早一天我们会王者归来。</Text>
+			<Text>Heaven may have turned against the Han, but this is only a trial. One day, sooner or later, we shall return as kings.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_DEFEATED_2">
-			<Text>我们被打败了，但是我们不会气馁，迟早一天我们会王者归来。</Text>
+			<Text>We have been beaten, but we shall not lose heart. One day, sooner or later, we shall return as kings.</Text>
 		</Row>
-		<!--*******************************特性*******************************-->
+		<!--******************************* Trait *******************************-->
 
 		<Row Tag="TXT_KEY_TRAIT_SP_HAN_SHORT">
-			<Text>维天有汉/率土之滨</Text>
+			<Text>The Vast Heaven Has Han / All Under Heaven</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_TRAIT_SP_HAN">
-			<Text>
-				[ICON_BULLET][ICON_PEACE]信仰与[ICON_CULTURE]文化建筑产出对等加成；杀敌可逐步解锁[COLOR_POSITIVE_TEXT]大汉编年[ENDCOLOR]系统；陆军单位受到的伤害[COLOR_POSITIVE_TEXT]-5[ENDCOLOR]，在境外造成伤害[COLOR_POSITIVE_TEXT]+5[ENDCOLOR]。
-				[NEWLINE][ICON_BULLET]首个接触城邦获得[COLOR_POSITIVE_TEXT]200[ENDCOLOR][ICON_INFLUENCE]影响力；[ICON_GOLDEN_AGE]黄金时代使所有已发现城邦每回合[COLOR_POSITIVE_TEXT]+3[ENDCOLOR][ICON_INFLUENCE]影响力；完成城邦任务获得[COLOR_POSITIVE_TEXT]乌孙弓骑兵[ENDCOLOR]。
-			</Text>
+			<Text>[ICON_BULLET][ICON_PEACE]Unique [COLOR_POSITIVE_TEXT]Han [ICON_HAN_CHRON]Chronicle[ENDCOLOR] system; Faith and [ICON_CULTURE]Culture buildings receive equal yield bonuses; land units suffer [COLOR_POSITIVE_TEXT]-5[ENDCOLOR] damage and inflict [COLOR_POSITIVE_TEXT]+5[ENDCOLOR] additional damage outside friendly territory.[NEWLINE][ICON_BULLET]First contact with a City-State grants [COLOR_POSITIVE_TEXT]200[ENDCOLOR][ICON_INFLUENCE] Influence; during a [ICON_GOLDEN_AGE]Golden Age, all discovered City-States grant [COLOR_POSITIVE_TEXT]+3[ENDCOLOR][ICON_INFLUENCE] Influence per turn; completing a City-State quest grants a [COLOR_POSITIVE_TEXT]Wusun Horse Archer[ENDCOLOR].</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_TRAIT_HAN_NOTI_1">
-			<Text>普天之下，莫非王土；率土之滨，莫非王臣。</Text>
+			<Text>All under Heaven is the King's land; to the farthest shore of every sea, all are the King's subjects.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_TRAIT_HAN_NOTI_2">
-			<Text>您是他们遇见的第一个伟大帝国，在大汉文明的赫赫威势之下，他们向您表示了臣服。[NEWLINE][NEWLINE]您对[ICON_CITY_STATE]城邦的[ICON_INFLUENCE]影响力提高了[COLOR_POSITIVE_TEXT]200点[ENDCOLOR]</Text>
+			<Text>You are the first great empire they have met; before the dread majesty of the Han, they have bowed to you.[NEWLINE][NEWLINE]Your [ICON_INFLUENCE]Influence with the [ICON_CITY_STATE]City-State has increased by [COLOR_POSITIVE_TEXT]200[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_SP_HAN">
-			<Text>[COLOR_YIELD_GOLD]维天有汉[ENDCOLOR]</Text>
+			<Text>[COLOR_YIELD_GOLD]The Vast Heaven Has Han[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_SP_HAN_TRAIT_LAND">
-			<Text>维天有汉</Text>
+			<Text>The Vast Heaven Has Han</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_SP_HAN_TRAIT_LAND_HELP">
-			<Text>减少[COLOR_POSITIVE_TEXT]5[ENDCOLOR]点所受伤害，在境外造成[COLOR_POSITIVE_TEXT]5[ENDCOLOR]点额外伤害。</Text>
+			<Text>Takes [COLOR_POSITIVE_TEXT]5[ENDCOLOR] less damage, and deals [COLOR_POSITIVE_TEXT]5[ENDCOLOR] extra damage outside friendly territory.</Text>
 		</Row>
-		<!--*******************************历史加成系统1：历史事件*******************************-->
-		<!-- 仕汉羽林郎：建造第一个羽林禁军时触发 -->
-		<!-- 天马极西徕：攻占城邦或希腊文明城市后触发 -->
-		<!-- 历史的天空：与季汉文明第一次宣布友谊后触发 -->
-		<!-- 失落的军团：与罗马/希腊文明相遇后随机触发，只能在中古时代之前触发 -->
+		<!--******************************* Historical bonus system 1: events *******************************-->
+		<!-- A Yulin Guardsman in Han Service: triggered when the first Yulin Imperial Guard is built -->
+		<!-- Heavenly Horses from the Far West: triggered after capturing a City-State or a Greek city -->
+		<!-- The Sky of History: triggered on the first declaration of friendship with the Shu Han civilization -->
+		<!-- The Lost Legion: triggered at random on meeting Rome or Greece, before the Medieval era only -->
 
 		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY1_TITLE">
-			<Text>仕汉羽林郎</Text>
+			<Text>A Yulin Guardsman in Han Service</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY1_MESSAGE">
-			<Text>
-				出身仕汉羽林郎,初随骠骑战渔阳。
-				[NEWLINE]孰知不向边庭苦,纵死犹闻侠骨香。
-			</Text>
+			<Text>Born to serve the Han, a guardsman of Yulin; I first rode with the Cavalier to war at Yuyang.[NEWLINE]Who would have thought the frontier's bitterness could be shunned? Yet even in death, the fragrance of a knight's bones lingers.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY1_BUTTON">
-			<Text>[COLOR_CYAN]羽林禁军[ENDCOLOR]获得晋升：[COLOR_POSITIVE_TEXT]六郡良家子[ENDCOLOR]。</Text>
+			<Text>[COLOR_CYAN]Yulin Imperial Guard[ENDCOLOR] receives the promotion: [COLOR_POSITIVE_TEXT]Good Families of the Six Commands[ENDCOLOR].</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY2_TITLE">
-			<Text>天马极西徕</Text>
+			<Text>The Heavenly Horse from the Farthest West</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY2_MESSAGE">
-			<Text>
-				天马徕，从西极，经万里兮归有德。
-				[NEWLINE]承灵威兮降外国，涉流沙兮四夷服。
-			</Text>
+			<Text>The Heavenly Horse comes, from the farthest west;[NEWLINE]across ten thousand li it returns to the virtuous. It bears a numinous majesty that subdues foreign lands; it crosses the shifting sands, and the four quarters submit.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY2_BUTTON">
-			<Text>所有重骑兵和装甲单位获得晋升：[COLOR_POSITIVE_TEXT]西极天马[ENDCOLOR]。</Text>
+			<Text>All heavy cavalry and armored units receive the promotion: [COLOR_POSITIVE_TEXT]Heavenly Horses of the Far West[ENDCOLOR].</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY3_TITLE">
@@ -211,33 +198,27 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY3_MESSAGE">
-			<Text>
-				长江有意化作泪，长江有情起歌声；
-				[NEWLINE]历史的天空闪烁几颗星，人间一股英雄气，在驰骋纵横。
-			</Text>
+			<Text>The Yangtze, if it had a will, would turn to tears; the Yangtze, having feeling, lifts up a song.[NEWLINE]A few stars glimmer in the sky of history; a single breath of heroism goes galloping through the world of men.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY3_BUTTON">
-			<Text>所有复合弓手/弩手可以转化为单位：[COLOR_POSITIVE_TEXT]诸葛元戎弩[ENDCOLOR]。</Text>
+			<Text>All Composite Bowmen and Crossbowmen can be converted into: [COLOR_POSITIVE_TEXT]Chu-Ko-Nu[ENDCOLOR].</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY4_TITLE">
-			<Text>失落的军团</Text>
+			<Text>The Lost Legion</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY4_MESSAGE">
-			<Text>
-				其人民皆长大平正，有类中国。
-				[NEWLINE]都城尤绝高峻，诸国仰之如周京，居然大一统之势。
-			</Text>
+			<Text>Its people are all tall and well proportioned, and resemble those of China.[NEWLINE]Its capital is exceedingly high and steep, and the various kingdoms look up to it as to the Zhou capital, so that it has the air of a great unity.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY4_BUTTON">
-			<Text>一支落败的拥有[COLOR_POSITIVE_TEXT]东方军团[ENDCOLOR]晋升的[COLOR_POSITIVE_TEXT]罗马军团[ENDCOLOR]加入了我方阵营。</Text>
+			<Text>A defeated [COLOR_POSITIVE_TEXT]Legion[ENDCOLOR] bearing the [COLOR_POSITIVE_TEXT]Legions of the East[ENDCOLOR] promotion has joined our side.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HISTORY_OK_BUTTON">
-			<Text>制曰：可。</Text>
+			<Text>The Emperor decrees: Approved.</Text>
 		</Row>
 
 		<Row Tag='TXT_KEY_TITLE_UNIT_BUTTON_HAN_HISTORY3'>
@@ -251,58 +232,49 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY1">
-			<Text>六郡良家子</Text>
+			<Text>Good Families of the Six Commands</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY1_HELP">
-			<Text>
-				[ICON_BULLET]文明每点额外的快乐度提供+1%[ICON_STRENGTH]战斗力，最高25%。
-				[NEWLINE][ICON_BULLET]防御时能够使进攻的单位失去全部[ICON_MOVES]移动力。
-			</Text>
+			<Text>[ICON_BULLET]Each point of excess Happiness in your empire provides +2% [ICON_STRENGTH]Combat Strength, up to 50%.[NEWLINE][ICON_BULLET]When defending, it strips attacking units of all their [ICON_MOVES]Movement.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY2">
-			<Text>西极天马</Text>
+			<Text>Heavenly Horses of the Far West</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY2_HELP">
-			<Text>
-				[ICON_BULLET]文明每点额外的马匹资源提供+1%[ICON_STRENGTH]战斗力，最高25%。
-				[NEWLINE][ICON_BULLET]+1[ICON_MOVES]移动力。
-			</Text>
+			<Text>[ICON_BULLET]Each point of excess Horses in your empire provides +2% [ICON_STRENGTH]Combat Strength, up to 50%.[NEWLINE][ICON_BULLET]+2 [ICON_MOVES]Movement.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY4">
-			<Text>东方军团</Text>
+			<Text>Legions of the East</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY4_HELP">
-			<Text>
-				[ICON_BULLET]先手远程打击火力的伤害比例提升。
-				[NEWLINE][ICON_BULLET]1格内的每个拥有[COLOR_POSITIVE_TEXT]佽飞射士彍强弩[ENDCOLOR]晋升的单位为[COLOR_POSITIVE_TEXT]东方军团[ENDCOLOR]增加5%[ICON_STRENGTH]战斗力（上限50%）。
-			</Text>
+			<Text>[ICON_BULLET]Increases the damage share of its opening ranged strike.[NEWLINE][ICON_BULLET]Each unit within 1 tile that has the [COLOR_POSITIVE_TEXT]Cifei Archers' Strong Crossbows[ENDCOLOR] promotion grants [COLOR_POSITIVE_TEXT]Legions of the East[ENDCOLOR] +5% [ICON_STRENGTH]Combat Strength (maximum 50%).</Text>
 		</Row>
-		<!--*******************************历史加成系统2：汉室宝物*******************************-->
-		<!-- 汉高斩白蛇剑
-		孔子屐
-		王莽头 -->
-		<!-- 有心情再做 -->
-		<!--*******************************建筑*******************************-->
+		<!--******************************* Historical bonus system 2: Han treasures *******************************-->
+		<!-- The sword that slew the white serpent
+		Confucius' clogs
+		Wang Mang's head -->
+		<!-- to be added when time allows -->
+		<!--******************************* Buildings *******************************-->
 
 		<Row Tag="TXT_KEY_BUILDING_DUHU_DUMMY_DESC">
-			<Text>郡国</Text>
+			<Text>Commanderies and Principalities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_DUHU_DUMMY_HELP">
-			<Text>郡国</Text>
+			<Text>Commanderies and Principalities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_DUHU_DUMMY_PEDIA">
-			<Text>所谓郡是指郡县，国是指封国，而郡国制则为西汉初实行的一种政治制度。郡和封国同是汉初地方高级的行政区划，郡直属于中央，封国则由分封诸王统治。由是二者并行，使全国形成封国与郡国并存的郡国制度。但由于时间一久，封国势力逐渐坐大，形成尾大不掉之势，中央难于驾驭。故文帝时，贾谊曾建议削弱诸侯；至景帝，晁错更进一步提议削减诸王封地，由是诸王为求保障自身利益，起兵反对汉室，史称「七国之乱」。及后景帝派周亚夫平定叛乱，诸王被杀。自此，景帝将王国军政大权、官吏任免权全归中央，分封王国名存实亡。</Text>
+			<Text>Jun means a commandery and guo an enfeoffed principality, and the commandery-principality system was a political institution practiced in the early Western Han. Commanderies and principalities were alike top-level local administrative divisions of the early Han: commanderies answered directly to the central government, while principalities were ruled by enfeoffed kings. The two ran side by side, giving the empire a system in which principalities and commanderies coexisted. In time, however, the principalities grew too strong for the center to control, becoming a tail too heavy to wag. So under Emperor Wen, Jia Yi proposed weakening the marquises, and under Emperor Jing, Chao Cuo went further and proposed cutting back the kings' fiefs. To defend their own interests the kings raised troops against the Han house - the event known to history as the Rebellion of the Seven States. Emperor Jing then sent Zhou Yafu to put the revolt down, and the kings were killed. From that point Emperor Jing returned to the central government all military and administrative authority over the kingdoms, including the power to appoint and dismiss officials, and the enfeoffed kingdoms survived in name alone.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_DUHU_DESC">
-			<Text>都护府</Text>
+			<Text>[ICON_HAN_DUHU]Protectorate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_DUHU_HELP">
@@ -324,43 +296,31 @@
 				[NEWLINE][ICON_BULLET]Grants 1 [COLOR_POSITIVE_TEXT]Cifei Archer[ENDCOLOR] when completed.
 			</Text>
 		</Row>
-		<!-- [NEWLINE][ICON_BULLET]盟友城邦人口增长、诞生军事单位时，文化/航海/军事/商业/宗教城邦分别为本城提供[ICON_CULTURE]文化/[ICON_FOOD]粮食/[ICON_PRODUCTION]工业/[ICON_GOLD]金钱/[ICON_PEACE]信仰产出。 -->
-		<!-- [NEWLINE][ICON_BULLET]盟友城邦+50[ICON_STRENGTH]城防，+5全产出。 -->
+		<!-- [NEWLINE][ICON_BULLET]When an allied City-State grows in population or trains a military unit, Cultural/Maritime/Militaristic/Mercantile/Religious City-States grant this city [ICON_CULTURE]Culture/[ICON_FOOD]Food/[ICON_PRODUCTION]Production/[ICON_GOLD]Gold/[ICON_PEACE]Faith respectively. -->
+		<!-- [NEWLINE][ICON_BULLET]Allied City-States gain +50 [ICON_STRENGTH]City Defense and +5 to all yields. -->
 
 		<Row Tag="TXT_KEY_BUILDING_DUHU_PEDIA">
-			<Text>
-				西域都护府是汉朝时期在西域（今新疆）设置的管辖机构。西域都护是汉代西域官阶最高的官职。
-				[NEWLINE]“都护”是汉西域地方最高长官，“秩比二千石”，相当于汉地的“郡都尉”。“郡都尉”是一郡首脑太守的副职，掌管军事。西域因地位特殊，故设“都护”，实际上与郡级区划相等。
-				[NEWLINE]其主要职责在于守境安土，协调西域各国间的矛盾和纠纷，制止外来势力的侵扰，维护西域地方的社会秩序，确保丝绸之路的畅通。
-				[NEWLINE]“都护”统管着大宛以东、乌孙以南的三十多个国家，各国“自译长、域长、君、监、吏、大禄、百长、千长、都尉、且渠、当户、将、相至侯王，皆佩汉印绶”，确认是汉的官员。
-			</Text>
+			<Text>The Western Regions Protectorate was the governing institution established by the Han dynasty in the Western Regions (present-day Xinjiang). The Protector-General of the Western Regions was the highest office in the Han administration of the region.[NEWLINE]The "Protector-General" was the supreme governor of the Han Western Regions, "ranked equivalent to 2,000 shi," the equal of a commandery commandant in the Han heartland. A commandery commandant was the deputy of a commandery's governor and was charged with military affairs. Because the Western Regions held a special position, a "Protector-General" was appointed there, in practice the equal of a commandery-level division.[NEWLINE]His chief duties were to guard the borders and keep the land secure, to reconcile disputes and quarrels among the states of the Western Regions, to check intrusion by outside powers, to maintain local social order, and to keep the Silk Road open.[NEWLINE]The "Protector-General" governed more than thirty states east of Dayuan and south of Wusun, and in each state "from the interpreters and regional chiefs, the lords, supervisors and officials, the great lu, the hundred-chiefs and thousand-chiefs, the commandants, qiequ and danghu, up to the generals, ministers, marquises and kings, all wore Han seals and ribbons," confirming them as Han officials.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_TAIXUE_DESC">
-			<Text>太学</Text>
+			<Text>Taixue</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_TAIXUE_HELP">
-			<Text>
-				太学是国内的最高学府，建成后获得一项[COLOR_MAGENTA]免费政策[ENDCOLOR]。
-				[NEWLINE][ICON_BULLET]本城+25%[ICON_CULTURE]文化产出，每位[ICON_GREAT_WRITER][COLOR_MAGENTA]文学家[ENDCOLOR]+1[ICON_CULTURE]文化、[ICON_PEACE]信仰产出。
-				[NEWLINE][ICON_BULLET]建成后每座[COLOR_SELECTED_TEXT]城市[ENDCOLOR]获得一名[ICON_GREAT_WRITER][COLOR_MAGENTA]文学家[ENDCOLOR]席位，完成[COLOR_MAGENTA]传统政策[ENDCOLOR]使全国+10%[ICON_CULTURE]文化、[ICON_PEACE]信仰产出。
-				[NEWLINE][ICON_BULLET]必须在文明的所有[COLOR_SELECTED_TEXT]城市[ENDCOLOR]中建造[ICON_RESEARCH]学院。[ICON_PRODUCTION]建造花费随[COLOR_SELECTED_TEXT]城市[ENDCOLOR]数量增加。
-				[NEWLINE][ICON_BULLET]无需开启[COLOR_MAGENTA]美学政策[ENDCOLOR]树。
-				[NEWLINE][ICON_BULLET]学而优则仕，希望学子们能有好的表现，将来能给国家建言献策。
-			</Text>
+			<Text>The Taixue is the highest seat of learning in the realm, and grants a [COLOR_MAGENTA]free Social Policy[ENDCOLOR] when built.[NEWLINE][ICON_BULLET]This city gains +25% [ICON_CULTURE]Culture output, and each [ICON_GREAT_WRITER][COLOR_MAGENTA]Great Writer[ENDCOLOR] provides +1 [ICON_CULTURE]Culture and [ICON_PEACE]Faith output.[NEWLINE][ICON_BULLET]Once built, every [COLOR_SELECTED_TEXT]city[ENDCOLOR] gains one [ICON_GREAT_WRITER][COLOR_MAGENTA]Great Writer[ENDCOLOR] slot, and completing a [COLOR_MAGENTA]Tradition policy[ENDCOLOR] gives the whole empire +10% [ICON_CULTURE]Culture and [ICON_PEACE]Faith output.[NEWLINE][ICON_BULLET]An [ICON_RESEARCH]Academy must be built in all of the civilization's [COLOR_SELECTED_TEXT]cities[ENDCOLOR]. The [ICON_PRODUCTION]Production cost rises with the number of [COLOR_SELECTED_TEXT]cities[ENDCOLOR].[NEWLINE][ICON_BULLET]No need to open the [COLOR_MAGENTA]Aesthetics policy[ENDCOLOR] tree.[NEWLINE][ICON_BULLET]Excel in learning and you shall serve; may the students do well and one day offer counsel to the state.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_TAIXUE_PEDIA">
-			<Text>太学是中国古代的国立最高学府。太学之名始于西周。夏、商、周，大学的称谓各有不同，五帝时期的大学名为成均，在夏为东序，在商为右学，周代的大学名为上庠，在洛邑王城西郊。汉武帝时，采纳董仲舒“天人三策”，“愿陛下兴太学，置明师，以养天下之士”的建议，于京师长安设立太学。王莽时天下散乱“礼乐分崩，典文残落”，“四方学士多怀协图书，遁逃林薮”，太学零落。当东汉光武帝刘秀称帝后，戎马未歇，即先兴文教。东汉太学始创于建武五年十月(公元29年)，汉光武帝起营太学，访雅儒，采求经典阙文，四方学士云会京师洛阳，于是立五经博士。建武二十七年，建造的太学讲堂"长十（丈）丈，宽三丈"。永建六年(130)，汉顺帝诏修：赶学，"凡所造构二百四十房，千八百五十室"。每年用工徒竟达11．2万人，营建规模达到了空前的水平。至汉质帝时，太学生人数已有3万余人。[NEWLINE][NEWLINE]“太学”一词西周时已经有了，《大戴记》中说：“帝入太学，承师问道。”西周太学又名大学，天子和诸侯均设之，“，大学在郊，天子曰辟雍，诸侯曰泮宫”。不过辟雍和泮宫不是纯粹的大学，这地方亦如宫廷，贵族们常在这里祭祀、举行宴会、选拔武士、议定作战计划。打了胜仗，也到这里“献俘”“告功”。这是因为：“古人宫室无多，凡祭礼、军礼、学礼，及望气、治历、养老、习射、遵贤之典，咸行于明堂。而明堂、太庙、太学、灵台咸为一地。”上古虽然有太学，但明堂、太学混而不分，布政、祭祀、学习各种活动都搅和在一块儿，不具备封建教育的专业性与系统性，这只能说是太学的萌芽。</Text>
+			<Text>The Taixue was the highest state institution of learning in ancient China. Its name begins in the Western Zhou. In the Xia, Shang and Zhou the great school was called by different names: under the Five Emperors it was the Chengjun, in the Xia the Dongxu, in the Shang the Youxue, and in the Zhou the great school was the Shangxiang, in the western suburbs of the royal capital at Luoyi. Under Emperor Wu of Han, on the advice of Dong Zhongshu's "Three Memorials on Heaven and Humanity" - "may Your Majesty promote the Taixue, appoint enlightened teachers, and so nurture the scholars of the realm" - the Taixue was founded in the capital Chang'an. In Wang Mang's day the realm was in disarray, "rites and music fell apart and the classics and records were scattered"; "scholars from every quarter, clutching their books, fled into the marshes," and the Taixue dwindled. When Liu Xiu, Emperor Guangwu of Eastern Han, took the throne, he set about reviving letters and education before the fighting had ceased. The Eastern Han Taixue was founded in the tenth month of the fifth year of Jianwu (29 CE): Emperor Guangwu raised the Taixue, sought out learned Confucians and gathered the missing passages of the classics, scholars from all quarters assembled in the capital Luoyang, and the Erudites of the Five Classics were appointed. In the twenty-seventh year of Jianwu the lecture hall built for the Taixue measured "ten zhang long and three zhang wide." In the sixth year of Yongjian (130) Emperor Shun of Han ordered its repair: "in all, 240 buildings and 1,850 rooms were raised," and the annual labor force reached 112,000, a scale of construction without precedent. By the reign of Emperor Zhi of Han the Taixue held more than 30,000 students.[NEWLINE][NEWLINE]The word "Taixue" already existed in the Western Zhou; the Da Dai Ji says, "The emperor enters the Taixue and receives instruction from the teacher." The Western Zhou Taixue was also called the Great School and was established by the Son of Heaven and the feudal lords alike: "the Great School stood in the suburbs; that of the Son of Heaven was called the Biyong, that of the lords the Pangong." But the Biyong and the Pangong were not purely schools; like the palace itself, they were places where the nobility commonly sacrificed, held banquets, selected warriors and settled plans of war. After a victory they came here too to "present captives" and "report achievements." For, as it was said, "the ancients had few palaces and halls, and all sacrifices, military rites, rites of learning, and the ceremonies of reading the ethers, regulating the calendar, caring for the aged, practising archery and honoring the worthy were performed in the Mingtang. And the Mingtang, the ancestral temple, the Taixue and the Lingtai were all one place." High antiquity thus had its Taixue, but the Mingtang and the Taixue were undivided, with government, sacrifice and study all jumbled together; it had none of the professional and systematic character of a true education, and can only be called the germ of the Taixue.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_SIXUE">
-			<Text>[ICON_CULTURE]私学</Text>
+			<Text>[ICON_CULTURE]Private Academy</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_SIXUE_HELP">
-			<Text>提供一名[ICON_GREAT_WRITER][COLOR_MAGENTA]文学家[ENDCOLOR]席位，完成[COLOR_MAGENTA]传统政策[ENDCOLOR]使本城+10%[ICON_CULTURE]文化、[ICON_PEACE]信仰产出。</Text>
+			<Text>Provides one [ICON_GREAT_WRITER][COLOR_MAGENTA]Great Writer[ENDCOLOR] slot; completing a [COLOR_MAGENTA]Tradition policy[ENDCOLOR] gives this city +10% [ICON_CULTURE]Culture and [ICON_PEACE]Faith output.</Text>
 		</Row>
 
 		<Row>
@@ -389,387 +349,281 @@
 			</Text>
 		</Row>
 
-		<!--*******************************UU单位*******************************-->
+		<!--******************************* Unique units *******************************-->
 
 		<Row Tag="TXT_KEY_UNIT_HAN_CROSSBOWMAN">
-			<Text>佽飞射士</Text>
+			<Text>Cifei Archers</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HAN_CROSSBOWMAN_HELP">
-			<Text>
-				[COLOR_POSITIVE_TEXT]佽飞射士[ENDCOLOR]是大汉的特有单位，只能通过驿传赠送获得，可以建造[COLOR_POSITIVE_TEXT]汉塞[ENDCOLOR]。
-				[NEWLINE][ICON_BULLET]驻扎于[COLOR_POSITIVE_TEXT]丝路驿站[ENDCOLOR]时，每回合获得相当于远程最大[ICON_STRENGTH]攻击力/4的[ICON_GOLD]金钱。
-				[NEWLINE][ICON_BULLET]驻扎于[COLOR_POSITIVE_TEXT]汉塞[ENDCOLOR]时，每回合额外回复5点血量，获得相当于基础远程[ICON_STRENGTH]战斗力/10的[ICON_CULTURE]文化。
-				[NEWLINE][ICON_BULLET]根据驻守回合数可造成额外伤害，最多额外增加[COLOR_POSITIVE_TEXT]5[ENDCOLOR]点。
-				[NEWLINE][ICON_BULLET]所攻击的敌人失去全部[ICON_MOVES]移动力。
-			</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Cifei Archers[ENDCOLOR] are a unique unit of the Han that can be obtained only as a gift delivered by the courier relay, and can build a [COLOR_POSITIVE_TEXT]Han Fort[ENDCOLOR].[NEWLINE][ICON_BULLET]While garrisoned in a [COLOR_POSITIVE_TEXT]Silk Road Post[ENDCOLOR], gain [ICON_GOLD]Gold each turn equal to 1/4 of its maximum [ICON_STRENGTH]Ranged Combat Strength.[NEWLINE][ICON_BULLET]While garrisoned in a [COLOR_POSITIVE_TEXT]Han Fort[ENDCOLOR], heal an additional 5 HP each turn and gain [ICON_CULTURE]Culture equal to 1/10 of its base [ICON_STRENGTH]Ranged Combat Strength.[NEWLINE][ICON_BULLET]Deals additional damage according to the number of turns garrisoned, up to [COLOR_POSITIVE_TEXT]5[ENDCOLOR] extra.[NEWLINE][ICON_BULLET]Enemies it attacks lose all their [ICON_MOVES]Movement.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_CIV5_HAN_CROSSBOWMAN_TEXT">
-			<Text>
-				西汉兵士，属佽飞令，屯上林苑中，射飞禽以供宗庙、太官。兼从征伐。宣帝、元帝时均曾征发佽飞射士，会同诸军击西羌。
-				[NEWLINE]大黄弩，又称黄肩弩，是中国著名冷兵器，是汉代制作的弩。弩是古代兵车战法中的重要组成部分。是步兵有效克制骑兵的一种武器。
-			</Text>
+			<Text>Soldiers of the Western Han owed service to the Cifei Command and were garrisoned in Shanglin Park, where they shot birds for the ancestral temple and the imperial table; they also marched on campaign. Under Emperors Xuan and Yuan, Cifei Archers were mustered to join the other armies in striking the Qiang.[NEWLINE]The Dahuang crossbow, also called the Huangjian crossbow, is a famous Chinese cold weapon: a crossbow made in the Han dynasty. The crossbow was an essential part of ancient chariot warfare, and a weapon with which infantry could effectively check cavalry.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_CROSSBOWMAN">
-			<Text>佽飞射士彍强弩</Text>
+			<Text>Cifei Archers' Strong Crossbows</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_CROSSBOWMAN_HELP">
-			<Text>
-				[ICON_BULLET]驻扎于[COLOR_POSITIVE_TEXT]丝路驿站[ENDCOLOR]时，每回合获得相当于远程最大[ICON_STRENGTH]攻击力的[ICON_GOLD]金钱。
-				[NEWLINE][ICON_BULLET]驻扎于[COLOR_POSITIVE_TEXT]汉塞[ENDCOLOR]时，每回合额外回复5点血量，获得相当于基础远程[ICON_STRENGTH]战斗力的[ICON_CULTURE]文化。
-				[NEWLINE][ICON_BULLET]根据驻守回合数可造成额外伤害，最多额外增加[COLOR_POSITIVE_TEXT]5[ENDCOLOR]点。
-				[NEWLINE][ICON_BULLET]所攻击的敌人失去全部[ICON_MOVES]移动力。
-			</Text>
+			<Text>[ICON_BULLET]While garrisoned in a [COLOR_POSITIVE_TEXT]Silk Road Post[ENDCOLOR], gain [ICON_GOLD]Gold each turn equal to its maximum [ICON_STRENGTH]Ranged Combat Strength.[NEWLINE][ICON_BULLET]While garrisoned in a [COLOR_POSITIVE_TEXT]Han Fort[ENDCOLOR], heal an additional 5 HP each turn and gain [ICON_CULTURE]Culture equal to its base [ICON_STRENGTH]Ranged Combat Strength.[NEWLINE][ICON_BULLET]Deals additional damage according to the number of turns garrisoned, up to [COLOR_POSITIVE_TEXT]5[ENDCOLOR] extra.[NEWLINE][ICON_BULLET]Enemies it attacks lose all their [ICON_MOVES]Movement.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_XILIUYING">
-			<Text>细柳营</Text>
+			<Text>Xiliu Camp</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_XILIUYING_HELP">
-			<Text>
-				[COLOR_POSITIVE_TEXT]细柳营[ENDCOLOR]是大汉的特色单位，代替[COLOR_POSITIVE_TEXT]长枪兵[ENDCOLOR]，解锁科技提前至[COLOR_CYAN]工程学[ENDCOLOR]，可以建造[COLOR_POSITIVE_TEXT]汉塞[ENDCOLOR]。
-				[NEWLINE][ICON_BULLET]列阵迎敌：防御时造成的伤害+5，自带+33%[ICON_STRENGTH]防御力，每点未使用的[ICON_MOVES]移动力+15%[ICON_STRENGTH]防御力，且每回合[COLOR_POSITIVE_TEXT]额外恢复[ENDCOLOR]20生命。在没有时代优势的情况下几乎无法正面突破细柳营的防线。
-				[NEWLINE][ICON_BULLET]坚壁营垒：对抗[ICON_PROMOTION_INFANTRY_COMBAT][COLOR_POSITIVE_TEXT]重装步兵[ENDCOLOR]、[ICON_PROMOTION_ARCHERY_COMBAT][COLOR_POSITIVE_TEXT]陆军远程[ENDCOLOR]、[ICON_PROMOTION_HITANDRUN][COLOR_POSITIVE_TEXT]陆军游猎[ENDCOLOR]、[ICON_PROMOTION_GUNPOWDER_INFANTRY][COLOR_POSITIVE_TEXT]火药步兵[ENDCOLOR]时+100%[ICON_STRENGTH]防御力。[COLOR_POSITIVE_TEXT][ENDCOLOR]
-			</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Xiliu Camp[ENDCOLOR] is a unique unit of the Han; it replaces the [COLOR_POSITIVE_TEXT]Pikeman[ENDCOLOR], its unlocking technology comes earlier, at [COLOR_CYAN]Engineering[ENDCOLOR], and it can build a [COLOR_POSITIVE_TEXT]Han Fort[ENDCOLOR].[NEWLINE][ICON_BULLET]Form Ranks to Meet the Enemy: +5 damage when defending, +33% [ICON_STRENGTH]Defense, +15% [ICON_STRENGTH]Defense for each unused point of [ICON_MOVES]Movement, and [COLOR_POSITIVE_TEXT]heals an additional[ENDCOLOR] 20 HP each turn. Without an era advantage, the Xiliu Camp's line is nearly impossible to break head-on.[NEWLINE][ICON_BULLET]Solid Walls and Camps: +100% [ICON_STRENGTH]Defense against [ICON_PROMOTION_INFANTRY_COMBAT][COLOR_POSITIVE_TEXT]Heavy Infantry[ENDCOLOR], [ICON_PROMOTION_ARCHERY_COMBAT][COLOR_POSITIVE_TEXT]Land Ranged[ENDCOLOR], [ICON_PROMOTION_HITANDRUN][COLOR_POSITIVE_TEXT]Land Skirmisher[ENDCOLOR] and [ICON_PROMOTION_GUNPOWDER_INFANTRY][COLOR_POSITIVE_TEXT]Gunpowder Infantry[ENDCOLOR].[COLOR_POSITIVE_TEXT][ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_CIV5_XILIUYING_TEXT">
-			<Text>细柳营是指周亚夫当年驻扎在细柳的部队。文帝后元四年（公元前160年），老上稽粥单于死，其子军臣立为单于，仍以中行说为亲信，积极准备攻汉。文帝后元六年（公元前158年），军臣单于拒绝和亲之约，对汉发动战争。他以6万骑兵，分两路，每路3万骑，分别侵入上郡及云中郡，杀略甚众。刘恒急忙以中大夫令勉为车骑将军，率军进驻飞狐（今山西上党）；以原楚相苏意为将军，将兵入代地，进驻句注（今山西雁门关附近）；又派将军张武屯兵北地，同时，置三将军，其中命河内守周亚夫驻屯细柳，祝兹侯徐悍驻棘门，宗正刘礼驻霸上，保卫长安。由于周亚夫治军有方最后赢取了胜利，所以他的部队称为细柳营。[NEWLINE][NEWLINE] 文帝之后六年，匈奴大入边。乃以宗正刘礼为将军，军霸上；祝兹侯徐厉为将军，军棘门；以河内守亚夫为将军，军细柳，以备胡。[NEWLINE][NEWLINE] 上自劳军。至霸上及棘门军，直驰入，将以下骑送迎。已而之细柳军，军士吏被甲，锐兵刃，彀弓弩，持满。天子先驱至，不得入。先驱曰：“天子且至！”军门都尉曰：“将军令曰：‘军中闻将军令，不闻天子之诏。’”居无何，上至，又不得入。于是上乃使使持节诏将军：“吾欲入劳军。”亚夫乃传言开壁门。壁门士吏谓从属车骑曰：“将军约，军中不得驱驰。”于是天子乃按辔徐行。至营，将军亚夫持兵揖曰：“介胄之士不拜，请以军礼见。”天子为动，改容式车，使人称谢：“皇帝敬劳将军。”成礼而去。[NEWLINE][NEWLINE] 既出军门，群臣皆惊。文帝曰：“嗟呼，此真将军矣！曩者霸上、棘门军，若儿戏耳，其将固可袭而虏也。至于亚夫，可得而犯邪？”称善者久之。</Text>
+			<Text>Xiliu Camp refers to the troops Zhou Yafu stationed at Xiliu. In the fourth year of Houyuan under Emperor Wen (160 BC), the Laoshang Jizhou Chanyu died and his son Junchen became Chanyu; he kept Zhonghang Shuo as his confidant and actively prepared to attack the Han. In the sixth year of Houyuan (158 BC), the Junchen Chanyu repudiated the marriage alliance and made war on the Han. With 60,000 cavalry in two columns of 30,000 each, he invaded the Shang and Yunzhong commanderies, killing and plundering in great numbers. Liu Heng hastily made the Grand Palace Grandee Ling Mian General of Chariots and Cavalry and sent him to Feihu (present-day Shangdang in Shanxi); made Su Yi, former chancellor of Chu, a general and sent him into the Dai region to Juzhu (near present-day Yanmen Pass in Shanxi); and sent General Zhang Wu to camp in Beidi. At the same time he set up three generals: the governor of Henei, Zhou Yafu, was stationed at Xiliu; the Marquis of Zhuzi, Xu Han, at Jimen; and the imperial clan officer Liu Li at Bashang, to guard Chang'an. Because Zhou Yafu's discipline of his army won the day, his troops were called the Xiliu Camp.[NEWLINE][NEWLINE]In the sixth year after Emperor Wen's reign, the Xiongnu made a great incursion across the border. Liu Li, the imperial clan officer, was made a general and camped at Bashang; Xu Li, Marquis of Zhuzi, was made a general and camped at Jimen; and Yafu, governor of Henei, was made a general and camped at Xiliu, to guard against the Hu.[NEWLINE][NEWLINE]The emperor went in person to encourage the armies. At Bashang and Jimen his train galloped straight in, and the officers and men below the rank of general sent him off and welcomed him on horseback. Then he came to the Xiliu army: the officers and soldiers wore armor, their blades were sharpened, their crossbows drawn to the full. The emperor's outriders arrived and could not enter. The outriders said, 'The Son of Heaven is coming!' The colonel at the camp gate answered: 'The general's orders say: in the army one hears the general's orders, not the edicts of the Son of Heaven.' Before long the emperor arrived and again could not enter. Thereupon the emperor sent an envoy with the tally to summon the general: 'I wish to enter and encourage the army.' Only then did Yafu give the word to open the gate of the rampart. The officer at the gate said to the imperial retainers and chariots: 'The general's rule is that no one may gallop within the camp.' So the Son of Heaven checked his reins and went slowly. Reaching the camp, General Yafu, weapon in hand, bowed and said: 'A man in armor does not make obeisance; I ask leave to greet you with the rites of the army.' The emperor was moved, his expression changed, and he leaned on the crossbar of his chariot; he sent a man to acknowledge the courtesy: 'The emperor respectfully encourages the general.' The ceremony done, he departed.[NEWLINE][NEWLINE]Once outside the camp gate, the assembled ministers were all astonished. Emperor Wen said: 'Ah, this is a true general! The armies at Bashang and Jimen were no better than children at play; their generals could certainly have been surprised and taken. As for Yafu, could anyone dare to lay hands on him?' He praised him for a long while.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_XILIUYING">
-			<Text>细柳连营石堑牢</Text>
+			<Text>Linked Camps and Stone Trenches</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_XILIUYING_HELP">
-			<Text>
-				[ICON_BULLET]列阵迎敌：防御时造成的伤害+5，自带+33%[ICON_STRENGTH]防御力，每点未使用的[ICON_MOVES]移动力+15%[ICON_STRENGTH]防御力，且每回合[COLOR_POSITIVE_TEXT]额外恢复[ENDCOLOR]20生命。在没有时代优势的情况下几乎无法正面突破细柳营的防线。
-				[NEWLINE][ICON_BULLET]坚壁营垒：对抗[ICON_PROMOTION_INFANTRY_COMBAT][COLOR_POSITIVE_TEXT]重装步兵[ENDCOLOR]、[ICON_PROMOTION_ARCHERY_COMBAT][COLOR_POSITIVE_TEXT]陆军远程[ENDCOLOR]、[ICON_PROMOTION_HITANDRUN][COLOR_POSITIVE_TEXT]陆军游猎[ENDCOLOR]、[ICON_PROMOTION_GUNPOWDER_INFANTRY][COLOR_POSITIVE_TEXT]火药步兵[ENDCOLOR]时+100%[ICON_STRENGTH]防御力。[COLOR_POSITIVE_TEXT][ENDCOLOR]
-			</Text>
+			<Text>[ICON_BULLET]Form Ranks to Meet the Enemy: +5 damage when defending, +33% [ICON_STRENGTH]Defense, +15% [ICON_STRENGTH]Defense for each unused point of [ICON_MOVES]Movement, and [COLOR_POSITIVE_TEXT]heals an additional[ENDCOLOR] 20 HP each turn. Without an era advantage, the Xiliu Camp's line is nearly impossible to break head-on.[NEWLINE][ICON_BULLET]Solid Walls and Camps: +100% [ICON_STRENGTH]Defense against [ICON_PROMOTION_INFANTRY_COMBAT][COLOR_POSITIVE_TEXT]Heavy Infantry[ENDCOLOR], [ICON_PROMOTION_ARCHERY_COMBAT][COLOR_POSITIVE_TEXT]Land Ranged[ENDCOLOR], [ICON_PROMOTION_HITANDRUN][COLOR_POSITIVE_TEXT]Land Skirmisher[ENDCOLOR] and [ICON_PROMOTION_GUNPOWDER_INFANTRY][COLOR_POSITIVE_TEXT]Gunpowder Infantry[ENDCOLOR].[COLOR_POSITIVE_TEXT][ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HUOQUBING_RIDER">
-			<Text>冠军骠骑</Text>
+			<Text>Champion Cavalier</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HUOQUBING_RIDER_HELP">
-			<Text>
-				[COLOR_POSITIVE_TEXT]冠军骠骑[ENDCOLOR]是大汉的特色单位，代替[COLOR_POSITIVE_TEXT]骑手[ENDCOLOR]，且拥有更高的战斗力（32[ICON_STRENGTH]），可以建造[COLOR_POSITIVE_TEXT]汉塞[ENDCOLOR]。
-				[NEWLINE][ICON_BULLET]封狼居胥：来自维天有汉的额外伤害+50%。
-				[NEWLINE][ICON_BULLET]马踏匈奴：自带+1[ICON_MOVES]移动力，且[ICON_MOVES]移动不受地形影响，每点已使用的[ICON_MOVES]移动力增加10%[ICON_STRENGTH]攻击力。
-			</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Champion Cavalier[ENDCOLOR] is a unique unit of the Han; it replaces the [COLOR_POSITIVE_TEXT]Horseman[ENDCOLOR], has higher Combat Strength (32[ICON_STRENGTH]), and can build a [COLOR_POSITIVE_TEXT]Han Fort[ENDCOLOR].[NEWLINE][ICON_BULLET]Sacrifice at Langjuxu: +50% extra damage from The Vast Heaven Has Han.[NEWLINE][ICON_BULLET]Horses Trample the Xiongnu: +1 [ICON_MOVES]Movement, and its [ICON_MOVES]Movement is not affected by terrain; each point of [ICON_MOVES]Movement already used grants +10% [ICON_STRENGTH]Combat Strength.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_CIV5_HUOQUBING_RIDER_TEXT">
-			<Text>《史记·卫将军骠骑列传》：“元狩二年春，以冠军侯去病为骠骑将军。”[NEWLINE][NEWLINE]作为农耕文明的中华大地，其实一直缺乏培养骑兵部队的沃土，骑兵作为一种贵族部队，除了战马培养贵以外，骑兵的人才培养也是一种需要长期投入的成本。而中国历代上，能够长期延续这种贵族传统的时期本就不多。而且因为各种政治因素，出身边疆的骑士很难成为朝中重臣，朝中无人不好办事，这就导致历代中华朝代在与草原民族的对攻战斗中往往处于劣势。[NEWLINE][NEWLINE]霍去病，汉朝大将军卫青的外甥，汉武帝皇后卫子夫的内侄，汉武帝亲自调教的得意门生兼大弟子。自幼在皇宫里长大，从上到下便流满着贵族的血，有资料记载，霍去病吃饭可谓是割不正不食，在军中行军也必带厨子。但是，正因为诸多元素成就了中华历史上一名骑兵指挥大师。霍去病出生的时机刚好是汉朝最为鼎盛的时期，汉武帝正在大规模的组织骑兵部队。[NEWLINE][NEWLINE]元朔六年（公元前123年），十七岁的霍去病被汉武帝任命为骠姚校尉（故霍去病又称霍骠姚），随卫青击匈奴于漠南（今蒙古高原大沙漠以南），与轻勇骑八百直弃大军数百里赴利，斩捕首虏过当，斩获敌人2028人，其中包括相国、当户的官员，同时也斩杀了单于的祖父辈籍若侯产（籍若侯乃封号，名产），并且俘虏了单于的叔父罗姑比，勇冠全军，以一千六百户受封冠军侯。[NEWLINE][NEWLINE]霍去病的初展锋芒让汉武帝大喜过望，霍去病的成功成才让汉武帝的雄才大略得到了展望，比如，在霍去病取得初战胜利后，汉武帝便下令改年号由元朔变为元狩，实际上便是一次巨大的战略转折点。我们不妨来分析一下，汉武帝改年号都是有其特殊意义的，比如，建元年间，是汉武帝初登大位却尚未掌权的期间，建元，着力于建的意思；元光年间，是汉武帝正式掌权的时间，元光，建元，元光，即发扬光大的意思；元朔，是纪念卫青摧毁匈奴龙城圣地的年号，元朔，意思便是期图朔方的意思，即，意在收复河套草原；元狩，重在“狩”字，意思是汉庭对对匈奴的态度倾向于“狩”，即游猎一般。从这些年号上便可以看出其中相应的战略意义。[NEWLINE][NEWLINE]元狩二年（公元前121年），汉武帝任命十九岁的霍去病为骠骑将军。于春、夏两次率兵出击占据河西（今河西走廊及湟水流域）地区浑邪王、休屠王部，歼敌4万余人。俘虏匈奴王5人及王母、单于阏氏、王子、相国、将军等120多人，同年秋，奉命迎接率众降汉的匈奴浑邪王，在部分降众变乱的紧急关头，率部驰入匈奴军中，斩杀变乱者，稳定了局势，浑邪王得以率4万余众归汉。从此，汉朝控制了河西地区，为打通了西域道路奠定基础。匈奴为此悲歌：“失我祁连山，使我六畜不蕃息；失我焉支山，使我嫁妇无颜色。”[NEWLINE][NEWLINE]霍去病的作战方略可以说是对汉军战术观念的革新。他的作战可谓是迂回纵深，穿插包围，以最快的速度完成迂回穿插，对匈奴实行合围，从最薄弱的环节入手对其实行毁灭性打击，从而调动敌军，按着敌军最不痛快的方式与敌军打仗，在机动战的支持下让敌军疲于奔命。关于霍去病征西，仅率领一万余骑，这是一支从八万骑兵中选拔出来的精锐之师，霍去病仔细的计算了沿途的补给能力，恰好就够供养一万骑的兵马，在霍去病西征中，全军不带粮草辎重，一律就地取食取水。河西战役使得匈奴右贤西线诸王战败投降，匈奴失去了西边对汉庭的进攻威胁。伊稚斜单于被迫后撤，将王庭以及大部分的民众牛羊等北迁，在漠南仅留下作战部队，这是匈奴帝国的一次战略后撤。</Text>
+			<Text>The Records of the Grand Historian, in the chapter 'Biographies of General Wei and the Cavalier': 'In the spring of the second year of Yuanshou, Qu Bing, Marquis of Champion, was made General of the Cavalier.'[NEWLINE][NEWLINE]China, an agrarian civilization, has in truth always lacked the soil in which cavalry could be raised. Cavalry was an aristocratic arm: beyond the expense of breeding warhorses, the training of riders was itself a cost that demanded long-term investment. The periods of Chinese history that could sustain such an aristocratic tradition for long were few. And because of various political factors, a horseman from the frontier could rarely become a high minister at court, and with no patron at court affairs were hard to manage, which left successive Chinese dynasties at a disadvantage in head-on contests with the steppe peoples.[NEWLINE][NEWLINE]Huo Qubing was a nephew of the Han grand general Wei Qing and of Empress Wei Zifu, and a prized pupil and foremost disciple trained by Emperor Wu himself. Raised in the palace from childhood, he had aristocratic blood in him from top to bottom; records say that Huo Qubing would not eat meat that had not been cut properly, and that he took his own cooks with him on campaign. Yet precisely these elements made him one of the great cavalry commanders of Chinese history. He was born at the very height of Han power, when Emperor Wu was organizing cavalry armies on a grand scale.[NEWLINE][NEWLINE]In the sixth year of Yuanshuo (123 BC), at the age of seventeen, Huo Qubing was appointed by Emperor Wu Colonel of the Piaoyao Cavalry (hence he was also called Huo Piaoyao), and rode with Wei Qing against the Xiongnu south of the desert (the region south of the great Gobi of the Mongolian plateau). With eight hundred light and daring horsemen he left the main army and rode several hundred li for the advantage, killing and capturing more than his share: 2,028 of the enemy, among them officials such as a chancellor and a danghu, and he also killed Jiruo Hou Chan, of the Chanyu's grandfather's generation (Jiruo Hou was a title, Chan a personal name), and took prisoner Luogubi, the Chanyu's uncle. His valor crowned the whole army, and he was enfeoffed as Marquis of Champion with 1,600 households.[NEWLINE][NEWLINE]Huo Qubing's first display of brilliance delighted Emperor Wu beyond measure, and his rise gave the emperor's grand designs their horizon. After Huo Qubing's first victory, for instance, Emperor Wu ordered the era name changed from Yuanshuo to Yuanshou, which was in fact a great strategic turning point. It is worth noting that each of Emperor Wu's era-name changes carried a special meaning. Jianyuan marked the years when he had ascended the throne but not yet taken power, and it dwelt on the word jian, to establish. Yuanguang marked the time when he formally took power, guang meaning to spread and make great. Yuanshuo commemorated Wei Qing's destruction of the Xiongnu's sacred city of Longcheng, shuo pointing to the north, that is, to the recovery of the Ordos grasslands. Yuanshou turned on the word shou, hunting, meaning that the Han court's attitude toward the Xiongnu tended toward the hunt. From such era names the strategic meaning of each period can be read.[NEWLINE][NEWLINE]In the second year of Yuanshou (121 BC), Emperor Wu appointed the nineteen-year-old Huo Qubing General of the Cavalier. In spring and again in summer he led troops against the forces of the Hunye King and the Xiutu King, who held the Hexi region (the Hexi Corridor and the Huangshui valley), annihilating more than 40,000 of the enemy. He took prisoner five Xiongnu kings, along with more than 120 members of their families and courts: the king's mother, the Chanyu's consort, princes, chancellors, generals and others. In the autumn of the same year he was ordered to receive the Hunye King, who was coming with his people to submit to the Han. At the critical moment when part of the surrendering host mutinied, he rode with his troops into the Xiongnu camp, cut down the mutineers and steadied the situation, so that the Hunye King was able to bring more than 40,000 people over to the Han. From then on the Han controlled the Hexi region, laying the foundation for opening the road to the Western Regions. The Xiongnu sang in grief: 'We have lost our Qilian Mountains, and our six kinds of livestock no longer thrive; we have lost our Yanzhi Mountains, and our married women have lost their beauty.'[NEWLINE][NEWLINE]Huo Qubing's way of war was nothing less than a renewal of Han tactical thinking. His campaigns were deep turning movements, penetrations and envelopments, completing the sweep and the encirclement at the greatest possible speed, closing on the Xiongnu and striking a destroying blow at their weakest link, so that the enemy was drawn about and fought in the manner least agreeable to him, worn out by marching while mobile warfare set the tempo. For his western campaign Huo Qubing led just over ten thousand horsemen, a picked force drawn from eighty thousand; he calculated the carrying capacity of the country along the route, which was just enough to supply a column of ten thousand, and on that march the army took no grain or baggage at all, living off the land for food and water. The Hexi campaign brought the defeat and submission of the Xiongnu kings of the right wing on the western front, and the Xiongnu lost their western threat against the Han court. The Yizhixie Chanyu was forced to withdraw, moving his court and most of his people and herds north and leaving only fighting troops south of the desert: a strategic retreat of the Xiongnu empire.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HUOQUBING_RIDER">
-			<Text>初随骠骑战渔阳</Text>
+			<Text>With the Cavalier at Yuyang</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HUOQUBING_RIDER_HELP">
-			<Text>
-				[NEWLINE][ICON_BULLET]封狼居胥：来自维天有汉的额外伤害+50%。
-				[NEWLINE][ICON_BULLET]马踏匈奴：自带+1[ICON_MOVES]移动力，且[ICON_MOVES]移动不受地形影响，每点已使用的[ICON_MOVES]移动力增加10%[ICON_STRENGTH]战斗力。
-			</Text>
+			<Text>[NEWLINE][ICON_BULLET]Sacrifice at Langjuxu: +50% extra damage from The Vast Heaven Has Han.[NEWLINE][ICON_BULLET]Horses Trample the Xiongnu: +1 [ICON_MOVES]Movement, and its [ICON_MOVES]Movement is not affected by terrain; each point of [ICON_MOVES]Movement already used grants +10% [ICON_STRENGTH]Combat Strength.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HAN_VASSAL_MOUNTEDXBOW">
-			<Text>乌孙弓骑兵</Text>
+			<Text>Wusun Horse Archer</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HAN_VASSAL_MOUNTEDXBOW_HELP">
-			<Text>
-				[COLOR_POSITIVE_TEXT]乌孙弓骑兵[ENDCOLOR]是大汉特有的古典陆军轻骑兵辅助单位，死亡时不会造成人口损失，只能在完成城邦任务时获得，可以建造[COLOR_POSITIVE_TEXT]汉塞[ENDCOLOR]。
-				[NEWLINE][ICON_BULLET]3格内的每个[COLOR_POSITIVE_TEXT]冠军骠骑[ENDCOLOR]为[COLOR_POSITIVE_TEXT]乌孙弓骑兵[ENDCOLOR]增加15%[ICON_STRENGTH]战斗力。
-				[NEWLINE][ICON_BULLET]每个新产生的[COLOR_POSITIVE_TEXT]冠军骠骑[ENDCOLOR]或新发现的城邦增加1点基础[ICON_STRENGTH]战斗力，升级后可保留。
-				[NEWLINE][ICON_BULLET]可通过远程攻击中立或友方单位获取相当于造成伤害的[ICON_PEACE]信仰，随时代增加。
-				[NEWLINE][ICON_BULLET]可通过远程攻击敌方单位获取相当于造成伤害的[ICON_RESEARCH]科研，随时代增加。
-				[NEWLINE][ICON_BULLET]每次近战攻击回复2[ICON_MOVES]移动力，每次远程攻击回复10血量。
-				[NEWLINE][ICON_BULLET]驻扎于[COLOR_POSITIVE_TEXT]丝路驿站[ENDCOLOR]时，回合开始时额外+2[ICON_MOVES]移动力。
-			</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Wusun Horse Archer[ENDCOLOR] is a unique classical light cavalry support unit of the Han; its death costs no population. It can be obtained only by completing a City-State quest, and can build a [COLOR_POSITIVE_TEXT]Han Fort[ENDCOLOR].[NEWLINE][ICON_BULLET]Each [COLOR_POSITIVE_TEXT]Champion Cavalier[ENDCOLOR] within 3 tiles grants the [COLOR_POSITIVE_TEXT]Wusun Horse Archer[ENDCOLOR] +15% [ICON_STRENGTH]Combat Strength.[NEWLINE][ICON_BULLET]Each newly created [COLOR_POSITIVE_TEXT]Champion Cavalier[ENDCOLOR] or newly met City-State grants +1 base [ICON_STRENGTH]Combat Strength, which is kept on upgrade.[NEWLINE][ICON_BULLET]Ranged attacks on neutral or friendly units yield [ICON_PEACE]Faith equal to the damage dealt, increasing with era.[NEWLINE][ICON_BULLET]Ranged attacks on enemy units yield [ICON_RESEARCH]Science equal to the damage dealt, increasing with era.[NEWLINE][ICON_BULLET]Each melee attack restores 2 [ICON_MOVES]Movement; each ranged attack heals 10 HP.[NEWLINE][ICON_BULLET]While garrisoned in a [COLOR_POSITIVE_TEXT]Silk Road Post[ENDCOLOR], gain +2 [ICON_MOVES]Movement at the start of the turn.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_CIV5_HAN_VASSAL_MOUNTEDXBOW_TEXT">
-			<Text>乌孙，是汉代连接东西方草原交通的最重要国家之一，乌孙人的首领称为“昆莫”或“昆弥”。公元前2世纪初叶，乌孙人与月氏人均在今甘肃境内敦煌祁连间游牧，北邻匈奴人。乌孙王难兜靡被月氏人攻杀（据《汉书·张骞传》），他的儿子猎骄靡刚刚诞生，由匈奴冒顿单于收养成人，后来得以复兴故国。公元前177～公元前176年间，冒顿单于进攻月氏。月氏战败西迁至伊犁河流域。后老上单于与乌孙昆莫猎骄靡合力进攻迁往伊犁河流域的月氏，月氏不敌，南迁大夏境内，但也有少数人仍然留居当地。在塞种人与月氏大部南下以后，乌孙人迁至伊犁河流域与留下来的塞种人、月氏人一道游牧。从此乌孙日益强大，逐渐摆脱了匈奴的控制。根据考古学家发现的乌孙古墓群和其他遗迹表明，其政治中心在赤谷城。南北朝时，乌孙与北魏关系密切。辽代曾遣使入贡。乌孙人以游牧的畜牧业为主，兼营狩猎，养马业特别繁盛。</Text>
+			<Text>Wusun was one of the most important states linking the eastern and western steppes in Han times; its rulers were titled Kunmo, or Kunmi. In the early second century BC the Wusun and the Yuezhi nomadized between Dunhuang and the Qilian Mountains in what is now Gansu, with the Xiongnu to their north. The Wusun king Nandoumi was killed in an attack by the Yuezhi (as the History of the Former Han records in the life of Zhang Qian), and his son Liejiaomi, still an infant, was taken in and raised to manhood by the Xiongnu Chanyu Modu, and later restored his ancestral state. Between 177 and 176 BC Modu Chanyu attacked the Yuezhi, who were defeated and withdrew west into the Ili valley. Afterwards the Laoshang Chanyu and the Wusun Kunmo Liejiaomi together attacked the Yuezhi who had moved to the Ili, and the Yuezhi, unable to hold, migrated south into Daxia, though a minority remained where they were. After the Saka and the greater part of the Yuezhi had gone south, the Wusun moved into the Ili valley and herded alongside the Saka and Yuezhi who stayed behind. From then on the Wusun grew steadily stronger and gradually shook off Xiongnu control. Wusun tombs and other remains found by archaeologists show that their political center lay at Chigu City. In the Northern and Southern Dynasties the Wusun stood close to the Northern Wei; the Liao sent envoys to present tribute. The Wusun lived chiefly by pastoral nomadism and hunted as well, and their horse breeding was especially flourishing.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_VASSAL_MOUNTEDXBOW">
-			<Text>解忧</Text>
+			<Text>Jieyou</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_VASSAL_MOUNTEDXBOW_HELP">
-			<Text>
-				[ICON_BULLET]3格内的每个拥有[COLOR_POSITIVE_TEXT]初随骠骑战渔阳[ENDCOLOR]晋升的单位为[COLOR_POSITIVE_TEXT]乌孙弓骑兵[ENDCOLOR]增加15%[ICON_STRENGTH]战斗力（上限100%）。
-				[NEWLINE][ICON_BULLET]每个新产生的[COLOR_POSITIVE_TEXT]冠军骠骑[ENDCOLOR]或新发现的城邦增加1点基础[ICON_STRENGTH]战斗力，升级后可保留。
-				[NEWLINE][ICON_BULLET]可通过远程攻击中立或友方单位根据造成的伤害获取[ICON_PEACE]信仰，随时代增加。
-				[NEWLINE][ICON_BULLET]可通过远程攻击敌方单位根据造成的伤害获取[ICON_RESEARCH]科研，随时代增加。
-				[NEWLINE][ICON_BULLET]每次近战攻击回复2[ICON_MOVES]移动力，每次远程攻击回复10血量。
-				[NEWLINE][ICON_BULLET]驻扎于[COLOR_POSITIVE_TEXT]丝路驿站[ENDCOLOR]时，回合开始额外+2[ICON_MOVES]移动力。
-			</Text>
+			<Text>[ICON_BULLET]Each unit within 3 tiles that has the [COLOR_POSITIVE_TEXT]With the Cavalier at Yuyang[ENDCOLOR] promotion grants the [COLOR_POSITIVE_TEXT]Wusun Horse Archer[ENDCOLOR] +15% [ICON_STRENGTH]Combat Strength (maximum 100%).[NEWLINE][ICON_BULLET]Each newly created [COLOR_POSITIVE_TEXT]Champion Cavalier[ENDCOLOR] or newly met City-State grants +1 base [ICON_STRENGTH]Combat Strength, which is kept on upgrade.[NEWLINE][ICON_BULLET]Ranged attacks on neutral or friendly units yield [ICON_PEACE]Faith according to the damage dealt, increasing with era.[NEWLINE][ICON_BULLET]Ranged attacks on enemy units yield [ICON_RESEARCH]Science according to the damage dealt, increasing with era.[NEWLINE][ICON_BULLET]Each melee attack restores 2 [ICON_MOVES]Movement; each ranged attack heals 10 HP.[NEWLINE][ICON_BULLET]While garrisoned in a [COLOR_POSITIVE_TEXT]Silk Road Post[ENDCOLOR], gain +2 [ICON_MOVES]Movement at the start of the turn.</Text>
 		</Row>
 		<!--*******************************UI*******************************-->
 
 		<Row Tag="TXT_KEY_IMPROVEMENT_SP_HAN_POST">
-			<Text>丝路驿站</Text>
+			<Text>Silk Road Post</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_IMPROVEMENT_SP_HAN_POST_HELP">
-			<Text>
-				[COLOR_POSITIVE_TEXT]丝路驿站[ENDCOLOR]是大汉的特色设施，不可相邻建造，不可修建于资源之上，建成后不会移除地貌。[NEWLINE]
-				[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]驻扎[ENDCOLOR]于此的单位[ICON_STRENGTH]战斗力+25%，且附近友军每回合额外回复5点血量。
-				[NEWLINE][ICON_BULLET]每条经过[COLOR_POSITIVE_TEXT]丝路驿站[ENDCOLOR]的商路提供1点[ICON_GOLD]金钱和[ICON_CULTURE]文化。
-				[NEWLINE][ICON_BULLET]若与[COLOR_POSITIVE_TEXT]河流[ENDCOLOR]相邻，则额外+1[ICON_FOOD]食物、[ICON_GOLD]金钱。
-				[NEWLINE][ICON_BULLET]若在[COLOR_POSITIVE_TEXT]道路[ENDCOLOR]/[COLOR_POSITIVE_TEXT]铁路[ENDCOLOR]上，则额外+1/+2[ICON_CULTURE]文化。
-			</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Silk Road Post[ENDCOLOR] is a unique improvement of Han. It may not be built adjacent to another, may not be built on a resource, and does not remove the feature when completed.[NEWLINE][NEWLINE][ICON_BULLET]Units [COLOR_POSITIVE_TEXT]fortified[ENDCOLOR] here gain +25% [ICON_STRENGTH]Combat Strength, and nearby friendly units heal an additional 5 HP per turn.[NEWLINE][ICON_BULLET]Every trade route passing through a [COLOR_POSITIVE_TEXT]Silk Road Post[ENDCOLOR] provides 1 [ICON_GOLD]Gold and [ICON_CULTURE]Culture.[NEWLINE][ICON_BULLET]If adjacent to a [COLOR_POSITIVE_TEXT]River[ENDCOLOR], an additional +1 [ICON_FOOD]Food and [ICON_GOLD]Gold.[NEWLINE][ICON_BULLET]If on a [COLOR_POSITIVE_TEXT]Road[ENDCOLOR]/[COLOR_POSITIVE_TEXT]Railroad[ENDCOLOR], an additional +1/+2 [ICON_CULTURE]Culture.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_IMPROVEMENT_SP_HAN_POST_PEDIA">
-			<Text>
-				古代专门接待往来官员和政府文书传递业务的组织制度以及为此而征发的徭役制度。始于殷商。甲骨文有“骑士”、“车”、“驿传”等记载。春秋战国已有邮驿，《孟子·公孙丑上》：“孔子曰：‘德之流行，速于置邮而传命’。”秦统一后，广建驿道，邮驿发展迅速。汉承秦制，在通路上每30里置一驿所，供停留；各地设传舍，供歇宿。唐有车、马、船之分，设水驿、陆驿、水陆兼办三种，由兵部统辖。宋驿传由军队统管，设军邮局，置日夜兼行的急递铺，专递送军事文书。元代设有蒙古站赤（驿传之音译）及汉地的驿站。明代驿传有陆驿、水驿、驿站、递运所、急递铺、马快船等。清代有驿站、塘、台、所、铺等。古代驿站一般备有人夫、车马，并指办禀给、口粮，供传递文书及过境官员使用。清光绪时，随着新式邮政的建立而渐被废止。
-				[NEWLINE]1987年，考古工作者在甘肃安敦公路甜水井道班南侧1.5公里处的戈壁荒漠中发现了一处遗址。
-				[NEWLINE]遗址出土的竹简记载，此处为一处大型的驿站遗址。汉武帝元鼎六年（前111年）开始使用，初称“悬泉亭”，昭帝时期改称“悬泉置”。东汉后期又改称“悬泉邮”，魏晋时废弃，时间长达400多年之久。
-				[NEWLINE]驿站南依三危余脉火焰山，北临西沙窝，东去瓜州56公里，西去敦煌64公里，由于附近有泉水，从山崖上流下而成悬泉，因而得名“悬泉”。从长安到敦煌在丝绸之路沿线设有80多个驿站，“悬泉置”是瓜州与敦煌之间往来人员和邮件的接待、中转驿站。
-				[NEWLINE]由于是驿站，故而悬泉置具有一定的接待和军事防御功能，从考古勘探的结果来看，悬泉置遗址是一座方形小城堡，门朝东，四周为高大的院墙，边长50米，西南角设突出坞体的角楼。坞墙系用长、宽、厚约40、20、11厘米的土坯垒砌而成。坞内依西壁、北壁建有不同时期的土坯墙体平房3组12间（内含一个套间），为住宿区；东、北侧为办公区房舍；西南角、北部有马厩3间；坞外西南部建有一组长约50米，呈南北向的马厩3间。坞外西部为废物堆积区。
-			</Text>
+			<Text>An institution and system devoted in ancient times to receiving officials on the move and to carrying government documents, together with the corvée levy raised to sustain it. It began under the Yin-Shang, whose oracle bones record "riders," "carts" and "relay transmission." By the Spring and Autumn and Warring States periods the post already existed; Mencius, Gongsun Chou I: "Confucius said, 'How swiftly virtue spreads - faster than the posting of orders.'" After Qin unified the realm it built relay roads far and wide, and the post grew swiftly. The Han inherited the Qin system, placing a relay station every thirty li along the routes for travellers to stop, and setting up guest houses everywhere for lodging. The Tang had cart, horse and boat relays, with water posts, land posts and combined posts, all under the Board of War. In the Song the post was run by the army, which set up military postal bureaus and urgent-delivery stations traveling day and night to carry military dispatches. The Yuan had the Mongol jamchi (a transliteration of "relay") and the post stations of the Han lands. The Ming had land posts, water posts, post stations, transport offices, urgent-delivery stations and fast horse boats. The Qing had post stations, tang, tai, suo and pu. Ancient post stations generally kept men, carts and horses and supplied rations and grain for those carrying documents and for officials passing through. In the Guangxu reign of the Qing they were gradually abolished as the modern postal service took their place.[NEWLINE]In 1987 archaeologists found a site in the Gobi desert 1.5 km south of the Tianshuijing road-maintenance station on the An-Dun highway in Gansu.[NEWLINE]Bamboo slips unearthed there record that it was a large post station. It came into use in the sixth year of Yuanding under Emperor Wu of Han (111 BCE), was first called "Xuanquan Ting," was renamed "Xuanquan Zhi" in the time of Emperor Zhao, and was renamed again "Xuanquan You" in the late Eastern Han; it was abandoned in the Wei-Jin period, having served for more than 400 years.[NEWLINE]South of the post rise the Flaming Mountains, a spur of the Three Perilous Peaks; to the north lies the Xishavo; 56 km to the east is Guazhou and 64 km to the west Dunhuang. Because a spring nearby ran down from the cliffs to form a hanging spring, the place was named "Xuanquan" - the hanging spring. More than eighty post stations stood along the Silk Road from Chang'an to Dunhuang, and "Xuanquan Zhi" was the station that received and forwarded people and mail between Guazhou and Dunhuang.[NEWLINE]Being a post station, Xuanquan Zhi also served for reception and for military defense. Archaeological survey shows the site to be a small square fort with its gate facing east, enclosed by high rampart walls fifty meters on a side, with a corner tower projecting from the rampart at the southwest corner. The walls were laid of adobe bricks roughly forty, twenty and eleven centimetres long, wide and thick. Inside, against the west and north walls, stood three groups of single-story adobe buildings of different periods, twelve rooms in all including one inner suite, forming the lodging quarter; on the east and north sides were the offices; at the southwest corner and in the north were three stables; and outside the enclosure to the southwest stood three more stables about fifty meters long, running north to south. West of the enclosure lay the rubbish dump.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILD_SP_HAN_POST">
-			<Text>修建一座[LINK=IMPROVEMENT_SP_HAN_POST]丝路驿站[\LINK]</Text>
+			<Text>Build a [LINK=IMPROVEMENT_SP_HAN_POST]Silk Road Post[\LINK]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILD_SP_HAN_POST_REC">
-			<Text>[COLOR_POSITIVE_TEXT]丝路驿站[ENDCOLOR]能够提供额外的金钱和文化，并在一定程度上增强军事单位的作战能力。</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Silk Road Post[ENDCOLOR] provides extra Gold and Culture, and to some degree strengthens the fighting ability of military units.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_IMPROVEMENT_SP_HAN_FORT">
-			<Text>汉塞</Text>
+			<Text>Han Fort</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_IMPROVEMENT_SP_HAN_FORT_HELP">
-			<Text>
-				[COLOR_POSITIVE_TEXT]汉塞[ENDCOLOR]是大汉的独有设施，只能由大汉的特色单位建造，可以修建在友方或相邻领土，不可相邻建造，不可修建于资源之上，建成后会移除地貌。[NEWLINE]
-				[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]驻扎[ENDCOLOR]于此的单位[ICON_STRENGTH]战斗力+50%，并对相邻的敌军造成[COLOR_POSITIVE_TEXT]10[ENDCOLOR]伤害。
-				[NEWLINE][ICON_BULLET]地块作战单位最大容量+1。
-				[NEWLINE][ICON_BULLET]若在[COLOR_POSITIVE_TEXT]道路[ENDCOLOR]/[COLOR_POSITIVE_TEXT]铁路[ENDCOLOR]上，则额外+1/+2[ICON_PRODUCTION]产能
-			</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Han Fort[ENDCOLOR] is a unique improvement of Han, buildable only by Han's unique unit. It may be built on friendly or adjacent territory, may not be built adjacent to another, may not be built on a resource, and removes the feature when completed.[NEWLINE][NEWLINE][ICON_BULLET]Units [COLOR_POSITIVE_TEXT]fortified[ENDCOLOR] here gain +50% [ICON_STRENGTH]Combat Strength and deal [COLOR_POSITIVE_TEXT]10[ENDCOLOR] damage to adjacent enemy units.[NEWLINE][ICON_BULLET]+1 maximum unit capacity on the tile.[NEWLINE][ICON_BULLET]If on a [COLOR_POSITIVE_TEXT]Road[ENDCOLOR]/[COLOR_POSITIVE_TEXT]Railroad[ENDCOLOR], an additional +1/+2 [ICON_PRODUCTION]Production.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_IMPROVEMENT_SP_HAN_FORT_PEDIA">
-			<Text>汉武帝元狩年间，大将霍去病北征出击匈奴，即由北地郡，经银川平原，沿黄河北行，出鸡鹿塞直达居延，取得了军事上的很大胜利。但是史书上也留下了许多汉匈和平往来的记载。汉宣帝甘露三年(公元前51年)，匈奴呼韩邪单于首次入朝长安，汉宣帝令沿途七郡列骑二千欢迎。单于抵长安，受到宣帝殊礼相待。当其由长安返回漠北，就是由鸡鹿塞穿越阴山北上的。汉王朝不但派兵护送，“又转边谷米鞴前后三万四千斛，给赡其食。”自此，出现了“朔方无复兵之踪六十余年”，“数世不见烟火之警，人民炽盛，牛马布野”的繁荣和平景象。西汉竟宁元年(公元前33年)，单于复入朝，元帝以后宫良家女王昭君赐单于。昭君偕单于出塞，就是从鸡鹿塞经由哈隆格乃峡谷，前往漠北的。</Text>
+			<Text>In the Yuanshou years of Emperor Wu of Han the great general Huo Qubing marched north against the Xiongnu, passing from Beidi Commandery through the Yinchuan plain and north along the Yellow River, out through Jilu Pass and on to Juyan, winning a great military victory. Yet the histories also preserve many records of peaceful dealings between Han and Xiongnu. In the third year of Ganlu under Emperor Xuan of Han (51 BCE) the Xiongnu Chanyu Huhanye came to court at Chang'an for the first time, and Emperor Xuan ordered the seven commanderies along the road to line up two thousand horsemen to welcome him. Reaching Chang'an, the Chanyu was received by Emperor Xuan with exceptional courtesy. When he returned from Chang'an to the northern desert it was through Jilu Pass and across the Yin Mountains that he went. The Han court not only sent troops to escort him, but "also forwarded frontier grain and millet, thirty-four thousand hu in all, to provision his people." From then on came the prosperous and peaceful scene in which "for more than sixty years no trace of soldiers was seen at Shuofang" and "for several generations no beacon fires were raised; the people multiplied and cattle and horses filled the fields." In the first year of Jingning of the Western Han (33 BCE) the Chanyu came to court again, and Emperor Yuan bestowed on him Wang Zhaojun, a woman of good family from the palace. Zhaojun went beyond the frontier with the Chanyu, traveling from Jilu Pass through the Halonggenai gorge to the northern desert.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILD_SP_HAN_FORT">
-			<Text>修建一座[LINK=IMPROVEMENT_SP_HAN_FORT]汉塞[\LINK]</Text>
+			<Text>Build a [LINK=IMPROVEMENT_SP_HAN_FORT]Han Fort[\LINK]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILD_SP_HAN_FORT_REC">
-			<Text>[COLOR_POSITIVE_TEXT]汉塞[ENDCOLOR]是大汉的独有设施，只能有大汉的特色单位建造。</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Han Fort[ENDCOLOR] is a unique improvement of Han, and can be built only by Han's unique unit.</Text>
 		</Row>
 		<!--*********************************** Projects ***********************************-->
 
 		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_RIDER_TRAINING">
-			<Text>郎卫军制改革</Text>
+			<Text>Palace Guard Reform</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_RIDER_TRAINING_HELP">
-			<Text>只有[COLOR_POSITIVE_TEXT]首个[ENDCOLOR]完成此军事项目的文明可以训练或购买精英重骑禁卫军单位：[COLOR_YIELD_GOLD]期门禁军[ENDCOLOR]。</Text>
+			<Text>Only the civilization that [COLOR_POSITIVE_TEXT]first[ENDCOLOR] completes this military project may train or purchase the elite heavy cavalry guard unit: [COLOR_YIELD_GOLD]Qimen Guard[ENDCOLOR].</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_RIDER_TRAINING_PEDIA">
-			<Text>期门、羽林皆为汉代宫廷禁军。期门军是汉武帝于建元三年(前138)建立的。有侍中、常侍、武骑及待诏陇西、北地等六郡的良家子能骑射者组成，共约有一千人，归光禄勋掌管。因常为侍从武帝而期待于殿门，故有“期门”之名。</Text>
+			<Text>The Qimen and the Yulin were both palace guards of the Han. The Qimen corps was raised by Emperor Wu of Han in the third year of Jianyuan (138 BCE). It was formed of palace attendants, regular attendants and mounted guards, together with sons of good family from the six commanderies of Longxi and Beidi who were awaiting appointment and skilled with horse and bow, about a thousand men in all, under the charge of the Imperial Household. Because they commonly attended Emperor Wu and waited at the palace gates, they took the name "Qimen" - the Gate of Expectation.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_AMB_TRAINING">
-			<Text>复置西域都护府</Text>
+			<Text>Restore the Western Regions [ICON_HAN_DUHU]Protectorate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_AMB_TRAINING_HELP">
-			<Text>只有[COLOR_POSITIVE_TEXT]首个[ENDCOLOR]完成此军事项目的文明可以训练或购买精英使者轻骑兵单位：[COLOR_YIELD_GOLD]绝域轻骑[ENDCOLOR]。</Text>
+			<Text>Only the civilization that [COLOR_POSITIVE_TEXT]first[ENDCOLOR] completes this military project may train or purchase the elite envoy light cavalry unit: [COLOR_YIELD_GOLD]Far-West Light Cavalry[ENDCOLOR].</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_AMB_TRAINING_PEDIA">
-			<Text>
-				汉宣帝时，始设西域都护，为西域最高军政长官。
-				[NEWLINE]王莽时期，西域分割为55个小国，其中北道诸国，复受制于匈奴。
-				[NEWLINE]东汉时期，西域诸国纷纷要求东汉王朝恢复“都护”管辖。南道上的莎车组织力量抗拒匈奴，保护着居留在西域的“故都护吏士妻子千余口”。不久，汉立莎车王为汉“西域大都尉”，五十余国都属于莎车统领。尔后莎车、鄯善、车师、焉耆等国又派人到洛阳“请立都护”，东汉光武帝刘秀因“天下初定”，“匈奴未服”而没有允诺。
-				[NEWLINE]东汉明帝时，东汉开始发动对匈奴的战争。又遣班超出使西域，西域遂平。后以西域长史行都护职。
-			</Text>
+			<Text>Under Emperor Xuan of Han the Protector-General of the Western Regions was first appointed, as the highest military and political officer of the region.[NEWLINE]In Wang Mang's time the Western Regions split into fifty-five small states, among them the states of the northern route, which again fell under Xiongnu domination.[NEWLINE]In the Eastern Han period the states of the Western Regions one after another asked the Eastern Han court to restore the jurisdiction of the "Protector-General." On the southern route Shache gathered forces to resist the Xiongnu and shielded "more than a thousand wives and children of the former Protector-General's officers" still dwelling in the Western Regions. Before long Han made the king of Shache "Grand Commandant of the Western Regions" for Han, and more than fifty states passed under Shache's command. Afterwards Shache, Shanshan, Jushi, Yanqi and other states again sent men to Luoyang to "ask that a Protector-General be appointed," but Liu Xiu, Emperor Guangwu of Eastern Han, because "the realm had only just been settled" and "the Xiongnu had not yet submitted," would not consent.[NEWLINE]Under Emperor Ming of Eastern Han the dynasty opened war on the Xiongnu. Ban Chao was sent as envoy to the Western Regions, and the region was subdued. Thereafter the Chief Clerk of the Western Regions discharged the duties of the Protector-General.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_MECH_TRAINING">
-			<Text>南天门计划</Text>
+			<Text>Nantianmen Project</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_MECH_TRAINING_HELP">
-			<Text>只有[COLOR_POSITIVE_TEXT]首个[ENDCOLOR]完成此军事项目的文明可以训练或购买精英空天战机和精英战术机甲：[COLOR_YIELD_GOLD]“玄女”空天战机[ENDCOLOR]和[COLOR_YIELD_GOLD]“承影”战术机甲[ENDCOLOR]。</Text>
+			<Text>Only the civilization that [COLOR_POSITIVE_TEXT]first[ENDCOLOR] completes this military project may train or purchase the elite aerospace fighter and elite tactical mech: [COLOR_YIELD_GOLD]the "Xuannv" aerospace fighter[ENDCOLOR] and [COLOR_YIELD_GOLD]the "Chengying" tactical mech[ENDCOLOR].</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_MECH_TRAINING_PEDIA">
-			<Text>
-				为了应对来自外星和硅基生命体的威胁，2043年，南天门计划正式启动，由大型战略空天载机平台——“鸾鸟”、空天战机——“玄女”、战术机器人——”承影”等构成了全球性综合战略防卫体系。
-				[NEWLINE]该计划在罗布泊事件中发挥了重要作用，但随着对“潘多拉”带来的科技的研究，以及外星文明久久不至，以美国为首的西方国家开始了另外的谋划，直到他们直面了远征而来的裂隙飞船……
-			</Text>
+			<Text>To meet the threat from extraterrestrials and silicon-based life forms, the Nantianmen Project was formally launched in 2043, built from the great strategic aerospace carrier platform "Luanniao," the aerospace fighter "Xuannv," the tactical robot "Chengying" and others, into a global integrated strategic defense system.[NEWLINE]The project played a vital part in the Lop Nur incident, but as research into the technology brought back by "Pandora" advanced, and as the alien civilization still did not come, the Western powers led by the United States turned to other designs - until they came face to face with the rift ships of the long expedition...</Text>
 		</Row>
 		<!--*******************************Elite Units*******************************-->
 
 		<Row Tag="TXT_KEY_UNIT_HAN_ELITE_RIDER">
-			<Text>[COLOR_YIELD_GOLD]期门禁军[ENDCOLOR]</Text>
+			<Text>[COLOR_YIELD_GOLD]Qimen Guard[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HAN_ELITE_RIDER1_NAME">
-			<Text>[COLOR_YIELD_GOLD]长平烈侯[ENDCOLOR]</Text>
+			<Text>[COLOR_YIELD_GOLD]Marquis Lie of Changping[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HAN_ELITE_RIDER2_NAME">
-			<Text>[COLOR_YIELD_GOLD]冠军景桓候[ENDCOLOR]</Text>
+			<Text>[COLOR_YIELD_GOLD]Marquis Jinghuan of Champion[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HAN_ELITE_RIDER_HELP">
-			<Text>
-				[COLOR_YIELD_GOLD]期门禁军[ENDCOLOR]是精英皇家禁卫骑兵单位，你只能建造1队。
-				[NEWLINE][ICON_BULLET]可以在[COLOR_YIELD_GOLD]长平烈烈[ENDCOLOR]和[COLOR_YIELD_GOLD]骠骑冠军[ENDCOLOR]两个特殊晋升之间2选1。
-				[NEWLINE][ICON_BULLET]马踏匈奴：自带+1[ICON_MOVES]移动力，且[ICON_MOVES]移动不受地形影响，每点已使用的[ICON_MOVES]移动力增加10%[ICON_STRENGTH]战斗力。
-				[NEWLINE][ICON_BULLET]虎贲拥仗：来自维天有汉的额外伤害+50%，3点减伤。
-				[NEWLINE][ICON_BULLET]幕府将军：3格内的重骑兵单位和装甲单位受到的克制减少50%。
-				[NEWLINE][ICON_BULLET]电击雷震：对1/2/3格内的敌方单位分别造成60/40/20%的AOE伤害。
-			</Text>
+			<Text>[COLOR_YIELD_GOLD]Qimen Guard[ENDCOLOR] is an elite royal guard cavalry unit; you may only build 1.[NEWLINE][ICON_BULLET]You may choose 1 of the two special promotions, [COLOR_YIELD_GOLD]Fury of Changping[ENDCOLOR] and [COLOR_YIELD_GOLD]Champion Cavalier[ENDCOLOR].[NEWLINE][ICON_BULLET]Horse Treading the Xiongnu: +1[ICON_MOVES]Movement, and [ICON_MOVES]Movement is unaffected by terrain; each point of [ICON_MOVES]Movement already used increases [ICON_STRENGTH]Combat Strength by 10%.[NEWLINE][ICON_BULLET]Tiger Guard Retinue: +50% extra damage from The Vast Heaven Has Han, and 3 points of damage reduction.[NEWLINE][ICON_BULLET]Shogun: counter bonuses against heavy cavalry units and armored units within 3 tiles are reduced by 50%.[NEWLINE][ICON_BULLET]Thunderclap: deals 60/40/20% AOE damage to enemy units within 1/2/3 tiles respectively.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_CIV5_HAN_ELITE_RIDER_TEXT">
-			<Text>
-				为了加强中央集权，网罗人才，对抗匈奴与旧贵族势力，军事改革尤其是对禁卫军的改革是汉武帝改革中的重要环节。公元前138年，汉武帝即位的第三年，他决定在郎卫内部增设一个叫作“期门”的禁卫组织，拉开了军事改革的序幕。“期门”的意思是殿门，也就是随时等候在殿门外，听候皇帝的调遣。期门主官称为“仆射”。汉武帝喜欢微服出访，身着便衣巡视长安郊县。他在微服出访时自称“平阳侯”，只带少数随从，骑马出行。期门的主要任务，就是在汉武帝微服出行时担任他的便衣侍卫—至少在刚刚建立时是如此规定的。
-				[NEWLINE]最早的期门卫士是在郎卫内部选拔的，但汉武帝很快就把期门作为一块特殊的试验田经营起来。他开始在关东、陇西、天水、安定、北地、上郡、两河等六郡良家子中，选拔新的期门卫士。这六个郡都距离长安不远，而且历来以出优秀骑兵著称，即所谓“六郡骑士”。汉武帝希望亲自训练期门，培育出一支精锐骑兵。
-				[NEWLINE]汉武帝如此行事自有其道理。西汉军事制度继承自战国时期的普遍征兵制，每个适龄青年都要在二十三岁开始服役两年，之后转入预备役。在诸侯王国之间以步兵为主的战争中，这样的兵役制度无疑能够提供庞大的补充兵力。但是，这样的军队却不适应与匈奴之间的战争。兵力强大、行动迟缓的步兵集团尽管无坚不摧，但是却无法在北方的广袤原野上抓住行动快捷、来去如风的游牧骑兵。在人口稀少、粮食全靠长途运输的北方草原作战时，庞大兵力所带来的巨大粮食消耗，则成为比敌军更加难以对付的敌人。审视汉王朝前七十年与匈奴交战的历史，汉武帝认为，汉军必须建立一支精锐的骑兵部队。这支骑兵部队不仅能像传统的汉族骑兵那样执锐冲坚，而且能够像匈奴人一样长途奔袭，大漠猎逐。而期门，就将是这支新型骑兵的孵化场与军事学校。
-				[NEWLINE]和只需要学习队列、射弩和刺杀等一般性军事技能的义务兵不同，这种新型骑兵不仅需要精通骑射与格斗，还要学会野外生存、照顾马匹、辨向导航、长途追踪等等高级军事技能和指挥技能。因此，期门没有南、北军中严格限定的服役期限。他们长期服役，反复打磨自己的军事技能，成为远超普通士兵的职业战士。为了训练期门骑兵，武帝经常率领他们在野兽出没的山林里骑马射猎，甚至亲自示范与熊等猛兽搏斗。据说，有一次，武帝率领期门骑兵到长安周边打猎。他们晓伏夜行，在田野之间追逐野猪、狐狸，踩坏了很多庄稼。受害的农民不干了，告到县令那里。县令大怒，说哪儿来的“平阳侯”？八成是哪个京城恶少招摇撞骗来了。于是县令点起手下，把武帝一行人围住不放。骑士们好说歹说，最后不得不拿出皇帝的御物表明身份，县令才把他们放走。从此以后，武帝也觉得老是这样出去打猎实有扰民的问题。于是，他下令修建上林苑，专门作为期门军骑马射猎与军事训练用地。随着上林苑的建立，期门军的训练走上正轨，很快扩充到一千五百人左右。
-				[NEWLINE]“将军”这种全新的指挥体系也在汉武帝时期得以成型。在武帝之前，汉军的总指挥是太尉（大司马），是代表直接对皇帝负责的最高权力机关的“三公”之一。除了朝廷有自己的太尉之外，各诸侯国也有自己的太尉，作为自身军队的最高指挥官。汉武帝时期，临时任命的杂号将军成为军事体系中新的宠儿。汉武帝常常把“将军”的称号破格授予一些年轻军官，并授予其率领大军的权力。为了指挥作战，将军将会建立起自己的一套指挥、参谋团队，称为“幕府”。“幕府”主要由期门和郎卫中与将军本人交好的年轻人组成。这样，整个“幕府”就成为一个充满朝气的年轻团队，为全军注入了昂扬的活力。
-				[NEWLINE]为了保护卫青，武帝宣布将卫青招入宫中，加入刚刚成立的期门军。由此开始了中国军事史上的一段传奇故事。元光五年（公元前130年），卫青首开记录，长驱直入，攻破匈奴大会诸侯、祭祀先祖的圣地龙城。元光六年，匈奴南下入侵上谷郡，汉武帝起四路大军，各带一万骑兵迎击。由于战场多在汉匈双方互市的关市附近，因此史称关市之战。在这场战争中，已经在期门军中经过十年训练的卫青作为车骑将军率军出征。由于兵力分散，准备不足，四路汉军中两路战败，一路无功而返，只有卫青果敢冷静，长驱直入，突袭河南地区，一举击溃了白羊王与楼烦王的武装力量，歼敌数千，缴获牛羊百余万，收复河南地，兵锋直至匈奴王庭，攻占并摧毁了匈奴圣地龙城，获得汉匈战争中第一场战略性胜利。汉武帝大喜过望，立即封卫青为关内侯。龙城被毁令匈奴军臣单于大为震怒。第二年（公元前128年），军臣单于发兵六万骑，兵分三路攻打辽西、渔阳、雁门，并且一改往日避免与汉军主力作战的传统，主动发起主力会战。汲取了关市之战兵力分散致败的教训，汉武帝令卫青率三万骑兵出雁门，集中力量打击匈奴右路部队。卫青成功击败匈奴军，“斩首虏数千”，挫败了匈奴的攻势。
-				[NEWLINE]元朔三年，军臣单于在愤怒与忧郁中去世，其弟伊稚斜杀太子于丹，自立为单于。伊稚斜登基后，连年发动大军，对汉朝进攻。汉匈战争的高潮来临。元朔六年（公元前123年），汉匈双方决定性的战略会战—漠南之战爆发。卫青率领的十万汉军出定襄，向北长途跋涉数百里，在漠南地区与严阵以待的匈奴主力展开决战。卫青沉着冷静的指挥让汉军在初战失利的情况下反败为胜，最终大败匈奴，斩首近两万。伊稚斜单于从此远遁漠北。
-				[NEWLINE]在这次战役中，卫青的外甥，年仅十七岁，同样出身期门军的霍去病大放异彩。他仅率八百骑兵，长驱直入数百里，不仅歼敌数千，而且俘虏了大量匈奴贵族，甚至还有单于本人爷爷一辈的王，战果勇冠全军。胜利归来，武帝立刻加封霍去病为冠军侯。
-			</Text>
+			<Text>To strengthen central authority, gather talent, and counter both the Xiongnu and the old aristocratic houses, military reform - above all reform of the palace guards - was a key part of Emperor Wu of Han's reforms. In 138 BC, the third year of his reign, he decided to add to the Lang Guard a new guards organization called the "Qimen", opening the curtain on military reform. "Qimen" means the gate of the palace hall: its men stood ready outside the hall doors, awaiting the emperor's orders. The chief officer of the Qimen was called the Puye. Emperor Wu liked to travel incognito, moving through the counties around Chang'an in plain clothes. On these outings he called himself the "Marquis of Pingyang" and rode with only a few attendants. The Qimen's principal duty was to serve as his plainclothes bodyguard when he went out in disguise - at least, that was the rule when the corps was first established.[NEWLINE]The first Qimen guardsmen were chosen from within the Lang Guard, but Emperor Wu soon turned the Qimen into a special experimental plot. He began selecting new Qimen guardsmen from the sons of good families in the six commanderies of Guandong, Longxi, Tianshui, Anding, Beidi, Shangjun and Lianghe. All six lay not far from Chang'an and had long been famed for producing fine cavalrymen - the so-called "knights of the Six Commanderies". Emperor Wu hoped to train the Qimen himself and raise from it an elite cavalry force.[NEWLINE]There was reason in this. The Western Han military system inherited the universal conscription of the Warring States period: every able-bodied young man began two years of service at twenty-three, after which he passed into the reserves. In the wars between the vassal kingdoms, fought mainly with infantry, such a system could without doubt supply vast numbers of replacements. But such an army was unsuited to war with the Xiongnu. A powerful but slow-moving infantry host, though it could smash anything before it, could not catch the fast, wind-swift nomadic cavalry on the broad plains of the north. And in the sparsely peopled northern steppe, where all grain had to be hauled over long distances, the huge food consumption of a great host became an enemy harder to deal with than the foe itself. Reviewing the seventy years of Han-Xiongnu war, Emperor Wu concluded that the Han army must build an elite cavalry force - one that could not only charge home with spear and blade like traditional Han cavalry, but also ride out on long raids and hunt across the desert like the Xiongnu themselves. The Qimen would be the incubator and the military academy of this new cavalry.[NEWLINE]Unlike conscripts, who needed only to learn drill, crossbow shooting and the spear, such a cavalryman had to master not only mounted archery and hand-to-hand fighting but also field survival, the care of horses, orientation and navigation, long-distance tracking, and other advanced military and command skills. The Qimen therefore had no fixed term of service such as the Southern and Northern Armies imposed. Its men served for years on end, honing their skills again and again, becoming professional warriors far above the ordinary soldier. To train the Qimen cavalry, Emperor Wu often led them hunting on horseback in hills and forests where wild beasts roamed, and even showed them by his own example how to grapple with bears and other fierce animals. It is said that once, when Emperor Wu led the Qimen cavalry hunting around Chang'an, they lay up by day and rode by night, chasing boar and fox across the fields and trampling much of the crops. The farmers, ruined, complained to the county magistrate. The magistrate was furious: where had this "Marquis of Pingyang" come from? He must be some young ruffian from the capital, swaggering about and swindling people. So the magistrate mustered his men and surrounded the emperor's party, refusing to let them go. The riders argued and pleaded, and in the end had to produce imperial tokens to prove who they were before the magistrate let them go. From then on Emperor Wu saw for himself that hunting this way disturbed the people. He therefore ordered the Shanglin Park to be built, set aside for the Qimen's mounted hunting and military training. With the Shanglin Park established, Qimen training got onto a proper footing and the corps soon grew to about fifteen hundred men.[NEWLINE]The "general" as a wholly new command system also took shape in Emperor Wu's time. Before him, the Han army's commander-in-chief was the Grand Commandant (Grand Marshal), one of the Three Excellencies, the highest organ of authority answerable directly to the emperor. Besides the court's own Grand Commandant, each vassal kingdom had its own, as supreme commander of its forces. Under Emperor Wu, generals holding ad hoc titles, appointed for a particular campaign, became the new favorites of the military system. Emperor Wu often broke with precedent to grant the title of "general" to young officers and give them command of great armies. To direct operations a general would build his own command and planning staff, called the mu-fu. The mu-fu was made up chiefly of young men from the Qimen and the Lang Guard who were close to the general himself. The whole mu-fu thus became a young, spirited team that breathed vigour into the entire army.[NEWLINE]To protect Wei Qing, Emperor Wu announced that he was bringing him into the palace to join the newly formed Qimen Guard. Thus began a legendary chapter in Chinese military history. In the fifth year of Yuanguang (130 BC) Wei Qing opened his account, driving deep into Xiongnu territory and storming Longcheng, the holy city where the Xiongnu assembled their vassals and sacrificed to their ancestors. In the sixth year of Yuanguang the Xiongnu invaded south into Shanggu Commandery, and Emperor Wu raised four armies, each with ten thousand cavalry, to meet them. Because the fighting took place largely around the border markets where Han and Xiongnu traded, the histories call it the Battle of the Border Markets. In this war Wei Qing, by then trained for ten years in the Qimen, marched out as General of Chariots and Cavalry. Because the forces were dispersed and preparations inadequate, two of the four Han armies were defeated and one returned without achievement; only Wei Qing, resolute and cool-headed, drove straight on, surprised the region south of the Yellow River, shattered the forces of the Baiyang King and the Loufan King at a blow, killed several thousand of the enemy, captured more than a million head of cattle and sheep, recovered the land south of the Yellow River, and pushed his spearhead to the Xiongnu royal court, storming and destroying Longcheng, the Xiongnu holy city - the first strategic victory of the Han-Xiongnu wars. Overjoyed, Emperor Wu at once enfeoffed Wei Qing as Marquis of Guannei. The destruction of Longcheng enraged the Chanyu Junchen. The next year (128 BC) Junchen sent sixty thousand cavalry in three columns against Liaoxi, Yuyang and Yanmen, and, abandoning the old practice of avoiding the Han main force, offered a general engagement. Learning from the defeat that dispersed forces had brought at the Border Markets, Emperor Wu ordered Wei Qing to lead thirty thousand cavalry out through Yanmen and concentrate against the Xiongnu right wing. Wei Qing defeated the Xiongnu, "beheading and capturing several thousand", and broke their offensive.[NEWLINE]In the third year of Yuanshuo, Chanyu Junchen died in anger and grief, and his younger brother Yizhixie killed the crown prince Yudan and made himself Chanyu. After his accession Yizhixie sent great armies against the Han year after year. The climax of the Han-Xiongnu war arrived. In the sixth year of Yuanshuo (123 BC) the decisive strategic battle of the war, the Battle of Monan, broke out. Wei Qing led a hundred thousand Han troops out of Dingxiang, marching several hundred li north to join battle south of the desert with the Xiongnu main force, which stood waiting. Wei Qing's calm command turned an opening defeat into victory, and the Xiongnu were badly beaten, with nearly twenty thousand beheaded. Chanyu Yizhixie fled far north of the desert.[NEWLINE]In this campaign Wei Qing's nephew Huo Qubing, only seventeen and also a product of the Qimen, shone brilliantly. With just eight hundred cavalry he drove several hundred li deep, killing thousands of the enemy and taking a great many Xiongnu nobles captive, including a king of the generation of the Chanyu's own grandfather; his exploits were the bravest in the whole army. On his victorious return Emperor Wu at once enfeoffed Huo Qubing as Marquis of Champion.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER">
-			<Text>期门待诏</Text>
+			<Text>Attendant at Qimen</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_HELP">
-			<Text>
-				[ICON_BULLET]马踏匈奴：自带+1[ICON_MOVES]移动力，且[ICON_MOVES]移动不受地形影响，每点已使用的[ICON_MOVES]移动力增加10%[ICON_STRENGTH]战斗力。
-				[NEWLINE][ICON_BULLET]虎贲拥仗：来自维天有汉的额外伤害+50%，3点减伤。
-				[NEWLINE][ICON_BULLET]幕府将军：3格内的重骑兵单位和装甲单位受到的克制减少50%。
-			</Text>
+			<Text>[ICON_BULLET]Horse Treading the Xiongnu: +1[ICON_MOVES]Movement, and [ICON_MOVES]Movement is unaffected by terrain; each point of [ICON_MOVES]Movement already used increases [ICON_STRENGTH]Combat Strength by 10%.[NEWLINE][ICON_BULLET]Tiger Guard Retinue: +50% extra damage from The Vast Heaven Has Han, and 3 points of damage reduction.[NEWLINE][ICON_BULLET]Shogun: counter bonuses against heavy cavalry units and armored units within 3 tiles are reduced by 50%.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_EFFECT">
-			<Text>幕府将军</Text>
+			<Text>Shogun</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_EFFECT_HELP">
-			<Text>重骑兵单位和装甲单位受到的克制减少50%。</Text>
+			<Text>Counter bonuses against heavy cavalry units and armored units are reduced by 50%.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_THUNDER1">
-			<Text>电击雷震（1）</Text>
+			<Text>Thunderclap (1)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_THUNDER1_HELP">
-			<Text>对1格内的敌方单位造成20%的AOE伤害。</Text>
+			<Text>Deals 20% AOE damage to enemy units within 1 tile.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_THUNDER2">
-			<Text>电击雷震（2）</Text>
+			<Text>Thunderclap (2)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_THUNDER2_HELP">
-			<Text>对2格内的敌方单位造成20%的AOE伤害。</Text>
+			<Text>Deals 20% AOE damage to enemy units within 2 tiles.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_THUNDER3">
-			<Text>电击雷震（3）</Text>
+			<Text>Thunderclap (3)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_THUNDER3_HELP">
-			<Text>对3格内的敌方单位造成20%的AOE伤害。</Text>
+			<Text>Deals 20% AOE damage to enemy units within 3 tiles.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER1">
-			<Text>长平烈烈</Text>
+			<Text>Fury of Changping</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER1_HELP">
-			<Text>攻击额外造成敌军最大血量15%的伤害，每点已使用的移动力+10%[ICON_STRENGTH]攻击力。</Text>
+			<Text>Attacks deal additional damage equal to 15% of the enemy's maximum HP, and each point of Movement already used grants +10%[ICON_STRENGTH]Attack Strength.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER2">
-			<Text>骠骑冠军</Text>
+			<Text>Champion of the Cavalier</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER2_HELP">
-			<Text>草原及荒漠地形[ICON_STRENGTH]战斗力+30%且移动力翻倍。</Text>
+			<Text>[ICON_STRENGTH]Combat Strength +30% and Movement doubled on Grassland and Desert terrain.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HAN_XUANNV">
-			<Text>[COLOR_YIELD_GOLD]“玄女”空天战机[ENDCOLOR]</Text>
+			<Text>[COLOR_YIELD_GOLD]"Xuannv" Aerospace Fighter[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HAN_XUANNV_HELP">
-			<Text>
-				[COLOR_YIELD_GOLD]“玄女”空天战机[ENDCOLOR]是精英的无人空天战机，仅能建造3队。
-				[NEWLINE][ICON_BULLET]进行空中游猎/空中拦截时+200/400%[ICON_STRENGTH]战斗力。
-				[NEWLINE][ICON_BULLET]可以无视航程进行转场，转场后回复全部移动力。
-				[NEWLINE][ICON_BULLET]拥有50%不被拦截的概率。
-				[NEWLINE][ICON_BULLET]每回合回复100血量（无论是否行动）。
-			</Text>
+			<Text>[COLOR_YIELD_GOLD]"Xuannv" Aerospace Fighter[ENDCOLOR] is an elite unmanned aerospace fighter; you may only build 3.[NEWLINE][ICON_BULLET]+200/400%[ICON_STRENGTH]Combat Strength when conducting air sweep/air interception.[NEWLINE][ICON_BULLET]Can rebase regardless of range, and recovers all Movement after rebasing.[NEWLINE][ICON_BULLET]Has a 50% chance of not being intercepted.[NEWLINE][ICON_BULLET]Recovers 100 HP each turn (whether or not it acts).</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_CIV5_HAN_XUANNV_TEXT">
-			<Text>在“南天门计划”中，“玄女”战机是综合研发中心牵头开发的一款空天战机，装备一套由力场驱动装置与变循环发动机相结合的动力装置，可搭载脉冲粒子加速炮吊舱以及多种制导武器。在“南天门计划”的战术构想中，“玄女”战机将主要依托“鸾鸟”大型战略空天载机平台，承担各类制空、突防、末端打击任务。</Text>
+			<Text>In the Nantianmen Project, the "Xuannv" fighter is an aerospace fighter developed under the lead of the Comprehensive Research and Development Center. It is equipped with a power plant combining a force-field drive unit and a variable-cycle engine, and can carry pulse particle accelerator cannon pods as well as various guided weapons. In the tactical concept of the Nantianmen Project, the "Xuannv" fighter will mainly rely on the "Luanniao" large strategic aerospace carrier platform to carry out air superiority, penetration, and terminal strike missions.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_XUANNV">
-			<Text>九天玄女</Text>
+			<Text>Xuannv of the Nine Heavens</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_XUANNV_HELP">
-			<Text>
-				[ICON_BULLET]进行空中游猎/空中拦截时+200/400%[ICON_STRENGTH]战斗力。
-				[NEWLINE][ICON_BULLET]可以无视航程进行转场，转场后回复全部移动力。
-				[NEWLINE][ICON_BULLET]拥有50%不被拦截的概率。
-				[NEWLINE][ICON_BULLET]每回合回复100血量（无论是否行动）。
-			</Text>
+			<Text>[ICON_BULLET]+200/400%[ICON_STRENGTH]Combat Strength when conducting air sweep/air interception.[NEWLINE][ICON_BULLET]Can rebase regardless of range, and recovers all Movement after rebasing.[NEWLINE][ICON_BULLET]Has a 50% chance of not being intercepted.[NEWLINE][ICON_BULLET]Recovers 100 HP each turn (whether or not it acts).</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HAN_ELITE_MECH">
-			<Text>[COLOR_YIELD_GOLD]“承影”战术机甲[ENDCOLOR]</Text>
+			<Text>[COLOR_YIELD_GOLD]"Chengying" Tactical Mech[ENDCOLOR]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HAN_ELITE_MECH_HELP">
-			<Text>
-				[COLOR_YIELD_GOLD]“承影”战术机甲[ENDCOLOR]是精英的无人装甲单位，仅能组建3队。
-				[NEWLINE][ICON_BULLET]移动不受地形限制，且以最大移动力在城市中驻扎时可以在40格内进行轨道空降。
-				[NEWLINE][ICON_BULLET]不受单位克制关系影响，每点额外的电力数量提供5%[ICON_STRENGTH]战力加成，最大2000%。
-			</Text>
+			<Text>[COLOR_YIELD_GOLD]"Chengying" Tactical Mech[ENDCOLOR] is an elite unmanned armored unit; you may only form 1.[NEWLINE][ICON_BULLET]Movement is not limited by terrain, and when stationed in a city with full Movement it can conduct an orbital drop within 40 tiles.[NEWLINE][ICON_BULLET]Not affected by unit counter relationships; each point of extra Power grants a 5%[ICON_STRENGTH]Combat Strength bonus, up to a maximum of 2000%.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_CIV5_HAN_ELITE_MECH_TEXT">
-			<Text>在“南天门计划”中，“承影”是基于轨道空降作战开发的一种新型战术机甲，其多项关键技术，如动力、武备、材料借鉴了大量同时期空天武器装备的最新成果，可灵活使用低空飞行或步行两种行进模式。在实际运用中通常以多机群行动为主，可根据不同的任务类型、目标特性灵活地调整战术。</Text>
+			<Text>In the Nantianmen Project, the "Chengying" is a new type of tactical mech developed for orbital drop operations. Many of its key technologies, such as power, armament, and materials, draw on the latest achievements of contemporary aerospace weaponry, and it can flexibly switch between low-altitude flight and walking modes. In practice it usually operates in multi-unit formations, adjusting its tactics flexibly to the mission type and the characteristics of the target.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_MECH">
-			<Text>天子剑</Text>
+			<Text>Sword of the Son of Heaven</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_MECH_HELP">
-			<Text>
-				[ICON_BULLET]移动不受地形限制，且以最大移动力在城市中驻扎时可以在40格内进行轨道空降。
-				[NEWLINE][ICON_BULLET]不受单位克制关系影响，每点额外的电力提供5%[ICON_STRENGTH]战力加成，最大2000%。
-			</Text>
+			<Text>[ICON_BULLET]Movement is not limited by terrain, and when stationed in a city with full Movement it can conduct an orbital drop within 40 tiles.[NEWLINE][ICON_BULLET]Not affected by unit counter relationships; each point of extra Power grants a 5%[ICON_STRENGTH]Combat Strength bonus, up to a maximum of 2000%.</Text>
 		</Row>
 		<Row Tag='TXT_KEY_TITLE_HAN_EMPEROR'>
 			<Text>轨道空投</Text>
@@ -778,7 +632,7 @@
 			<Text>传送到40格内的无城市无单位地块，需要以最大移动力在城市中驻扎。</Text>
 		</Row>
 
-		<!--*********************************** 都护府 ***********************************-->
+		<!--*********************************** Protectorate ***********************************-->
 
 		<Row Tag="TXT_KEY_HAN_DUHU_TITLE">
 			<Text>Western Regions Protectorate</Text>
