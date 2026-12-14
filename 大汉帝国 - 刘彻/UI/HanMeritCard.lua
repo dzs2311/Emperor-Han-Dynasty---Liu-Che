@@ -323,7 +323,15 @@ local function Render(u)
 		Controls.SecWarn:SetText("")
 		Controls.ActionBtn:SetOffsetVal(352,228)
 		Controls.ActionBtn:SetHide(not (d.WU<11))
-		if d.WU==7 and d.CONV==0 then Controls.ActionLabel:SetText("折算") else Controls.ActionLabel:SetText("购爵") end
+		Controls.ActionLabel:SetText("购爵")
+		-- 千夫（7 级）且未折算：折算单独占一个按钮，不再和购爵抢同一个
+		--   —— 原来折算优先，导致 8~11 级根本买不了。
+		if Controls.ActionBtn2 then
+			Controls.ActionBtn2:SetOffsetVal(246,228)
+			Controls.ActionBtn2:SetHide(not (d.WU==7 and d.CONV==0))
+			Controls.ActionBtn2:SetToolTipString("千夫可折算为军功爵大夫，仅一次（折算后军功恢复累积）")
+			if Controls.ActionLabel2 then Controls.ActionLabel2:SetText("折算") end
+		end
 	else
 		Controls.PrimHeader:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL"))
 		Controls.SecHeader:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU"))
@@ -376,9 +384,6 @@ local function Render(u)
 		local show=false; local label=""; local tip=""
 		if d.MIL>0 then
 			tip="已走军功路线：军功与购爵互斥，不可再买爵"
-		elseif d.WU==7 and d.CONV==0 then
-			tip="千夫可折算为军功爵大夫，仅一次"
-			show=true; label="折算"
 		elseif d.WU<11 then
 			tip="购爵后战功冻结，不再累积；可与军功二选一"
 			show=true; label="购爵"
@@ -392,6 +397,13 @@ local function Render(u)
 		Controls.ActionBtn:SetOffsetVal(352,446)
 		Controls.ActionBtn:SetHide(not show)
 		Controls.ActionLabel:SetText(label)
+		-- 折算按钮（千夫未折算、且未走军功路线）：与购爵分列两个按钮
+		if Controls.ActionBtn2 then
+			Controls.ActionBtn2:SetOffsetVal(246,446)
+			Controls.ActionBtn2:SetHide(not (d.MIL==0 and d.WU==7 and d.CONV==0))
+			Controls.ActionBtn2:SetToolTipString("千夫可折算为军功爵大夫，仅一次（折算后军功恢复累积）")
+			if Controls.ActionLabel2 then Controls.ActionLabel2:SetText("折算") end
+		end
 	end
 	-- 已封侯国：把「封地：建立侯国」换成真实封号与封地
 	local hSlot, hRec = HanHou.SlotOfUnit(u:GetID())
@@ -468,12 +480,24 @@ Controls.ActionBtn:RegisterCallback(Mouse.eLClick,function()
 	if not g_Unit then return end
 	local d=GetD(g_Unit)
 	if d.MIL>0 then return end
-	if d.WU==7 and d.CONV==0 then
-		LuaEvents.HanMerit_CardAction(g_UnitID)
-	elseif d.WU<11 then
+	-- 只负责「购爵」；折算改由 ActionBtn2 处理
+	if d.WU<11 then
 		LuaEvents.HanMerit_Buy(g_UnitID,d.WU+1)
 	end
 end)
+
+-- 折算按钮：仅千夫（7 级）未折算时可见。
+--   CardAction 的既有语义就是「WU==7 且未折算 → 折算」，这里直接复用。
+if Controls.ActionBtn2 then
+	Controls.ActionBtn2:RegisterCallback(Mouse.eLClick,function()
+		if not g_Unit then return end
+		local d=GetD(g_Unit)
+		if d.MIL>0 then return end
+		if d.WU==7 and d.CONV==0 then
+			LuaEvents.HanMerit_CardAction(g_UnitID)
+		end
+	end)
+end
 LuaEvents.HanMerit_Open.Add(Open)
 Events.ActivePlayerTurnStart.Add(function()
 	if g_Open then HanHou.Validate() end
@@ -708,6 +732,25 @@ local g_PickRegd = {}      -- inst 表 → 是否已注册回调（只注册一�
 local g_PickHex = nil
 local g_PickRing = {}
 local g_JinjunIdx = 1   -- 禁军位封号：1=长平侯 2=冠军侯
+
+-- 按单位已选的禁军晋升，决定封号默认值。
+--   禁军的晋升是二选一（互斥）：
+--     PROMOTION_HAN_ELITE_RIDER1  长平烈烈  → 封号「长平侯」
+--     PROMOTION_HAN_ELITE_RIDER2  骠骑冠军  → 封号「冠军侯」
+--   原来 g_JinjunIdx 只由界面点击决定、默认恒为 1，
+--   于是选了「骠骑冠军」晋升的单位也可能被封成「长平侯」，名实不符。
+--   这里在进入择地界面时按晋升同步默认值；玩家仍可手动改（保留自由）。
+local function SyncJinjunIdx(unit)
+	if not unit then return end
+	local id1 = GameInfoTypes["PROMOTION_HAN_ELITE_RIDER1"]
+	local id2 = GameInfoTypes["PROMOTION_HAN_ELITE_RIDER2"]
+	if id1 and unit:IsHasPromotion(id1) then
+		g_JinjunIdx = 1
+	elseif id2 and unit:IsHasPromotion(id2) then
+		g_JinjunIdx = 2
+	end
+	-- 两个晋升都没有：保持上次的选择，不擅自改动
+end
 
 -- 清掉上次留下的地块高亮（含周围一圈）
 function ClearPickHighlight()
@@ -1177,6 +1220,8 @@ end
 			return
 		end
 		g_PickSel=0
+		-- 禁军位：按单位已选的晋升同步封号默认值（长平烈烈→长平侯 / 骠骑冠军→冠军侯）
+		if i == 1 then SyncJinjunIdx(g_Unit) end
 		SetMode("pick")
 	end)
 end
