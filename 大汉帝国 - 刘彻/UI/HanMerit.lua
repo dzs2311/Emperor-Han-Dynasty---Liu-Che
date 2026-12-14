@@ -39,15 +39,8 @@ local SMALL = OptionsManager.GetSmallUIAssets() and not UI.IsTouchScreenEnabled(
 
 local g_Unit = nil
 local g_PlayerID = -1
-local g_CardOpen = false
-local g_ShopQueued = false
 local g_ConfirmQueued = false
-local g_ShopOpen = false
 local g_Pending = nil
-
-local g_RowIM = nil
-local g_RowBound = {}
-local g_RowBoundCtl = {}
 
 --==========================================================================================================================
 -- 编年 / 时间占位：等编年系统统一接入后替换
@@ -337,160 +330,8 @@ local function CloseConfirm()
 	end
 end
 
-local function UpdatePlaque()
-	-- 旧浮牌已由 UI/HanMeritPlaque（UnitPanelAddin）替代
-	Controls.Plaque:SetHide(true)
-	return
-end
-
-local function RenderCard()
-	if not HanCiv.ActiveIsHan() then return end
-	if not g_Unit then return end
-	local p = Players[g_PlayerID]
-	local u = g_Unit
-	local d = GetD(u)
-
-	local nm = u:GetName()
-	if nm and nm:sub(1, 8) == "TXT_KEY_" then nm = Locale.ConvertTextKey(nm) end
-	Controls.CardName:SetText(nm or "")
-	Controls.CardType:SetText(g_Elite[u:GetUnitType()] and "精英" or "")
-	local uinfo = GameInfo.Units[u:GetUnitType()]
-	Controls.CardSub:SetText("大汉 · " .. ((uinfo and uinfo.Description) and Locale.ConvertTextKey(uinfo.Description) or ""))
-
-	-- 军功爵
-	local idx = d.MIL > 0 and (d.MIL - 1) or 0
-	IconHookup(idx, SMALL and 80 or 96, ATLAS, Controls.CardMilIcon)
-	Controls.CardMilIcon:SetHide(d.MIL == 0)
-	Controls.CardMilName:SetText(MilName(d.MIL))
-	Controls.CardMilSub:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL") .. " " .. d.MIL .. " 级")
-	local nxt = MIL_CUM[d.MIL + 1]
-	Controls.CardMilProg:SetText(d.PTS .. " / " .. (nxt or "—"))
-	Controls.CardMilNext:SetText(nxt and (Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_NEXT") .. " " .. MilName(d.MIL + 1)) or Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MAX"))
-	local pct = nxt and math.min(1, d.PTS / nxt) or 1
-	Controls.CardBarFill:SetSizeVal(math.max(3, math.floor(444 * pct)), 10)
-	Controls.CardSrc:SetText("累计战功：" .. d.PTS)
-
-	-- 武功爵
-	if d.WU > 0 then
-		Controls.CardWuIcon:SetHide(false)
-		IconHookup(11 + d.WU, SMALL and 80 or 96, ATLAS, Controls.CardWuIcon)
-		Controls.CardWuName:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU") .. " · " .. WuName(d.WU))
-		Controls.CardWuSub:SetText(Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_" .. d.WU .. "_HELP"))
-	else
-		Controls.CardWuIcon:SetHide(true)
-		Controls.CardWuName:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU") .. " · " .. Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_UNBOUGHT"))
-		Controls.CardWuSub:SetText("造士 100 金起")
-	end
-
-	-- 按钮：可折算 > 可购爵
-	if d.WU == 7 and d.CONV == 0 then
-		Controls.CardWuAction:SetHide(false)
-		Controls.CardWuActionLabel:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONVERT"))
-	elseif d.WU < 11 then
-		Controls.CardWuAction:SetHide(false)
-		Controls.CardWuActionLabel:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_BUY"))
-	else
-		Controls.CardWuAction:SetHide(true)
-	end
-
-	-- 警示
-	local warn
-	if d.WU == 0 and d.MIL > 0 then
-		warn = Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WARN_FREEZE")
-	elseif d.WU > 0 and d.CONV == 1 then
-		warn = Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WARN_CONVERTED")
-	elseif d.WU > 0 then
-		warn = Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WARN_FROZEN")
-	else
-		warn = Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WARN_FREEZE")
-	end
-	Controls.CardWarn:SetText(warn)
-
-	Controls.CardEffTitle:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CARD_EFFECT"))
-	Controls.CardEffText:SetText(MilSum(d.MIL))
-	Controls.CardEffNote:SetHide(true)
-
-	-- 总览：下一版接入
-	Controls.CardOverview:SetHide(true)
-
-	Controls.Card:SetHide(false)
-	Controls.Dim:SetHide(true)
-end
-
-local function StateOf(u, lv)
-	local d = GetD(u)
-	if lv <= d.WU then return nil, Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_STATE_BOUGHT") end
-	if lv >= 8 and GetEraPoints() < ERA_NEED[lv] then return nil, Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_STATE_ERA") end
-	if lv == d.WU + 1 then
-		if lv == 11 and GetWeiUsed() >= WeiMax() then return nil, Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_STATE_WEI") end
-		return Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_STATE_BUY"), nil
-	end
-	return nil, Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_STATE_NEED_PREV")
-end
-
-local function RenderShop()
-	if not g_Unit then return end
-	local p = Players[g_PlayerID]
-	local u = g_Unit
-	local d = GetD(u)
-
-	local nm = u:GetName()
-	if nm and nm:sub(1, 8) == "TXT_KEY_" then nm = Locale.ConvertTextKey(nm) end
-	Controls.ShopFoot1:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_FOOT"))
-	Controls.ShopSub:SetText((nm or "") .. " · " .. MilName(d.MIL))
-	Controls.ShopGold:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_GOLD") .. " " .. p:GetGold() .. " ｜ " .. Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_SHOP_WEI") .. " " .. GetWeiUsed() .. " / " .. WeiMax())
-
-	if not g_RowIM then
-		g_RowIM = InstanceManager:new("ShopRow", "Anchor", Controls.ShopRows)
-	end
-	g_RowIM:ResetInstances()
-
-	for lv = 1, 11 do
-		local row = g_RowIM:GetInstance()
-		row.Lv:SetText(tostring(lv))
-		IconHookup(11 + lv, SMALL and 45 or 52, ATLAS, row.Icon)
-		row.Icon:SetSizeVal(SMALL and 45 or 52, SMALL and 45 or 52)
-		row.Name:SetText(WuName(lv))
-		row.Eff:SetText(Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_" .. lv .. "_HELP"))
-		row.Price:SetText(tostring(WU_PRICE[lv]))
-
-		local buyLabel, stateLabel = StateOf(u, lv)
-		if buyLabel then
-			row.Buy:SetHide(false)
-			row.State:SetHide(true)
-			row.BuyLabel:SetText(buyLabel)
-			g_RowBound[row.Buy] = lv
-			if not g_RowBoundCtl[row.Buy] then
-				row.Buy:RegisterCallback(Mouse.eLClick, function()
-					local l = g_RowBound[row.Buy]
-					if l then BuyLevel(l) end
-				end)
-				g_RowBoundCtl[row.Buy] = true
-			end
-		else
-			row.Buy:SetHide(true)
-			row.State:SetHide(false)
-			row.State:SetText(stateLabel)
-		end
-	end
-
-	Controls.Shop:SetHide(false)
-	Controls.Card:SetHide(true)
-	Controls.Dim:SetHide(false)
-	g_ShopOpen = true
-	if not g_ShopQueued then
-		g_ShopQueued = true
-		ContextPtr:SetHide(false)
-		UIManager:QueuePopup(ContextPtr, PopupPriority.InGameUtmost)
-		if UI.incTurnTimerSemaphore then UI.incTurnTimerSemaphore() end
-	end
-end
-
 function RefreshAll()
 	if not g_Unit then return end
-	UpdatePlaque()
-	if g_ShopOpen then RenderShop()
-	elseif g_CardOpen then RenderCard() end
 	LuaEvents.HanMerit_Refresh()
 end
 
@@ -510,7 +351,6 @@ function BuyLevel(lv)
 	if lv >= 8 and GetEraPoints() < ERA_NEED[lv] then return end
 	if lv == 11 and GetWeiUsed() >= WeiMax() then return end
 	if p:GetGold() < cost then
-		Controls.ShopFoot1:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_GOLD_NOT_ENOUGH"))
 		return
 	end
 	ShowConfirm(
@@ -572,25 +412,16 @@ end
 -- 交互
 --==========================================================================================================================
 local function HideAll()
+	-- 旧卡 / 旧购爵窗口已移除，这里只负责收掉确认弹窗
 	if g_ConfirmQueued then
 		UIManager:DequeuePopup(ContextPtr)
 		if UI.decTurnTimerSemaphore then UI.decTurnTimerSemaphore() end
 		g_ConfirmQueued = false
-		Controls.Confirm:SetHide(true)
 		g_Pending = nil
 	end
-	if g_ShopQueued then
-		UIManager:DequeuePopup(ContextPtr)
-		if UI.decTurnTimerSemaphore then UI.decTurnTimerSemaphore() end
-		g_ShopQueued = false
-	end
-	g_CardOpen = false
-	g_ShopOpen = false
-	Controls.Card:SetHide(true)
-	Controls.Shop:SetHide(true)
 	Controls.Confirm:SetHide(true)
 	Controls.Dim:SetHide(true)
-	Controls.Plaque:SetHide(true)
+	ContextPtr:SetHide(true)
 end
 
 local function EnsureElite(u)
@@ -693,90 +524,10 @@ local function OnSelectionChanged(playerID, unitID, x, y, z, isSelected)
 	EnsureElite(u)
 	LuaEvents.HanMerit_Refresh()
 	print("[Han] Merit select", unitID, u:GetUnitType(), g_Elite[u:GetUnitType()] and "elite" or "normal", GetD(u).MIL)
-	UpdatePlaque()
-	if g_CardOpen then RenderCard() end
-	if g_ShopOpen then RenderShop() end
 end
-
-local function OnPlaque()
-	if not HanCiv.ActiveIsHan() then return end
-	if not g_Unit then return end
-	EnsureElite(g_Unit)
-	g_CardOpen = not g_CardOpen
-	if g_CardOpen then
-		RenderCard()
-	else
-		Controls.Card:SetHide(true)
-	end
-end
-
-local function OnWuAction()
-	if not g_Unit then return end
-	local d = GetD(g_Unit)
-	if d.WU == 7 and d.CONV == 0 then
-		Convert()
-	elseif d.WU < 11 then
-		g_ShopOpen = true
-		g_CardOpen = false
-		RenderShop()
-	end
-end
-
-local function OnOverview()
-	-- TODO(总览)：下一版实现 806×566 列表；先隐藏入口，避免死按钮
-end
-
---==========================================================================================================================
--- 初始化
---==========================================================================================================================
--- 卡片定位：面板顶 = 屏高-277；卡片高 584，顶边 = 屏高-861，正好落在面板上方
-local function PositionCard()
-	-- 用 C,B 锚点而不是屏幕宽高计算：底边 = 屏幕底 - 96，水平居中
-	Controls.Card:SetSizeVal(520, 680)
-	local isz = SMALL and 80 or 96
-	Controls.CardMilIcon:SetSizeVal(isz, isz)
-	Controls.CardWuIcon:SetSizeVal(isz, isz)
-end
-PositionCard()
 
 Controls.Dim:SetHide(true)
-Controls.Card:SetHide(true)
-Controls.Shop:SetHide(true)
 Controls.Confirm:SetHide(true)
-Controls.Plaque:SetHide(true)
-Controls.CardOverview:SetHide(true)
-
-Controls.Plaque:RegisterCallback(Mouse.eLClick, OnPlaque)
-Controls.CardWuAction:RegisterCallback(Mouse.eLClick, OnWuAction)
-Controls.CardOverview:RegisterCallback(Mouse.eLClick, OnOverview)
-Controls.CardClose:RegisterCallback(Mouse.eLClick, function()
-	g_CardOpen = false
-	Controls.Card:SetHide(true)
-end)
-local function CloseShop()
-	if g_ShopQueued then
-		UIManager:DequeuePopup(ContextPtr)
-		if UI.decTurnTimerSemaphore then UI.decTurnTimerSemaphore() end
-		g_ShopQueued = false
-	end
-	g_ShopOpen = false
-	g_CardOpen = false
-	Controls.Shop:SetHide(true)
-	Controls.Dim:SetHide(true)
-	ContextPtr:SetHide(true)
-	if g_Unit and g_Unit:IsCombatUnit() then
-		LuaEvents.HanMerit_Open(g_Unit:GetID())
-	end
-end
-Controls.ShopClose:RegisterCallback(Mouse.eLClick, CloseShop)
-
-ContextPtr:SetInputHandler(function(uiMsg, wParam, lParam)
-	if g_ShopOpen and uiMsg == KeyEvents.KeyDown and wParam == Keys.VK_ESCAPE then
-		CloseShop()
-		return true
-	end
-end)
-
 ContextPtr:SetHide(true)
 Controls.ConfirmYes:RegisterCallback(Mouse.eLClick, function()
 	if g_Pending then g_Pending() end
@@ -816,13 +567,6 @@ LuaEvents.HanMerit_Enfeoff.Add(function(unitID)
 end)
 
 Events.UnitSelectionChanged.Add(OnSelectionChanged)
-Events.SerialEventUnitInfoDirty.Add(function()
-	local u = UI.GetHeadSelectedUnit()
-	if (not u or not u:IsCombatUnit()) and (g_CardOpen or g_ShopOpen) then
-		g_Unit = nil
-		HideAll()
-	end
-end)
 Events.SerialEventUnitCreated.Add(OnUnitCreated)
 GameEvents.BattleStarted.Add(OnBattleStarted)
 GameEvents.BattleJoined.Add(OnBattleJoined)
