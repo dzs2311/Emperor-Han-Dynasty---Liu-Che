@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!--
   大汉爵位 · 单位爵位卡（520×560）
   · 头像框 / 徽章框 140，图 128 居中
@@ -53,6 +53,13 @@
 
 		<GridButton ID="ActionBtn" Anchor="L,T" Offset="352,228" Size="110,26" Style="BaseButton" ConsumeMouse="1" Hidden="True">
 			<Label ID="ActionLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"/>
+		</GridButton>
+
+		<!-- 第二个动作按钮：千夫（武功爵 7 级）时「折算」与「购爵」是两个互斥决策，
+		     原先共用一个按钮导致折算把购爵顶掉、8~11 级买不了。
+		     两个按钮并排：左侧 246 起，右侧仍 352 起。 -->
+		<GridButton ID="ActionBtn2" Anchor="L,T" Offset="246,228" Size="100,26" Style="BaseButton" ConsumeMouse="1" Hidden="True">
+			<Label ID="ActionLabel2" Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"/>
 		</GridButton>
 
 		<Box ID="PromoDivider" Anchor="L,T" Offset="30,332" Size="460,1" Color="198,162,92,220"/>
