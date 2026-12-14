@@ -1625,7 +1625,7 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_TRIG">
-			<Text>金币 ≥ 800</Text>
+			<Text>金钱 ≥ 800</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_A_PHRASE">

@@ -83,7 +83,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_GOLD_NOT_ENOUGH">
-			<Text>金币不足。</Text>
+			<Text>金钱不足。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_MAX">
