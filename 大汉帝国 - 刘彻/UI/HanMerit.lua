@@ -388,13 +388,13 @@ local function Convert()
 	if d.WU ~= 7 or d.CONV == 1 then return end
 	ShowConfirm(
 		Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_CONV"),
-		"千夫（武功爵 7 级）折算为军功爵大夫（5 级），仅一次。[NEWLINE]折算后军功爵恢复累积，武功爵保留。",
+		"千夫（武功爵 7 级）折算为军功爵五大夫（8 级），仅一次。[NEWLINE]折算后军功爵恢复累积，武功爵保留。",
 		function()
 			d.CONV = 1
-			if d.MIL < 5 then
-				d.MIL = 5
-				d.PTS = math.max(d.PTS, 23)
-				GrantMil(u, 5)
+			if d.MIL < 8 then
+				d.MIL = 8
+				d.PTS = math.max(d.PTS, MIL_CUM[8])
+				GrantMil(u, 8)
 			end
 			SetD(u, d)
 			LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", d.MIL)

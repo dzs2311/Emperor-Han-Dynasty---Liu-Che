@@ -33,7 +33,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_CONV_BODY">
-			<Text>千夫（[ICON_HAN_WU]武功爵 7 级）折算为[ICON_HAN_MIL]军功爵大夫（5 级），仅一次。折算后军功爵恢复累积，武功爵保留。</Text>
+			<Text>千夫（[ICON_HAN_WU]武功爵 7 级）折算为[ICON_HAN_MIL]军功爵五大夫（8 级），仅一次。折算后军功爵恢复累积，武功爵保留。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONVERT">
@@ -41,7 +41,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONV_OK">
-			<Text>已折算：千夫 → 大夫（5 级），[ICON_HAN_WAR]战功恢复</Text>
+			<Text>已折算：千夫 → 五大夫（8 级），[ICON_HAN_WAR]战功恢复</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_ELITE_START">
@@ -105,7 +105,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_WARN_CONVERTED">
-			<Text>已折算：千夫 → 大夫，[ICON_HAN_WAR]战功恢复累积</Text>
+			<Text>已折算：千夫 → 五大夫，[ICON_HAN_WAR]战功恢复累积</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_WARN_FREEZE">

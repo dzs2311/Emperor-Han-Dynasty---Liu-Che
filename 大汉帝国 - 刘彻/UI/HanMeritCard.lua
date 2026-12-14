@@ -329,7 +329,7 @@ local function Render(u)
 		if Controls.ActionBtn2 then
 			Controls.ActionBtn2:SetOffsetVal(246,228)
 			Controls.ActionBtn2:SetHide(not (d.WU==7 and d.CONV==0))
-			Controls.ActionBtn2:SetToolTipString("千夫可折算为军功爵大夫，仅一次（折算后军功恢复累积）")
+			Controls.ActionBtn2:SetToolTipString("千夫可折算为军功爵五大夫，仅一次（折算后军功恢复累积）")
 			if Controls.ActionLabel2 then Controls.ActionLabel2:SetText("折算") end
 		end
 	else
@@ -401,7 +401,7 @@ local function Render(u)
 		if Controls.ActionBtn2 then
 			Controls.ActionBtn2:SetOffsetVal(246,446)
 			Controls.ActionBtn2:SetHide(not (d.MIL==0 and d.WU==7 and d.CONV==0))
-			Controls.ActionBtn2:SetToolTipString("千夫可折算为军功爵大夫，仅一次（折算后军功恢复累积）")
+		Controls.ActionBtn2:SetToolTipString("千夫可折算为军功爵五大夫，仅一次（折算后军功恢复累积）")
 			if Controls.ActionLabel2 then Controls.ActionLabel2:SetText("折算") end
 		end
 	end
