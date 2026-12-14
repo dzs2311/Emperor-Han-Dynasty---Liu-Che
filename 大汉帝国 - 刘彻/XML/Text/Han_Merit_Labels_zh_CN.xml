@@ -223,7 +223,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_CAT_WAR">
-			<Text>战功</Text>
+			<Text>[ICON_HAN_WAR]战功</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_CAT_SVC">

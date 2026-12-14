@@ -855,7 +855,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_CITY_SUMMARY">
-			<Text>{1_Name}　[ICON_CITIZEN] 人口 {2_Num}　[ICON_INFLUENCE] 覆盖城邦 {3_Num}　同盟 {4_Num}</Text>
+			<Text>{1_Name}　[ICON_CITIZEN] 人口 {2_Num}　[ICON_HAN_VASSAL] 覆盖城邦 {3_Num}　同盟 {4_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_NO_CITY">
@@ -868,7 +868,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_CS">
-			<Text>[ICON_INFLUENCE] 管辖 {1_Num} 份　同盟 {2_Num} 家</Text>
+			<Text>[ICON_HAN_VASSAL] 管辖 {1_Num} 份　同盟 {2_Num} 家</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_REWARD">
@@ -972,11 +972,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_MAX_REACHED">
-			<Text>都护府已达上限（{1_Num} 座）：管辖范围扩大后可增建。</Text>
+			<Text>[ICON_HAN_DUHU]都护府已达上限（{1_Num} 座）：管辖范围扩大后可增建。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_NO_NEAR_CS">
-			<Text>此地无藩属可护：{1_Num} 格内没有城邦首都，都护府已撤销并退还造价。</Text>
+			<Text>此地无[ICON_HAN_VASSAL]藩属可护：{1_Num} 格内没有城邦首都，都护府已撤销并退还造价。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SEC_CS">
@@ -984,7 +984,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SEC_SUBJ">
-			<Text>[ICON_PUPPET] 属　国</Text>
+			<Text>[ICON_HAN_SUBJECT] 属　国</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_META">
@@ -996,7 +996,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_LINE">
-			<Text>[ICON_PUPPET] 属国 {1_Num}　+{2_Num}[ICON_RESEARCH]　+{3_Num}[ICON_GOLD]</Text>
+			<Text>[ICON_HAN_SUBJECT] 属国 {1_Num}　+{2_Num}[ICON_RESEARCH]　+{3_Num}[ICON_GOLD]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_NONE">
@@ -1008,7 +1008,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY4">
-			<Text>{1_Name}　[ICON_CITIZEN] 人口 {2_Num}　[ICON_INFLUENCE] 藩属 {3_Num}（分治 {4_Num}）　[ICON_PUPPET] 属国 {5_Num}</Text>
+			<Text>{1_Name}　[ICON_CITIZEN] 人口 {2_Num}　[ICON_HAN_VASSAL] 藩属 {3_Num}（分治 {4_Num}）　[ICON_HAN_SUBJECT] 属国 {5_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_DESC">

@@ -87,11 +87,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_WAR">
-			<Text>战功</Text>
+			<Text>[ICON_HAN_WAR]战功</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_SERVICE">
-			<Text>事功</Text>
+			<Text>[ICON_HAN_SVC]事功</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_MERIT_SUM">

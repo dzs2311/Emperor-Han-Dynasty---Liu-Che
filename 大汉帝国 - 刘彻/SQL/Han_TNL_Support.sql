@@ -56,3 +56,18 @@ UPDATE UnitPromotions SET IconStringSP = '[ICON_PROMOTION_HAN_PROMO_14]' WHERE I
 UPDATE UnitPromotions SET IconStringSP = '[ICON_PROMOTION_HAN_PROMO_15]' WHERE IconAtlas = 'promoHan_atlas'	AND PortraitIndex = 14;
 UPDATE UnitPromotions SET IconStringSP = '[ICON_PROMOTION_HAN_PROMO_16]' WHERE IconAtlas = 'promoHan_atlas'	AND PortraitIndex = 15;
 UPDATE UnitPromotions SET IconStringSP = '[ICON_PROMOTION_HAN_PROMO_17]' WHERE IconAtlas = 'promoHan_atlas'	AND PortraitIndex = 16;
+
+--==========================================================================================================================
+-- 内容词字形（FontIcons_Han ch 41~46）
+--   都护府 / 藩属 / 属国 / 编年 / 战功 / 事功
+--   图集 256×256 11×11 格，ch n → 索引 n-1；ch1~40 已被晋升占用，41 起为本批
+--   用途：让面板标题与 tooltip 能内嵌 [ICON_HAN_*]，不再只靠文字
+--==========================================================================================================================
+INSERT OR REPLACE INTO IconFontMapping
+			(IconName,					IconFontTexture,				IconMapping)
+VALUES		('ICON_HAN_DUHU',			'ICON_FONT_TEXTURE_HAN_PROMO',	41),
+			('ICON_HAN_VASSAL',			'ICON_FONT_TEXTURE_HAN_PROMO',	42),
+			('ICON_HAN_SUBJECT',		'ICON_FONT_TEXTURE_HAN_PROMO',	43),
+			('ICON_HAN_CHRON',			'ICON_FONT_TEXTURE_HAN_PROMO',	44),
+			('ICON_HAN_WAR',			'ICON_FONT_TEXTURE_HAN_PROMO',	45),
+			('ICON_HAN_SVC',			'ICON_FONT_TEXTURE_HAN_PROMO',	46);

@@ -3,11 +3,11 @@
 	<Language_zh_CN>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_TITLE">
-			<Text>大汉编年</Text>
+			<Text>[ICON_HAN_CHRON]大汉编年</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SUBTITLE">
-			<Text>编年进度 = 战功 + 事功；纪年与科技时代完全脱钩。</Text>
+			<Text>编年进度 = [ICON_HAN_WAR]战功 + [ICON_HAN_SVC]事功；纪年与科技时代完全脱钩。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
@@ -19,23 +19,23 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_WAR">
-			<Text>战功</Text>
+			<Text>[ICON_HAN_WAR]战功</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SERVICE">
-			<Text>事功</Text>
+			<Text>[ICON_HAN_SVC]事功</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_FLOOR_FMT">
-			<Text>战功 {1_Num} + 事功 {2_Num} · 无时代保底</Text>
+			<Text>[ICON_HAN_WAR]战功 {1_Num} + [ICON_HAN_SVC]事功 {2_Num} · 无时代保底</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE">
-			<Text>战功来源</Text>
+			<Text>[ICON_HAN_WAR]战功来源</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SERVICE_SOURCE">
-			<Text>事功来源</Text>
+			<Text>[ICON_HAN_SVC]事功来源</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE_TEXT">
@@ -145,7 +145,7 @@
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT_TIP">
 			<Text>
-				战功 {1_Num} + 事功 {2_Num}。
+				[ICON_HAN_WAR]战功 {1_Num} + [ICON_HAN_SVC]事功 {2_Num}。
 				[NEWLINE]点击查看编年详情。
 			</Text>
 		</Row>
@@ -155,7 +155,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_DUHU_TIP">
-			<Text>都护府管理。选择拥有都护府的城市后点击。</Text>
+			<Text>[ICON_HAN_DUHU]都护府管理。选择拥有都护府的城市后点击。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_HOU_TIP">
@@ -267,7 +267,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_8">
-			<Text>都护府</Text>
+			<Text>[ICON_HAN_DUHU]都护府</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_9">

@@ -31,7 +31,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_COL_PROG">
-			<Text>战功进度</Text>
+			<Text>[ICON_HAN_WAR]战功进度</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_COL_STATE">
