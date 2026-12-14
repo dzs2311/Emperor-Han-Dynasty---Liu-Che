@@ -1,13 +1,19 @@
 # -*- coding: utf-8 -*-
-"""大汉帝国 · 模组更新总览海报（v3）
+"""大汉帝国 · 模组更新总览海报（v4）
+
+   v3 → v4 更新（2026-12-14）：
+      ① 功勋满值 262 → 268.5（SVC_EVENT points 1→0.5、cap 53）
+      ② 都护府辖区 8 格 → 10 格（赞助政策各 +1）
+      ③ 新增「字形」区块：ch41~52 十二枚内容词字体图标
+      ④ 数据条把「秘府三馆」换成「内容词字形 12」
 
    v2 → v3 修正：
-     ① 都护区块内容溢出底板（三条说明最后一条压到「美术」标题）
-        → 区块 340 → 300，说明与侯国场景改为左右并排
-     ② 「图标图集 0 张」：count_dds 用了 "../Art/Icons" 相对路径拼错
-        → 改为绝对路径 os.path.join(R, "Art", "Icons")
-     ③ 都护横幅改用徽记本身：Han_DuhuMark 是 45×180 的竖排 4 帧动画，
-        取第一帧 (0,0,45,45) 当徽记
+      ① 都护区块内容溢出底板（三条说明最后一条压到「美术」标题）
+         → 区块 340 → 300，说明与侯国场景改为左右并排
+      ② 「图标图集 0 张」：count_dds 用了 "../Art/Icons" 相对路径拼错
+         → 改为绝对路径 os.path.join(R, "Art", "Icons")
+      ③ 都护横幅改用徽记本身：Han_DuhuMark 是 45×180 的竖排 4 帧动画，
+         取第一帧 (0,0,45,45) 当徽记
 """
 import io
 import os
@@ -26,14 +32,23 @@ W = 1800
 MARGIN = 80
 CW = W - MARGIN * 2
 
-BG = (13, 19, 16)
-PANEL = (22, 32, 26)
-PANEL2 = (28, 40, 33)
-GOLD = (201, 169, 97)
-GOLD_HI = (232, 213, 163)
-JADE = (90, 158, 120)
-TEXT = (232, 226, 212)
-TEXT_DIM = (150, 148, 138)
+# Web 落地页风格：近乎纯黑、无卡片、只靠留白与 hairline 分区
+BG = (10, 11, 13)           # 页面底
+PANEL = (18, 19, 23)        # 极少数需要抬升的地方
+PANEL2 = (26, 27, 32)
+HAIR = (38, 40, 47)         # 1px 分隔线
+GOLD = (200, 172, 112)      # 强调字
+GOLD_HI = (240, 228, 198)
+CRIMSON = (172, 62, 46)
+CRIMSON_HI = (216, 100, 80)
+# 辅色：只用于极细的分隔与标记，不做大色块
+JADE = (120, 152, 132)
+JADE_HI = (156, 190, 168)
+AZURE = (116, 138, 156)
+AZURE_HI = (150, 172, 190)
+UMBER = (154, 122, 88)
+TEXT = (238, 234, 226)
+TEXT_DIM = (146, 144, 140)
 
 F_XING = r"C:\Windows\Fonts\STXINGKA.TTF"
 F_SONG = r"C:\Windows\Fonts\STZHONGS.TTF"
@@ -78,13 +93,49 @@ def rounded(im, box, r=10, fill=None, outline=None, width=2):
 
 
 def grad_h(size, c0, c1):
+    """竖直渐变；c0/c1 为 RGB 或 RGBA（4 元时 alpha 也插值）"""
     w, h = size
+    c0 = tuple(c0) + ((255,) if len(c0) == 3 else ())
+    c1 = tuple(c1) + ((255,) if len(c1) == 3 else ())
     g = Image.new("RGBA", (1, h))
     px = g.load()
     for y in range(h):
         t = y / max(1, h - 1)
-        px[0, y] = tuple(int(c0[i] + (c1[i] - c0[i]) * t) for i in range(3)) + (255,)
+        px[0, y] = tuple(int(c0[i] + (c1[i] - c0[i]) * t) for i in range(4))
     return g.resize((w, h), Image.BILINEAR)
+
+
+def seal(text, size=190, angle=-8, fill=CRIMSON, edge=CRIMSON_HI):
+    """朱印：圆角方章 + 象牙字，轻微倾斜，边角做磨损"""
+    s = size
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    dr.rounded_rectangle([2, 2, s - 2, s - 2], radius=int(s * 0.10),
+                         fill=fill + (255,), outline=edge + (255,), width=3)
+    dr.rounded_rectangle([10, 10, s - 10, s - 10], radius=int(s * 0.07),
+                         outline=(255, 245, 228, 90), width=2)
+    f = F(F_SONG, int(s * 0.42))
+    dr.text((s // 2, s // 2 - 2), text, font=f, fill=(255, 246, 232, 245), anchor="mm")
+    im = im.rotate(angle, resample=Image.BICUBIC, expand=False)
+    # 边缘磨损：随机挖掉少量像素
+    import random
+    random.seed(7)
+    px = im.load()
+    for _ in range(int(s * s * 0.012)):
+        x, y = random.randrange(s), random.randrange(s)
+        if px[x, y][3] > 0:
+            px[x, y] = (0, 0, 0, 0)
+    return im
+
+
+def badge(text, xy, color=CRIMSON, fs=18, fg=(255, 246, 232)):
+    """小标签：如「新」"""
+    f = F(F_HEI, fs)
+    tw = d.textlength(text, font=f)
+    x, y = xy
+    rounded(img, [x, y, x + tw + 18, y + fs + 12], 6, color + (240,), None, 0)
+    d.text((x + 9, y + 4), text, font=f, fill=fg + (255,))
+    return tw + 18
 
 
 # ---------------- 文本（取自模组文本表） ----------------
@@ -130,65 +181,138 @@ def cnt(d):
 
 # ---------------- 高度 ----------------
 H_HEADER = 560
+H_HERO = 660
 H_STATS = 150
-H_ERA = 430
-H_EVT = 480
-H_TREASURE = 1420
-H_MERIT = 440
-H_DUHU = 320
-H_CMP = 1600
-H_ART = 400
+H_NEW = 392
+H_ERA = 456
+H_EVT = 506
+H_TREASURE = 1446
+H_MERIT = 422
+H_GLYPH = 486
+H_DUHU = 346
+H_CMP = 1626
+H_ART = 426
 H_FOOT = 140
-GAP = 34
+GAP = 58
 
-TOTAL_H = (H_HEADER + 40 + H_STATS + H_ERA + H_EVT + H_TREASURE + H_MERIT
-           + H_DUHU + H_CMP + H_ART + H_FOOT + GAP * 9 + 60)
+TOTAL_H = (H_HERO + 44 + 118 + 44 + H_NEW + H_ERA + H_EVT + H_TREASURE + H_MERIT
+           + H_GLYPH + H_DUHU + H_CMP + H_ART + H_FOOT + GAP * 9 + 16)
 
 print("画布 %dx%d" % (W, TOTAL_H))
 img = Image.new("RGBA", (W, TOTAL_H), BG + (255,))
 y = 0
 
-# ================= 头图 =================
-hb = cover(dds("EraBig/HanEraBig4.dds"), (W, H_HEADER)).filter(ImageFilter.GaussianBlur(2))
-hb = Image.alpha_composite(hb, Image.new("RGBA", (W, H_HEADER), (8, 12, 10, 205)))
-hb.alpha_composite(grad_h((W, 220), (13, 19, 16, 0), (13, 19, 16, 255)), (0, H_HEADER - 220))
+# ================= Hero：左对齐，整幅出血 =================
+hb = cover(dds("EraBig/HanEraBig4.dds"), (W, H_HERO)).filter(ImageFilter.GaussianBlur(1.5))
+# 左侧压暗，右侧留出画面；自下而上渐隐
+hb = Image.alpha_composite(hb, Image.new("RGBA", (W, H_HERO), (8, 9, 12, 175)))
+lg = Image.new("RGBA", (W, H_HERO), (0, 0, 0, 0))
+ld = ImageDraw.Draw(lg)
+for gx in range(0, int(W * 0.62)):
+    a = int(190 * (1 - gx / (W * 0.62)) ** 0.7)
+    ld.rectangle([gx, 0, gx + 1, H_HERO], fill=(8, 9, 12, a))
+hb = Image.alpha_composite(hb, lg)
+hb.alpha_composite(grad_h((W, 260), BG + (0,), BG + (255,)), (0, H_HERO - 260))
 img.alpha_composite(hb, (0, 0))
 
 d = ImageDraw.Draw(img)
-d.rectangle([0, 0, W, 3], fill=GOLD)
-d.text((W // 2, 150), "大汉帝国", font=F(F_XING, 175), fill=GOLD_HI, anchor="mm")
-d.text((W // 2, 302), "刘彻", font=F(F_SONG, 64), fill=GOLD, anchor="mm")
-d.line([(W // 2 - 240, 358), (W // 2 + 240, 358)], fill=GOLD + (150,), width=2)
-d.text((W // 2, 408), "模 组 更 新 总 览", font=F(F_HEI, 44), fill=TEXT, anchor="mm")
-d.text((W // 2, 468), "编年 · 事件 · 宝物 · 爵位 · 都护 · 侯国 · 美术",
-       font=F(F_REG, 27), fill=TEXT_DIM, anchor="mm")
-y = H_HEADER + 40
 
-# ================= 数据条 =================
+# 顶部导航式的极细线
+d.rectangle([0, 0, W, 1], fill=HAIR + (255,))
+
+hx = MARGIN
+d.text((hx, 118), "CIVILIZATION V  ·  MOD", font=F(F_HEI, 20), fill=TEXT_DIM)
+
+d.text((hx - 6, 168), "大汉帝国", font=F(F_XING, 168), fill=GOLD_HI)
+d.text((hx, 358), "刘彻　·　汉家天下", font=F(F_SONG, 46), fill=GOLD + (225,))
+
+# V10 pill
+pw = d.textlength("V10 更新总览", font=F(F_HEI, 24)) + 40
+rounded(img, [hx, 430, hx + pw, 430 + 46], 23, CRIMSON + (44,), CRIMSON + (170,), 1)
+d.ellipse([hx + 16, 430 + 21, hx + 24, 430 + 29], fill=CRIMSON_HI)
+d.text((hx + 32, 430 + 12), "V10 更新总览", font=F(F_HEI, 24), fill=CRIMSON_HI)
+
+# meta 行
+d.text((hx, 512), "编年 · 事件 · 宝物 · 爵位 · 字形 · 都护 · 侯国 · 美术",
+       font=F(F_REG, 24), fill=TEXT_DIM)
+d.text((hx, 552), "2026.12", font=F(F_REG, 22), fill=HAIR + (255,))
+
+# 右下角朱印（唯一的中国元素点）
+img.alpha_composite(seal("V10", 116, -8), (W - MARGIN - 116, H_HERO - 236))
+
+y = H_HERO + 44
+
+# ================= 数据：横排 + 竖线分隔（无卡片） =================
 STATS = [("11", "汉家纪年"), ("53", "编年事件"), ("10", "秘府宝物"),
-         ("23", "军功 / 武功爵"), ("3", "秘府三馆"), ("262", "功勋满值")]
-bw = (CW - 16 * 5) // 6
+         ("23", "军功 / 武功爵"), ("12", "内容词字形"), ("268.5", "功勋满值")]
+seg = CW // 6
 for i, (n_, l_) in enumerate(STATS):
-    bx = MARGIN + i * (bw + 16)
-    rounded(img, [bx, y, bx + bw, y + 110], 12, PANEL, GOLD + (90,), 2)
-    d.text((bx + bw // 2, y + 44), n_, font=F(F_HEI, 46), fill=GOLD_HI, anchor="mm")
-    d.text((bx + bw // 2, y + 84), l_, font=F(F_REG, 22), fill=TEXT_DIM, anchor="mm")
-y += 140
+    bx = MARGIN + i * seg
+    if i:
+        d.line([(bx - 18, y + 6), (bx - 18, y + 78)], fill=HAIR + (255,), width=1)
+    d.text((bx, y), n_, font=F(F_HEI, 52), fill=TEXT)
+    d.text((bx + 2, y + 64), l_, font=F(F_REG, 21), fill=TEXT_DIM)
+y += 118
+d.line([(MARGIN, y), (MARGIN + CW, y)], fill=HAIR + (255,), width=1)
+y += 44
 
 
-def section(title, subtitle, ytop, h):
-    rounded(img, [MARGIN, ytop, MARGIN + CW, ytop + h], 14, PANEL, GOLD + (70,), 2)
-    d.rectangle([MARGIN, ytop, MARGIN + 6, ytop + 44], fill=GOLD)
-    d.text((MARGIN + 24, ytop + 12), title, font=F(F_SONG, 34), fill=GOLD_HI)
+_sec_no = [0]
+
+
+def section(title, subtitle, ytop, h, color=GOLD, new=False):
+    """Web 式小节头：序号 + 标题 + 右侧 hairline，无卡片背景"""
+    _sec_no[0] += 1
+    # 序号
+    d.text((MARGIN, ytop + 6), "%02d" % _sec_no[0], font=F(F_HEI, 19), fill=color)
+    # 标题
+    d.text((MARGIN + 42, ytop - 4), title, font=F(F_SONG, 38), fill=TEXT)
+    tw = d.textlength(title, font=F(F_SONG, 38))
+    # 标题右侧延伸的 hairline
+    lx = MARGIN + 42 + tw + 26
+    d.line([(lx, ytop + 22), (MARGIN + CW, ytop + 22)], fill=HAIR + (255,), width=1)
+    # 副标题
     if subtitle:
-        tw = d.textlength(title, font=F(F_SONG, 34))
-        d.text((MARGIN + 24 + tw + 22, ytop + 20), subtitle, font=F(F_REG, 22), fill=TEXT_DIM)
-    d.line([(MARGIN + 16, ytop + 50), (MARGIN + CW - 16, ytop + 50)], fill=GOLD + (80,), width=1)
+        d.text((MARGIN + 42, ytop + 46), subtitle, font=F(F_REG, 21), fill=TEXT_DIM)
+        if new:
+            badge("V10 新增", (MARGIN + 42 +
+                              d.textlength(subtitle, font=F(F_REG, 21)) + 16, ytop + 44))
+
+
+# ================= V8.3 → V10 新增系统 =================
+section("V 8 . 3 　→　 V 1 0", "本次新增的七套系统", y, H_NEW, GOLD)
+iy = y + 96
+
+# 全部由 V8.3 之后新增的 UI / SQL 文件核实
+NEWS = [
+    ("编年系统", "十一纪年 · 时间轴 HUD · 纪年政策四槽 · 改元弹窗", False),
+    ("编年事件", "五十三首汉魏诗篇 · 甲乙二择 · 达成即锁定 · 长卷留档", False),
+    ("爵位系统", "军功爵 12 级 · 武功爵 11 级 · 四项计功 · 三阶结构", False),
+    ("封侯系统", "侯位名册 · 择地册封 · 九种地域侯国画卷", False),
+    ("都护府", "藩属与属国 · 按份结算 · 城防加成 · 白玉朱砂徽印", False),
+    ("秘府宝物", "三馆十件 · 走真杰作 · 同代 / 异代主题加成", False),
+    ("大汉总览", "五页签聚合：爵位 · 功勋 · 宝物 · 都护 · 侯国", False),
+    ("内容词字形", "十二枚字体图标 · 面板与 tooltip 内嵌", True),
+]
+NGAP = 64
+NCW = (CW - NGAP) // 2
+for i, (tag, desc, isnew) in enumerate(NEWS):
+    col, row = i % 2, i // 2
+    nx = MARGIN + col * (NCW + NGAP)
+    ny = iy + row * 74
+    # 系统名 + 可选新标
+    d.text((nx, ny), tag, font=F(F_HEI, 25), fill=TEXT)
+    if isnew:
+        tw = d.textlength(tag, font=F(F_HEI, 25))
+        badge("V10 新增", (nx + tw + 12, ny + 1), CRIMSON, 15)
+    d.text((nx, ny + 34), desc, font=F(F_REG, 19), fill=TEXT_DIM)
+    d.line([(nx, ny + 66), (nx + NCW, ny + 66)], fill=HAIR + (255,), width=1)
+y += H_NEW + GAP
 
 
 # ================= 编年 =================
 section("编 年", "十一纪年 · 由功勋推进", y, H_ERA)
-iy = y + 72
+iy = y + 98
 node = (CW - 120) / (len(ERAS) - 1)
 ly = iy + 88
 d.line([(MARGIN + 60, ly), (MARGIN + CW - 60, ly)], fill=GOLD + (110,), width=3)
@@ -200,7 +324,7 @@ for i, (nm, th) in enumerate(zip(ERAS, TH)):
               fill=GOLD_HI if cur else PANEL2, outline=GOLD, width=2)
     d.text((nx, ly - 42), nm, font=F(F_SONG, 30), fill=GOLD_HI if cur else TEXT, anchor="ms")
     d.text((nx, ly + 26), str(th), font=F(F_REG, 20), fill=TEXT_DIM, anchor="ma")
-NOTES = [("功勋即国运", "战功 138 + 勤功 124 = 满值 262；末代「后元」需 208"),
+NOTES = [("功勋即国运", "战功 138 + 事功 130.5 = 满值 268.5；末代「后元」需 208"),
          ("纪年门槛翻倍", "元光 24 · 元朔 42 · 元狩 60 · 元鼎 80 · 元封 102"),
          ("纪事长卷", "事件与升爵按回合入卷，可回看整部国史")]
 for i, (t, s) in enumerate(NOTES):
@@ -212,7 +336,7 @@ y += H_ERA + GAP
 
 # ================= 事件 =================
 section("事 件", "五十三首汉魏诗篇 · 甲乙两择", y, H_EVT)
-iy = y + 72
+iy = y + 98
 cols, gap = 4, 20
 ew = (CW - 64 - gap * (cols - 1)) // cols
 eh = 176
@@ -234,7 +358,7 @@ y += H_EVT + GAP
 
 # ================= 宝物 =================
 section("宝 物", "十件国宝 · 秘府三馆 · 走真杰作", y, H_TREASURE)
-iy = y + 72
+iy = y + 98
 hw = (CW - 64 - 40) // 3
 hh = int(hw * 384 / 768)
 for i, (fn, hn, theme, slots) in enumerate(HOUSES):
@@ -282,40 +406,133 @@ y += H_TREASURE + GAP
 
 # ================= 爵位 =================
 section("爵 位", "军功爵 12 级 · 武功爵 11 级 · 顶点同归列侯", y, H_MERIT)
-iy = y + 72
+iy = y + 98
 
 
-def chips(names, top, label, color):
-    d.text((MARGIN + 32, top), label, font=F(F_HEI, 26), fill=color)
-    x0 = MARGIN + 32
-    yy = top + 42
+CHIP_H = 40
+CHIP_GAP = 10
+
+
+def chip_row(names, x0, ytop, color, fs=24):
+    """横排一排爵名胶囊，返回该排右缘 x"""
+    f = F(F_SONG, fs)
     x = x0
     for n in names:
-        f = F(F_SONG, 24)
         wdt = d.textlength(n, font=f) + 26
-        if x + wdt > MARGIN + CW - 32:
-            x = x0
-            yy += 46
-        rounded(img, [x, yy, x + wdt, yy + 40], 8, PANEL2, color + (120,), 1)
-        d.text((x + 13, yy + 8), n, font=f, fill=TEXT)
-        x += wdt + 10
-    return yy + 40
+        rounded(img, [x, ytop, x + wdt, ytop + CHIP_H], 8, PANEL2, color + (120,), 1)
+        d.text((x + 13, ytop + 8), n, font=f, fill=TEXT)
+        x += wdt + CHIP_GAP
+    return x - CHIP_GAP
 
 
-ny = chips(MIL, iy, "军功爵　依战功逐级晋升", GOLD)
-ny = chips(WU, ny + 30, "武功爵　以金购爵，战功冻结", JADE)
-d.text((MARGIN + 32, ny + 28),
+# 两条路线各 11 级，第 12 级「列侯」由两路共同汇入
+MIL_MAIN, WU_MAIN = MIL[:11], WU[:11]
+ROWX = MARGIN + 32
+
+d.text((ROWX, iy), "军功爵　依战功逐级晋升", font=F(F_HEI, 26), fill=GOLD)
+yM = iy + 38
+endM = chip_row(MIL_MAIN, ROWX, yM, GOLD)
+
+d.text((ROWX, yM + CHIP_H + 16), "武功爵　以金购爵，战功冻结", font=F(F_HEI, 26), fill=JADE)
+yW = yM + CHIP_H + 54
+endW = chip_row(WU_MAIN, ROWX, yW, JADE)
+
+# ---- 汇流：两排箭头向内收拢到同一个「列侯」结点 ----
+AX = MARGIN + CW - 336          # 汇流竖线
+BX = MARGIN + CW - 246          # 列侯结点左缘
+cyM, cyW = yM + CHIP_H // 2, yW + CHIP_H // 2
+cy = (cyM + cyW) // 2
+BW, BH = 206, 86
+bx0, by0 = BX, cy - BH // 2
+
+arr = GOLD + (170,)
+d.line([(endM + 14, cyM), (AX, cyM)], fill=arr, width=2)
+d.line([(AX, cyM), (AX, by0 + 22)], fill=arr, width=2)
+d.line([(AX, by0 + 22), (bx0, by0 + 22)], fill=arr, width=2)
+d.line([(endW + 14, cyW), (AX, cyW)], fill=arr, width=2)
+d.line([(AX, cyW), (AX, by0 + BH - 22)], fill=arr, width=2)
+d.line([(AX, by0 + BH - 22), (bx0, by0 + BH - 22)], fill=arr, width=2)
+for yy_ in (by0 + 22, by0 + BH - 22):
+    d.polygon([(bx0 - 9, yy_), (bx0 - 1, yy_ - 5), (bx0 - 1, yy_ + 5)], fill=arr)
+
+rounded(img, [bx0, by0, bx0 + BW, by0 + BH], 12, (34, 28, 18), GOLD + (255,), 3)
+d.rectangle([bx0 + 3, by0 + 3, bx0 + 7, by0 + BH - 3], fill=GOLD)
+d.text((bx0 + 20, by0 + 12), "列侯", font=F(F_SONG, 32), fill=GOLD_HI)
+d.text((bx0 + 20, by0 + 58), "第 12 级 · 仅由册封获得", font=F(F_REG, 17), fill=TEXT_DIM)
+
+# 汇流说明
+d.text((bx0 + 8, by0 - 28), "两路共同顶点", font=F(F_REG, 18), fill=GOLD + (220,))
+
+ny = yW + CHIP_H
+d.text((ROWX, ny + 30),
        "军功爵 11 级「大庶长」或 武功爵 11 级「军卫」，任一达到即可册封。",
        font=F(F_REG, 22), fill=TEXT_DIM)
-d.text((MARGIN + 32, ny + 58),
-       "封侯后晋为「列侯」并建侯国——第 12 级只由册封获得，练不出也买不到。"
-       "七级「千夫」可折算为军功爵大夫，仅一次。",
+d.text((ROWX, ny + 62),
+       "册封后两条路线同晋「列侯」并建侯国——第 12 级只由册封获得，练不出也买不到。",
+       font=F(F_REG, 22), fill=TEXT_DIM)
+d.text((ROWX, ny + 94),
+       "另：武功爵七级「千夫」可折算为军功爵大夫，仅一次。",
        font=F(F_REG, 22), fill=TEXT_DIM)
 y += H_MERIT + GAP
 
+# ================= 字形 =================
+section("字 形", "十二枚内容词字体图标 · 正文与 tooltip 内嵌", y, H_GLYPH, new=True)
+iy = y + 98
+
+# ch41~52 的十二枚；顺序即图集槽位
+GLYPHS = [
+    ("DUHU",    "都护府", "白玉印 · 朱砂面"),
+    ("VASSAL",  "藩属",   "灰玉座 · 青碧钮"),
+    ("SUBJECT", "属国",   "米黄座 · 铜褐钮"),
+    ("CHRON",   "编年",   "竹青简牍 · 朱绳"),
+    ("WAR",     "战功",   "戈与环首剑"),
+    ("SVC",     "事功",   "朱印 · 紫绶"),
+    ("HOU",     "侯",     "八角列侯徽章"),
+    ("GUARD",   "军卫",   "铁兜鍪 · 红缨"),
+    ("MIL",     "军功爵", "青铜虎符"),
+    ("WU",      "武功爵", "马蹄金 · 朱绳"),
+    ("RELIC",   "宝物",   "朱漆宝箱 · 玉璧"),
+    ("RANKED",  "受爵数", "青铜酒爵"),
+]
+GLYPH_DIR = r"E:\CIV5MOD\.tmp\fonicons\poster_glyphs"
+
+GCOLS = 6
+GCELL = (CW - 48) // GCOLS
+GROW = 152
+GSIZE = 74
+for gi_, (tag, cn, desc) in enumerate(GLYPHS):
+    col, row = gi_ % GCOLS, gi_ // GCOLS
+    cx = MARGIN + 24 + col * GCELL
+    cy = iy + row * GROW
+    gp = os.path.join(GLYPH_DIR, tag + ".png")
+    if os.path.isfile(gp):
+        gimg = Image.open(gp).convert("RGBA")
+        gbb = gimg.getbbox()
+        if gbb:
+            gimg = gimg.crop(gbb)
+        gk = (GSIZE - 4) / max(gimg.size)
+        gimg = gimg.resize((max(1, round(gimg.width * gk)),
+                            max(1, round(gimg.height * gk))), Image.LANCZOS)
+        gbox = Image.new("RGBA", (GSIZE, GSIZE), (0, 0, 0, 0))
+        gbox.alpha_composite(gimg, ((GSIZE - gimg.width) // 2,
+                                    (GSIZE - gimg.height) // 2))
+        img.alpha_composite(gbox, (cx + GCELL // 2 - GSIZE // 2, cy))
+    d.text((cx + GCELL // 2, cy + GSIZE + 22), cn, font=F(F_SONG, 24),
+           fill=GOLD_HI, anchor="mm")
+    d.text((cx + GCELL // 2, cy + GSIZE + 52), desc, font=F(F_REG, 17),
+           fill=TEXT_DIM, anchor="mm")
+
+d.text((MARGIN + 30, iy + 2 * GROW + 18),
+       "图集 FontIcons_Han.dds 共 121 格（22×22）：ch1~17 普通晋升、ch18~40 爵位晋升、ch41~52 即上列十二枚。",
+       font=F(F_REG, 20), fill=TEXT_DIM)
+d.text((MARGIN + 30, iy + 2 * GROW + 46),
+       "用途：面板标题、HUD 底栏、tooltip 内嵌；此前这些词只能写纯文字或借用语义不符的原版图标。",
+       font=F(F_REG, 20), fill=TEXT_DIM)
+y += H_GLYPH + GAP
+
 # ================= 都护 · 侯国 =================
 section("都 护 · 侯 国", "西域都护府 · 汉家封国", y, H_DUHU)
-iy = y + 78
+iy = y + 98
 
 # 徽记：Han_DuhuMark 是 45×180 竖排 4 帧，取第一帧
 try:
@@ -326,7 +543,7 @@ try:
 except Exception as e:
     print("都护徽记跳过:", e)
 
-DUHU = [("西域都护府", "手动建造的独特建筑，管辖 8 格内的城邦"),
+DUHU = [("西域都护府", "手动建造的独特建筑，管辖 10 格内的城邦（赞助政策各 +1）"),
         ("徽记随旗", "徽章自动贴合城旗宽度，神系与宗教图标出现时同步外移"),
         ("侯国", "列侯可分封侯国，随地形取九种地域画卷")]
 for i, (t, s) in enumerate(DUHU):
@@ -348,7 +565,7 @@ y += H_DUHU + GAP
 
 # ================= 美术 · 新旧对比 =================
 section("美 术 · 新 旧 对 比", "左为 V8.3　右为当前", y, H_CMP)
-iy = y + 74
+iy = y + 98
 
 CMPD = r"E:\CIV5MOD\.tmp\poster\cmp"
 
@@ -444,7 +661,7 @@ y += H_CMP + GAP
 
 # ================= 美术 =================
 section("美 术", "全部素材出自本模组", y, H_ART)
-iy = y + 78
+iy = y + 98
 
 ART_ROWS = [("图标图集", "6 档  32 / 45 / 64 / 80 / 128 / 256", cnt(ICONS)),
             ("宝物插画", "大图 448×575　小图 170×120（与控件 1:1）", cnt(os.path.join(ART, "Treasures"))),
@@ -480,14 +697,14 @@ y += H_ART + GAP
 
 # ================= 页脚 =================
 d.line([(MARGIN, y + 6), (MARGIN + CW, y + 6)], fill=GOLD + (90,), width=1)
-d.text((MARGIN, y + 30), "大汉帝国 · 刘彻　|　Civ5 Mod　|　2026.12",
-       font=F(F_REG, 24), fill=TEXT_DIM)
-d.text((MARGIN + CW, y + 30), "图文素材均取自模组内部资源",
-       font=F(F_REG, 22), fill=TEXT_DIM, anchor="ra")
+d.line([(MARGIN, y + 8), (MARGIN + CW, y + 8)], fill=HAIR + (255,), width=1)
+d.text((MARGIN, y + 34), "大汉帝国 · 刘彻", font=F(F_REG, 23), fill=TEXT_DIM)
+d.text((MARGIN + 240, y + 32), "V10", font=F(F_HEI, 25), fill=CRIMSON_HI)
+d.text((MARGIN + 300, y + 34), "2026.12", font=F(F_REG, 23), fill=TEXT_DIM)
+d.text((MARGIN + CW, y + 34), "图文素材均取自模组内部资源",
+       font=F(F_REG, 21), fill=TEXT_DIM, anchor="ra")
 
-# 外框：细金线
-d.rounded_rectangle([26, 26, W - 26, TOTAL_H - 26], radius=6,
-                    outline=(201, 169, 97, 90), width=2)
+# 无外框：现代版不做装饰画框
 
 out = os.path.join(OUT, "han_poster.png")
 img.convert("RGB").save(out, quality=96)
