@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 <Language_en_US>
 	<Row Tag="TXT_KEY_HAN_OVW_TITLE">
@@ -50,7 +50,10 @@
 		<Text>Status</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_TAG_HOU">
-		<Text>Guard, Marquis</Text>
+		<Text>Marquis</Text>
+
+	<Row Tag="TXT_KEY_HAN_OVW_TAG_FIELD">
+		<Text>In the field</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_TAG_WEI">
 		<Text>Guard</Text>

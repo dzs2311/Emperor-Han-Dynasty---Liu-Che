@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 <Language_zh_CN>
 	<Row Tag="TXT_KEY_HAN_OVW_TITLE">
@@ -50,7 +50,10 @@
 		<Text>状态</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_TAG_HOU">
-		<Text>军卫 · 列侯</Text>
+		<Text>列侯</Text>
+
+	<Row Tag="TXT_KEY_HAN_OVW_TAG_FIELD">
+		<Text>野外</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_OVW_TAG_WEI">
 		<Text>军卫</Text>

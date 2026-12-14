@@ -72,6 +72,20 @@ local function UnitKind(u)
 	return ""
 end
 
+-- 所在地：站在城里就显示城名，否则「野外」。
+--   「标记」列有侯位/军卫时优先显示那两种，都没有才显示所在地。
+local function UnitLoc(u)
+	local ok, cityName = pcall(function()
+		local plot = u:GetPlot()
+		if not plot then return nil end
+		local c = plot:GetPlotCity()
+		if not c then return nil end
+		return Locale.ConvertTextKey(c:GetName())
+	end)
+	if ok and cityName and cityName ~= "" then return cityName end
+	return T("TXT_KEY_HAN_OVW_TAG_FIELD")
+end
+
 local function CollectRankedUnits()
 	local p = Player()
 	local out = {}
@@ -89,6 +103,7 @@ local function CollectRankedUnits()
 						mil = mil,
 						wu = wu,
 						kind = UnitKind(u),
+						loc = UnitLoc(u),
 						hou = (HanHou.SlotOfUnit and HanHou.SlotOfUnit(u:GetID()) or 0) > 0,
 					}
 				end
@@ -130,8 +145,18 @@ local function RenderRankPage()
 			row.RankKind:SetText(it.kind)
 			row.RankTitle:SetText(HanMeritData.MilName(it.mil) .. " " .. it.mil)
 			row.RankProg:SetText(string.format("%d / %d", it.mil, HanMeritData.MIL_MAX))
-			row.RankTag:SetText(it.hou and T("TXT_KEY_HAN_OVW_TAG_HOU")
-				or T("TXT_KEY_HAN_OVW_TAG_WEI"))
+			-- 三态：有侯位 → 列侯；武功爵满级(11) → 军卫；其余 → 所在地
+			--   原来只有「侯 / 军卫」两支且都含「军卫」，
+			--   于是整列全显示军卫（而军卫其实只指武功爵 11 级）。
+			local tag
+			if it.hou then
+				tag = T("TXT_KEY_HAN_OVW_TAG_HOU")
+			elseif it.wu >= 11 then
+				tag = T("TXT_KEY_HAN_OVW_TAG_WEI")
+			else
+				tag = it.loc or T("TXT_KEY_HAN_OVW_TAG_FIELD")
+			end
+			row.RankTag:SetText(tag)
 			local uid = it.uid
 			row.RankBtn:RegisterCallback(Mouse.eLClick, function()
 				LuaEvents.HanMerit_Open(uid)
