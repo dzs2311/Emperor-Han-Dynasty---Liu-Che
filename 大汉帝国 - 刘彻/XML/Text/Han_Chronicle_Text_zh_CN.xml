@@ -1,377 +1,501 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
-<Language_zh_CN>
-	<Row Tag="TXT_KEY_HAN_CHRON_TITLE">
-		<Text>大汉编年</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_SUBTITLE">
-		<Text>编年进度 = 战功 + 事功；纪年与科技时代完全脱钩。</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
-		<Text>纪年时间轴</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_POINTS">
-		<Text>本期点数</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_WAR">
-		<Text>战功</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_SERVICE">
-		<Text>事功</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_FLOOR_FMT">
-		<Text>战功 {1_Num} + 事功 {2_Num} · 无时代保底</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE">
-		<Text>战功来源</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_SERVICE_SOURCE">
-		<Text>事功来源</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE_TEXT">
-		<Text>封侯 4 分/份（≤7）· 攻陷城市 1 分/座（≤30）[NEWLINE]精英计划 2 分/次（≤20）· 单位升爵 1 分/级（≤40）</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_SERVICE_SOURCE_TEXT">
-		<Text>世界奇观 1 分/座（≤45，超出后每座 0.3）· 国家奇观 0.5 分/座（≤12）[NEWLINE]首次结盟 1 分/家（≤16）· 伟人诞生 1 分/个（≤25）[NEWLINE]自建城 1 分/座（≤12）· 历史事件 1 分/次（≤20）</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_RULES">
-		<Text>战功与事功共同推动编年；科技时代不提供任何保底。[NEWLINE]封侯、征战、建设与历史事件都会推进纪年。</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_DETAIL">
-		<Text>编年详情 ›</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_CURRENT_FMT">
-		<Text>当前{1_Str} · 下一{2_Str}</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_THRESHOLD_FMT">
-		<Text>{1_Num} 点</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_REACHED">
-		<Text>已达</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_CURRENT">
-		<Text>当前</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_LOCKED">
-		<Text>未达</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_REMAIN_FMT">
-		<Text>还差 {1_Num}</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_NONE">
-		<Text>无</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_NO_FLOOR">
-		<Text>仅靠战功/事功</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_FLOOR_SUFFIX">
-		<Text>保底</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_BADGE_HOU">
-		<Text>侯国+1</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WU">
-		<Text>武功爵 {1_Num} · {2_Str}</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_BADGE_POLICY">
-		<Text>政策 · </Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WEI">
-		<Text>军卫{1_Num}</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK">
-		<Text>爵位{1_Num}</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT">
-		<Text>功勋{1_Num}</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE">
-		<Text>宝物{1_Num}/10</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_DUHU">
-		<Text>都护{1_Num}</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_HOU">
-		<Text>封侯{1_Num}/7</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK_TIP">
-		<Text>爵位总览；当前军卫名额 {1_Num}。[NEWLINE]选择战斗单位后点击查看。</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT_TIP">
-		<Text>战功 {1_Num} + 事功 {2_Num}。[NEWLINE]点击查看编年详情。</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE_TIP">
-		<Text>汉家秘府。宝物系统保留，陈列界面后续接入。</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_DUHU_TIP">
-		<Text>都护府管理。选择拥有都护府的城市后点击。</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_STRIP_HOU_TIP">
-		<Text>列侯名册。选择符合册封条件的单位后点击。</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_ERA_0">
-		<Text>建元</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_HIST_0">
-		<Text>察举制推行</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_0">
-		<Text>独尊儒术</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_ERA_1">
-		<Text>元光</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_HIST_1">
-		<Text>马邑之谋</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_1">
-		<Text>马邑之谋</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_ERA_2">
-		<Text>元朔</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_HIST_2">
-		<Text>卫青收河南地</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_2">
-		<Text>推恩令</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_ERA_3">
-		<Text>元狩</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_HIST_3">
-		<Text>霍去病封冠军侯</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_3">
-		<Text>盐铁官营</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_ERA_4">
-		<Text>元鼎</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_HIST_4">
-		<Text>南越归汉</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_4">
-		<Text>察举制</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_ERA_5">
-		<Text>元封</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_HIST_5">
-		<Text>封禅泰山</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_5">
-		<Text>封禅</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_ERA_6">
-		<Text>太初</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_HIST_6">
-		<Text>大宛之战</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_6">
-		<Text>天马</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_ERA_7">
-		<Text>天汉</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_HIST_7">
-		<Text>李陵降匈、苏武牧羊</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_7">
-		<Text>苏武持节</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_ERA_8">
-		<Text>太始</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_HIST_8">
-		<Text>西域都护成形</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_8">
-		<Text>都护府</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_ERA_9">
-		<Text>征和</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_HIST_9">
-		<Text>巫蛊之祸</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_9">
-		<Text>巫蛊</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_ERA_10">
-		<Text>后元</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_HIST_10">
-		<Text>轮台诏</Text>
-	</Row>
-	<Row Tag="TXT_KEY_HAN_CHRON_POLICY_10">
-		<Text>轮台诏</Text>
-	</Row>
+	<Language_zh_CN>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_TITLE">
+			<Text>大汉编年</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SUBTITLE">
+			<Text>编年进度 = 战功 + 事功；纪年与科技时代完全脱钩。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
+			<Text>纪年时间轴</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POINTS">
+			<Text>本期点数</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_WAR">
+			<Text>战功</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SERVICE">
+			<Text>事功</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_FLOOR_FMT">
+			<Text>战功 {1_Num} + 事功 {2_Num} · 无时代保底</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE">
+			<Text>战功来源</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SERVICE_SOURCE">
+			<Text>事功来源</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE_TEXT">
+			<Text>封侯 4 分/份（≤7）· 攻陷城市 1 分/座（≤30）[NEWLINE]精英计划 2 分/次（≤20）· 单位升爵 1 分/级（≤40）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SERVICE_SOURCE_TEXT">
+			<Text>世界奇观 1 分/座（≤45，超出后每座 0.3）· 国家奇观 0.5 分/座（≤12）[NEWLINE]首次结盟 1 分/家（≤16）· 伟人诞生 1 分/个（≤25）[NEWLINE]自建城 1 分/座（≤12）· 历史事件 1 分/次（≤20）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_RULES">
+			<Text>战功与事功共同推动编年；科技时代不提供任何保底。[NEWLINE]封侯、征战、建设与历史事件都会推进纪年。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_DETAIL">
+			<Text>编年详情 ›</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_CURRENT_FMT">
+			<Text>当前{1_Str} · 下一{2_Str}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_THRESHOLD_FMT">
+			<Text>{1_Num} 点</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_REACHED">
+			<Text>已达</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_CURRENT">
+			<Text>当前</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_LOCKED">
+			<Text>未达</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_REMAIN_FMT">
+			<Text>还差 {1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_NONE">
+			<Text>无</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_NO_FLOOR">
+			<Text>仅靠战功/事功</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_FLOOR_SUFFIX">
+			<Text>保底</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_HOU">
+			<Text>侯国+1</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WU">
+			<Text>武功爵 {1_Num} · {2_Str}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_POLICY">
+			<Text>政策 · </Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WEI">
+			<Text>军卫{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK">
+			<Text>爵位{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT">
+			<Text>功勋{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE">
+			<Text>宝物{1_Num}/10</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_DUHU">
+			<Text>都护{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_HOU">
+			<Text>封侯{1_Num}/7</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK_TIP">
+			<Text>爵位总览；当前军卫名额 {1_Num}。[NEWLINE]选择战斗单位后点击查看。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT_TIP">
+			<Text>战功 {1_Num} + 事功 {2_Num}。[NEWLINE]点击查看编年详情。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE_TIP">
+			<Text>汉家秘府。宝物系统保留，陈列界面后续接入。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_DUHU_TIP">
+			<Text>都护府管理。选择拥有都护府的城市后点击。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_HOU_TIP">
+			<Text>列侯名册。选择符合册封条件的单位后点击。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_0">
+			<Text>建元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_0">
+			<Text>察举制推行</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_0">
+			<Text>独尊儒术</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_1">
+			<Text>元光</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_1">
+			<Text>马邑之谋</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_1">
+			<Text>马邑之谋</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_2">
+			<Text>元朔</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_2">
+			<Text>卫青收河南地</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_2">
+			<Text>推恩令</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_3">
+			<Text>元狩</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_3">
+			<Text>霍去病封冠军侯</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_3">
+			<Text>盐铁官营</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_4">
+			<Text>元鼎</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_4">
+			<Text>南越归汉</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_4">
+			<Text>察举制</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_5">
+			<Text>元封</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_5">
+			<Text>封禅泰山</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_5">
+			<Text>封禅</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_6">
+			<Text>太初</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_6">
+			<Text>大宛之战</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_6">
+			<Text>天马</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_7">
+			<Text>天汉</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_7">
+			<Text>李陵降匈、苏武牧羊</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_7">
+			<Text>苏武持节</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_8">
+			<Text>太始</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_8">
+			<Text>西域都护成形</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_8">
+			<Text>都护府</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_9">
+			<Text>征和</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_9">
+			<Text>巫蛊之祸</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_9">
+			<Text>巫蛊</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_10">
+			<Text>后元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_10">
+			<Text>轮台诏</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_10">
+			<Text>轮台诏</Text>
+		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_NODE_CURRENT">
 			<Text>当前 · {1_Num} 点</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_FOOT_FMT">
 			<Text>已达 {1_Num} 个纪年　·　距{2_Str}还差 {3_Num} 点</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_FOOT_LAST_FMT">
 			<Text>已达 {1_Num} 个纪年　·　编年已至最后</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_LABEL">
 			<Text>调节</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_WAR">
 			<Text>战功+5</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_SVC">
 			<Text>事功+5</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_ERA">
 			<Text>推进一纪年</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_RESET">
 			<Text>清零</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_SYNC">
 			<Text>同步奇观</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_HOU">
 			<Text>封侯</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_CITY">
 			<Text>攻陷城市</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_ELITE">
 			<Text>精英计划</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_LEVEL">
 			<Text>单位升爵</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_WONDER">
 			<Text>世界奇观</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_NWONDER">
 			<Text>国家奇观</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_ALLY">
 			<Text>首次结盟</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_GP">
 			<Text>伟人诞生</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_CITYF">
 			<Text>自建城</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_EVENT">
 			<Text>历史事件</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_LINE">
 			<Text>{1_Str} ×{2_Num}　+{3_Num}</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_NONE">
 			<Text>暂无来源</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EXPAND">
 			<Text>展开</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_COLLAPSE">
 			<Text>收起</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_POOL">
 			<Text>纪年政策</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_BREAKDOWN">
 			<Text>进度构成</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_REACHED_N">
 			<Text>已达 {1_Num}/11</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_HOU_SHORT">
 			<Text>侯国</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_WEI_SHORT">
 			<Text>军卫</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_LAST_ERA">
 			<Text>编年已至最后</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_0">
 			<Text>[COLOR_POSITIVE_TEXT]图书馆[ENDCOLOR]、[COLOR_POSITIVE_TEXT]学院[ENDCOLOR]、[COLOR_POSITIVE_TEXT]太学[ENDCOLOR]各 +1 [ICON_CULTURE]文化 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_1">
 			<Text>[COLOR_POSITIVE_TEXT]骑乘单位[ENDCOLOR] [ICON_STRENGTH]战力 +25% · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_2">
 			<Text>每城 [ICON_HAPPINESS_1]快乐 +1、[ICON_CULTURE]文化 +1 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_3">
 			<Text>全局 [ICON_GOLD]金钱 +20% · [COLOR_POSITIVE_TEXT]矿场[ENDCOLOR] [ICON_GOLD]金钱 +2 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_4">
 			<Text>[ICON_GREAT_PEOPLE]伟人点 +25% · 每城 [ICON_GREAT_SCIENTIST]大科学家点 +2 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_5">
 			<Text>每回合 [ICON_PEACE]信仰 +3 · 每座[COLOR_POSITIVE_TEXT]神庙[ENDCOLOR] [ICON_PEACE]信仰 +1 · [ICON_HAPPINESS_1]快乐 +2 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_6">
 			<Text>[COLOR_POSITIVE_TEXT]骑乘单位[ENDCOLOR]经验 +15、[ICON_MOVES]移动 +1 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_7">
 			<Text>同盟城邦每回合 [ICON_INFLUENCE]影响力 +2 · 同盟城邦提供 [ICON_RESEARCH]科研 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_8">
 			<Text>文化购地成本 −40% · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_9">
 			<Text>反间谍强度 +100% · 全局 [ICON_RESEARCH]科研 +10% · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_10">
 			<Text>全局 [ICON_FOOD]食物 +20% · [ICON_HAPPINESS_1]快乐 +2 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_TITLE">
 			<Text>改　　元</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_THRESHOLD">
 			<Text>编年门槛 {1_Num} 点</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_POLICY">
 			<Text>纪年政策　{1_Str}　·　{2_Str}</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_TAB">
 			<Text>纪年政策</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_DESC">
 			<Text>大汉改元 · {1_Str}</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SHORT_REMAIN">
 			<Text>差{1_Num}</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_PASSIVE_TAG">
 			<Text>常驻</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SLOT1">
 			<Text>①</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SLOT2">
 			<Text>②</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_HINT_FULL">
 			<Text>满槽 · 点卡槽选替换位</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_HINT_EMPTY">
 			<Text>点下方政策启用</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SLOT3">
 			<Text>③</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SLOT4">
 			<Text>④</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_EMPTY">
 			<Text>空</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_LOCKED">
 			<Text>未解锁</Text>
 		</Row>
-</Language_zh_CN>
+	</Language_zh_CN>
 </GameData>

@@ -1,108 +1,140 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_zh_CN>
 		<!-- 秘府建筑 -->
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU">
 			<Text>洛阳武库</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_HELP">
 			<Text>收藏汉家三件国宝：赤帝子斩蛇剑、王莽头、受命于天玺。[NEWLINE][ICON_BULLET]每件宝物提供基础文化与旅游。[NEWLINE][ICON_BULLET]三宝齐聚时额外获得文化。[NEWLINE][ICON_BULLET]武库内杰作旅游 +50%。[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_PEDIA">
 			<Text>洛阳武库者，汉家藏兵纳宝之所。《汉书·高帝纪》载高祖醉斩白蛇，自以为赤帝子；及定天下，藏其剑于武库，与传国玺、王莽首同列，为汉室受命之征。</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_STRATEGY">
 			<Text>洛阳武库由编年事件中获得宝物时自动设立，不可建造。三件国宝皆为杰作，宜早集。</Text>
 		</Row>
 
 		<!-- 十件杰作名（与原版杰作列表对应） -->
+
 		<Row Tag="TXT_KEY_HAN_GW_T01">
 			<Text>赤帝子斩蛇剑</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_GW_T02">
 			<Text>素纱襌衣</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_GW_T03">
 			<Text>王莽头</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_GW_T04">
 			<Text>受命于天</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_GW_T05">
 			<Text>苏武持节</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_GW_T06">
 			<Text>铜虎符</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_GW_T07">
 			<Text>长信宫灯</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_GW_T08">
 			<Text>祭天金人</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_GW_T09">
 			<Text>泗水捞鼎</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_GW_T10">
 			<Text>玉匣金缕</Text>
 		</Row>
 
 		<!-- 主题加成 -->
+
 		<Row Tag="TXT_KEY_HAN_MIFU_THEME_1">
 			<Text>汉家同代：秘府内同一时代文物三件以上</Text>
 		</Row>
 
 		<!-- 宝库界面：整理按钮 -->
+
 		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY">
 			<Text>整理秘府</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_TIP">
 			<Text>将散落各城的汉家宝物收回秘府，并按收藏顺序排列。</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_OK">
 			<Text>整理完毕：收回 {1_Num} 件</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_NONE">
 			<Text>秘府井然，无需整理</Text>
 		</Row>
 
 		<!-- 主题组合（Lua 判定） -->
+
 		<Row Tag="TXT_KEY_HAN_THEME_SANBAO">
 			<Text>汉室三宝：赤帝子斩蛇剑 · 王莽头 · 受命于天　[ICON_CULTURE] +4/回合</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_THEME_KAIBIAN">
 			<Text>武帝开边：苏武持节 · 铜虎符 · 祭天金人 · 泗水捞鼎　[ICON_CULTURE] +3/回合</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_THEME_QYONG">
 			<Text>器用之美：素纱襌衣 · 长信宫灯 · 玉匣金缕　[ICON_CULTURE] +2/回合</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN">
 			<Text>麒麟阁</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_HELP">
 			<Text>收藏武帝开边四件信物：苏武持节、铜虎符、祭天金人、泗水捞鼎。[NEWLINE][ICON_BULLET]每件宝物提供基础文化与旅游。[NEWLINE][ICON_BULLET]四件同代，主题加成 +3 文化。[NEWLINE][ICON_BULLET]阁内杰作旅游 +50%。[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_PEDIA">
 			<Text>麒麟阁在未央宫中，汉宣帝甘露三年图画霍光、苏武等十一功臣于阁上，以彰中兴之业。后世以「功在麒麟」喻勋名不朽。</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_STRATEGY">
 			<Text>麒麟阁由编年事件中获得宝物时自动设立，不可建造。四件信物同属武帝一朝，集齐可触发同代主题。</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG">
 			<Text>尚方</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_HELP">
 			<Text>收藏汉家三件御用器物：素纱襌衣、长信宫灯、玉匣金缕。[NEWLINE][ICON_BULLET]每件宝物提供基础文化与旅游。[NEWLINE][ICON_BULLET]三件跨越三代，主题加成 +3 文化。[NEWLINE][ICON_BULLET]尚方内杰作旅游 +50%。[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_PEDIA">
 			<Text>尚方者，少府属官，掌御用刀剑器物之造作。《汉书·百官公卿表》载尚方令丞，凡乘舆服御、金玉珍玩，皆出其手。</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_STRATEGY">
 			<Text>尚方由编年事件中获得宝物时自动设立，不可建造。三件器物分属三代，集齐可触发异代主题。</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_QILIN_THEME_1">
 			<Text>麒麟阁 · 同代</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_SHANGFANG_THEME_1">
 			<Text>尚方 · 异代</Text>
 		</Row>

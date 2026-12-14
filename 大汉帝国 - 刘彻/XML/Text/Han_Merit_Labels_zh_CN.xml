@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_zh_CN>
 		<!--==================================================================================-->
@@ -7,39 +7,51 @@
 		<!--   生成器：.tmp/overview_work/gen_merit_sum_text.py                          -->
 		<!--   改数值请改 SQL，然后重跑生成器（sync_balance.py 会带上）                   -->
 		<!--==================================================================================-->
+
 		<Row Tag="TXT_KEY_HAN_MERIT_SUM_1">
 			<Text>复杂地形攻击 +15%  可穿山</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_MERIT_SUM_2">
 			<Text>复杂地形攻击 +15%  复杂地形防御 +15%  可穿山  地形移动减免</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_MERIT_SUM_3">
 			<Text>复杂地形攻击 +30%  复杂地形防御 +15%  可穿山  渡河无惩罚  地形移动减免</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_MERIT_SUM_4">
 			<Text>复杂地形攻击 +45%  复杂地形防御 +15%  生命 +50  可穿山  渡河无惩罚  地形移动减免</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_MERIT_SUM_5">
 			<Text>攻击 +25%  复杂地形攻击 +45%  复杂地形防御 +15%  生命 +50  可穿山  渡河无惩罚  地形移动减免</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_MERIT_SUM_6">
 			<Text>攻击 +45%  复杂地形攻击 +45%  复杂地形防御 +15%  生命 +50  满血 +25%  可穿山  渡河无惩罚  地形移动减免</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_MERIT_SUM_7">
 			<Text>攻击 +45%  复杂地形攻击 +45%  复杂地形防御 +15%  生命 +50  回血 +20  满血 +25%  半血 +30%  可穿山  渡河无惩罚  地形移动减免</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_MERIT_SUM_8">
 			<Text>攻击 +60%  复杂地形攻击 +45%  复杂地形防御 +15%  生命 +50  溅射 +40%  回血 +20  满血 +25%  半血 +30%  可穿山  渡河无惩罚  地形移动减免</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_MERIT_SUM_9">
 			<Text>维护费 +1 金  攻击 +75%  复杂地形攻击 +45%  复杂地形防御 +15%  移动 +2  生命 +50  溅射 +70%  回血 +20  满血 +25%  半血 +30%  可穿山  渡河无惩罚  地形移动减免  攻击后可移动</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_MERIT_SUM_10">
 			<Text>维护费 +2 金  攻击 +75%  复杂地形攻击 +45%  复杂地形防御 +15%  移动 +2  生命 +130  溅射 +70%  回血 +50  满血 +25%  半血 +30%  治疗光环 +20  可穿山  渡河无惩罚  地形移动减免  攻击后可移动  境外治疗</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_MERIT_SUM_11">
 			<Text>维护费 +3 金  攻击 +90%  复杂地形攻击 +45%  复杂地形防御 +15%  移动 +5  生命 +130  溅射 +100%  回血 +50  免伤 +15%  满血 +25%  半血 +30%  治疗光环 +20  额外攻击 +1  可穿山  渡河无惩罚  地形移动减免  攻击后可移动  境外治疗</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_MERIT_SUM_12">
 			<Text>维护费 +4 金  攻击 +90%  复杂地形攻击 +45%  复杂地形防御 +15%  移动 +5  生命 +280  溅射 +100%  回血 +50  免伤 +15%  满血 +25%  半血 +30%  治疗光环 +20  额外攻击 +1  造成伤害 +5  受到伤害 -5  可穿山  渡河无惩罚  地形移动减免  攻击后可移动  境外治疗</Text>
 		</Row>
@@ -128,9 +140,11 @@
 		<!--==================================================================================-->
 		<!-- 编年 · 纪年徽记与爵位标记                                                        -->
 		<!--==================================================================================-->
+
 		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_MIL">
 			<Text>爵位{1_Num}</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_JOIN">
 			<Text>　·　</Text>
 		</Row>
@@ -138,18 +152,23 @@
 		<!--==================================================================================-->
 		<!-- 编年 · 年表页                                                                    -->
 		<!--==================================================================================-->
+
 		<Row Tag="TXT_KEY_HAN_CHRON_TAB_CHRON">
 			<Text>年表</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_EMPTY">
 			<Text>尚无记事。编年事件达成、爵位晋升后，此处会按发生顺序列出。</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_TURN">
 			<Text>第 {1_Num} 回合</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_MIL">
 			<Text>军功爵 · </Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_WU">
 			<Text>武功爵 · </Text>
 		</Row>
@@ -157,6 +176,7 @@
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_CAT_WAR">
 			<Text>战功</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_CAT_SVC">
 			<Text>勤功</Text>
 		</Row>
@@ -164,261 +184,347 @@
 		<!--==================================================================================-->
 		<!-- 纪事长卷                                                                        -->
 		<!--==================================================================================-->
+
 		<Row Tag="TXT_KEY_HAN_SCROLL_TITLE">
 			<Text>纪 事 长 卷</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_SCROLL_SUB_FMT">
 			<Text>已历 {1_Num} 纪年　·　已发生 {2_Num} 事　·　功勋 {3_Num}</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_SCROLL_TH_FMT">
 			<Text>门槛 {1_Num} 点</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_SCROLL_CNT_FMT">
 			<Text>已发生 {1_Num} / {2_Num}</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_SCROLL_DONE">
 			<Text>已发生</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_SCROLL_UNDONE">
 			<Text>未发生</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_SCROLL_COND_FMT">
 			<Text>触发：{1_Str}</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_SCROLL_MERIT">
 			<Text>本段功勋</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_SCROLL_FOOT_FMT">
 			<Text>已发生 {1_Num} / {2_Num}　·　收缴功勋 {3_Num} 点</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_SCROLL_CLOSE">
 			<Text>关闭</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_SCROLL_TODO">
 			<Text>待出图</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_SCROLL_NOEVENT">
 			<Text>本纪年没有编年事件</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_HUD_BTN_SCROLL">
 			<Text>卷</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_SCROLL_TURN_FMT">
 			<Text>第 {1_Num} 回合</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_WU">
 			<Text>武功爵</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_SCROLL_MIL_LV_FMT">
 			<Text>晋爵至 {1_Num} 级</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_OVW_THEME_FULL_FMT">
 			<Text>已齐　文化 +{1_Num}</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_OVW_THEME_NEED_FMT">
 			<Text>{1_Num}/{2_Num}　还差 {3_Num}</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_THEME_SANBAO_NAME">
 			<Text>汉室三宝</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_THEME_KAIBIAN_NAME">
 			<Text>武帝开边</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_THEME_QYONG_NAME">
 			<Text>器用之美</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_COND_FMT">
 			<Text>条件：{1_Text}</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_COND_ERA_FMT">
 			<Text>（{1_Text} 起判定）</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_COND">
 			<Text>建成首座纪念碑</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_COND">
 			<Text>采纳首项政策</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_COND">
 			<Text>建立首条商路</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_COND">
 			<Text>自建 3 座城市</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_COND">
 			<Text>采纳首项政策</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_COND">
 			<Text>建成首座神庙</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_COND">
 			<Text>击杀 10 个敌方单位</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_COND">
 			<Text>拥有首个骑乘单位</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_COND">
 			<Text>建成首座园林</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_COND">
 			<Text>损失 3 个单位</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_COND">
 			<Text>与任意文明宣战</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_COND">
 			<Text>与 1 个城邦结盟</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_COND">
 			<Text>建成首座神庙</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_COND">
 			<Text>损失 5 个单位</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_COND">
 			<Text>建成首座粮仓</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_COND">
 			<Text>自建 8 座城市</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_COND">
 			<Text>击杀 25 个敌方单位</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_COND">
 			<Text>建成首座园林</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_COND">
 			<Text>自建 5 座城市</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_COND">
 			<Text>损失一名精锐单位</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_COND">
 			<Text>自建 7 座城市</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_COND">
 			<Text>建成世界奇观</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_COND">
 			<Text>与 3 个城邦结盟</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_COND">
 			<Text>掌握 5 项科技</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_COND">
 			<Text>进入第 5 纪年</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_COND">
 			<Text>与 2 个城邦结盟</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_COND">
 			<Text>首都人口达到 15</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_COND">
 			<Text>掌握 8 项科技</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_COND">
 			<Text>国库达到 800 金</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_COND">
 			<Text>拥有 3 匹战马</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_COND">
 			<Text>建成首座神庙</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_COND">
 			<Text>停战 3 次</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_COND">
 			<Text>与 3 个城邦结盟</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_COND">
 			<Text>击杀 40 个敌方单位</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_COND">
 			<Text>盟友城邦遭到攻击</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_COND">
 			<Text>损失 3 个单位</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_COND">
 			<Text>停战 2 次</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_COND">
 			<Text>损失一名精锐单位</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_COND">
 			<Text>停战 3 次</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_COND">
 			<Text>采纳 8 项政策</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_COND">
 			<Text>诞生 15 位伟人</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_COND">
 			<Text>与 3 个城邦结盟</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_COND">
 			<Text>诞生 12 位伟人</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_COND">
 			<Text>自建 10 座城市</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_COND">
 			<Text>采纳 10 项政策</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_COND">
 			<Text>自建 12 座城市</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_COND">
 			<Text>诞生 20 位伟人</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_COND">
 			<Text>采纳 10 项政策</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_COND">
 			<Text>进入第 10 纪年</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_COND">
 			<Text>损失 5 个单位</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_COND">
 			<Text>首都人口达到 20</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_COND">
 			<Text>建成世界奇观</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_COND">
 			<Text>诞生 15 位伟人</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_PRESTIGE_TIP_1">
 			<Text>[ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_PRESTIGE_TIP_3">
 			<Text>[ICON_DIPLOMATIC_PRESTIGE] 威望 +3：三馆齐备，可多维持 3 个同盟城邦。</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_5_PRESTIGE">
 			<Text>[ICON_DIPLOMATIC_PRESTIGE] 额外威望 +1</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_7_PRESTIGE">
 			<Text>[ICON_DIPLOMATIC_PRESTIGE] 额外威望 +1</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_8_PRESTIGE">
 			<Text>[ICON_DIPLOMATIC_PRESTIGE] 额外威望 +1</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_10_PRESTIGE">
 			<Text>[ICON_DIPLOMATIC_PRESTIGE] 额外威望 +1</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_PRESTIGE_SUM">
 			<Text>[ICON_DIPLOMATIC_PRESTIGE] 威望 {1_Num}　盟友 {2_Num}/{3_Num}</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_PRESTIGE_HELP">
 			<Text>威望决定可维持的同盟城邦数量。[NEWLINE]基础 = 当前游戏时代；秘府三馆各 +1；元封、天汉、太始、后元各 +1。[NEWLINE]同盟数超过威望时，城邦影响力会加速衰减并带来不满。</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_PRESTIGE_SHORT">
 			<Text>[ICON_DIPLOMATIC_PRESTIGE]威望</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_PRESTIGE_ALLY_SHORT">
 			<Text>盟</Text>
 		</Row>
