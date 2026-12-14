@@ -325,7 +325,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_HOU_ENFEOFF">
-			<Text>[ICON_HAN_HOU]册封</Text>
+			<Text>册封</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_DETAIL">
@@ -365,7 +365,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_PENDING">
-			<Text>待[ICON_HAN_HOU]册封</Text>
+			<Text>待册封</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_TAG">
@@ -385,7 +385,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_PICK_TITLE">
-			<Text>择地[ICON_HAN_HOU]册封</Text>
+			<Text>择地册封</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_PICK_CITY">
@@ -393,7 +393,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_CONFIRM">
-			<Text>确认[ICON_HAN_HOU]册封</Text>
+			<Text>确认册封</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_BACK">
@@ -445,7 +445,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_SUB">
-			<Text>[ICON_HAN_HOU]册封</Text>
+			<Text>册封</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_KV_FIEF">
@@ -589,7 +589,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_CAN">
-			<Text>可[ICON_HAN_HOU]册封</Text>
+			<Text>可册封</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_KV_POS">
@@ -665,7 +665,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_SUM_CAN">
-			<Text>可[ICON_HAN_HOU]册封 {1_Num}</Text>
+			<Text>可册封 {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_SUM_LOST">

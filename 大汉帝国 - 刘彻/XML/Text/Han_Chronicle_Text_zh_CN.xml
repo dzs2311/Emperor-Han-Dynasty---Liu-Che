@@ -117,23 +117,23 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK">
-			<Text>爵位{1_Num}</Text>
+			<Text>[ICON_HAN_MIL]爵位 {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT">
-			<Text>功勋{1_Num}</Text>
+			<Text>[ICON_HAN_WAR]功勋 {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE">
-			<Text>[ICON_HAN_RELIC]宝物{1_Num}/10</Text>
+			<Text>[ICON_HAN_RELIC]宝物 {1_Num}/10</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_DUHU">
-			<Text>都护{1_Num}</Text>
+			<Text>[ICON_HAN_DUHU]都护 {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_HOU">
-			<Text>[ICON_HAN_HOU]封侯{1_Num}/7</Text>
+			<Text>[ICON_HAN_HOU]封侯 {1_Num}/7</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK_TIP">
