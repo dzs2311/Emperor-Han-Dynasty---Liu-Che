@@ -6,7 +6,7 @@ Invalid Reference（键名在 Language_en_US 里不存在）。
 	<Language_en_US>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_MIL">
-			<Text>爵位{1_Num}</Text>
+			<Text>Rank {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_JOIN">
@@ -14,335 +14,335 @@ Invalid Reference（键名在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_TAB_CHRON">
-			<Text>年表</Text>
+			<Text>Chronicle</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_EMPTY">
-			<Text>尚无记事。编年事件达成、爵位晋升后，此处会按发生顺序列出。</Text>
+			<Text>Nothing recorded yet. [ICON_HAN_CHRON]Chronicle events and rank promotions will be listed here in order.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_TURN">
-			<Text>第 {1_Num} 回合</Text>
+			<Text>Turn {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_MIL">
-			<Text>军功爵 · </Text>
+			<Text>[ICON_HAN_MIL]Military rank ·</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_WU">
-			<Text>武功爵 · </Text>
+			<Text>[ICON_HAN_WU]Martial rank ·</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_CAT_WAR">
-			<Text>战功</Text>
+			<Text>[ICON_HAN_WAR]War merit</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_CAT_SVC">
-			<Text>事功</Text>
+			<Text>[ICON_HAN_SVC]Service merit</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_TITLE">
-			<Text>纪 事 长 卷</Text>
+			<Text>C H R O N I C L E   S C R O L L</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_SUB_FMT">
-			<Text>已历 {1_Num} 纪年　·　已发生 {2_Num} 事　·　功勋 {3_Num}</Text>
+			<Text>{1_Num} [ICON_HAN_CHRON]eras elapsed · {2_Num} events · Merit {3_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_TH_FMT">
-			<Text>门槛 {1_Num} 点</Text>
+			<Text>Threshold {1_Num} points</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_CNT_FMT">
-			<Text>已发生 {1_Num} / {2_Num}</Text>
+			<Text>{1_Num} / {2_Num} occurred</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_DONE">
-			<Text>已发生</Text>
+			<Text>Occurred</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_UNDONE">
-			<Text>未发生</Text>
+			<Text>Not yet</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_COND_FMT">
-			<Text>触发：{1_Str}</Text>
+			<Text>Trigger: {1_Str}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_MERIT">
-			<Text>本段功勋</Text>
+			<Text>Merit this era</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_FOOT_FMT">
-			<Text>已发生 {1_Num} / {2_Num}　·　收缴功勋 {3_Num} 点</Text>
+			<Text>{1_Num} / {2_Num} occurred · {3_Num} Merit collected</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_CLOSE">
-			<Text>关闭</Text>
+			<Text>Close</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_TODO">
-			<Text>待出图</Text>
+			<Text>Art pending</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_NOEVENT">
-			<Text>本纪年没有编年事件</Text>
+			<Text>No chronicle events in this [ICON_HAN_CHRON]era</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HUD_BTN_SCROLL">
-			<Text>[ICON_HAN_CHRON]卷</Text>
+			<Text>[ICON_HAN_CHRON]Scroll</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_TURN_FMT">
-			<Text>第 {1_Num} 回合</Text>
+			<Text>Turn {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_WU">
-			<Text>武功爵</Text>
+			<Text>[ICON_HAN_WU]Martial rank</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_MIL_LV_FMT">
-			<Text>晋爵至 {1_Num} 级</Text>
+			<Text>Promoted to level {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_THEME_FULL_FMT">
-			<Text>已齐　[ICON_CULTURE]文化 +{1_Num}</Text>
+			<Text>Complete [ICON_CULTURE]Culture +{1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_THEME_NEED_FMT">
-			<Text>{1_Num}/{2_Num}　还差 {3_Num}</Text>
+			<Text>{1_Num}/{2_Num}, {3_Num} more</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_THEME_SANBAO_NAME">
-			<Text>汉室三宝</Text>
+			<Text>Three Han Treasures</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_THEME_KAIBIAN_NAME">
-			<Text>武帝开边</Text>
+			<Text>Emperor Wu's Frontier</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_THEME_QYONG_NAME">
-			<Text>器用之美</Text>
+			<Text>Beauty of Craft</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_COND_FMT">
-			<Text>条件：{1_Text}</Text>
+			<Text>Condition: {1_Text}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_COND_ERA_FMT">
-			<Text>（{1_Text} 起判定）</Text>
+			<Text>(checked from {1_Text})</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_COND">
-			<Text>建成首座纪念碑</Text>
+			<Text>Build your first Monument</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_COND">
-			<Text>采纳首项政策</Text>
+			<Text>Adopt your first Policy</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_COND">
-			<Text>建立首条商路</Text>
+			<Text>Establish your first Trade Route</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_COND">
-			<Text>自建 3 座城市</Text>
+			<Text>Found 3 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_COND">
-			<Text>采纳首项政策</Text>
+			<Text>Adopt your first Policy</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_COND">
-			<Text>建成首座神庙</Text>
+			<Text>Build your first Temple</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_COND">
-			<Text>击杀 10 个敌方单位</Text>
+			<Text>Kill 10 enemy units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_COND">
-			<Text>拥有首个骑乘单位</Text>
+			<Text>Own your first mounted unit</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_COND">
-			<Text>建成首座园林</Text>
+			<Text>Build your first Garden</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_COND">
-			<Text>损失 3 个单位</Text>
+			<Text>Lose 3 units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_COND">
-			<Text>与任意文明宣战</Text>
+			<Text>Declare war on any civilization</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_COND">
-			<Text>与 1 个城邦结盟</Text>
+			<Text>Ally with 1 City-State</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_COND">
-			<Text>建成首座神庙</Text>
+			<Text>Build your first Temple</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_COND">
-			<Text>损失 5 个单位</Text>
+			<Text>Lose 5 units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_COND">
-			<Text>建成首座粮仓</Text>
+			<Text>Build your first Granary</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_COND">
-			<Text>自建 8 座城市</Text>
+			<Text>Found 8 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_COND">
-			<Text>击杀 25 个敌方单位</Text>
+			<Text>Kill 25 enemy units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_COND">
-			<Text>建成首座园林</Text>
+			<Text>Build your first Garden</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_COND">
-			<Text>自建 5 座城市</Text>
+			<Text>Found 5 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_COND">
-			<Text>损失一名精锐单位</Text>
+			<Text>Lose an elite unit</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_COND">
-			<Text>自建 7 座城市</Text>
+			<Text>Found 7 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_COND">
-			<Text>建成世界奇观</Text>
+			<Text>Build a World Wonder</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_COND">
-			<Text>与 3 个城邦结盟</Text>
+			<Text>Ally with 3 City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_COND">
-			<Text>掌握 5 项科技</Text>
+			<Text>Research 5 technologies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_COND">
-			<Text>进入第 5 纪年</Text>
+			<Text>Reach [ICON_HAN_CHRON]era 5</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_COND">
-			<Text>与 2 个城邦结盟</Text>
+			<Text>Ally with 2 City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_COND">
-			<Text>首都人口达到 15</Text>
+			<Text>Capital reaches 15 population</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_COND">
-			<Text>掌握 8 项科技</Text>
+			<Text>Research 8 technologies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_COND">
-			<Text>国库达到 800 金</Text>
+			<Text>Treasury reaches 800 Gold</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_COND">
-			<Text>拥有 3 匹战马</Text>
+			<Text>Own 3 Horses</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_COND">
-			<Text>建成首座神庙</Text>
+			<Text>Build your first Temple</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_COND">
-			<Text>停战 3 次</Text>
+			<Text>Make peace 3 times</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_COND">
-			<Text>与 3 个城邦结盟</Text>
+			<Text>Ally with 3 City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_COND">
-			<Text>击杀 40 个敌方单位</Text>
+			<Text>Kill 40 enemy units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_COND">
-			<Text>盟友城邦遭到攻击</Text>
+			<Text>An allied City-State is attacked</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_COND">
-			<Text>损失 3 个单位</Text>
+			<Text>Lose 3 units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_COND">
-			<Text>停战 2 次</Text>
+			<Text>Make peace 2 times</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_COND">
-			<Text>损失一名精锐单位</Text>
+			<Text>Lose an elite unit</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_COND">
-			<Text>停战 3 次</Text>
+			<Text>Make peace 3 times</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_COND">
-			<Text>采纳 8 项政策</Text>
+			<Text>Adopt 8 Policies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_COND">
-			<Text>诞生 15 位伟人</Text>
+			<Text>Birth 15 Great People</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_COND">
-			<Text>与 3 个城邦结盟</Text>
+			<Text>Ally with 3 City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_COND">
-			<Text>诞生 12 位伟人</Text>
+			<Text>Birth 12 Great People</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_COND">
-			<Text>自建 10 座城市</Text>
+			<Text>Found 10 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_COND">
-			<Text>采纳 10 项政策</Text>
+			<Text>Adopt 10 Policies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_COND">
-			<Text>自建 12 座城市</Text>
+			<Text>Found 12 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_COND">
-			<Text>诞生 20 位伟人</Text>
+			<Text>Birth 20 Great People</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_COND">
-			<Text>采纳 10 项政策</Text>
+			<Text>Adopt 10 Policies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_COND">
-			<Text>进入第 10 纪年</Text>
+			<Text>Reach [ICON_HAN_CHRON]era 10</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_COND">
-			<Text>损失 5 个单位</Text>
+			<Text>Lose 5 units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_COND">
-			<Text>首都人口达到 20</Text>
+			<Text>Capital reaches 20 population</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_COND">
-			<Text>建成世界奇观</Text>
+			<Text>Build a World Wonder</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_COND">
-			<Text>诞生 15 位伟人</Text>
+			<Text>Birth 15 Great People</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_PRESTIGE_TIP_1">
@@ -374,11 +374,7 @@ Invalid Reference（键名在 Language_en_US 里不存在）。
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_PRESTIGE_HELP">
-			<Text>
-				Prestige caps how many city-state allies you can sustain.
-				[NEWLINE]Base equals your current game era; each of the three treasure houses grants +1; the Yuanfeng, Tianhan, Taishi and Houyuan chronicle eras grant +1 each.
-				[NEWLINE]Exceeding your Prestige accelerates influence decay and causes unhappiness.
-			</Text>
+			<Text>[ICON_DIPLOMATIC_PRESTIGE]Prestige caps how many city-state allies you can sustain. [NEWLINE]Base equals your current game era; each of the three treasure houses grants +1; the Yuanfeng, Tianhan, Taishi and Houyuan chronicle eras grant +1 each. [NEWLINE]Exceeding your Prestige accelerates [ICON_INFLUENCE]influence decay and causes unhappiness.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_PRESTIGE_SHORT">

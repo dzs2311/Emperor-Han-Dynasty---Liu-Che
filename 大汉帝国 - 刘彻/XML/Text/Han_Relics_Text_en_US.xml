@@ -7,13 +7,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_HELP">
-			<Text>
-				Holds three Han treasures: the Serpent-Slaying Sword, the head of Wang Mang, and the Seal of the Mandate of Heaven.
-				[NEWLINE][ICON_BULLET]Each treasure grants base Culture and Tourism.
-				[NEWLINE][ICON_BULLET]Completing all three grants bonus Culture.
-				[NEWLINE][ICON_BULLET]+50% Tourism from Great Works.
-				[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied city-state.
-			</Text>
+			<Text>Holds three Han treasures: the Serpent-Slaying Sword, the head of Wang Mang, and the Seal of the Mandate of Heaven. [NEWLINE][ICON_BULLET]Each treasure grants base [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism. [NEWLINE][ICON_BULLET]Completing all three grants bonus Culture. [NEWLINE][ICON_BULLET]+50% Tourism from Great Works. [NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied city-state.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_PEDIA">
@@ -21,7 +15,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_STRATEGY">
-			<Text>The Luoyang Arsenal is established automatically when you obtain a treasure from a chronicle event; it cannot be built.</Text>
+			<Text>The Luoyang Arsenal is established automatically when you obtain a treasure from a [ICON_HAN_CHRON]chronicle event; it cannot be built.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN">
@@ -29,13 +23,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_HELP">
-			<Text>
-				Holds four tokens of Emperor Wu's frontier campaigns: Su Wu's staff, the bronze tiger tally, the gilded heaven-offering statue, and the cauldron recovered from the Si River.
-				[NEWLINE][ICON_BULLET]Each grants base Culture and Tourism.
-				[NEWLINE][ICON_BULLET]All four share an era: +3 Culture theme bonus.
-				[NEWLINE][ICON_BULLET]+50% Tourism from Great Works.
-				[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied city-state.
-			</Text>
+			<Text>Holds four tokens of Emperor Wu's frontier campaigns: Su Wu's staff, the bronze tiger tally, the gilded heaven-offering statue, and the cauldron recovered from the Si River. [NEWLINE][ICON_BULLET]Each grants base [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism. [NEWLINE][ICON_BULLET]All four share an era: +3 Culture theme bonus. [NEWLINE][ICON_BULLET]+50% Tourism from Great Works. [NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied city-state.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_PEDIA">
@@ -43,7 +31,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_STRATEGY">
-			<Text>The Qilin Pavilion is established automatically when you obtain a treasure from a chronicle event; it cannot be built.</Text>
+			<Text>The Qilin Pavilion is established automatically when you obtain a treasure from a [ICON_HAN_CHRON]chronicle event; it cannot be built.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG">
@@ -51,13 +39,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_HELP">
-			<Text>
-				Holds three imperial artefacts: the plain silk gauze robe, the Changxin Palace lamp, and the jade-suit sewn with gold thread.
-				[NEWLINE][ICON_BULLET]Each grants base Culture and Tourism.
-				[NEWLINE][ICON_BULLET]The three span three eras: +3 Culture theme bonus.
-				[NEWLINE][ICON_BULLET]+50% Tourism from Great Works.
-				[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied city-state.
-			</Text>
+			<Text>Holds three imperial artefacts: the plain silk gauze robe, the Changxin Palace lamp, and the jade-suit sewn with gold thread. [NEWLINE][ICON_BULLET]Each grants base [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism. [NEWLINE][ICON_BULLET]The three span three eras: +3 Culture theme bonus. [NEWLINE][ICON_BULLET]+50% Tourism from Great Works. [NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied city-state.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_PEDIA">
@@ -65,7 +47,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_STRATEGY">
-			<Text>Shangfang is established automatically when you obtain a treasure from a chronicle event; it cannot be built.</Text>
+			<Text>Shangfang is established automatically when you obtain a treasure from a [ICON_HAN_CHRON]chronicle event; it cannot be built.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_QILIN_THEME_1">
@@ -117,35 +99,35 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MIFU_THEME_1">
-			<Text>汉家同代：秘府内同一时代文物三件以上</Text>
+			<Text>Han Same Era: three or more relics of the same era in the Mifestu</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY">
-			<Text>整理秘府</Text>
+			<Text>Tidy the Vault</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_TIP">
-			<Text>将散落各城的汉家宝物收回秘府，并按收藏顺序排列。</Text>
+			<Text>Gather Han [ICON_HAN_RELIC]relics scattered across your cities back into the vault and sort them in collection order.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_OK">
-			<Text>整理完毕：收回 {1_Num} 件</Text>
+			<Text>Done: {1_Num} relics gathered</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_NONE">
-			<Text>秘府井然，无需整理</Text>
+			<Text>The vault is already in order</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_THEME_SANBAO">
-			<Text>汉室三宝：赤帝子斩蛇剑 · 王莽头 · 受命于天　[ICON_CULTURE] +4/回合</Text>
+			<Text>Three Han Treasures: the Crimson Emperor's snake-slaying sword · Wang Mang's head · Mandate of Heaven [ICON_CULTURE] +4/turn</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_THEME_KAIBIAN">
-			<Text>武帝开边：苏武持节 · 铜虎符 · 祭天金人 · 泗水捞鼎　[ICON_CULTURE] +3/回合</Text>
+			<Text>Emperor Wu's Frontier: Su Wu's staff · bronze tiger tally · golden statue of Heaven · tripod dredged from the Si [ICON_CULTURE] +3/turn</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_THEME_QYONG">
-			<Text>器用之美：素纱襌衣 · 长信宫灯 · 玉匣金缕　[ICON_CULTURE] +2/回合</Text>
+			<Text>Beauty of Craft: plain silk gauze robe · Changxin Palace lamp · jade-wrapped gold shroud [ICON_CULTURE] +2/turn</Text>
 		</Row>
 	</Language_en_US>
 </GameData>

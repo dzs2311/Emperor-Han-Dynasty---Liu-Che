@@ -5,131 +5,131 @@
 			<Text>[ICON_GOLD]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_WEI">
-			<Text>军卫名额</Text>
+			<Text>[ICON_HAN_GUARD]Guard slots</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_BUY">
-			<Text>购 爵</Text>
+			<Text>Buy Rank</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_BUY_OK">
-			<Text>购爵：%s（%d 金）</Text>
+			<Text>Bought: %s (%d Gold)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CLOSE">
-			<Text>关 闭</Text>
+			<Text>Close</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_BUY">
-			<Text>购买武功爵</Text>
+			<Text>Purchase [ICON_HAN_WU]Martial rank</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_BUY_BODY">
-			<Text>将以 %d 金购买「%s」。购爵后停止累积战功，直到千夫折算或弃爵。</Text>
+			<Text>Spend %d Gold to buy "%s". Buying a rank freezes [ICON_HAN_WAR]war merit until you convert at Qianfu or give up the rank.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_CONV">
-			<Text>千夫折算</Text>
+			<Text>Convert Qianfu</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_CONV_BODY">
-			<Text>千夫（武功爵 7 级）折算为军功爵大夫（5 级），仅一次。折算后军功爵恢复累积，武功爵保留。</Text>
+			<Text>Convert Qianfu ([ICON_HAN_WU]Martial rank 7) into [ICON_HAN_MIL]Military rank Wu Dafu (level 8). Once only. Military merit resumes accumulating; the martial rank is kept.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONVERT">
-			<Text>折 算</Text>
+			<Text>Convert</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_CONV_OK">
-			<Text>已折算：千夫 → 大夫（5 级），战功恢复</Text>
+			<Text>Converted: Qianfu → Wu Dafu (level 8), [ICON_HAN_WAR]war merit resumes</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_ELITE_START">
-			<Text>精英单位出生：%s（军功爵 9 级）</Text>
+			<Text>Elite unit born: %s ([ICON_HAN_MIL]Military rank 9)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_FOOT2">
-			<Text>军卫（11 级）另占 1 个名额；名额自建元起每纪年 +1。</Text>
+			<Text>[ICON_HAN_GUARD]Guards (level 11) take an extra slot; slots rise by 1 per [ICON_HAN_CHRON]era from Jianyuan.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_GOLD_NOT_ENOUGH">
-			<Text>金钱不足。</Text>
+			<Text>[ICON_GOLD]Not enough Gold.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_MAX">
-			<Text>已至顶阶</Text>
+			<Text>Top rank</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_MIL">
-			<Text>军功爵</Text>
+			<Text>[ICON_HAN_MIL]Military rank</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_NEXT">
-			<Text>下一阶</Text>
+			<Text>Next rank</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_NO">
-			<Text>取消</Text>
+			<Text>Cancel</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_NO_RANK">
-			<Text>士伍</Text>
+			<Text>Commoner</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_PROMOTE">
-			<Text>晋爵：%s（军功爵 %d 级）</Text>
+			<Text>Promotion: %s ([ICON_HAN_MIL]Military rank %d)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_TAB_ALL">
-			<Text>全部</Text>
+			<Text>All</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_TAB_HOU">
-			<Text>可封侯</Text>
+			<Text>Eligible for [ICON_HAN_HOU]Marquis</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_TAB_MIL">
-			<Text>军功爵</Text>
+			<Text>[ICON_HAN_MIL]Military rank</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_TAB_WU">
-			<Text>武功爵</Text>
+			<Text>[ICON_HAN_WU]Martial rank</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_TITLE_OVERVIEW">
-			<Text>爵位总览</Text>
+			<Text>Peerage Overview</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_UNBOUGHT">
-			<Text>未购</Text>
+			<Text>Not bought</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_WARN_CONVERTED">
-			<Text>已折算：千夫 → 大夫，战功恢复累积</Text>
+			<Text>Converted: Qianfu → Wu Dafu, [ICON_HAN_WAR]war merit accumulates again</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_WARN_FREEZE">
-			<Text>购爵后停止累积战功；千夫可折算一次</Text>
+			<Text>Buying a rank freezes [ICON_HAN_WAR]war merit; Qianfu can convert once</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_WARN_FROZEN">
-			<Text>战功冻结中；千夫可折算一次</Text>
+			<Text>[ICON_HAN_WAR]War merit frozen; Qianfu can convert once</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_WU">
-			<Text>武功爵</Text>
+			<Text>[ICON_HAN_WU]Martial rank</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_YES">
-			<Text>确定</Text>
+			<Text>Confirm</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_1">
-			<Text>公士</Text>
+			<Text>Gongshi</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_10">
-			<Text>大上造</Text>
+			<Text>Da Shangzao</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_10_HELP">
@@ -137,7 +137,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11">
-			<Text>大庶长</Text>
+			<Text>Da Shuzhang</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11_HELP">
@@ -145,11 +145,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12">
-			<Text>列侯</Text>
+			<Text>[ICON_HAN_HOU]Marquis</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12_HELP">
-			<Text>Fief: found a marquisate; +150 max HP; +5 damage dealt; -5 damage received; unit maintenance +1 gold</Text>
+			<Text>Fief: found a [ICON_HAN_HOU]marquisate; +150 max HP; +5 damage dealt; -5 damage received; unit maintenance +1 gold</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_1_HELP">
@@ -157,7 +157,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_2">
-			<Text>上造</Text>
+			<Text>Shangzao</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_2_HELP">
@@ -165,7 +165,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_3">
-			<Text>簪袅</Text>
+			<Text>Zanniao</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_3_HELP">
@@ -173,7 +173,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_4">
-			<Text>不更</Text>
+			<Text>Bugeng</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_4_HELP">
@@ -181,7 +181,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_5">
-			<Text>大夫</Text>
+			<Text>Dafu</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_5_HELP">
@@ -189,7 +189,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_6">
-			<Text>官大夫</Text>
+			<Text>Guan Dafu</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_6_HELP">
@@ -197,7 +197,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_7">
-			<Text>公乘</Text>
+			<Text>Gongcheng</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_7_HELP">
@@ -205,7 +205,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_8">
-			<Text>五大夫</Text>
+			<Text>Wu Dafu</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_8_HELP">
@@ -213,7 +213,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9">
-			<Text>右庶长</Text>
+			<Text>You Shuzhang</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9_HELP">
@@ -221,11 +221,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_1">
-			<Text>造士</Text>
+			<Text>Zaoshi</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_10">
-			<Text>政戾庶长</Text>
+			<Text>Zhengli Shuzhang</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_10_HELP">
@@ -233,7 +233,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11">
-			<Text>军卫</Text>
+			<Text>[ICON_HAN_GUARD]Junwei</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11_HELP">
@@ -245,7 +245,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_2">
-			<Text>闲舆卫</Text>
+			<Text>Xian Yuwei</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_2_HELP">
@@ -253,7 +253,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_3">
-			<Text>良士</Text>
+			<Text>Liangshi</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_3_HELP">
@@ -261,7 +261,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_4">
-			<Text>元戎士</Text>
+			<Text>Yuanrong Shi</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_4_HELP">
@@ -269,31 +269,31 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_5">
-			<Text>官首</Text>
+			<Text>Guanshou</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_5_HELP">
-			<Text>Gain 60 culture per kill; 10 splash when fortified</Text>
+			<Text>Gain 60 [ICON_CULTURE]culture per kill; 10 splash when fortified</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_6">
-			<Text>秉铎</Text>
+			<Text>Bingduo</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_6_HELP">
-			<Text>Gain 60 science per kill; heal 10 on kill</Text>
+			<Text>Gain 60 [ICON_RESEARCH]science per kill; heal 10 on kill</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_7">
-			<Text>千夫</Text>
+			<Text>Qianfu</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_7_HELP">
-			<Text>Gain 100 gold per kill; +40 max HP</Text>
+			<Text>Gain 100 [ICON_GOLD]gold per kill; +40 max HP</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_8">
-			<Text>乐卿</Text>
+			<Text>Leqing</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_8_HELP">
@@ -301,7 +301,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_9">
-			<Text>执戎</Text>
+			<Text>Zhirong</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_9_HELP">
@@ -309,39 +309,39 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_HOU_TITLE">
-			<Text>列侯 · 侯位</Text>
+			<Text>[ICON_HAN_HOU]Marquis · Seat</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_HOU_RULE">
-			<Text>任一轨 11 级 + 空余侯位</Text>
+			<Text>Any track at level 11 + a free [ICON_HAN_HOU]Marquis seat</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_HOU_COUNT">
-			<Text>侯位</Text>
+			<Text>[ICON_HAN_HOU]Marquis seats</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_HOU_GONG">
-			<Text>Enfeoff Cost</Text>
+			<Text>[ICON_HAN_HOU]Enfeoff Cost</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_HOU_ENFEOFF">
-			<Text>册封</Text>
+			<Text>Enfeoff</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_DETAIL">
-			<Text>详细界面</Text>
+			<Text>Detailed panel</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_SIMPLE">
-			<Text>简洁卡片</Text>
+			<Text>Compact card</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_EXPAND">
-			<Text>展开</Text>
+			<Text>Expand</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_COLLAPSE">
-			<Text>收起</Text>
+			<Text>Collapse</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_SCREEN_TITLE">
@@ -349,11 +349,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_HEADER">
-			<Text>Marquisate</Text>
+			<Text>[ICON_HAN_HOU]Marquisate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_ROSTER">
-			<Text>Marquis Roster</Text>
+			<Text>[ICON_HAN_HOU]Marquis Roster</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_USED_FMT">
@@ -433,15 +433,15 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_FOOT1">
-			<Text>The plot becomes the marquisate fief; one slot is consumed</Text>
+			<Text>The plot becomes the [ICON_HAN_HOU]marquisate fief; one slot is consumed</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_FOOT2">
-			<Text>Enfeoffment is permanent</Text>
+			<Text>[ICON_HAN_HOU]Enfeoffment is permanent</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_DETAIL_TITLE">
-			<Text>Marquisate</Text>
+			<Text>[ICON_HAN_HOU]Marquisate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_SUB">
@@ -517,7 +517,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DBG_PTS">
-			<Text>Pts +10</Text>
+			<Text>[ICON_HAN_WAR]Pts +10</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DBG_RESET">
@@ -525,11 +525,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO">
-			<Text>Marquisate</Text>
+			<Text>[ICON_HAN_HOU]Marquisate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO_HELP">
-			<Text>Fief of a Marquis. Granted by enfeoffment; cannot be built or removed by workers. Develops strategic resources.</Text>
+			<Text>[ICON_HAN_HOU]Fief of a Marquis. Granted by enfeoffment; cannot be built or removed by workers. Develops strategic resources.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO_PEDIA">
@@ -537,11 +537,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILD_HAN_HOUGUO">
-			<Text>Enfeoff Marquisate</Text>
+			<Text>Enfeoff [ICON_HAN_HOU]Marquisate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILD_HAN_HOUGUO_REC">
-			<Text>Enfeoff a marquis</Text>
+			<Text>Enfeoff a [ICON_HAN_HOU]marquis</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_PREVIEW_FMT">
@@ -597,7 +597,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_KV_BASE">
-			<Text>Marquisate</Text>
+			<Text>[ICON_HAN_HOU]Marquisate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_KV_BONUS">
@@ -629,7 +629,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_LORD_FIRST">
-			<Text>Founding marquis</Text>
+			<Text>Founding [ICON_HAN_HOU]marquis</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_PV_HEADER">
@@ -637,7 +637,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_PV_NOTE">
-			<Text>The plot becomes the fief; one slot is used. Enfeoffment is permanent.</Text>
+			<Text>The plot becomes the fief; one slot is used. [ICON_HAN_HOU]Enfeoffment is permanent.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_CHANGPING_COUNTY">
@@ -689,11 +689,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_JUN_LIST">
-			<Text>Same commandery: {1_Str}</Text>
+			<Text>Fief in this commandery: [ICON_HAN_HOU]{1_Str}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_JUN_LIST_ONLY">
-			<Text>Only fief in this commandery</Text>
+			<Text>[ICON_HAN_HOU]Only fief in this commandery</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HOU_FLAG_HINT">

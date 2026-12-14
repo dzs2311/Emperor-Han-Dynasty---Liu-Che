@@ -6,3036 +6,2559 @@ Invalid Reference（键在 Language_en_US 里不存在）。
 	<Language_en_US>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_POEMNAME">
-			<Text>大风起兮日</Text>
+			<Text>When the Great Wind Rises</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_TITLE">
-			<Text>高祖歌大风</Text>
+			<Text>Emperor Gaozu Sings of the Great Wind</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_ERA">
-			<Text>建元</Text>
+			<Text>Jianyuan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_SRC">
-			<Text>汉·刘邦·大风歌</Text>
+			<Text>Han · Liu Bang · Song of the Great Wind</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_POEM">
-			<Text>
-				大风起兮云飞扬，威加海内兮归故乡。
-				[NEWLINE]安得猛士兮守四方！
-			</Text>
+			<Text>A great wind rose, the clouds flew wild; [NEWLINE]my power reached the seas, and I came home. [NEWLINE]Where shall I find brave warriors to guard the four quarters!</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_TRIG">
-			<Text>建成首座粮仓</Text>
+			<Text>Build your first Monument</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_A_PHRASE">
-			<Text>置酒沛宫</Text>
+			<Text>Feast at Pei Palace</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_B_PHRASE">
-			<Text>击筑自歌</Text>
+			<Text>Sing to the Zither</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_B">
-			<Text>宝物「赤帝子斩蛇剑」</Text>
+			<Text>[ICON_HAN_RELIC]Treasure "Sword of the Red Emperor's Son"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_A_TIP">
-			<Text>
-				置酒沛宫
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Feast at Pei Palace[NEWLINE][ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_B_TIP">
-			<Text>
-				击筑自歌
-				[NEWLINE]宝物「赤帝子斩蛇剑」
-			</Text>
+			<Text>Sing to the Zither[NEWLINE][ICON_HAN_RELIC]Treasure "Sword of the Red Emperor's Son"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_POEMNAME">
-			<Text>大隐金门者</Text>
+			<Text>A Great Recluse at the Golden Gate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_TITLE">
-			<Text>东方朔上书</Text>
+			<Text>Dongfang Shuo Submits a Memorial</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_ERA">
-			<Text>建元</Text>
+			<Text>Jianyuan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_SRC">
-			<Text>唐·李白·玉壶吟</Text>
+			<Text>Tang · Li Bai · Song of the Jade Flask</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_POEM">
-			<Text>
-				世人不识东方朔，
-				[NEWLINE]大隐金门是谪仙。
-			</Text>
+			<Text>The world does not know Dongfang Shuo; [NEWLINE]a great recluse at the Golden Gate, an exiled immortal.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_TRIG">
-			<Text>首项政策</Text>
+			<Text>Adopt your first Policy</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_A_PHRASE">
-			<Text>长揖直谏</Text>
+			<Text>Speak Bluntly to the Throne</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_B_PHRASE">
-			<Text>举贤对策</Text>
+			<Text>Recommend the Worthy</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_B">
-			<Text>免费社会政策 +1</Text>
+			<Text>[ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_A_TIP">
-			<Text>
-				长揖直谏
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Speak Bluntly to the Throne[NEWLINE][ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_B_TIP">
-			<Text>
-				举贤对策
-				[NEWLINE]免费社会政策 +1
-			</Text>
+			<Text>Recommend the Worthy[NEWLINE][ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_POEMNAME">
-			<Text>皑如山上雪</Text>
+			<Text>White as Snow on the Mountain</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_TITLE">
-			<Text>卓文君当垆</Text>
+			<Text>Zhuo Wenjun Tends the Wine Shop</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_ERA">
-			<Text>建元</Text>
+			<Text>Jianyuan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_SRC">
-			<Text>汉·卓文君·白头吟</Text>
+			<Text>Han · Zhuo Wenjun · Song of White Hair</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_POEM">
-			<Text>
-				皑如山上雪，皎若云间月。
-				[NEWLINE]闻君有两意，故来相决绝。
-			</Text>
+			<Text>White as snow on the mountain, bright as the moon among clouds. [NEWLINE]I hear you have two hearts, so I have come to break with you.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_TRIG">
-			<Text>建立首条商路</Text>
+			<Text>Establish your first Trade Route</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_A_PHRASE">
-			<Text>临邛卖酒</Text>
+			<Text>Sell Wine at Linqiong</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_A">
-			<Text>[ICON_GOLD] +12/城</Text>
+			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_B_PHRASE">
-			<Text>琴心相挑</Text>
+			<Text>Court Her with the Lute</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_B">
-			<Text>[ICON_CULTURE] +4/城</Text>
+			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_A_TIP">
-			<Text>
-				临邛卖酒
-				[NEWLINE][ICON_GOLD] +12/城
-			</Text>
+			<Text>Sell Wine at Linqiong[NEWLINE][ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_B_TIP">
-			<Text>
-				琴心相挑
-				[NEWLINE][ICON_CULTURE] +4/城
-			</Text>
+			<Text>Court Her with the Lute[NEWLINE][ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_POEMNAME">
-			<Text>日出东南隅</Text>
+			<Text>The Sun Rises in the Southeast</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_TITLE">
-			<Text>罗敷采桑时</Text>
+			<Text>Luofu Gathers Mulberry</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_ERA">
-			<Text>建元</Text>
+			<Text>Jianyuan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_SRC">
-			<Text>汉乐府·陌上桑</Text>
+			<Text>Han Yuefu · Mulberry on the Road</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_POEM">
-			<Text>
-				日出东南隅，照我秦氏楼。
-				[NEWLINE]秦氏有好女，自名为罗敷。
-			</Text>
+			<Text>The sun rises in the southeast, [NEWLINE]shining on the house of the Qin. [NEWLINE]The Qin have a lovely daughter, and she calls herself Luofu.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_TRIG">
-			<Text>自建 3 城</Text>
+			<Text>Found 3 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_A_PHRASE">
-			<Text>采桑城南</Text>
+			<Text>Pick Mulberry South of Town</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_A">
-			<Text>[ICON_FOOD] +6/城</Text>
+			<Text>[ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_B_PHRASE">
-			<Text>陌上逢迎</Text>
+			<Text>Meet on the Road</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_B">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_A_TIP">
-			<Text>
-				采桑城南
-				[NEWLINE][ICON_FOOD] +6/城
-			</Text>
+			<Text>Pick Mulberry South of Town[NEWLINE][ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_B_TIP">
-			<Text>
-				陌上逢迎
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合
-			</Text>
+			<Text>Meet on the Road[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_POEMNAME">
-			<Text>卫娘发薄时</Text>
+			<Text>When Lady Wei's Hair Was Thin</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_TITLE">
-			<Text>卫子夫为后</Text>
+			<Text>Wei Zifu Becomes Empress</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_ERA">
-			<Text>建元</Text>
+			<Text>Jianyuan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_SRC">
-			<Text>唐·李贺·浩歌</Text>
+			<Text>Tang · Li He · Song of Vastness</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_POEM">
-			<Text>
-				漏催水咽玉蟾蜍，
-				[NEWLINE]卫娘发薄不胜梳。
-			</Text>
+			<Text>The water clock chokes, the jade toad weeps; [NEWLINE]Lady Wei's hair is thin and will not hold the comb.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_TRIG">
-			<Text>首项政策</Text>
+			<Text>Adopt your first Policy</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_A_PHRASE">
-			<Text>歌筵承宠</Text>
+			<Text>Win Favour at the Feast</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_B_PHRASE">
-			<Text>椒房专宠</Text>
+			<Text>Live in the Pepper Chamber</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_B">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_A_TIP">
-			<Text>
-				歌筵承宠
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Win Favour at the Feast[NEWLINE][ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_B_TIP">
-			<Text>
-				椒房专宠
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合
-			</Text>
+			<Text>Live in the Pepper Chamber[NEWLINE][ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_POEMNAME">
-			<Text>昼短苦夜长</Text>
+			<Text>Brief the Days, Long the Nights</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_TITLE">
-			<Text>淮南王求仙</Text>
+			<Text>The King of Huainan Seeks Immortality</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_ERA">
-			<Text>建元</Text>
+			<Text>Jianyuan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_SRC">
-			<Text>古诗十九首·生年不满百</Text>
+			<Text>Nineteen Old Poems · Man's Years Fall Short of a Hundred</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_POEM">
-			<Text>
-				生年不满百，常怀千岁忧。
-				[NEWLINE]昼短苦夜长，何不秉烛游。
-			</Text>
+			<Text>Man's years fall short of a hundred, [NEWLINE]yet he carries a thousand years of care. [NEWLINE]Brief the days, long the nights - why not take up the candle and wander?</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_TRIG">
-			<Text>建成首座神庙</Text>
+			<Text>Build your first Temple</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_A_PHRASE">
-			<Text>招致方士</Text>
+			<Text>Summon the Alchemists</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_A">
-			<Text>[ICON_PEACE] +8/城</Text>
+			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_B_PHRASE">
-			<Text>著书立言</Text>
+			<Text>Write Books and Founding Words</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_B">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_A_TIP">
-			<Text>
-				招致方士
-				[NEWLINE][ICON_PEACE] +8/城
-			</Text>
+			<Text>Summon the Alchemists[NEWLINE][ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_B_TIP">
-			<Text>
-				著书立言
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合
-			</Text>
+			<Text>Write Books and Founding Words[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_POEMNAME">
-			<Text>龙城飞将在</Text>
+			<Text>Where the Flying General Stands</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_TITLE">
-			<Text>李广出雁门</Text>
+			<Text>Li Guang Marches from Yanmen</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_ERA">
-			<Text>元光</Text>
+			<Text>Yuanguang</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_SRC">
-			<Text>唐·王昌龄·出塞</Text>
+			<Text>Tang · Wang Changling · Crossing the Frontier</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_POEM">
-			<Text>
-				秦时明月汉时关，万里长征人未还。
-				[NEWLINE]但使龙城飞将在，不教胡马度阴山。
-			</Text>
+			<Text>The moon of Qin, the passes of Han; [NEWLINE]a ten-thousand-li march, and the men have not returned. [NEWLINE]If only the Flying General still held the Dragon City, [NEWLINE]no barbarian horse would cross the Yin Mountains.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_TRIG">
-			<Text>击杀 10 个敌方单位</Text>
+			<Text>Kill 10 enemy units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_A_PHRASE">
-			<Text>林暗引弓</Text>
+			<Text>Draw the Bow in Dark Woods</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_A">
-			<Text>战功 +3</Text>
+			<Text>[ICON_HAN_WAR]War merit +0</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_B_PHRASE">
-			<Text>胡马不度</Text>
+			<Text>No Barbarian Horse Crosses</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_B">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_A_TIP">
-			<Text>
-				林暗引弓
-				[NEWLINE]战功 +3
-			</Text>
+			<Text>Draw the Bow in Dark Woods[NEWLINE][ICON_HAN_WAR]War merit +0</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_B_TIP">
-			<Text>
-				胡马不度
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合
-			</Text>
+			<Text>No Barbarian Horse Crosses[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_POEMNAME">
-			<Text>牙璋辞凤阙</Text>
+			<Text>The Ivory Tally Leaves the Phoenix Gate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_TITLE">
-			<Text>卫青出上谷</Text>
+			<Text>Wei Qing Marches from Shanggu</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_ERA">
-			<Text>元光</Text>
+			<Text>Yuanguang</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_SRC">
-			<Text>唐·杨炯·从军行</Text>
+			<Text>Tang · Yang Jiong · Song of Following the Army</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_POEM">
-			<Text>
-				牙璋辞凤阙，
-				[NEWLINE]铁骑绕龙城。
-			</Text>
+			<Text>The ivory tally leaves the Phoenix Gate, [NEWLINE]and armoured horsemen ring the Dragon City.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_TRIG">
-			<Text>首建骑乘单位</Text>
+			<Text>Own your first mounted unit</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_A_PHRASE">
-			<Text>简选良家</Text>
+			<Text>Select the Good Families</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_A">
-			<Text>近战、弓弩、骑乘与装甲单位（现有与未来）获得晋升：六郡良家子</Text>
+			<Text>Melee, archery, mounted and armoured units (current and future) gain promotion: Good Families of the Six Commands</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_B_PHRASE">
-			<Text>赏功酬劳</Text>
+			<Text>Reward Merit</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_B">
-			<Text>战功 +5</Text>
+			<Text>[ICON_HAN_WAR]War merit +0</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_A_TIP">
-			<Text>
-				简选良家
-				[NEWLINE]近战、弓弩、骑乘与装甲单位（现有与未来）获得晋升：六郡良家子
-			</Text>
+			<Text>Select the Good Families[NEWLINE]Melee, archery, mounted and armoured units (current and future) gain promotion: Good Families of the Six Commands</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_B_TIP">
-			<Text>
-				赏功酬劳
-				[NEWLINE]战功 +5
-			</Text>
+			<Text>Reward Merit[NEWLINE][ICON_HAN_WAR]War merit +0</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_POEMNAME">
-			<Text>子虚赋初奏</Text>
+			<Text>The Zixu Rhapsody First Recited</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_TITLE">
-			<Text>相如奏子虚</Text>
+			<Text>Sima Xiangru Presents the Zixu Rhapsody</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_ERA">
-			<Text>元光</Text>
+			<Text>Yuanguang</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_SRC">
-			<Text>汉·司马相如·子虚赋</Text>
+			<Text>Han · Sima Xiangru · Zixu Rhapsody</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_POEM">
-			<Text>
-				楚亦有平原广泽游猎之地，
-				[NEWLINE]饶乐若此者乎。
-			</Text>
+			<Text>Does Chu too have broad plains and wide marshes, [NEWLINE]and hunting grounds as rich and joyous as these?</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_TRIG">
-			<Text>建成首座园林</Text>
+			<Text>Build your first Garden</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_A_PHRASE">
-			<Text>献赋陈情</Text>
+			<Text>Present a Rhapsody</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_B_PHRASE">
-			<Text>擢为郎官</Text>
+			<Text>Appointed Gentleman</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_B">
-			<Text>免费社会政策 +1</Text>
+			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_A_TIP">
-			<Text>
-				献赋陈情
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Present a Rhapsody[NEWLINE][ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_B_TIP">
-			<Text>
-				擢为郎官
-				[NEWLINE]免费社会政策 +1
-			</Text>
+			<Text>Appointed Gentleman[NEWLINE][ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_POEMNAME">
-			<Text>战城南郭北</Text>
+			<Text>War South of the City</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_TITLE">
-			<Text>士卒死塞外</Text>
+			<Text>Soldiers Die Beyond the Pass</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_ERA">
-			<Text>元光</Text>
+			<Text>Yuanguang</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_SRC">
-			<Text>汉乐府·战城南</Text>
+			<Text>Han Yuefu · War South of the City</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_POEM">
-			<Text>
-				战城南，死郭北，
-				[NEWLINE]野死不葬乌可食。
-			</Text>
+			<Text>They fought south of the city and died north of the wall; [NEWLINE]left dead in the field, unburied, for the crows to eat.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_TRIG">
-			<Text>损失 3 个单位</Text>
+			<Text>Lose 3 units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_A_PHRASE">
-			<Text>抚恤遗属</Text>
+			<Text>Comfort the Bereaved</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_A">
-			<Text>[ICON_FOOD] +6/城</Text>
+			<Text>[ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_B_PHRASE">
-			<Text>赙赠钱帛</Text>
+			<Text>Bestow Coins and Silk</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_B">
-			<Text>[ICON_GOLD] +8/城</Text>
+			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_A_TIP">
-			<Text>
-				抚恤遗属
-				[NEWLINE][ICON_FOOD] +6/城
-			</Text>
+			<Text>Comfort the Bereaved[NEWLINE][ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_B_TIP">
-			<Text>
-				赙赠钱帛
-				[NEWLINE][ICON_GOLD] +8/城
-			</Text>
+			<Text>Bestow Coins and Silk[NEWLINE][ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_POEMNAME">
-			<Text>直到夜郎西</Text>
+			<Text>All the Way West of Yelang</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_TITLE">
-			<Text>唐蒙通夜郎</Text>
+			<Text>Tang Meng Opens the Road to Yelang</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_ERA">
-			<Text>元朔</Text>
+			<Text>Yuanshuo</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_SRC">
-			<Text>唐·李白·闻王昌龄左迁龙标</Text>
+			<Text>Tang · Li Bai · Hearing Wang Changling Was Exiled to Longbiao</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_POEM">
-			<Text>
-				我寄愁心与明月，
-				[NEWLINE]随君直到夜郎西。
-			</Text>
+			<Text>I entrust my grieving heart to the bright moon, [NEWLINE]to follow you all the way west of Yelang.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_TRIG">
-			<Text>与任意文明宣战</Text>
+			<Text>Declare war on any civilization</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_A_PHRASE">
-			<Text>远通夜郎</Text>
+			<Text>Reach Distant Yelang</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_A">
-			<Text>[ICON_INFLUENCE] 城邦影响力 +60</Text>
+			<Text>[ICON_INFLUENCE]Influence with all City-States +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_B_PHRASE">
-			<Text>开道置吏</Text>
+			<Text>Open Roads and Post Officers</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_B">
-			<Text>宝物「铜虎符」</Text>
+			<Text>[ICON_HAN_RELIC]Treasure "Bronze Tiger Tally"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_A_TIP">
-			<Text>
-				远通夜郎
-				[NEWLINE][ICON_INFLUENCE] 城邦影响力 +60
-			</Text>
+			<Text>Reach Distant Yelang[NEWLINE][ICON_INFLUENCE]Influence with all City-States +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_B_TIP">
-			<Text>
-				开道置吏
-				[NEWLINE]宝物「铜虎符」
-			</Text>
+			<Text>Open Roads and Post Officers[NEWLINE][ICON_HAN_RELIC]Treasure "Bronze Tiger Tally"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_POEMNAME">
-			<Text>无处问张骞</Text>
+			<Text>Nowhere to Ask for Zhang Qian</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_TITLE">
-			<Text>张骞初凿空</Text>
+			<Text>Zhang Qian First Pierces the Void</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_ERA">
-			<Text>元朔</Text>
+			<Text>Yuanshuo</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_SRC">
-			<Text>唐·杜甫·有感</Text>
+			<Text>Tang · Du Fu · Reflections</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_POEM">
-			<Text>
-				乘槎消息近，
-				[NEWLINE]无处问张骞。
-			</Text>
+			<Text>The raft's tidings come near, [NEWLINE]yet there is nowhere to ask for Zhang Qian.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_TRIG">
-			<Text>与城邦结盟 1 个</Text>
+			<Text>Ally with 1 [ICON_CITY_STATE]City-State</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_A_PHRASE">
-			<Text>凿空西域</Text>
+			<Text>Pierce the Western Regions</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_A">
-			<Text>[ICON_INFLUENCE] 城邦影响力 +60</Text>
+			<Text>[ICON_INFLUENCE]Influence with all City-States +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_B_PHRASE">
-			<Text>通商互市</Text>
+			<Text>Trade and Intercourse</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_B">
-			<Text>[ICON_GOLD] +8/城</Text>
+			<Text>Capital receives a Stable</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_A_TIP">
-			<Text>
-				凿空西域
-				[NEWLINE][ICON_INFLUENCE] 城邦影响力 +60
-			</Text>
+			<Text>Pierce the Western Regions[NEWLINE][ICON_INFLUENCE]Influence with all City-States +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_B_TIP">
-			<Text>
-				通商互市
-				[NEWLINE][ICON_GOLD] +8/城
-			</Text>
+			<Text>Trade and Intercourse[NEWLINE]Capital receives a Stable</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_POEMNAME">
-			<Text>夜半虚前席</Text>
+			<Text>At Midnight the Seat Moved Forward</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_TITLE">
-			<Text>宣室问鬼神</Text>
+			<Text>The Xuanshi Hall Asks of Spirits</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_ERA">
-			<Text>元朔</Text>
+			<Text>Yuanshuo</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_SRC">
-			<Text>唐·李商隐·贾生</Text>
+			<Text>Tang · Li Shangyin · Jia Sheng</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_POEM">
-			<Text>
-				可怜夜半虚前席，
-				[NEWLINE]不问苍生问鬼神。
-			</Text>
+			<Text>Pity that at midnight the emperor moved his seat forward - [NEWLINE]not to ask of the people, but of ghosts and gods.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_TRIG">
-			<Text>建成首座神庙</Text>
+			<Text>Build your first Temple</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_A_PHRASE">
-			<Text>设坛问神</Text>
+			<Text>Raise an Altar and Ask</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_A">
-			<Text>[ICON_PEACE] +8/城</Text>
+			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_B_PHRASE">
-			<Text>受厘宣室</Text>
+			<Text>Receive Blessing There</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_B">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+			<Text>[ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_A_TIP">
-			<Text>
-				设坛问神
-				[NEWLINE][ICON_PEACE] +8/城
-			</Text>
+			<Text>Raise an Altar and Ask[NEWLINE][ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_B_TIP">
-			<Text>
-				受厘宣室
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合
-			</Text>
+			<Text>Receive Blessing There[NEWLINE][ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_POEMNAME">
-			<Text>十五从军征</Text>
+			<Text>Fifteen I Followed the Army</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_TITLE">
-			<Text>老兵还故乡</Text>
+			<Text>The Old Soldier Returns Home</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_ERA">
-			<Text>元朔</Text>
+			<Text>Yuanshuo</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_SRC">
-			<Text>汉乐府·十五从军征</Text>
+			<Text>Han Yuefu · Fifteen I Followed the Army</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_POEM">
-			<Text>
-				十五从军征，八十始得归。
-				[NEWLINE]道逢乡里人，家中有阿谁。
-			</Text>
+			<Text>Fifteen I followed the army, and at eighty I came home at last. [NEWLINE]On the road I met a villager - who is left in my house?</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_TRIG">
-			<Text>损失 5 个单位</Text>
+			<Text>Lose 5 units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_A_PHRASE">
-			<Text>录其战功</Text>
+			<Text>Record His War Merit</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_B_PHRASE">
-			<Text>免其赋役</Text>
+			<Text>Exempt from Taxes</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_B">
-			<Text>[ICON_FOOD] +6/城</Text>
+			<Text>[ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_A_TIP">
-			<Text>
-				录其战功
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Record His War Merit[NEWLINE][ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_B_TIP">
-			<Text>
-				免其赋役
-				[NEWLINE][ICON_FOOD] +6/城
-			</Text>
+			<Text>Exempt from Taxes[NEWLINE][ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_POEMNAME">
-			<Text>会稽愚妇轻</Text>
+			<Text>The Foolish Wife of Kuaiji Scoffed</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_TITLE">
-			<Text>朱买臣负薪</Text>
+			<Text>Zhu Maichen Carries Firewood</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_ERA">
-			<Text>元朔</Text>
+			<Text>Yuanshuo</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_SRC">
-			<Text>唐·李白·南陵别儿童入京</Text>
+			<Text>Tang · Li Bai · Parting from My Children at Nanling</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_POEM">
-			<Text>
-				会稽愚妇轻买臣，
-				[NEWLINE]余亦辞家西入秦。
-			</Text>
+			<Text>The foolish wife of Kuaiji scoffed at Maichen; [NEWLINE]I too leave home and go west to Qin.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_TRIG">
-			<Text>建成首座粮仓</Text>
+			<Text>Build your first Granary</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_A_PHRASE">
-			<Text>负薪读书</Text>
+			<Text>Read While Carrying Wood</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_A">
-			<Text>[ICON_GOLD] +8/城</Text>
+			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_B_PHRASE">
-			<Text>拜为太守</Text>
+			<Text>Made Governor</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_B">
-			<Text>[ICON_CULTURE] +4/城</Text>
+			<Text>[ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_A_TIP">
-			<Text>
-				负薪读书
-				[NEWLINE][ICON_GOLD] +8/城
-			</Text>
+			<Text>Read While Carrying Wood[NEWLINE][ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_B_TIP">
-			<Text>
-				拜为太守
-				[NEWLINE][ICON_CULTURE] +4/城
-			</Text>
+			<Text>Made Governor[NEWLINE][ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_POEMNAME">
-			<Text>长安有狭斜</Text>
+			<Text>Changan Has Its Narrow Lanes</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_TITLE">
-			<Text>推恩令初下</Text>
+			<Text>The Decree of Grace Is First Issued</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_ERA">
-			<Text>元朔</Text>
+			<Text>Yuanshuo</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_SRC">
-			<Text>汉乐府·长安有狭斜行</Text>
+			<Text>Han Yuefu · Changan Has Narrow Lanes</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_POEM">
-			<Text>
-				长安有狭斜，
-				[NEWLINE]狭斜不容车。
-			</Text>
+			<Text>Changan has its narrow lanes, [NEWLINE]narrow lanes that will not fit a cart.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_TRIG">
-			<Text>城市数 ≥ 8</Text>
+			<Text>Found 8 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_A_PHRASE">
-			<Text>分封子弟</Text>
+			<Text>Enfeoff the Sons</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_A">
-			<Text>[ICON_GOLD] +8/城</Text>
+			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_B_PHRASE">
-			<Text>削其国邑</Text>
+			<Text>Shave Their Fiefs</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_B">
-			<Text>免费社会政策 +1</Text>
+			<Text>[ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_A_TIP">
-			<Text>
-				分封子弟
-				[NEWLINE][ICON_GOLD] +8/城
-			</Text>
+			<Text>Enfeoff the Sons[NEWLINE][ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_B_TIP">
-			<Text>
-				削其国邑
-				[NEWLINE]免费社会政策 +1
-			</Text>
+			<Text>Shave Their Fiefs[NEWLINE][ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_POEMNAME">
-			<Text>封狼居胥处</Text>
+			<Text>Where Langjuxu Was Sealed</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_TITLE">
-			<Text>霍去病出塞</Text>
+			<Text>Huo Qubing Rides Beyond the Pass</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_ERA">
-			<Text>元狩</Text>
+			<Text>Yuanshou</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_SRC">
-			<Text>宋·辛弃疾·永遇乐</Text>
+			<Text>Song · Xin Qiji · Joy of Meeting</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_POEM">
-			<Text>
-				元嘉草草，封狼居胥，
-				[NEWLINE]赢得仓皇北顾。
-			</Text>
+			<Text>In the Yuanjia years they acted in haste, [NEWLINE]sealed Langjuxu, [NEWLINE]and won only a panicked glance to the north.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_TRIG">
-			<Text>击杀 25 个敌方单位</Text>
+			<Text>Kill 25 enemy units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_A_PHRASE">
-			<Text>封山勒石</Text>
+			<Text>Seal the Mountain</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_A">
-			<Text>战功 +5</Text>
+			<Text>[ICON_HAN_WAR]War merit +0</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_B_PHRASE">
-			<Text>玄甲入藏</Text>
+			<Text>Black Armour to the Vaults</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_B">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_A_TIP">
-			<Text>
-				封山勒石
-				[NEWLINE]战功 +5
-			</Text>
+			<Text>Seal the Mountain[NEWLINE][ICON_HAN_WAR]War merit +0</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_B_TIP">
-			<Text>
-				玄甲入藏
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合
-			</Text>
+			<Text>Black Armour to the Vaults[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_POEMNAME">
-			<Text>长杨羽猎时</Text>
+			<Text>The Long Yang Hunt</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_TITLE">
-			<Text>上林苑校猎</Text>
+			<Text>The Hunt at Shanglin Park</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_ERA">
-			<Text>元狩</Text>
+			<Text>Yuanshou</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_SRC">
-			<Text>汉·扬雄·长杨赋</Text>
+			<Text>Han · Yang Xiong · Rhapsody of Long Yang</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_POEM">
-			<Text>
-				振师五柞，习马长杨；
-				[NEWLINE]校猎之盛，甲于天下。
-			</Text>
+			<Text>The army assembled at Wuzuo, horsemen drilled at Long Yang; [NEWLINE]the splendour of the hunt surpassed the whole world.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_TRIG">
-			<Text>建成首座园林</Text>
+			<Text>Build your first Garden</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_A_PHRASE">
-			<Text>讲武习射</Text>
+			<Text>Drill Arms and Archers</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_A">
-			<Text>全国新单位经验 +40</Text>
+			<Text>Experience for all new units +0</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_B_PHRASE">
-			<Text>骋游长杨</Text>
+			<Text>Ride the Long Yang</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_B">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+			<Text>[ICON_GREAT_ENGINEER]Great Engineer points +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_A_TIP">
-			<Text>
-				讲武习射
-				[NEWLINE]全国新单位经验 +40
-			</Text>
+			<Text>Drill Arms and Archers[NEWLINE]Experience for all new units +0</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_B_TIP">
-			<Text>
-				骋游长杨
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合
-			</Text>
+			<Text>Ride the Long Yang[NEWLINE][ICON_GREAT_ENGINEER]Great Engineer points +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_POEMNAME">
-			<Text>出东门不顾</Text>
+			<Text>Out the East Gate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_TITLE">
-			<Text>贫士迫饥寒</Text>
+			<Text>The Poor Scholar Pressed by Cold and Hunger</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_ERA">
-			<Text>元狩</Text>
+			<Text>Yuanshou</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_SRC">
-			<Text>汉乐府·东门行</Text>
+			<Text>Han Yuefu · Song of the East Gate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_POEM">
-			<Text>
-				出东门，不顾归；
-				[NEWLINE]来入门，怅欲悲。
-			</Text>
+			<Text>Out the east gate, and no thought of return; [NEWLINE]back in the door, and grief rises up.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_TRIG">
-			<Text>城市数 ≥ 5</Text>
+			<Text>Found 5 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_A_PHRASE">
-			<Text>开仓赈饥</Text>
+			<Text>Open the Granaries</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_A">
-			<Text>[ICON_FOOD] +6/城</Text>
+			<Text>[ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_B_PHRASE">
-			<Text>赐帛赡贫</Text>
+			<Text>Bestow Silk on the Poor</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_B">
-			<Text>[ICON_GOLD] +8/城</Text>
+			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_A_TIP">
-			<Text>
-				开仓赈饥
-				[NEWLINE][ICON_FOOD] +6/城
-			</Text>
+			<Text>Open the Granaries[NEWLINE][ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_B_TIP">
-			<Text>
-				赐帛赡贫
-				[NEWLINE][ICON_GOLD] +8/城
-			</Text>
+			<Text>Bestow Silk on the Poor[NEWLINE][ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_POEMNAME">
-			<Text>驱车上东门</Text>
+			<Text>Driving the Cart to the East Gate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_TITLE">
-			<Text>人生如朝露</Text>
+			<Text>Life Is Like the Morning Dew</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_ERA">
-			<Text>元狩</Text>
+			<Text>Yuanshou</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_SRC">
-			<Text>古诗十九首·驱车上东门</Text>
+			<Text>Nineteen Old Poems · Driving the Cart to the East Gate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_POEM">
-			<Text>
-				驱车上东门，遥望郭北墓。
-				[NEWLINE]白杨何萧萧，松柏夹广路。
-			</Text>
+			<Text>Driving the cart to the east gate, [NEWLINE]I look far off at the graves north of the wall. [NEWLINE]How the white poplars rustle, with pine and cypress lining the broad road.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_TRIG">
-			<Text>损失精英单位</Text>
+			<Text>Lose an elite unit</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_A_PHRASE">
-			<Text>厚葬其亲</Text>
+			<Text>Bury His Kin Well</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_B_PHRASE">
-			<Text>立祠致祭</Text>
+			<Text>Raise a Shrine</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_B">
-			<Text>宝物「祭天金人」</Text>
+			<Text>[ICON_HAN_RELIC]Treasure "Gilded Heaven-Offering Statue"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_A_TIP">
-			<Text>
-				厚葬其亲
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Bury His Kin Well[NEWLINE][ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_B_TIP">
-			<Text>
-				立祠致祭
-				[NEWLINE]宝物「祭天金人」
-			</Text>
+			<Text>Raise a Shrine[NEWLINE][ICON_HAN_RELIC]Treasure "Gilded Heaven-Offering Statue"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_POEMNAME">
-			<Text>昆明池水功</Text>
+			<Text>The Waters of Kunming Lake</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_TITLE">
-			<Text>昆明池初成</Text>
+			<Text>The Kunming Lake Is Completed</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_ERA">
-			<Text>元鼎</Text>
+			<Text>Yuanding</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_SRC">
-			<Text>唐·杜甫·秋兴八首</Text>
+			<Text>Tang · Du Fu · Eight Autumn Meditations</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_POEM">
-			<Text>
-				昆明池水汉时功，
-				[NEWLINE]武帝旌旗在眼中。
-			</Text>
+			<Text>The waters of Kunming Lake, a work of Han; [NEWLINE]the banners of Emperor Wu are still in my eyes.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_TRIG">
-			<Text>城市数 ≥ 7</Text>
+			<Text>Found 7 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_A_PHRASE">
-			<Text>穿池习战</Text>
+			<Text>Dig a Lake for Drill</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_A">
-			<Text>[ICON_GOLD] +8/城</Text>
+			<Text>Capital receives a Granary</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_B_PHRASE">
-			<Text>凿地通渠</Text>
+			<Text>Cut a Channel</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_B">
-			<Text>免费地块 +2</Text>
+			<Text>[ICON_PRODUCTION]Capital production +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_A_TIP">
-			<Text>
-				穿池习战
-				[NEWLINE][ICON_GOLD] +8/城
-			</Text>
+			<Text>Dig a Lake for Drill[NEWLINE]Capital receives a Granary</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_B_TIP">
-			<Text>
-				凿地通渠
-				[NEWLINE]免费地块 +2
-			</Text>
+			<Text>Cut a Channel[NEWLINE][ICON_PRODUCTION]Capital production +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_POEMNAME">
-			<Text>太液芙蓉开</Text>
+			<Text>Lotus Opens on Taiye</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_TITLE">
-			<Text>太液池三山</Text>
+			<Text>Three Isles in the Taiye Pool</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_ERA">
-			<Text>元鼎</Text>
+			<Text>Yuanding</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_SRC">
-			<Text>唐·白居易·长恨歌</Text>
+			<Text>Tang · Bai Juyi · Song of Everlasting Sorrow</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_POEM">
-			<Text>
-				太液芙蓉未央柳，
-				[NEWLINE]芙蓉如面柳如眉。
-			</Text>
+			<Text>Lotus on the Taiye Pool, willows at Weiyang; [NEWLINE]the lotus like her face, the willows like her brows.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_TRIG">
-			<Text>建成世界奇观</Text>
+			<Text>Build a World Wonder</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_A_PHRASE">
-			<Text>池象神山</Text>
+			<Text>Ponds Like Spirit Mountains</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_PRODUCTION]Capital production +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_B_PHRASE">
-			<Text>泛舟太液</Text>
+			<Text>Boat on Taiye</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_B">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +4 回合</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_A_TIP">
-			<Text>
-				池象神山
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Ponds Like Spirit Mountains[NEWLINE][ICON_PRODUCTION]Capital production +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_B_TIP">
-			<Text>
-				泛舟太液
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +4 回合
-			</Text>
+			<Text>Boat on Taiye[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_POEMNAME">
-			<Text>江南可采莲</Text>
+			<Text>Lotus May Be Picked South of the River</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_TITLE">
-			<Text>江南采莲时</Text>
+			<Text>Lotus-Picking Time in Jiangnan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_ERA">
-			<Text>元鼎</Text>
+			<Text>Yuanding</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_SRC">
-			<Text>汉乐府·江南</Text>
+			<Text>Han Yuefu · South of the River</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_POEM">
-			<Text>
-				江南可采莲，莲叶何田田。
-				[NEWLINE]鱼戏莲叶间。
-			</Text>
+			<Text>South of the river lotus may be picked, [NEWLINE]the lotus leaves so lush and full. [NEWLINE]Fish sport among the lotus leaves.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_TRIG">
-			<Text>拥有 3 个同盟城邦</Text>
+			<Text>Ally with 3 [ICON_INFLUENCE][ICON_CITY_STATE]City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_A_PHRASE">
-			<Text>采莲南塘</Text>
+			<Text>Pick Lotus in the South Pond</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_A">
-			<Text>[ICON_FOOD] +6/城</Text>
+			<Text>[ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_B_PHRASE">
-			<Text>鱼戏莲叶</Text>
+			<Text>Fish Among the Leaves</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_B">
-			<Text>[ICON_GOLD] +8/城</Text>
+			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_A_TIP">
-			<Text>
-				采莲南塘
-				[NEWLINE][ICON_FOOD] +6/城
-			</Text>
+			<Text>Pick Lotus in the South Pond[NEWLINE][ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_B_TIP">
-			<Text>
-				鱼戏莲叶
-				[NEWLINE][ICON_GOLD] +8/城
-			</Text>
+			<Text>Fish Among the Leaves[NEWLINE][ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_POEMNAME">
-			<Text>秋风起兮时</Text>
+			<Text>The Autumn Wind Rises</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_TITLE">
-			<Text>武帝秋风辞</Text>
+			<Text>Emperor Wu's Song of the Autumn Wind</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_ERA">
-			<Text>元鼎</Text>
+			<Text>Yuanding</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_SRC">
-			<Text>汉·汉武帝·秋风辞</Text>
+			<Text>Han · Emperor Wu · Song of the Autumn Wind</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_POEM">
-			<Text>
-				秋风起兮白云飞，
-				[NEWLINE]草木黄落兮雁南归。
-			</Text>
+			<Text>The autumn wind rises, the white clouds fly; [NEWLINE]grass and trees turn yellow, the geese go south.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_TRIG">
-			<Text>研究 5 项科技</Text>
+			<Text>Research 5 [ICON_RESEARCH]Technologies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_A_PHRASE">
-			<Text>横汾击棹</Text>
+			<Text>Row Across the Fen</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_B_PHRASE">
-			<Text>玉印传家</Text>
+			<Text>A Jade Seal for the Heirs</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_B">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +4 回合</Text>
+			<Text>[ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_A_TIP">
-			<Text>
-				横汾击棹
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Row Across the Fen[NEWLINE][ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_B_TIP">
-			<Text>
-				玉印传家
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +4 回合
-			</Text>
+			<Text>A Jade Seal for the Heirs[NEWLINE][ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_POEMNAME">
-			<Text>一览众山小</Text>
+			<Text>All Mountains Small Beneath</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_TITLE">
-			<Text>封禅泰山礼</Text>
+			<Text>The Feng and Shan Rites at Mount Tai</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_ERA">
-			<Text>元封</Text>
+			<Text>Yuanfeng</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_SRC">
-			<Text>唐·杜甫·望岳</Text>
+			<Text>Tang · Du Fu · Gazing at the Mountain</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_POEM">
-			<Text>
-				会当凌绝顶，
-				[NEWLINE]一览众山小。
-			</Text>
+			<Text>I shall climb to the very summit, [NEWLINE]and see all other mountains small.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_TRIG">
-			<Text>进入元封纪年</Text>
+			<Text>Reach the Yuanfeng era</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_A_PHRASE">
-			<Text>登封泰山</Text>
+			<Text>Ascend and Seal Mount Tai</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_A">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +4 回合</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_B_PHRASE">
-			<Text>奉玺受命</Text>
+			<Text>Receive the Seal of Mandate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_B">
-			<Text>宝物「受命于天」</Text>
+			<Text>[ICON_HAN_RELIC]Treasure "Seal of the Mandate of Heaven"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_A_TIP">
-			<Text>
-				登封泰山
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +4 回合
-			</Text>
+			<Text>Ascend and Seal Mount Tai[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_B_TIP">
-			<Text>
-				奉玺受命
-				[NEWLINE]宝物「受命于天」
-			</Text>
+			<Text>Receive the Seal of Mandate[NEWLINE][ICON_HAN_RELIC]Treasure "Seal of the Mandate of Heaven"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_POEMNAME">
-			<Text>北方有佳人</Text>
+			<Text>In the North There Is a Beauty</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_TITLE">
-			<Text>李延年新声</Text>
+			<Text>Li Yannian's New Music</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_ERA">
-			<Text>元封</Text>
+			<Text>Yuanfeng</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_SRC">
-			<Text>汉·李延年·北方有佳人</Text>
+			<Text>Han · Li Yannian · In the North There Is a Beauty</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_POEM">
-			<Text>
-				北方有佳人，绝世而独立。
-				[NEWLINE]一顾倾人城，再顾倾人国。
-			</Text>
+			<Text>In the north there is a beauty, [NEWLINE]peerless and standing alone. [NEWLINE]One glance topples a city, a second topples a realm.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_TRIG">
-			<Text>与 2 个城邦结盟</Text>
+			<Text>Ally with 2 [ICON_CITY_STATE]City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_A_PHRASE">
-			<Text>新声变曲</Text>
+			<Text>New Melodies and Variations</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_B_PHRASE">
-			<Text>歌舞倾城</Text>
+			<Text>Song and Dance That Topple Cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_B">
-			<Text>宝物「素纱襌衣」</Text>
+			<Text>[ICON_HAN_RELIC]Treasure "Plain Silk Gauze Robe"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_A_TIP">
-			<Text>
-				新声变曲
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>New Melodies and Variations[NEWLINE][ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_B_TIP">
-			<Text>
-				歌舞倾城
-				[NEWLINE]宝物「素纱襌衣」
-			</Text>
+			<Text>Song and Dance That Topple Cities[NEWLINE][ICON_HAN_RELIC]Treasure "Plain Silk Gauze Robe"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_POEMNAME">
-			<Text>金屋无人时</Text>
+			<Text>No One in the Golden House</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_TITLE">
-			<Text>金屋藏娇事</Text>
+			<Text>The Golden House Hides Jiaojiao</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_ERA">
-			<Text>元封</Text>
+			<Text>Yuanfeng</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_SRC">
-			<Text>唐·李白·长门怨</Text>
+			<Text>Tang · Li Bai · Lament of the Long Gate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_POEM">
-			<Text>
-				天回北斗挂西楼，
-				[NEWLINE]金屋无人萤火流。
-			</Text>
+			<Text>The Dipper swings round and hangs over the west tower; [NEWLINE]no one in the golden house, and fireflies drift through.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_TRIG">
-			<Text>首都人口 ≥ 15</Text>
+			<Text>Capital reaches 15 [ICON_CITIZEN]Population</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_A_PHRASE">
-			<Text>金屋贮娇</Text>
+			<Text>Keep Her in a Golden House</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_B_PHRASE">
-			<Text>立为皇后</Text>
+			<Text>Make Her Empress</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_B">
-			<Text>免费社会政策 +1</Text>
+			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_A_TIP">
-			<Text>
-				金屋贮娇
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Keep Her in a Golden House[NEWLINE][ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_B_TIP">
-			<Text>
-				立为皇后
-				[NEWLINE]免费社会政策 +1
-			</Text>
+			<Text>Make Her Empress[NEWLINE][ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_POEMNAME">
-			<Text>少壮不努力</Text>
+			<Text>In Youth, No Effort</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_TITLE">
-			<Text>劝学惜寸阴</Text>
+			<Text>Urging Study and Cherishing the Hours</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_ERA">
-			<Text>元封</Text>
+			<Text>Yuanfeng</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_SRC">
-			<Text>汉乐府·长歌行</Text>
+			<Text>Han Yuefu · Song of the Long Ages</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_POEM">
-			<Text>
-				百川东到海，何时复西归？
-				[NEWLINE]少壮不努力，老大徒伤悲。
-			</Text>
+			<Text>A hundred streams run east to the sea - [NEWLINE]when do they ever turn west again? [NEWLINE]If in youth you make no effort, [NEWLINE]in age you will grieve in vain.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_TRIG">
-			<Text>研究 8 项科技</Text>
+			<Text>Research 8 [ICON_RESEARCH]Technologies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_A_PHRASE">
-			<Text>劝学兴教</Text>
+			<Text>Promote Learning</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_A">
-			<Text>[ICON_RESEARCH] +8/城</Text>
+			<Text>[ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_B_PHRASE">
-			<Text>藏简秘阁</Text>
+			<Text>Hide Scrolls in the Vault</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_B">
-			<Text>免费社会政策 +1</Text>
+			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_A_TIP">
-			<Text>
-				劝学兴教
-				[NEWLINE][ICON_RESEARCH] +8/城
-			</Text>
+			<Text>Promote Learning[NEWLINE][ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_B_TIP">
-			<Text>
-				藏简秘阁
-				[NEWLINE]免费社会政策 +1
-			</Text>
+			<Text>Hide Scrolls in the Vault[NEWLINE][ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_POEMNAME">
-			<Text>盐商十五年</Text>
+			<Text>Fifteen Years a Salt Merchant</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_TITLE">
-			<Text>盐铁均输法</Text>
+			<Text>The Salt, Iron and Equable Transport Laws</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_ERA">
-			<Text>元封</Text>
+			<Text>Yuanfeng</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_SRC">
-			<Text>唐·白居易·盐商妇</Text>
+			<Text>Tang · Bai Juyi · The Salt Merchant's Wife</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_POEM">
-			<Text>
-				婿作盐商十五年，
-				[NEWLINE]不属州县属天子。
-			</Text>
+			<Text>My husband has been a salt merchant fifteen years, [NEWLINE]belonging not to any province, but to the Son of Heaven.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_TRIG">
-			<Text>金钱 ≥ 800</Text>
+			<Text>[ICON_GOLD]Gold ≥ 800</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_A_PHRASE">
-			<Text>尽榷盐铁</Text>
+			<Text>Tax All Salt and Iron</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_A">
-			<Text>[ICON_GOLD] +8/城</Text>
+			<Text>Capital receives a Market</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_B_PHRASE">
-			<Text>均输平准</Text>
+			<Text>Equable Transport and Price</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_B">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+			<Text>[ICON_PRODUCTION]Capital production +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_A_TIP">
-			<Text>
-				尽榷盐铁
-				[NEWLINE][ICON_GOLD] +8/城
-			</Text>
+			<Text>Tax All Salt and Iron[NEWLINE]Capital receives a Market</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_B_TIP">
-			<Text>
-				均输平准
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合
-			</Text>
+			<Text>Equable Transport and Price[NEWLINE][ICON_PRODUCTION]Capital production +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_POEMNAME">
-			<Text>天马徕西极</Text>
+			<Text>Heavenly Horses from the Western Pole</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_TITLE">
-			<Text>汗血马入汉</Text>
+			<Text>Heavenly Horses Enter Han</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_ERA">
-			<Text>太初</Text>
+			<Text>Taichu</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_SRC">
-			<Text>汉·汉武帝·天马歌</Text>
+			<Text>Han · Emperor Wu · Song of the Heavenly Horse</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_POEM">
-			<Text>
-				天马徕，从西极，
-				[NEWLINE]涉流沙，九夷服。
-			</Text>
+			<Text>The heavenly horse comes from the western pole, [NEWLINE]crossing the shifting sands, and the nine barbarians submit.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_TRIG">
-			<Text>拥有马资源 ≥ 3</Text>
+			<Text>Own at least 3 Horse resources</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_A_PHRASE">
-			<Text>天马西来</Text>
+			<Text>Heavenly Horses from the West</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_A">
-			<Text>骑乘与装甲单位（现有与未来）获得晋升：西极天马</Text>
+			<Text>Mounted and armoured units (current and future) gain promotion: Heavenly Horses of the Far West</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_B_PHRASE">
-			<Text>悬弓纪功</Text>
+			<Text>Hang the Bow in Record</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_B">
-			<Text>[ICON_GOLD] +8/城</Text>
+			<Text>Grants a Wusun Horse Archer</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_A_TIP">
-			<Text>
-				天马西来
-				[NEWLINE]骑乘与装甲单位（现有与未来）获得晋升：西极天马
-			</Text>
+			<Text>Heavenly Horses from the West[NEWLINE]Mounted and armoured units (current and future) gain promotion: Heavenly Horses of the Far West</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_B_TIP">
-			<Text>
-				悬弓纪功
-				[NEWLINE][ICON_GOLD] +8/城
-			</Text>
+			<Text>Hang the Bow in Record[NEWLINE]Grants a Wusun Horse Archer</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_POEMNAME">
-			<Text>宝鼎出兮时</Text>
+			<Text>The Precious Cauldron Appears</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_TITLE">
-			<Text>汾阴得宝鼎</Text>
+			<Text>A Precious Cauldron Found at Fenyin</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_ERA">
-			<Text>太初</Text>
+			<Text>Taichu</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_SRC">
-			<Text>汉·汉武帝·宝鼎歌</Text>
+			<Text>Han · Emperor Wu · Song of the Precious Cauldron</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_POEM">
-			<Text>
-				宝鼎出兮白麟至，
-				[NEWLINE]渥洼水兮出天马。
-			</Text>
+			<Text>The precious cauldron appears, the white unicorn comes; [NEWLINE]from the waters of Wojia emerges the heavenly horse.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_TRIG">
-			<Text>建成首座神庙</Text>
+			<Text>Build your first Temple</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_A_PHRASE">
-			<Text>迎鼎甘泉</Text>
+			<Text>Welcome the Cauldron at Ganquan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_B_PHRASE">
-			<Text>宝鼎镇国</Text>
+			<Text>A Cauldron to Steady the Realm</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_B">
-			<Text>宝物「泗水捞鼎」</Text>
+			<Text>[ICON_HAN_RELIC]Treasure "Cauldron Recovered from the Si River"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_A_TIP">
-			<Text>
-				迎鼎甘泉
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Welcome the Cauldron at Ganquan[NEWLINE][ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_B_TIP">
-			<Text>
-				宝鼎镇国
-				[NEWLINE]宝物「泗水捞鼎」
-			</Text>
+			<Text>A Cauldron to Steady the Realm[NEWLINE][ICON_HAN_RELIC]Treasure "Cauldron Recovered from the Si River"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_POEMNAME">
-			<Text>孔雀东南飞</Text>
+			<Text>Peacocks Fly Southeast</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_TITLE">
-			<Text>焦刘殉情事</Text>
+			<Text>Jiao and Liu Die for Love</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_ERA">
-			<Text>太初</Text>
+			<Text>Taichu</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_SRC">
-			<Text>汉乐府·孔雀东南飞</Text>
+			<Text>Han Yuefu · Peacocks Fly Southeast</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_POEM">
-			<Text>
-				孔雀东南飞，五里一徘徊。
-				[NEWLINE]十三能织素，十四学裁衣。
-			</Text>
+			<Text>Peacocks fly southeast, [NEWLINE]pausing every five li. [NEWLINE]At thirteen she could weave silk, at fourteen she learned to cut clothes.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_TRIG">
-			<Text>与 3 个文明和平</Text>
+			<Text>Make peace with 3 civilizations</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_A_PHRASE">
-			<Text>结发同穴</Text>
+			<Text>Bound in Life and Death</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_GREAT_WRITER]Great Writer points +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_B_PHRASE">
-			<Text>连理相守</Text>
+			<Text>Two Trees Intertwined</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_B">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_A_TIP">
-			<Text>
-				结发同穴
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Bound in Life and Death[NEWLINE][ICON_GREAT_WRITER]Great Writer points +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_B_TIP">
-			<Text>
-				连理相守
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合
-			</Text>
+			<Text>Two Trees Intertwined[NEWLINE][ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_POEMNAME">
-			<Text>山无陵乃敢</Text>
+			<Text>Only Then Would I Break with You</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_TITLE">
-			<Text>誓言不相负</Text>
+			<Text>A Vow Never to Betray</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_ERA">
-			<Text>太初</Text>
+			<Text>Taichu</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_SRC">
-			<Text>汉乐府·上邪</Text>
+			<Text>Han Yuefu · O Heaven Above</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_POEM">
-			<Text>
-				山无陵，江水为竭，
-				[NEWLINE]冬雷震震，夏雨雪，天地合，乃敢与君绝。
-			</Text>
+			<Text>Unless the mountains are levelled and the rivers run dry, [NEWLINE]winter thunder rolls and summer brings snow, [NEWLINE]and heaven and earth join - only then would I break with you.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_TRIG">
-			<Text>与城邦结盟 3 个</Text>
+			<Text>Ally with 3 [ICON_CITY_STATE]City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_A_PHRASE">
-			<Text>山盟海誓</Text>
+			<Text>Oaths of Mountain and Sea</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_A">
-			<Text>[ICON_INFLUENCE] 城邦影响力 +60</Text>
+			<Text>[ICON_INFLUENCE]Influence with all City-States +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_B_PHRASE">
-			<Text>信义相孚</Text>
+			<Text>Faith and Honour</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_B">
-			<Text>[ICON_CULTURE] +4/城</Text>
+			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_A_TIP">
-			<Text>
-				山盟海誓
-				[NEWLINE][ICON_INFLUENCE] 城邦影响力 +60
-			</Text>
+			<Text>Oaths of Mountain and Sea[NEWLINE][ICON_INFLUENCE]Influence with all City-States +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_B_TIP">
-			<Text>
-				信义相孚
-				[NEWLINE][ICON_CULTURE] +4/城
-			</Text>
+			<Text>Faith and Honour[NEWLINE][ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_POEMNAME">
-			<Text>空见蒲桃入</Text>
+			<Text>Only Grapes Come to Han</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_TITLE">
-			<Text>贰师伐大宛</Text>
+			<Text>The Ershi Campaign Against Dayuan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_ERA">
-			<Text>太初</Text>
+			<Text>Taichu</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_SRC">
-			<Text>唐·李颀·古从军行</Text>
+			<Text>Tang · Li Qi · Old Song of Following the Army</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_POEM">
-			<Text>
-				年年战骨埋荒外，
-				[NEWLINE]空见蒲桃入汉家。
-			</Text>
+			<Text>Year after year the bones of the dead lie in the wastes; [NEWLINE]and we see only grapes brought into Han.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_TRIG">
-			<Text>拥有马资源 ≥ 3</Text>
+			<Text>Own at least 3 Horse resources</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_A_PHRASE">
-			<Text>远征大宛</Text>
+			<Text>A Long Campaign to Dayuan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_A">
-			<Text>战功 +5</Text>
+			<Text>[ICON_HAN_WAR]War merit +0</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_B_PHRASE">
-			<Text>取其天马</Text>
+			<Text>Take Their Heavenly Horses</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_B">
-			<Text>[ICON_GOLD] +8/城</Text>
+			<Text>Grants a Wusun Horse Archer</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_A_TIP">
-			<Text>
-				远征大宛
-				[NEWLINE]战功 +5
-			</Text>
+			<Text>A Long Campaign to Dayuan[NEWLINE][ICON_HAN_WAR]War merit +0</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_B_TIP">
-			<Text>
-				取其天马
-				[NEWLINE][ICON_GOLD] +8/城
-			</Text>
+			<Text>Take Their Heavenly Horses[NEWLINE]Grants a Wusun Horse Archer</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_POEMNAME">
-			<Text>陇上羊归时</Text>
+			<Text>When the Sheep Come Home on the Ridge</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_TITLE">
-			<Text>苏武牧北海</Text>
+			<Text>Su Wu Herds Sheep at the North Sea</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_ERA">
-			<Text>天汉</Text>
+			<Text>Tianhan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_SRC">
-			<Text>唐·温庭筠·苏武庙</Text>
+			<Text>Tang · Wen Tingyun · The Shrine of Su Wu</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_POEM">
-			<Text>
-				云边雁断胡天月，
-				[NEWLINE]陇上羊归塞草烟。
-			</Text>
+			<Text>Geese break from the cloud's edge, the moon over the barbarian sky; [NEWLINE]sheep come home to the ridge, smoke on the frontier grass.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_TRIG">
-			<Text>同盟城邦被攻击</Text>
+			<Text>An allied [ICON_INFLUENCE][ICON_CITY_STATE]City-State is attacked</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_A_PHRASE">
-			<Text>持节不屈</Text>
+			<Text>Hold the Tally Unbent</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_A">
-			<Text>[ICON_INFLUENCE] 城邦影响力 +60</Text>
+			<Text>[ICON_INFLUENCE]Influence with all City-States +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_B_PHRASE">
-			<Text>符节归汉</Text>
+			<Text>The Tally Returns to Han</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_B">
-			<Text>宝物「苏武持节」</Text>
+			<Text>[ICON_HAN_RELIC]Treasure "Su Wu's Staff"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_A_TIP">
-			<Text>
-				持节不屈
-				[NEWLINE][ICON_INFLUENCE] 城邦影响力 +60
-			</Text>
+			<Text>Hold the Tally Unbent[NEWLINE][ICON_INFLUENCE]Influence with all City-States +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_B_TIP">
-			<Text>
-				符节归汉
-				[NEWLINE]宝物「苏武持节」
-			</Text>
+			<Text>The Tally Returns to Han[NEWLINE][ICON_HAN_RELIC]Treasure "Su Wu's Staff"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_POEMNAME">
-			<Text>径万里度沙</Text>
+			<Text>A Thousand Li Across the Desert</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_TITLE">
-			<Text>李陵降匈奴</Text>
+			<Text>Li Ling Surrenders to the Xiongnu</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_ERA">
-			<Text>天汉</Text>
+			<Text>Tianhan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_SRC">
-			<Text>汉·李陵·别歌</Text>
+			<Text>Han · Li Ling · Song of Parting</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_POEM">
-			<Text>
-				径万里兮度沙漠，
-				[NEWLINE]为君将兮奋匈奴。
-			</Text>
+			<Text>A thousand li I crossed the desert, [NEWLINE]a general for my lord, striking at the Xiongnu.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_TRIG">
-			<Text>损失 3 个单位</Text>
+			<Text>Lose 3 units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_A_PHRASE">
-			<Text>力战穷沙</Text>
+			<Text>Fight Hard in the Barren Sands</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_A">
-			<Text>战功 +3</Text>
+			<Text>[ICON_HAN_WAR]War merit +0</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_B_PHRASE">
-			<Text>赎还离散</Text>
+			<Text>Ransom the Scattered Home</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_B">
-			<Text>[ICON_GOLD] +8/城</Text>
+			<Text>Grants a Cifei Archer</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_A_TIP">
-			<Text>
-				力战穷沙
-				[NEWLINE]战功 +3
-			</Text>
+			<Text>Fight Hard in the Barren Sands[NEWLINE][ICON_HAN_WAR]War merit +0</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_B_TIP">
-			<Text>
-				赎还离散
-				[NEWLINE][ICON_GOLD] +8/城
-			</Text>
+			<Text>Ransom the Scattered Home[NEWLINE]Grants a Cifei Archer</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_POEMNAME">
-			<Text>独留青冢在</Text>
+			<Text>Only the Green Tomb Remains</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_TITLE">
-			<Text>昭君出塞外</Text>
+			<Text>Zhaojun Goes Beyond the Pass</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_ERA">
-			<Text>天汉</Text>
+			<Text>Tianhan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_SRC">
-			<Text>唐·杜甫·咏怀古迹</Text>
+			<Text>Tang · Du Fu · Thoughts on Historic Sites</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_POEM">
-			<Text>
-				一去紫台连朔漠，
-				[NEWLINE]独留青冢向黄昏。
-			</Text>
+			<Text>Once gone from the purple terrace to the northern desert, [NEWLINE]only the green tomb remains, facing the dusk.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_TRIG">
-			<Text>与 2 个文明和平</Text>
+			<Text>Make peace with 2 civilizations</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_A_PHRASE">
-			<Text>出塞和亲</Text>
+			<Text>Go Beyond the Pass in Peace</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_A">
-			<Text>[ICON_INFLUENCE] 城邦影响力 +60</Text>
+			<Text>[ICON_INFLUENCE]Influence with all City-States +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_B_PHRASE">
-			<Text>保塞请盟</Text>
+			<Text>Guard the Frontier, Seek Peace</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_B">
-			<Text>[ICON_CULTURE] +4/城</Text>
+			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_A_TIP">
-			<Text>
-				出塞和亲
-				[NEWLINE][ICON_INFLUENCE] 城邦影响力 +60
-			</Text>
+			<Text>Go Beyond the Pass in Peace[NEWLINE][ICON_INFLUENCE]Influence with all City-States +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_B_TIP">
-			<Text>
-				保塞请盟
-				[NEWLINE][ICON_CULTURE] +4/城
-			</Text>
+			<Text>Guard the Frontier, Seek Peace[NEWLINE][ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_POEMNAME">
-			<Text>薤上露易晞</Text>
+			<Text>Dew on the Shallot Leaves</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_TITLE">
-			<Text>王公挽歌起</Text>
+			<Text>The Princes' Dirge Is Raised</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_ERA">
-			<Text>天汉</Text>
+			<Text>Tianhan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_SRC">
-			<Text>汉乐府·薤露</Text>
+			<Text>Han Yuefu · Dew on the Shallot</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_POEM">
-			<Text>
-				薤上露，何易晞！
-				[NEWLINE]露晞明朝更复落，人死一去何时归。
-			</Text>
+			<Text>Dew on the shallot leaves - how soon it dries! [NEWLINE]It dries, and tomorrow falls again; [NEWLINE]but when a man has died, when does he ever return?</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_TRIG">
-			<Text>损失精英单位</Text>
+			<Text>Lose an elite unit</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_A_PHRASE">
-			<Text>挽歌送葬</Text>
+			<Text>Dirges See the Dead Away</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_B_PHRASE">
-			<Text>岁时奉祀</Text>
+			<Text>Offer Rites Each Season</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_B">
-			<Text>宝物「玉匣金缕」</Text>
+			<Text>[ICON_HAN_RELIC]Treasure "Jade Suit Sewn with Gold Thread"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_A_TIP">
-			<Text>
-				挽歌送葬
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Dirges See the Dead Away[NEWLINE][ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_B_TIP">
-			<Text>
-				岁时奉祀
-				[NEWLINE]宝物「玉匣金缕」
-			</Text>
+			<Text>Offer Rites Each Season[NEWLINE][ICON_HAN_RELIC]Treasure "Jade Suit Sewn with Gold Thread"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_POEMNAME">
-			<Text>吾家嫁我兮</Text>
+			<Text>My Family Married Me Away</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_TITLE">
-			<Text>细君嫁乌孙</Text>
+			<Text>Xijun Marries the Wusun King</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_ERA">
-			<Text>太始</Text>
+			<Text>Taishi</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_SRC">
-			<Text>汉·刘细君·悲愁歌</Text>
+			<Text>Han · Liu Xijun · Song of Sorrow</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_POEM">
-			<Text>
-				吾家嫁我兮天一方，
-				[NEWLINE]远托异国兮乌孙王。
-			</Text>
+			<Text>My family married me away to the far side of heaven, [NEWLINE]sending me to the Wusun king in a foreign land.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_TRIG">
-			<Text>与 3 个文明和平</Text>
+			<Text>Make peace with 3 civilizations</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_A_PHRASE">
-			<Text>远嫁乌孙</Text>
+			<Text>Married Far to the Wusun</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_A">
-			<Text>[ICON_INFLUENCE] 城邦影响力 +60</Text>
+			<Text>[ICON_INFLUENCE]Influence with all City-States +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_B_PHRASE">
-			<Text>设祠望乡</Text>
+			<Text>Build a Shrine to Look Home</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_B">
-			<Text>[ICON_PEACE] +8/城</Text>
+			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_A_TIP">
-			<Text>
-				远嫁乌孙
-				[NEWLINE][ICON_INFLUENCE] 城邦影响力 +60
-			</Text>
+			<Text>Married Far to the Wusun[NEWLINE][ICON_INFLUENCE]Influence with all City-States +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_B_TIP">
-			<Text>
-				设祠望乡
-				[NEWLINE][ICON_PEACE] +8/城
-			</Text>
+			<Text>Build a Shrine to Look Home[NEWLINE][ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_POEMNAME">
-			<Text>新裂齐纨素</Text>
+			<Text>Newly Cut Qi Silk</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_TITLE">
-			<Text>班婕妤退居</Text>
+			<Text>Ban Jieyu Withdraws from Favour</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_ERA">
-			<Text>太始</Text>
+			<Text>Taishi</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_SRC">
-			<Text>汉·班婕妤·怨歌行</Text>
+			<Text>Han · Ban Jieyu · Song of Resentment</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_POEM">
-			<Text>
-				新裂齐纨素，鲜洁如霜雪。
-				[NEWLINE]裁为合欢扇，团团似明月。
-			</Text>
+			<Text>Newly cut Qi silk, fresh and bright as frost and snow. [NEWLINE]Cut into a fan of joy, round and round like the bright moon.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_TRIG">
-			<Text>政策数 ≥ 8</Text>
+			<Text>Have at least 8 Policies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_A_PHRASE">
-			<Text>纨扇题诗</Text>
+			<Text>Poems on the Silk Fan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_B_PHRASE">
-			<Text>照镜怀人</Text>
+			<Text>Look in the Mirror and Remember</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_B">
-			<Text>宝物「长信宫灯」</Text>
+			<Text>[ICON_HAN_RELIC]Treasure "Changxin Palace Lamp"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_A_TIP">
-			<Text>
-				纨扇题诗
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Poems on the Silk Fan[NEWLINE][ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_B_TIP">
-			<Text>
-				照镜怀人
-				[NEWLINE]宝物「长信宫灯」
-			</Text>
+			<Text>Look in the Mirror and Remember[NEWLINE][ICON_HAN_RELIC]Treasure "Changxin Palace Lamp"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_POEMNAME">
-			<Text>是邪非邪否</Text>
+			<Text>Is It Her, or Is It Not?</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_TITLE">
-			<Text>李夫人之殇</Text>
+			<Text>The Death of Lady Li</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_ERA">
-			<Text>太始</Text>
+			<Text>Taishi</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_SRC">
-			<Text>汉·汉武帝·李夫人歌</Text>
+			<Text>Han · Emperor Wu · Song of Lady Li</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_POEM">
-			<Text>
-				是邪非邪？立而望之，
-				[NEWLINE]偏何姗姗其来迟。
-			</Text>
+			<Text>Is it her, or is it not? [NEWLINE]I stand and gaze - [NEWLINE]why does she come so slowly, so late?</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_TRIG">
-			<Text>伟人数 ≥ 15</Text>
+			<Text>Make peace with 3 civilizations</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_A_PHRASE">
-			<Text>图其形貌</Text>
+			<Text>Paint Her Likeness</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_B_PHRASE">
-			<Text>招魂致祭</Text>
+			<Text>Call Her Spirit Back</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_B">
-			<Text>[ICON_PEACE] +8/城</Text>
+			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_A_TIP">
-			<Text>
-				图其形貌
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Paint Her Likeness[NEWLINE][ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_B_TIP">
-			<Text>
-				招魂致祭
-				[NEWLINE][ICON_PEACE] +8/城
-			</Text>
+			<Text>Call Her Spirit Back[NEWLINE][ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_POEMNAME">
-			<Text>有所思海南</Text>
+			<Text>There Is One I Long For</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_TITLE">
-			<Text>相思隔山海</Text>
+			<Text>Longing Across Mountain and Sea</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_ERA">
-			<Text>太始</Text>
+			<Text>Taishi</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_SRC">
-			<Text>汉乐府·有所思</Text>
+			<Text>Han Yuefu · There Is One I Long For</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_POEM">
-			<Text>
-				有所思，乃在大海南。
-				[NEWLINE]何用问遗君，双珠玳瑁簪。
-			</Text>
+			<Text>There is one I long for, far away south of the sea. [NEWLINE]What shall I send her? A twin-pearl tortoiseshell pin.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_TRIG">
-			<Text>与城邦结盟 3 个</Text>
+			<Text>Ally with 3 [ICON_CITY_STATE]City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_A_PHRASE">
-			<Text>投珠赠远</Text>
+			<Text>Send Pearls to the Far One</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_A">
-			<Text>[ICON_INFLUENCE] 城邦影响力 +60</Text>
+			<Text>[ICON_INFLUENCE]Influence with all City-States +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_B_PHRASE">
-			<Text>烧之扬灰</Text>
+			<Text>Burn Them, Scatter the Ash</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_B">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_A_TIP">
-			<Text>
-				投珠赠远
-				[NEWLINE][ICON_INFLUENCE] 城邦影响力 +60
-			</Text>
+			<Text>Send Pearls to the Far One[NEWLINE][ICON_INFLUENCE]Influence with all City-States +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_B_TIP">
-			<Text>
-				烧之扬灰
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合
-			</Text>
+			<Text>Burn Them, Scatter the Ash[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_POEMNAME">
-			<Text>飞燕倚新妆</Text>
+			<Text>Feiyan Leans on New Adornment</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_TITLE">
-			<Text>赵飞燕入宫</Text>
+			<Text>Zhao Feiyan Enters the Palace</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_ERA">
-			<Text>太始</Text>
+			<Text>Taishi</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_SRC">
-			<Text>唐·李白·清平调</Text>
+			<Text>Tang · Li Bai · Qingping Melodies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_POEM">
-			<Text>
-				借问汉宫谁得似，
-				[NEWLINE]可怜飞燕倚新妆。
-			</Text>
+			<Text>Ask who in the Han palace could compare - [NEWLINE]lovely Feiyan, leaning on her new adornment.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_TRIG">
-			<Text>伟人数 ≥ 12</Text>
+			<Text>Birth 12 Great People</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_A_PHRASE">
-			<Text>掌上起舞</Text>
+			<Text>Dance on the Palm</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_B_PHRASE">
-			<Text>宠冠六宫</Text>
+			<Text>Favour Above the Six Palaces</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_B">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+			<Text>[ICON_GREAT_ARTIST]Great Artist points +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_A_TIP">
-			<Text>
-				掌上起舞
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Dance on the Palm[NEWLINE][ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_B_TIP">
-			<Text>
-				宠冠六宫
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合
-			</Text>
+			<Text>Favour Above the Six Palaces[NEWLINE][ICON_GREAT_ARTIST]Great Artist points +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_POEMNAME">
-			<Text>瓠子决兮时</Text>
+			<Text>When the Huzi Dike Broke</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_TITLE">
-			<Text>瓠子治黄河</Text>
+			<Text>Stemming the Yellow River at Huzi</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_ERA">
-			<Text>征和</Text>
+			<Text>Zhenghe</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_SRC">
-			<Text>汉·汉武帝·瓠子歌</Text>
+			<Text>Han · Emperor Wu · Song of Huzi</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_POEM">
-			<Text>
-				瓠子决兮将奈何，
-				[NEWLINE]皓皓旰旰兮闾殚为河。
-			</Text>
+			<Text>The Huzi dike has broken - what is to be done? [NEWLINE]Vast and endless, the villages all turned to river.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_TRIG">
-			<Text>城市数 ≥ 10</Text>
+			<Text>Found 10 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_A_PHRASE">
-			<Text>负薪塞河</Text>
+			<Text>Carry Bundles to Stem the River</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_A">
-			<Text>[ICON_FOOD] +6/城</Text>
+			<Text>[ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_B_PHRASE">
-			<Text>沉璧祷神</Text>
+			<Text>Sink Jade and Pray</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_B">
-			<Text>[ICON_GOLD] +8/城</Text>
+			<Text>Capital receives an Aqueduct</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_A_TIP">
-			<Text>
-				负薪塞河
-				[NEWLINE][ICON_FOOD] +6/城
-			</Text>
+			<Text>Carry Bundles to Stem the River[NEWLINE][ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_B_TIP">
-			<Text>
-				沉璧祷神
-				[NEWLINE][ICON_GOLD] +8/城
-			</Text>
+			<Text>Sink Jade and Pray[NEWLINE]Capital receives an Aqueduct</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_POEMNAME">
-			<Text>日月星辰和</Text>
+			<Text>Sun, Moon, Stars in Harmony</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_TITLE">
-			<Text>柏梁台联句</Text>
+			<Text>Linked Verses at the Bailiang Terrace</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_ERA">
-			<Text>征和</Text>
+			<Text>Zhenghe</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_SRC">
-			<Text>汉·汉武帝·柏梁台诗</Text>
+			<Text>Han · Emperor Wu · Poem of the Bailiang Terrace</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_POEM">
-			<Text>
-				日月星辰和四时，
-				[NEWLINE]骖驾驷马从梁来。
-			</Text>
+			<Text>Sun, moon and stars in harmony with the four seasons; [NEWLINE]a team of four horses comes from Liang.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_TRIG">
-			<Text>政策数 ≥ 10</Text>
+			<Text>Have at least 10 Policies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_A_PHRASE">
-			<Text>君臣联句</Text>
+			<Text>Lord and Minister Link Verses</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_B_PHRASE">
-			<Text>登台赋诗</Text>
+			<Text>Poems on the Terrace</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_B">
-			<Text>免费社会政策 +1</Text>
+			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_A_TIP">
-			<Text>
-				君臣联句
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Lord and Minister Link Verses[NEWLINE][ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_B_TIP">
-			<Text>
-				登台赋诗
-				[NEWLINE]免费社会政策 +1
-			</Text>
+			<Text>Poems on the Terrace[NEWLINE][ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_POEMNAME">
-			<Text>涉江采芙蓉</Text>
+			<Text>Crossing the River for Lotus</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_TITLE">
-			<Text>采芳寄所思</Text>
+			<Text>Gathering Fragrance for One Far Away</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_ERA">
-			<Text>征和</Text>
+			<Text>Zhenghe</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_SRC">
-			<Text>古诗十九首·涉江采芙蓉</Text>
+			<Text>Nineteen Old Poems · Crossing the River for Lotus</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_POEM">
-			<Text>
-				涉江采芙蓉，兰泽多芳草。
-				[NEWLINE]采之欲遗谁，所思在远道。
-			</Text>
+			<Text>I cross the river to pick lotus, the orchid marsh full of sweet grass. [NEWLINE]For whom do I gather it? The one I think of is far away.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_TRIG">
-			<Text>城市数 ≥ 12</Text>
+			<Text>Found 12 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_A_PHRASE">
-			<Text>涉江采芳</Text>
+			<Text>Cross the River for Fragrance</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_A">
-			<Text>[ICON_CULTURE] +4/城</Text>
+			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_B_PHRASE">
-			<Text>遗所思兮</Text>
+			<Text>For the One I Think Of</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_B">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +3 回合</Text>
+			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_A_TIP">
-			<Text>
-				涉江采芳
-				[NEWLINE][ICON_CULTURE] +4/城
-			</Text>
+			<Text>Cross the River for Fragrance[NEWLINE][ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_B_TIP">
-			<Text>
-				遗所思兮
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +3 回合
-			</Text>
+			<Text>For the One I Think Of[NEWLINE][ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_POEMNAME">
-			<Text>迢迢牵牛星</Text>
+			<Text>Far Off the Herd Boy Star</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_TITLE">
-			<Text>牛女隔银河</Text>
+			<Text>The Herd Boy and Weaver Girl Divided</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_ERA">
-			<Text>征和</Text>
+			<Text>Zhenghe</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_SRC">
-			<Text>古诗十九首·迢迢牵牛星</Text>
+			<Text>Nineteen Old Poems · Far Off the Herd Boy Star</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_POEM">
-			<Text>
-				迢迢牵牛星，皎皎河汉女。
-				[NEWLINE]纤纤擢素手，札札弄机杼。
-			</Text>
+			<Text>Far off the Herd Boy star, bright the Weaver Girl. [NEWLINE]Slender white hands reach out, clack-clack the loom works.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_TRIG">
-			<Text>伟人数 ≥ 20</Text>
+			<Text>Birth 20 Great People</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_A_PHRASE">
-			<Text>河汉迢迢</Text>
+			<Text>The River of Stars Runs Far</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_A">
-			<Text>[ICON_GREAT_PEOPLE] +30/城</Text>
+			<Text>[ICON_GREAT_WRITER]Great Writer points +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_B_PHRASE">
-			<Text>鹊桥相会</Text>
+			<Text>Magpies Bridge the Meeting</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_B">
-			<Text>[ICON_CULTURE] +4/城</Text>
+			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_A_TIP">
-			<Text>
-				河汉迢迢
-				[NEWLINE][ICON_GREAT_PEOPLE] +30/城
-			</Text>
+			<Text>The River of Stars Runs Far[NEWLINE][ICON_GREAT_WRITER]Great Writer points +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_B_TIP">
-			<Text>
-				鹊桥相会
-				[NEWLINE][ICON_CULTURE] +4/城
-			</Text>
+			<Text>Magpies Bridge the Meeting[NEWLINE][ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_POEMNAME">
-			<Text>史家之绝唱</Text>
+			<Text>The Historian's Supreme Song</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_TITLE">
-			<Text>司马迁著书</Text>
+			<Text>Sima Qian Writes His History</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_ERA">
-			<Text>征和</Text>
+			<Text>Zhenghe</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_SRC">
-			<Text>鲁迅·汉文学史纲要</Text>
+			<Text>Lu Xun · Outline of the History of Han Literature</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_POEM">
-			<Text>
-				史家之绝唱，
-				[NEWLINE]无韵之离骚。
-			</Text>
+			<Text>The historians' supreme song, [NEWLINE]a Li Sao without rhyme.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_TRIG">
-			<Text>政策数 ≥ 10</Text>
+			<Text>Have at least 10 Policies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_A_PHRASE">
-			<Text>忍辱著书</Text>
+			<Text>Endure Shame to Write</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_B_PHRASE">
-			<Text>藏之名山</Text>
+			<Text>Hide It in the Mountains</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_B">
-			<Text>免费社会政策 +1</Text>
+			<Text>[ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_A_TIP">
-			<Text>
-				忍辱著书
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Endure Shame to Write[NEWLINE][ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_B_TIP">
-			<Text>
-				藏之名山
-				[NEWLINE]免费社会政策 +1
-			</Text>
+			<Text>Hide It in the Mountains[NEWLINE][ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_POEMNAME">
-			<Text>白圭之玷也</Text>
+			<Text>A Flaw in the White Jade</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_TITLE">
-			<Text>轮台罪己诏</Text>
+			<Text>The Edict of Self-Blame at Luntai</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_ERA">
-			<Text>后元</Text>
+			<Text>Houyuan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_SRC">
-			<Text>诗经·大雅·抑</Text>
+			<Text>Classic of Songs · Greater Odes · Repression</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_POEM">
-			<Text>
-				白圭之玷，尚可磨也；
-				[NEWLINE]斯言之玷，不可为也。
-			</Text>
+			<Text>A flaw in a white jade scepter may still be ground away; [NEWLINE]a flaw in words can never be undone.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_TRIG">
-			<Text>进入后元纪年</Text>
+			<Text>Reach the Houyuan era</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_A_PHRASE">
-			<Text>深陈既往</Text>
+			<Text>Lay Bare the Past</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_A">
-			<Text>[ICON_GOLDEN_AGE] 黄金时代 +4 回合</Text>
+			<Text>[ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_B_PHRASE">
-			<Text>藏诏秘府</Text>
+			<Text>Hide the Edict in the Vault</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_B">
-			<Text>[ICON_FOOD] +6/城</Text>
+			<Text>[ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_A_TIP">
-			<Text>
-				深陈既往
-				[NEWLINE][ICON_GOLDEN_AGE] 黄金时代 +4 回合
-			</Text>
+			<Text>Lay Bare the Past[NEWLINE][ICON_GOLDEN_AGE]Golden Age +0 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_B_TIP">
-			<Text>
-				藏诏秘府
-				[NEWLINE][ICON_FOOD] +6/城
-			</Text>
+			<Text>Hide the Edict in the Vault[NEWLINE][ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_POEMNAME">
-			<Text>行行重行行</Text>
+			<Text>On and On, Again On and On</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_TITLE">
-			<Text>游子远别离</Text>
+			<Text>The Wanderer's Far Parting</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_ERA">
-			<Text>后元</Text>
+			<Text>Houyuan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_SRC">
-			<Text>古诗十九首·行行重行行</Text>
+			<Text>Nineteen Old Poems · On and On, Again On and On</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_POEM">
-			<Text>
-				行行重行行，与君生别离。
-				[NEWLINE]相去万余里，各在天一涯。
-			</Text>
+			<Text>On and on, again on and on, parted from you while yet alive. [NEWLINE]Ten thousand li apart, each at the edge of the sky.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_TRIG">
-			<Text>损失 5 个单位</Text>
+			<Text>Lose 5 units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_A_PHRASE">
-			<Text>远道相思</Text>
+			<Text>Longing Across the Distance</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_A">
-			<Text>[ICON_CULTURE] +4/城</Text>
+			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_B_PHRASE">
-			<Text>资遣归乡</Text>
+			<Text>Send Them Home with Means</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_B">
-			<Text>[ICON_PEACE] +8/城</Text>
+			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_A_TIP">
-			<Text>
-				远道相思
-				[NEWLINE][ICON_CULTURE] +4/城
-			</Text>
+			<Text>Longing Across the Distance[NEWLINE][ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_B_TIP">
-			<Text>
-				资遣归乡
-				[NEWLINE][ICON_PEACE] +8/城
-			</Text>
+			<Text>Send Them Home with Means[NEWLINE][ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_POEMNAME">
-			<Text>青青河畔草</Text>
+			<Text>Green, Green the Riverside Grass</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_TITLE">
-			<Text>思妇望远人</Text>
+			<Text>The Waiting Wife Gazes Afar</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_ERA">
-			<Text>后元</Text>
+			<Text>Houyuan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_SRC">
-			<Text>古诗十九首·青青河畔草</Text>
+			<Text>Nineteen Old Poems · Green, Green the Riverside Grass</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_POEM">
-			<Text>
-				青青河畔草，郁郁园中柳。
-				[NEWLINE]盈盈楼上女，皎皎当窗牖。
-			</Text>
+			<Text>Green, green the riverside grass, lush, lush the willows in the garden. [NEWLINE]Slender, slender the lady in the tower, bright, bright at the window.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_TRIG">
-			<Text>首都人口 ≥ 20</Text>
+			<Text>Capital reaches 20 [ICON_CITIZEN]Population</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_A_PHRASE">
-			<Text>登楼远望</Text>
+			<Text>Climb the Tower and Gaze</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_A">
-			<Text>[ICON_FOOD] +6/城</Text>
+			<Text>[ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_B_PHRASE">
-			<Text>园柳郁青</Text>
+			<Text>The Garden Willows Grow Green</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_B">
-			<Text>[ICON_CULTURE] +4/城</Text>
+			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_A_TIP">
-			<Text>
-				登楼远望
-				[NEWLINE][ICON_FOOD] +6/城
-			</Text>
+			<Text>Climb the Tower and Gaze[NEWLINE][ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_B_TIP">
-			<Text>
-				园柳郁青
-				[NEWLINE][ICON_CULTURE] +4/城
-			</Text>
+			<Text>The Garden Willows Grow Green[NEWLINE][ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_POEMNAME">
-			<Text>西北有高楼</Text>
+			<Text>Northwest There Is a High Tower</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_TITLE">
-			<Text>知音何处寻</Text>
+			<Text>Where Shall a True Friend Be Found?</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_ERA">
-			<Text>后元</Text>
+			<Text>Houyuan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_SRC">
-			<Text>古诗十九首·西北有高楼</Text>
+			<Text>Nineteen Old Poems · Northwest There Is a High Tower</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_POEM">
-			<Text>
-				西北有高楼，上与浮云齐。
-				[NEWLINE]上有弦歌声，音响一何悲。
-			</Text>
+			<Text>Northwest there is a high tower, level with the drifting clouds. [NEWLINE]From it come the sounds of strings - how sorrowful the notes.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_TRIG">
-			<Text>建成世界奇观</Text>
+			<Text>Build a World Wonder</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_A_PHRASE">
-			<Text>弦歌感人</Text>
+			<Text>Strings That Move the Heart</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_B_PHRASE">
-			<Text>知音难遇</Text>
+			<Text>A True Friend Is Hard to Meet</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_B">
-			<Text>[ICON_GREAT_PEOPLE] +30/城</Text>
+			<Text>[ICON_GREAT_MUSICIAN]Great Musician points +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_A_TIP">
-			<Text>
-				弦歌感人
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Strings That Move the Heart[NEWLINE][ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_B_TIP">
-			<Text>
-				知音难遇
-				[NEWLINE][ICON_GREAT_PEOPLE] +30/城
-			</Text>
+			<Text>A True Friend Is Hard to Meet[NEWLINE][ICON_GREAT_MUSICIAN]Great Musician points +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_POEMNAME">
-			<Text>泪下一何翩</Text>
+			<Text>Tears Fall Before the Words</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_TITLE">
-			<Text>钩弋夫人死</Text>
+			<Text>The Death of Lady Gouyi</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_ERA">
-			<Text>后元</Text>
+			<Text>Houyuan</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_SRC">
-			<Text>汉乐府·妇病行</Text>
+			<Text>Han Yuefu · Song of the Sick Wife</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_POEM">
-			<Text>
-				当言未及得言，
-				[NEWLINE]不知泪下一何翩翩。
-			</Text>
+			<Text>Before the words could be spoken, [NEWLINE]how the tears fell, flutter on flutter.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_TRIG">
-			<Text>伟人数 ≥ 15</Text>
+			<Text>Birth 15 Great People</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_A_PHRASE">
-			<Text>立其子嗣</Text>
+			<Text>Name Her Son Heir</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_A">
-			<Text>[ICON_CULTURE] +8/城</Text>
+			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_B_PHRASE">
-			<Text>赐死云阳</Text>
+			<Text>Put Her to Death at Yunyang</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_B">
-			<Text>宝物「王莽头」</Text>
+			<Text>[ICON_HAN_RELIC]Treasure "Head of Wang Mang"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_A_TIP">
-			<Text>
-				立其子嗣
-				[NEWLINE][ICON_CULTURE] +8/城
-			</Text>
+			<Text>Name Her Son Heir[NEWLINE][ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_B_TIP">
-			<Text>
-				赐死云阳
-				[NEWLINE]宝物「王莽头」
-			</Text>
+			<Text>Put Her to Death at Yunyang[NEWLINE][ICON_HAN_RELIC]Treasure "Head of Wang Mang"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_LOCKED">
-			<Text>尚不可用</Text>
+			<Text>Not yet available</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_EARLY">
-			<Text>提前达成 · 该纪年进度 +1</Text>
+			<Text>Achieved early · this [ICON_HAN_CHRON]era gains +1 progress</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_CAPTION">
-			<Text>大汉编年</Text>
+			<Text>Han Chronicle</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YIELD_NOTE">

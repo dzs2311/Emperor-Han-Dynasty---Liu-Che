@@ -3,15 +3,15 @@
 	<Language_en_US>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_TITLE">
-			<Text>Han Chronicle</Text>
+			<Text>[ICON_HAN_CHRON]Han Chronicle</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SUBTITLE">
-			<Text>Progress = war merit + service merit; chronicle eras are independent of technology eras.</Text>
+			<Text>[ICON_HAN_CHRON]Progress = [ICON_HAN_WAR]war merit + [ICON_HAN_SVC]service merit; chronicle eras are independent of technology eras.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
-			<Text>Timeline</Text>
+			<Text>[ICON_HAN_CHRON]Timeline</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_POINTS">
@@ -19,30 +19,27 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_WAR">
-			<Text>War merit</Text>
+			<Text>[ICON_HAN_WAR]War merit</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SERVICE">
-			<Text>Service merit</Text>
+			<Text>[ICON_HAN_SVC]Service merit</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_FLOOR_FMT">
-			<Text>War {1_Num} + Service {2_Num} · No technology floor</Text>
+			<Text>[ICON_HAN_WAR]War {1_Num} + [ICON_HAN_SVC]Service {2_Num} · No technology floor</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE">
-			<Text>War merit sources</Text>
+			<Text>[ICON_HAN_WAR]War merit sources</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SERVICE_SOURCE">
-			<Text>Service merit sources</Text>
+			<Text>[ICON_HAN_SVC]Service merit sources</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE_TEXT">
-			<Text>
-				Enfeoffment 4×7 · City capture 1×30
-				[NEWLINE]Elite programme 2×20 · Unit promotion 1×40
-			</Text>
+			<Text>[ICON_HAN_HOU]Enfeoffment 4×7 · City capture 1×30 [NEWLINE]Elite programme 2×20 · Unit promotion 1×40</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SERVICE_SOURCE_TEXT">
@@ -54,14 +51,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_RULES">
-			<Text>
-				War and service merit advance the chronicle; technology eras provide no floor.
-				[NEWLINE]Enfeoffment, conquest, construction and historical events all advance eras.
-			</Text>
+			<Text>[ICON_HAN_WAR]War and service merit advance the [ICON_HAN_CHRON]chronicle; technology eras provide no floor. [NEWLINE][ICON_HAN_HOU]Enfeoffment, conquest, construction and historical events all advance eras.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DETAIL">
-			<Text>Chronicle details ›</Text>
+			<Text>[ICON_HAN_CHRON]Chronicle details ›</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_CURRENT_FMT">
@@ -93,7 +87,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_NO_FLOOR">
-			<Text>Merit only</Text>
+			<Text>[ICON_HAN_WAR]War/service merit only</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_FLOOR_SUFFIX">
@@ -101,11 +95,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_HOU">
-			<Text>Fief +1</Text>
+			<Text>[ICON_HAN_HOU]Fief +1</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WU">
-			<Text>Martial rank {1_Num} · {2_Str}</Text>
+			<Text>[ICON_HAN_WU]Martial rank {1_Num} · {2_Str}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_POLICY">
@@ -113,53 +107,47 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WEI">
-			<Text>Guards {1_Num}</Text>
+			<Text>[ICON_HAN_GUARD]Guards {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK">
-			<Text>Ranks {1_Num}</Text>
+			<Text>[ICON_HAN_RANKED]Ranks {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT">
-			<Text>Merit {1_Num}</Text>
+			<Text>[ICON_HAN_WAR]Merit {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE">
-			<Text>Relics {1_Num}/10</Text>
+			<Text>[ICON_HAN_RELIC]Relics {1_Num}/10</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_DUHU">
-			<Text>Duhu {1_Num}</Text>
+			<Text>[ICON_HAN_DUHU]Duhu {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_HOU">
-			<Text>Fiefs {1_Num}/7</Text>
+			<Text>[ICON_HAN_HOU]Fiefs {1_Num}/7</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK_TIP">
-			<Text>
-				Peerage overview. Guard slots: {1_Num}.
-				[NEWLINE]Select a combat unit first.
-			</Text>
+			<Text>Peerage overview. [ICON_HAN_GUARD]Guard slots: {1_Num}. [NEWLINE]Select a combat unit first.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT_TIP">
-			<Text>
-				War {1_Num} + service {2_Num}.
-				[NEWLINE]Click for chronicle details.
-			</Text>
+			<Text>[ICON_HAN_WAR]War {1_Num} + [ICON_HAN_SVC]service {2_Num}. [NEWLINE]Click for [ICON_HAN_CHRON]chronicle details.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE_TIP">
-			<Text>Han treasury. The relic system remains; its display comes later.</Text>
+			<Text>Han treasury. The [ICON_HAN_RELIC]relic system remains; its display comes later.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_DUHU_TIP">
-			<Text>Duhu administration. Select a city with a Protectorate first.</Text>
+			<Text>[ICON_HAN_DUHU]Duhu administration. Select a city with a Protectorate first.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_HOU_TIP">
-			<Text>Marquis roster. Select an eligible unit first.</Text>
+			<Text>[ICON_HAN_HOU]Marquis roster. Select an eligible unit first.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_0">
@@ -267,7 +255,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_8">
-			<Text>Protectorate</Text>
+			<Text>[ICON_HAN_DUHU]Protectorate</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_9">
@@ -299,11 +287,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_FOOT_FMT">
-			<Text>Reached {1_Num} eras · {3_Num} to {2_Str}</Text>
+			<Text>Reached {1_Num} [ICON_HAN_CHRON]eras · {3_Num} to {2_Str}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_FOOT_LAST_FMT">
-			<Text>Reached {1_Num} eras · final era</Text>
+			<Text>Reached {1_Num} [ICON_HAN_CHRON]eras · final era</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_LABEL">
@@ -311,15 +299,15 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_WAR">
-			<Text>War +5</Text>
+			<Text>[ICON_HAN_WAR]War +5</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_SVC">
-			<Text>Svc +5</Text>
+			<Text>[ICON_HAN_SVC]Svc +5</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_ERA">
-			<Text>Next era</Text>
+			<Text>Next [ICON_HAN_CHRON]era</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_RESET">
@@ -331,7 +319,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_HOU">
-			<Text>Enfeoffments</Text>
+			<Text>[ICON_HAN_HOU]Enfeoffments</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_CITY">
@@ -387,7 +375,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_POOL">
-			<Text>Era policies</Text>
+			<Text>[ICON_HAN_CHRON]Era policies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_BREAKDOWN">
@@ -399,15 +387,15 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_HOU_SHORT">
-			<Text>Fiefs</Text>
+			<Text>[ICON_HAN_HOU]Fiefs</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_WEI_SHORT">
-			<Text>Guards</Text>
+			<Text>[ICON_HAN_GUARD]Guards</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LAST_ERA">
-			<Text>Final era reached</Text>
+			<Text>[ICON_HAN_CHRON]Final era reached</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_0">
@@ -427,7 +415,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_4">
-			<Text>+25% [ICON_GREAT_PEOPLE]Great Person rate, +2 Great Scientist points per City · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>+25% [ICON_GREAT_PEOPLE]Great Person rate, +2 [ICON_GREAT_SCIENTIST]Great Scientist points per City · [ICON_DIPLOMATIC_PRESTIGE]Prestige +1</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_5">
@@ -443,7 +431,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_8">
-			<Text>-40% Culture cost of acquiring tiles · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
+			<Text>[ICON_CULTURE]-40% Culture cost of acquiring tiles · [ICON_DIPLOMATIC_PRESTIGE]+1</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_9">
@@ -459,15 +447,15 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_THRESHOLD">
-			<Text>Threshold {1_Num}</Text>
+			<Text>[ICON_HAN_CHRON]Threshold {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_POLICY">
-			<Text>Era Policy  {1_Str}  ·  {2_Str}</Text>
+			<Text>[ICON_HAN_CHRON]Era Policy {1_Str} · {2_Str}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_TAB">
-			<Text>Era policies</Text>
+			<Text>[ICON_HAN_CHRON]Era policies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_DESC">
