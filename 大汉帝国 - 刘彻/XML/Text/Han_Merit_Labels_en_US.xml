@@ -5,54 +5,6 @@ Invalid Reference（键名在 Language_en_US 里不存在）。
 <GameData>
 	<Language_en_US>
 
-		<Row Tag="TXT_KEY_HAN_MERIT_SUM_1">
-			<Text>视野 +1  无视地形</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_SUM_2">
-			<Text>移动 +1  视野 +1  无视地形  无视森林</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_SUM_3">
-			<Text>防御 +12%  移动 +1  视野 +1  无视地形  无视森林  可穿山</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_SUM_4">
-			<Text>防御 +30%  移动 +1  视野 +1  生命 +20  无视地形  无视森林  可穿山</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_SUM_5">
-			<Text>攻击 +15%  防御 +30%  移动 +1  视野 +1  生命 +20  无视地形  无视森林  可穿山</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_SUM_6">
-			<Text>攻击 +25%  防御 +30%  移动 +1  视野 +1  生命 +20  满血 +15%  无视地形  无视森林  可穿山</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_SUM_7">
-			<Text>攻击 +25%  防御 +30%  移动 +1  视野 +1  生命 +20  回血 +10  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_SUM_8">
-			<Text>攻击 +30%  防御 +30%  移动 +1  视野 +1  生命 +20  溅射 +25  回血 +10  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_SUM_9">
-			<Text>攻击 +38%  防御 +30%  移动 +3  视野 +1  生命 +20  溅射 +55  回血 +10  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_SUM_10">
-			<Text>维护费 −2  攻击 +38%  防御 +30%  移动 +3  视野 +1  生命 +100  溅射 +55  回血 +40  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_SUM_11">
-			<Text>维护费 −2  攻击 +50%  防御 +30%  移动 +6  视野 +1  生命 +100  溅射 +100  回血 +40  免伤 +15%  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_SUM_12">
-			<Text>维护费 −2  攻击 +50%  防御 +30%  移动 +6  视野 +1  生命 +100  溅射 +100  回血 +40  免伤 +15%  满血 +15%  半血 +20%  无视地形  无视森林  可穿山</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_MIL">
 			<Text>爵位{1_Num}</Text>
 		</Row>
