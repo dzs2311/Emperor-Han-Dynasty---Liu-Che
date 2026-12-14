@@ -717,7 +717,16 @@ local function ScrollFillCard(sfx, opt)
 	pcall(function() veil:SetHide(not done) end)
 	pcall(function() name:SetText(opt.title or "") end)
 	pcall(function()
-		poem:SetText(opt.poem or "")
+		-- 留档卡的诗行只有 416×30（画卷卡死 176 高，加不了高）：
+		--   英文诗 3~4 行会截断，故只留第一句；中文两句在 30px 内放得下，原样显示。
+		--   判断用「是否含多字节字符」而不是语言 API：英文全 ASCII，中文必有多字节。
+		local s = opt.poem or ""
+		--   判据用「有没有汉字」（UTF-8 三字节 E4~E9），不是「有没有多字节」：
+		--   英文诗里出现长破折号等符号时仍应截断。
+		if s ~= "" and not s:find("[\228-\233]") then
+			s = s:gsub("%[NEWLINE%].*$", "")
+		end
+		poem:SetText(s)
 		poem:SetHide(not done)
 	end)
 	pcall(function()
