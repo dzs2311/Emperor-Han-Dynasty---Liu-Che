@@ -36,30 +36,33 @@
 			       Font="TwCenMT16" ColorSet="Beige_Black"/>
 		</Stack>
 
-		<!-- 进度条：3px 细槽，宽 374 -->
-		<Box Anchor="L,T" Offset="16,36" Size="454,3" Color="8,13,11,235"/>
-		<Box Anchor="L,T" Offset="16,36" Size="454,1" Color="72,64,48,200"/>
-		<Box ID="ProgressFill" Anchor="L,T" Offset="16,36" Size="454,3" Color="224,184,96,255"/>
+		<!-- 进度条：3px 细槽，16..360（宽 344）。
+		     右侧 364..470 留给威望（英文 "Prestige 17" 约 88px，比中文长），
+		     否则威望标签会压在进度条与纪年点上。 -->
+		<Box Anchor="L,T" Offset="16,36" Size="344,3" Color="8,13,11,235"/>
+		<Box Anchor="L,T" Offset="16,36" Size="344,1" Color="72,64,48,200"/>
+		<Box ID="ProgressFill" Anchor="L,T" Offset="16,36" Size="344,3" Color="224,184,96,255"/>
 
-		<!-- 11 段纪年点：间距 34，已完成(暗金) / 当前(亮金加高) / 未达(深灰)
+		<!-- 11 段纪年点：间距 31、点宽 18、末点 30 → Dot10 在 326，结束 356
+		     已完成(暗金) / 当前(亮金加高) / 未达(深灰)
 		     坐标由 Lua 按 X0 + i*PITCH 重设，此处给初始值 -->
 		<Box ID="Dot0"   Anchor="L,T" Offset="16,45"  Size="18,3" Color="150,120,70,255"/>
-		<Box ID="Dot1"   Anchor="L,T" Offset="44,45"  Size="18,3" Color="150,120,70,255"/>
-		<Box ID="Dot2"   Anchor="L,T" Offset="72,44"  Size="18,5" Color="236,198,112,255"/>
-		<Box ID="Dot3"   Anchor="L,T" Offset="100,45" Size="18,3" Color="58,54,44,255"/>
-		<Box ID="Dot4"   Anchor="L,T" Offset="128,45" Size="18,3" Color="58,54,44,255"/>
-		<Box ID="Dot5"   Anchor="L,T" Offset="156,45" Size="18,3" Color="58,54,44,255"/>
-		<Box ID="Dot6"   Anchor="L,T" Offset="184,45" Size="18,3" Color="58,54,44,255"/>
-		<Box ID="Dot7"   Anchor="L,T" Offset="212,45" Size="18,3" Color="58,54,44,255"/>
-		<Box ID="Dot8"   Anchor="L,T" Offset="240,45" Size="18,3" Color="58,54,44,255"/>
-		<Box ID="Dot9"   Anchor="L,T" Offset="268,45" Size="18,3" Color="58,54,44,255"/>
+		<Box ID="Dot1"   Anchor="L,T" Offset="47,45"  Size="18,3" Color="150,120,70,255"/>
+		<Box ID="Dot2"   Anchor="L,T" Offset="78,44"  Size="18,5" Color="236,198,112,255"/>
+		<Box ID="Dot3"   Anchor="L,T" Offset="109,45" Size="18,3" Color="58,54,44,255"/>
+		<Box ID="Dot4"   Anchor="L,T" Offset="140,45" Size="18,3" Color="58,54,44,255"/>
+		<Box ID="Dot5"   Anchor="L,T" Offset="171,45" Size="18,3" Color="58,54,44,255"/>
+		<Box ID="Dot6"   Anchor="L,T" Offset="202,45" Size="18,3" Color="58,54,44,255"/>
+		<Box ID="Dot7"   Anchor="L,T" Offset="233,45" Size="18,3" Color="58,54,44,255"/>
+		<Box ID="Dot8"   Anchor="L,T" Offset="264,45" Size="18,3" Color="58,54,44,255"/>
+		<Box ID="Dot9"   Anchor="L,T" Offset="295,45" Size="18,3" Color="58,54,44,255"/>
 		<!-- Prestige：同上，宽度自适应后右对齐到 390 -->
 		<Stack ID="PrestigeStack" Anchor="L,T" Offset="402,34" StackGrowth="Right">
 			<Label ID="Prestige" Anchor="L,T" Offset="0,0"
 			       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
 		</Stack>
 
-		<Box ID="Dot10"  Anchor="L,T" Offset="296,45" Size="30,3" Color="58,54,44,255"/>
+		<Box ID="Dot10"  Anchor="L,T" Offset="326,45" Size="30,3" Color="58,54,44,255"/>
 
 		<Box Anchor="L,T" Offset="16,55" Size="454,1" Color="150,122,72,175"/>
 

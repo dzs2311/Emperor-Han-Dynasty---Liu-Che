@@ -535,6 +535,9 @@ local function RenderDuhuPage()
 	end
 	Controls.DuhuStack:CalculateSize()
 	Controls.DuhuStack:ReprocessAnchoring()
+	-- 都护府列表放进 ScrollPanel（可达 17+ 座，一页放不下）
+	Controls.DuhuClip:CalculateInternalSize()
+	Controls.DuhuClip:SetScrollValue(0)
 
 	local stats = HanDuhuData.GetRelationStats(uid)
 	Controls.RelAlly:SetText(T("TXT_KEY_HAN_OVW_REL_ALLY", stats.ally))

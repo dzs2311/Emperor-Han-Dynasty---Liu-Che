@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Context ColorSet="Beige_Black" Font="TwCenMT14" FontStyle="Shadow">
 
 	<!-- 大汉总览：HUD 下方五段（爵位/功勋/宝物/都护/侯国）的统一入口
@@ -152,7 +152,14 @@
 
 			<Label Anchor="L,T" Offset="40,112" Size="300,18" Font="TwCenMT16"
 			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_DUHU_LIST"/>
-			<Stack ID="DuhuStack" Anchor="L,T" Offset="40,136" StackGrowth="Bottom" Padding="2"/>
+			<!-- 都护府可达 17+ 座，列表会超出一页，必须放进 ScrollPanel 才能滚动。
+			     高度 492 = 长卷页内容底 628 − 起点 136，与其它页留白一致。 -->
+			<ScrollPanel ID="DuhuClip" Anchor="L,T" Offset="36,136" Size="928,492" Vertical="1">
+				<ScrollBar Style="VertSlider" Length="456" Offset="0,18" Anchor="R,T" AnchorSide="O,I"/>
+				<UpButton Style="ScrollBarUp" Offset="0,0" Anchor="R,T" AnchorSide="O,I"/>
+				<DownButton Style="ScrollBarDown" Offset="0,0" Anchor="R,B" AnchorSide="O,I"/>
+				<Stack ID="DuhuStack" Anchor="L,T" Size="920,492" StackGrowth="Bottom" Padding="2"/>
+			</ScrollPanel>
 
 			<Label Anchor="L,T" Offset="540,112" Size="300,18" Font="TwCenMT16"
 			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_CS_REL"/>
