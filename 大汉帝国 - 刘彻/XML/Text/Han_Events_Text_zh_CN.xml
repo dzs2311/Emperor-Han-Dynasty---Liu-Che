@@ -413,7 +413,7 @@
 		<Text>乘槎消息近，[NEWLINE]无处问张骞。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS2_TRIG">
-		<Text>与城邦结盟 1 个</Text>
+		<Text>与[ICON_CITY_STATE]城邦[ICON_INFLUENCE]结盟 1 个</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS2_A_PHRASE">
 		<Text>凿空西域</Text>
@@ -809,7 +809,7 @@
 		<Text>江南可采莲，莲叶何田田。[NEWLINE]鱼戏莲叶间。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD3_TRIG">
-		<Text>拥有 3 个同盟城邦</Text>
+		<Text>拥有 3 个[ICON_INFLUENCE]同盟[ICON_CITY_STATE]城邦</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD3_A_PHRASE">
 		<Text>采莲南塘</Text>
@@ -845,7 +845,7 @@
 		<Text>秋风起兮白云飞，[NEWLINE]草木黄落兮雁南归。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD4_TRIG">
-		<Text>研究 5 项科技</Text>
+		<Text>研究 5 项[ICON_RESEARCH]科技</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD4_A_PHRASE">
 		<Text>横汾击棹</Text>
@@ -917,7 +917,7 @@
 		<Text>北方有佳人，绝世而独立。[NEWLINE]一顾倾人城，再顾倾人国。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF2_TRIG">
-		<Text>与 2 个城邦结盟</Text>
+		<Text>与 2 个[ICON_CITY_STATE]城邦[ICON_INFLUENCE]结盟</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF2_A_PHRASE">
 		<Text>新声变曲</Text>
@@ -953,7 +953,7 @@
 		<Text>天回北斗挂西楼，[NEWLINE]金屋无人萤火流。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF3_TRIG">
-		<Text>首都人口 ≥ 15</Text>
+		<Text>首都[ICON_CITIZEN]人口 ≥ 15</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF3_A_PHRASE">
 		<Text>金屋贮娇</Text>
@@ -989,7 +989,7 @@
 		<Text>百川东到海，何时复西归？[NEWLINE]少壮不努力，老大徒伤悲。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF4_TRIG">
-		<Text>研究 8 项科技</Text>
+		<Text>研究 8 项[ICON_RESEARCH]科技</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF4_A_PHRASE">
 		<Text>劝学兴教</Text>
@@ -1025,7 +1025,7 @@
 		<Text>婿作盐商十五年，[NEWLINE]不属州县属天子。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF5_TRIG">
-		<Text>金钱 ≥ 800</Text>
+		<Text>[ICON_GOLD]金钱 ≥ 800</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF5_A_PHRASE">
 		<Text>尽榷盐铁</Text>
@@ -1169,7 +1169,7 @@
 		<Text>山无陵，江水为竭，[NEWLINE]冬雷震震，夏雨雪，天地合，乃敢与君绝。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC4_TRIG">
-		<Text>与城邦结盟 3 个</Text>
+		<Text>与[ICON_CITY_STATE]城邦[ICON_INFLUENCE]结盟 3 个</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC4_A_PHRASE">
 		<Text>山盟海誓</Text>
@@ -1241,7 +1241,7 @@
 		<Text>云边雁断胡天月，[NEWLINE]陇上羊归塞草烟。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH1_TRIG">
-		<Text>同盟城邦被攻击</Text>
+		<Text>[ICON_INFLUENCE]同盟[ICON_CITY_STATE]城邦被攻击</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH1_A_PHRASE">
 		<Text>持节不屈</Text>
@@ -1457,7 +1457,7 @@
 		<Text>是邪非邪？立而望之，[NEWLINE]偏何姗姗其来迟。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS3_TRIG">
-		<Text>伟人数 ≥ 15</Text>
+		<Text>[ICON_GREAT_PEOPLE]伟人数 ≥ 15</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS3_A_PHRASE">
 		<Text>图其形貌</Text>
@@ -1493,7 +1493,7 @@
 		<Text>有所思，乃在大海南。[NEWLINE]何用问遗君，双珠玳瑁簪。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS4_TRIG">
-		<Text>与城邦结盟 3 个</Text>
+		<Text>与[ICON_CITY_STATE]城邦[ICON_INFLUENCE]结盟 3 个</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS4_A_PHRASE">
 		<Text>投珠赠远</Text>
@@ -1529,7 +1529,7 @@
 		<Text>借问汉宫谁得似，[NEWLINE]可怜飞燕倚新妆。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS5_TRIG">
-		<Text>伟人数 ≥ 12</Text>
+		<Text>[ICON_GREAT_PEOPLE]伟人数 ≥ 12</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS5_A_PHRASE">
 		<Text>掌上起舞</Text>
@@ -1673,7 +1673,7 @@
 		<Text>迢迢牵牛星，皎皎河汉女。[NEWLINE]纤纤擢素手，札札弄机杼。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH4_TRIG">
-		<Text>伟人数 ≥ 20</Text>
+		<Text>[ICON_GREAT_PEOPLE]伟人数 ≥ 20</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH4_A_PHRASE">
 		<Text>河汉迢迢</Text>
@@ -1817,7 +1817,7 @@
 		<Text>青青河畔草，郁郁园中柳。[NEWLINE]盈盈楼上女，皎皎当窗牖。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY3_TRIG">
-		<Text>首都人口 ≥ 20</Text>
+		<Text>首都[ICON_CITIZEN]人口 ≥ 20</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY3_A_PHRASE">
 		<Text>登楼远望</Text>
@@ -1889,7 +1889,7 @@
 		<Text>当言未及得言，[NEWLINE]不知泪下一何翩翩。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY5_TRIG">
-		<Text>伟人数 ≥ 15</Text>
+		<Text>[ICON_GREAT_PEOPLE]伟人数 ≥ 15</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY5_A_PHRASE">
 		<Text>立其子嗣</Text>

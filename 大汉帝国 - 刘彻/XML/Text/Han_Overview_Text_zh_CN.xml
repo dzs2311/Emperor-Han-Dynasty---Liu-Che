@@ -35,11 +35,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_MIL_GROUP">
-			<Text>军功爵　依战功逐级晋升</Text>
+			<Text>军功爵　依[ICON_HAN_WAR]战功逐级晋升</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_WU_GROUP">
-			<Text>武功爵　花钱购买 · 购买后战功冻结</Text>
+			<Text>武功爵　花钱购买 · 购买后[ICON_HAN_WAR]战功冻结</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_UNIT">
@@ -83,7 +83,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_WU_FROZEN">
-			<Text>已购爵 · 战功已冻结</Text>
+			<Text>已购爵 · [ICON_HAN_WAR]战功已冻结</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_WAR">

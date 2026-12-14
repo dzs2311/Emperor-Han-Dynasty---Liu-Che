@@ -207,7 +207,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_EMPTY">
-			<Text>尚无记事。编年事件达成、爵位晋升后，此处会按发生顺序列出。</Text>
+			<Text>尚无记事。[ICON_HAN_CHRON]编年事件达成、爵位晋升后，此处会按发生顺序列出。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LOG_TURN">
@@ -279,7 +279,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_SCROLL_NOEVENT">
-			<Text>本纪年没有编年事件</Text>
+			<Text>本纪年没有[ICON_HAN_CHRON]编年事件</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_HUD_BTN_SCROLL">

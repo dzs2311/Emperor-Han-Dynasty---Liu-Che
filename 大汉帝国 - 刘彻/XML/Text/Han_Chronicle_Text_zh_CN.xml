@@ -7,7 +7,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SUBTITLE">
-			<Text>编年进度 = [ICON_HAN_WAR]战功 + [ICON_HAN_SVC]事功；纪年与科技时代完全脱钩。</Text>
+			<Text>[ICON_HAN_CHRON]编年进度 = [ICON_HAN_WAR]战功 + [ICON_HAN_SVC]事功；纪年与科技时代完全脱钩。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
@@ -55,7 +55,7 @@
 
 		<Row Tag="TXT_KEY_HAN_CHRON_RULES">
 			<Text>
-				战功与事功共同推动编年；科技时代不提供任何保底。
+				[ICON_HAN_WAR]战功与事功共同推动[ICON_HAN_CHRON]编年；科技时代不提供任何保底。
 				[NEWLINE]封侯、征战、建设与历史事件都会推进纪年。
 			</Text>
 		</Row>
@@ -93,7 +93,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_NO_FLOOR">
-			<Text>仅靠战功/事功</Text>
+			<Text>仅靠[ICON_HAN_WAR]战功/事功</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_FLOOR_SUFFIX">
@@ -146,7 +146,7 @@
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT_TIP">
 			<Text>
 				[ICON_HAN_WAR]战功 {1_Num} + [ICON_HAN_SVC]事功 {2_Num}。
-				[NEWLINE]点击查看编年详情。
+				[NEWLINE]点击查看[ICON_HAN_CHRON]编年详情。
 			</Text>
 		</Row>
 
@@ -303,7 +303,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_FOOT_LAST_FMT">
-			<Text>已达 {1_Num} 个纪年　·　编年已至最后</Text>
+			<Text>已达 {1_Num} 个纪年　·　[ICON_HAN_CHRON]编年已至最后</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_LABEL">
@@ -311,11 +311,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_WAR">
-			<Text>战功+5</Text>
+			<Text>[ICON_HAN_WAR]战功+5</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_SVC">
-			<Text>事功+5</Text>
+			<Text>[ICON_HAN_SVC]事功+5</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_DBG_ERA">
@@ -407,7 +407,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_LAST_ERA">
-			<Text>编年已至最后</Text>
+			<Text>[ICON_HAN_CHRON]编年已至最后</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_EFF_0">
@@ -459,7 +459,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_THRESHOLD">
-			<Text>编年门槛 {1_Num} 点</Text>
+			<Text>[ICON_HAN_CHRON]编年门槛 {1_Num} 点</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_POLICY">

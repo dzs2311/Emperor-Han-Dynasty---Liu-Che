@@ -146,7 +146,7 @@
 
 		<Row Tag="TXT_KEY_TRAIT_SP_HAN">
 			<Text>
-				[ICON_BULLET][ICON_PEACE]信仰与[ICON_CULTURE]文化建筑产出对等加成；独有[COLOR_POSITIVE_TEXT]大汉编年[ENDCOLOR]系统；陆军单位受到的伤害[COLOR_POSITIVE_TEXT]-5[ENDCOLOR]，在境外造成伤害[COLOR_POSITIVE_TEXT]+5[ENDCOLOR]。
+				[ICON_BULLET][ICON_PEACE]信仰与[ICON_CULTURE]文化建筑产出对等加成；独有[COLOR_POSITIVE_TEXT]大汉[ICON_HAN_CHRON]编年[ENDCOLOR]系统；陆军单位受到的伤害[COLOR_POSITIVE_TEXT]-5[ENDCOLOR]，在境外造成伤害[COLOR_POSITIVE_TEXT]+5[ENDCOLOR]。
 				[NEWLINE][ICON_BULLET]首个接触城邦获得[COLOR_POSITIVE_TEXT]200[ENDCOLOR][ICON_INFLUENCE]影响力；[ICON_GOLDEN_AGE]黄金时代使所有已发现城邦每回合[COLOR_POSITIVE_TEXT]+3[ENDCOLOR][ICON_INFLUENCE]影响力；完成城邦任务获得[COLOR_POSITIVE_TEXT]乌孙弓骑兵[ENDCOLOR]。
 			</Text>
 		</Row>
@@ -302,17 +302,17 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_DUHU_DESC">
-			<Text>都护府</Text>
+			<Text>[ICON_HAN_DUHU]都护府</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_DUHU_HELP">
 			<Text>
-				都护府只能建在[ICON_CITY_STATE]城邦首都 10 格内的非首都城市。
+				[ICON_HAN_DUHU]都护府只能建在[ICON_CITY_STATE]城邦首都 10 格内的非首都城市。
 				[NEWLINE][ICON_BULLET]本城城市等级 +1。
-				[NEWLINE][ICON_BULLET]范围内的同盟城邦成为[COLOR_POSITIVE_TEXT]藩属[ENDCOLOR]。
+				[NEWLINE][ICON_BULLET]范围内的同盟城邦成为[COLOR_POSITIVE_TEXT][ICON_HAN_VASSAL]藩属[ENDCOLOR]。
 				[NEWLINE][ICON_BULLET]本城建成建筑、训练单位或购地时，每份藩属结算一次：
 				[NEWLINE]   [ICON_CULTURE]文化 +4、[ICON_FOOD]食物 +4、[ICON_PRODUCTION]产能 +4，随时代增长；食物与产能再按城邦的人口、单位规模加成。
-				[NEWLINE][ICON_BULLET]最多领护 5 座[COLOR_POSITIVE_TEXT]属国[ENDCOLOR]（内属傀儡城），结算时每份提供 [ICON_RESEARCH]科研 +3、[ICON_GOLD]金钱 +3，同样随时代与人口增长。
+				[NEWLINE][ICON_BULLET]最多领护 5 座[COLOR_POSITIVE_TEXT][ICON_HAN_SUBJECT]属国[ENDCOLOR]（内属傀儡城），结算时每份提供 [ICON_RESEARCH]科研 +3、[ICON_GOLD]金钱 +3，同样随时代与人口增长。
 				[NEWLINE][ICON_BULLET]受护的城邦与属国 +25 [ICON_STRENGTH]城防。
 				[NEWLINE][ICON_BULLET]每份藩属与属国各计 [ICON_GOLD]维护费，名次越前、时代越晚越贵。
 				[NEWLINE][ICON_BULLET]建成时附赠 1 队[COLOR_POSITIVE_TEXT]佽飞射士[ENDCOLOR]。
@@ -580,7 +580,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_AMB_TRAINING">
-			<Text>复置西域都护府</Text>
+			<Text>复置西域[ICON_HAN_DUHU]都护府</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_AMB_TRAINING_HELP">
@@ -787,7 +787,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_EMPTY">
-			<Text>尚未设立都护府（需在城市建造）</Text>
+			<Text>尚未设立[ICON_HAN_DUHU]都护府（需在城市建造）</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_HINT">
@@ -803,7 +803,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_NO_ALLY">
-			<Text>无同盟城邦，都护府暂无产出。</Text>
+			<Text>无同盟城邦，[ICON_HAN_DUHU]都护府暂无产出。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_BUTTON">
@@ -859,7 +859,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_NO_CITY">
-			<Text>请先选择一座拥有都护府的城市。</Text>
+			<Text>请先选择一座拥有[ICON_HAN_DUHU]都护府的城市。</Text>
 		</Row>
 		<!-- 都护府：城市所属郡国（标题用） -->
 
@@ -876,7 +876,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_HINT">
-			<Text>点击查看都护府。</Text>
+			<Text>点击查看[ICON_HAN_DUHU]都护府。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_LINE_CULTURE">
@@ -956,11 +956,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_DESC">
-			<Text>都护府维护费</Text>
+			<Text>[ICON_HAN_DUHU]都护府维护费</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_HELP">
-			<Text>都护府的日常开支。每一座代表每回合 1 金；份数越多、时代越晚，开支越大。</Text>
+			<Text>[ICON_HAN_DUHU]都护府的日常开支。每一座代表每回合 1 金；份数越多、时代越晚，开支越大。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_PEDIA">
@@ -976,7 +976,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_NO_NEAR_CS">
-			<Text>此地无[ICON_HAN_VASSAL]藩属可护：{1_Num} 格内没有城邦首都，都护府已撤销并退还造价。</Text>
+			<Text>此地无[ICON_HAN_VASSAL]藩属可护：{1_Num} 格内没有城邦首都，[ICON_HAN_DUHU]都护府已撤销并退还造价。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SEC_CS">
@@ -1004,7 +1004,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_TIP2">
-			<Text>都护府领护之属国：纳贡[ICON_RESEARCH]科研与[ICON_GOLD]金钱，并受都护府庇护。</Text>
+			<Text>[ICON_HAN_DUHU]都护府领护之属国：纳贡[ICON_RESEARCH]科研与[ICON_GOLD]金钱，并受都护府庇护。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY4">
@@ -1020,7 +1020,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_HELP">
-			<Text>受都护府保护的同盟城邦与属国城获得城防加成（每份 +25，随时代与驻军递增）。</Text>
+			<Text>受[ICON_HAN_DUHU]都护府保护的同盟城邦与[ICON_HAN_SUBJECT]属国城获得城防加成（每份 +25，随时代与驻军递增）。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_GUARD">
@@ -1056,7 +1056,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_MARK_GUARD_SPLIT">
-			<Text>[ICON_STRENGTH] 城防 +{1_Num}（都护府 +{2_Num} · 驻军 +{3_Num}）</Text>
+			<Text>[ICON_STRENGTH] 城防 +{1_Num}（[ICON_HAN_DUHU]都护府 +{2_Num} · 驻军 +{3_Num}）</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_ROW_GUARD_FULL">

@@ -22,7 +22,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_STRATEGY">
-			<Text>洛阳武库由编年事件中获得宝物时自动设立，不可建造。三件国宝皆为杰作，宜早集。</Text>
+			<Text>洛阳武库由[ICON_HAN_CHRON]编年事件中获得宝物时自动设立，不可建造。三件国宝皆为杰作，宜早集。</Text>
 		</Row>
 
 		<!-- 十件杰作名（与原版杰作列表对应） -->
@@ -124,7 +124,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_STRATEGY">
-			<Text>麒麟阁由编年事件中获得宝物时自动设立，不可建造。四件信物同属武帝一朝，集齐可触发同代主题。</Text>
+			<Text>麒麟阁由[ICON_HAN_CHRON]编年事件中获得宝物时自动设立，不可建造。四件信物同属武帝一朝，集齐可触发同代主题。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG">
@@ -146,7 +146,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_STRATEGY">
-			<Text>尚方由编年事件中获得宝物时自动设立，不可建造。三件器物分属三代，集齐可触发异代主题。</Text>
+			<Text>尚方由[ICON_HAN_CHRON]编年事件中获得宝物时自动设立，不可建造。三件器物分属三代，集齐可触发异代主题。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_QILIN_THEME_1">
