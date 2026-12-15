@@ -241,8 +241,8 @@ local function RenderRankPage()
 		RankIcon(row.RankIconTxt, "MIL", it.mil)
 		row.RankName:SetText(it.unit:GetName())
 		row.RankKind:SetText(it.kind)
-		-- 列侯图标放在「当前爵位」列（不再占后面的标记列）
-		row.RankTitle:SetText(T("TXT_KEY_HAN_OVW_TAG_HOU") .. " " .. it.mil)
+		-- 图标只在行首（RankIconTxt），当前爵位列保持纯文字，避免一行两个图标
+		row.RankTitle:SetText(HanMeritData.MilName(it.mil) .. " " .. it.mil)
 		row.RankProg:SetText(it.houName or T("TXT_KEY_HAN_OVW_TAG_SEALED"))
 		row.RankTag:SetText(it.loc or "")
 		local uid = it.uid
