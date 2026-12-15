@@ -55,11 +55,15 @@
 		       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
 
 		<!-- 诗句（中文固定两行；英文三到四行由 Lua 把高度调到 74）
-		     TextAnchor="C,T"：Civ5 的 Label 只有单行时才自动居中，
-		     多行会按文本框左对齐 —— 诗句基本恒为两行，必须显式指定水平居中。 -->
-		<Label ID="PoemLabel" Anchor="C,T" Offset="0,268" Size="440,44"
-		       LeadingOffset="-6" TextAnchor="C,T"
-		       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
+		     必须包一层 Container 且带 WrapWidth —— 这是它当年居中的原因：
+		     Civ5 的 Label 直接按 Size 给宽度时是「左对齐排版」，
+		     只有带 WrapWidth 时才走居中换行排版。去掉 Container/WrapWidth
+		     就会变成现在这样贴着左边（历史 commit b34c8b0 就是那次改坏的）。 -->
+		<Container ID="PoemBox" Anchor="C,T" Offset="0,268" Size="440,44">
+			<Label ID="PoemLabel" Anchor="C,C" Offset="0,0" Size="420,44"
+			       WrapWidth="410" LeadingOffset="-6"
+			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
+		</Container>
 
 		<!-- 出处 -->
 		<Label ID="SourceLabel" Anchor="C,T" Offset="0,318" Size="440,18"

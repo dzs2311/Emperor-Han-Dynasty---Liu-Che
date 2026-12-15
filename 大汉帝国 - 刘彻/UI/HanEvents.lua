@@ -133,8 +133,12 @@ local function ApplyLayout(bLongPoem)
 	local function Move(ctrl, y)
 		if ctrl ~= nil then ctrl:SetOffsetVal(0, y) end
 	end
+	-- 诗句：字体区在 PoemBox（440 宽）内按 C,C 居中，Label 本身 420 宽 + WrapWidth
+	if Controls.PoemBox ~= nil then
+		Controls.PoemBox:SetSizeVal(440, poemH)
+	end
 	if Controls.PoemLabel ~= nil then
-		Controls.PoemLabel:SetSizeVal(440, poemH)
+		Controls.PoemLabel:SetSizeVal(420, poemH)
 	end
 	Move(Controls.SourceLabel, sourceTop)
 	Move(Controls.Divider, dividerTop)
