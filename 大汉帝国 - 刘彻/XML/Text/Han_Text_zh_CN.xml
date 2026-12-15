@@ -176,71 +176,15 @@
 		<!-- 历史的天空：与季汉文明第一次宣布友谊后触发 -->
 		<!-- 失落的军团：与罗马/希腊文明相遇后随机触发，只能在中古时代之前触发 -->
 
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY1_TITLE">
-			<Text>仕汉羽林郎</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY1_MESSAGE">
-			<Text>
-				出身仕汉羽林郎,初随骠骑战渔阳。
-				[NEWLINE]孰知不向边庭苦,纵死犹闻侠骨香。
-			</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY1_BUTTON">
-			<Text>[COLOR_CYAN]羽林禁军[ENDCOLOR]获得晋升：[COLOR_POSITIVE_TEXT]六郡良家子[ENDCOLOR]。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY2_TITLE">
+<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY2_TITLE">
 			<Text>天马极西徕</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY2_MESSAGE">
-			<Text>
-				天马徕，从西极，经万里兮归有德。
-				[NEWLINE]承灵威兮降外国，涉流沙兮四夷服。
-			</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY2_BUTTON">
-			<Text>所有重骑兵和装甲单位获得晋升：[COLOR_POSITIVE_TEXT]西极天马[ENDCOLOR]。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY3_TITLE">
+<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY3_TITLE">
 			<Text>六郡良家子</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY3_MESSAGE">
-			<Text>
-				长江有意化作泪，长江有情起歌声；
-				[NEWLINE]历史的天空闪烁几颗星，人间一股英雄气，在驰骋纵横。
-			</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY3_BUTTON">
-			<Text>所有复合弓手/弩手可以转化为单位：[COLOR_POSITIVE_TEXT]诸葛元戎弩[ENDCOLOR]。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY4_TITLE">
-			<Text>失落的军团</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY4_MESSAGE">
-			<Text>
-				其人民皆长大平正，有类中国。
-				[NEWLINE]都城尤绝高峻，诸国仰之如周京，居然大一统之势。
-			</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY4_BUTTON">
-			<Text>一支落败的拥有[COLOR_POSITIVE_TEXT]东方军团[ENDCOLOR]晋升的[COLOR_POSITIVE_TEXT]罗马军团[ENDCOLOR]加入了我方阵营。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HISTORY_OK_BUTTON">
-			<Text>制曰：可。</Text>
-		</Row>
-
-		<Row Tag='TXT_KEY_TITLE_UNIT_BUTTON_HAN_HISTORY3'>
+<Row Tag='TXT_KEY_TITLE_UNIT_BUTTON_HAN_HISTORY3'>
 			<Text>诸葛元戎</Text>
 		</Row>
 		<Row Tag='TXT_KEY_COND_UNIT_BUTTON_HAN_HISTORY3'>
@@ -293,11 +237,7 @@
 			<Text>郡国</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_BUILDING_DUHU_DUMMY_HELP">
-			<Text>郡国</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILDING_DUHU_DUMMY_PEDIA">
+<Row Tag="TXT_KEY_BUILDING_DUHU_DUMMY_PEDIA">
 			<Text>所谓郡是指郡县，国是指封国，而郡国制则为西汉初实行的一种政治制度。郡和封国同是汉初地方高级的行政区划，郡直属于中央，封国则由分封诸王统治。由是二者并行，使全国形成封国与郡国并存的郡国制度。但由于时间一久，封国势力逐渐坐大，形成尾大不掉之势，中央难于驾驭。故文帝时，贾谊曾建议削弱诸侯；至景帝，晁错更进一步提议削减诸王封地，由是诸王为求保障自身利益，起兵反对汉室，史称「七国之乱」。及后景帝派周亚夫平定叛乱，诸王被杀。自此，景帝将王国军政大权、官吏任免权全归中央，分封王国名存实亡。</Text>
 		</Row>
 
@@ -523,17 +463,7 @@
 			</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_IMPROVEMENT_SP_HAN_POST_PEDIA">
-			<Text>
-				古代专门接待往来官员和政府文书传递业务的组织制度以及为此而征发的徭役制度。始于殷商。甲骨文有“骑士”、“车”、“驿传”等记载。春秋战国已有邮驿，《孟子·公孙丑上》：“孔子曰：‘德之流行，速于置邮而传命’。”秦统一后，广建驿道，邮驿发展迅速。汉承秦制，在通路上每30里置一驿所，供停留；各地设传舍，供歇宿。唐有车、马、船之分，设水驿、陆驿、水陆兼办三种，由兵部统辖。宋驿传由军队统管，设军邮局，置日夜兼行的急递铺，专递送军事文书。元代设有蒙古站赤（驿传之音译）及汉地的驿站。明代驿传有陆驿、水驿、驿站、递运所、急递铺、马快船等。清代有驿站、塘、台、所、铺等。古代驿站一般备有人夫、车马，并指办禀给、口粮，供传递文书及过境官员使用。清光绪时，随着新式邮政的建立而渐被废止。
-				[NEWLINE]1987年，考古工作者在甘肃安敦公路甜水井道班南侧1.5公里处的戈壁荒漠中发现了一处遗址。
-				[NEWLINE]遗址出土的竹简记载，此处为一处大型的驿站遗址。汉武帝元鼎六年（前111年）开始使用，初称“悬泉亭”，昭帝时期改称“悬泉置”。东汉后期又改称“悬泉邮”，魏晋时废弃，时间长达400多年之久。
-				[NEWLINE]驿站南依三危余脉火焰山，北临西沙窝，东去瓜州56公里，西去敦煌64公里，由于附近有泉水，从山崖上流下而成悬泉，因而得名“悬泉”。从长安到敦煌在丝绸之路沿线设有80多个驿站，“悬泉置”是瓜州与敦煌之间往来人员和邮件的接待、中转驿站。
-				[NEWLINE]由于是驿站，故而悬泉置具有一定的接待和军事防御功能，从考古勘探的结果来看，悬泉置遗址是一座方形小城堡，门朝东，四周为高大的院墙，边长50米，西南角设突出坞体的角楼。坞墙系用长、宽、厚约40、20、11厘米的土坯垒砌而成。坞内依西壁、北壁建有不同时期的土坯墙体平房3组12间（内含一个套间），为住宿区；东、北侧为办公区房舍；西南角、北部有马厩3间；坞外西南部建有一组长约50米，呈南北向的马厩3间。坞外西部为废物堆积区。
-			</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILD_SP_HAN_POST">
+<Row Tag="TXT_KEY_BUILD_SP_HAN_POST">
 			<Text>修建一座[LINK=IMPROVEMENT_SP_HAN_POST]丝路驿站[\LINK]</Text>
 		</Row>
 
@@ -554,11 +484,7 @@
 			</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_IMPROVEMENT_SP_HAN_FORT_PEDIA">
-			<Text>汉武帝元狩年间，大将霍去病北征出击匈奴，即由北地郡，经银川平原，沿黄河北行，出鸡鹿塞直达居延，取得了军事上的很大胜利。但是史书上也留下了许多汉匈和平往来的记载。汉宣帝甘露三年(公元前51年)，匈奴呼韩邪单于首次入朝长安，汉宣帝令沿途七郡列骑二千欢迎。单于抵长安，受到宣帝殊礼相待。当其由长安返回漠北，就是由鸡鹿塞穿越阴山北上的。汉王朝不但派兵护送，“又转边谷米鞴前后三万四千斛，给赡其食。”自此，出现了“朔方无复兵之踪六十余年”，“数世不见烟火之警，人民炽盛，牛马布野”的繁荣和平景象。西汉竟宁元年(公元前33年)，单于复入朝，元帝以后宫良家女王昭君赐单于。昭君偕单于出塞，就是从鸡鹿塞经由哈隆格乃峡谷，前往漠北的。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILD_SP_HAN_FORT">
+<Row Tag="TXT_KEY_BUILD_SP_HAN_FORT">
 			<Text>修建一座[LINK=IMPROVEMENT_SP_HAN_FORT]汉塞[\LINK]</Text>
 		</Row>
 
@@ -579,24 +505,7 @@
 			<Text>期门、羽林皆为汉代宫廷禁军。期门军是汉武帝于建元三年(前138)建立的。有侍中、常侍、武骑及待诏陇西、北地等六郡的良家子能骑射者组成，共约有一千人，归光禄勋掌管。因常为侍从武帝而期待于殿门，故有“期门”之名。</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_AMB_TRAINING">
-			<Text>复置西域[ICON_HAN_DUHU]都护府</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_AMB_TRAINING_HELP">
-			<Text>只有[COLOR_POSITIVE_TEXT]首个[ENDCOLOR]完成此军事项目的文明可以训练或购买精英使者轻骑兵单位：[COLOR_YIELD_GOLD]绝域轻骑[ENDCOLOR]。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_AMB_TRAINING_PEDIA">
-			<Text>
-				汉宣帝时，始设西域都护，为西域最高军政长官。
-				[NEWLINE]王莽时期，西域分割为55个小国，其中北道诸国，复受制于匈奴。
-				[NEWLINE]东汉时期，西域诸国纷纷要求东汉王朝恢复“都护”管辖。南道上的莎车组织力量抗拒匈奴，保护着居留在西域的“故都护吏士妻子千余口”。不久，汉立莎车王为汉“西域大都尉”，五十余国都属于莎车统领。尔后莎车、鄯善、车师、焉耆等国又派人到洛阳“请立都护”，东汉光武帝刘秀因“天下初定”，“匈奴未服”而没有允诺。
-				[NEWLINE]东汉明帝时，东汉开始发动对匈奴的战争。又遣班超出使西域，西域遂平。后以西域长史行都护职。
-			</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_MECH_TRAINING">
+<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_MECH_TRAINING">
 			<Text>南天门计划</Text>
 		</Row>
 
@@ -774,27 +683,7 @@
 
 		<!--*********************************** 都护府 ***********************************-->
 
-		<Row Tag="TXT_KEY_HAN_DUHU_TITLE">
-			<Text>[ICON_HAN_DUHU]西域都护府</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY">
-			<Text>[ICON_HAN_DUHU][COLOR_YELLOW]都护府一览[ENDCOLOR]</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY_VALUE">
-			<Text>已设 {1_Num} 处 / 共 {2_Num} 城　同盟城邦 {3_Num}　城邦人口和 {4_Num}　城邦单位 {5_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_EMPTY">
-			<Text>尚未设立[ICON_HAN_DUHU]都护府（需在城市建造）</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_HINT">
-			<Text>按右侧按钮开关面板；数据为即时读取</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_CLOSE">
+<Row Tag="TXT_KEY_HAN_DUHU_CLOSE">
 			<Text>关闭</Text>
 		</Row>
 
@@ -826,19 +715,7 @@
 			<Text>都护所得</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_DUHU_CULTURE">
-			<Text>[ICON_CULTURE]文化</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_FOOD">
-			<Text>[ICON_FOOD]食物</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_PRODUCTION">
-			<Text>[ICON_PRODUCTION]生产</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST">
+<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST">
 			<Text>[ICON_MOVES] 距 {1_Num} 格</Text>
 		</Row>
 
@@ -858,10 +735,7 @@
 			<Text>{1_Name}　[ICON_CITIZEN] 人口 {2_Num}　[ICON_HAN_VASSAL] 覆盖城邦 {3_Num}　同盟 {4_Num}</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_DUHU_NO_CITY">
-			<Text>请先选择一座拥有[ICON_HAN_DUHU]都护府的城市。</Text>
-		</Row>
-		<!-- 都护府：城市所属郡国（标题用） -->
+<!-- 都护府：城市所属郡国（标题用） -->
 
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_HEAD">
 			<Text>[ICON_CAPITAL] {1_Name}　（{2_Name}）</Text>
@@ -931,15 +805,7 @@
 			<Text>[ICON_HAN_VASSAL] 已管辖</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_DUHU_ROW_NO_ALLY">
-			<Text>[ICON_INFLUENCE] 未同盟</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY3">
-			<Text>{1_Name}　[ICON_CITIZEN] 人口 {2_Num}　管辖 {3_Num} 处　分治 {4_Num} 处</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_CS_FRIEND">
+<Row Tag="TXT_KEY_HAN_DUHU_CS_FRIEND">
 			<Text>[ICON_INFLUENCE] 朋友</Text>
 		</Row>
 
@@ -971,15 +837,7 @@
 			<Text>[ICON_HAN_DUHU]管辖之城邦</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_DUHU_MAX_REACHED">
-			<Text>[ICON_HAN_DUHU]都护府已达上限（{1_Num} 座）：管辖范围扩大后可增建。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_NO_NEAR_CS">
-			<Text>此地无[ICON_HAN_VASSAL]藩属可护：{1_Num} 格内没有城邦首都，[ICON_HAN_DUHU]都护府已撤销并退还造价。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_SEC_CS">
+<Row Tag="TXT_KEY_HAN_DUHU_SEC_CS">
 			<Text>[ICON_INFLUENCE] 藩　属</Text>
 		</Row>
 
@@ -987,11 +845,7 @@
 			<Text>[ICON_HAN_SUBJECT] 属　国</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_META">
-			<Text>[ICON_MOVES] 距 {1_Num} 格　[ICON_CITIZEN] 人口 {2_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_STATE">
+<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_STATE">
 			<Text>[ICON_PUPPET] 内属</Text>
 		</Row>
 
@@ -1027,15 +881,7 @@
 			<Text>[ICON_STRENGTH] 城防 +{1_Num}/城（驻军 +{2_Num}；多处领护叠加）</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD">
-			<Text>[ICON_MOVES] 距 {1_Num} 格　[ICON_STRENGTH] 城防 {2_Num}　[ICON_RES_MANPOWER] 兵 {3_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_MARK_GUARD">
-			<Text>[ICON_STRENGTH] 城防 +{1_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD_ONLY">
+<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD_ONLY">
 			<Text>[ICON_MOVES] 距 {1_Num} 格　[ICON_STRENGTH] 城防 {2_Num}</Text>
 		</Row>
 

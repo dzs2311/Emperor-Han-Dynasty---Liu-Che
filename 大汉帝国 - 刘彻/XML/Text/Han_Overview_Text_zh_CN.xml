@@ -202,27 +202,7 @@
 			<Text>套装加成</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_OVW_SET_DONE">
-			<Text>{1_Num} 件 · 已达成</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_SET_NEED">
-			<Text>{1_Num} 件 · 还差 {2_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_SET_3_D">
-			<Text>+2 [ICON_CULTURE]文化 · +1 [ICON_TOURISM]旅游</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_SET_6_D">
-			<Text>再 +2 [ICON_CULTURE]文化 · +1 [ICON_HAPPINESS_1]快乐</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_SET_10_D">
-			<Text>解锁「受命于天」：[ICON_HAN_CHRON]纪年政策槽 +1</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_DUHU_LIST">
+<Row Tag="TXT_KEY_HAN_OVW_DUHU_LIST">
 			<Text>[ICON_HAN_DUHU]都护府</Text>
 		</Row>
 
@@ -230,15 +210,7 @@
 			<Text>[ICON_HAN_DUHU]都护府 {1_Num} 座　辖区半径 {2_Num} 格</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_OVW_DUHU_REGION">
-			<Text>[ICON_HAN_DUHU]都护府</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_DUHU_LEVEL">
-			<Text>都护</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_CS_REL">
+<Row Tag="TXT_KEY_HAN_OVW_CS_REL">
 			<Text>已接触城邦关系</Text>
 		</Row>
 
@@ -282,11 +254,7 @@
 			<Text>空　置</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_OVW_SEAT_LOCKED">
-			<Text>未解锁</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_SEAT_OPEN">
+<Row Tag="TXT_KEY_HAN_OVW_SEAT_OPEN">
 			<Text>可封</Text>
 		</Row>
 
@@ -298,19 +266,7 @@
 			<Text>在任</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_OVW_SET_3">
-			<Text>3 件</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_SET_6">
-			<Text>6 件</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_SET_10">
-			<Text>10 件</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_DUHU_SCOPE">
+<Row Tag="TXT_KEY_HAN_OVW_DUHU_SCOPE">
 			<Text>辖区 {1_Num} 城邦 · 最近 {2_Num} 格</Text>
 		</Row>
 
@@ -322,11 +278,7 @@
 			<Text>另有 {1_Num} 个[ICON_HAN_HOU]侯位待解锁（下一[ICON_HAN_CHRON]纪年 {2_Str}）</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_OVW_OPEN_SCROLL">
-			<Text>打开长卷</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_TAB_SCROLL">
+<Row Tag="TXT_KEY_HAN_OVW_TAB_SCROLL">
 			<Text>长卷</Text>
 		</Row>
 	</Language_zh_CN>

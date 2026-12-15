@@ -145,13 +145,6 @@ function HanMeritData.GetWeiUsed()
 end
 
 -- 编年：当前纪年序号与点数；数据层未载入时保留安全回退。
-function HanMeritData.GetEraIndex()
-	if HanChronicleData and HanChronicleData.GetEraIndex then
-		return HanChronicleData.GetEraIndex()
-	end
-	return 0
-end
-
 function HanMeritData.GetEraPoints()
 	if HanChronicleData and HanChronicleData.GetPoints then
 		return HanChronicleData.GetPoints()

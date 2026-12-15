@@ -285,8 +285,6 @@ local RELIC_KEYS = {
 	"TXT_KEY_HAN_OVW_RELIC_7", "TXT_KEY_HAN_OVW_RELIC_8", "TXT_KEY_HAN_OVW_RELIC_9",
 	"TXT_KEY_HAN_OVW_RELIC_10",
 }
-local RELIC_GLYPH = { "剑", "衣", "首", "玺", "节", "符", "灯", "人", "鼎", "匣" }
-
 -- 套装 = 三馆各自的组合主题（与 HanRelics.THEMES 一一对应）。
 -- 旧版这里是「3件 / 6件 / 10件」的件数门槛，但那些加成从来没实现过，
 -- 界面等于在承诺不存在的东西；现在直接读 THEMES，与实际加成一致。
@@ -509,8 +507,17 @@ local function RenderDuhuPage()
 	local p = Player()
 	local uid = p and p:GetID() or Game.GetActivePlayer()
 
-	-- 都护府 = 辖区半径内有城邦的城市（不是「拥有 BUILDING_DUHU」）
-	local cities = HanDuhuData.GetDuhuCities(uid)
+	-- 都护府 = 已建都护府建筑的城市（与 HUD 计数同一口径）
+	local allDuhuCities = HanDuhuData.GetDuhuCities(uid)
+	local cities = {}
+	do
+		local bid = GameInfoTypes.BUILDING_DUHU
+		for _, it in ipairs(allDuhuCities) do
+			local has = false
+			pcall(function() has = bid ~= nil and it.city:IsHasBuilding(bid) end)
+			if has then cities[#cities + 1] = it end
+		end
+	end
 	Controls.DuhuCount:SetText(T("TXT_KEY_HAN_OVW_DUHU_SUM", #cities,
 		HanDuhuData.GetRange(uid)))
 

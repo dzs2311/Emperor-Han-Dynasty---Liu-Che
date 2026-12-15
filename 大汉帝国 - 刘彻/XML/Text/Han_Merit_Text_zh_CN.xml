@@ -12,11 +12,7 @@
 			<Text>购 爵</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_MERIT_BUY_OK">
-			<Text>购爵：%s（%d 金）</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_CLOSE">
+<Row Tag="TXT_KEY_HAN_MERIT_CLOSE">
 			<Text>关 闭</Text>
 		</Row>
 
@@ -40,23 +36,7 @@
 			<Text>折 算</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_MERIT_CONV_OK">
-			<Text>已折算：千夫 → 五大夫（8 级），[ICON_HAN_WAR]战功恢复</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_ELITE_START">
-			<Text>精英单位出生：%s（[ICON_HAN_MIL]军功爵 9 级）</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_FOOT2">
-			<Text>[ICON_HAN_GUARD]军卫（11 级）另占 1 个名额；名额自建元起每[ICON_HAN_CHRON]纪年 +1。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_GOLD_NOT_ENOUGH">
-			<Text>[ICON_GOLD]金钱不足。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_MAX">
+<Row Tag="TXT_KEY_HAN_MERIT_MAX">
 			<Text>已至顶阶</Text>
 		</Row>
 
@@ -76,47 +56,11 @@
 			<Text>士伍</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_MERIT_PROMOTE">
-			<Text>晋爵：%s（[ICON_HAN_MIL]军功爵 %d 级）</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_TAB_ALL">
-			<Text>全部</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_TAB_HOU">
-			<Text>可[ICON_HAN_HOU]封侯</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_TAB_MIL">
-			<Text>[ICON_HAN_MIL]军功爵</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_TAB_WU">
-			<Text>[ICON_HAN_WU]武功爵</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_TITLE_OVERVIEW">
-			<Text>爵位总览</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_UNBOUGHT">
+<Row Tag="TXT_KEY_HAN_MERIT_UNBOUGHT">
 			<Text>未购</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_MERIT_WARN_CONVERTED">
-			<Text>已折算：千夫 → 五大夫，[ICON_HAN_WAR]战功恢复累积</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_WARN_FREEZE">
-			<Text>购爵后停止累积[ICON_HAN_WAR]战功；千夫可折算一次</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_WARN_FROZEN">
-			<Text>[ICON_HAN_WAR]战功冻结中；千夫可折算一次</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_WU">
+<Row Tag="TXT_KEY_HAN_MERIT_WU">
 			<Text>[ICON_HAN_WU]武功爵</Text>
 		</Row>
 
@@ -312,55 +256,15 @@
 			<Text>[ICON_HAN_HOU]列侯 · 侯位</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_MERIT_HOU_RULE">
-			<Text>任一轨 11 级 + 空余[ICON_HAN_HOU]侯位</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_HOU_COUNT">
-			<Text>[ICON_HAN_HOU]侯位</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_HOU_GONG">
-			<Text>[ICON_HAN_HOU]封侯消耗</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_HOU_ENFEOFF">
-			<Text>册封</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_DETAIL">
-			<Text>详细界面</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_SIMPLE">
-			<Text>简洁卡片</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_EXPAND">
+<Row Tag="TXT_KEY_HAN_MERIT_EXPAND">
 			<Text>展开</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_MERIT_COLLAPSE">
-			<Text>收起</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_SCREEN_TITLE">
-			<Text>大汉爵位</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_HEADER">
-			<Text>[ICON_HAN_HOU]侯位</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_ROSTER">
+<Row Tag="TXT_KEY_HAN_HOU_ROSTER">
 			<Text>[ICON_HAN_HOU]列侯名册</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_USED_FMT">
-			<Text>已封 {1_Num} / {2_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_EMPTY">
+<Row Tag="TXT_KEY_HAN_HOU_EMPTY">
 			<Text>空位</Text>
 		</Row>
 
@@ -388,11 +292,7 @@
 			<Text>择地册封</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_PICK_CITY">
-			<Text>选择城市（郡治不可选）</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_CONFIRM">
+<Row Tag="TXT_KEY_HAN_HOU_CONFIRM">
 			<Text>确认册封</Text>
 		</Row>
 
@@ -400,11 +300,7 @@
 			<Text>返回</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_COND">
-			<Text>条件</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_COND_RANK">
+<Row Tag="TXT_KEY_HAN_HOU_COND_RANK">
 			<Text>爵位 ≥ 11 级</Text>
 		</Row>
 
@@ -412,35 +308,7 @@
 			<Text>名额未满</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_COND_UNIT">
-			<Text>单位存活</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_SEAT">
-			<Text>治所</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_COUNTY">
-			<Text>县</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_TAKEN">
-			<Text>已封</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_FIXED_CITY">
-			<Text>专属位固定封地：长安</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_FOOT1">
-			<Text>册封后该地块成为[ICON_HAN_HOU]侯国封邑，名额 -1</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_FOOT2">
-			<Text>[ICON_HAN_HOU]列侯不可改封</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_DETAIL_TITLE">
+<Row Tag="TXT_KEY_HAN_HOU_DETAIL_TITLE">
 			<Text>[ICON_HAN_HOU]侯国</Text>
 		</Row>
 
@@ -488,11 +356,7 @@
 			<Text>褫夺</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_DEMO_HINT">
-			<Text>地块系统待接入（接口已留）</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_COND_RING">
+<Row Tag="TXT_KEY_HAN_HOU_COND_RING">
 			<Text>郡治 3 环内</Text>
 		</Row>
 
@@ -580,11 +444,7 @@
 			<Text>封号：{1_Text}　{2_Text} · {3_Text}</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_COL_JUN">
-			<Text>郡国</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_CANDENY">
+<Row Tag="TXT_KEY_HAN_HOU_CANDENY">
 			<Text>条件不足</Text>
 		</Row>
 
@@ -600,15 +460,7 @@
 			<Text>[ICON_HAN_HOU]侯国</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_KV_BONUS">
-			<Text>加成</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_KV_LORD">
-			<Text>首任</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_SEC_HIST">
+<Row Tag="TXT_KEY_HAN_HOU_SEC_HIST">
 			<Text>沿 革</Text>
 		</Row>
 
@@ -628,19 +480,7 @@
 			<Text>—</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_LORD_FIRST">
-			<Text>开国[ICON_HAN_HOU]列侯</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_PV_HEADER">
-			<Text>侯 国 预 览</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_PV_NOTE">
-			<Text>册封后该地块成为侯国封邑，名额 -1。[ICON_HAN_HOU]列侯不可改封；列侯可开发战略资源。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_CHANGPING_COUNTY">
+<Row Tag="TXT_KEY_HAN_HOU_CHANGPING_COUNTY">
 			<Text>长平</Text>
 		</Row>
 
@@ -684,11 +524,7 @@
 			<Text>合计</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_MINIMAP_CAP">
-			<Text>封地周边</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_JUN_LIST">
+<Row Tag="TXT_KEY_HAN_HOU_JUN_LIST">
 			<Text>本郡[ICON_HAN_HOU]侯国　{1_Str}</Text>
 		</Row>
 

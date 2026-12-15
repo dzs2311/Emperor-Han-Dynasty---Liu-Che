@@ -294,7 +294,8 @@ function R.PlaceGreatWork(p, id)
 	-- 创建杰作实例
 	local okNew, idx = pcall(function()
 		-- 必须点号：Method 的 C++ 实现从参数 1 开始读，冒号会多传 self
-		return Game.CreateGreatWork(gwType, p:GetID(), p:GetCurrentEra(), "汉家")
+		return Game.CreateGreatWork(gwType, p:GetID(), p:GetCurrentEra(),
+			Locale.ConvertTextKey("TXT_KEY_HAN_GW_CREATOR"))
 	end)
 	if not okNew or not idx or idx < 0 then
 		print("[Han] Relics: 杰作创建失败 " .. tostring(id))

@@ -202,27 +202,7 @@
 			<Text>Set bonuses</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_OVW_SET_DONE">
-			<Text>{1_Num} pieces, achieved</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_SET_NEED">
-			<Text>{1_Num} pieces, {2_Num} to go</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_SET_3_D">
-			<Text>+2 [ICON_CULTURE]Culture, +1 [ICON_TOURISM]Tourism</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_SET_6_D">
-			<Text>another +2 [ICON_CULTURE]Culture · +1 [ICON_HAPPINESS_1]Happiness</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_SET_10_D">
-			<Text>Unlocks Mandate of Heaven: +1 [ICON_HAN_CHRON]era policy slot</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_DUHU_LIST">
+<Row Tag="TXT_KEY_HAN_OVW_DUHU_LIST">
 			<Text>[ICON_HAN_DUHU]Protectorates</Text>
 		</Row>
 
@@ -230,15 +210,7 @@
 			<Text>[ICON_HAN_DUHU]Protectorates {1_Num} range {2_Num} tiles</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_OVW_DUHU_REGION">
-			<Text>[ICON_HAN_DUHU]Protectorate</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_DUHU_LEVEL">
-			<Text>Protector</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_CS_REL">
+<Row Tag="TXT_KEY_HAN_OVW_CS_REL">
 			<Text>Known city-state relations</Text>
 		</Row>
 
@@ -282,11 +254,7 @@
 			<Text>Empty</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_OVW_SEAT_LOCKED">
-			<Text>Locked</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_SEAT_OPEN">
+<Row Tag="TXT_KEY_HAN_OVW_SEAT_OPEN">
 			<Text>Available</Text>
 		</Row>
 
@@ -298,19 +266,7 @@
 			<Text>In office</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_OVW_SET_3">
-			<Text>3 pieces</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_SET_6">
-			<Text>6 pieces</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_SET_10">
-			<Text>10 pieces</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_DUHU_SCOPE">
+<Row Tag="TXT_KEY_HAN_OVW_DUHU_SCOPE">
 			<Text>{1_Num} city-states, nearest {2_Num}</Text>
 		</Row>
 
@@ -322,11 +278,7 @@
 			<Text>{1_Num} more [ICON_HAN_HOU]Marquis seats unlock later (next [ICON_HAN_CHRON]era: {2_Str})</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_OVW_OPEN_SCROLL">
-			<Text>Open Chronicle Scroll</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_TAB_SCROLL">
+<Row Tag="TXT_KEY_HAN_OVW_TAB_SCROLL">
 			<Text>Scroll</Text>
 		</Row>
 	</Language_en_US>

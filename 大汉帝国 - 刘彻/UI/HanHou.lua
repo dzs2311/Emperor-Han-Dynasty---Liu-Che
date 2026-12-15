@@ -250,12 +250,6 @@ function HanHou.IsSlotUnlocked(slot)
 	if slot == 1 then return true end   -- 期门特例
 	return slot >= 2 and slot - 1 <= HanChronicleData.GetNormalHouCount()
 end
-function HanHou.JinjunUnit() return JINJUN_UNIT end
-function HanHou.JinjunCityKey() return JINJUN_CITY_KEY end
-function HanHou.JinjunTitles() return JINJUN_TITLES end
-function HanHou.MilReq() return MIL_REQ end
-function HanHou.JunList() Build() return JUN end
-
 local function CityName(city)
 	local nm = city:GetName()
 	if nm and nm:sub(1, 8) == "TXT_KEY_" then
@@ -267,22 +261,6 @@ end
 function HanHou.IsSeat(city)
 	Build()
 	return SEAT_OF[CityName(city)] ~= nil
-end
-
-function HanHou.JunOf(city)
-	Build()
-	local nm = CityName(city)
-	return SEAT_OF[nm] or COUNTY_OF[nm]
-end
-
-function HanHou.CityFree(city, usedCities)
-	if usedCities and usedCities[city:GetID()] then return false, "TAKEN" end
-	if HanHou.IsSeat(city) then return false, "SEAT" end
-	return true, "OK"
-end
-
-function HanHou.CityTitle(city)
-	return Locale.ConvertTextKey("TXT_KEY_HAN_HOU_TITLE_FMT", CityName(city))
 end
 
 --==================== 存档 ====================
@@ -332,11 +310,6 @@ end
 function HanHou.Player() return Players[Game.GetActivePlayer()] end
 function HanHou.Slots() return GetPD(HanHou.Player()) end
 
--- LOST 记录视为「无效」：不占名额、不阻挡该单位转封
-function HanHou.IsActive(r)
-	return r ~= nil and (r.state or "NORMAL") ~= "LOST"
-end
-
 function HanHou.UsedCount()
 	-- 失地（LOST）也占名额；必须褫夺才释放
 	local n = 0
@@ -358,34 +331,6 @@ local HOUGUO_ID   = GameInfoTypes.IMPROVEMENT_HAN_HOUGUO
 local REPAIR_COST = 50     -- 界面修复费用（设计文档 §8）
 local RING        = 3      -- 郡治 3 环内（设计文档 §2.2）
 local LIEHOU_LV   = 12     -- 第 12 阶「列侯」：只能靠册封获得（PROMOTION_HAN_MIL_12）
-
-HanHou.HouguoID  = function() return HOUGUO_ID end
-HanHou.RepairCost = function() return REPAIR_COST end
-
--- 平铺候选：把各郡的地块合并后按「距治所」从近到远排序
---   UI 用滚动列表展示，不再受「每组最多 N 个」限制
-function HanHou.CandidatesFlat(slot, maxN)
-	local groups = HanHou.Candidates(slot, 12, 99)
-	local flat = {}
-	for _, g in ipairs(groups) do
-		for _, it in ipairs(g.items) do
-			it.junName = g.junName
-			it.junKey = g.junKey
-			flat[#flat + 1] = it
-		end
-	end
-	table.sort(flat, function(a, b)
-		local da, db = a.dist or 99, b.dist or 99
-		if da ~= db then return da < db end
-		return (a.countyName or "") < (b.countyName or "")
-	end)
-	if maxN then
-		local out = {}
-		for k = 1, math.min(maxN, #flat) do out[k] = flat[k] end
-		return out
-	end
-	return flat
-end
 
 -- 把某个侯位的开国单位补到「列侯」阶（幂等）
 --   返回 true 表示这次真的改了
@@ -533,31 +478,6 @@ function HanHou.PlotYieldText(plot)
 end
 
 
-
--- 侯国在该地块上的加成（临路 / 含资源），全部读 DB，查不到就返回空
-function HanHou.HouguoBonusText(plot)
-	if not plot then return "" end
-	local out = {}
-	pcall(function()
-		local hasRoute = plot:GetRouteType() ~= -1
-		local hasRes   = plot:GetResourceType() ~= -1
-		if hasRoute then
-			for row in GameInfo.Improvement_RouteYieldChanges() do
-				if row.ImprovementType == "IMPROVEMENT_HAN_HOUGUO" and row.Yield > 0 then
-					out[#out + 1] = (YIELD_ICON[row.YieldType] or "") .. "+" .. row.Yield
-				end
-			end
-		end
-		if hasRes then
-			for row in GameInfo.Improvement_ResourceType_Yields() do
-				if row.ImprovementType == "IMPROVEMENT_HAN_HOUGUO" and row.Yield > 0 then
-					out[#out + 1] = (YIELD_ICON[row.YieldType] or "") .. "+" .. row.Yield
-				end
-			end
-		end
-	end)
-	return table.concat(out, " ")
-end
 
 -- 开国单位类型名（找不到返回空）
 -- 剥掉 [COLOR...] / [ENDCOLOR] / [ICON_...] 标记（单位描述里可能带）
@@ -740,8 +660,6 @@ function HanHou.Candidates(slot, maxGroup, maxPerGroup)
 	LAST_TOTAL = total
 	return groups
 end
-
-function HanHou.CandidateTotal() return LAST_TOTAL or 0 end
 
 --==================== 操作 ====================
 function HanHou.CanEnfeoff(unit, slot)

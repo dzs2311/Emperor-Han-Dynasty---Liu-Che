@@ -102,43 +102,11 @@
 		<!-- 编年 · 年表页                                                                    -->
 		<!--==================================================================================-->
 
-		<Row Tag="TXT_KEY_HAN_CHRON_TAB_CHRON">
-			<Text>年表</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_LOG_EMPTY">
-			<Text>尚无记事。[ICON_HAN_CHRON]编年事件达成、爵位晋升后，此处会按发生顺序列出。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_LOG_TURN">
-			<Text>第 {1_Num} 回合</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_LOG_MIL">
-			<Text>[ICON_HAN_MIL]军功爵 · </Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_LOG_WU">
-			<Text>[ICON_HAN_WU]武功爵 · </Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_LOG_CAT_WAR">
-			<Text>[ICON_HAN_WAR]战功</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_LOG_CAT_SVC">
-			<Text>[ICON_HAN_SVC]事功</Text>
-		</Row>
-
-		<!--==================================================================================-->
+<!--==================================================================================-->
 		<!-- 纪事长卷                                                                        -->
 		<!--==================================================================================-->
 
-		<Row Tag="TXT_KEY_HAN_SCROLL_TITLE">
-			<Text>纪 事 长 卷</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_SCROLL_SUB_FMT">
+<Row Tag="TXT_KEY_HAN_SCROLL_SUB_FMT">
 			<Text>已历 {1_Num} [ICON_HAN_CHRON]纪年　·　已发生 {2_Num} 事　·　功勋 {3_Num}</Text>
 		</Row>
 
@@ -166,23 +134,7 @@
 			<Text>本段功勋</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_SCROLL_FOOT_FMT">
-			<Text>已发生 {1_Num} / {2_Num}　·　收缴功勋 {3_Num} 点</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_SCROLL_CLOSE">
-			<Text>关闭</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_SCROLL_TODO">
-			<Text>待出图</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_SCROLL_NOEVENT">
-			<Text>本[ICON_HAN_CHRON]纪年没有编年事件</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HUD_BTN_SCROLL">
+<Row Tag="TXT_KEY_HAN_HUD_BTN_SCROLL">
 			<Text>[ICON_HAN_CHRON]卷</Text>
 		</Row>
 
@@ -218,48 +170,63 @@
 			<Text>器用之美</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_PRESTIGE_TIP_1">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_PRESTIGE_TIP_3">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE] 威望 +3：三馆齐备，可多维持 3 个同盟城邦。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_EFF_5_PRESTIGE">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE] 额外威望 +1</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_EFF_7_PRESTIGE">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE] 额外威望 +1</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_EFF_8_PRESTIGE">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE] 额外威望 +1</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_EFF_10_PRESTIGE">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE] 额外威望 +1</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_PRESTIGE_SUM">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE] 威望 {1_Num}　盟友 {2_Num}/{3_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_PRESTIGE_HELP">
-			<Text>
-				[ICON_DIPLOMATIC_PRESTIGE]威望决定可维持的同盟城邦数量。
-				[NEWLINE]基础 = 当前游戏时代；秘府三馆各 +1；元封、天汉、太始、后元各 +1。
-				[NEWLINE]同盟数超过[ICON_DIPLOMATIC_PRESTIGE]威望时，城邦[ICON_INFLUENCE]影响力会加速衰减并带来不满。
-			</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_PRESTIGE_SHORT">
+<Row Tag="TXT_KEY_HAN_PRESTIGE_SHORT">
 			<Text>[ICON_DIPLOMATIC_PRESTIGE]威望</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_PRESTIGE_ALLY_SHORT">
-			<Text>盟</Text>
+<Row Tag="TXT_KEY_HAN_MERIT_ELITE">
+			<Text>精英</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_KIND_RANGED">
+			<Text>远程单位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_KIND_MELEE">
+			<Text>近战单位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_LEVEL_FMT">
+			<Text>{1_Num} 级</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_STAT_STR">
+			<Text>战力</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_STAT_MOVE">
+			<Text>移动</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_STAT_RANGE">
+			<Text>射程</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_FROZEN_TAG">
+			<Text>战功冻结</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_NEXT_LIEHOU">
+			<Text>下一阶：列侯（需册封）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_ACC_PTS">
+			<Text>累计战功</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_WU_START_FMT">
+			<Text>{1_Str} [ICON_GOLD] {2_Num} 起</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_TIP_MIL_LOCKED">
+			<Text>已走军功路线：军功与购爵互斥，不可再买爵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_TIP_FREEZE">
+			<Text>购爵后战功冻结，不再累积；可与军功二选一</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_TIP_WU_MAX">
+			<Text>武功爵已满级（军卫）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_CONVERT_TIP">
+			<Text>千夫可折算为军功爵五大夫，仅一次（折算后军功恢复累积）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_TOAST_MIL">
+			<Text>军功爵晋升 · {1_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_TOAST_WU">
+			<Text>武功爵晋升 · {1_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_PICK_GROUP">
+			<Text>{1_Str} · {2_Str}　{3_Num} 可封</Text>
 		</Row>
 	</Language_zh_CN>
 </GameData>

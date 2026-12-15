@@ -8,6 +8,32 @@ include("HanChronicleData")
 include("HanDebug")
 print("[Han] MeritCard loading")
 
+-- 界面文案统一走文本键（英文环境不再出现硬编码中文）
+local function T(k, ...)
+	return Locale.ConvertTextKey(k, ...)
+end
+
+-- 侯国择地列表的地形着色：按地块类型判断，不用本地化地名做字符串匹配
+local TC_HILL   = Vector4(0.80, 0.68, 0.45, 1)
+local TC_GRASS  = Vector4(0.66, 0.82, 0.55, 1)
+local TC_PLAINS = Vector4(0.72, 0.78, 0.52, 1)
+local TC_DESERT = Vector4(0.80, 0.74, 0.56, 1)
+local TC_TUNDRA = Vector4(0.62, 0.66, 0.58, 1)
+local TC_SNOW   = Vector4(0.82, 0.86, 0.90, 1)
+local function PickTerrainColor(plot)
+	if plot == nil then return nil end
+	if plot:IsHills() then return TC_HILL end
+	local t = plot:GetTerrainType()
+	local G = GameInfoTypes
+	if G == nil or t == nil then return nil end
+	if t == G.TERRAIN_GRASS then return TC_GRASS end
+	if t == G.TERRAIN_PLAINS then return TC_PLAINS end
+	if t == G.TERRAIN_DESERT then return TC_DESERT end
+	if t == G.TERRAIN_TUNDRA then return TC_TUNDRA end
+	if t == G.TERRAIN_SNOW then return TC_SNOW end
+	return nil
+end
+
 local ATLAS=HanMeritData.ATLAS   -- 显示用主图集；fill 版只作进度填充
 local MIL_CUM=HanMeritData.MIL_CUM
 local WU_PRICE=HanMeritData.WU_PRICE
@@ -224,7 +250,7 @@ local function Render(u)
 	local nm=u:GetName()
 	if nm and nm:sub(1,8)=="TXT_KEY_" then nm=Locale.ConvertTextKey(nm) end
 	Controls.CardName:SetText(nm or "")
-	Controls.CardType:SetText(IsEliteType(u:GetUnitType()) and "精英" or "")
+	Controls.CardType:SetText(IsEliteType(u:GetUnitType()) and T("TXT_KEY_HAN_MERIT_ELITE") or "")
 	local uinfo=GameInfo.Units[u:GetUnitType()]
 	-- 单位类型：优先用运行期 UnitCombatType，再兜底远近战
 	local tname = ""
@@ -236,9 +262,9 @@ local function Render(u)
 		end
 	end
 	if tname == "" then
-		tname = u:IsRanged() and "远程单位" or "近战单位"
+		tname = u:IsRanged() and T("TXT_KEY_HAN_MERIT_KIND_RANGED") or T("TXT_KEY_HAN_MERIT_KIND_MELEE")
 	end
-	Controls.CardSub:SetText("大汉 · "..tname)
+	Controls.CardSub:SetText(T("TXT_KEY_CIV_SP_HAN_SHORT_DESC").." · "..tname)
 
 	-- 单位头像：原版传的是「单位类型 ID」（CityBanner 等都这么用），不是单位实例 ID
 	local okp, poff, patlas = pcall(function()
@@ -257,9 +283,9 @@ local function Render(u)
 	local rng=0
 	local ok,rv=pcall(function() return u:Range() end)
 	if ok then rng=rv or 0 end
-	Controls.StatVal1:SetText("战力 [ICON_STRENGTH] "..str)
-	Controls.StatVal2:SetText("移动 [ICON_MOVES] "..mov)
-	Controls.StatVal3:SetText("射程 [ICON_RANGE_STRENGTH] "..(rng>0 and rng or "—"))
+	Controls.StatVal1:SetText(T("TXT_KEY_HAN_MERIT_STAT_STR").." [ICON_STRENGTH] "..str)
+	Controls.StatVal2:SetText(T("TXT_KEY_HAN_MERIT_STAT_MOVE").." [ICON_MOVES] "..mov)
+	Controls.StatVal3:SetText(T("TXT_KEY_HAN_MERIT_STAT_RANGE").." [ICON_RANGE_STRENGTH] "..(rng>0 and rng or "—"))
 
 	-- 时代横幅：沿用历史事件窗口的做法（SetTextureAndResize）
 	local ERA_INDEX = {
@@ -294,7 +320,7 @@ local function Render(u)
 			Controls.PrimIcon:SetAlpha(1)
 		end
 		Controls.PrimName:SetText(WuName(d.WU))
-		Controls.PrimSub:SetText(d.WU.." 级")
+		Controls.PrimSub:SetText(T("TXT_KEY_HAN_MERIT_LEVEL_FMT", d.WU))
 		if d.WU > 0 then
 			Controls.PrimEffect:SetText(ShortEffect("TXT_KEY_PROMOTION_HAN_WU_"..d.WU.."_HELP"))
 			Controls.PrimEffect:SetHide(false)
@@ -319,19 +345,19 @@ local function Render(u)
 		IconHookup(0, 64, "HAN_MERIT_NONE", Controls.SecIcon)
 		Controls.SecIcon:SetAlpha(0.95)
 		Controls.SecName:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL"))
-		Controls.SecSub:SetText("战功冻结")
+		Controls.SecSub:SetText(T("TXT_KEY_HAN_MERIT_FROZEN_TAG"))
 		Controls.SecState:SetText("")
 		Controls.SecWarn:SetText("")
 		Controls.ActionBtn:SetOffsetVal(352,228)
 		Controls.ActionBtn:SetHide(not (d.WU<11))
-		Controls.ActionLabel:SetText("购爵")
+		Controls.ActionLabel:SetText(T("TXT_KEY_HAN_MERIT_BUY"))
 		-- 千夫（7 级）且未折算：折算单独占一个按钮，不再和购爵抢同一个
 		--   —— 原来折算优先，导致 8~11 级根本买不了。
 		if Controls.ActionBtn2 then
 			Controls.ActionBtn2:SetOffsetVal(246,228)
 			Controls.ActionBtn2:SetHide(not (d.WU==7 and d.CONV==0))
-			Controls.ActionBtn2:SetToolTipString("千夫可折算为军功爵五大夫，仅一次（折算后军功恢复累积）")
-			if Controls.ActionLabel2 then Controls.ActionLabel2:SetText("折算") end
+			Controls.ActionBtn2:SetToolTipString(T("TXT_KEY_HAN_MERIT_CONVERT_TIP"))
+			if Controls.ActionLabel2 then Controls.ActionLabel2:SetText(T("TXT_KEY_HAN_MERIT_CONVERT")) end
 		end
 	else
 		Controls.PrimHeader:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_MIL"))
@@ -344,7 +370,7 @@ local function Render(u)
 			Controls.PrimIcon:SetAlpha(1)
 		end
 		Controls.PrimName:SetText(MilName(d.MIL))
-		Controls.PrimSub:SetText(d.MIL.." 级")
+		Controls.PrimSub:SetText(T("TXT_KEY_HAN_MERIT_LEVEL_FMT", d.MIL))
 		if d.MIL > 0 then
 			Controls.PrimEffect:SetText(ShortEffect("TXT_KEY_PROMOTION_HAN_MIL_"..d.MIL.."_HELP"))
 			Controls.PrimEffect:SetHide(false)
@@ -356,14 +382,14 @@ local function Render(u)
 		if d.MIL>=12 then
 			Controls.PrimNext:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_HOU_TITLE"))
 		elseif d.MIL>=11 then
-			Controls.PrimNext:SetText("下一阶：列侯（需册封）")
+			Controls.PrimNext:SetText(T("TXT_KEY_HAN_MERIT_NEXT_LIEHOU"))
 		else
-			Controls.PrimNext:SetText(nxt and ("下一阶 "..MilName(d.MIL+1)) or "MAX")
+			Controls.PrimNext:SetText(nxt and (T("TXT_KEY_HAN_MERIT_NEXT").." "..MilName(d.MIL+1)) or "MAX")
 		end
 		local pct=nxt and math.min(1,d.PTS/nxt) or 1
 		Controls.PrimBarFill:SetSizeVal(math.max(4,math.floor(286*pct)),8)
 		Controls.PrimBarFill:SetColor(Vector4(BAR_MIL[1], BAR_MIL[2], BAR_MIL[3], 1))
-		Controls.PrimSrc:SetText("累计战功 "..d.PTS)
+		Controls.PrimSrc:SetText(T("TXT_KEY_HAN_MERIT_ACC_PTS").." "..d.PTS)
 		print("[Card] before ShowPromos MIL")
 		ShowPromos("MIL", d.MIL)
 		print("[Card] after ShowPromos MIL")
@@ -380,16 +406,17 @@ local function Render(u)
 			IconHookup(0, 64, "HAN_MERIT_NONE", Controls.SecIcon)
 			Controls.SecIcon:SetAlpha(0.95)
 			Controls.SecName:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_WU").." · "..Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_UNBOUGHT"))
-			Controls.SecSub:SetText("造士 [ICON_GOLD]100 起")
+			Controls.SecSub:SetText(T("TXT_KEY_HAN_MERIT_WU_START_FMT",
+				T("TXT_KEY_PROMOTION_HAN_WU_1"), WU_PRICE[1] or 100))
 		end
 		local show=false; local label=""; local tip=""
 		if d.MIL>0 then
-			tip="已走军功路线：军功与购爵互斥，不可再买爵"
+			tip=T("TXT_KEY_HAN_MERIT_TIP_MIL_LOCKED")
 		elseif d.WU<11 then
-			tip="购爵后战功冻结，不再累积；可与军功二选一"
-			show=true; label="购爵"
+			tip=T("TXT_KEY_HAN_MERIT_TIP_FREEZE")
+			show=true; label=T("TXT_KEY_HAN_MERIT_BUY")
 		else
-			tip="武功爵已满级（军卫）"
+			tip=T("TXT_KEY_HAN_MERIT_TIP_WU_MAX")
 		end
 		Controls.SecState:SetText("")
 		Controls.SecWarn:SetText("")
@@ -402,8 +429,8 @@ local function Render(u)
 		if Controls.ActionBtn2 then
 			Controls.ActionBtn2:SetOffsetVal(246,446)
 			Controls.ActionBtn2:SetHide(not (d.MIL==0 and d.WU==7 and d.CONV==0))
-		Controls.ActionBtn2:SetToolTipString("千夫可折算为军功爵五大夫，仅一次（折算后军功恢复累积）")
-			if Controls.ActionLabel2 then Controls.ActionLabel2:SetText("折算") end
+		Controls.ActionBtn2:SetToolTipString(T("TXT_KEY_HAN_MERIT_CONVERT_TIP"))
+			if Controls.ActionLabel2 then Controls.ActionLabel2:SetText(T("TXT_KEY_HAN_MERIT_CONVERT")) end
 		end
 	end
 	-- 已封侯国：把「封地：建立侯国」换成真实封号与封地
@@ -430,7 +457,8 @@ end
 LuaEvents.HanMerit_LevelUp.Add(function(unitID,kind,level)
 	if not g_Open or not g_Unit or g_Unit:GetID()~=unitID then return end
 	local nm = (kind=="MIL") and MilName(level) or WuName(level)
-	Controls.CardLevelUpText:SetText(((kind=="MIL") and "军功爵晋升 · " or "武功爵晋升 · ")..nm)
+	Controls.CardLevelUpText:SetText(T((kind=="MIL")
+		and "TXT_KEY_HAN_MERIT_TOAST_MIL" or "TXT_KEY_HAN_MERIT_TOAST_WU", nm))
 	Controls.CardLevelUpText:SetHide(false)
 	Controls.CardLevelUpGlow:SetHide(false)
 	g_ToastUntil=os.clock()+3
@@ -830,7 +858,7 @@ local function RenderPick()
 		end)
 		local gh = g_GrpIM:GetInstance()
 		-- 距离是「距该郡治所」的距离，所以组标题必须带上治所名
-		gh.GrpLabel:SetText(string.format("%s · %s　%d 可封",
+		gh.GrpLabel:SetText(T("TXT_KEY_HAN_MERIT_PICK_GROUP",
 			g.junName or "", g.seatName or "", #g.items))
 
 		for _, it in ipairs(g.items) do
@@ -853,15 +881,10 @@ local function RenderPick()
 			local isSel = (g_PickSel == idx)
 			if inst.RowSel then inst.RowSel:SetHide(not isSel) end
 			if inst.RowSelBar then inst.RowSelBar:SetHide(not isSel) end
-			-- 地形着色：草原绿 / 丘陵褐 / 海滨蓝 / 其他灰
-			local tc = { ["草原"] = Vector4(0.66,0.82,0.55,1),
-			             ["平原"] = Vector4(0.72,0.78,0.52,1),
-			             ["丘陵"] = Vector4(0.80,0.68,0.45,1),
-			             ["海滨"] = Vector4(0.55,0.74,0.86,1),
-			             ["山地"] = Vector4(0.66,0.62,0.58,1) }
-			local tv = it.terrain or ""
-			for k, col in pairs(tc) do
-				if tv:find(k, 1, true) then inst.RowTer:SetColor(col, 0) break end
+			-- 地形着色：按地块类型判断（不依赖本地化地名，英文环境同样生效）
+			if inst.RowTer then
+				local col = PickTerrainColor(it.plot)
+				if col then inst.RowTer:SetColor(col, 0) end
 			end
 			-- 记录这块控件当前代表第几行（复用时覆盖）
 			g_PickInstIdx[inst] = idx

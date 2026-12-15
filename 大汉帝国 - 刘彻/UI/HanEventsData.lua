@@ -67,7 +67,7 @@ local T = {
 	  b = { k = "goldenAge", n = 6 } },
 	-- YG2 牙璋辞凤阙 · 卫青出上谷
 	{ id = "YG2", era = 1, trig = "UNIT_MOUNTED_FIRST",
-	  a = { k = "grantPolicy", id = "POLICY_SP_HAN_HIST_EVENT3", label = "六郡良家子" },
+	  a = { k = "grantPolicy", id = "POLICY_SP_HAN_HIST_EVENT3" },
 	  b = { k = "warPoints", n = 5 } },
 	-- YG3 子虚赋初奏 · 相如奏子虚
 	{ id = "YG3", era = 1, trig = "BUILDING_FIRST_GARDEN",
@@ -160,7 +160,7 @@ local T = {
 	-- ============ 太初（6）============
 	-- TC1 天马徕西极 · 汗血马入汉
 	{ id = "TC1", era = 6, trig = "RESOURCE_HORSE_3",
-	  a = { k = "grantPolicy", id = "POLICY_SP_HAN_HIST_EVENT2", label = "西极天马" },
+	  a = { k = "grantPolicy", id = "POLICY_SP_HAN_HIST_EVENT2" },
 	  b = { k = "unit", id = "UNIT_HAN_VASSAL_MOUNTEDXBOW" } },
 	-- TC2 宝鼎出兮时 · 汾阴得宝鼎
 	{ id = "TC2", era = 6, trig = "BUILDING_TEMPLE_3",

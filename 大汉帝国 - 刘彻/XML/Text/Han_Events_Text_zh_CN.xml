@@ -1597,8 +1597,5 @@
 	<Row Tag="TXT_KEY_HAN_EVT_EARLY">
 		<Text>提前达成 · 该[ICON_HAN_CHRON]纪年进度 +1</Text>
 	</Row>
-	<Row Tag="TXT_KEY_HAN_EVT_CAPTION">
-		<Text>大汉编年</Text>
-	</Row>
 </Language_zh_CN>
 </GameData>

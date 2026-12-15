@@ -42,7 +42,8 @@ LuaEvents.HanMerit_LevelUp.Add(function(unitID,kind,level)
 	local u=UI.GetHeadSelectedUnit()
 	if not u or u:GetID()~=unitID then return end
 	local nm = (kind=="MIL") and MilName(level) or WuName(level)
-	Controls.LevelUpText:SetText(((kind=="MIL") and "军功爵晋升 · " or "武功爵晋升 · ")..nm)
+	Controls.LevelUpText:SetText(Locale.ConvertTextKey((kind=="MIL")
+		and "TXT_KEY_HAN_MERIT_TOAST_MIL" or "TXT_KEY_HAN_MERIT_TOAST_WU", nm))
 	Controls.LevelUpText:SetHide(false)
 	Controls.LevelUpGlow:SetHide(false)
 	g_ToastUntil=os.clock()+3

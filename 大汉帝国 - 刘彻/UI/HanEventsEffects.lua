@@ -113,12 +113,6 @@ local YIELD_DISPATCH = {
 	end,
 }
 
--- 显示用名字（供生成器/调试，不影响执行）
-F.YIELD_NAME = {
-	gold = "金币", culture = "文化", faith = "信仰", science = "科技",
-	production = "产能", food = "食物", greatPeople = "伟人点",
-}
-
 function F.TreasureImplemented()
 	return true
 end

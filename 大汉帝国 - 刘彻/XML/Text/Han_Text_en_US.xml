@@ -169,66 +169,19 @@
 		<!-- The Sky of History: triggered on the first declaration of friendship with the Shu Han civilization -->
 		<!-- The Lost Legion: triggered at random on meeting Rome or Greece, before the Medieval era only -->
 
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY1_TITLE">
-			<Text>A Yulin Guardsman in Han Service</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY1_MESSAGE">
-			<Text>Born to serve the Han, a guardsman of Yulin; I first rode with the Cavalier to war at Yuyang.[NEWLINE]Who would have thought the frontier's bitterness could be shunned? Yet even in death, the fragrance of a knight's bones lingers.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY1_BUTTON">
-			<Text>[COLOR_CYAN]Yulin Imperial Guard[ENDCOLOR] receives the promotion: [COLOR_POSITIVE_TEXT]Good Families of the Six Commands[ENDCOLOR].</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY2_TITLE">
+<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY2_TITLE">
 			<Text>The Heavenly Horse from the Farthest West</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY2_MESSAGE">
-			<Text>The Heavenly Horse comes, from the farthest west;[NEWLINE]across ten thousand li it returns to the virtuous. It bears a numinous majesty that subdues foreign lands; it crosses the shifting sands, and the four quarters submit.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY2_BUTTON">
-			<Text>All heavy cavalry and armored units receive the promotion: [COLOR_POSITIVE_TEXT]Heavenly Horses of the Far West[ENDCOLOR].</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY3_TITLE">
+<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY3_TITLE">
 			<Text>Six Commands' Good Families</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY3_MESSAGE">
-			<Text>The Yangtze, if it had a will, would turn to tears; the Yangtze, having feeling, lifts up a song.[NEWLINE]A few stars glimmer in the sky of history; a single breath of heroism goes galloping through the world of men.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY3_BUTTON">
-			<Text>All Composite Bowmen and Crossbowmen can be converted into: [COLOR_POSITIVE_TEXT]Chu-Ko-Nu[ENDCOLOR].</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY4_TITLE">
-			<Text>The Lost Legion</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY4_MESSAGE">
-			<Text>Its people are all tall and well proportioned, and resemble those of China.[NEWLINE]Its capital is exceedingly high and steep, and the various kingdoms look up to it as to the Zhou capital, so that it has the air of a great unity.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY4_BUTTON">
-			<Text>A defeated [COLOR_POSITIVE_TEXT]Legion[ENDCOLOR] bearing the [COLOR_POSITIVE_TEXT]Legions of the East[ENDCOLOR] promotion has joined our side.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HISTORY_OK_BUTTON">
-			<Text>The Emperor decrees: Approved.</Text>
-		</Row>
-
-		<Row Tag='TXT_KEY_TITLE_UNIT_BUTTON_HAN_HISTORY3'>
-			<Text>诸葛元戎</Text>
+<Row Tag='TXT_KEY_TITLE_UNIT_BUTTON_HAN_HISTORY3'>
+			<Text>Zhuge Yuanrong</Text>
 		</Row>
 		<Row Tag='TXT_KEY_COND_UNIT_BUTTON_HAN_HISTORY3'>
-			<Text>
-				将单位转化为[COLOR_POSITIVE_TEXT]诸葛元戎弩[ENDCOLOR]。
-				[NEWLINE]你只有在[COLOR_POSITIVE_TEXT]友方区域[ENDCOLOR]才能执行该命令。
-			</Text>
+			<Text>Convert this unit into a [COLOR_POSITIVE_TEXT]Zhuge Yuanrong Crossbow[ENDCOLOR].[NEWLINE]Only available in [COLOR_POSITIVE_TEXT]friendly territory[ENDCOLOR].</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY1">
@@ -265,11 +218,7 @@
 			<Text>Commanderies and Principalities</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_BUILDING_DUHU_DUMMY_HELP">
-			<Text>Commanderies and Principalities</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILDING_DUHU_DUMMY_PEDIA">
+<Row Tag="TXT_KEY_BUILDING_DUHU_DUMMY_PEDIA">
 			<Text>Jun means a commandery and guo an enfeoffed principality, and the commandery-principality system was a political institution practiced in the early Western Han. Commanderies and principalities were alike top-level local administrative divisions of the early Han: commanderies answered directly to the central government, while principalities were ruled by enfeoffed kings. The two ran side by side, giving the empire a system in which principalities and commanderies coexisted. In time, however, the principalities grew too strong for the center to control, becoming a tail too heavy to wag. So under Emperor Wen, Jia Yi proposed weakening the marquises, and under Emperor Jing, Chao Cuo went further and proposed cutting back the kings' fiefs. To defend their own interests the kings raised troops against the Han house - the event known to history as the Rebellion of the Seven States. Emperor Jing then sent Zhou Yafu to put the revolt down, and the kings were killed. From that point Emperor Jing returned to the central government all military and administrative authority over the kingdoms, including the power to appoint and dismiss officials, and the enfeoffed kingdoms survived in name alone.</Text>
 		</Row>
 
@@ -309,28 +258,15 @@
 
 		<Row>
 			<Tag>TXT_KEY_BUILDING_HAN_GARDEN</Tag>
-			<Text>[ICON_GREAT_PEOPLE]上林苑</Text>
+			<Text>[ICON_GREAT_PEOPLE]Shanglin Park</Text>
 		</Row>
 		<Row>
 			<Tag>TXT_KEY_BUILDING_HAN_GARDEN_TEXT</Tag>
-			<Text>
-				上林苑，是汉代园林建筑，汉武帝刘彻于建元三年（公元前138年）在秦代的一个旧苑址上扩建而成的宫苑，规模宏伟，宫室众多，有多种功能和游乐内容，今已无存。
-				[NEWLINE]上林苑地跨长安区、鄠邑区、咸阳、周至县、蓝田县五区县境，纵横340平方公里，有渭、泾、沣、涝、潏、滈、浐、灞八水出入其中。
-				[NEWLINE]上林苑既有优美的自然景物，又有华美的宫室组群分布其中，是包罗多种多样生活内容的园林总体，可以说是我国最早的植物园动物园，更是秦汉时期建筑宫苑的典型。
-				[NEWLINE]上林苑亦是当时汉武帝尚武之地，在此处有皇帝的亲兵羽林军，并由后来的大将军卫青统领。汉武帝从此走向一个崭新的历史舞台。
-			</Text>
+			<Text>Shanglin Park was a vast imperial hunting park built by Emperor Wu of Han in 138 BC on the site of an older Qin garden. It covered some 340 square kilometres west of Chang'an, watered by eight rivers, and combined natural scenery with palaces, menageries and hunting grounds. It was also the training ground of the emperor's household cavalry, later commanded by the great general Wei Qing.</Text>
 		</Row>
 		<Row>
 			<Tag>TXT_KEY_BUILDING_HAN_GARDEN_HELP</Tag>
-			<Text>
-				只能在大型城市（26人口）建造。
-				[NEWLINE][ICON_BULLET]本城市+25%[ICON_GREAT_PEOPLE]伟人点数积累。
-				[NEWLINE][ICON_BULLET]+10[ICON_RES_HORSE]资源，全国所有的[ICON_RES_HORSE][ICON_RES_COW][ICON_RES_SHEEP][ICON_RES_DEER]地块获得对应的+1[ICON_PRODUCTION][ICON_RESEARCH][ICON_CULTURE][ICON_FOOD]产出。
-				[NEWLINE][ICON_BULLET]+1[ICON_HAPPINESS_1]全局快乐。
-				[NEWLINE][ICON_BULLET]全国[ICON_HAPPINESS_3]不满-[COLOR_POSITIVE_TEXT]3%[ENDCOLOR]。
-				[NEWLINE][ICON_BULLET]每座[ICON_GREAT_PEOPLE]上林苑可以为轻重骑兵和相应的装甲单位提供1点额外伤害，最高叠加10点。
-				[NEWLINE][ICON_BULLET][ICON_GREAT_PEOPLE]上林苑为1级城市提供额外1点[ICON_FOOD]食物和[ICON_RESEARCH]科研产出。
-			</Text>
+			<Text>Can only be built in a large city (population 26).[NEWLINE][ICON_BULLET]+25% [ICON_GREAT_PEOPLE]Great People points in this city.[NEWLINE][ICON_BULLET]+10 [ICON_RES_HORSE]Horses; all [ICON_RES_HORSE]Horse, [ICON_RES_COW]Cattle, [ICON_RES_SHEEP]Sheep and [ICON_RES_DEER]Deer tiles gain +1 of their matching yield.[NEWLINE][ICON_BULLET]+1 global [ICON_HAPPINESS_1]Happiness.[NEWLINE][ICON_BULLET]-3% empire-wide [ICON_HAPPINESS_3]Unhappiness.[NEWLINE][ICON_BULLET]Each Shanglin Park grants +1 extra damage to light and heavy cavalry and their armour successors, up to +10.[NEWLINE][ICON_BULLET]Level-1 cities gain +1 [ICON_FOOD]Food and +1 [ICON_RESEARCH]Science from each Shanglin Park.</Text>
 		</Row>
 
 		<!--******************************* Unique units *******************************-->
@@ -424,11 +360,7 @@
 			<Text>[COLOR_POSITIVE_TEXT]Silk Road Post[ENDCOLOR] is a unique improvement of Han. It may not be built adjacent to another, may not be built on a resource, and does not remove the feature when completed.[NEWLINE][NEWLINE][ICON_BULLET]Units [COLOR_POSITIVE_TEXT]fortified[ENDCOLOR] here gain +25% [ICON_STRENGTH]Combat Strength, and nearby friendly units heal an additional 5 HP per turn.[NEWLINE][ICON_BULLET]Every trade route passing through a [COLOR_POSITIVE_TEXT]Silk Road Post[ENDCOLOR] provides 1 [ICON_GOLD]Gold and [ICON_CULTURE]Culture.[NEWLINE][ICON_BULLET]If adjacent to a [COLOR_POSITIVE_TEXT]River[ENDCOLOR], an additional +1 [ICON_FOOD]Food and [ICON_GOLD]Gold.[NEWLINE][ICON_BULLET]If on a [COLOR_POSITIVE_TEXT]Road[ENDCOLOR]/[COLOR_POSITIVE_TEXT]Railroad[ENDCOLOR], an additional +1/+2 [ICON_CULTURE]Culture.</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_IMPROVEMENT_SP_HAN_POST_PEDIA">
-			<Text>An institution and system devoted in ancient times to receiving officials on the move and to carrying government documents, together with the corvée levy raised to sustain it. It began under the Yin-Shang, whose oracle bones record "riders," "carts" and "relay transmission." By the Spring and Autumn and Warring States periods the post already existed; Mencius, Gongsun Chou I: "Confucius said, 'How swiftly virtue spreads - faster than the posting of orders.'" After Qin unified the realm it built relay roads far and wide, and the post grew swiftly. The Han inherited the Qin system, placing a relay station every thirty li along the routes for travellers to stop, and setting up guest houses everywhere for lodging. The Tang had cart, horse and boat relays, with water posts, land posts and combined posts, all under the Board of War. In the Song the post was run by the army, which set up military postal bureaus and urgent-delivery stations traveling day and night to carry military dispatches. The Yuan had the Mongol jamchi (a transliteration of "relay") and the post stations of the Han lands. The Ming had land posts, water posts, post stations, transport offices, urgent-delivery stations and fast horse boats. The Qing had post stations, tang, tai, suo and pu. Ancient post stations generally kept men, carts and horses and supplied rations and grain for those carrying documents and for officials passing through. In the Guangxu reign of the Qing they were gradually abolished as the modern postal service took their place.[NEWLINE]In 1987 archaeologists found a site in the Gobi desert 1.5 km south of the Tianshuijing road-maintenance station on the An-Dun highway in Gansu.[NEWLINE]Bamboo slips unearthed there record that it was a large post station. It came into use in the sixth year of Yuanding under Emperor Wu of Han (111 BCE), was first called "Xuanquan Ting," was renamed "Xuanquan Zhi" in the time of Emperor Zhao, and was renamed again "Xuanquan You" in the late Eastern Han; it was abandoned in the Wei-Jin period, having served for more than 400 years.[NEWLINE]South of the post rise the Flaming Mountains, a spur of the Three Perilous Peaks; to the north lies the Xishavo; 56 km to the east is Guazhou and 64 km to the west Dunhuang. Because a spring nearby ran down from the cliffs to form a hanging spring, the place was named "Xuanquan" - the hanging spring. More than eighty post stations stood along the Silk Road from Chang'an to Dunhuang, and "Xuanquan Zhi" was the station that received and forwarded people and mail between Guazhou and Dunhuang.[NEWLINE]Being a post station, Xuanquan Zhi also served for reception and for military defense. Archaeological survey shows the site to be a small square fort with its gate facing east, enclosed by high rampart walls fifty meters on a side, with a corner tower projecting from the rampart at the southwest corner. The walls were laid of adobe bricks roughly forty, twenty and eleven centimetres long, wide and thick. Inside, against the west and north walls, stood three groups of single-story adobe buildings of different periods, twelve rooms in all including one inner suite, forming the lodging quarter; on the east and north sides were the offices; at the southwest corner and in the north were three stables; and outside the enclosure to the southwest stood three more stables about fifty meters long, running north to south. West of the enclosure lay the rubbish dump.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILD_SP_HAN_POST">
+<Row Tag="TXT_KEY_BUILD_SP_HAN_POST">
 			<Text>Build a [LINK=IMPROVEMENT_SP_HAN_POST]Silk Road Post[\LINK]</Text>
 		</Row>
 
@@ -444,11 +376,7 @@
 			<Text>[COLOR_POSITIVE_TEXT]Han Fort[ENDCOLOR] is a unique improvement of Han, buildable only by Han's unique unit. It may be built on friendly or adjacent territory, may not be built adjacent to another, may not be built on a resource, and removes the feature when completed.[NEWLINE][NEWLINE][ICON_BULLET]Units [COLOR_POSITIVE_TEXT]fortified[ENDCOLOR] here gain +50% [ICON_STRENGTH]Combat Strength and deal [COLOR_POSITIVE_TEXT]10[ENDCOLOR] damage to adjacent enemy units.[NEWLINE][ICON_BULLET]+1 maximum unit capacity on the tile.[NEWLINE][ICON_BULLET]If on a [COLOR_POSITIVE_TEXT]Road[ENDCOLOR]/[COLOR_POSITIVE_TEXT]Railroad[ENDCOLOR], an additional +1/+2 [ICON_PRODUCTION]Production.</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_IMPROVEMENT_SP_HAN_FORT_PEDIA">
-			<Text>In the Yuanshou years of Emperor Wu of Han the great general Huo Qubing marched north against the Xiongnu, passing from Beidi Commandery through the Yinchuan plain and north along the Yellow River, out through Jilu Pass and on to Juyan, winning a great military victory. Yet the histories also preserve many records of peaceful dealings between Han and Xiongnu. In the third year of Ganlu under Emperor Xuan of Han (51 BCE) the Xiongnu Chanyu Huhanye came to court at Chang'an for the first time, and Emperor Xuan ordered the seven commanderies along the road to line up two thousand horsemen to welcome him. Reaching Chang'an, the Chanyu was received by Emperor Xuan with exceptional courtesy. When he returned from Chang'an to the northern desert it was through Jilu Pass and across the Yin Mountains that he went. The Han court not only sent troops to escort him, but "also forwarded frontier grain and millet, thirty-four thousand hu in all, to provision his people." From then on came the prosperous and peaceful scene in which "for more than sixty years no trace of soldiers was seen at Shuofang" and "for several generations no beacon fires were raised; the people multiplied and cattle and horses filled the fields." In the first year of Jingning of the Western Han (33 BCE) the Chanyu came to court again, and Emperor Yuan bestowed on him Wang Zhaojun, a woman of good family from the palace. Zhaojun went beyond the frontier with the Chanyu, traveling from Jilu Pass through the Halonggenai gorge to the northern desert.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILD_SP_HAN_FORT">
+<Row Tag="TXT_KEY_BUILD_SP_HAN_FORT">
 			<Text>Build a [LINK=IMPROVEMENT_SP_HAN_FORT]Han Fort[\LINK]</Text>
 		</Row>
 
@@ -469,19 +397,7 @@
 			<Text>The Qimen and the Yulin were both palace guards of the Han. The Qimen corps was raised by Emperor Wu of Han in the third year of Jianyuan (138 BCE). It was formed of palace attendants, regular attendants and mounted guards, together with sons of good family from the six commanderies of Longxi and Beidi who were awaiting appointment and skilled with horse and bow, about a thousand men in all, under the charge of the Imperial Household. Because they commonly attended Emperor Wu and waited at the palace gates, they took the name "Qimen" - the Gate of Expectation.</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_AMB_TRAINING">
-			<Text>Restore the Western Regions [ICON_HAN_DUHU]Protectorate</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_AMB_TRAINING_HELP">
-			<Text>Only the civilization that [COLOR_POSITIVE_TEXT]first[ENDCOLOR] completes this military project may train or purchase the elite envoy light cavalry unit: [COLOR_YIELD_GOLD]Far-West Light Cavalry[ENDCOLOR].</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_AMB_TRAINING_PEDIA">
-			<Text>Under Emperor Xuan of Han the Protector-General of the Western Regions was first appointed, as the highest military and political officer of the region.[NEWLINE]In Wang Mang's time the Western Regions split into fifty-five small states, among them the states of the northern route, which again fell under Xiongnu domination.[NEWLINE]In the Eastern Han period the states of the Western Regions one after another asked the Eastern Han court to restore the jurisdiction of the "Protector-General." On the southern route Shache gathered forces to resist the Xiongnu and shielded "more than a thousand wives and children of the former Protector-General's officers" still dwelling in the Western Regions. Before long Han made the king of Shache "Grand Commandant of the Western Regions" for Han, and more than fifty states passed under Shache's command. Afterwards Shache, Shanshan, Jushi, Yanqi and other states again sent men to Luoyang to "ask that a Protector-General be appointed," but Liu Xiu, Emperor Guangwu of Eastern Han, because "the realm had only just been settled" and "the Xiongnu had not yet submitted," would not consent.[NEWLINE]Under Emperor Ming of Eastern Han the dynasty opened war on the Xiongnu. Ban Chao was sent as envoy to the Western Regions, and the region was subdued. Thereafter the Chief Clerk of the Western Regions discharged the duties of the Protector-General.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_MECH_TRAINING">
+<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_MECH_TRAINING">
 			<Text>Nantianmen Project</Text>
 		</Row>
 
@@ -610,35 +526,15 @@
 			<Text>[ICON_BULLET]Movement is not limited by terrain, and when stationed in a city with full Movement it can conduct an orbital drop within 40 tiles.[NEWLINE][ICON_BULLET]Not affected by unit counter relationships; each point of extra Power grants a 5%[ICON_STRENGTH]Combat Strength bonus, up to a maximum of 2000%.</Text>
 		</Row>
 		<Row Tag='TXT_KEY_TITLE_HAN_EMPEROR'>
-			<Text>轨道空投</Text>
+			<Text>Orbital Drop</Text>
 		</Row>
 		<Row Tag='TXT_KEY_COND_HAN_EMPEROR'>
-			<Text>传送到40格内的无城市无单位地块，需要以最大移动力在城市中驻扎。</Text>
+			<Text>Teleport to an empty tile with no city or unit within 40 tiles. Requires full [ICON_MOVES]Movement while stationed in a city.</Text>
 		</Row>
 
 		<!--*********************************** Protectorate ***********************************-->
 
-		<Row Tag="TXT_KEY_HAN_DUHU_TITLE">
-			<Text>[ICON_HAN_DUHU]Western Regions Protectorate</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY">
-			<Text>[ICON_HAN_DUHU][COLOR_YELLOW]Protectorates[ENDCOLOR]</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY_VALUE">
-			<Text>{1_Num} established / {2_Num} cities   Allies {3_Num}   CS Pop {4_Num}   CS Units {5_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_EMPTY">
-			<Text>No [ICON_HAN_DUHU]protectorate yet (build one in a city)</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_HINT">
-			<Text>Toggle with the on-screen button; data is live</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_CLOSE">
+<Row Tag="TXT_KEY_HAN_DUHU_CLOSE">
 			<Text>Close</Text>
 		</Row>
 
@@ -670,19 +566,7 @@
 			<Text>Protectorate Yields</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_DUHU_CULTURE">
-			<Text>[ICON_CULTURE]Culture</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_FOOD">
-			<Text>[ICON_FOOD]Food</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_PRODUCTION">
-			<Text>[ICON_PRODUCTION]Production</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST">
+<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST">
 			<Text>[ICON_MOVES] {1_Num} tiles</Text>
 		</Row>
 
@@ -702,10 +586,7 @@
 			<Text>{1_Name} [ICON_CITIZEN] Pop {2_Num} [ICON_HAN_VASSAL] City-States {3_Num} Allied {4_Num}</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_DUHU_NO_CITY">
-			<Text>Select a city with a [ICON_HAN_DUHU]Protectorate first.</Text>
-		</Row>
-		<!-- Protectorate: commandery of each city (used by the panel title) -->
+<!-- Protectorate: commandery of each city (used by the panel title) -->
 
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_HEAD">
 			<Text>[ICON_CAPITAL] {1_Name} ({2_Name})</Text>
@@ -775,15 +656,7 @@
 			<Text>[ICON_HAN_VASSAL] Administered</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_DUHU_ROW_NO_ALLY">
-			<Text>[ICON_INFLUENCE] No Alliance</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY3">
-			<Text>{1_Name}  [ICON_CITIZEN] {2_Num}  Administered {3_Num}  Shared {4_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_CS_FRIEND">
+<Row Tag="TXT_KEY_HAN_DUHU_CS_FRIEND">
 			<Text>[ICON_INFLUENCE] Friend</Text>
 		</Row>
 
@@ -815,15 +688,7 @@
 			<Text>[ICON_HAN_DUHU]Administered City-State</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_DUHU_MAX_REACHED">
-			<Text>[ICON_HAN_DUHU]Protectorate limit reached ({1_Num}): widen the administration range to raise it.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_NO_NEAR_CS">
-			<Text>Nothing to administer: no [ICON_HAN_VASSAL]vassal City-State capital within {1_Num} tiles. The [ICON_HAN_DUHU]Protectorate was cancelled and its cost refunded.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_SEC_CS">
+<Row Tag="TXT_KEY_HAN_DUHU_SEC_CS">
 			<Text>[ICON_INFLUENCE] Vassals</Text>
 		</Row>
 
@@ -831,11 +696,7 @@
 			<Text>[ICON_HAN_SUBJECT] Client Cities</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_META">
-			<Text>[ICON_MOVES] {1_Num} tiles　[ICON_CITIZEN] Pop {2_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_STATE">
+<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_STATE">
 			<Text>[ICON_PUPPET] Client</Text>
 		</Row>
 
@@ -871,15 +732,7 @@
 			<Text>[ICON_STRENGTH] Defense +{1_Num} per city (garrison +{2_Num}; multiple claims stack)</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD">
-			<Text>[ICON_MOVES] {1_Num} tiles　[ICON_STRENGTH] Def {2_Num}　[ICON_RES_MANPOWER] Units {3_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_MARK_GUARD">
-			<Text>[ICON_STRENGTH] City Defense +{1_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD_ONLY">
+<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD_ONLY">
 			<Text>[ICON_MOVES] {1_Num} tiles　[ICON_STRENGTH] Def {2_Num}</Text>
 		</Row>
 

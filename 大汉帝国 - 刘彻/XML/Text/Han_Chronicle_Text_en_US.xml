@@ -2,23 +2,11 @@
 <GameData>
 	<Language_en_US>
 
-		<Row Tag="TXT_KEY_HAN_CHRON_TITLE">
-			<Text>[ICON_HAN_CHRON]Han Chronicle</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_SUBTITLE">
-			<Text>[ICON_HAN_CHRON]Progress = [ICON_HAN_WAR]war merit + [ICON_HAN_SVC]service merit; [ICON_HAN_CHRON]chronicle eras are fully decoupled from technology eras.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
+<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
 			<Text>[ICON_HAN_CHRON]Timeline</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_CHRON_POINTS">
-			<Text>Current points</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_WAR">
+<Row Tag="TXT_KEY_HAN_CHRON_WAR">
 			<Text>[ICON_HAN_WAR]War merit</Text>
 		</Row>
 
@@ -30,43 +18,7 @@
 			<Text>[ICON_HAN_WAR]War {1_Num} + [ICON_HAN_SVC]Service {2_Num} · No technology floor</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE">
-			<Text>[ICON_HAN_WAR]War merit sources</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_SERVICE_SOURCE">
-			<Text>[ICON_HAN_SVC]Service merit sources</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_WAR_SOURCE_TEXT">
-			<Text>[ICON_HAN_HOU]Enfeoffment 4×7 · City capture 1×30 [NEWLINE]Elite programme 2×20 · Unit promotion 1×40</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_SERVICE_SOURCE_TEXT">
-			<Text>
-				World wonders 1×45 (0.3 each thereafter) · National wonders 0.5×12
-				[NEWLINE]First alliances 1×16 · Great People 1×25
-				[NEWLINE]Founded cities 1×12 · Historical events 1×20
-			</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_RULES">
-			<Text>[ICON_HAN_WAR]War and service merit together advance the [ICON_HAN_CHRON]chronicle; technology eras provide no floor. [NEWLINE][ICON_HAN_HOU]Enfeoffment, conquest, construction and historical events all advance [ICON_HAN_CHRON]eras.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_DETAIL">
-			<Text>[ICON_HAN_CHRON]Chronicle details ›</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_CURRENT_FMT">
-			<Text>Current {1_Str} · Next {2_Str}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_THRESHOLD_FMT">
-			<Text>{1_Num} pts</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_REACHED">
+<Row Tag="TXT_KEY_HAN_CHRON_REACHED">
 			<Text>Reached</Text>
 		</Row>
 
@@ -82,31 +34,11 @@
 			<Text>{1_Num} to go</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_CHRON_NONE">
-			<Text>None</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_NO_FLOOR">
-			<Text>[ICON_HAN_WAR]War/service merit only</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_FLOOR_SUFFIX">
-			<Text> floor</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_HOU">
+<Row Tag="TXT_KEY_HAN_CHRON_BADGE_HOU">
 			<Text>[ICON_HAN_HOU]Fief +1</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WU">
-			<Text>[ICON_HAN_WU]Martial rank {1_Num} · {2_Str}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_POLICY">
-			<Text>Policy · </Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WEI">
+<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WEI">
 			<Text>[ICON_HAN_GUARD]Guards {1_Num}</Text>
 		</Row>
 
@@ -282,11 +214,7 @@
 			<Text>Luntai Edict</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_CHRON_NODE_CURRENT">
-			<Text>Now · {1_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_FOOT_FMT">
+<Row Tag="TXT_KEY_HAN_CHRON_FOOT_FMT">
 			<Text>Reached {1_Num} [ICON_HAN_CHRON]eras · {3_Num} to {2_Str}</Text>
 		</Row>
 
@@ -294,19 +222,11 @@
 			<Text>Reached {1_Num} [ICON_HAN_CHRON]eras · final era</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_CHRON_DBG_LABEL">
-			<Text>Tune</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_DBG_WAR">
+<Row Tag="TXT_KEY_HAN_CHRON_DBG_WAR">
 			<Text>[ICON_HAN_WAR]War +5</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_CHRON_DBG_SVC">
-			<Text>[ICON_HAN_SVC]Svc +5</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_DBG_ERA">
+<Row Tag="TXT_KEY_HAN_CHRON_DBG_ERA">
 			<Text>Next [ICON_HAN_CHRON]era</Text>
 		</Row>
 
@@ -358,15 +278,7 @@
 			<Text>Historical events</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_CHRON_SRC_LINE">
-			<Text>{1_Str} ×{2_Num}  +{3_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_SRC_NONE">
-			<Text>No sources yet</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_EXPAND">
+<Row Tag="TXT_KEY_HAN_CHRON_EXPAND">
 			<Text>Expand</Text>
 		</Row>
 
@@ -458,11 +370,7 @@
 			<Text>[ICON_HAN_CHRON]Era policies</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_DESC">
-			<Text>The Han enter a new era: {1_Str}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_SHORT_REMAIN">
+<Row Tag="TXT_KEY_HAN_CHRON_SHORT_REMAIN">
 			<Text>-{1_Num}</Text>
 		</Row>
 

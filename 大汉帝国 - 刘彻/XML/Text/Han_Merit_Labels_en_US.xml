@@ -11,39 +11,7 @@
 			<Text>　·　</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_CHRON_TAB_CHRON">
-			<Text>Chronicle</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_LOG_EMPTY">
-			<Text>Nothing recorded yet. [ICON_HAN_CHRON]Chronicle events and rank promotions will be listed here in order.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_LOG_TURN">
-			<Text>Turn {1_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_LOG_MIL">
-			<Text>[ICON_HAN_MIL]Military rank ·</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_LOG_WU">
-			<Text>[ICON_HAN_WU]Martial rank ·</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_LOG_CAT_WAR">
-			<Text>[ICON_HAN_WAR]War merit</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_LOG_CAT_SVC">
-			<Text>[ICON_HAN_SVC]Service merit</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_SCROLL_TITLE">
-			<Text>C H R O N I C L E   S C R O L L</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_SCROLL_SUB_FMT">
+<Row Tag="TXT_KEY_HAN_SCROLL_SUB_FMT">
 			<Text>{1_Num} [ICON_HAN_CHRON]eras elapsed · {2_Num} events · Merit {3_Num}</Text>
 		</Row>
 
@@ -71,23 +39,7 @@
 			<Text>Merit this era</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_SCROLL_FOOT_FMT">
-			<Text>{1_Num} / {2_Num} occurred · {3_Num} Merit collected</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_SCROLL_CLOSE">
-			<Text>Close</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_SCROLL_TODO">
-			<Text>Art pending</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_SCROLL_NOEVENT">
-			<Text>No chronicle events in this [ICON_HAN_CHRON]era</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HUD_BTN_SCROLL">
+<Row Tag="TXT_KEY_HAN_HUD_BTN_SCROLL">
 			<Text>[ICON_HAN_CHRON]Scroll</Text>
 		</Row>
 
@@ -123,44 +75,63 @@
 			<Text>Beauty of Craft</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_PRESTIGE_TIP_1">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied city-state.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_PRESTIGE_TIP_3">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE] +3 Prestige: all three houses grant three more allies.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_EFF_5_PRESTIGE">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE] +1 extra Prestige</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_EFF_7_PRESTIGE">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE] +1 extra Prestige</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_EFF_8_PRESTIGE">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE] +1 extra Prestige</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_EFF_10_PRESTIGE">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE] +1 extra Prestige</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_PRESTIGE_SUM">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE] Prestige {1_Num}   Allies {2_Num}/{3_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_PRESTIGE_HELP">
-			<Text>[ICON_DIPLOMATIC_PRESTIGE]Prestige caps how many allied City-States you can sustain. [NEWLINE]Base equals your current game era; each of the three treasure houses grants +1; the Yuanfeng, Tianhan, Taishi and Houyuan chronicle eras grant +1 each. [NEWLINE]Exceeding your [ICON_DIPLOMATIC_PRESTIGE]Prestige accelerates [ICON_INFLUENCE]influence decay and brings unhappiness.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_PRESTIGE_SHORT">
+<Row Tag="TXT_KEY_HAN_PRESTIGE_SHORT">
 			<Text>[ICON_DIPLOMATIC_PRESTIGE]Prestige</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_PRESTIGE_ALLY_SHORT">
-			<Text>Ally</Text>
+<Row Tag="TXT_KEY_HAN_MERIT_ELITE">
+			<Text>Elite</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_KIND_RANGED">
+			<Text>Ranged unit</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_KIND_MELEE">
+			<Text>Melee unit</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_LEVEL_FMT">
+			<Text>Level {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_STAT_STR">
+			<Text>Strength</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_STAT_MOVE">
+			<Text>Moves</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_STAT_RANGE">
+			<Text>Range</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_FROZEN_TAG">
+			<Text>War merit frozen</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_NEXT_LIEHOU">
+			<Text>Next: Marquis (requires enfeoffment)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_ACC_PTS">
+			<Text>War merit</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_WU_START_FMT">
+			<Text>{1_Str} from [ICON_GOLD] {2_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_TIP_MIL_LOCKED">
+			<Text>Military track chosen: war merit and purchased ranks are mutually exclusive.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_TIP_FREEZE">
+			<Text>Buying a rank freezes war merit and stops accumulation; choose one of the two tracks.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_TIP_WU_MAX">
+			<Text>Martial rank is maxed (Junwei)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_CONVERT_TIP">
+			<Text>Qianfu may convert once into the military rank Wu Dafu; war merit then resumes accumulating.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_TOAST_MIL">
+			<Text>Military rank up · {1_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_TOAST_WU">
+			<Text>Martial rank up · {1_Str}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_MERIT_PICK_GROUP">
+			<Text>{1_Str} · {2_Str}: {3_Num} available</Text>
 		</Row>
 	</Language_en_US>
 </GameData>

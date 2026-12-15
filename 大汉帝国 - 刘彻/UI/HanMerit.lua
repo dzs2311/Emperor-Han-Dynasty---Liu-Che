@@ -378,7 +378,8 @@ function BuyLevel(lv)
 	end
 	ShowConfirm(
 		Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_BUY"),
-		"将以 " .. cost .. " 金购买「" .. WuName(lv) .. "」。[NEWLINE]购爵后停止累积战功，直到千夫折算或弃爵。",
+		string.format(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_BUY_BODY"),
+			cost, WuName(lv)),
 		function()
 			p:ChangeGold(-cost)
 			d.WU = lv
@@ -411,7 +412,7 @@ local function Convert()
 	if d.WU ~= 7 or d.CONV == 1 then return end
 	ShowConfirm(
 		Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_CONV"),
-		"千夫（武功爵 7 级）折算为军功爵五大夫（8 级），仅一次。[NEWLINE]折算后军功爵恢复累积，武功爵保留。",
+		Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_CONV_BODY"),
 		function()
 			d.CONV = 1
 			if d.MIL < 8 then

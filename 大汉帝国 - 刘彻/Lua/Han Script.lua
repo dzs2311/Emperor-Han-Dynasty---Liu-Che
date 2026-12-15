@@ -905,29 +905,6 @@ function HanUB(iPlayer, iCity, iBuilding)
 end
 GameEvents.CityCanConstruct.Add(HanUB)
 --------------------------------------------------------------
--- 统计盟友城邦数量、总人口、总单位数
---------------------------------------------------------------
-function HanCountCityStatesData(iPlayer)
-	local player = Players[iPlayer]
-	local g_Allies = {}
-
-	if player:GetMinorAllyCount() > 0 then
-		local g_MinorCivsAndPopWithMajor = Han_AllyCityStateData(iPlayer);
-		local numAllies = player:GetMinorAllyCount()
-		local pops = 0
-		local numUnits = 0
-		
-		for i = 1, #g_MinorCivsAndPopWithMajor, 1 do
-			pops = pops + g_MinorCivsAndPopWithMajor[i][2]
-			numUnits = numUnits + g_MinorCivsAndPopWithMajor[i][4]
-		end
-		g_Allies = {numAllies, pops, numUnits}
-	else
-		return false
-	end
-
-	return g_Allies
-end
 -- 都护府：按“本城管辖的份”结算一次（文化/食物/产能各按份累加）
 function HanDuhuCityYields(iPlayer, iCity)
 	local player = Players[iPlayer]
@@ -945,21 +922,6 @@ function HanDuhuCityYields(iPlayer, iCity)
 		iProd = iProd + 4 * math.ceil(math.log(iUnits + 1)) * (1 + iEra)
 	end
 	return iCulture, iFood, iProd, #tMine
-end
-
--- 都护府：维护费（每份 = 名次(1/2/3) + 5×时代）
-function HanDuhuUpkeep(iPlayer)
-	local iEra = Players[iPlayer]:GetCurrentEra()
-	local iSum = 0
-	local tClaims = HanDuhuClaims(iPlayer)
-	for _, tMine in pairs(tClaims.byCity) do
-		for k = 1, #tMine do
-			local iRank = tMine[k].rank or 1
-			if iRank > 3 then iRank = 3 end
-			iSum = iSum + iRank + 5 * iEra
-		end
-	end
-	return iSum
 end
 
 --==========================================================================================================================
@@ -1392,13 +1354,6 @@ function HanDuhuDoTurn(iPlayer)
 	HanDuhuRefreshUpkeep(iPlayer)
 	HanDuhuRefreshGuard(iPlayer)
 	HanDuhuDumpDebug(iPlayer)
-end
-
--- 维护费 / 护城建筑要跟得上变化：建成都护府、占领城市、拿政策、进时代、读盘、回合开始都刷新
-function HanDuhuRefreshHooks()
-	HanDuhuCleanPuppetDuhu(Game.GetActivePlayer())
-	HanDuhuRefreshUpkeep(Game.GetActivePlayer())
-	HanDuhuRefreshGuard(Game.GetActivePlayer())
 end
 
 GameEvents.CityConstructed.Add(function(iPlayer, iCity, iBuilding)

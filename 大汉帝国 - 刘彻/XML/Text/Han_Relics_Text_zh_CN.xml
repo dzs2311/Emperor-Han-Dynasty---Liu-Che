@@ -69,21 +69,13 @@
 
 		<!-- 主题加成 -->
 
-		<Row Tag="TXT_KEY_HAN_MIFU_THEME_1">
-			<Text>汉家同代：秘府内同一时代文物三件以上</Text>
-		</Row>
-
-		<!-- 宝库界面：整理按钮 -->
+<!-- 宝库界面：整理按钮 -->
 
 		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY">
 			<Text>整理秘府</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_TIP">
-			<Text>将散落各城的汉家[ICON_HAN_RELIC]宝物收回秘府，并按收藏顺序排列。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_OK">
+<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_OK">
 			<Text>整理完毕：收回 {1_Num} 件</Text>
 		</Row>
 
@@ -155,6 +147,9 @@
 
 		<Row Tag="TXT_KEY_HAN_SHANGFANG_THEME_1">
 			<Text>尚方 · 异代</Text>
+		</Row>
+			<Row Tag="TXT_KEY_HAN_GW_CREATOR">
+			<Text>汉家</Text>
 		</Row>
 	</Language_zh_CN>
 </GameData>

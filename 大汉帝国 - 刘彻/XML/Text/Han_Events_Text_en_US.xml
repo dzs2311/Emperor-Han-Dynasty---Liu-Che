@@ -2131,9 +2131,5 @@
 			<Text>Achieved early · this [ICON_HAN_CHRON]era gains +1 progress</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_CAPTION">
-			<Text>Han Chronicle</Text>
-		</Row>
-
-	</Language_en_US>
+</Language_en_US>
 </GameData>

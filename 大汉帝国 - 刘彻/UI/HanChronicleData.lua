@@ -201,9 +201,6 @@ end
 
 function HanChronicleData.GetMaxWarPoints() return maxPointsByPrefix("WAR_") end
 function HanChronicleData.GetMaxServicePoints() return maxPointsByPrefix("SVC_") end
-function HanChronicleData.GetMaxMeritPoints()
-	return HanChronicleData.GetMaxWarPoints() + HanChronicleData.GetMaxServicePoints()
-end
 
 local SCRIPT_PREFIX = "HANCHRON="
 local ALLY_PREFIX = "HANCHRON_ALLIES="
@@ -211,7 +208,6 @@ local HOU_MASK_PREFIX = "HANCHRON_HOUMASK="
 local MIGRATION2_PREFIX = "HANCHRON_MIGRATED2="
 local MIGRATION_PREFIX = "HANCHRON_MIGRATED="
 local ERA_PREFIX = "HANCHRON_ERA="
-local MAX_WU_LEVEL = 11
 
 local function NewZeroCounters()
 	local counters = {}
@@ -717,11 +713,6 @@ function HanChronicleData.GetServicePoints()
 		+ math.min(counters.SVC_EVENT, COUNTER_DEFS.SVC_EVENT.cap) * COUNTER_DEFS.SVC_EVENT.points
 end
 
--- 仅为旧调用兼容保留；纪年与科技时代已脱钩，不再提供保底。
-function HanChronicleData.GetEraFloor()
-	return 0
-end
-
 function HanChronicleData.GetMeritPoints()
 	return HanChronicleData.GetWarPoints() + HanChronicleData.GetServicePoints()
 end
@@ -801,21 +792,6 @@ function HanChronicleData.GetNextEra()
 	return ERAS[HanChronicleData.GetEraIndex() + 2]
 end
 
-function HanChronicleData.GetProgress()
-	local points = HanChronicleData.GetPoints()
-	local era = HanChronicleData.GetEra()
-	local nextEra = HanChronicleData.GetNextEra()
-	local currentThreshold = era.threshold
-	if nextEra == nil then
-		return points, currentThreshold, nil, 1
-	end
-
-	local nextThreshold = nextEra.threshold
-	local progress = (points - currentThreshold) / (nextThreshold - currentThreshold)
-	progress = math.max(0, math.min(1, progress))
-	return points, currentThreshold, nextThreshold, progress
-end
-
 function HanChronicleData.GetWeiMax()
 	return HanChronicleData.GetEra().wei
 end
@@ -833,52 +809,6 @@ end
 
 function HanChronicleData.GetTotalHouCap()
 	return HanChronicleData.GetNormalHouCount() + 1
-end
-
-local function FindWuEra(level)
-	for i = 1, #ERAS do
-		if ERAS[i].wu == level then
-			return ERAS[i]
-		end
-	end
-	return nil
-end
-
-function HanChronicleData.CanBuyWu(level)
-	if type(level) ~= "number" or level ~= level then
-		return false
-	end
-	if level < 8 then
-		return true
-	end
-	if level > MAX_WU_LEVEL or level ~= math.floor(level) then
-		return false
-	end
-
-	local era = FindWuEra(level)
-	if era == nil then
-		return false
-	end
-	return HanChronicleData.GetPoints() >= era.threshold
-end
-
--- 返回门槛点数与可本地化的纪年 nameKey；无门槛或非法等级时名称为 nil。
-function HanChronicleData.GetWuRequirement(level)
-	if type(level) ~= "number" or level ~= level then
-		return nil, nil
-	end
-	if level < 8 then
-		return 0, nil
-	end
-	if level > MAX_WU_LEVEL or level ~= math.floor(level) then
-		return nil, nil
-	end
-
-	local era = FindWuEra(level)
-	if era == nil then
-		return nil, nil
-	end
-	return era.threshold, era.nameKey
 end
 
 function HanChronicleData.NotifyChanged()
@@ -1057,13 +987,4 @@ function HanChronicleData.NoteMerit(key, ctx)
 	local name = (type(ctx) == "string") and ctx or ""
 	name = string.gsub(name, "[|:]", " ")      -- 存档分隔符不能出现
 	return HanChronicleData.AddLog(kind, key, name)
-end
-
--- 清空（调试用）
-function HanChronicleData.ResetLog()
-	local p = ActivePlayer()
-	if not p then return false end
-	return pcall(function()
-		p:SetScriptData(ReplaceValue(p:GetScriptData() or "", LOG_PREFIX, ""))
-	end)
 end

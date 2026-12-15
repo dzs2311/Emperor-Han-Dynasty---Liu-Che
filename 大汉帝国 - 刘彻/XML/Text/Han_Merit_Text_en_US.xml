@@ -12,11 +12,7 @@
 			<Text>Buy Rank</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_MERIT_BUY_OK">
-			<Text>Bought: %s (%d Gold)</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_CLOSE">
+<Row Tag="TXT_KEY_HAN_MERIT_CLOSE">
 			<Text>Close</Text>
 		</Row>
 
@@ -40,23 +36,7 @@
 			<Text>Convert</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_MERIT_CONV_OK">
-			<Text>Converted: Qianfu → Wu Dafu (level 8), [ICON_HAN_WAR]war merit resumes</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_ELITE_START">
-			<Text>Elite unit born: %s ([ICON_HAN_MIL]Military rank 9)</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_FOOT2">
-			<Text>[ICON_HAN_GUARD]Guards (level 11) take an extra slot; slots rise by 1 per [ICON_HAN_CHRON]era from Jianyuan.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_GOLD_NOT_ENOUGH">
-			<Text>[ICON_GOLD]Not enough Gold.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_MAX">
+<Row Tag="TXT_KEY_HAN_MERIT_MAX">
 			<Text>Top rank</Text>
 		</Row>
 
@@ -76,47 +56,11 @@
 			<Text>Commoner</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_MERIT_PROMOTE">
-			<Text>Promotion: %s ([ICON_HAN_MIL]Military rank %d)</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_TAB_ALL">
-			<Text>All</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_TAB_HOU">
-			<Text>Eligible for [ICON_HAN_HOU]Marquis</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_TAB_MIL">
-			<Text>[ICON_HAN_MIL]Military rank</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_TAB_WU">
-			<Text>[ICON_HAN_WU]Martial rank</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_TITLE_OVERVIEW">
-			<Text>Peerage Overview</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_UNBOUGHT">
+<Row Tag="TXT_KEY_HAN_MERIT_UNBOUGHT">
 			<Text>Not bought</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_MERIT_WARN_CONVERTED">
-			<Text>Converted: Qianfu → Wu Dafu, [ICON_HAN_WAR]war merit accumulates again</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_WARN_FREEZE">
-			<Text>Buying a rank freezes [ICON_HAN_WAR]war merit; Qianfu can convert once</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_WARN_FROZEN">
-			<Text>[ICON_HAN_WAR]War merit frozen; Qianfu can convert once</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_WU">
+<Row Tag="TXT_KEY_HAN_MERIT_WU">
 			<Text>[ICON_HAN_WU]Martial rank</Text>
 		</Row>
 
@@ -312,55 +256,15 @@
 			<Text>[ICON_HAN_HOU]Marquis · Seat</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_MERIT_HOU_RULE">
-			<Text>Any track at level 11 + a free [ICON_HAN_HOU]Marquis seat</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_HOU_COUNT">
-			<Text>[ICON_HAN_HOU]Marquis seats</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_HOU_GONG">
-			<Text>[ICON_HAN_HOU]Enfeoff Cost</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_HOU_ENFEOFF">
-			<Text>Enfeoff</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_DETAIL">
-			<Text>Detailed panel</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_SIMPLE">
-			<Text>Compact card</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_EXPAND">
+<Row Tag="TXT_KEY_HAN_MERIT_EXPAND">
 			<Text>Expand</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_MERIT_COLLAPSE">
-			<Text>Collapse</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_MERIT_SCREEN_TITLE">
-			<Text>Han Noble Titles</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_HEADER">
-			<Text>[ICON_HAN_HOU]Marquisate</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_ROSTER">
+<Row Tag="TXT_KEY_HAN_HOU_ROSTER">
 			<Text>[ICON_HAN_HOU]Marquis Roster</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_USED_FMT">
-			<Text>Enfeoffed {1_Num} / {2_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_EMPTY">
+<Row Tag="TXT_KEY_HAN_HOU_EMPTY">
 			<Text>Vacant</Text>
 		</Row>
 
@@ -388,11 +292,7 @@
 			<Text>Grant a Fief</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_PICK_CITY">
-			<Text>Choose a city (commandery seat excluded)</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_CONFIRM">
+<Row Tag="TXT_KEY_HAN_HOU_CONFIRM">
 			<Text>Enfeoff</Text>
 		</Row>
 
@@ -400,11 +300,7 @@
 			<Text>Back</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_COND">
-			<Text>Requirements</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_COND_RANK">
+<Row Tag="TXT_KEY_HAN_HOU_COND_RANK">
 			<Text>Rank 11 or higher</Text>
 		</Row>
 
@@ -412,35 +308,7 @@
 			<Text>Slots available</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_COND_UNIT">
-			<Text>Unit alive</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_SEAT">
-			<Text>Seat</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_COUNTY">
-			<Text>County</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_TAKEN">
-			<Text>Enfeoffed</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_FIXED_CITY">
-			<Text>Reserved slot is fixed to Chang'an</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_FOOT1">
-			<Text>The plot becomes the [ICON_HAN_HOU]marquisate fief; one slot is consumed</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_FOOT2">
-			<Text>[ICON_HAN_HOU]Enfeoffment is permanent</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_DETAIL_TITLE">
+<Row Tag="TXT_KEY_HAN_HOU_DETAIL_TITLE">
 			<Text>[ICON_HAN_HOU]Marquisate</Text>
 		</Row>
 
@@ -488,11 +356,7 @@
 			<Text>Revoke</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_DEMO_HINT">
-			<Text>Plot picker pending</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_COND_RING">
+<Row Tag="TXT_KEY_HAN_HOU_COND_RING">
 			<Text>Within 3 tiles of the seat</Text>
 		</Row>
 
@@ -580,11 +444,7 @@
 			<Text>Title: {1_Text}　{2_Text} · {3_Text}</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_COL_JUN">
-			<Text>Commandery</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_CANDENY">
+<Row Tag="TXT_KEY_HAN_HOU_CANDENY">
 			<Text>Requirement</Text>
 		</Row>
 
@@ -600,15 +460,7 @@
 			<Text>[ICON_HAN_HOU]Marquisate</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_KV_BONUS">
-			<Text>Bonus</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_KV_LORD">
-			<Text>Founder</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_SEC_HIST">
+<Row Tag="TXT_KEY_HAN_HOU_SEC_HIST">
 			<Text>HISTORY</Text>
 		</Row>
 
@@ -628,19 +480,7 @@
 			<Text>—</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_LORD_FIRST">
-			<Text>Founding [ICON_HAN_HOU]marquis</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_PV_HEADER">
-			<Text>FIEF PREVIEW</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_PV_NOTE">
-			<Text>The plot becomes the fief; one slot is used. [ICON_HAN_HOU]A marquis may not be re-enfeoffed elsewhere, but may develop strategic resources.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_CHANGPING_COUNTY">
+<Row Tag="TXT_KEY_HAN_HOU_CHANGPING_COUNTY">
 			<Text>Changping</Text>
 		</Row>
 
@@ -684,11 +524,7 @@
 			<Text>Total</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_HOU_MINIMAP_CAP">
-			<Text>Surroundings</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_HOU_JUN_LIST">
+<Row Tag="TXT_KEY_HAN_HOU_JUN_LIST">
 			<Text>Fief in this commandery: [ICON_HAN_HOU]{1_Str}</Text>
 		</Row>
 
