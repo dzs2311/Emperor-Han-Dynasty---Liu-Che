@@ -126,7 +126,7 @@ end
 --   一、列侯（有侯位的单位）—— 没有就整块隐藏，下面两块自动上移
 --   二、军功爵   三、武功爵
 local RANK_HDR_X = { 40, 256, 358, 484, 630 }
-local RANK_ROW_H = 30
+local RANK_ROW_H = 30   -- 行模板 OvRankRow 高 28 + 行线
 
 local function PlaceRankBlock(titleID, hdrIDs, scrollID, stackID, top, scrollH)
 	local t = Controls[titleID]
@@ -217,11 +217,18 @@ local function RenderRankPage()
 	end
 	g_RankIM:ResetInstances()
 
-	-- 爵位图标：军功爵 → 格 (mil-1)，武功爵 → 格 (11+wu)
+	-- 爵位图标：字体图标 ICON_PROMOTION_HAN_MERIT_01..23
+	--   军功爵 1-12 → 01-12；武功爵 1-11 → 13-23
+	--   字体图标不依赖图集档位，不会像 Image + IconHookup 那样被裁成色块。
 	local function RankIcon(ctl, route, lv)
 		if ctl == nil then return end
-		local pi = (route == "MIL") and (lv - 1) or (11 + lv)
-		pcall(function() IconHookup(pi, 32, "Han_Merit_atlas", ctl) end)
+		lv = tonumber(lv) or 0
+		if lv <= 0 then ctl:SetText("") return end
+		local n = (route == "MIL") and lv or (12 + lv)
+		if n < 1 or n > 23 then ctl:SetText("") return end
+		pcall(function()
+			ctl:SetText("[ICON_PROMOTION_HAN_MERIT_" .. string.format("%02d", n) .. "]")
+		end)
 	end
 
 	-- 列侯组（只有存在侯位时才显示）
@@ -231,7 +238,7 @@ local function RenderRankPage()
 	g_HouRankIM:ResetInstances()
 	for _, it in ipairs(houList) do
 		local row = g_HouRankIM:GetInstance()
-		RankIcon(row.RankIcon, "MIL", it.mil)
+		RankIcon(row.RankIconTxt, "MIL", it.mil)
 		row.RankName:SetText(it.unit:GetName())
 		row.RankKind:SetText(it.kind)
 		-- 列侯图标放在「当前爵位」列（不再占后面的标记列）
@@ -256,7 +263,7 @@ local function RenderRankPage()
 	for _, it in ipairs(list) do
 		if it.mil > 0 and not it.hou then
 			local row = g_RankIM:GetInstance()
-			RankIcon(row.RankIcon, "MIL", it.mil)
+			RankIcon(row.RankIconTxt, "MIL", it.mil)
 			row.RankName:SetText(it.unit:GetName())
 			row.RankKind:SetText(it.kind)
 			row.RankTitle:SetText(HanMeritData.MilName(it.mil) .. " " .. it.mil)
@@ -296,7 +303,7 @@ local function RenderRankPage()
 	for _, it in ipairs(list) do
 		if it.wu > 0 then
 			local row = g_RankWuIM:GetInstance()
-			RankIcon(row.RankIcon, "WU", it.wu)
+			RankIcon(row.RankIconTxt, "WU", it.wu)
 			row.RankName:SetText(it.unit:GetName())
 			row.RankKind:SetText(it.kind)
 			row.RankTitle:SetText(HanMeritData.WuName(it.wu) .. " " .. it.wu)
