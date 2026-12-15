@@ -232,7 +232,7 @@
 			<Text>册封</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WAR_CITY">
-			<Text>攻取</Text>
+			<Text>拔城</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WAR_ELITE">
 			<Text>精锐</Text>
@@ -256,7 +256,7 @@
 			<Text>建城</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_EVENT">
-			<Text>载入</Text>
+			<Text>入卷</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_MIL">
 			<Text>军功</Text>
