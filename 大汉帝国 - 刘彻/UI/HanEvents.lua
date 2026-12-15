@@ -117,12 +117,12 @@ local function SetOption(slot, phraseKey, selectable, tipKey, eff)
 	end)
 end
 
--- 诗句按行拆成 Label（见 XML 注释），行高 22。
--- 这里按实际行数铺开：中文 2 行 44，英文最多 4 行 88。
+-- 诗句固定两行（中英文都是），一行一个 Label（见 XML 注释），行高 22。
 local POEM_LINE_H = 22
-local POEM_MAX_LINES = 4
+local POEM_LINES = 2
 
--- 按 [NEWLINE] 拆行，写入 PoemLine1..4；返回实际行数（至少 2，保证版面稳定）
+-- 按 [NEWLINE] 拆行写入 PoemLine1/2。
+--   文本一律按两行写；万一有多余断行，用空格并进第二行，避免溢出。
 local function FillPoem(tPoem)
 	local lines = {}
 	local s = tPoem or ""
@@ -135,7 +135,12 @@ local function FillPoem(tPoem)
 		lines[#lines + 1] = s:sub(1, p - 1)
 		s = s:sub(p + 9)
 	end
-	for i = 1, POEM_MAX_LINES do
+	if #lines > POEM_LINES then
+		local extra = {}
+		for i = POEM_LINES + 1, #lines do extra[#extra + 1] = lines[i] end
+		lines[POEM_LINES] = lines[POEM_LINES] .. " " .. table.concat(extra, " ")
+	end
+	for i = 1, POEM_LINES do
 		local ctrl = Controls["PoemLine" .. i]
 		if ctrl ~= nil then
 			local v = lines[i]
@@ -148,13 +153,11 @@ local function FillPoem(tPoem)
 			end
 		end
 	end
-	local n = #lines
-	if n < 2 then n = 2 end
-	return n
 end
 
--- 其余控件（出处/分隔线/甲乙/提前达成提示/面板）整体跟随诗句高度
-local function ApplyLayout(poemH)
+-- 其余控件（出处/分隔线/甲乙/提前达成提示/面板）按固定两行诗句排布
+local function ApplyLayout()
+	local poemH = POEM_LINES * POEM_LINE_H
 	local sourceTop = 268 + poemH + 6
 	local dividerTop = sourceTop + 18 + 8
 	local optionA = dividerTop + 12
@@ -209,11 +212,10 @@ local function Render(id)
 	Try("title", function()
 		Controls.EventTitleLabel:SetText(tTitle .. "　·　" .. tEra)
 	end)
-	local nPoemLines = 2
-	Try("poem", function() nPoemLines = FillPoem(tPoem) end)
+	Try("poem", function() FillPoem(tPoem) end)
 	Try("source", function() Controls.SourceLabel:SetText("—— " .. tSrc .. " ——") end)
 	-- 弹窗不再显示触发条件（条件统一在总览的纪事长卷里查看）
-	Try("layout", function() ApplyLayout(nPoemLines * POEM_LINE_H) end)
+	Try("layout", function() ApplyLayout() end)
 
 	SetOption("A", K("_A_PHRASE", id),
 		HanEventsEffects.IsSelectable(ev.a), K("_A_TIP", id), ev.a)

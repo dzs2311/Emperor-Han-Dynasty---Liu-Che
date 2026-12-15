@@ -18,7 +18,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_POEM">
-			<Text>A great wind rose, the clouds flew wild;[NEWLINE]my power reached the seas, and I came home.[NEWLINE]Where shall I find brave warriors to guard the four quarters!</Text>
+			<Text>A great wind rose, the clouds flew wild; my power reached the seas.[NEWLINE]Where now are the brave warriors to guard the four quarters?</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_TRIG">
@@ -138,7 +138,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_POEM">
-			<Text>The sun rises in the southeast,[NEWLINE]shining on the house of the Qin.[NEWLINE]The Qin have a lovely daughter, and she calls herself Luofu.</Text>
+			<Text>The sun rises in the southeast, shining on the house of Qin.[NEWLINE]The Qin have a lovely daughter, and she calls herself Luofu.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_TRIG">
@@ -218,7 +218,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_POEM">
-			<Text>Man's years fall short of a hundred,[NEWLINE]yet he carries a thousand years of care.[NEWLINE]Brief the days, long the nights - why not take up the candle and wander?</Text>
+			<Text>Man's years fall short of a hundred;[NEWLINE]yet he bears a thousand years of care - take the candle and roam.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_TRIG">
@@ -258,7 +258,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_POEM">
-			<Text>The moon of Qin, the passes of Han;[NEWLINE]a ten-thousand-li march, and the men have not returned.[NEWLINE]If only the Flying General still held the Dragon City,[NEWLINE]no barbarian horse would cross the Yin Mountains.</Text>
+			<Text>The moon of Qin, the passes of Han - ten thousand li, no return.[NEWLINE]Were the Flying General still here, no horse would cross the Yin.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_TRIG">
@@ -658,7 +658,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_POEM">
-			<Text>In the Yuanjia years they acted in haste,[NEWLINE]sealed Langjuxu,[NEWLINE]and won only a panicked glance to the north.</Text>
+			<Text>In the Yuanjia years they acted in haste, sealed Langjuxu,[NEWLINE]and won only a panicked glance to the north.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_TRIG">
@@ -778,7 +778,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_POEM">
-			<Text>Driving the cart to the east gate,[NEWLINE]I look far off at the graves north of the wall.[NEWLINE]How the white poplars rustle, with pine and cypress lining the broad road.</Text>
+			<Text>Out through the east gate I gaze at the graves beyond the wall.[NEWLINE]White poplars rustle, pine and cypress lining the broad road.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_TRIG">
@@ -898,7 +898,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_POEM">
-			<Text>South of the river lotus may be picked,[NEWLINE]the lotus leaves so lush and full.[NEWLINE]Fish sport among the lotus leaves.</Text>
+			<Text>South of the river lotus may be picked, the leaves so lush and full;[NEWLINE]fish sport among the lotus leaves.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_TRIG">
@@ -1018,7 +1018,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_POEM">
-			<Text>In the north there is a beauty,[NEWLINE]peerless and standing alone.[NEWLINE]One glance topples a city, a second topples a realm.</Text>
+			<Text>In the north there is a beauty, peerless and standing alone.[NEWLINE]One glance topples a city, a second topples a realm.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_TRIG">
@@ -1098,7 +1098,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_POEM">
-			<Text>A hundred streams run east to the sea -[NEWLINE]when do they ever turn west again?[NEWLINE]If in youth you make no effort,[NEWLINE]in age you will grieve in vain.</Text>
+			<Text>A hundred streams run east to the sea - when do they ever turn west?[NEWLINE]If in youth you make no effort, in age you will grieve in vain.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_TRIG">
@@ -1258,7 +1258,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_POEM">
-			<Text>Peacocks fly southeast,[NEWLINE]pausing every five li.[NEWLINE]At thirteen she could weave silk, at fourteen she learned to cut clothes.</Text>
+			<Text>Peacocks fly southeast, pausing every five li.[NEWLINE]At thirteen she wove silk; at fourteen she learned to cut clothes.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_TRIG">
@@ -1298,7 +1298,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_POEM">
-			<Text>Unless the mountains are levelled and the rivers run dry,[NEWLINE]winter thunder rolls and summer brings snow,[NEWLINE]and heaven and earth join - only then would I break with you.</Text>
+			<Text>Unless the mountains are levelled and the rivers run dry,[NEWLINE]winter thunder, summer snow - only then would I break with you.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_TRIG">
@@ -1498,7 +1498,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_POEM">
-			<Text>Dew on the shallot leaves - how soon it dries![NEWLINE]It dries, and tomorrow falls again;[NEWLINE]but when a man has died, when does he ever return?</Text>
+			<Text>Dew on the shallot leaves - how soon it dries![NEWLINE]It dries, and tomorrow falls again; but a dead man never returns.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_TRIG">
@@ -1618,7 +1618,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_POEM">
-			<Text>Is it her, or is it not?[NEWLINE]I stand and gaze -[NEWLINE]why does she come so slowly, so late?</Text>
+			<Text>Is it her, or is it not? I stand and gaze -[NEWLINE]why does she come so slowly, so late?</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_TRIG">

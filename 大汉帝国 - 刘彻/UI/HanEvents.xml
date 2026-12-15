@@ -11,16 +11,16 @@
        · 分隔线 bar340x2.dds（与旧弹窗同款）
        · 不用 Label:SetColor(Vector4) 之类没有先例的方法；置灰用独立 Label 显隐
 
-     面板 560×480/510（中文紧凑/英文诗意区）。竖直节奏（自上而下）：
+     面板固定 560×494（中英文一致，诗句恒两行）。竖直节奏（自上而下）：
        绿条     0..40
        配图     56..232      440×176
        事件名   240
-       诗句     268 起，每行 22（中文 2 行=44；英文 2/3/4 行=44/66/88）
-       出处     诗句底 +6
-       分隔线   出处 +26
-       甲       分隔线 +12 .. +46
-       乙       甲 +46 .. +80
-       提示行   乙 +40 起（仅提前达成时显示）
+       诗句     268..312     （固定两行，每行 22）
+       出处     318
+       分隔线   344
+       甲       356..390
+       乙       402..436
+       提示行   442..460     （仅提前达成时显示）
        底部留白 34px（面板下沿是厚框，留少了会贴着乙按钮）
 
      「提前达成」提示：Anchor="C,B" Offset 0,2 —— 贴在面板内侧底边，
@@ -54,19 +54,13 @@
 		<Label ID="EventTitleLabel" Anchor="C,T" Offset="0,240" Size="500,22"
 		       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
 
-		<!-- 诗句：**一行一个 Label**。
-		     Civ5 的 Label 单行时按锚点水平居中，一旦文本里带 [NEWLINE] 变成多行，
-		     就退化成「文本框内左对齐」——诗句恰好恒为多行，所以必须按行拆开。
-		     行高 22：中文恒 2 行（44）；英文 2~4 行（44/66/88），
-		     行数由 HanEvents.lua 数 [NEWLINE] 决定，显隐与面板高度都跟着走。 -->
+		<!-- 诗句：固定两行（中英文一致），**一行一个 Label**。
+		     多行 Label 会退化成「文本框内左对齐」，拆成单行 Label 才按锚点居中。
+		     面板高度也因此固定，不再随行数变。 -->
 		<Container ID="PoemBox" Anchor="C,T" Offset="0,268" Size="440,44">
 			<Label ID="PoemLine1" Anchor="C,T" Offset="0,0"  Size="440,22"
 			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
 			<Label ID="PoemLine2" Anchor="C,T" Offset="0,22" Size="440,22"
-			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
-			<Label ID="PoemLine3" Anchor="C,T" Offset="0,44" Size="440,22" Hidden="True"
-			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
-			<Label ID="PoemLine4" Anchor="C,T" Offset="0,66" Size="440,22" Hidden="True"
 			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
 		</Container>
 
