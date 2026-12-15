@@ -166,11 +166,32 @@ end
 local function ShortEffect(key)
 	local txt = Locale.ConvertTextKey(key)
 	if not txt or txt == key or txt == "" then return "" end
-	if Utf8Len(txt) <= 22 then return txt end
-	local cut = Utf8Sub(txt, 24)
-	local p = cut:match("^(.+)[；;]")
-	if p then return p end
-	return Utf8Sub(txt, 22) .. "…"
+	-- 只按分号取第一段。
+	--   旧实现按「字符数」硬截，会把 [COLOR_POSITIVE_TEXT]/[ICON_x] 这类标记切成两半；
+	--   Civ5 遇到没闭合的标记会把后面整段吞掉，于是只剩「攻击时」这样的残句。
+	--   另外 Lua 的字符串模式是**按字节**匹配的，不能用 "[^；;]" 这种字节类（中文的
+	--   EF/BC/9B 字节会被当成 ；），必须用 plain find 定位分隔符再 sub。
+	local p1 = txt:find("；", 1, true)
+	local p2 = txt:find(";", 1, true)
+	local cut = math.min(p1 or #txt + 1, p2 or #txt + 1)
+	local out = (cut <= #txt) and txt:sub(1, cut - 1) or txt
+	-- 可见长度（去掉标记后）超长时，按「标记整体 / 整字」安全截断，绝不切在标记中间
+	local vis = out:gsub("%[[^%]]*%]", "")
+	if Utf8Len(vis) <= 30 then return out end
+	local res, n, i = {}, 0, 1
+	while i <= #out and n < 30 do
+		local tag = out:match("^%[[^%]]*%]", i)
+		if tag then
+			res[#res + 1] = tag
+			i = i + #tag
+		else
+			local ch = out:sub(i, i):match("^[%z\1-\127\194-\244][\128-\191]*") or out:sub(i, i)
+			res[#res + 1] = ch
+			n = n + 1
+			i = i + #ch
+		end
+	end
+	return table.concat(res) .. "…"
 end
 
 local function ShowPromosInner(route, lv)
