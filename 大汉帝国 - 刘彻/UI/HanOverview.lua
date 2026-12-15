@@ -23,6 +23,7 @@ local g_RankRowUid = {}
 local g_RankWired = {}
 
 local g_RankIM = nil
+local g_HouRankIM = nil
 local g_RankWuIM = nil
 local g_MeritIM = nil
 local g_SvcIM = nil
@@ -121,13 +122,87 @@ local function CollectRankedUnits()
 	return out
 end
 
+--==================== 爵位页三段布局 ====================
+--   一、列侯（有侯位的单位）—— 没有就整块隐藏，下面两块自动上移
+--   二、军功爵   三、武功爵
+local RANK_HDR_X = { 40, 256, 358, 484, 630 }
+local RANK_ROW_H = 30
+
+local function PlaceRankBlock(titleID, hdrIDs, scrollID, stackID, top, scrollH)
+	local t = Controls[titleID]
+	if t then t:SetOffsetVal(40, top) end
+	for i, id in ipairs(hdrIDs) do
+		local c = Controls[id]
+		if c then c:SetOffsetVal(RANK_HDR_X[i], top + 22) end
+	end
+	local sc = Controls[scrollID]
+	if sc then
+		sc:SetOffsetVal(36, top + 42)
+		sc:SetSizeVal(928, scrollH)
+	end
+	local st = Controls[stackID]
+	if st then st:SetSizeVal(909, scrollH) end
+end
+
+local function HideRankBlock(titleID, hdrIDs, scrollID)
+	local t = Controls[titleID]
+	if t then t:SetHide(true) end
+	for _, id in ipairs(hdrIDs) do
+		local c = Controls[id]
+		if c then c:SetHide(true) end
+	end
+	local sc = Controls[scrollID]
+	if sc then sc:SetHide(true) end
+end
+
+local function ShowRankBlock(titleID, hdrIDs, scrollID)
+	local t = Controls[titleID]
+	if t then t:SetHide(false) end
+	for _, id in ipairs(hdrIDs) do
+		local c = Controls[id]
+		if c then c:SetHide(false) end
+	end
+	local sc = Controls[scrollID]
+	if sc then sc:SetHide(false) end
+end
+
+local function LayoutRankSections(houN)
+	local houHdr = { "HouH1", "HouH2", "HouH3", "HouH4" }
+	local milHdr = { "MilH1", "MilH2", "MilH3", "MilH4", "MilH5" }
+	local wuHdr  = { "WuH1",  "WuH2",  "WuH3",  "WuH4" }
+	local milTop, milH, wuTop
+
+	if houN > 0 then
+		local vis = math.min(houN, 3)
+		local houScrollH = vis * RANK_ROW_H + 4
+		ShowRankBlock("HouTitle", houHdr, "HouScroll")
+		PlaceRankBlock("HouTitle", houHdr, "HouScroll", "HouStack", 110, houScrollH)
+		milTop = 110 + 42 + houScrollH + 10
+		milH = 150
+	else
+		HideRankBlock("HouTitle", houHdr, "HouScroll")
+		milTop = 110
+		milH = 224
+	end
+
+	PlaceRankBlock("RankMilTitle", milHdr, "RankMilScroll", "RankMilStack", milTop, milH)
+	wuTop = milTop + 42 + milH + 10
+	local wuH = (houN > 0) and 150 or 218
+	PlaceRankBlock("RankWuTitle", wuHdr, "RankWuScroll", "RankWuStack", wuTop, wuH)
+end
+
 local function RenderRankPage()
 	local list = CollectRankedUnits()
 	local milN, wuN = 0, 0
 	for _, it in ipairs(list) do
-		if it.mil > 0 then milN = milN + 1 end
+		if it.mil > 0 and not it.hou then milN = milN + 1 end
 		if it.wu > 0 then wuN = wuN + 1 end
 	end
+	local houList = {}
+	for _, it in ipairs(list) do
+		if it.hou then houList[#houList + 1] = it end
+	end
+	LayoutRankSections(#houList)
 	local used = HanHou.UsedCount and HanHou.UsedCount() or 0
 	local houCap = HanHou.GetUnlockedMax and HanHou.GetUnlockedMax() or 7
 	Controls.RankCount:SetText(T("TXT_KEY_HAN_OVW_RANK_SUM", #list, milN, wuN))
@@ -147,9 +222,36 @@ local function RenderRankPage()
 		pcall(function() IconHookup(pi, 32, "Han_Merit_atlas", ctl) end)
 	end
 
+	-- 列侯组（只有存在侯位时才显示）
+	if not g_HouRankIM then
+		g_HouRankIM = InstanceManager:new("OvRankRow", "RankRoot", Controls.HouStack)
+	end
+	g_HouRankIM:ResetInstances()
+	for _, it in ipairs(houList) do
+		local row = g_HouRankIM:GetInstance()
+		RankIcon(row.RankIcon, "MIL", it.mil)
+		row.RankName:SetText(it.unit:GetName())
+		row.RankKind:SetText(it.kind)
+		row.RankTitle:SetText(HanMeritData.MilName(it.mil) .. " " .. it.mil)
+		row.RankProg:SetText(T("TXT_KEY_HAN_OVW_TAG_HOU"))
+		row.RankTag:SetText(it.loc or "")
+		local uid = it.uid
+		g_RankRowUid[row] = uid
+		if not g_RankWired[row] then
+			g_RankWired[row] = true
+			row.RankBtn:RegisterCallback(Mouse.eLClick, function()
+				local id = g_RankRowUid[row]
+				if id ~= nil then LuaEvents.HanMerit_Open(id) end
+			end)
+		end
+	end
+	Controls.HouStack:CalculateSize()
+	Controls.HouStack:ReprocessAnchoring()
+	Controls.HouScroll:CalculateInternalSize()
+
 	-- 军功爵组
 	for _, it in ipairs(list) do
-		if it.mil > 0 then
+		if it.mil > 0 and not it.hou then
 			local row = g_RankIM:GetInstance()
 			RankIcon(row.RankIcon, "MIL", it.mil)
 			row.RankName:SetText(it.unit:GetName())

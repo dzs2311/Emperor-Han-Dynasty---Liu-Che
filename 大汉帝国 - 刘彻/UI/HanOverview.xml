@@ -55,20 +55,37 @@
 			<Label ID="RankCount" Anchor="L,T" Offset="40,84" Size="420,18" ColorSet="Beige_Black_Alpha"/>
 			<Label ID="RankGuards" Anchor="R,T" Offset="40,84" Size="420,18" ColorSet="Beige_Black_Alpha"/>
 
+			<!-- ===== 一、列侯（有侯位的单位）· 无侯位时整块隐藏，下面两块自动上移 ===== -->
+			<Label ID="HouTitle" Anchor="L,T" Offset="40,110" Size="600,18" Font="TwCenMT16"
+			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_HOU_GROUP"/>
+			<Label ID="HouH1" Anchor="L,T" Offset="40,132" Size="210,16" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_UNIT"/>
+			<Label ID="HouH2" Anchor="L,T" Offset="256,132" Size="96,16" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_KIND"/>
+			<Label ID="HouH3" Anchor="L,T" Offset="358,132" Size="120,16" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_RANK"/>
+			<Label ID="HouH4" Anchor="L,T" Offset="484,132" Size="140,16" ColorSet="Beige_Black_Alpha"
+			       String="TXT_KEY_HAN_OVW_MARK"/>
+			<ScrollPanel ID="HouScroll" Anchor="L,T" Offset="36,152" Size="928,64" Vertical="1">
+				<ScrollBar Style="VertSlider" Length="50" Offset="0,18" Anchor="R,T" AnchorSide="O,I"/>
+				<UpButton Style="ScrollBarUp" Offset="0,0" Anchor="R,T" AnchorSide="O,I"/>
+				<DownButton Style="ScrollBarDown" Offset="0,0" Anchor="R,B" AnchorSide="O,I"/>
+				<Stack ID="HouStack" Anchor="L,T" Size="909,64" StackGrowth="Bottom" Padding="2"/>
+			</ScrollPanel>
+
+			<!-- ===== 二、军功爵 ===== -->
 			<Label ID="RankMilTitle" Anchor="L,T" Offset="40,110" Size="600,18" Font="TwCenMT16"
 			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_MIL_GROUP"/>
-			<Label Anchor="L,T" Offset="40,132" Size="210,16" ColorSet="Beige_Black_Alpha"
+			<Label ID="MilH1" Anchor="L,T" Offset="40,132" Size="210,16" ColorSet="Beige_Black_Alpha"
 			       String="TXT_KEY_HAN_OVW_UNIT"/>
-			<Label Anchor="L,T" Offset="256,132" Size="96,16" ColorSet="Beige_Black_Alpha"
+			<Label ID="MilH2" Anchor="L,T" Offset="256,132" Size="96,16" ColorSet="Beige_Black_Alpha"
 			       String="TXT_KEY_HAN_OVW_KIND"/>
-			<Label Anchor="L,T" Offset="358,132" Size="120,16" ColorSet="Beige_Black_Alpha"
+			<Label ID="MilH3" Anchor="L,T" Offset="358,132" Size="120,16" ColorSet="Beige_Black_Alpha"
 			       String="TXT_KEY_HAN_OVW_RANK"/>
-			<Label Anchor="L,T" Offset="484,132" Size="140,16" ColorSet="Beige_Black_Alpha"
+			<Label ID="MilH4" Anchor="L,T" Offset="484,132" Size="140,16" ColorSet="Beige_Black_Alpha"
 			       String="TXT_KEY_HAN_OVW_PROGRESS"/>
-			<Label Anchor="L,T" Offset="630,132" Size="322,16" ColorSet="Beige_Black_Alpha"
+			<Label ID="MilH5" Anchor="L,T" Offset="630,132" Size="322,16" ColorSet="Beige_Black_Alpha"
 			       String="TXT_KEY_HAN_OVW_MARK"/>
-			<!-- 军功爵最多 12 行：给固定可视高（152..376，共 224 = 7 行），超出的滚动，
-			     否则 12 行会一直排到 y=510，压住下面的武功爵区块。 -->
 			<ScrollPanel ID="RankMilScroll" Anchor="L,T" Offset="36,152" Size="928,224" Vertical="1">
 				<ScrollBar Style="VertSlider" Length="188" Offset="0,18" Anchor="R,T" AnchorSide="O,I"/>
 				<UpButton Style="ScrollBarUp" Offset="0,0" Anchor="R,T" AnchorSide="O,I"/>
@@ -76,17 +93,17 @@
 				<Stack ID="RankMilStack" Anchor="L,T" Size="909,224" StackGrowth="Bottom" Padding="2"/>
 			</ScrollPanel>
 
+			<!-- ===== 三、武功爵 ===== -->
 			<Label ID="RankWuTitle" Anchor="L,T" Offset="40,392" Size="600,18" Font="TwCenMT16"
 			       ColorSet="Beige_Black" String="TXT_KEY_HAN_OVW_WU_GROUP"/>
-			<Label Anchor="L,T" Offset="40,414" Size="210,16" ColorSet="Beige_Black_Alpha"
+			<Label ID="WuH1" Anchor="L,T" Offset="40,414" Size="210,16" ColorSet="Beige_Black_Alpha"
 			       String="TXT_KEY_HAN_OVW_UNIT"/>
-			<Label Anchor="L,T" Offset="256,414" Size="96,16" ColorSet="Beige_Black_Alpha"
+			<Label ID="WuH2" Anchor="L,T" Offset="256,414" Size="96,16" ColorSet="Beige_Black_Alpha"
 			       String="TXT_KEY_HAN_OVW_KIND"/>
-			<Label Anchor="L,T" Offset="358,414" Size="120,16" ColorSet="Beige_Black_Alpha"
+			<Label ID="WuH3" Anchor="L,T" Offset="358,414" Size="120,16" ColorSet="Beige_Black_Alpha"
 			       String="TXT_KEY_HAN_OVW_RANK"/>
-			<Label Anchor="L,T" Offset="484,414" Size="322,16" ColorSet="Beige_Black_Alpha"
+			<Label ID="WuH4" Anchor="L,T" Offset="484,414" Size="322,16" ColorSet="Beige_Black_Alpha"
 			       String="TXT_KEY_HAN_OVW_STATE"/>
-			<!-- 武功爵最多 11 行，同样给固定可视高（434..652，共 218 = 6 行） -->
 			<ScrollPanel ID="RankWuScroll" Anchor="L,T" Offset="36,434" Size="928,218" Vertical="1">
 				<ScrollBar Style="VertSlider" Length="182" Offset="0,18" Anchor="R,T" AnchorSide="O,I"/>
 				<UpButton Style="ScrollBarUp" Offset="0,0" Anchor="R,T" AnchorSide="O,I"/>
@@ -95,7 +112,6 @@
 			</ScrollPanel>
 		</Container>
 
-		<!-- ==================== 页二：功勋 ==================== -->
 		<Container ID="PageMerit" Anchor="L,T" Offset="0,0" Size="1000,664" Hidden="True">
 			<Label ID="MeritCount" Anchor="L,T" Offset="40,84" Size="500,18" ColorSet="Beige_Black_Alpha"/>
 			<Label ID="MeritEra" Anchor="R,T" Offset="40,84" Size="420,18" ColorSet="Beige_Black_Alpha"/>

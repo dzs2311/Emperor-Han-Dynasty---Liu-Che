@@ -280,5 +280,9 @@
 		<Row Tag="TXT_KEY_HAN_OVW_TAB_SCROLL">
 			<Text>Scroll</Text>
 		</Row>
+			<Row Tag="TXT_KEY_HAN_OVW_HOU_GROUP">
+			<Text>Marquis Seats</Text>
+		</Row>
+
 	</Language_en_US>
 </GameData>
