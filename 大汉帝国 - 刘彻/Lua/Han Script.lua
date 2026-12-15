@@ -133,7 +133,9 @@ function HanOnUnitDoTurn(playerID, unitID, iPlotX, iPlotY)
         if plot and plot:GetImprovementType() == GameInfoTypes.IMPROVEMENT_SP_HAN_POST then
             -- 驻扎于丝路驿站
             local unitCount = plot:GetNumUnits()
-            local iGold = unit:GetMaxRangedCombatStrength() / 400
+            -- GetMaxRangedCombatStrength 返回的是「显示值」（如 14），不是 ×100 的内部值；
+            -- 文案口径是「远程最大攻击力 / 4」，早期按 ×100 写成 /400 会导致取整后恒为 0。
+            local iGold = unit:GetMaxRangedCombatStrength() / 4
             player:ChangeGold(iGold)
             if player:IsHuman() then
                 local hex = ToHexFromGrid(Vector2(unit:GetX(), unit:GetY()))

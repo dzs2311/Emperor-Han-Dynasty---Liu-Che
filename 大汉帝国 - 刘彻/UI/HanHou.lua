@@ -356,13 +356,11 @@ end
 local LAST_TOTAL  = 0      -- 上次 Candidates 找到的候选总数
 local HOUGUO_ID   = GameInfoTypes.IMPROVEMENT_HAN_HOUGUO
 local REPAIR_COST = 50     -- 界面修复费用（设计文档 §8）
-local STRIP_TURNS = 20     -- 失地满 20 回合可褫夺（设计文档 §4.1）
 local RING        = 3      -- 郡治 3 环内（设计文档 §2.2）
 local LIEHOU_LV   = 12     -- 第 12 阶「列侯」：只能靠册封获得（PROMOTION_HAN_MIL_12）
 
 HanHou.HouguoID  = function() return HOUGUO_ID end
 HanHou.RepairCost = function() return REPAIR_COST end
-HanHou.StripTurns = function() return STRIP_TURNS end
 
 -- 平铺候选：把各郡的地块合并后按「距治所」从近到远排序
 --   UI 用滚动列表展示，不再受「每组最多 N 个」限制
@@ -861,14 +859,6 @@ function HanHou.Strip(slot)
 	SetPD(p, t)
 	HanHou.NotifyChanged()
 	return true, "OK"
-end
-
-function HanHou.Locate(slot)
-	local r = HanHou.Slots()[slot]
-	local plot = HanHou.PlotOf(r)
-	if not plot then return false end
-	UI.LookAt(plot, 1)
-	return true
 end
 
 -- 褫夺是否已可执行（供界面判断按钮显隐）

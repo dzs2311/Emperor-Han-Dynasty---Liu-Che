@@ -83,7 +83,7 @@ local function FillAmount(text, eff)
 	return (text:gsub("#N#", tostring(n or "?")))
 end
 
-local function SetOption(slot, phraseKey, effectText, selectable, tipKey, eff)
+local function SetOption(slot, phraseKey, selectable, tipKey, eff)
 	local ph   = Controls["Option" .. slot .. "Phrase"]
 	local lock = Controls["Option" .. slot .. "Lock"]
 	local btn  = Controls["Option" .. slot]
@@ -179,9 +179,9 @@ local function Render(id)
 	local bCJK = tPoem ~= nil and tPoem:find("[\228-\233]") ~= nil
 	Try("layout", function() ApplyLayout(not bCJK) end)
 
-	SetOption("A", K("_A_PHRASE", id), T(K("_A", id)),
+	SetOption("A", K("_A_PHRASE", id),
 		HanEventsEffects.IsSelectable(ev.a), K("_A_TIP", id), ev.a)
-	SetOption("B", K("_B_PHRASE", id), T(K("_B", id)),
+	SetOption("B", K("_B_PHRASE", id),
 		HanEventsEffects.IsSelectable(ev.b), K("_B_TIP", id), ev.b)
 
 	-- 提前达成提示：事件已达成触发条件但纪年未到

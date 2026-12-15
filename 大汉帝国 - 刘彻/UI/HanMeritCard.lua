@@ -22,8 +22,6 @@ local MilName=HanMeritData.MilName
 local WuName=HanMeritData.WuName
 local GetWei=HanMeritData.GetWeiUsed
 local IsEliteType=HanMeritData.IsEliteType
-local SLOT_PROMOS=HanMeritData.SLOT_PROMOS
-local WU_PROMOS=HanMeritData.WU_PROMOS
 local function SetIcon(ctl,pid)
 	local info=GameInfo.UnitPromotions[pid]
 	if info then IconHookup(info.PortraitIndex,32,info.IconAtlas,ctl) end

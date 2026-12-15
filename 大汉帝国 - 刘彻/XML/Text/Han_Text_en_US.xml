@@ -278,7 +278,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_DUHU_HELP">
-			<Text>[ICON_HAN_DUHU]The Protectorate can only be built in a non-capital city within 10 tiles of an [ICON_CITY_STATE]City-State capital. [NEWLINE][ICON_BULLET]+1 City Level for this city. [NEWLINE][ICON_BULLET]Allied City-States in range become [COLOR_POSITIVE_TEXT][ICON_HAN_VASSAL]vassals[ENDCOLOR]. [NEWLINE][ICON_BULLET]Whenever this city completes a building, trains a unit or buys a tile, each vassal pays out once: [NEWLINE]   [ICON_CULTURE]Culture +4, [ICON_FOOD]Food +4, [ICON_PRODUCTION]Production +4, rising with era; Food and Production scale further with the City-State's population and unit count. [NEWLINE][ICON_BULLET]At most 5 [COLOR_POSITIVE_TEXT][ICON_HAN_SUBJECT]client cities[ENDCOLOR] (puppets) may be held; each pays [ICON_RESEARCH]Science +3 and [ICON_GOLD]Gold +3, also rising with era and population. [NEWLINE][ICON_BULLET]Protected City-States and client cities gain +25 [ICON_STRENGTH]City Defense. [NEWLINE][ICON_BULLET]Each vassal and each client city costs [ICON_GOLD]gold upkeep; higher rank and later era cost more. [NEWLINE][ICON_BULLET]Grants 1 [COLOR_POSITIVE_TEXT]Cifei Archer[ENDCOLOR] when completed.</Text>
+			<Text>[ICON_HAN_DUHU]The Protectorate can only be built in a non-capital city within 10 tiles of an [ICON_CITY_STATE]City-State capital. [NEWLINE][ICON_BULLET]+1 City Level for this city. [NEWLINE][ICON_BULLET]Allied City-States in range become [COLOR_POSITIVE_TEXT][ICON_HAN_VASSAL]vassals[ENDCOLOR]. [NEWLINE][ICON_BULLET]Whenever this city completes a building, trains a unit or buys a tile, each vassal pays out once: [NEWLINE]   [ICON_CULTURE]Culture +4, [ICON_FOOD]Food +4, [ICON_PRODUCTION]Production +4, rising with era; Food and Production scale further with the City-State's population and unit count. [NEWLINE][ICON_BULLET]At most 5 [COLOR_POSITIVE_TEXT][ICON_HAN_SUBJECT]client cities[ENDCOLOR] (puppets) may be held; each pays [ICON_RESEARCH]Science +3 and [ICON_GOLD]Gold +3, also rising with era and population. [NEWLINE][ICON_BULLET]Protected City-States and client cities gain +25 [ICON_STRENGTH]City Defense per protected city (multiple claims stack). [NEWLINE][ICON_BULLET]Each vassal and each client city costs [ICON_GOLD]gold upkeep; higher rank and later era cost more. [NEWLINE][ICON_BULLET]Grants 1 [COLOR_POSITIVE_TEXT]Cifei Archer[ENDCOLOR] when completed.</Text>
 		</Row>
 		<!-- [NEWLINE][ICON_BULLET]When an allied City-State grows in population or trains a military unit, Cultural/Maritime/Militaristic/Mercantile/Religious City-States grant this city [ICON_CULTURE]Culture/[ICON_FOOD]Food/[ICON_PRODUCTION]Production/[ICON_GOLD]Gold/[ICON_PEACE]Faith respectively. -->
 		<!-- [NEWLINE][ICON_BULLET]Allied City-States gain +50 [ICON_STRENGTH]City Defense and +5 to all yields. -->
@@ -507,7 +507,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HAN_ELITE_RIDER_HELP">
-			<Text>[COLOR_YIELD_GOLD]Qimen Guard[ENDCOLOR] is an elite royal guard cavalry unit; you may only build 1.[NEWLINE][ICON_BULLET]You may choose 1 of the two special promotions, [COLOR_YIELD_GOLD]Fury of Changping[ENDCOLOR] and [COLOR_YIELD_GOLD]Champion Cavalier[ENDCOLOR].[NEWLINE][ICON_BULLET]Horse Treading the Xiongnu: +1[ICON_MOVES]Movement, and [ICON_MOVES]Movement is unaffected by terrain; each point of [ICON_MOVES]Movement already used increases [ICON_STRENGTH]Combat Strength by 10%.[NEWLINE][ICON_BULLET]Tiger Guard Retinue: +50% extra damage from The Vast Heaven Has Han, and 3 points of damage reduction.[NEWLINE][ICON_BULLET]Shogun: counter bonuses against heavy cavalry units and armored units within 3 tiles are reduced by 50%.[NEWLINE][ICON_BULLET]Thunderclap: deals 60/40/20% AOE damage to enemy units within 1/2/3 tiles respectively.</Text>
+			<Text>[COLOR_YIELD_GOLD]Qimen Guard[ENDCOLOR] is an elite royal guard cavalry unit; you may only build 1.[NEWLINE][ICON_BULLET]You may choose 1 of the two special promotions, [COLOR_YIELD_GOLD]Fury of Changping[ENDCOLOR] and [COLOR_YIELD_GOLD]Champion Cavalier[ENDCOLOR].[NEWLINE][ICON_BULLET]Horse Treading the Xiongnu: +1[ICON_MOVES]Movement, and [ICON_MOVES]Movement is unaffected by terrain; each point of [ICON_MOVES]Movement already used increases [ICON_STRENGTH]Combat Strength by 10%.[NEWLINE][ICON_BULLET]Tiger Guard Retinue: +50% extra damage from The Vast Heaven Has Han, and 5 points of damage reduction.[NEWLINE][ICON_BULLET]Shogun: counter bonuses against heavy cavalry units and armored units within 3 tiles are reduced by 50%.[NEWLINE][ICON_BULLET]Thunderclap: deals 60/40/20% AOE damage to enemy units within 1/2/3 tiles respectively.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_CIV5_HAN_ELITE_RIDER_TEXT">
@@ -519,7 +519,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_HELP">
-			<Text>[ICON_BULLET]Horse Treading the Xiongnu: +1[ICON_MOVES]Movement, and [ICON_MOVES]Movement is unaffected by terrain; each point of [ICON_MOVES]Movement already used increases [ICON_STRENGTH]Combat Strength by 10%.[NEWLINE][ICON_BULLET]Tiger Guard Retinue: +50% extra damage from The Vast Heaven Has Han, and 3 points of damage reduction.[NEWLINE][ICON_BULLET]Shogun: counter bonuses against heavy cavalry units and armored units within 3 tiles are reduced by 50%.</Text>
+			<Text>[ICON_BULLET]Horse Treading the Xiongnu: +1[ICON_MOVES]Movement, and [ICON_MOVES]Movement is unaffected by terrain; each point of [ICON_MOVES]Movement already used increases [ICON_STRENGTH]Combat Strength by 10%.[NEWLINE][ICON_BULLET]Tiger Guard Retinue: +50% extra damage from The Vast Heaven Has Han, and 5 points of damage reduction.[NEWLINE][ICON_BULLET]Shogun: counter bonuses against heavy cavalry units and armored units within 3 tiles are reduced by 50%.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_EFFECT">
@@ -864,11 +864,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_HELP">
-			<Text>Allied City-States and [ICON_HAN_SUBJECT]client cities protected by the [ICON_HAN_DUHU]Protectorate gain city defense (+25 per share, rising with era and garrison).</Text>
+			<Text>Allied City-States and [ICON_HAN_SUBJECT]client cities protected by the [ICON_HAN_DUHU]Protectorate gain city defense (+25 per protected city, rising with era and garrison; multiple claims stack).</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_GUARD">
-			<Text>[ICON_STRENGTH] Defense +{1_Num} per city (garrison +{2_Num})</Text>
+			<Text>[ICON_STRENGTH] Defense +{1_Num} per city (garrison +{2_Num}; multiple claims stack)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD">

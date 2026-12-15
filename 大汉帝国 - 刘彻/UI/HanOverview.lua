@@ -695,13 +695,6 @@ local function ScrollLogIndex()
 	return byId, byEra
 end
 
--- 单条事件功勋：基础 1；提前达成（完成纪年低于所属纪年）再 +1
-local function ScrollEventPoints(ev, logE)
-	if not logE then return 1 end
-	if (logE.era or 0) < (ev.era or 0) then return 2 end
-	return 1
-end
-
 local function ScrollFillCard(sfx, opt)
 	local r = opt.row
 	local art  = r["ScArt" .. sfx]

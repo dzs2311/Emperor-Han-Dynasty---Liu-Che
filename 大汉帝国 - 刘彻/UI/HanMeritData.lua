@@ -9,9 +9,6 @@
 --   改动后：只在这里维护一次
 --============================================================================================================
 
--- 爵位晋升数值表（HanMeritNums.lua 由 SQL/Han_Merit.sql 生成）
-include("HanMeritNums")
-
 HanMeritData = {}
 
 --============================================================================================================
@@ -121,32 +118,6 @@ function HanMeritData.WuName(lv)
 	return Locale.ConvertTextKey("TXT_KEY_PROMOTION_HAN_WU_" .. lv)
 end
 
---======================================================================================
--- 六、效果汇总
---
---   累计效果文本是**预生成**的：阶数固定（军功 12 阶），数值静态（来自
---   SQL/Han_Merit.sql），所以每一阶的累计摘要就是确定的一句话，直接写在
---   XML 的 TXT_KEY_HAN_MERIT_SUM_<lv> 里，由 gen_merit_sum_text.py 生成。
---
---   早先这里是运行时拼装（名词表 + 格式串 + string.format），
---   也考虑过直接拼晋升的 HELP 说明，但 HELP 是「单阶」文本，
---   拼 12 阶会得到 12 段话且同类加成不合并（防御 +12% 与 +18% 并列），
---   既放不下也不好读。预生成可以预先合并成「防御 +30%」。
---
---   改数值 → 改 SQL → 重跑 gen_merit_sum_text.py（sync_balance.py 会带上）。
---======================================================================================
-function HanMeritData.MilSum(lv)
-	lv = tonumber(lv) or 0
-	if lv <= 0 then return "—" end
-	if lv > HanMeritData.MIL_MAX then lv = HanMeritData.MIL_MAX end
-
-	local key = "TXT_KEY_" .. "HAN_MERIT_SUM_" .. lv
-	local ok, v = pcall(function() return Locale.ConvertTextKey(key) end)
-	if ok and v and v ~= "" and v ~= key then return v end
-	return "—"
-end
-
-
 --============================================================================================================
 -- 七、派生查询
 --============================================================================================================
@@ -194,24 +165,6 @@ function HanMeritData.GetWeiMax()
 	end
 	return HanMeritData.WEI_MAX
 end
-
---============================================================================================================
--- 八、晋升槽位表
---============================================================================================================
-HanMeritData.SLOT_PROMOS = {
-	"PROMOTION_MOBILITY", "PROMOTION_SHOCK_1", "PROMOTION_DRILL_1", "PROMOTION_MARCH",
-	"PROMOTION_BARRAGE_1", "PROMOTION_MEDIC", "PROMOTION_SENTRY", "PROMOTION_MARCH",
-	"PROMOTION_MARCH", "PROMOTION_COVER_1", "PROMOTION_WOODSMAN",
-	"PROMOTION_ALTITUDE_TRAINING",
-}
-
-HanMeritData.WU_PROMOS = {
-	move = "PROMOTION_MOBILITY", attack = "PROMOTION_SHOCK_1",
-	defense = "PROMOTION_DRILL_1", hp = "PROMOTION_MARCH",
-	heal = "PROMOTION_MEDIC", sight = "PROMOTION_SENTRY",
-	dr = "PROMOTION_COVER_1", immune = "PROMOTION_COVER_1",
-	hold = "PROMOTION_DRILL_1", other = "PROMOTION_MOBILITY",
-}
 
 print("[Han] MeritData loaded: MIL_MAX=" .. HanMeritData.MIL_MAX
 	.. " WU_MAX=" .. HanMeritData.WU_MAX

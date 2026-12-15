@@ -72,8 +72,6 @@ local SetD = HanMeritData.Set
 local MilName = HanMeritData.MilName
 local WuName  = HanMeritData.WuName
 
-local MilSum = HanMeritData.MilSum
-
 local function GrantMil(u, lv)
 	if not u:IsCombatUnit() then return end
 	for i = 1, lv do

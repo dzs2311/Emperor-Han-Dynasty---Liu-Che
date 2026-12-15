@@ -133,7 +133,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_10_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Adjacent[ENDCOLOR] friendly units heal +20; heals in [COLOR_POSITIVE_TEXT]foreign territory[ENDCOLOR]; +80 HP; heal 30 on kill; unit maintenance +1 gold</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Adjacent[ENDCOLOR] friendly units heal +20; heals in [COLOR_POSITIVE_TEXT]foreign territory[ENDCOLOR]; +80 HP; heal 30 on kill; extra upkeep (about one unit's cost)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11">
@@ -141,7 +141,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11_HELP">
-			<Text>One extra attack per turn; +15% attack; +3 movement; 15% damage reduction; 30% [COLOR_POSITIVE_TEXT]splash[ENDCOLOR] on attack; unit maintenance +1 gold</Text>
+			<Text>One extra attack per turn; +15% attack; +3 movement; 15% damage reduction; 30% [COLOR_POSITIVE_TEXT]splash[ENDCOLOR] on attack; extra upkeep (about one unit's cost)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12">
@@ -149,7 +149,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12_HELP">
-			<Text>Fief: found a [ICON_HAN_HOU]marquisate; +150 max HP; +5 damage dealt; -5 damage received; unit maintenance +1 gold</Text>
+			<Text>Fief: found a [ICON_HAN_HOU]marquisate; +150 max HP; +5 damage dealt; -5 damage received; extra upkeep (about one unit's cost)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_1_HELP">
@@ -217,7 +217,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9_HELP">
-			<Text>May move after attacking; +15% attack; +2 movement; 30% [COLOR_POSITIVE_TEXT]splash[ENDCOLOR] on attack; unit maintenance +1 gold</Text>
+			<Text>May move after attacking; +15% attack; +2 movement; 30% [COLOR_POSITIVE_TEXT]splash[ENDCOLOR] on attack; extra upkeep (about one unit's cost)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_1">
@@ -229,7 +229,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_10_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Immune[ENDCOLOR] to [COLOR_POSITIVE_TEXT]splash[ENDCOLOR]; [COLOR_POSITIVE_TEXT]immune[ENDCOLOR] to collateral damage; +60 max HP; unit maintenance +1 gold</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Immune[ENDCOLOR] to [COLOR_POSITIVE_TEXT]splash[ENDCOLOR]; [COLOR_POSITIVE_TEXT]immune[ENDCOLOR] to collateral damage; +60 max HP; extra upkeep (about one unit's cost)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11">
@@ -237,7 +237,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11_HELP">
-			<Text>Final damage received -5; +20% defense; +10% attack; unit maintenance +1 gold</Text>
+			<Text>Final damage received -5; +20% defense; +10% attack; extra upkeep (about one unit's cost)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_1_HELP">
@@ -305,7 +305,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_9_HELP">
-			<Text>+10% chance to avoid damage (20% total); unit maintenance +1 gold</Text>
+			<Text>+10% chance to avoid damage (20% total); extra upkeep (about one unit's cost)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_HOU_TITLE">

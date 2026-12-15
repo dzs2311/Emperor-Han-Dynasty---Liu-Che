@@ -133,7 +133,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_10_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]相邻[ENDCOLOR]友军治疗 +20；可在[COLOR_POSITIVE_TEXT]境外[ENDCOLOR]治疗；生命 +80；击杀回血 30；维护费 +1 金</Text>
+			<Text>[COLOR_POSITIVE_TEXT]相邻[ENDCOLOR]友军治疗 +20；可在[COLOR_POSITIVE_TEXT]境外[ENDCOLOR]治疗；生命 +80；击杀回血 30；额外维护费（约 1 个单位的开销）</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11">
@@ -141,7 +141,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11_HELP">
-			<Text>每回合多一次攻击；攻击 +15%；移动 +3；免伤 15%；攻击时[COLOR_POSITIVE_TEXT]溅射[ENDCOLOR] 30%；维护费 +1 金</Text>
+			<Text>每回合多一次攻击；攻击 +15%；移动 +3；免伤 15%；攻击时[COLOR_POSITIVE_TEXT]溅射[ENDCOLOR] 30%；额外维护费（约 1 个单位的开销）</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12">
@@ -149,7 +149,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12_HELP">
-			<Text>封地：建立[ICON_HAN_HOU]侯国；生命上限 +150；造成伤害 +5；受到伤害 -5；维护费 +1 金</Text>
+			<Text>封地：建立[ICON_HAN_HOU]侯国；生命上限 +150；造成伤害 +5；受到伤害 -5；额外维护费（约 1 个单位的开销）</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_1_HELP">
@@ -217,7 +217,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9_HELP">
-			<Text>攻击后可移动；攻击 +15%；移动 +2；攻击时[COLOR_POSITIVE_TEXT]溅射[ENDCOLOR] 30%；维护费 +1 金</Text>
+			<Text>攻击后可移动；攻击 +15%；移动 +2；攻击时[COLOR_POSITIVE_TEXT]溅射[ENDCOLOR] 30%；额外维护费（约 1 个单位的开销）</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_1">
@@ -229,7 +229,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_10_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]免疫[ENDCOLOR][COLOR_POSITIVE_TEXT]溅射[ENDCOLOR]；[COLOR_POSITIVE_TEXT]免疫[ENDCOLOR]附带伤害；生命上限 +60；维护费 +1 金</Text>
+			<Text>[COLOR_POSITIVE_TEXT]免疫[ENDCOLOR][COLOR_POSITIVE_TEXT]溅射[ENDCOLOR]；[COLOR_POSITIVE_TEXT]免疫[ENDCOLOR]附带伤害；生命上限 +60；额外维护费（约 1 个单位的开销）</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11">
@@ -237,7 +237,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11_HELP">
-			<Text>受到的最终伤害 -5；防御 +20%；攻击 +10%；维护费 +1 金</Text>
+			<Text>受到的最终伤害 -5；防御 +20%；攻击 +10%；额外维护费（约 1 个单位的开销）</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_1_HELP">
@@ -305,7 +305,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_9_HELP">
-			<Text>概率免伤 +10%（累计 20%）；维护费 +1 金</Text>
+			<Text>概率免伤 +10%（累计 20%）；额外维护费（约 1 个单位的开销）</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_HOU_TITLE">

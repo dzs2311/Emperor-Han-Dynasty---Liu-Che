@@ -31,16 +31,8 @@
 			<Text>Feast at Pei Palace</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_JY1_A">
-			<Text>[ICON_CULTURE]Culture +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_B_PHRASE">
 			<Text>Sing to the Zither</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_JY1_B">
-			<Text>[ICON_HAN_RELIC]Treasure "Sword of the Red Emperor's Son"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_A_TIP">
@@ -79,16 +71,8 @@
 			<Text>Speak Bluntly to the Throne</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_JY2_A">
-			<Text>[ICON_CULTURE]Culture +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_B_PHRASE">
 			<Text>Recommend the Worthy</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_JY2_B">
-			<Text>[ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_A_TIP">
@@ -127,16 +111,8 @@
 			<Text>Sell Wine at Linqiong</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_JY3_A">
-			<Text>[ICON_GOLD]Gold +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_B_PHRASE">
 			<Text>Court Her with the Lute</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_JY3_B">
-			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_A_TIP">
@@ -175,16 +151,8 @@
 			<Text>Pick Mulberry South of Town</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_JY4_A">
-			<Text>[ICON_FOOD]Capital population +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_B_PHRASE">
 			<Text>Meet on the Road</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_JY4_B">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_A_TIP">
@@ -223,16 +191,8 @@
 			<Text>Win Favour at the Feast</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_JY5_A">
-			<Text>[ICON_PEACE]Faith +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_B_PHRASE">
 			<Text>Live in the Pepper Chamber</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_JY5_B">
-			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_A_TIP">
@@ -271,16 +231,8 @@
 			<Text>Summon the Alchemists</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_JY6_A">
-			<Text>[ICON_PEACE]Faith +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_B_PHRASE">
 			<Text>Write Books and Founding Words</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_JY6_B">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_A_TIP">
@@ -319,16 +271,8 @@
 			<Text>Draw the Bow in Dark Woods</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YG1_A">
-			<Text>[ICON_HAN_WAR]War merit +3</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_B_PHRASE">
 			<Text>No Barbarian Horse Crosses</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YG1_B">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_A_TIP">
@@ -367,16 +311,8 @@
 			<Text>Select the Good Families</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YG2_A">
-			<Text>Melee, archery, mounted and armoured units (current and future) gain promotion: Good Families of the Six Commands</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_B_PHRASE">
 			<Text>Reward Merit</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YG2_B">
-			<Text>[ICON_HAN_WAR]War merit +5</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_A_TIP">
@@ -415,16 +351,8 @@
 			<Text>Present a Rhapsody</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YG3_A">
-			<Text>[ICON_CULTURE]Culture +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_B_PHRASE">
 			<Text>Appointed Gentleman</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YG3_B">
-			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_A_TIP">
@@ -463,16 +391,8 @@
 			<Text>Comfort the Bereaved</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YG4_A">
-			<Text>[ICON_FOOD]Capital population +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_B_PHRASE">
 			<Text>Bestow Coins and Silk</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YG4_B">
-			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_A_TIP">
@@ -511,16 +431,8 @@
 			<Text>Reach Distant Yelang</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YS1_A">
-			<Text>[ICON_INFLUENCE]Influence with all City-States +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_B_PHRASE">
 			<Text>Open Roads and Post Officers</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YS1_B">
-			<Text>[ICON_HAN_RELIC]Treasure "Bronze Tiger Tally"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_A_TIP">
@@ -559,16 +471,8 @@
 			<Text>Pierce the Western Regions</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YS2_A">
-			<Text>[ICON_INFLUENCE]Influence with all City-States +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_B_PHRASE">
 			<Text>Trade and Intercourse</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YS2_B">
-			<Text>Capital receives a Stable</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_A_TIP">
@@ -607,16 +511,8 @@
 			<Text>Raise an Altar and Ask</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YS3_A">
-			<Text>[ICON_PEACE]Faith +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_B_PHRASE">
 			<Text>Receive Blessing There</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YS3_B">
-			<Text>[ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_A_TIP">
@@ -655,16 +551,8 @@
 			<Text>Record His War Merit</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YS4_A">
-			<Text>[ICON_GOLD]Gold +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_B_PHRASE">
 			<Text>Exempt from Taxes</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YS4_B">
-			<Text>[ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_A_TIP">
@@ -703,16 +591,8 @@
 			<Text>Read While Carrying Wood</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YS5_A">
-			<Text>[ICON_GOLD]Gold +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_B_PHRASE">
 			<Text>Made Governor</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YS5_B">
-			<Text>[ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_A_TIP">
@@ -751,16 +631,8 @@
 			<Text>Enfeoff the Sons</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YS6_A">
-			<Text>[ICON_GOLD]Gold +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_B_PHRASE">
 			<Text>Shave Their Fiefs</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YS6_B">
-			<Text>[ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_A_TIP">
@@ -799,16 +671,8 @@
 			<Text>Seal the Mountain</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YX1_A">
-			<Text>[ICON_HAN_WAR]War merit +5</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_B_PHRASE">
 			<Text>Black Armour to the Vaults</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YX1_B">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_A_TIP">
@@ -847,20 +711,12 @@
 			<Text>Drill Arms and Archers</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YX2_A">
-			<Text>Experience for all new units +40</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_B_PHRASE">
 			<Text>Ride the Long Yang</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YX2_B">
-			<Text>[ICON_GREAT_ENGINEER]Great Engineer points +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_A_TIP">
-			<Text>Drill Arms and Archers[NEWLINE]Experience for all new units +40</Text>
+			<Text>Drill Arms and Archers[NEWLINE][ICON_GREAT_GENERAL] Great General points +40</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_B_TIP">
@@ -895,16 +751,8 @@
 			<Text>Open the Granaries</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YX3_A">
-			<Text>[ICON_FOOD]Capital population +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_B_PHRASE">
 			<Text>Bestow Silk on the Poor</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YX3_B">
-			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_A_TIP">
@@ -943,16 +791,8 @@
 			<Text>Bury His Kin Well</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YX4_A">
-			<Text>[ICON_PEACE]Faith +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_B_PHRASE">
 			<Text>Raise a Shrine</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YX4_B">
-			<Text>[ICON_HAN_RELIC]Treasure "Gilded Heaven-Offering Statue"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_A_TIP">
@@ -991,16 +831,8 @@
 			<Text>Dig a Lake for Drill</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YD1_A">
-			<Text>Capital receives a Granary</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_B_PHRASE">
 			<Text>Cut a Channel</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YD1_B">
-			<Text>[ICON_PRODUCTION]Capital production +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_A_TIP">
@@ -1039,16 +871,8 @@
 			<Text>Ponds Like Spirit Mountains</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YD2_A">
-			<Text>[ICON_PRODUCTION]Capital production +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_B_PHRASE">
 			<Text>Boat on Taiye</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YD2_B">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_A_TIP">
@@ -1087,16 +911,8 @@
 			<Text>Pick Lotus in the South Pond</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YD3_A">
-			<Text>[ICON_FOOD]Capital population +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_B_PHRASE">
 			<Text>Fish Among the Leaves</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YD3_B">
-			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_A_TIP">
@@ -1135,16 +951,8 @@
 			<Text>Row Across the Fen</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YD4_A">
-			<Text>[ICON_CULTURE]Culture +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_B_PHRASE">
 			<Text>A Jade Seal for the Heirs</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YD4_B">
-			<Text>[ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_A_TIP">
@@ -1183,16 +991,8 @@
 			<Text>Ascend and Seal Mount Tai</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YF1_A">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_B_PHRASE">
 			<Text>Receive the Seal of Mandate</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YF1_B">
-			<Text>[ICON_HAN_RELIC]Treasure "Seal of the Mandate of Heaven"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_A_TIP">
@@ -1231,16 +1031,8 @@
 			<Text>New Melodies and Variations</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YF2_A">
-			<Text>[ICON_CULTURE]Culture +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_B_PHRASE">
 			<Text>Song and Dance That Topple Cities</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YF2_B">
-			<Text>[ICON_HAN_RELIC]Treasure "Plain Silk Gauze Robe"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_A_TIP">
@@ -1279,16 +1071,8 @@
 			<Text>Keep Her in a Golden House</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YF3_A">
-			<Text>[ICON_GOLD]Gold +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_B_PHRASE">
 			<Text>Make Her Empress</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YF3_B">
-			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_A_TIP">
@@ -1327,16 +1111,8 @@
 			<Text>Promote Learning</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YF4_A">
-			<Text>[ICON_RESEARCH]Science +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_B_PHRASE">
 			<Text>Hide Scrolls in the Vault</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YF4_B">
-			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_A_TIP">
@@ -1375,16 +1151,8 @@
 			<Text>Tax All Salt and Iron</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YF5_A">
-			<Text>Capital receives a Market</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_B_PHRASE">
 			<Text>Equable Transport and Price</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_YF5_B">
-			<Text>[ICON_PRODUCTION]Capital production +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_A_TIP">
@@ -1423,16 +1191,8 @@
 			<Text>Heavenly Horses from the West</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_TC1_A">
-			<Text>Mounted and armoured units (current and future) gain promotion: Heavenly Horses of the Far West</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_B_PHRASE">
 			<Text>Hang the Bow in Record</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_TC1_B">
-			<Text>Grants a Wusun Horse Archer</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_A_TIP">
@@ -1471,16 +1231,8 @@
 			<Text>Welcome the Cauldron at Ganquan</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_TC2_A">
-			<Text>[ICON_PEACE]Faith +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_B_PHRASE">
 			<Text>A Cauldron to Steady the Realm</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_TC2_B">
-			<Text>[ICON_HAN_RELIC]Treasure "Cauldron Recovered from the Si River"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_A_TIP">
@@ -1519,16 +1271,8 @@
 			<Text>Bound in Life and Death</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_TC3_A">
-			<Text>[ICON_GREAT_WRITER]Great Writer points +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_B_PHRASE">
 			<Text>Two Trees Intertwined</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_TC3_B">
-			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_A_TIP">
@@ -1567,16 +1311,8 @@
 			<Text>Oaths of Mountain and Sea</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_TC4_A">
-			<Text>[ICON_INFLUENCE]Influence with all City-States +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_B_PHRASE">
 			<Text>Faith and Honour</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_TC4_B">
-			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_A_TIP">
@@ -1615,16 +1351,8 @@
 			<Text>A Long Campaign to Dayuan</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_TC5_A">
-			<Text>[ICON_HAN_WAR]War merit +5</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_B_PHRASE">
 			<Text>Take Their Heavenly Horses</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_TC5_B">
-			<Text>Grants a Wusun Horse Archer</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_A_TIP">
@@ -1663,16 +1391,8 @@
 			<Text>Hold the Tally Unbent</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_TH1_A">
-			<Text>[ICON_INFLUENCE]Influence with all City-States +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_B_PHRASE">
 			<Text>The Tally Returns to Han</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_TH1_B">
-			<Text>[ICON_HAN_RELIC]Treasure "Su Wu's Staff"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_A_TIP">
@@ -1711,16 +1431,8 @@
 			<Text>Fight Hard in the Barren Sands</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_TH2_A">
-			<Text>[ICON_HAN_WAR]War merit +3</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_B_PHRASE">
 			<Text>Ransom the Scattered Home</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_TH2_B">
-			<Text>Grants a Cifei Archer</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_A_TIP">
@@ -1759,16 +1471,8 @@
 			<Text>Go Beyond the Pass in Peace</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_TH3_A">
-			<Text>[ICON_INFLUENCE]Influence with all City-States +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_B_PHRASE">
 			<Text>Guard the Frontier, Seek Peace</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_TH3_B">
-			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_A_TIP">
@@ -1807,16 +1511,8 @@
 			<Text>Dirges See the Dead Away</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_TH4_A">
-			<Text>[ICON_PEACE]Faith +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_B_PHRASE">
 			<Text>Offer Rites Each Season</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_TH4_B">
-			<Text>[ICON_HAN_RELIC]Treasure "Jade Suit Sewn with Gold Thread"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_A_TIP">
@@ -1855,16 +1551,8 @@
 			<Text>Married Far to the Wusun</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_TS1_A">
-			<Text>[ICON_INFLUENCE]Influence with all City-States +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_B_PHRASE">
 			<Text>Build a Shrine to Look Home</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_TS1_B">
-			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_A_TIP">
@@ -1903,16 +1591,8 @@
 			<Text>Poems on the Silk Fan</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_TS2_A">
-			<Text>[ICON_CULTURE]Culture +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_B_PHRASE">
 			<Text>Look in the Mirror and Remember</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_TS2_B">
-			<Text>[ICON_HAN_RELIC]Treasure "Changxin Palace Lamp"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_A_TIP">
@@ -1951,16 +1631,8 @@
 			<Text>Paint Her Likeness</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_TS3_A">
-			<Text>[ICON_CULTURE]Culture +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_B_PHRASE">
 			<Text>Call Her Spirit Back</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_TS3_B">
-			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_A_TIP">
@@ -1999,16 +1671,8 @@
 			<Text>Send Pearls to the Far One</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_TS4_A">
-			<Text>[ICON_INFLUENCE]Influence with all City-States +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_B_PHRASE">
 			<Text>Burn Them, Scatter the Ash</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_TS4_B">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_A_TIP">
@@ -2047,16 +1711,8 @@
 			<Text>Dance on the Palm</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_TS5_A">
-			<Text>[ICON_GOLD]Gold +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_B_PHRASE">
 			<Text>Favour Above the Six Palaces</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_TS5_B">
-			<Text>[ICON_GREAT_ARTIST]Great Artist points +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_A_TIP">
@@ -2095,16 +1751,8 @@
 			<Text>Carry Bundles to Stem the River</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_ZH1_A">
-			<Text>[ICON_FOOD]Capital population +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_B_PHRASE">
 			<Text>Sink Jade and Pray</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_ZH1_B">
-			<Text>Capital receives an Aqueduct</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_A_TIP">
@@ -2143,16 +1791,8 @@
 			<Text>Lord and Minister Link Verses</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_ZH2_A">
-			<Text>[ICON_CULTURE]Culture +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_B_PHRASE">
 			<Text>Poems on the Terrace</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_ZH2_B">
-			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_A_TIP">
@@ -2191,16 +1831,8 @@
 			<Text>Cross the River for Fragrance</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_ZH3_A">
-			<Text>[ICON_PEACE]Faith +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_B_PHRASE">
 			<Text>For the One I Think Of</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_ZH3_B">
-			<Text>[ICON_GOLD]Gold +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_A_TIP">
@@ -2239,16 +1871,8 @@
 			<Text>The River of Stars Runs Far</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_ZH4_A">
-			<Text>[ICON_GREAT_WRITER]Great Writer points +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_B_PHRASE">
 			<Text>Magpies Bridge the Meeting</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_ZH4_B">
-			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_A_TIP">
@@ -2287,16 +1911,8 @@
 			<Text>Endure Shame to Write</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_ZH5_A">
-			<Text>[ICON_CULTURE]Culture +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_B_PHRASE">
 			<Text>Hide It in the Mountains</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_ZH5_B">
-			<Text>[ICON_RESEARCH]Science +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_A_TIP">
@@ -2335,16 +1951,8 @@
 			<Text>Lay Bare the Past</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_HY1_A">
-			<Text>[ICON_GOLDEN_AGE]Golden Age +6 turns</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_B_PHRASE">
 			<Text>Hide the Edict in the Vault</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_HY1_B">
-			<Text>[ICON_FOOD]Capital population +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_A_TIP">
@@ -2383,16 +1991,8 @@
 			<Text>Longing Across the Distance</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_HY2_A">
-			<Text>[ICON_CULTURE]Culture +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_B_PHRASE">
 			<Text>Send Them Home with Means</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_HY2_B">
-			<Text>[ICON_PEACE]Faith +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_A_TIP">
@@ -2431,16 +2031,8 @@
 			<Text>Climb the Tower and Gaze</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_HY3_A">
-			<Text>[ICON_FOOD]Capital population +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_B_PHRASE">
 			<Text>The Garden Willows Grow Green</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_HY3_B">
-			<Text>[ICON_CULTURE]Culture +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_A_TIP">
@@ -2479,16 +2071,8 @@
 			<Text>Strings That Move the Heart</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_HY4_A">
-			<Text>[ICON_CULTURE]Culture +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_B_PHRASE">
 			<Text>A True Friend Is Hard to Meet</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_HY4_B">
-			<Text>[ICON_GREAT_MUSICIAN]Great Musician points +#N#</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_A_TIP">
@@ -2527,16 +2111,8 @@
 			<Text>Name Her Son Heir</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_HY5_A">
-			<Text>[ICON_PEACE]Faith +#N#</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_B_PHRASE">
 			<Text>Put Her to Death at Yunyang</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_EVT_HY5_B">
-			<Text>[ICON_HAN_RELIC]Treasure "Head of Wang Mang"</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_A_TIP">

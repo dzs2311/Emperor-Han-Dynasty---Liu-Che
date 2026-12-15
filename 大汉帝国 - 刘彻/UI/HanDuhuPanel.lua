@@ -431,22 +431,6 @@ local function getNearbyCityStates(pCity, bNoGuard)
 	return t
 end
 
-local function getRewards(iPlayer)	local pPlayer = Players[iPlayer]
-	local iNum, iPops, iUnits = 0, 0, 0
-	for i = g_iMaxMajor, g_iMaxPlayers - 2 do
-		local pMinor = Players[i]
-		if pMinor and pMinor:IsAlive() and pMinor:IsMinorCiv() and pMinor:GetAlly() == iPlayer then
-			iNum = iNum + 1
-			local pCap = pMinor:GetCapitalCity()
-			if pCap then iPops = iPops + pCap:GetPopulation() end
-			iUnits = iUnits + pMinor:GetNumMilitaryUnits()
-		end
-	end
-	local iEra = pPlayer:GetCurrentEra() + 1
-	if iNum <= 0 then return 0, 0, 0, 0 end
-	return iNum, iNum * iEra, math.ceil(math.log(iPops + 1) * iEra), math.ceil(math.log(iUnits + 1) * iEra)
-end
-
 -- ---------------- 面板 ----------------
 -- 行：名称 / 距离·兵力 / 人口 / 同盟状态 + 城邦图标 + 左侧状态条
 
@@ -879,7 +863,7 @@ local function rebuild()
 		Controls.DuhuRange:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_RANGE", iRange))
 	end
 
-	-- 城防：每份 +25 城防；份数 = 领护家数 + 时代，驻军再按一座算一份
+	-- 城防：每领护一处 +25；层数 = 领护家数 + 时代，我方驻军再按 (1 + 时代) 叠加
 	if Controls.DuhuGuard then
 		if not g_bDuhuGuardEnabled then
 			Controls.DuhuGuard:SetText("")

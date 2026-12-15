@@ -476,36 +476,11 @@ function E.CurrentEra()
 	return 0
 end
 
--- 某事件当前是否"可发放"：纪年达到或已提前达成
-function E.IsAvailable(id)
-	local ev = E.BY_ID[id]
-	if not ev then return false end
-	return E.CurrentEra() >= ev.era
-end
-
 -- 已触发数量
 function E.DoneCount()
 	local n = 0
 	for _ in pairs(E.GetDone()) do n = n + 1 end
 	return n
-end
-
--- 按纪年分组返回已完成事件（供长卷）
-function E.DoneByEra()
-	local done = E.GetDone()
-	local out = {}
-	for i = 0, ERA_COUNT - 1 do
-		local list = {}
-		for _, ev in ipairs(E.BY_ERA[i] or {}) do
-			local rec = done[ev.id]
-			if rec then
-				table.insert(list, { ev = ev, opt = rec.opt, turn = rec.turn })
-			end
-		end
-		table.sort(list, function(a, b) return a.turn < b.turn end)
-		out[i] = list
-	end
-	return out
 end
 
 print("[Han] EventsData loaded: " .. tostring(E.COUNT) .. " events")

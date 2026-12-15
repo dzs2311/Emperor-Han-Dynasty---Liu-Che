@@ -310,11 +310,11 @@
 				[ICON_HAN_DUHU]都护府只能建在[ICON_CITY_STATE]城邦首都 10 格内的非首都城市。
 				[NEWLINE][ICON_BULLET]本城城市等级 +1。
 				[NEWLINE][ICON_BULLET]范围内的同盟城邦成为[COLOR_POSITIVE_TEXT][ICON_HAN_VASSAL]藩属[ENDCOLOR]。
-				[NEWLINE][ICON_BULLET]本城建成建筑、训练单位或购地时，每份藩属结算一次：
+				[NEWLINE][ICON_BULLET]本城建成建筑、训练单位或购地时，每领护一处藩属便结算一次：
 				[NEWLINE]   [ICON_CULTURE]文化 +4、[ICON_FOOD]食物 +4、[ICON_PRODUCTION]产能 +4，随时代增长；食物与产能再按城邦的人口、单位规模加成。
-				[NEWLINE][ICON_BULLET]最多领护 5 座[COLOR_POSITIVE_TEXT][ICON_HAN_SUBJECT]属国[ENDCOLOR]（内属傀儡城），结算时每份提供 [ICON_RESEARCH]科研 +3、[ICON_GOLD]金钱 +3，同样随时代与人口增长。
-				[NEWLINE][ICON_BULLET]受护的城邦与属国 +25 [ICON_STRENGTH]城防。
-				[NEWLINE][ICON_BULLET]每份藩属与属国各计 [ICON_GOLD]维护费，名次越前、时代越晚越贵。
+				[NEWLINE][ICON_BULLET]最多领护 5 座[COLOR_POSITIVE_TEXT][ICON_HAN_SUBJECT]属国[ENDCOLOR]（内属傀儡城），结算时每处提供 [ICON_RESEARCH]科研 +3、[ICON_GOLD]金钱 +3，同样随时代与人口增长。
+				[NEWLINE][ICON_BULLET]受护的城邦与属国每处 +25 [ICON_STRENGTH]城防（多处领护叠加）。
+				[NEWLINE][ICON_BULLET]每领护一处藩属或属国各计 [ICON_GOLD]维护费，名次越前、时代越晚越贵。
 				[NEWLINE][ICON_BULLET]建成时附赠 1 队[COLOR_POSITIVE_TEXT]佽飞射士[ENDCOLOR]。
 			</Text>
 		</Row>
@@ -629,7 +629,7 @@
 				[COLOR_YIELD_GOLD]期门禁军[ENDCOLOR]是精英皇家禁卫骑兵单位，你只能建造1队。
 				[NEWLINE][ICON_BULLET]可以在[COLOR_YIELD_GOLD]长平烈烈[ENDCOLOR]和[COLOR_YIELD_GOLD]骠骑冠军[ENDCOLOR]两个特殊晋升之间2选1。
 				[NEWLINE][ICON_BULLET]马踏匈奴：自带+1[ICON_MOVES]移动力，且[ICON_MOVES]移动不受地形影响，每点已使用的[ICON_MOVES]移动力增加10%[ICON_STRENGTH]战斗力。
-				[NEWLINE][ICON_BULLET]虎贲拥仗：来自维天有汉的额外伤害+50%，3点减伤。
+				[NEWLINE][ICON_BULLET]虎贲拥仗：来自维天有汉的额外伤害+50%，5点减伤。
 				[NEWLINE][ICON_BULLET]幕府将军：3格内的重骑兵单位和装甲单位受到的克制减少50%。
 				[NEWLINE][ICON_BULLET]电击雷震：对1/2/3格内的敌方单位分别造成60/40/20%的AOE伤害。
 			</Text>
@@ -655,7 +655,7 @@
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_HELP">
 			<Text>
 				[ICON_BULLET]马踏匈奴：自带+1[ICON_MOVES]移动力，且[ICON_MOVES]移动不受地形影响，每点已使用的[ICON_MOVES]移动力增加10%[ICON_STRENGTH]战斗力。
-				[NEWLINE][ICON_BULLET]虎贲拥仗：来自维天有汉的额外伤害+50%，3点减伤。
+				[NEWLINE][ICON_BULLET]虎贲拥仗：来自维天有汉的额外伤害+50%，5点减伤。
 				[NEWLINE][ICON_BULLET]幕府将军：3格内的重骑兵单位和装甲单位受到的克制减少50%。
 			</Text>
 		</Row>
@@ -868,7 +868,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_CS">
-			<Text>[ICON_HAN_VASSAL] 管辖 {1_Num} 份　同盟 {2_Num} 家</Text>
+			<Text>[ICON_HAN_VASSAL] 管辖 {1_Num} 处　同盟 {2_Num} 家</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_REWARD">
@@ -960,7 +960,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_HELP">
-			<Text>[ICON_HAN_DUHU]都护府的日常开支。每一座代表每回合 1 金；份数越多、时代越晚，开支越大。</Text>
+			<Text>[ICON_HAN_DUHU]都护府的日常开支。每一座代表每回合 1 金；领护处数越多、时代越晚，开支越大。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_PEDIA">
@@ -1020,11 +1020,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_HELP">
-			<Text>受[ICON_HAN_DUHU]都护府保护的同盟城邦与[ICON_HAN_SUBJECT]属国城获得城防加成（每份 +25，随时代与驻军递增）。</Text>
+			<Text>受[ICON_HAN_DUHU]都护府保护的同盟城邦与[ICON_HAN_SUBJECT]属国城获得城防加成（每处 +25，随时代与驻军递增；多处领护叠加）。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_GUARD">
-			<Text>[ICON_STRENGTH] 城防 +{1_Num}/城（驻军 +{2_Num}）</Text>
+			<Text>[ICON_STRENGTH] 城防 +{1_Num}/城（驻军 +{2_Num}；多处领护叠加）</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD">
