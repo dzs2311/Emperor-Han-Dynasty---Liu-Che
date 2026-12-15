@@ -126,7 +126,9 @@ local function ApplyLayout(bLongPoem)
 	local optionA = dividerTop + 12
 	local optionB = optionA + 34 + 12
 	local earlyTop = optionB + 34 + 6
-	local panelH = earlyTop + 18 + 20
+	-- 底部留白：面板下沿是带厚框的 Grid9DetailFive140，20px 视觉上会贴着
+	-- 乙按钮/提示行，改成 34px 留出呼吸空间。
+	local panelH = earlyTop + 18 + 34
 
 	local function Move(ctrl, y)
 		if ctrl ~= nil then ctrl:SetOffsetVal(0, y) end

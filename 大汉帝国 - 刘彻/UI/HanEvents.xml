@@ -21,7 +21,7 @@
        甲       356/386..390/420
        乙       402/432..436/466
        提示行   442/472..460/490（仅提前达成时显示）
-       底部留白 20px
+       底部留白 34px（面板下沿是厚框，留少了会贴着乙按钮）
 
      「提前达成」提示：Anchor="C,B" Offset 0,2 —— 贴在面板内侧底边，
      与乙按钮底边（450）之间留 18px 里的一点点，默认隐藏不占视觉空间。
@@ -54,9 +54,11 @@
 		<Label ID="EventTitleLabel" Anchor="C,T" Offset="0,240" Size="500,22"
 		       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
 
-		<!-- 诗句（中文固定两行；英文三到四行由 Lua 把高度调到 74） -->
+		<!-- 诗句（中文固定两行；英文三到四行由 Lua 把高度调到 74）
+		     TextAnchor="C,T"：Civ5 的 Label 只有单行时才自动居中，
+		     多行会按文本框左对齐 —— 诗句基本恒为两行，必须显式指定水平居中。 -->
 		<Label ID="PoemLabel" Anchor="C,T" Offset="0,268" Size="440,44"
-		       LeadingOffset="-6"
+		       LeadingOffset="-6" TextAnchor="C,T"
 		       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
 
 		<!-- 出处 -->
