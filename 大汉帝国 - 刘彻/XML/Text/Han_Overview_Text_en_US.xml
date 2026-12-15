@@ -284,5 +284,9 @@
 			<Text>Marquis Seats</Text>
 		</Row>
 
+			<Row Tag="TXT_KEY_HAN_OVW_TAG_SEALED">
+			<Text>Sealed</Text>
+		</Row>
+
 	</Language_en_US>
 </GameData>

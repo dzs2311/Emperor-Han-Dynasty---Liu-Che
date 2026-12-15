@@ -170,17 +170,19 @@ local function LayoutRankSections(houN)
 	local houHdr = { "HouH1", "HouH2", "HouH3", "HouH4" }
 	local milHdr = { "MilH1", "MilH2", "MilH3", "MilH4", "MilH5" }
 	local wuHdr  = { "WuH1",  "WuH2",  "WuH3",  "WuH4" }
+	-- 列侯区块统一用 RankHou* 前缀，避免与「侯国页」的同名控件（HouStack/HouTitle）撞车
+	houHdr = { "RankHouH1", "RankHouH2", "RankHouH3", "RankHouH4" }
 	local milTop, milH, wuTop
 
 	if houN > 0 then
 		local vis = math.min(houN, 3)
 		local houScrollH = vis * RANK_ROW_H + 4
-		ShowRankBlock("HouTitle", houHdr, "HouScroll")
-		PlaceRankBlock("HouTitle", houHdr, "HouScroll", "HouStack", 110, houScrollH)
+		ShowRankBlock("RankHouTitle", houHdr, "RankHouScroll")
+		PlaceRankBlock("RankHouTitle", houHdr, "RankHouScroll", "RankHouStack", 110, houScrollH)
 		milTop = 110 + 42 + houScrollH + 10
 		milH = 150
 	else
-		HideRankBlock("HouTitle", houHdr, "HouScroll")
+		HideRankBlock("RankHouTitle", houHdr, "RankHouScroll")
 		milTop = 110
 		milH = 224
 	end
@@ -224,7 +226,7 @@ local function RenderRankPage()
 
 	-- 列侯组（只有存在侯位时才显示）
 	if not g_HouRankIM then
-		g_HouRankIM = InstanceManager:new("OvRankRow", "RankRoot", Controls.HouStack)
+		g_HouRankIM = InstanceManager:new("OvRankRow", "RankRoot", Controls.RankHouStack)
 	end
 	g_HouRankIM:ResetInstances()
 	for _, it in ipairs(houList) do
@@ -232,8 +234,9 @@ local function RenderRankPage()
 		RankIcon(row.RankIcon, "MIL", it.mil)
 		row.RankName:SetText(it.unit:GetName())
 		row.RankKind:SetText(it.kind)
-		row.RankTitle:SetText(HanMeritData.MilName(it.mil) .. " " .. it.mil)
-		row.RankProg:SetText(T("TXT_KEY_HAN_OVW_TAG_HOU"))
+		-- 列侯图标放在「当前爵位」列（不再占后面的标记列）
+		row.RankTitle:SetText(T("TXT_KEY_HAN_OVW_TAG_HOU") .. " " .. it.mil)
+		row.RankProg:SetText(it.houName or T("TXT_KEY_HAN_OVW_TAG_SEALED"))
 		row.RankTag:SetText(it.loc or "")
 		local uid = it.uid
 		g_RankRowUid[row] = uid
@@ -245,9 +248,9 @@ local function RenderRankPage()
 			end)
 		end
 	end
-	Controls.HouStack:CalculateSize()
-	Controls.HouStack:ReprocessAnchoring()
-	Controls.HouScroll:CalculateInternalSize()
+	Controls.RankHouStack:CalculateSize()
+	Controls.RankHouStack:ReprocessAnchoring()
+	Controls.RankHouScroll:CalculateInternalSize()
 
 	-- 军功爵组
 	for _, it in ipairs(list) do

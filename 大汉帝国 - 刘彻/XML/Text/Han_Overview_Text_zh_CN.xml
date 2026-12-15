@@ -284,5 +284,9 @@
 			<Text>列侯 · 侯位</Text>
 		</Row>
 
+			<Row Tag="TXT_KEY_HAN_OVW_TAG_SEALED">
+			<Text>已封</Text>
+		</Row>
+
 	</Language_zh_CN>
 </GameData>
