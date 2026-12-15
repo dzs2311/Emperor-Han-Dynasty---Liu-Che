@@ -1264,7 +1264,11 @@ function HanDuhuRefreshGuard(iPlayer)
 				if pCity ~= nil then
 					pCity:SetNumRealBuilding(iGuardB, lv)
 					pcall(function() pCity:UpdateStrengthValue() end)
-					tDbg[#tDbg + 1] = Locale.ConvertTextKey(pCity:GetName()) .. "=" .. lv
+					-- 属国（本方傀儡）加前缀，方便从日志区分城邦与傀儡
+					local bPup = false
+					pcall(function() bPup = (pid == iPlayer) and pCity:IsPuppet() end)
+					tDbg[#tDbg + 1] = (bPup and "属国:" or "")
+						.. Locale.ConvertTextKey(pCity:GetName()) .. "=" .. lv
 				end
 			end
 		end
@@ -1366,8 +1370,9 @@ end)
 --   于是城防要等到下一回合 PlayerDoTurn 才补上 —— 表现为"更新不及时"。
 --   MPDLL 提供了专门的 CityPuppeted 事件，但要在 CustomModOptions 里打开
 --   （SQL/Han_MainCode.sql 已置 EVENTS_CITY_PUPPETED = 1）。
-GameEvents.CityPuppeted.Add(function(iPlayer, iCity)
+function HanOnCityPuppeted(iPlayer, iCity)
 	if iPlayer == nil then return end
+	if type(iPlayer) ~= "number" then return end
 	HanDuhuRefreshUpkeep(iPlayer)
 	HanDuhuRefreshGuard(iPlayer)
 	if iPlayer == Game.GetActivePlayer() then
@@ -1375,7 +1380,29 @@ GameEvents.CityPuppeted.Add(function(iPlayer, iCity)
 	end
 	print("[Han] 城市转傀儡，都护府刷新 player=" .. tostring(iPlayer)
 		.. " city=" .. tostring(iCity))
-end)
+end
+
+if GameEvents.CityPuppeted ~= nil then
+	GameEvents.CityPuppeted.Add(HanOnCityPuppeted)
+else
+	print("[Han] 警告：CityPuppeted 事件不可用，城防改由弹窗钩子兜底")
+end
+
+-- 兜底：玩家在攻占弹窗里点「建立傀儡」走的是 Network.SendDoTask(TASK_ANNEX_PUPPET)，
+--   这条路径不保证抛 CityPuppeted（各 DLL 行为不一致），表现为"点了傀儡但城防没变"。
+--   所以再挂两个 UI 钩子：弹窗处理完、城市界面刷新时各刷一次。
+--   HanDuhuRefreshGuard 有签名短路，状态没变化时不会重复写库。
+local function HanGuardAfterUiEvent()
+	local iPlayer = Game.GetActivePlayer()
+	if iPlayer == nil then return end
+	pcall(function() HanDuhuRefreshGuard(iPlayer) end)
+end
+if Events.SerialEventGameMessagePopupProcessed ~= nil then
+	Events.SerialEventGameMessagePopupProcessed.Add(HanGuardAfterUiEvent)
+end
+if Events.SerialEventCityScreenDirty ~= nil then
+	Events.SerialEventCityScreenDirty.Add(HanGuardAfterUiEvent)
+end
 
 GameEvents.CityCaptureComplete.Add(function(iOldOwner, bIsCapital, iX, iY, iNewOwner)
 	-- 都护府是汉文明 UB：城市被占领后不保留（XML ConquestProb=0，这里再兜底清理）
