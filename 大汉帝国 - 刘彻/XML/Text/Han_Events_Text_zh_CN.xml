@@ -1918,8 +1918,5 @@
 	<Row Tag="TXT_KEY_HAN_EVT_CAPTION">
 		<Text>大汉编年</Text>
 	</Row>
-	<Row Tag="TXT_KEY_HAN_EVT_YIELD_NOTE">
-		<Text>※ 产出随游戏时代递增，每个时代 +50%</Text>
-	</Row>
 </Language_zh_CN>
 </GameData>

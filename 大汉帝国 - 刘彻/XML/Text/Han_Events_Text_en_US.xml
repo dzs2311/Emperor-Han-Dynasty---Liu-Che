@@ -2559,8 +2559,5 @@
 			<Text>Han Chronicle</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_EVT_YIELD_NOTE">
-			<Text>Yields scale with game era: +50% per era</Text>
-		</Row>
 	</Language_en_US>
 </GameData>
