@@ -275,15 +275,17 @@
 	<Instance Name="OvRankRow">
 		<Container ID="RankRoot" Size="920,28">
 			<Box ID="RankBg" Anchor="L,T" Offset="0,0" Size="920,28" Color="0,0,0,0"/>
-			<Label ID="RankName" Anchor="L,T" Offset="0,5" Size="210,18" TruncateWidth="206"
+			<!-- 爵位图标：显示该单位「当前爵位」的图集图标（Han_Merit_atlas） -->
+			<Image ID="RankIcon" Anchor="L,T" Offset="0,2" Size="24,24"/>
+			<Label ID="RankName" Anchor="L,T" Offset="28,5" Size="190,18" TruncateWidth="186"
 			       ColorSet="Beige_Black"/>
-			<Label ID="RankKind" Anchor="L,T" Offset="216,5" Size="96,18" TruncateWidth="92"
+			<Label ID="RankKind" Anchor="L,T" Offset="222,5" Size="90,18" TruncateWidth="86"
 			       ColorSet="Beige_Black_Alpha"/>
-			<Label ID="RankTitle" Anchor="L,T" Offset="318,5" Size="120,18" TruncateWidth="116"
+			<Label ID="RankTitle" Anchor="L,T" Offset="316,5" Size="116,18" TruncateWidth="112"
 			       ColorSet="Beige_Black_Alpha"/>
-			<Label ID="RankProg" Anchor="L,T" Offset="444,5" Size="140,18" TruncateWidth="136"
+			<Label ID="RankProg" Anchor="L,T" Offset="436,5" Size="130,18" TruncateWidth="126"
 			       ColorSet="Beige_Black_Alpha"/>
-			<Label ID="RankTag" Anchor="L,T" Offset="590,5" Size="322,18" TruncateWidth="318"
+			<Label ID="RankTag" Anchor="L,T" Offset="570,5" Size="342,18" TruncateWidth="336"
 			       ColorSet="Beige_Black_Alpha"/>
 			<Button ID="RankBtn" Anchor="L,T" Offset="0,0" Size="920,28"
 			        Texture="Han_Blank.dds" ConsumeMouse="1"/>

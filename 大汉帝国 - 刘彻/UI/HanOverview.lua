@@ -140,10 +140,18 @@ local function RenderRankPage()
 	end
 	g_RankIM:ResetInstances()
 
+	-- 爵位图标：军功爵 → 格 (mil-1)，武功爵 → 格 (11+wu)
+	local function RankIcon(ctl, route, lv)
+		if ctl == nil then return end
+		local pi = (route == "MIL") and (lv - 1) or (11 + lv)
+		pcall(function() IconHookup(pi, 32, "Han_Merit_atlas", ctl) end)
+	end
+
 	-- 军功爵组
 	for _, it in ipairs(list) do
 		if it.mil > 0 then
 			local row = g_RankIM:GetInstance()
+			RankIcon(row.RankIcon, "MIL", it.mil)
 			row.RankName:SetText(it.unit:GetName())
 			row.RankKind:SetText(it.kind)
 			row.RankTitle:SetText(HanMeritData.MilName(it.mil) .. " " .. it.mil)
@@ -183,6 +191,7 @@ local function RenderRankPage()
 	for _, it in ipairs(list) do
 		if it.wu > 0 then
 			local row = g_RankWuIM:GetInstance()
+			RankIcon(row.RankIcon, "WU", it.wu)
 			row.RankName:SetText(it.unit:GetName())
 			row.RankKind:SetText(it.kind)
 			row.RankTitle:SetText(HanMeritData.WuName(it.wu) .. " " .. it.wu)
