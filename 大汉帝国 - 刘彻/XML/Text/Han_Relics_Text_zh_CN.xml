@@ -2,19 +2,12 @@
 <GameData>
 	<Language_zh_CN>
 		<!-- 秘府建筑 -->
-
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU">
 			<Text>洛阳武库</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_HELP">
-			<Text>
-				收藏汉家三件国宝：赤帝子斩蛇剑、王莽头、受命于天玺。
-				[NEWLINE][ICON_BULLET]每件宝物提供基础[ICON_CULTURE]文化与[ICON_TOURISM]旅游。
-				[NEWLINE][ICON_BULLET]三宝齐聚时额外获得[ICON_CULTURE]文化。
-				[NEWLINE][ICON_BULLET]武库内杰作[ICON_TOURISM]旅游 +50%。
-				[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。
-			</Text>
+			<Text>收藏汉家三件国宝：赤帝子斩蛇剑、王莽头、受命于天玺。[NEWLINE][ICON_BULLET]每件宝物提供基础[ICON_CULTURE]文化与[ICON_TOURISM]旅游。[NEWLINE][ICON_BULLET]三宝齐聚时额外获得[ICON_CULTURE]文化。[NEWLINE][ICON_BULLET]武库内杰作[ICON_TOURISM]旅游 +50%。[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_PEDIA">
@@ -26,7 +19,6 @@
 		</Row>
 
 		<!-- 十件杰作名（与原版杰作列表对应） -->
-
 		<Row Tag="TXT_KEY_HAN_GW_T01">
 			<Text>赤帝子斩蛇剑</Text>
 		</Row>
@@ -68,14 +60,12 @@
 		</Row>
 
 		<!-- 主题加成 -->
-
-<!-- 宝库界面：整理按钮 -->
-
+		<!-- 宝库界面：整理按钮 -->
 		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY">
 			<Text>整理秘府</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_OK">
+		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_OK">
 			<Text>整理完毕：收回 {1_Num} 件</Text>
 		</Row>
 
@@ -84,7 +74,6 @@
 		</Row>
 
 		<!-- 主题组合（Lua 判定） -->
-
 		<Row Tag="TXT_KEY_HAN_THEME_SANBAO">
 			<Text>汉室三宝：赤帝子斩蛇剑 · 王莽头 · 受命于天　[ICON_CULTURE] +4/回合</Text>
 		</Row>
@@ -102,13 +91,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_HELP">
-			<Text>
-				收藏武帝开边四件信物：苏武持节、铜虎符、祭天金人、泗水捞鼎。
-				[NEWLINE][ICON_BULLET]每件宝物提供基础[ICON_CULTURE]文化与[ICON_TOURISM]旅游。
-				[NEWLINE][ICON_BULLET]四件同代，主题加成 +3 [ICON_CULTURE]文化。
-				[NEWLINE][ICON_BULLET]阁内杰作[ICON_TOURISM]旅游 +50%。
-				[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。
-			</Text>
+			<Text>收藏武帝开边四件信物：苏武持节、铜虎符、祭天金人、泗水捞鼎。[NEWLINE][ICON_BULLET]每件宝物提供基础[ICON_CULTURE]文化与[ICON_TOURISM]旅游。[NEWLINE][ICON_BULLET]四件同代，主题加成 +3 [ICON_CULTURE]文化。[NEWLINE][ICON_BULLET]阁内杰作[ICON_TOURISM]旅游 +50%。[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_PEDIA">
@@ -124,13 +107,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_HELP">
-			<Text>
-				收藏汉家三件御用器物：素纱襌衣、长信宫灯、玉匣金缕。
-				[NEWLINE][ICON_BULLET]每件宝物提供基础[ICON_CULTURE]文化与[ICON_TOURISM]旅游。
-				[NEWLINE][ICON_BULLET]三件跨越三代，主题加成 +3 [ICON_CULTURE]文化。
-				[NEWLINE][ICON_BULLET]尚方内杰作[ICON_TOURISM]旅游 +50%。
-				[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。
-			</Text>
+			<Text>收藏汉家三件御用器物：素纱襌衣、长信宫灯、玉匣金缕。[NEWLINE][ICON_BULLET]每件宝物提供基础[ICON_CULTURE]文化与[ICON_TOURISM]旅游。[NEWLINE][ICON_BULLET]三件跨越三代，主题加成 +3 [ICON_CULTURE]文化。[NEWLINE][ICON_BULLET]尚方内杰作[ICON_TOURISM]旅游 +50%。[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_PEDIA">
@@ -148,7 +125,8 @@
 		<Row Tag="TXT_KEY_HAN_SHANGFANG_THEME_1">
 			<Text>尚方 · 异代</Text>
 		</Row>
-			<Row Tag="TXT_KEY_HAN_GW_CREATOR">
+
+		<Row Tag="TXT_KEY_HAN_GW_CREATOR">
 			<Text>汉家</Text>
 		</Row>
 	</Language_zh_CN>

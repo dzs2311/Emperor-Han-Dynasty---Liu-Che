@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 侯位数据：郡国 / 治所 / 县名 · 中文（由 MERIT_MIL12.html 表 9 生成，勿手改） -->
 <GameData>
 	<Language_zh_CN>
-
 		<Row Tag="TXT_KEY_HAN_HOU_J00">
 			<Text>京兆尹</Text>
 		</Row>

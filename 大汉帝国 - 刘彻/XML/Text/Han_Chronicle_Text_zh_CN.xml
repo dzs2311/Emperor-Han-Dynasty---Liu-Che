@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_zh_CN>
-
-<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
+		<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
 			<Text>[ICON_HAN_CHRON]纪年时间轴</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_CHRON_WAR">
+		<Row Tag="TXT_KEY_HAN_CHRON_WAR">
 			<Text>[ICON_HAN_WAR]战功</Text>
 		</Row>
 
@@ -18,7 +17,7 @@
 			<Text>[ICON_HAN_WAR]战功 {1_Num} + [ICON_HAN_SVC]事功 {2_Num} · 无时代保底</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_CHRON_REACHED">
+		<Row Tag="TXT_KEY_HAN_CHRON_REACHED">
 			<Text>已达</Text>
 		</Row>
 
@@ -34,11 +33,11 @@
 			<Text>还差 {1_Num}</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_CHRON_BADGE_HOU">
+		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_HOU">
 			<Text>[ICON_HAN_HOU]侯国+1</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WEI">
+		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WEI">
 			<Text>[ICON_HAN_GUARD]军卫{1_Num}</Text>
 		</Row>
 
@@ -63,17 +62,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK_TIP">
-			<Text>
-				爵位总览；当前[ICON_HAN_GUARD]军卫名额 {1_Num}。
-				[NEWLINE]选择战斗单位后点击查看。
-			</Text>
+			<Text>爵位总览；当前[ICON_HAN_GUARD]军卫名额 {1_Num}。[NEWLINE]选择战斗单位后点击查看。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT_TIP">
-			<Text>
-				[ICON_HAN_WAR]战功 {1_Num} + [ICON_HAN_SVC]事功 {2_Num}。
-				[NEWLINE]点击查看[ICON_HAN_CHRON]编年详情。
-			</Text>
+			<Text>[ICON_HAN_WAR]战功 {1_Num} + [ICON_HAN_SVC]事功 {2_Num}。[NEWLINE]点击查看[ICON_HAN_CHRON]编年详情。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE_TIP">
@@ -220,7 +213,7 @@
 			<Text>轮台诏</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_CHRON_FOOT_FMT">
+		<Row Tag="TXT_KEY_HAN_CHRON_FOOT_FMT">
 			<Text>已达 {1_Num} 个[ICON_HAN_CHRON]纪年　·　距{2_Str}还差 {3_Num} 点</Text>
 		</Row>
 
@@ -228,11 +221,11 @@
 			<Text>已达 {1_Num} 个[ICON_HAN_CHRON]纪年　·　编年已至最后</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_CHRON_DBG_WAR">
+		<Row Tag="TXT_KEY_HAN_CHRON_DBG_WAR">
 			<Text>[ICON_HAN_WAR]战功+5</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_CHRON_DBG_ERA">
+		<Row Tag="TXT_KEY_HAN_CHRON_DBG_ERA">
 			<Text>推进一[ICON_HAN_CHRON]纪年</Text>
 		</Row>
 
@@ -284,7 +277,7 @@
 			<Text>历史事件</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_CHRON_EXPAND">
+		<Row Tag="TXT_KEY_HAN_CHRON_EXPAND">
 			<Text>展开</Text>
 		</Row>
 
@@ -376,7 +369,7 @@
 			<Text>[ICON_HAN_CHRON]纪年政策</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_CHRON_SHORT_REMAIN">
+		<Row Tag="TXT_KEY_HAN_CHRON_SHORT_REMAIN">
 			<Text>差{1_Num}</Text>
 		</Row>
 

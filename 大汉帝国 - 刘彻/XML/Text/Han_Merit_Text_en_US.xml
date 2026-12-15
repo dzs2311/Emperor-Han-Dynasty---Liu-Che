@@ -4,6 +4,7 @@
 		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_GOLD">
 			<Text>[ICON_GOLD]</Text>
 		</Row>
+
 		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_WEI">
 			<Text>[ICON_HAN_GUARD]Guard slots</Text>
 		</Row>
@@ -12,7 +13,7 @@
 			<Text>Buy Rank</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_MERIT_CLOSE">
+		<Row Tag="TXT_KEY_HAN_MERIT_CLOSE">
 			<Text>Close</Text>
 		</Row>
 
@@ -36,7 +37,7 @@
 			<Text>Convert</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_MERIT_MAX">
+		<Row Tag="TXT_KEY_HAN_MERIT_MAX">
 			<Text>Top rank</Text>
 		</Row>
 
@@ -56,11 +57,11 @@
 			<Text>Commoner</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_MERIT_UNBOUGHT">
+		<Row Tag="TXT_KEY_HAN_MERIT_UNBOUGHT">
 			<Text>Not bought</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_MERIT_WU">
+		<Row Tag="TXT_KEY_HAN_MERIT_WU">
 			<Text>[ICON_HAN_WU]Martial rank</Text>
 		</Row>
 
@@ -77,7 +78,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_10_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Adjacent[ENDCOLOR] friendly units heal +20; heals in [COLOR_POSITIVE_TEXT]foreign territory[ENDCOLOR]; +80 HP; heal 30 on kill; extra upkeep (about one unit's cost)</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Adjacent[ENDCOLOR] friendly units heal [ICON_HP_SP]+20; heals in [COLOR_POSITIVE_TEXT]foreign territory[ENDCOLOR]; [ICON_HP_SP]+80 HP; heal [ICON_HP_SP]30 on kill; [ICON_GOLD]extra upkeep (about one unit's cost)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11">
@@ -85,7 +86,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11_HELP">
-			<Text>One extra attack per turn; +15% attack; +3 movement; 15% damage reduction; 30% [COLOR_POSITIVE_TEXT]splash[ENDCOLOR] on attack; extra upkeep (about one unit's cost)</Text>
+			<Text>One extra attack per turn; [ICON_STRENGTH]+15% attack; [ICON_MOVES]+3 movement; 15% damage reduction; 30% [COLOR_POSITIVE_TEXT]splash[ENDCOLOR] on attack; [ICON_GOLD]extra upkeep (about one unit's cost)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12">
@@ -93,11 +94,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12_HELP">
-			<Text>Fief: found a [ICON_HAN_HOU]marquisate; +150 max HP; +5 damage dealt; -5 damage received; extra upkeep (about one unit's cost)</Text>
+			<Text>Fief: found a [ICON_HAN_HOU]marquisate; [ICON_HP_SP]+150 max HP; +5 damage dealt; -5 damage received; [ICON_GOLD]extra upkeep (about one unit's cost)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_1_HELP">
-			<Text>Can cross [COLOR_POSITIVE_TEXT]mountains[ENDCOLOR]; +15% attack on rough terrain</Text>
+			<Text>Can cross [COLOR_POSITIVE_TEXT]mountains[ENDCOLOR]; [ICON_STRENGTH]+15% attack on rough terrain</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_2">
@@ -105,7 +106,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_2_HELP">
-			<Text>+15% defense on rough terrain; reduced terrain cost</Text>
+			<Text>[ICON_STRENGTH]+15% defense on rough terrain; reduced terrain cost</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_3">
@@ -113,7 +114,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_3_HELP">
-			<Text>No river-crossing attack penalty; +15% rough attack</Text>
+			<Text>No river-crossing attack penalty; [ICON_STRENGTH]+15% rough attack</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_4">
@@ -121,7 +122,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_4_HELP">
-			<Text>+50 max HP; +15% attack on rough terrain</Text>
+			<Text>[ICON_HP_SP]+50 max HP; [ICON_STRENGTH]+15% attack on rough terrain</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_5">
@@ -129,7 +130,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_5_HELP">
-			<Text>+25% attack</Text>
+			<Text>[ICON_STRENGTH]+25% attack</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_6">
@@ -137,7 +138,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_6_HELP">
-			<Text>+20% attack; +25% vs full-HP</Text>
+			<Text>[ICON_STRENGTH]+20% attack; [ICON_STRENGTH]+25% vs full-HP</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_7">
@@ -145,7 +146,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_7_HELP">
-			<Text>+30% vs wounded; heal 20 on kill; heals every turn</Text>
+			<Text>[ICON_STRENGTH]+30% vs wounded; heal [ICON_HP_SP]20 on kill; heals every turn</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_8">
@@ -153,7 +154,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_8_HELP">
-			<Text>40% [COLOR_POSITIVE_TEXT]splash[ENDCOLOR] damage on attack; +15% attack</Text>
+			<Text>40% [COLOR_POSITIVE_TEXT]splash[ENDCOLOR] damage on attack; [ICON_STRENGTH]+15% attack</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9">
@@ -161,7 +162,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9_HELP">
-			<Text>May move after attacking; +15% attack; +2 movement; 30% [COLOR_POSITIVE_TEXT]splash[ENDCOLOR] on attack; extra upkeep (about one unit's cost)</Text>
+			<Text>May move after attacking; [ICON_STRENGTH]+15% attack; [ICON_MOVES]+2 movement; 30% [COLOR_POSITIVE_TEXT]splash[ENDCOLOR] on attack; [ICON_GOLD]extra upkeep (about one unit's cost)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_1">
@@ -173,7 +174,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_10_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Immune[ENDCOLOR] to [COLOR_POSITIVE_TEXT]splash[ENDCOLOR]; [COLOR_POSITIVE_TEXT]immune[ENDCOLOR] to collateral damage; +60 max HP; extra upkeep (about one unit's cost)</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Immune[ENDCOLOR] to [COLOR_POSITIVE_TEXT]splash[ENDCOLOR]; [COLOR_POSITIVE_TEXT]immune[ENDCOLOR] to collateral damage; [ICON_HP_SP]+60 max HP; [ICON_GOLD]extra upkeep (about one unit's cost)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11">
@@ -181,11 +182,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11_HELP">
-			<Text>Final damage received -5; +20% defense; +10% attack; extra upkeep (about one unit's cost)</Text>
+			<Text>Final damage received -5; [ICON_STRENGTH]+20% defense; [ICON_STRENGTH]+10% attack; [ICON_GOLD]extra upkeep (about one unit's cost)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_1_HELP">
-			<Text>+10% defense</Text>
+			<Text>[ICON_STRENGTH]+10% defense</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_2">
@@ -193,7 +194,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_2_HELP">
-			<Text>+1 movement; +1 sight</Text>
+			<Text>[ICON_MOVES]+1 movement; +1 sight</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_3">
@@ -201,7 +202,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_3_HELP">
-			<Text>+10% defense; +15% ranged defense</Text>
+			<Text>[ICON_STRENGTH]+10% defense; [ICON_STRENGTH]+15% ranged defense</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_4">
@@ -209,7 +210,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_4_HELP">
-			<Text>+30 max HP</Text>
+			<Text>[ICON_HP_SP]+30 max HP</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_5">
@@ -225,7 +226,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_6_HELP">
-			<Text>Gain 60 [ICON_RESEARCH]science per kill; heal 10 on kill</Text>
+			<Text>Gain 60 [ICON_RESEARCH]science per kill; heal [ICON_HP_SP]10 on kill</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_7">
@@ -233,7 +234,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_7_HELP">
-			<Text>Gain 100 [ICON_GOLD]gold per kill; +40 max HP</Text>
+			<Text>Gain 100 [ICON_GOLD]gold per kill; [ICON_HP_SP]+40 max HP</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_8">
@@ -249,22 +250,22 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_9_HELP">
-			<Text>+10% chance to avoid damage (20% total); extra upkeep (about one unit's cost)</Text>
+			<Text>+10% chance to avoid damage (20% total); [ICON_GOLD]extra upkeep (about one unit's cost)</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_MERIT_HOU_TITLE">
 			<Text>[ICON_HAN_HOU]Marquis · Seat</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_MERIT_EXPAND">
+		<Row Tag="TXT_KEY_HAN_MERIT_EXPAND">
 			<Text>Expand</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_HOU_ROSTER">
+		<Row Tag="TXT_KEY_HAN_HOU_ROSTER">
 			<Text>[ICON_HAN_HOU]Marquis Roster</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_HOU_EMPTY">
+		<Row Tag="TXT_KEY_HAN_HOU_EMPTY">
 			<Text>Vacant</Text>
 		</Row>
 
@@ -292,7 +293,7 @@
 			<Text>Grant a Fief</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_HOU_CONFIRM">
+		<Row Tag="TXT_KEY_HAN_HOU_CONFIRM">
 			<Text>Enfeoff</Text>
 		</Row>
 
@@ -300,7 +301,7 @@
 			<Text>Back</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_HOU_COND_RANK">
+		<Row Tag="TXT_KEY_HAN_HOU_COND_RANK">
 			<Text>Rank 11 or higher</Text>
 		</Row>
 
@@ -308,7 +309,7 @@
 			<Text>Slots available</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_HOU_DETAIL_TITLE">
+		<Row Tag="TXT_KEY_HAN_HOU_DETAIL_TITLE">
 			<Text>[ICON_HAN_HOU]Marquisate</Text>
 		</Row>
 
@@ -356,7 +357,7 @@
 			<Text>Revoke</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_HOU_COND_RING">
+		<Row Tag="TXT_KEY_HAN_HOU_COND_RING">
 			<Text>Within 3 tiles of the seat</Text>
 		</Row>
 
@@ -444,7 +445,7 @@
 			<Text>Title: {1_Text}　{2_Text} · {3_Text}</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_HOU_CANDENY">
+		<Row Tag="TXT_KEY_HAN_HOU_CANDENY">
 			<Text>Requirement</Text>
 		</Row>
 
@@ -460,7 +461,7 @@
 			<Text>[ICON_HAN_HOU]Marquisate</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_HOU_SEC_HIST">
+		<Row Tag="TXT_KEY_HAN_HOU_SEC_HIST">
 			<Text>HISTORY</Text>
 		</Row>
 
@@ -480,7 +481,7 @@
 			<Text>—</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_HOU_CHANGPING_COUNTY">
+		<Row Tag="TXT_KEY_HAN_HOU_CHANGPING_COUNTY">
 			<Text>Changping</Text>
 		</Row>
 
@@ -524,7 +525,7 @@
 			<Text>Total</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_HOU_JUN_LIST">
+		<Row Tag="TXT_KEY_HAN_HOU_JUN_LIST">
 			<Text>Fief in this commandery: [ICON_HAN_HOU]{1_Str}</Text>
 		</Row>
 

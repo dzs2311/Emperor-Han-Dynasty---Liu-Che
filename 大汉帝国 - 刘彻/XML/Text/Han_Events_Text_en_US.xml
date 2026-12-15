@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- English translation of Han_Events_Text_zh_CN.xml. Key names and their order must stay identical to the zh_CN file; only the <Text> contents were translated. -->
 <GameData>
 	<Language_en_US>
-
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_POEMNAME">
 			<Text>When the Great Wind Rises</Text>
 		</Row>
@@ -20,7 +18,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_POEM">
-			<Text>A great wind rose, the clouds flew wild; [NEWLINE]my power reached the seas, and I came home. [NEWLINE]Where shall I find brave warriors to guard the four quarters!</Text>
+			<Text>A great wind rose, the clouds flew wild;[NEWLINE]my power reached the seas, and I came home.[NEWLINE]Where shall I find brave warriors to guard the four quarters!</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY1_TRIG">
@@ -60,7 +58,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_POEM">
-			<Text>The world does not know Dongfang Shuo; [NEWLINE]a great recluse at the Golden Gate, an exiled immortal.</Text>
+			<Text>The world does not know Dongfang Shuo;[NEWLINE]a great recluse at the Golden Gate, an exiled immortal.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY2_TRIG">
@@ -100,7 +98,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_POEM">
-			<Text>White as snow on the mountain, bright as the moon among clouds. [NEWLINE]I hear you have two hearts, so I have come to break with you.</Text>
+			<Text>White as snow on the mountain, bright as the moon among clouds.[NEWLINE]I hear you have two hearts, so I have come to break with you.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY3_TRIG">
@@ -140,7 +138,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_POEM">
-			<Text>The sun rises in the southeast, [NEWLINE]shining on the house of the Qin. [NEWLINE]The Qin have a lovely daughter, and she calls herself Luofu.</Text>
+			<Text>The sun rises in the southeast,[NEWLINE]shining on the house of the Qin.[NEWLINE]The Qin have a lovely daughter, and she calls herself Luofu.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_TRIG">
@@ -180,7 +178,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_POEM">
-			<Text>The water clock chokes, the jade toad weeps; [NEWLINE]Lady Wei's hair is thin and will not hold the comb.</Text>
+			<Text>The water clock chokes, the jade toad weeps;[NEWLINE]Lady Wei's hair is thin and will not hold the comb.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_TRIG">
@@ -220,7 +218,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_POEM">
-			<Text>Man's years fall short of a hundred, [NEWLINE]yet he carries a thousand years of care. [NEWLINE]Brief the days, long the nights - why not take up the candle and wander?</Text>
+			<Text>Man's years fall short of a hundred,[NEWLINE]yet he carries a thousand years of care.[NEWLINE]Brief the days, long the nights - why not take up the candle and wander?</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY6_TRIG">
@@ -260,7 +258,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_POEM">
-			<Text>The moon of Qin, the passes of Han; [NEWLINE]a ten-thousand-li march, and the men have not returned. [NEWLINE]If only the Flying General still held the Dragon City, [NEWLINE]no barbarian horse would cross the Yin Mountains.</Text>
+			<Text>The moon of Qin, the passes of Han;[NEWLINE]a ten-thousand-li march, and the men have not returned.[NEWLINE]If only the Flying General still held the Dragon City,[NEWLINE]no barbarian horse would cross the Yin Mountains.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG1_TRIG">
@@ -300,7 +298,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_POEM">
-			<Text>The ivory tally leaves the Phoenix Gate, [NEWLINE]and armoured horsemen ring the Dragon City.</Text>
+			<Text>The ivory tally leaves the Phoenix Gate,[NEWLINE]and armoured horsemen ring the Dragon City.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG2_TRIG">
@@ -340,7 +338,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_POEM">
-			<Text>Does Chu too have broad plains and wide marshes, [NEWLINE]and hunting grounds as rich and joyous as these?</Text>
+			<Text>Does Chu too have broad plains and wide marshes,[NEWLINE]and hunting grounds as rich and joyous as these?</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG3_TRIG">
@@ -380,7 +378,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_POEM">
-			<Text>They fought south of the city and died north of the wall; [NEWLINE]left dead in the field, unburied, for the crows to eat.</Text>
+			<Text>They fought south of the city and died north of the wall;[NEWLINE]left dead in the field, unburied, for the crows to eat.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_TRIG">
@@ -420,7 +418,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_POEM">
-			<Text>I entrust my grieving heart to the bright moon, [NEWLINE]to follow you all the way west of Yelang.</Text>
+			<Text>I entrust my grieving heart to the bright moon,[NEWLINE]to follow you all the way west of Yelang.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS1_TRIG">
@@ -460,7 +458,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_POEM">
-			<Text>The raft's tidings come near, [NEWLINE]yet there is nowhere to ask for Zhang Qian.</Text>
+			<Text>The raft's tidings come near,[NEWLINE]yet there is nowhere to ask for Zhang Qian.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS2_TRIG">
@@ -500,7 +498,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_POEM">
-			<Text>Pity that at midnight the emperor moved his seat forward - [NEWLINE]not to ask of the people, but of ghosts and gods.</Text>
+			<Text>Pity that at midnight the emperor moved his seat forward -[NEWLINE]not to ask of the people, but of ghosts and gods.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_TRIG">
@@ -540,7 +538,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_POEM">
-			<Text>Fifteen I followed the army, and at eighty I came home at last. [NEWLINE]On the road I met a villager - who is left in my house?</Text>
+			<Text>Fifteen I followed the army, and at eighty I came home at last.[NEWLINE]On the road I met a villager - who is left in my house?</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_TRIG">
@@ -580,7 +578,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_POEM">
-			<Text>The foolish wife of Kuaiji scoffed at Maichen; [NEWLINE]I too leave home and go west to Qin.</Text>
+			<Text>The foolish wife of Kuaiji scoffed at Maichen;[NEWLINE]I too leave home and go west to Qin.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS5_TRIG">
@@ -620,7 +618,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_POEM">
-			<Text>Changan has its narrow lanes, [NEWLINE]narrow lanes that will not fit a cart.</Text>
+			<Text>Changan has its narrow lanes,[NEWLINE]narrow lanes that will not fit a cart.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_TRIG">
@@ -660,7 +658,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_POEM">
-			<Text>In the Yuanjia years they acted in haste, [NEWLINE]sealed Langjuxu, [NEWLINE]and won only a panicked glance to the north.</Text>
+			<Text>In the Yuanjia years they acted in haste,[NEWLINE]sealed Langjuxu,[NEWLINE]and won only a panicked glance to the north.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX1_TRIG">
@@ -700,7 +698,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_POEM">
-			<Text>The army assembled at Wuzuo, horsemen drilled at Long Yang; [NEWLINE]the splendour of the hunt surpassed the whole world.</Text>
+			<Text>The army assembled at Wuzuo, horsemen drilled at Long Yang;[NEWLINE]the splendour of the hunt surpassed the whole world.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_TRIG">
@@ -740,7 +738,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_POEM">
-			<Text>Out the east gate, and no thought of return; [NEWLINE]back in the door, and grief rises up.</Text>
+			<Text>Out the east gate, and no thought of return;[NEWLINE]back in the door, and grief rises up.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_TRIG">
@@ -780,7 +778,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_POEM">
-			<Text>Driving the cart to the east gate, [NEWLINE]I look far off at the graves north of the wall. [NEWLINE]How the white poplars rustle, with pine and cypress lining the broad road.</Text>
+			<Text>Driving the cart to the east gate,[NEWLINE]I look far off at the graves north of the wall.[NEWLINE]How the white poplars rustle, with pine and cypress lining the broad road.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_TRIG">
@@ -820,7 +818,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_POEM">
-			<Text>The waters of Kunming Lake, a work of Han; [NEWLINE]the banners of Emperor Wu are still in my eyes.</Text>
+			<Text>The waters of Kunming Lake, a work of Han;[NEWLINE]the banners of Emperor Wu are still in my eyes.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_TRIG">
@@ -860,7 +858,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_POEM">
-			<Text>Lotus on the Taiye Pool, willows at Weiyang; [NEWLINE]the lotus like her face, the willows like her brows.</Text>
+			<Text>Lotus on the Taiye Pool, willows at Weiyang;[NEWLINE]the lotus like her face, the willows like her brows.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_TRIG">
@@ -900,7 +898,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_POEM">
-			<Text>South of the river lotus may be picked, [NEWLINE]the lotus leaves so lush and full. [NEWLINE]Fish sport among the lotus leaves.</Text>
+			<Text>South of the river lotus may be picked,[NEWLINE]the lotus leaves so lush and full.[NEWLINE]Fish sport among the lotus leaves.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_TRIG">
@@ -940,7 +938,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_POEM">
-			<Text>The autumn wind rises, the white clouds fly; [NEWLINE]grass and trees turn yellow, the geese go south.</Text>
+			<Text>The autumn wind rises, the white clouds fly;[NEWLINE]grass and trees turn yellow, the geese go south.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD4_TRIG">
@@ -980,7 +978,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_POEM">
-			<Text>I shall climb to the very summit, [NEWLINE]and see all other mountains small.</Text>
+			<Text>I shall climb to the very summit,[NEWLINE]and see all other mountains small.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF1_TRIG">
@@ -1020,7 +1018,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_POEM">
-			<Text>In the north there is a beauty, [NEWLINE]peerless and standing alone. [NEWLINE]One glance topples a city, a second topples a realm.</Text>
+			<Text>In the north there is a beauty,[NEWLINE]peerless and standing alone.[NEWLINE]One glance topples a city, a second topples a realm.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_TRIG">
@@ -1060,7 +1058,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_POEM">
-			<Text>The Dipper swings round and hangs over the west tower; [NEWLINE]no one in the golden house, and fireflies drift through.</Text>
+			<Text>The Dipper swings round and hangs over the west tower;[NEWLINE]no one in the golden house, and fireflies drift through.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF3_TRIG">
@@ -1100,7 +1098,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_POEM">
-			<Text>A hundred streams run east to the sea - [NEWLINE]when do they ever turn west again? [NEWLINE]If in youth you make no effort, [NEWLINE]in age you will grieve in vain.</Text>
+			<Text>A hundred streams run east to the sea -[NEWLINE]when do they ever turn west again?[NEWLINE]If in youth you make no effort,[NEWLINE]in age you will grieve in vain.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF4_TRIG">
@@ -1140,7 +1138,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_POEM">
-			<Text>My husband has been a salt merchant fifteen years, [NEWLINE]belonging not to any province, but to the Son of Heaven.</Text>
+			<Text>My husband has been a salt merchant fifteen years,[NEWLINE]belonging not to any province, but to the Son of Heaven.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF5_TRIG">
@@ -1180,7 +1178,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_POEM">
-			<Text>The heavenly horse comes from the western pole, [NEWLINE]crossing the shifting sands, and the nine barbarians submit.</Text>
+			<Text>The heavenly horse comes from the western pole,[NEWLINE]crossing the shifting sands, and the nine barbarians submit.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC1_TRIG">
@@ -1220,7 +1218,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_POEM">
-			<Text>The precious cauldron appears, the white unicorn comes; [NEWLINE]from the waters of Wojia emerges the heavenly horse.</Text>
+			<Text>The precious cauldron appears, the white unicorn comes;[NEWLINE]from the waters of Wojia emerges the heavenly horse.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_TRIG">
@@ -1260,7 +1258,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_POEM">
-			<Text>Peacocks fly southeast, [NEWLINE]pausing every five li. [NEWLINE]At thirteen she could weave silk, at fourteen she learned to cut clothes.</Text>
+			<Text>Peacocks fly southeast,[NEWLINE]pausing every five li.[NEWLINE]At thirteen she could weave silk, at fourteen she learned to cut clothes.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_TRIG">
@@ -1300,7 +1298,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_POEM">
-			<Text>Unless the mountains are levelled and the rivers run dry, [NEWLINE]winter thunder rolls and summer brings snow, [NEWLINE]and heaven and earth join - only then would I break with you.</Text>
+			<Text>Unless the mountains are levelled and the rivers run dry,[NEWLINE]winter thunder rolls and summer brings snow,[NEWLINE]and heaven and earth join - only then would I break with you.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_TRIG">
@@ -1340,7 +1338,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_POEM">
-			<Text>Year after year the bones of the dead lie in the wastes; [NEWLINE]and we see only grapes brought into Han.</Text>
+			<Text>Year after year the bones of the dead lie in the wastes;[NEWLINE]and we see only grapes brought into Han.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_TRIG">
@@ -1380,7 +1378,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_POEM">
-			<Text>Geese break from the cloud's edge, the moon over the barbarian sky; [NEWLINE]sheep come home to the ridge, smoke on the frontier grass.</Text>
+			<Text>Geese break from the cloud's edge, the moon over the barbarian sky;[NEWLINE]sheep come home to the ridge, smoke on the frontier grass.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_TRIG">
@@ -1420,7 +1418,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_POEM">
-			<Text>A thousand li I crossed the desert, [NEWLINE]a general for my lord, striking at the Xiongnu.</Text>
+			<Text>A thousand li I crossed the desert,[NEWLINE]a general for my lord, striking at the Xiongnu.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_TRIG">
@@ -1460,7 +1458,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_POEM">
-			<Text>Once gone from the purple terrace to the northern desert, [NEWLINE]only the green tomb remains, facing the dusk.</Text>
+			<Text>Once gone from the purple terrace to the northern desert,[NEWLINE]only the green tomb remains, facing the dusk.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_TRIG">
@@ -1500,7 +1498,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_POEM">
-			<Text>Dew on the shallot leaves - how soon it dries! [NEWLINE]It dries, and tomorrow falls again; [NEWLINE]but when a man has died, when does he ever return?</Text>
+			<Text>Dew on the shallot leaves - how soon it dries![NEWLINE]It dries, and tomorrow falls again;[NEWLINE]but when a man has died, when does he ever return?</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_TRIG">
@@ -1540,7 +1538,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_POEM">
-			<Text>My family married me away to the far side of heaven, [NEWLINE]sending me to the Wusun king in a foreign land.</Text>
+			<Text>My family married me away to the far side of heaven,[NEWLINE]sending me to the Wusun king in a foreign land.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_TRIG">
@@ -1580,7 +1578,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_POEM">
-			<Text>Newly cut Qi silk, fresh and bright as frost and snow. [NEWLINE]Cut into a fan of joy, round and round like the bright moon.</Text>
+			<Text>Newly cut Qi silk, fresh and bright as frost and snow.[NEWLINE]Cut into a fan of joy, round and round like the bright moon.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS2_TRIG">
@@ -1620,7 +1618,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_POEM">
-			<Text>Is it her, or is it not? [NEWLINE]I stand and gaze - [NEWLINE]why does she come so slowly, so late?</Text>
+			<Text>Is it her, or is it not?[NEWLINE]I stand and gaze -[NEWLINE]why does she come so slowly, so late?</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_TRIG">
@@ -1660,7 +1658,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_POEM">
-			<Text>There is one I long for, far away south of the sea. [NEWLINE]What shall I send her? A twin-pearl tortoiseshell pin.</Text>
+			<Text>There is one I long for, far away south of the sea.[NEWLINE]What shall I send her? A twin-pearl tortoiseshell pin.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_TRIG">
@@ -1700,7 +1698,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_POEM">
-			<Text>Ask who in the Han palace could compare - [NEWLINE]lovely Feiyan, leaning on her new adornment.</Text>
+			<Text>Ask who in the Han palace could compare -[NEWLINE]lovely Feiyan, leaning on her new adornment.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS5_TRIG">
@@ -1740,7 +1738,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_POEM">
-			<Text>The Huzi dike has broken - what is to be done? [NEWLINE]Vast and endless, the villages all turned to river.</Text>
+			<Text>The Huzi dike has broken - what is to be done?[NEWLINE]Vast and endless, the villages all turned to river.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_TRIG">
@@ -1780,7 +1778,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_POEM">
-			<Text>Sun, moon and stars in harmony with the four seasons; [NEWLINE]a team of four horses comes from Liang.</Text>
+			<Text>Sun, moon and stars in harmony with the four seasons;[NEWLINE]a team of four horses comes from Liang.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_TRIG">
@@ -1820,7 +1818,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_POEM">
-			<Text>I cross the river to pick lotus, the orchid marsh full of sweet grass. [NEWLINE]For whom do I gather it? The one I think of is far away.</Text>
+			<Text>I cross the river to pick lotus, the orchid marsh full of sweet grass.[NEWLINE]For whom do I gather it? The one I think of is far away.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_TRIG">
@@ -1860,7 +1858,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_POEM">
-			<Text>Far off the Herd Boy star, bright the Weaver Girl. [NEWLINE]Slender white hands reach out, clack-clack the loom works.</Text>
+			<Text>Far off the Herd Boy star, bright the Weaver Girl.[NEWLINE]Slender white hands reach out, clack-clack the loom works.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH4_TRIG">
@@ -1900,7 +1898,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_POEM">
-			<Text>The historians' supreme song, [NEWLINE]a Li Sao without rhyme.</Text>
+			<Text>The historians' supreme song,[NEWLINE]a Li Sao without rhyme.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_TRIG">
@@ -1940,7 +1938,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_POEM">
-			<Text>A flaw in a white jade scepter may still be ground away; [NEWLINE]a flaw in words can never be undone.</Text>
+			<Text>A flaw in a white jade scepter may still be ground away;[NEWLINE]a flaw in words can never be undone.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY1_TRIG">
@@ -1980,7 +1978,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_POEM">
-			<Text>On and on, again on and on, parted from you while yet alive. [NEWLINE]Ten thousand li apart, each at the edge of the sky.</Text>
+			<Text>On and on, again on and on, parted from you while yet alive.[NEWLINE]Ten thousand li apart, each at the edge of the sky.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_TRIG">
@@ -2020,7 +2018,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_POEM">
-			<Text>Green, green the riverside grass, lush, lush the willows in the garden. [NEWLINE]Slender, slender the lady in the tower, bright, bright at the window.</Text>
+			<Text>Green, green the riverside grass, lush, lush the willows in the garden.[NEWLINE]Slender, slender the lady in the tower, bright, bright at the window.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY3_TRIG">
@@ -2060,7 +2058,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_POEM">
-			<Text>Northwest there is a high tower, level with the drifting clouds. [NEWLINE]From it come the sounds of strings - how sorrowful the notes.</Text>
+			<Text>Northwest there is a high tower, level with the drifting clouds.[NEWLINE]From it come the sounds of strings - how sorrowful the notes.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_TRIG">
@@ -2100,7 +2098,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_POEM">
-			<Text>Before the words could be spoken, [NEWLINE]how the tears fell, flutter on flutter.</Text>
+			<Text>Before the words could be spoken,[NEWLINE]how the tears fell, flutter on flutter.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_TRIG">
@@ -2130,6 +2128,5 @@
 		<Row Tag="TXT_KEY_HAN_EVT_EARLY">
 			<Text>Achieved early · this [ICON_HAN_CHRON]era gains +1 progress</Text>
 		</Row>
-
-</Language_en_US>
+	</Language_en_US>
 </GameData>

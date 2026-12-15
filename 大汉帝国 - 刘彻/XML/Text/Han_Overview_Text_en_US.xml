@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_en_US>
-
 		<Row Tag="TXT_KEY_HAN_OVW_TITLE">
 			<Text>Han Overview</Text>
 		</Row>
@@ -147,11 +146,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_MIFU">
-			<Text>Han Treasury  ten treasures</Text>
+			<Text>Han Treasury ten treasures</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_TREASURE_SUM">
-			<Text>Held {1_Num} / 10   Treasury: Chang'an</Text>
+			<Text>Held {1_Num} / 10 Treasury: Chang'an</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_RELIC_1">
@@ -202,7 +201,7 @@
 			<Text>Set bonuses</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_OVW_DUHU_LIST">
+		<Row Tag="TXT_KEY_HAN_OVW_DUHU_LIST">
 			<Text>[ICON_HAN_DUHU]Protectorates</Text>
 		</Row>
 
@@ -210,24 +209,24 @@
 			<Text>[ICON_HAN_DUHU]Protectorates {1_Num} range {2_Num} tiles</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_OVW_CS_REL">
+		<Row Tag="TXT_KEY_HAN_OVW_CS_REL">
 			<Text>Known city-state relations</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_REL_ALLY">
-			<Text>Allied      {1_Num}</Text>
+			<Text>Allied {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_REL_FRIEND">
-			<Text>Friendly    {1_Num}</Text>
+			<Text>Friendly {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_REL_NEUTRAL">
-			<Text>Neutral     {1_Num}</Text>
+			<Text>Neutral {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_REL_HOSTILE">
-			<Text>Hostile     {1_Num}</Text>
+			<Text>Hostile {1_Num}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_SEATS">
@@ -254,7 +253,7 @@
 			<Text>Empty</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_OVW_SEAT_OPEN">
+		<Row Tag="TXT_KEY_HAN_OVW_SEAT_OPEN">
 			<Text>Available</Text>
 		</Row>
 
@@ -266,7 +265,7 @@
 			<Text>In office</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_OVW_DUHU_SCOPE">
+		<Row Tag="TXT_KEY_HAN_OVW_DUHU_SCOPE">
 			<Text>{1_Num} city-states, nearest {2_Num}</Text>
 		</Row>
 
@@ -278,7 +277,7 @@
 			<Text>{1_Num} more [ICON_HAN_HOU]Marquis seats unlock later (next [ICON_HAN_CHRON]era: {2_Str})</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_OVW_TAB_SCROLL">
+		<Row Tag="TXT_KEY_HAN_OVW_TAB_SCROLL">
 			<Text>Scroll</Text>
 		</Row>
 	</Language_en_US>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_zh_CN>
-
 		<Row Tag="TXT_KEY_HAN_OVW_TITLE">
 			<Text>大汉总览</Text>
 		</Row>
@@ -202,7 +201,7 @@
 			<Text>套装加成</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_OVW_DUHU_LIST">
+		<Row Tag="TXT_KEY_HAN_OVW_DUHU_LIST">
 			<Text>[ICON_HAN_DUHU]都护府</Text>
 		</Row>
 
@@ -210,7 +209,7 @@
 			<Text>[ICON_HAN_DUHU]都护府 {1_Num} 座　辖区半径 {2_Num} 格</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_OVW_CS_REL">
+		<Row Tag="TXT_KEY_HAN_OVW_CS_REL">
 			<Text>已接触城邦关系</Text>
 		</Row>
 
@@ -254,7 +253,7 @@
 			<Text>空　置</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_OVW_SEAT_OPEN">
+		<Row Tag="TXT_KEY_HAN_OVW_SEAT_OPEN">
 			<Text>可封</Text>
 		</Row>
 
@@ -266,7 +265,7 @@
 			<Text>在任</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_OVW_DUHU_SCOPE">
+		<Row Tag="TXT_KEY_HAN_OVW_DUHU_SCOPE">
 			<Text>辖区 {1_Num} 城邦 · 最近 {2_Num} 格</Text>
 		</Row>
 
@@ -278,7 +277,7 @@
 			<Text>另有 {1_Num} 个[ICON_HAN_HOU]侯位待解锁（下一[ICON_HAN_CHRON]纪年 {2_Str}）</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_OVW_TAB_SCROLL">
+		<Row Tag="TXT_KEY_HAN_OVW_TAB_SCROLL">
 			<Text>长卷</Text>
 		</Row>
 	</Language_zh_CN>

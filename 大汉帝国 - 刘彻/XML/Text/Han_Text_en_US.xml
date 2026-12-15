@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Created by ModBuddy on 2023/5/17 21:14:19 -->
 <GameData>
 	<Language_en_US>
 		<!--*********************************** Civilization ***********************************-->
-
 		<Row Tag="TXT_KEY_CIV_SP_HAN_DESC">
 			<Text>Han Empire</Text>
 		</Row>
@@ -31,9 +29,9 @@
 		<Row Tag="TXT_KEY_CIV5_DOM_SP_HAN_TEXT">
 			<Text>You gave a people a dignity it had never known; you gave a people the confidence to stand tall through a thousand ages; and your dynastic name, Han, became the name a people would bear forever. Humiliated by petty men, your realm stolen from you by their base tricks, you still shine on in the pages of history; and when you return as king, heaven and earth will surely tremble. Can you once more take up your sword and cry aloud, and hang the head of the enemy chieftain in the barbarian embassies on Gaostreet? Can you once more lead the elite soldiers of the Han to sweep the world clean and proclaim to all the famous words: "Whoever dares offend the mighty Han, however far away, shall be pursued and slain!"? Can you lead the sons of the Han to fulfill the prophecy of world conquest set down in the Tui Bei Tu of later ages?</Text>
 		</Row>
+
 		<!--*********************************** Cities ***********************************-->
 		<!--*********************************** Envoys ***********************************-->
-
 		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_0">
 			<Text>Su Wu</Text>
 		</Row>
@@ -81,8 +79,8 @@
 		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_11">
 			<Text>Jin Midi</Text>
 		</Row>
-		<!--******************************* Leaders *******************************-->
 
+		<!--******************************* Leaders *******************************-->
 		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE">
 			<Text>Liu Che</Text>
 		</Row>
@@ -134,8 +132,8 @@
 		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_DEFEATED_2">
 			<Text>We have been beaten, but we shall not lose heart. One day, sooner or later, we shall return as kings.</Text>
 		</Row>
-		<!--******************************* Trait *******************************-->
 
+		<!--******************************* Trait *******************************-->
 		<Row Tag="TXT_KEY_TRAIT_SP_HAN_SHORT">
 			<Text>The Vast Heaven Has Han / All Under Heaven</Text>
 		</Row>
@@ -163,24 +161,25 @@
 		<Row Tag="TXT_KEY_PROMOTION_SP_HAN_TRAIT_LAND_HELP">
 			<Text>Takes [COLOR_POSITIVE_TEXT]5[ENDCOLOR] less damage, and deals [COLOR_POSITIVE_TEXT]5[ENDCOLOR] extra damage outside friendly territory.</Text>
 		</Row>
+
 		<!--******************************* Historical bonus system 1: events *******************************-->
 		<!-- A Yulin Guardsman in Han Service: triggered when the first Yulin Imperial Guard is built -->
 		<!-- Heavenly Horses from the Far West: triggered after capturing a City-State or a Greek city -->
 		<!-- The Sky of History: triggered on the first declaration of friendship with the Shu Han civilization -->
 		<!-- The Lost Legion: triggered at random on meeting Rome or Greece, before the Medieval era only -->
-
-<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY2_TITLE">
+		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY2_TITLE">
 			<Text>The Heavenly Horse from the Farthest West</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY3_TITLE">
+		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY3_TITLE">
 			<Text>Six Commands' Good Families</Text>
 		</Row>
 
-<Row Tag='TXT_KEY_TITLE_UNIT_BUTTON_HAN_HISTORY3'>
+		<Row Tag="TXT_KEY_TITLE_UNIT_BUTTON_HAN_HISTORY3">
 			<Text>Zhuge Yuanrong</Text>
 		</Row>
-		<Row Tag='TXT_KEY_COND_UNIT_BUTTON_HAN_HISTORY3'>
+
+		<Row Tag="TXT_KEY_COND_UNIT_BUTTON_HAN_HISTORY3">
 			<Text>Convert this unit into a [COLOR_POSITIVE_TEXT]Zhuge Yuanrong Crossbow[ENDCOLOR].[NEWLINE]Only available in [COLOR_POSITIVE_TEXT]friendly territory[ENDCOLOR].</Text>
 		</Row>
 
@@ -207,18 +206,18 @@
 		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY4_HELP">
 			<Text>[ICON_BULLET]Increases the damage share of its opening ranged strike.[NEWLINE][ICON_BULLET]Each unit within 1 tile that has the [COLOR_POSITIVE_TEXT]Cifei Archers' Strong Crossbows[ENDCOLOR] promotion grants [COLOR_POSITIVE_TEXT]Legions of the East[ENDCOLOR] +5% [ICON_STRENGTH]Combat Strength (maximum 50%).</Text>
 		</Row>
+
 		<!--******************************* Historical bonus system 2: Han treasures *******************************-->
 		<!-- The sword that slew the white serpent
 		Confucius' clogs
 		Wang Mang's head -->
 		<!-- to be added when time allows -->
 		<!--******************************* Buildings *******************************-->
-
 		<Row Tag="TXT_KEY_BUILDING_DUHU_DUMMY_DESC">
 			<Text>Commanderies and Principalities</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_BUILDING_DUHU_DUMMY_PEDIA">
+		<Row Tag="TXT_KEY_BUILDING_DUHU_DUMMY_PEDIA">
 			<Text>Jun means a commandery and guo an enfeoffed principality, and the commandery-principality system was a political institution practiced in the early Western Han. Commanderies and principalities were alike top-level local administrative divisions of the early Han: commanderies answered directly to the central government, while principalities were ruled by enfeoffed kings. The two ran side by side, giving the empire a system in which principalities and commanderies coexisted. In time, however, the principalities grew too strong for the center to control, becoming a tail too heavy to wag. So under Emperor Wen, Jia Yi proposed weakening the marquises, and under Emperor Jing, Chao Cuo went further and proposed cutting back the kings' fiefs. To defend their own interests the kings raised troops against the Han house - the event known to history as the Rebellion of the Seven States. Emperor Jing then sent Zhou Yafu to put the revolt down, and the kings were killed. From that point Emperor Jing returned to the central government all military and administrative authority over the kingdoms, including the power to appoint and dismiss officials, and the enfeoffed kingdoms survived in name alone.</Text>
 		</Row>
 
@@ -227,11 +226,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_DUHU_HELP">
-			<Text>[ICON_HAN_DUHU]The Protectorate can only be built in a non-capital city within 10 tiles of an [ICON_CITY_STATE]City-State capital. [NEWLINE][ICON_BULLET]+1 City Level for this city. [NEWLINE][ICON_BULLET]Allied City-States in range become [COLOR_POSITIVE_TEXT][ICON_HAN_VASSAL]vassals[ENDCOLOR]. [NEWLINE][ICON_BULLET]Whenever this city completes a building, trains a unit or buys a tile, each vassal pays out once: [NEWLINE]   [ICON_CULTURE]Culture +4, [ICON_FOOD]Food +4, [ICON_PRODUCTION]Production +4, rising with era; Food and Production scale further with the City-State's population and unit count. [NEWLINE][ICON_BULLET]At most 5 [COLOR_POSITIVE_TEXT][ICON_HAN_SUBJECT]client cities[ENDCOLOR] (puppets) may be held; each pays [ICON_RESEARCH]Science +3 and [ICON_GOLD]Gold +3, also rising with era and population. [NEWLINE][ICON_BULLET]Protected City-States and client cities gain +25 [ICON_STRENGTH]City Defense per protected city (multiple claims stack). [NEWLINE][ICON_BULLET]Each vassal and each client city costs [ICON_GOLD]gold upkeep; higher rank and later era cost more. [NEWLINE][ICON_BULLET]Grants 1 [COLOR_POSITIVE_TEXT]Cifei Archer[ENDCOLOR] when completed.</Text>
+			<Text>[ICON_HAN_DUHU]The Protectorate can only be built in a non-capital city within 10 tiles of an [ICON_CITY_STATE]City-State capital.[NEWLINE][ICON_BULLET]+1 City Level for this city.[NEWLINE][ICON_BULLET]Allied City-States in range become [COLOR_POSITIVE_TEXT][ICON_HAN_VASSAL]vassals[ENDCOLOR].[NEWLINE][ICON_BULLET]Whenever this city completes a building, trains a unit or buys a tile, each vassal pays out once:[NEWLINE][ICON_CULTURE]Culture +4, [ICON_FOOD]Food +4, [ICON_PRODUCTION]Production +4, rising with era; Food and Production scale further with the City-State's population and unit count.[NEWLINE][ICON_BULLET]At most 5 [COLOR_POSITIVE_TEXT][ICON_HAN_SUBJECT]client cities[ENDCOLOR] (puppets) may be held; each pays [ICON_RESEARCH]Science +3 and [ICON_GOLD]Gold +3, also rising with era and population.[NEWLINE][ICON_BULLET]Protected City-States and client cities gain +25 [ICON_STRENGTH]City Defense per protected city (multiple claims stack).[NEWLINE][ICON_BULLET]Each vassal and each client city costs [ICON_GOLD]gold upkeep; higher rank and later era cost more.[NEWLINE][ICON_BULLET]Grants 1 [COLOR_POSITIVE_TEXT]Cifei Archer[ENDCOLOR] when completed.</Text>
 		</Row>
-		<!-- [NEWLINE][ICON_BULLET]When an allied City-State grows in population or trains a military unit, Cultural/Maritime/Militaristic/Mercantile/Religious City-States grant this city [ICON_CULTURE]Culture/[ICON_FOOD]Food/[ICON_PRODUCTION]Production/[ICON_GOLD]Gold/[ICON_PEACE]Faith respectively. -->
-		<!-- [NEWLINE][ICON_BULLET]Allied City-States gain +50 [ICON_STRENGTH]City Defense and +5 to all yields. -->
 
+		<!--[NEWLINE][ICON_BULLET]When an allied City-State grows in population or trains a military unit, Cultural/Maritime/Militaristic/Mercantile/Religious City-States grant this city [ICON_CULTURE]Culture/[ICON_FOOD]Food/[ICON_PRODUCTION]Production/[ICON_GOLD]Gold/[ICON_PEACE]Faith respectively. -->
+		<!--[NEWLINE][ICON_BULLET]Allied City-States gain +50 [ICON_STRENGTH]City Defense and +5 to all yields. -->
 		<Row Tag="TXT_KEY_BUILDING_DUHU_PEDIA">
 			<Text>The Western Regions Protectorate was the governing institution established by the Han dynasty in the Western Regions (present-day Xinjiang). The Protector-General of the Western Regions was the highest office in the Han administration of the region.[NEWLINE]The "Protector-General" was the supreme governor of the Han Western Regions, "ranked equivalent to 2,000 shi," the equal of a commandery commandant in the Han heartland. A commandery commandant was the deputy of a commandery's governor and was charged with military affairs. Because the Western Regions held a special position, a "Protector-General" was appointed there, in practice the equal of a commandery-level division.[NEWLINE]His chief duties were to guard the borders and keep the land secure, to reconcile disputes and quarrels among the states of the Western Regions, to check intrusion by outside powers, to maintain local social order, and to keep the Silk Road open.[NEWLINE]The "Protector-General" governed more than thirty states east of Dayuan and south of Wusun, and in each state "from the interpreters and regional chiefs, the lords, supervisors and officials, the great lu, the hundred-chiefs and thousand-chiefs, the commandants, qiequ and danghu, up to the generals, ministers, marquises and kings, all wore Han seals and ribbons," confirming them as Han officials.</Text>
 		</Row>
@@ -256,21 +255,19 @@
 			<Text>Provides one [ICON_GREAT_WRITER][COLOR_MAGENTA]Great Writer[ENDCOLOR] slot; completing a [COLOR_MAGENTA]Tradition policy[ENDCOLOR] gives this city +10% [ICON_CULTURE]Culture and [ICON_PEACE]Faith output.</Text>
 		</Row>
 
-		<Row>
-			<Tag>TXT_KEY_BUILDING_HAN_GARDEN</Tag>
+		<Row Tag="TXT_KEY_BUILDING_HAN_GARDEN">
 			<Text>[ICON_GREAT_PEOPLE]Shanglin Park</Text>
 		</Row>
-		<Row>
-			<Tag>TXT_KEY_BUILDING_HAN_GARDEN_TEXT</Tag>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_GARDEN_TEXT">
 			<Text>Shanglin Park was a vast imperial hunting park built by Emperor Wu of Han in 138 BC on the site of an older Qin garden. It covered some 340 square kilometres west of Chang'an, watered by eight rivers, and combined natural scenery with palaces, menageries and hunting grounds. It was also the training ground of the emperor's household cavalry, later commanded by the great general Wei Qing.</Text>
 		</Row>
-		<Row>
-			<Tag>TXT_KEY_BUILDING_HAN_GARDEN_HELP</Tag>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_GARDEN_HELP">
 			<Text>Can only be built in a large city (population 26).[NEWLINE][ICON_BULLET]+25% [ICON_GREAT_PEOPLE]Great People points in this city.[NEWLINE][ICON_BULLET]+10 [ICON_RES_HORSE]Horses; all [ICON_RES_HORSE]Horse, [ICON_RES_COW]Cattle, [ICON_RES_SHEEP]Sheep and [ICON_RES_DEER]Deer tiles gain +1 of their matching yield.[NEWLINE][ICON_BULLET]+1 global [ICON_HAPPINESS_1]Happiness.[NEWLINE][ICON_BULLET]-3% empire-wide [ICON_HAPPINESS_3]Unhappiness.[NEWLINE][ICON_BULLET]Each Shanglin Park grants +1 extra damage to light and heavy cavalry and their armour successors, up to +10.[NEWLINE][ICON_BULLET]Level-1 cities gain +1 [ICON_FOOD]Food and +1 [ICON_RESEARCH]Science from each Shanglin Park.</Text>
 		</Row>
 
 		<!--******************************* Unique units *******************************-->
-
 		<Row Tag="TXT_KEY_UNIT_HAN_CROSSBOWMAN">
 			<Text>Cifei Archers</Text>
 		</Row>
@@ -350,8 +347,8 @@
 		<Row Tag="TXT_KEY_PROMOTION_HAN_VASSAL_MOUNTEDXBOW_HELP">
 			<Text>[ICON_BULLET]Each unit within 3 tiles that has the [COLOR_POSITIVE_TEXT]With the Cavalier at Yuyang[ENDCOLOR] promotion grants the [COLOR_POSITIVE_TEXT]Wusun Horse Archer[ENDCOLOR] +15% [ICON_STRENGTH]Combat Strength (maximum 100%).[NEWLINE][ICON_BULLET]Each newly created [COLOR_POSITIVE_TEXT]Champion Cavalier[ENDCOLOR] or newly met City-State grants +1 base [ICON_STRENGTH]Combat Strength, which is kept on upgrade.[NEWLINE][ICON_BULLET]Ranged attacks on neutral or friendly units yield [ICON_PEACE]Faith according to the damage dealt, increasing with era.[NEWLINE][ICON_BULLET]Ranged attacks on enemy units yield [ICON_RESEARCH]Science according to the damage dealt, increasing with era.[NEWLINE][ICON_BULLET]Each melee attack restores 2 [ICON_MOVES]Movement; each ranged attack heals 10 HP.[NEWLINE][ICON_BULLET]While garrisoned in a [COLOR_POSITIVE_TEXT]Silk Road Post[ENDCOLOR], gain +2 [ICON_MOVES]Movement at the start of the turn.</Text>
 		</Row>
-		<!--*******************************UI*******************************-->
 
+		<!--*******************************UI*******************************-->
 		<Row Tag="TXT_KEY_IMPROVEMENT_SP_HAN_POST">
 			<Text>Silk Road Post</Text>
 		</Row>
@@ -360,7 +357,7 @@
 			<Text>[COLOR_POSITIVE_TEXT]Silk Road Post[ENDCOLOR] is a unique improvement of Han. It may not be built adjacent to another, may not be built on a resource, and does not remove the feature when completed.[NEWLINE][NEWLINE][ICON_BULLET]Units [COLOR_POSITIVE_TEXT]fortified[ENDCOLOR] here gain +25% [ICON_STRENGTH]Combat Strength, and nearby friendly units heal an additional 5 HP per turn.[NEWLINE][ICON_BULLET]Every trade route passing through a [COLOR_POSITIVE_TEXT]Silk Road Post[ENDCOLOR] provides 1 [ICON_GOLD]Gold and [ICON_CULTURE]Culture.[NEWLINE][ICON_BULLET]If adjacent to a [COLOR_POSITIVE_TEXT]River[ENDCOLOR], an additional +1 [ICON_FOOD]Food and [ICON_GOLD]Gold.[NEWLINE][ICON_BULLET]If on a [COLOR_POSITIVE_TEXT]Road[ENDCOLOR]/[COLOR_POSITIVE_TEXT]Railroad[ENDCOLOR], an additional +1/+2 [ICON_CULTURE]Culture.</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_BUILD_SP_HAN_POST">
+		<Row Tag="TXT_KEY_BUILD_SP_HAN_POST">
 			<Text>Build a [LINK=IMPROVEMENT_SP_HAN_POST]Silk Road Post[\LINK]</Text>
 		</Row>
 
@@ -376,15 +373,15 @@
 			<Text>[COLOR_POSITIVE_TEXT]Han Fort[ENDCOLOR] is a unique improvement of Han, buildable only by Han's unique unit. It may be built on friendly or adjacent territory, may not be built adjacent to another, may not be built on a resource, and removes the feature when completed.[NEWLINE][NEWLINE][ICON_BULLET]Units [COLOR_POSITIVE_TEXT]fortified[ENDCOLOR] here gain +50% [ICON_STRENGTH]Combat Strength and deal [COLOR_POSITIVE_TEXT]10[ENDCOLOR] damage to adjacent enemy units.[NEWLINE][ICON_BULLET]+1 maximum unit capacity on the tile.[NEWLINE][ICON_BULLET]If on a [COLOR_POSITIVE_TEXT]Road[ENDCOLOR]/[COLOR_POSITIVE_TEXT]Railroad[ENDCOLOR], an additional +1/+2 [ICON_PRODUCTION]Production.</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_BUILD_SP_HAN_FORT">
+		<Row Tag="TXT_KEY_BUILD_SP_HAN_FORT">
 			<Text>Build a [LINK=IMPROVEMENT_SP_HAN_FORT]Han Fort[\LINK]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILD_SP_HAN_FORT_REC">
 			<Text>[COLOR_POSITIVE_TEXT]Han Fort[ENDCOLOR] is a unique improvement of Han, and can be built only by Han's unique unit.</Text>
 		</Row>
-		<!--*********************************** Projects ***********************************-->
 
+		<!--*********************************** Projects ***********************************-->
 		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_RIDER_TRAINING">
 			<Text>Palace Guard Reform</Text>
 		</Row>
@@ -397,7 +394,7 @@
 			<Text>The Qimen and the Yulin were both palace guards of the Han. The Qimen corps was raised by Emperor Wu of Han in the third year of Jianyuan (138 BCE). It was formed of palace attendants, regular attendants and mounted guards, together with sons of good family from the six commanderies of Longxi and Beidi who were awaiting appointment and skilled with horse and bow, about a thousand men in all, under the charge of the Imperial Household. Because they commonly attended Emperor Wu and waited at the palace gates, they took the name "Qimen" - the Gate of Expectation.</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_MECH_TRAINING">
+		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_MECH_TRAINING">
 			<Text>Nantianmen Project</Text>
 		</Row>
 
@@ -408,8 +405,8 @@
 		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_MECH_TRAINING_PEDIA">
 			<Text>To meet the threat from extraterrestrials and silicon-based life forms, the Nantianmen Project was formally launched in 2043, built from the great strategic aerospace carrier platform "Luanniao," the aerospace fighter "Xuannv," the tactical robot "Chengying" and others, into a global integrated strategic defense system.[NEWLINE]The project played a vital part in the Lop Nur incident, but as research into the technology brought back by "Pandora" advanced, and as the alien civilization still did not come, the Western powers led by the United States turned to other designs - until they came face to face with the rift ships of the long expedition...</Text>
 		</Row>
-		<!--*******************************Elite Units*******************************-->
 
+		<!--*******************************Elite Units*******************************-->
 		<Row Tag="TXT_KEY_UNIT_HAN_ELITE_RIDER">
 			<Text>[COLOR_YIELD_GOLD]Qimen Guard[ENDCOLOR]</Text>
 		</Row>
@@ -525,16 +522,17 @@
 		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_MECH_HELP">
 			<Text>[ICON_BULLET]Movement is not limited by terrain, and when stationed in a city with full Movement it can conduct an orbital drop within 40 tiles.[NEWLINE][ICON_BULLET]Not affected by unit counter relationships; each point of extra Power grants a 5%[ICON_STRENGTH]Combat Strength bonus, up to a maximum of 2000%.</Text>
 		</Row>
-		<Row Tag='TXT_KEY_TITLE_HAN_EMPEROR'>
+
+		<Row Tag="TXT_KEY_TITLE_HAN_EMPEROR">
 			<Text>Orbital Drop</Text>
 		</Row>
-		<Row Tag='TXT_KEY_COND_HAN_EMPEROR'>
+
+		<Row Tag="TXT_KEY_COND_HAN_EMPEROR">
 			<Text>Teleport to an empty tile with no city or unit within 40 tiles. Requires full [ICON_MOVES]Movement while stationed in a city.</Text>
 		</Row>
 
 		<!--*********************************** Protectorate ***********************************-->
-
-<Row Tag="TXT_KEY_HAN_DUHU_CLOSE">
+		<Row Tag="TXT_KEY_HAN_DUHU_CLOSE">
 			<Text>Close</Text>
 		</Row>
 
@@ -566,7 +564,7 @@
 			<Text>Protectorate Yields</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST">
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST">
 			<Text>[ICON_MOVES] {1_Num} tiles</Text>
 		</Row>
 
@@ -586,8 +584,7 @@
 			<Text>{1_Name} [ICON_CITIZEN] Pop {2_Num} [ICON_HAN_VASSAL] City-States {3_Num} Allied {4_Num}</Text>
 		</Row>
 
-<!-- Protectorate: commandery of each city (used by the panel title) -->
-
+		<!-- Protectorate: commandery of each city (used by the panel title) -->
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_HEAD">
 			<Text>[ICON_CAPITAL] {1_Name} ({2_Name})</Text>
 		</Row>
@@ -597,7 +594,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_REWARD">
-			<Text>Ally yield: Culture +{1_Num}[ICON_CULTURE]  Food +{2_Num}[ICON_FOOD]  Production +{3_Num}[ICON_PRODUCTION]</Text>
+			<Text>Ally yield: Culture +{1_Num}[ICON_CULTURE] Food +{2_Num}[ICON_FOOD] Production +{3_Num}[ICON_PRODUCTION]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_TT_HINT">
@@ -656,7 +653,7 @@
 			<Text>[ICON_HAN_VASSAL] Administered</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_DUHU_CS_FRIEND">
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_FRIEND">
 			<Text>[ICON_INFLUENCE] Friend</Text>
 		</Row>
 
@@ -688,7 +685,7 @@
 			<Text>[ICON_HAN_DUHU]Administered City-State</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_DUHU_SEC_CS">
+		<Row Tag="TXT_KEY_HAN_DUHU_SEC_CS">
 			<Text>[ICON_INFLUENCE] Vassals</Text>
 		</Row>
 
@@ -696,7 +693,7 @@
 			<Text>[ICON_HAN_SUBJECT] Client Cities</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_STATE">
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_STATE">
 			<Text>[ICON_PUPPET] Client</Text>
 		</Row>
 
@@ -732,7 +729,7 @@
 			<Text>[ICON_STRENGTH] Defense +{1_Num} per city (garrison +{2_Num}; multiple claims stack)</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD_ONLY">
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD_ONLY">
 			<Text>[ICON_MOVES] {1_Num} tiles　[ICON_STRENGTH] Def {2_Num}</Text>
 		</Row>
 
@@ -760,5 +757,4 @@
 			<Text>[ICON_STRENGTH] Def {1_Num}　[ICON_RES_MANPOWER] Units {2_Num}</Text>
 		</Row>
 	</Language_en_US>
-
 </GameData>

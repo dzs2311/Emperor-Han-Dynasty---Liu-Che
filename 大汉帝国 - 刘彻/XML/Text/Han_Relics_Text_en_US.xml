@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_en_US>
-
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU">
 			<Text>Luoyang Arsenal</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_HELP">
-			<Text>Holds three Han treasures: the Serpent-Slaying Sword, the head of Wang Mang, and the Seal of the Mandate of Heaven. [NEWLINE][ICON_BULLET]Each treasure grants base [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism. [NEWLINE][ICON_BULLET]Completing all three grants bonus [ICON_CULTURE]Culture. [NEWLINE][ICON_BULLET]+50% [ICON_TOURISM]Tourism from Great Works. [NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied City-State.</Text>
+			<Text>Holds three Han treasures: the Serpent-Slaying Sword, the head of Wang Mang, and the Seal of the Mandate of Heaven.[NEWLINE][ICON_BULLET]Each treasure grants base [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism.[NEWLINE][ICON_BULLET]Completing all three grants bonus [ICON_CULTURE]Culture.[NEWLINE][ICON_BULLET]+50% [ICON_TOURISM]Tourism from Great Works.[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied City-State.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_PEDIA">
@@ -23,7 +22,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_HELP">
-			<Text>Holds four tokens of Emperor Wu's frontier campaigns: Su Wu's staff, the bronze tiger tally, the gilded heaven-offering statue, and the cauldron recovered from the Si River. [NEWLINE][ICON_BULLET]Each grants base [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism. [NEWLINE][ICON_BULLET]All four share an era: +3 [ICON_CULTURE]Culture theme bonus. [NEWLINE][ICON_BULLET]+50% [ICON_TOURISM]Tourism from Great Works. [NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied City-State.</Text>
+			<Text>Holds four tokens of Emperor Wu's frontier campaigns: Su Wu's staff, the bronze tiger tally, the gilded heaven-offering statue, and the cauldron recovered from the Si River.[NEWLINE][ICON_BULLET]Each grants base [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism.[NEWLINE][ICON_BULLET]All four share an era: +3 [ICON_CULTURE]Culture theme bonus.[NEWLINE][ICON_BULLET]+50% [ICON_TOURISM]Tourism from Great Works.[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied City-State.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_PEDIA">
@@ -39,7 +38,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_HELP">
-			<Text>Holds three imperial artifacts: the plain silk gauze robe, the Changxin Palace lamp, and the jade shroud sewn with gold thread. [NEWLINE][ICON_BULLET]Each grants base [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism. [NEWLINE][ICON_BULLET]The three span three eras: +3 [ICON_CULTURE]Culture theme bonus. [NEWLINE][ICON_BULLET]+50% [ICON_TOURISM]Tourism from Great Works. [NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied City-State.</Text>
+			<Text>Holds three imperial artifacts: the plain silk gauze robe, the Changxin Palace lamp, and the jade shroud sewn with gold thread.[NEWLINE][ICON_BULLET]Each grants base [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism.[NEWLINE][ICON_BULLET]The three span three eras: +3 [ICON_CULTURE]Culture theme bonus.[NEWLINE][ICON_BULLET]+50% [ICON_TOURISM]Tourism from Great Works.[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied City-State.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_PEDIA">
@@ -98,11 +97,11 @@
 			<Text>Jade Suit Sewn with Gold Thread</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY">
+		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY">
 			<Text>Tidy the Vault</Text>
 		</Row>
 
-<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_OK">
+		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_OK">
 			<Text>Done: {1_Num} relics gathered</Text>
 		</Row>
 
@@ -121,7 +120,8 @@
 		<Row Tag="TXT_KEY_HAN_THEME_QYONG">
 			<Text>Beauty of Craft: plain silk gauze robe · Changxin Palace lamp · jade-wrapped gold shroud [ICON_CULTURE] +3/turn</Text>
 		</Row>
-			<Row Tag="TXT_KEY_HAN_GW_CREATOR">
+
+		<Row Tag="TXT_KEY_HAN_GW_CREATOR">
 			<Text>The Han Court</Text>
 		</Row>
 	</Language_en_US>

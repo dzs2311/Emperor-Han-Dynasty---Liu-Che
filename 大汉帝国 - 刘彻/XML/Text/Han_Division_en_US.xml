@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fief data: commandery / seat / county names - English (pinyin commandery names). Generated from MERIT_MIL12.html table 9; do not edit by hand. -->
 <GameData>
 	<Language_en_US>
-
 		<Row Tag="TXT_KEY_HAN_HOU_J00">
 			<Text>Jingzhao</Text>
 		</Row>
