@@ -228,5 +228,41 @@
 		<Row Tag="TXT_KEY_HAN_MERIT_PICK_GROUP">
 			<Text>{1_Str} · {2_Str}　{3_Num} 可封</Text>
 		</Row>
+			<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WAR_HOU">
+			<Text>册封</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WAR_CITY">
+			<Text>攻取</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WAR_ELITE">
+			<Text>精锐</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WAR_LEVEL">
+			<Text>立功</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_WONDER">
+			<Text>落成</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_NWONDER">
+			<Text>落成</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_ALLY">
+			<Text>结盟</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_GP">
+			<Text>诞生</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_CITY">
+			<Text>建城</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_EVENT">
+			<Text>亲历</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_MIL">
+			<Text>军功</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WU">
+			<Text>武功</Text>
+		</Row>
 	</Language_zh_CN>
 </GameData>

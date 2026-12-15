@@ -675,12 +675,30 @@ local MERIT_ART = {
 	MIL = "Han_Mer_WAR_LEVEL.dds", WU = "Han_Mer_WAR_LEVEL.dds",
 }
 
-local MERIT_GLYPH = {
-	WAR_HOU = "侯", WAR_CITY = "城", WAR_ELITE = "锐", WAR_LEVEL = "爵",
-	SVC_WONDER = "奇", SVC_NWONDER = "营", SVC_ALLY = "盟",
-	SVC_GP = "贤", SVC_CITY = "邑", SVC_EVENT = "册",
-	MIL = "爵", WU = "武",
+-- 功勋卡副行的来源前缀（词语，不是单字）
+--   zh_CN 给两字词；en_US 文本留空 → 英文环境自动省略，避免用汉字做速记。
+local MERIT_GLYPH_KEY = {
+	WAR_HOU = "TXT_KEY_HAN_SCROLL_GLYPH_WAR_HOU",
+	WAR_CITY = "TXT_KEY_HAN_SCROLL_GLYPH_WAR_CITY",
+	WAR_ELITE = "TXT_KEY_HAN_SCROLL_GLYPH_WAR_ELITE",
+	WAR_LEVEL = "TXT_KEY_HAN_SCROLL_GLYPH_WAR_LEVEL",
+	SVC_WONDER = "TXT_KEY_HAN_SCROLL_GLYPH_SVC_WONDER",
+	SVC_NWONDER = "TXT_KEY_HAN_SCROLL_GLYPH_SVC_NWONDER",
+	SVC_ALLY = "TXT_KEY_HAN_SCROLL_GLYPH_SVC_ALLY",
+	SVC_GP = "TXT_KEY_HAN_SCROLL_GLYPH_SVC_GP",
+	SVC_CITY = "TXT_KEY_HAN_SCROLL_GLYPH_SVC_CITY",
+	SVC_EVENT = "TXT_KEY_HAN_SCROLL_GLYPH_SVC_EVENT",
+	MIL = "TXT_KEY_HAN_SCROLL_GLYPH_MIL",
+	WU = "TXT_KEY_HAN_SCROLL_GLYPH_WU",
 }
+
+local function GlyphOf(a)
+	local k = a and MERIT_GLYPH_KEY[a]
+	if not k then return "" end
+	local ok, v = pcall(T, k)
+	if not ok or type(v) ~= "string" or v == "" or v == k then return "" end
+	return v
+end
 
 -- 事件文本键前缀（分段拼出，避免离线检查器把完整前缀当成未定义的键）
 local EVT_NS = "TXT_KEY" .. "_HAN_EVT_"
@@ -841,21 +859,26 @@ local function RenderScrollPage()
 			if e.kind == "W" or e.kind == "S" or e.kind == "M" then
 				local nm = MERIT_NAME[e.a] and T(MERIT_NAME[e.a]) or tostring(e.a)
 				-- M 记录的 b 是 lv~单位名；W/S 的 b 直接是对象名
-				local sub = MERIT_GLYPH[e.a] or ""
+				--   来源前缀（两字词）与后面的对象名用全角空格分隔；
+				--   英文环境前缀为空，直接不出现，不会留下前导空格。
+				local parts = {}
+				local glyph = GlyphOf(e.a)
+				if glyph ~= "" then parts[#parts + 1] = glyph end
 				if e.kind == "M" then
 					local lv, un = string.match(e.b or "", "^(%d+)~(.*)$")
 					if not lv then lv = string.match(e.b or "", "^(%d+)$") end
 					lv = tonumber(lv)
 					if lv and lv > 0 then
-						sub = sub .. "　" .. T("TXT_KEY_HAN_SCROLL_MIL_LV_FMT", lv)
+						parts[#parts + 1] = T("TXT_KEY_HAN_SCROLL_MIL_LV_FMT", lv)
 					end
 					if un and un ~= "" then
-						sub = sub .. "　" .. un
+						parts[#parts + 1] = un
 					end
 				elseif e.b and e.b ~= "" then
 					-- 城市 / 奇观 / 城邦 / 侯国
-					sub = sub .. "　" .. e.b
+					parts[#parts + 1] = e.b
 				end
+				local sub = table.concat(parts, "　")
 				recs[#recs + 1] = {
 					turn = e.turn or 0,
 					seq  = #recs + 1,

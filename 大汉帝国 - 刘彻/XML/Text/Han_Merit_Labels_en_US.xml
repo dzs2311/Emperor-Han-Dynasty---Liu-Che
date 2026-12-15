@@ -133,5 +133,41 @@
 		<Row Tag="TXT_KEY_HAN_MERIT_PICK_GROUP">
 			<Text>{1_Str} · {2_Str}: {3_Num} available</Text>
 		</Row>
+			<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WAR_HOU">
+			<Text></Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WAR_CITY">
+			<Text></Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WAR_ELITE">
+			<Text></Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WAR_LEVEL">
+			<Text></Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_WONDER">
+			<Text></Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_NWONDER">
+			<Text></Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_ALLY">
+			<Text></Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_GP">
+			<Text></Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_CITY">
+			<Text></Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_EVENT">
+			<Text></Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_MIL">
+			<Text></Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WU">
+			<Text></Text>
+		</Row>
 	</Language_en_US>
 </GameData>
