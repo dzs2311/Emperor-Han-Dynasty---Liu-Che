@@ -44,12 +44,13 @@
 		<!-- 时代横幅（照历史事件窗口：单张 Image + SetTextureAndResize） -->
 		<Image ID="EraBanner" Anchor="L,T" Offset="186,110" Size="300,66"
 		       Texture="Han_MeritEra1.dds"/>
-<Label ID="PrimEffect" Anchor="L,T" Offset="186,256" Font="TwCenMT14"
-		       ColorSet="Beige_Black_Alpha"/>
-<Box ID="PrimBarBg" Anchor="L,T" Offset="186,284" Size="286,8" Color="18,32,24,255"/>
-		<Box ID="PrimBarFill" Anchor="L,T" Offset="186,284" Size="180,8" Color="222,180,92,255"/>
-		<Label ID="PrimSrc" Anchor="L,T" Offset="186,300" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
-		<Label ID="PrimNext" Anchor="R,T" Offset="42,300" Size="160,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<!-- 本阶效果：两行完整显示（WrapWidth 控制换行），进度条等整体下移 12px -->
+		<Label ID="PrimEffect" Anchor="L,T" Offset="186,256" Size="286,34" WrapWidth="282"
+		       Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Box ID="PrimBarBg" Anchor="L,T" Offset="186,296" Size="286,8" Color="18,32,24,255"/>
+		<Box ID="PrimBarFill" Anchor="L,T" Offset="186,296" Size="180,8" Color="222,180,92,255"/>
+		<Label ID="PrimSrc" Anchor="L,T" Offset="186,312" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
+		<Label ID="PrimNext" Anchor="R,T" Offset="42,312" Size="160,18" Font="TwCenMT14" ColorSet="Beige_Black_Alpha"/>
 
 		<GridButton ID="ActionBtn" Anchor="L,T" Offset="352,228" Size="110,26" Style="BaseButton" ConsumeMouse="1" Hidden="True">
 			<Label ID="ActionLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT14" ColorSet="Beige_Black"/>

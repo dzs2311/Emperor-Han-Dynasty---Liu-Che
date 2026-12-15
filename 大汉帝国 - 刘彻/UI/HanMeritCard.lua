@@ -175,11 +175,12 @@ local function ShortEffect(key)
 	local p2 = txt:find(";", 1, true)
 	local cut = math.min(p1 or #txt + 1, p2 or #txt + 1)
 	local out = (cut <= #txt) and txt:sub(1, cut - 1) or txt
-	-- 可见长度（去掉标记后）超长时，按「标记整体 / 整字」安全截断，绝不切在标记中间
+	-- 卡片里这行现在是两行（WrapWidth 282 / 高 34），上限放到 40 个可见字符；
+	-- 仍然按「标记整体 / 整字」安全截断，绝不切在标记或汉字中间
 	local vis = out:gsub("%[[^%]]*%]", "")
-	if Utf8Len(vis) <= 30 then return out end
+	if Utf8Len(vis) <= 40 then return out end
 	local res, n, i = {}, 0, 1
-	while i <= #out and n < 30 do
+	while i <= #out and n < 40 do
 		local tag = out:match("^%[[^%]]*%]", i)
 		if tag then
 			res[#res + 1] = tag
