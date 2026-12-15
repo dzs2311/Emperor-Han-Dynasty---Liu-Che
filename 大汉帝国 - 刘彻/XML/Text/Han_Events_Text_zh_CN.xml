@@ -125,7 +125,7 @@
 		<Text>日出东南隅，照我秦氏楼。[NEWLINE]秦氏有好女，自名为罗敷。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY4_TRIG">
-		<Text>自建 3 城</Text>
+		<Text>拥有 3 座城市</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY4_A_PHRASE">
 		<Text>采桑城南</Text>
@@ -161,7 +161,7 @@
 		<Text>漏催水咽玉蟾蜍，[NEWLINE]卫娘发薄不胜梳。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY5_TRIG">
-		<Text>首项政策</Text>
+		<Text>采纳 3 项政策</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_JY5_A_PHRASE">
 		<Text>歌筵承宠</Text>
@@ -341,7 +341,7 @@
 		<Text>战城南，死郭北，[NEWLINE]野死不葬乌可食。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_TRIG">
-		<Text>损失 3 个单位</Text>
+		<Text>累计损失 4 个单位</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YG4_A_PHRASE">
 		<Text>抚恤遗属</Text>
@@ -449,7 +449,7 @@
 		<Text>可怜夜半虚前席，[NEWLINE]不问苍生问鬼神。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS3_TRIG">
-		<Text>建成首座神庙</Text>
+		<Text>建成 2 座神庙</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS3_A_PHRASE">
 		<Text>设坛问神</Text>
@@ -485,7 +485,7 @@
 		<Text>十五从军征，八十始得归。[NEWLINE]道逢乡里人，家中有阿谁。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS4_TRIG">
-		<Text>损失 5 个单位</Text>
+		<Text>累计损失 8 个单位</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS4_A_PHRASE">
 		<Text>录其战功</Text>
@@ -557,7 +557,7 @@
 		<Text>长安有狭斜，[NEWLINE]狭斜不容车。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS6_TRIG">
-		<Text>城市数 ≥ 8</Text>
+		<Text>拥有 4 座城市</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YS6_A_PHRASE">
 		<Text>分封子弟</Text>
@@ -629,7 +629,7 @@
 		<Text>振师五柞，习马长杨；[NEWLINE]校猎之盛，甲于天下。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX2_TRIG">
-		<Text>建成首座园林</Text>
+		<Text>建成 2 座园林</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX2_A_PHRASE">
 		<Text>讲武习射</Text>
@@ -665,7 +665,7 @@
 		<Text>出东门，不顾归；[NEWLINE]来入门，怅欲悲。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX3_TRIG">
-		<Text>城市数 ≥ 5</Text>
+		<Text>拥有 5 座城市</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX3_A_PHRASE">
 		<Text>开仓赈饥</Text>
@@ -701,7 +701,7 @@
 		<Text>驱车上东门，遥望郭北墓。[NEWLINE]白杨何萧萧，松柏夹广路。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX4_TRIG">
-		<Text>损失精英单位</Text>
+		<Text>累计损失 12 个单位</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YX4_A_PHRASE">
 		<Text>厚葬其亲</Text>
@@ -737,7 +737,7 @@
 		<Text>昆明池水汉时功，[NEWLINE]武帝旌旗在眼中。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD1_TRIG">
-		<Text>城市数 ≥ 7</Text>
+		<Text>拥有 7 座城市</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD1_A_PHRASE">
 		<Text>穿池习战</Text>
@@ -773,7 +773,7 @@
 		<Text>太液芙蓉未央柳，[NEWLINE]芙蓉如面柳如眉。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD2_TRIG">
-		<Text>建成世界奇观</Text>
+		<Text>拥有 2 座世界奇观</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD2_A_PHRASE">
 		<Text>池象神山</Text>
@@ -809,7 +809,7 @@
 		<Text>江南可采莲，莲叶何田田。[NEWLINE]鱼戏莲叶间。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD3_TRIG">
-		<Text>拥有 3 个[ICON_INFLUENCE]同盟[ICON_CITY_STATE]城邦</Text>
+		<Text>拥有 5 个[ICON_INFLUENCE]同盟[ICON_CITY_STATE]城邦</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YD3_A_PHRASE">
 		<Text>采莲南塘</Text>
@@ -917,7 +917,7 @@
 		<Text>北方有佳人，绝世而独立。[NEWLINE]一顾倾人城，再顾倾人国。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF2_TRIG">
-		<Text>与 2 个[ICON_CITY_STATE]城邦[ICON_INFLUENCE]结盟</Text>
+		<Text>与 3 个[ICON_CITY_STATE]城邦[ICON_INFLUENCE]结盟</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_YF2_A_PHRASE">
 		<Text>新声变曲</Text>
@@ -1097,7 +1097,7 @@
 		<Text>宝鼎出兮白麟至，[NEWLINE]渥洼水兮出天马。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC2_TRIG">
-		<Text>建成首座神庙</Text>
+		<Text>建成 3 座神庙</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC2_A_PHRASE">
 		<Text>迎鼎甘泉</Text>
@@ -1133,7 +1133,7 @@
 		<Text>孔雀东南飞，五里一徘徊。[NEWLINE]十三能织素，十四学裁衣。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC3_TRIG">
-		<Text>与 3 个文明和平</Text>
+		<Text>达成停战 2 次</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC3_A_PHRASE">
 		<Text>结发同穴</Text>
@@ -1169,7 +1169,7 @@
 		<Text>山无陵，江水为竭，[NEWLINE]冬雷震震，夏雨雪，天地合，乃敢与君绝。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC4_TRIG">
-		<Text>与[ICON_CITY_STATE]城邦[ICON_INFLUENCE]结盟 3 个</Text>
+		<Text>与 8 个[ICON_CITY_STATE]城邦[ICON_INFLUENCE]结盟</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC4_A_PHRASE">
 		<Text>山盟海誓</Text>
@@ -1205,7 +1205,7 @@
 		<Text>年年战骨埋荒外，[NEWLINE]空见蒲桃入汉家。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC5_TRIG">
-		<Text>拥有马资源 ≥ 3</Text>
+		<Text>击杀 40 个敌方单位</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TC5_A_PHRASE">
 		<Text>远征大宛</Text>
@@ -1241,7 +1241,7 @@
 		<Text>云边雁断胡天月，[NEWLINE]陇上羊归塞草烟。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH1_TRIG">
-		<Text>[ICON_INFLUENCE]同盟[ICON_CITY_STATE]城邦被攻击</Text>
+		<Text>拥有 9 个[ICON_INFLUENCE]同盟[ICON_CITY_STATE]城邦</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH1_A_PHRASE">
 		<Text>持节不屈</Text>
@@ -1277,7 +1277,7 @@
 		<Text>径万里兮度沙漠，[NEWLINE]为君将兮奋匈奴。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH2_TRIG">
-		<Text>损失 3 个单位</Text>
+		<Text>累计损失 16 个单位</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH2_A_PHRASE">
 		<Text>力战穷沙</Text>
@@ -1313,7 +1313,7 @@
 		<Text>一去紫台连朔漠，[NEWLINE]独留青冢向黄昏。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH3_TRIG">
-		<Text>与 2 个文明和平</Text>
+		<Text>达成停战 1 次</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH3_A_PHRASE">
 		<Text>出塞和亲</Text>
@@ -1349,7 +1349,7 @@
 		<Text>薤上露，何易晞！[NEWLINE]露晞明朝更复落，人死一去何时归。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH4_TRIG">
-		<Text>损失精英单位</Text>
+		<Text>累计损失 25 个单位</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TH4_A_PHRASE">
 		<Text>挽歌送葬</Text>
@@ -1385,7 +1385,7 @@
 		<Text>吾家嫁我兮天一方，[NEWLINE]远托异国兮乌孙王。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS1_TRIG">
-		<Text>与 3 个文明和平</Text>
+		<Text>达成停战 3 次</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS1_A_PHRASE">
 		<Text>远嫁乌孙</Text>
@@ -1457,7 +1457,7 @@
 		<Text>是邪非邪？立而望之，[NEWLINE]偏何姗姗其来迟。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS3_TRIG">
-		<Text>[ICON_GREAT_PEOPLE]伟人数 ≥ 15</Text>
+		<Text>[ICON_GREAT_PEOPLE]伟人数 ≥ 6</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS3_A_PHRASE">
 		<Text>图其形貌</Text>
@@ -1493,7 +1493,7 @@
 		<Text>有所思，乃在大海南。[NEWLINE]何用问遗君，双珠玳瑁簪。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS4_TRIG">
-		<Text>与[ICON_CITY_STATE]城邦[ICON_INFLUENCE]结盟 3 个</Text>
+		<Text>与 10 个[ICON_CITY_STATE]城邦[ICON_INFLUENCE]结盟</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_TS4_A_PHRASE">
 		<Text>投珠赠远</Text>
@@ -1565,7 +1565,7 @@
 		<Text>瓠子决兮将奈何，[NEWLINE]皓皓旰旰兮闾殚为河。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH1_TRIG">
-		<Text>城市数 ≥ 10</Text>
+		<Text>拥有 9 座城市</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH1_A_PHRASE">
 		<Text>负薪塞河</Text>
@@ -1601,7 +1601,7 @@
 		<Text>日月星辰和四时，[NEWLINE]骖驾驷马从梁来。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH2_TRIG">
-		<Text>政策数 ≥ 10</Text>
+		<Text>政策数 ≥ 12</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH2_A_PHRASE">
 		<Text>君臣联句</Text>
@@ -1637,7 +1637,7 @@
 		<Text>涉江采芙蓉，兰泽多芳草。[NEWLINE]采之欲遗谁，所思在远道。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH3_TRIG">
-		<Text>城市数 ≥ 12</Text>
+		<Text>拥有 12 座城市</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH3_A_PHRASE">
 		<Text>涉江采芳</Text>
@@ -1709,7 +1709,7 @@
 		<Text>史家之绝唱，[NEWLINE]无韵之离骚。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH5_TRIG">
-		<Text>政策数 ≥ 10</Text>
+		<Text>政策数 ≥ 16</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_ZH5_A_PHRASE">
 		<Text>忍辱著书</Text>
@@ -1781,7 +1781,7 @@
 		<Text>行行重行行，与君生别离。[NEWLINE]相去万余里，各在天一涯。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY2_TRIG">
-		<Text>损失 5 个单位</Text>
+		<Text>累计损失 30 个单位</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY2_A_PHRASE">
 		<Text>远道相思</Text>
@@ -1853,7 +1853,7 @@
 		<Text>西北有高楼，上与浮云齐。[NEWLINE]上有弦歌声，音响一何悲。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY4_TRIG">
-		<Text>建成世界奇观</Text>
+		<Text>拥有 4 座世界奇观</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY4_A_PHRASE">
 		<Text>弦歌感人</Text>
@@ -1889,7 +1889,7 @@
 		<Text>当言未及得言，[NEWLINE]不知泪下一何翩翩。</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY5_TRIG">
-		<Text>[ICON_GREAT_PEOPLE]伟人数 ≥ 15</Text>
+		<Text>[ICON_GREAT_PEOPLE]伟人数 ≥ 24</Text>
 	</Row>
 	<Row Tag="TXT_KEY_HAN_EVT_HY5_A_PHRASE">
 		<Text>立其子嗣</Text>

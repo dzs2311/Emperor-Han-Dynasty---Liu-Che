@@ -168,7 +168,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_TRIG">
-			<Text>Found 3 cities</Text>
+			<Text>Own 3 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY4_A_PHRASE">
@@ -216,7 +216,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_TRIG">
-			<Text>Adopt your first Policy</Text>
+			<Text>Adopt 3 Policies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_JY5_A_PHRASE">
@@ -456,7 +456,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_TRIG">
-			<Text>Lose 3 units</Text>
+			<Text>Lose 4 units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YG4_A_PHRASE">
@@ -600,7 +600,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_TRIG">
-			<Text>Build your first Temple</Text>
+			<Text>Build 2 Temples</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS3_A_PHRASE">
@@ -648,7 +648,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_TRIG">
-			<Text>Lose 5 units</Text>
+			<Text>Lose 8 units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS4_A_PHRASE">
@@ -744,7 +744,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_TRIG">
-			<Text>Found 8 cities</Text>
+			<Text>Own 4 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YS6_A_PHRASE">
@@ -840,7 +840,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_TRIG">
-			<Text>Build your first Garden</Text>
+			<Text>Build 2 Gardens</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX2_A_PHRASE">
@@ -888,7 +888,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_TRIG">
-			<Text>Found 5 cities</Text>
+			<Text>Own 5 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX3_A_PHRASE">
@@ -936,7 +936,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_TRIG">
-			<Text>Lose an elite unit</Text>
+			<Text>Lose 12 units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YX4_A_PHRASE">
@@ -984,7 +984,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_TRIG">
-			<Text>Found 7 cities</Text>
+			<Text>Own 7 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD1_A_PHRASE">
@@ -1032,7 +1032,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_TRIG">
-			<Text>Build a World Wonder</Text>
+			<Text>Own 2 World Wonders</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD2_A_PHRASE">
@@ -1080,7 +1080,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_TRIG">
-			<Text>Ally with 3 [ICON_INFLUENCE][ICON_CITY_STATE]City-States</Text>
+			<Text>[ICON_INFLUENCE]Ally with 5 [ICON_CITY_STATE]City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YD3_A_PHRASE">
@@ -1224,7 +1224,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_TRIG">
-			<Text>[ICON_INFLUENCE]Ally with 2 [ICON_CITY_STATE]City-States</Text>
+			<Text>[ICON_INFLUENCE]Ally with 3 [ICON_CITY_STATE]City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_YF2_A_PHRASE">
@@ -1464,7 +1464,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_TRIG">
-			<Text>Build your first Temple</Text>
+			<Text>Build 3 Temples</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC2_A_PHRASE">
@@ -1512,7 +1512,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_TRIG">
-			<Text>Make peace with 3 civilizations</Text>
+			<Text>Sign 2 peace treaties</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC3_A_PHRASE">
@@ -1560,7 +1560,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_TRIG">
-			<Text>[ICON_INFLUENCE]Ally with 3 [ICON_CITY_STATE]City-States</Text>
+			<Text>[ICON_INFLUENCE]Ally with 8 [ICON_CITY_STATE]City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC4_A_PHRASE">
@@ -1608,7 +1608,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_TRIG">
-			<Text>Own at least 3 Horse resources</Text>
+			<Text>Kill 40 enemy units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TC5_A_PHRASE">
@@ -1656,7 +1656,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_TRIG">
-			<Text>An allied [ICON_INFLUENCE][ICON_CITY_STATE]City-State is attacked</Text>
+			<Text>[ICON_INFLUENCE]Ally with 9 [ICON_CITY_STATE]City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH1_A_PHRASE">
@@ -1704,7 +1704,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_TRIG">
-			<Text>Lose 3 units</Text>
+			<Text>Lose 16 units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH2_A_PHRASE">
@@ -1752,7 +1752,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_TRIG">
-			<Text>Make peace with 2 civilizations</Text>
+			<Text>Sign 1 peace treaty</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH3_A_PHRASE">
@@ -1800,7 +1800,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_TRIG">
-			<Text>Lose an elite unit</Text>
+			<Text>Lose 25 units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TH4_A_PHRASE">
@@ -1848,7 +1848,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_TRIG">
-			<Text>Make peace with 3 civilizations</Text>
+			<Text>Sign 3 peace treaties</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS1_A_PHRASE">
@@ -1944,7 +1944,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_TRIG">
-			<Text>[ICON_GREAT_PEOPLE]Great People ≥ 15</Text>
+			<Text>[ICON_GREAT_PEOPLE]Great People ≥ 6</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS3_A_PHRASE">
@@ -1992,7 +1992,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_TRIG">
-			<Text>[ICON_INFLUENCE]Ally with 3 [ICON_CITY_STATE]City-States</Text>
+			<Text>[ICON_INFLUENCE]Ally with 10 [ICON_CITY_STATE]City-States</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_TS4_A_PHRASE">
@@ -2088,7 +2088,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_TRIG">
-			<Text>Found 10 cities</Text>
+			<Text>Own 9 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH1_A_PHRASE">
@@ -2136,7 +2136,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_TRIG">
-			<Text>Have at least 10 Policies</Text>
+			<Text>Have at least 12 Policies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH2_A_PHRASE">
@@ -2184,7 +2184,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_TRIG">
-			<Text>Found 12 cities</Text>
+			<Text>Own 12 cities</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH3_A_PHRASE">
@@ -2280,7 +2280,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_TRIG">
-			<Text>Have at least 10 Policies</Text>
+			<Text>Have at least 16 Policies</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_ZH5_A_PHRASE">
@@ -2376,7 +2376,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_TRIG">
-			<Text>Lose 5 units</Text>
+			<Text>Lose 30 units</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY2_A_PHRASE">
@@ -2472,7 +2472,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_TRIG">
-			<Text>Build a World Wonder</Text>
+			<Text>Own 4 World Wonders</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY4_A_PHRASE">
@@ -2520,7 +2520,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_TRIG">
-			<Text>[ICON_GREAT_PEOPLE]Great People ≥ 15</Text>
+			<Text>[ICON_GREAT_PEOPLE]Great People ≥ 24</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_EVT_HY5_A_PHRASE">

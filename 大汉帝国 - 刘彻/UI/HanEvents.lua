@@ -117,6 +117,33 @@ local function SetOption(slot, phraseKey, effectText, selectable, tipKey, eff)
 	end)
 end
 
+-- 按诗句语言压缩弹窗：中文诗固定两行（44px），英文三到四行（74px）。
+-- 其余控件（出处/分隔线/甲乙/提前达成提示/面板）整体跟随。
+local function ApplyLayout(bLongPoem)
+	local poemH = bLongPoem and 74 or 44
+	local sourceTop = 268 + poemH + 6
+	local dividerTop = sourceTop + 18 + 8
+	local optionA = dividerTop + 12
+	local optionB = optionA + 34 + 12
+	local earlyTop = optionB + 34 + 6
+	local panelH = earlyTop + 18 + 20
+
+	local function Move(ctrl, y)
+		if ctrl ~= nil then ctrl:SetOffsetVal(0, y) end
+	end
+	if Controls.PoemLabel ~= nil then
+		Controls.PoemLabel:SetSizeVal(440, poemH)
+	end
+	Move(Controls.SourceLabel, sourceTop)
+	Move(Controls.Divider, dividerTop)
+	Move(Controls.OptionA, optionA)
+	Move(Controls.OptionB, optionB)
+	Move(Controls.EarlyHint, earlyTop)
+	if Controls.Panel ~= nil then
+		Controls.Panel:SetSizeVal(560, panelH)
+	end
+end
+
 local function Render(id)
 	local ev = HanEventsData.Get(id)
 	if not ev then
@@ -148,31 +175,9 @@ local function Render(id)
 	end)
 	Try("poem", function() Controls.PoemLabel:SetText(tPoem) end)
 	Try("source", function() Controls.SourceLabel:SetText("—— " .. tSrc .. " ——") end)
-
-	-- 条件：由代码 trig 生成（不抄文档），并标出「从哪个纪年开始判定」。
-	-- 粘性触发器（首座奇观/神庙…）要等纪年门槛才判定，不写清楚玩家会以为坏了。
-	Try("cond", function()
-		if not Controls.CondLabel then return end
-		local ckey = ("TXT_KEY" .. "_HAN_EVT_") .. tostring(ev.id) .. "_COND"
-		local ctext = Locale.ConvertTextKey(ckey)
-		if ctext == ckey or ctext == "" then
-			Controls.CondLabel:SetText("")
-			return
-		end
-		local line = Locale.ConvertTextKey("TXT_KEY_HAN_EVT_COND_FMT", ctext)
-		local gate = (ev.era or 0) - 2
-		if gate > 0 then
-			local eraName = ""
-			pcall(function()
-				local e = HanChronicleData and HanChronicleData.ERAS and HanChronicleData.ERAS[gate + 1]
-				if e and e.nameKey then eraName = Locale.ConvertTextKey(e.nameKey) end
-			end)
-			if eraName ~= "" then
-				line = line .. Locale.ConvertTextKey("TXT_KEY_HAN_EVT_COND_ERA_FMT", eraName)
-			end
-		end
-		Controls.CondLabel:SetText(line)
-	end)
+	-- 弹窗不再显示触发条件（条件统一在总览的纪事长卷里查看）
+	local bCJK = tPoem ~= nil and tPoem:find("[\228-\233]") ~= nil
+	Try("layout", function() ApplyLayout(not bCJK) end)
 
 	SetOption("A", K("_A_PHRASE", id), T(K("_A", id)),
 		HanEventsEffects.IsSelectable(ev.a), K("_A_TIP", id), ev.a)

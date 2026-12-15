@@ -11,17 +11,17 @@
        · 分隔线 bar340x2.dds（与旧弹窗同款）
        · 不用 Label:SetColor(Vector4) 之类没有先例的方法；置灰用独立 Label 显隐
 
-     面板 560×522。竖直节奏（自上而下）：
+     面板 560×480/510（中文紧凑/英文诗意区）。竖直节奏（自上而下）：
        绿条     0..40
        配图     56..232      440×176
        事件名   240
-       诗句     268..320     （两行，与出处留 8px）
-       出处     328
-       分隔线   358
-       甲       370..404
-       乙       416..450
-       提示行   456..474     （仅提前达成时显示）
-       底部留白 474..496     22px
+       诗句     268..312/342 （中文两行 44；英文最多四行 74，由 Lua 按文本调整）
+       出处     318/348
+       分隔线   344/374
+       甲       356/386..390/420
+       乙       402/432..436/466
+       提示行   442/472..460/490（仅提前达成时显示）
+       底部留白 20px
 
      「提前达成」提示：Anchor="C,B" Offset 0,2 —— 贴在面板内侧底边，
      与乙按钮底边（450）之间留 18px 里的一点点，默认隐藏不占视觉空间。
@@ -30,8 +30,8 @@
 
 	<Box Style="BGBlock_ClearTopBar"/>
 
-	<!-- 面板高度 544：诗句区加高到 74（英文诗句 3~4 行），下方各项整体 +22 -->
-	<Grid ID="Panel" Size="560,544" Anchor="C,C" Offset="0,0" Style="Grid9DetailFive140" ConsumeMouse="1">
+	<!-- 面板高度由 HanEvents.lua 按诗句行数设置；默认按中文两行（480）布局 -->
+	<Grid ID="Panel" Size="560,480" Anchor="C,C" Offset="0,0" Style="Grid9DetailFive140" ConsumeMouse="1">
 
 		<!-- 顶部徽记座 -->
 		<Image Anchor="C,T" AnchorSide="I.O" Size="256,64" Offset="0,-14"
@@ -54,30 +54,21 @@
 		<Label ID="EventTitleLabel" Anchor="C,T" Offset="0,240" Size="500,22"
 		       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
 
-		<!-- 诗句（数据里用 [NEWLINE] 断行；中文两行、英文三到四行，故留 74） -->
-		<Label ID="PoemLabel" Anchor="C,T" Offset="0,268" Size="440,74"
+		<!-- 诗句（中文固定两行；英文三到四行由 Lua 把高度调到 74） -->
+		<Label ID="PoemLabel" Anchor="C,T" Offset="0,268" Size="440,44"
 		       LeadingOffset="-6"
 		       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
 
 		<!-- 出处 -->
-		<Label ID="SourceLabel" Anchor="C,T" Offset="0,350" Size="440,18"
+		<Label ID="SourceLabel" Anchor="C,T" Offset="0,318" Size="440,18"
 		       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
-
-		<!-- 条件：由代码里的 trig 生成，玩家能看见「怎样才会触发」 -->
-		<Label ID="CondLabel" Anchor="C,T" Offset="0,370" Size="440,16"
-		       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
-
-		<!-- 产出随时代提升：一次性产出由 ApplyYield 按 GetCurrentEra() 缩放 -->
-		<Label ID="YieldNote" Anchor="C,T" Offset="0,386" Size="440,14"
-		       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"
-		       String="TXT_KEY_HAN_EVT_YIELD_NOTE"/>
 
 		<!-- 分隔线（正文与选项之间） -->
-		<Image ID="Divider" Anchor="C,T" Offset="0,406" Size="340,1"
+		<Image ID="Divider" Anchor="C,T" Offset="0,344" Size="340,1"
 		       Texture="bar340x2.dds"/>
 
 		<!-- ============ 甲：单行居中 ============ -->
-		<GridButton ID="OptionA" Anchor="C,T" Offset="0,418" Size="440,34"
+		<GridButton ID="OptionA" Anchor="C,T" Offset="0,356" Size="440,34"
 		            Style="BaseButton" ConsumeMouse="1">
 			<Label ID="OptionAPhrase" Anchor="C,C" Offset="0,-1" Size="410,24"
 			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
@@ -87,7 +78,7 @@
 		</GridButton>
 
 		<!-- ============ 乙：单行居中 ============ -->
-		<GridButton ID="OptionB" Anchor="C,T" Offset="0,464" Size="440,34"
+		<GridButton ID="OptionB" Anchor="C,T" Offset="0,402" Size="440,34"
 		            Style="BaseButton" ConsumeMouse="1">
 			<Label ID="OptionBPhrase" Anchor="C,C" Offset="0,-1" Size="410,24"
 			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
@@ -96,7 +87,7 @@
 		</GridButton>
 
 		<!-- 提前达成提示：紧跟乙按钮下方 6px，与按钮同宽居中，默认隐藏 -->
-		<Label ID="EarlyHint" Anchor="C,T" Offset="0,504" Size="440,18" Hidden="True"
+		<Label ID="EarlyHint" Anchor="C,T" Offset="0,442" Size="440,18" Hidden="True"
 		       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
 
 	</Grid>
