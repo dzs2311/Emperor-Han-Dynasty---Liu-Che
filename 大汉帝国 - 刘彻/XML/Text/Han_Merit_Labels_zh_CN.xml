@@ -247,7 +247,7 @@
 			<Text>落成</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_ALLY">
-			<Text>结盟</Text>
+			<Text>会盟</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_GP">
 			<Text>诞生</Text>
@@ -256,7 +256,7 @@
 			<Text>建城</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_EVENT">
-			<Text>入卷</Text>
+			<Text>纪事</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_MIL">
 			<Text>军功</Text>
