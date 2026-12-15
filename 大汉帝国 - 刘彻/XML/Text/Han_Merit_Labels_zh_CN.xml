@@ -238,7 +238,7 @@
 			<Text>精锐</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WAR_LEVEL">
-			<Text>立功</Text>
+			<Text>晋爵</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_WONDER">
 			<Text>落成</Text>
@@ -256,7 +256,7 @@
 			<Text>建城</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_EVENT">
-			<Text>亲历</Text>
+			<Text>载入</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_MIL">
 			<Text>军功</Text>
