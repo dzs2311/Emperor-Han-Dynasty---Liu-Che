@@ -167,11 +167,10 @@ local function ShowRankBlock(titleID, hdrIDs, scrollID)
 end
 
 local function LayoutRankSections(houN)
-	local houHdr = { "HouH1", "HouH2", "HouH3", "HouH4" }
+	local houHdr = { "RankHouH1", "RankHouH2", "RankHouH3", "RankHouH4", "RankHouH5" }
 	local milHdr = { "MilH1", "MilH2", "MilH3", "MilH4", "MilH5" }
 	local wuHdr  = { "WuH1",  "WuH2",  "WuH3",  "WuH4" }
 	-- 列侯区块统一用 RankHou* 前缀，避免与「侯国页」的同名控件（HouStack/HouTitle）撞车
-	houHdr = { "RankHouH1", "RankHouH2", "RankHouH3", "RankHouH4" }
 	local milTop, milH, wuTop
 
 	if houN > 0 then
@@ -243,8 +242,9 @@ local function RenderRankPage()
 		row.RankKind:SetText(it.kind)
 		-- 图标只在行首（RankIconTxt），当前爵位列保持纯文字，避免一行两个图标
 		row.RankTitle:SetText(HanMeritData.MilName(it.mil) .. " " .. it.mil)
-		row.RankProg:SetText(it.houName or T("TXT_KEY_HAN_OVW_TAG_SEALED"))
-		row.RankTag:SetText(it.loc or "")
+		-- 与军功栏同样的五列：封域列放所在地，标记列放「已封」
+		row.RankProg:SetText(it.loc or "")
+		row.RankTag:SetText(T("TXT_KEY_HAN_OVW_TAG_SEALED"))
 		local uid = it.uid
 		g_RankRowUid[row] = uid
 		if not g_RankWired[row] then
