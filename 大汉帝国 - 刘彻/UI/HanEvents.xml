@@ -15,12 +15,12 @@
        绿条     0..40
        配图     56..232      440×176
        事件名   240
-       诗句     268..312/342 （中文两行 44；英文最多四行 74，由 Lua 按文本调整）
-       出处     318/348
-       分隔线   344/374
-       甲       356/386..390/420
-       乙       402/432..436/466
-       提示行   442/472..460/490（仅提前达成时显示）
+       诗句     268 起，每行 22（中文 2 行=44；英文 2/3/4 行=44/66/88）
+       出处     诗句底 +6
+       分隔线   出处 +26
+       甲       分隔线 +12 .. +46
+       乙       甲 +46 .. +80
+       提示行   乙 +40 起（仅提前达成时显示）
        底部留白 34px（面板下沿是厚框，留少了会贴着乙按钮）
 
      「提前达成」提示：Anchor="C,B" Offset 0,2 —— 贴在面板内侧底边，
@@ -54,14 +54,19 @@
 		<Label ID="EventTitleLabel" Anchor="C,T" Offset="0,240" Size="500,22"
 		       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
 
-		<!-- 诗句（中文固定两行；英文三到四行由 Lua 把高度调到 74）
-		     必须包一层 Container 且带 WrapWidth —— 这是它当年居中的原因：
-		     Civ5 的 Label 直接按 Size 给宽度时是「左对齐排版」，
-		     只有带 WrapWidth 时才走居中换行排版。去掉 Container/WrapWidth
-		     就会变成现在这样贴着左边（历史 commit b34c8b0 就是那次改坏的）。 -->
+		<!-- 诗句：**一行一个 Label**。
+		     Civ5 的 Label 单行时按锚点水平居中，一旦文本里带 [NEWLINE] 变成多行，
+		     就退化成「文本框内左对齐」——诗句恰好恒为多行，所以必须按行拆开。
+		     行高 22：中文恒 2 行（44）；英文 2~4 行（44/66/88），
+		     行数由 HanEvents.lua 数 [NEWLINE] 决定，显隐与面板高度都跟着走。 -->
 		<Container ID="PoemBox" Anchor="C,T" Offset="0,268" Size="440,44">
-			<Label ID="PoemLabel" Anchor="C,C" Offset="0,0" Size="420,44"
-			       WrapWidth="410" LeadingOffset="-6"
+			<Label ID="PoemLine1" Anchor="C,T" Offset="0,0"  Size="440,22"
+			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
+			<Label ID="PoemLine2" Anchor="C,T" Offset="0,22" Size="440,22"
+			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
+			<Label ID="PoemLine3" Anchor="C,T" Offset="0,44" Size="440,22" Hidden="True"
+			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
+			<Label ID="PoemLine4" Anchor="C,T" Offset="0,66" Size="440,22" Hidden="True"
 			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
 		</Container>
 

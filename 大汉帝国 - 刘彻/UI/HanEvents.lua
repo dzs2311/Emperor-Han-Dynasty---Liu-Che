@@ -117,10 +117,44 @@ local function SetOption(slot, phraseKey, selectable, tipKey, eff)
 	end)
 end
 
--- 按诗句语言压缩弹窗：中文诗固定两行（44px），英文三到四行（74px）。
--- 其余控件（出处/分隔线/甲乙/提前达成提示/面板）整体跟随。
-local function ApplyLayout(bLongPoem)
-	local poemH = bLongPoem and 74 or 44
+-- 诗句按行拆成 Label（见 XML 注释），行高 22。
+-- 这里按实际行数铺开：中文 2 行 44，英文最多 4 行 88。
+local POEM_LINE_H = 22
+local POEM_MAX_LINES = 4
+
+-- 按 [NEWLINE] 拆行，写入 PoemLine1..4；返回实际行数（至少 2，保证版面稳定）
+local function FillPoem(tPoem)
+	local lines = {}
+	local s = tPoem or ""
+	while true do
+		local p = s:find("[NEWLINE]", 1, true)
+		if not p then
+			lines[#lines + 1] = s
+			break
+		end
+		lines[#lines + 1] = s:sub(1, p - 1)
+		s = s:sub(p + 9)
+	end
+	for i = 1, POEM_MAX_LINES do
+		local ctrl = Controls["PoemLine" .. i]
+		if ctrl ~= nil then
+			local v = lines[i]
+			if v ~= nil and v ~= "" then
+				ctrl:SetText(v)
+				ctrl:SetHide(false)
+			else
+				ctrl:SetText("")
+				ctrl:SetHide(true)
+			end
+		end
+	end
+	local n = #lines
+	if n < 2 then n = 2 end
+	return n
+end
+
+-- 其余控件（出处/分隔线/甲乙/提前达成提示/面板）整体跟随诗句高度
+local function ApplyLayout(poemH)
 	local sourceTop = 268 + poemH + 6
 	local dividerTop = sourceTop + 18 + 8
 	local optionA = dividerTop + 12
@@ -133,12 +167,8 @@ local function ApplyLayout(bLongPoem)
 	local function Move(ctrl, y)
 		if ctrl ~= nil then ctrl:SetOffsetVal(0, y) end
 	end
-	-- 诗句：字体区在 PoemBox（440 宽）内按 C,C 居中，Label 本身 420 宽 + WrapWidth
 	if Controls.PoemBox ~= nil then
 		Controls.PoemBox:SetSizeVal(440, poemH)
-	end
-	if Controls.PoemLabel ~= nil then
-		Controls.PoemLabel:SetSizeVal(420, poemH)
 	end
 	Move(Controls.SourceLabel, sourceTop)
 	Move(Controls.Divider, dividerTop)
@@ -179,11 +209,11 @@ local function Render(id)
 	Try("title", function()
 		Controls.EventTitleLabel:SetText(tTitle .. "　·　" .. tEra)
 	end)
-	Try("poem", function() Controls.PoemLabel:SetText(tPoem) end)
+	local nPoemLines = 2
+	Try("poem", function() nPoemLines = FillPoem(tPoem) end)
 	Try("source", function() Controls.SourceLabel:SetText("—— " .. tSrc .. " ——") end)
 	-- 弹窗不再显示触发条件（条件统一在总览的纪事长卷里查看）
-	local bCJK = tPoem ~= nil and tPoem:find("[\228-\233]") ~= nil
-	Try("layout", function() ApplyLayout(not bCJK) end)
+	Try("layout", function() ApplyLayout(nPoemLines * POEM_LINE_H) end)
 
 	SetOption("A", K("_A_PHRASE", id),
 		HanEventsEffects.IsSelectable(ev.a), K("_A_TIP", id), ev.a)
