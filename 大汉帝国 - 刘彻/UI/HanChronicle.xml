@@ -1,307 +1,259 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Context ColorSet="Beige_Black" Font="TwCenMT14" FontStyle="Shadow">
 
-	<!-- 编年面板 1200×620（收起 136）
-	     宽度分配（VertSlider 宽 18，已按 Styles.xml 实测）：
-	       16 .. 600   左栏纪年列表（ScrollPanel 584，Stack 565，右侧留 19 给滑条）
-	       612         中缝
-	       620 .. 1184 右栏 564（两张 260 政策卡并排；列表 Stack 533 + 滑条 19）
+	<!-- 编年面板 v2 · 1320×664（收起 152）
+	     宽度分配（VertSlider 宽 18）：
+	       16 .. 664   左栏纪年列表（ScrollPanel 636，Stack 615）
+	       680         中缝
+	       700 .. 1300 右栏 600（槽位条 4×140，政策清单 Stack 575）
+	     右栏内容宽 592，政策效果列给 520（实测最长效果「封禅」494px，余量 26）。
 
-	     宽度是按「实测文案长」倒推的，不要随手改小：
-	       编年政策效果最长 363px（封禅）、362px（苏武持节），
-	       用 PIL + msyh 14pt 量得，图标按 16px 折算。
-	       · 左栏 EraEffect 给 455px（起点 94，行宽 565）
-	       · 右栏 PolEffect 独占第二行 480px（政策行改成两行式）
-	       · 槽卡 Effect 190px × 2 行，卡宽因此取 260
-	     把上面任一宽度改小，效果文案就会横向压到相邻列。
+	     两条铁律（v1 踩过的坑）：
+	       1. 任何会放长文案的 Label 必须同时给 Size 和 WrapWidth，
+	          且所在行的高度要能装下 2 行（效果行 y+26，高 30）。
+	          只给 Size 不给 WrapWidth，Civ5 会顺着行向右画出去，
+	          压到相邻列（v1 的「封禅」压进右栏、盖住滚动条）。
+	       2. 右锚 Label 的 Offset 是从父框右边往里量，文字右对齐；
+	          这类 Label 不要给固定宽度去"凑"，宽度只决定可用的左边界。 -->
 
-	     滚动条一律写在面板内部右侧（Anchor R,T，不写 AnchorSide），
-	     Stack 只给 Size、不靠 Offset 让位——Civ5 的 ScrollPanel 不认 Stack 的 Offset。 -->
+	<Container ID="Root" Anchor="C,T" Offset="0,126" Size="1320,664">
 
-	<Container ID="Root" Anchor="C,T" Offset="0,126" Size="1100,620">
-
-		<Grid ID="PanelBg" Anchor="L,T" Offset="0,0" Size="1100,620" Style="Grid9FrameBlack"/>
+		<!-- 不透明底：v1 只叠了半透明纯色块，地图/单位/产出图标会透出来，
+		     看起来像和界面文字叠在一起。底垫一层近黑，九宫格框再压上去。 -->
+		<Box ID="PanelFill" Anchor="L,T" Offset="0,0" Size="1320,664" Color="12,10,7,242"/>
+		<Grid ID="PanelBg" Anchor="L,T" Offset="0,0" Size="1320,664" Style="Grid9FrameBlack"/>
 
 		<!-- ==================== 骏马轴 ==================== -->
-		<Container ID="EraAxis" Anchor="L,T" Offset="0,0" Size="1100,136">
-			<Box Anchor="L,T" Offset="0,0" Size="1100,136" Color="0,0,0,70"/>
-			<Box Anchor="L,T" Offset="0,135" Size="1100,1" Color="150,126,76,160"/>
+		<Container ID="EraAxis" Anchor="L,T" Offset="0,0" Size="1320,152">
+			<Box Anchor="L,T" Offset="0,0" Size="1320,152" Color="0,0,0,86"/>
+			<Box Anchor="L,T" Offset="0,151" Size="1320,1" Color="150,126,76,170"/>
 
-			<Box Anchor="L,T" Offset="20,40" Size="1056,1" Color="126,104,64,210"/>
-			<Box ID="AxisFill" Anchor="L,T" Offset="20,40" Size="0,1" Color="224,184,120,255"/>
+			<Box Anchor="L,T" Offset="28,48" Size="1264,1" Color="126,104,64,210"/>
+			<Box ID="AxisFill" Anchor="L,T" Offset="28,48" Size="0,1" Color="224,184,120,255"/>
 
-			<Container ID="NodeLayer" Anchor="L,T" Offset="0,0" Size="1100,96"/>
+			<Container ID="NodeLayer" Anchor="L,T" Offset="0,0" Size="1320,96"/>
 
-			<Label ID="AxisMeta" Anchor="L,T" Offset="20,106" Size="580,18"
+			<Label ID="AxisMeta" Anchor="L,T" Offset="28,100" Size="640,18"
 			       ColorSet="Beige_Black_Alpha"/>
-			<Label ID="AxisPoints" Anchor="L,T" Offset="660,92" Size="200,18" Font="TwCenMT16"
+			<Label ID="AxisPoints" Anchor="R,T" Offset="230,90" Size="180,22" Font="TwCenMT16"
 			       ColorSet="Beige_Black"/>
-			<Label ID="AxisRemain" Anchor="L,T" Offset="660,110" Size="220,14"
+			<Label ID="AxisRemain" Anchor="R,T" Offset="230,114" Size="180,16"
 			       ColorSet="Beige_Black_Alpha"/>
-			<Box Anchor="L,T" Offset="660,128" Size="340,4" Color="0,0,0,180"/>
-			<Box ID="AxisPointsFill" Anchor="L,T" Offset="660,128" Size="0,4" Color="200,150,80,255"/>
-			<GridButton ID="ToggleBtn" Anchor="R,T" Offset="20,102" Size="74,26" Style="BaseButton" ConsumeMouse="1">
+			<Box Anchor="L,T" Offset="700,104" Size="220,6" Color="0,0,0,180"/>
+			<Box ID="AxisPointsFill" Anchor="L,T" Offset="700,104" Size="0,6" Color="200,150,80,255"/>
+			<GridButton ID="ToggleBtn" Anchor="R,T" Offset="28,100" Size="74,26" Style="BaseButton" ConsumeMouse="1">
 				<Label ID="ToggleLabel" Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black"/>
 			</GridButton>
 		</Container>
 
 		<!-- ==================== 展开区 ==================== -->
-		<Container ID="DetailArea" Anchor="L,T" Offset="0,136" Size="1100,484">
+		<Container ID="DetailArea" Anchor="L,T" Offset="0,152" Size="1320,512">
 
-			<!-- 左：纪年列表（B 分区：左栏略浅，右栏更深，中间金线） -->
-			<Box ID="LeftBg" Anchor="L,T" Offset="8,0" Size="556,432" Color="0,0,0,60"/>
-			<Label Anchor="L,T" Offset="20,6" Size="300,18"
+			<!-- 左：纪年列表 -->
+			<Box ID="LeftBg" Anchor="L,T" Offset="16,4" Size="648,480" Color="0,0,0,70"/>
+			<Label Anchor="L,T" Offset="28,6" Size="300,18"
 			       ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_CHRON_TIMELINE"/>
-			<ScrollPanel ID="EraScroll" Anchor="L,T" Offset="16,24" Size="544,404" Vertical="1">
-				<ScrollBar ID="EraBar" Style="VertSlider" Length="368" Offset="0,18" Anchor="R,T" AnchorSide="O,I"/>
+			<ScrollPanel ID="EraScroll" Anchor="L,T" Offset="24,30" Size="636,446" Vertical="1">
+				<ScrollBar ID="EraBar" Style="VertSlider" Length="410" Offset="0,18" Anchor="R,T" AnchorSide="O,I"/>
 				<UpButton Style="ScrollBarUp" Offset="0,0" Anchor="R,T" AnchorSide="O,I"/>
 				<DownButton Style="ScrollBarDown" Offset="0,0" Anchor="R,B" AnchorSide="O,I"/>
-				<Stack ID="EraStack" Size="525,404" Anchor="L,T" StackGrowth="Bottom" Padding="6"/>
+				<Stack ID="EraStack" Size="615,446" Anchor="L,T" StackGrowth="Bottom" Padding="2"/>
 			</ScrollPanel>
 
 			<!-- 中缝 -->
-			<Box ID="MidLine" Anchor="L,T" Offset="572,6" Size="1,420" Color="120,100,72,140"/>
+			<Box ID="MidLine" Anchor="L,T" Offset="680,8" Size="1,472" Color="120,100,72,140"/>
 
-			<Box ID="RightBg" Anchor="L,T" Offset="580,0" Size="504,432" Color="0,0,0,110"/>
+			<Box ID="RightBg" Anchor="L,T" Offset="688,4" Size="616,480" Color="0,0,0,120"/>
 
-			<!-- 右：页签 -->
-			<Button ID="TabPolicy" Anchor="L,T" Offset="580,0" Size="244,28" ConsumeMouse="1">
+			<!-- 右：页签（只盖右栏，避免与左栏标题同高并排看起来像两行标题） -->
+			<Button ID="TabPolicy" Anchor="L,T" Offset="688,4" Size="308,28" ConsumeMouse="1">
 				<ShowOnMouseOver>
-					<AlphaAnim Anchor="C,C" Size="244,28" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
-						<Grid Size="244,28" Offset="0,1" Padding="0,0" Style="Grid9FrameTurnsHL"/>
+					<AlphaAnim Anchor="C,C" Size="308,28" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
+						<Grid Size="308,28" Offset="0,1" Padding="0,0" Style="Grid9FrameTurnsHL"/>
 					</AlphaAnim>
 				</ShowOnMouseOver>
-				<Grid ID="TabPolicyHL" Anchor="C,C" Offset="0,1" Size="244,28" Style="Grid9FrameTurns"/>
+				<Grid ID="TabPolicyHL" Anchor="C,C" Offset="0,1" Size="308,28" Style="Grid9FrameTurns"/>
 				<Label ID="TabPolicyLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT16"
 				       ColorSet="Beige_Black" String="TXT_KEY_HAN_CHRON_POLICY_TAB"/>
 			</Button>
-			<Button ID="TabProgress" Anchor="L,T" Offset="840,0" Size="244,28" ConsumeMouse="1">
+			<Button ID="TabProgress" Anchor="L,T" Offset="996,4" Size="308,28" ConsumeMouse="1">
 				<ShowOnMouseOver>
-					<AlphaAnim Anchor="C,C" Size="244,28" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
-						<Grid Size="244,28" Offset="0,1" Padding="0,0" Style="Grid9FrameTurnsHL"/>
+					<AlphaAnim Anchor="C,C" Size="308,28" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
+						<Grid Size="308,28" Offset="0,1" Padding="0,0" Style="Grid9FrameTurnsHL"/>
 					</AlphaAnim>
 				</ShowOnMouseOver>
-				<Grid ID="TabProgressHL" Anchor="C,C" Offset="0,1" Size="244,28" Style="Grid9FrameTurns" Hidden="True"/>
+				<Grid ID="TabProgressHL" Anchor="C,C" Offset="0,1" Size="308,28" Style="Grid9FrameTurns" Hidden="True"/>
 				<Label ID="TabProgressLabel" Anchor="C,C" Offset="0,-1" Font="TwCenMT16"
 				       ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_CHRON_BREAKDOWN"/>
 			</Button>
 
-			<!-- 页一：政策。2×2 四槽：基础 2，宝物 10 件 +1，元封 +1。 -->
-			<Container ID="PagePolicy" Anchor="L,T" Offset="0,0" Size="1100,484" Hidden="True">
+			<!-- 页一：政策 -->
+			<Container ID="PagePolicy" Anchor="L,T" Offset="0,0" Size="1320,512" Hidden="True">
 
-				<!-- 槽 1 -->
-				<Container ID="Slot1Box" Anchor="L,T" Offset="580,40" Size="244,66">
-					<Box ID="Slot1Bg" Anchor="L,T" Offset="0,0" Size="244,66" Color="26,21,13,235"/>
-					<Box Anchor="L,T" Offset="0,0" Size="244,1" Color="176,142,84,220"/>
-					<Box Anchor="L,T" Offset="0,65" Size="244,1" Color="176,142,84,220"/>
-					<Image ID="Slot1Logo" Anchor="L,T" Offset="10,4" Size="20,20" Hidden="True"/>
-					<Label ID="Slot1Name" Anchor="L,T" Offset="36,5" Size="170,18" Font="TwCenMT14"
-					       ColorSet="Beige_Black"/>
-					<Label ID="Slot1Effect" Anchor="L,T" Offset="10,27" Size="224,34"
-					       ColorSet="Beige_Black_Alpha" WrapWidth="224" LeadingOffset="-2"/>
-					<!-- E：空槽提示 -->
-					<Label ID="Slot1Empty" Anchor="C,C" Offset="0,0" Font="TwCenMT14"
-					       ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_CHRON_SLOT_EMPTY" Hidden="True"/>
-					<!-- E：四角金饰（启用时显示） -->
-					<Container ID="Slot1Mark" Anchor="L,T" Offset="0,0" Size="244,66" Hidden="True">
-						<Box Anchor="L,T" Offset="0,0" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="0,0" Size="2,10" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="234,0" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="242,0" Size="2,10" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="0,64" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="0,62" Size="2,10" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="234,56" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="242,48" Size="2,10" Color="238,204,124,255"/>
-					</Container>
-					<!-- 满槽时标示替换目标 -->
-					<Container ID="Slot1Sel" Anchor="L,T" Offset="0,0" Size="244,66" Hidden="True">
-						<Box Anchor="L,T" Offset="0,0" Size="244,2" Color="255,226,150,255"/>
-						<Box Anchor="L,T" Offset="0,64" Size="244,2" Color="255,226,150,255"/>
-						<Box Anchor="L,T" Offset="0,0" Size="2,66" Color="255,226,150,255"/>
-						<Box Anchor="L,T" Offset="242,0" Size="2,66" Color="255,226,150,255"/>
-					</Container>
-					<Button ID="Slot1Select" Anchor="L,T" Offset="0,0" Size="244,66"
-					        Texture="Han_Blank.dds" ConsumeMouse="1"/>
-					<Button ID="Slot1Clear" Anchor="L,T" Offset="222,3" Size="16,16"
-					        Texture="Han_Blank.dds" ConsumeMouse="1" Hidden="True">
-						<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha" String="X"/>
-					</Button>
-				</Container>
-
-				<!-- 槽 2 -->
-				<Container ID="Slot2Box" Anchor="L,T" Offset="840,40" Size="244,66">
-					<Box ID="Slot2Bg" Anchor="L,T" Offset="0,0" Size="244,66" Color="26,21,13,235"/>
-					<Box Anchor="L,T" Offset="0,0" Size="244,1" Color="176,142,84,220"/>
-					<Box Anchor="L,T" Offset="0,65" Size="244,1" Color="176,142,84,220"/>
-					<Image ID="Slot2Logo" Anchor="L,T" Offset="10,4" Size="20,20" Hidden="True"/>
-					<Label ID="Slot2Name" Anchor="L,T" Offset="36,5" Size="170,18" Font="TwCenMT14"
-					       ColorSet="Beige_Black"/>
-					<Label ID="Slot2Effect" Anchor="L,T" Offset="10,27" Size="224,34"
-					       ColorSet="Beige_Black_Alpha" WrapWidth="224" LeadingOffset="-2"/>
-					<!-- E：空槽提示 -->
-					<Label ID="Slot2Empty" Anchor="C,C" Offset="0,0" Font="TwCenMT14"
-					       ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_CHRON_SLOT_EMPTY" Hidden="True"/>
-					<!-- E：四角金饰（启用时显示） -->
-					<Container ID="Slot2Mark" Anchor="L,T" Offset="0,0" Size="244,66" Hidden="True">
-						<Box Anchor="L,T" Offset="0,0" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="0,0" Size="2,10" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="234,0" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="242,0" Size="2,10" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="0,64" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="0,62" Size="2,10" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="234,56" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="242,48" Size="2,10" Color="238,204,124,255"/>
-					</Container>
-					<!-- 满槽时标示替换目标 -->
-					<Container ID="Slot2Sel" Anchor="L,T" Offset="0,0" Size="244,66" Hidden="True">
-						<Box Anchor="L,T" Offset="0,0" Size="244,2" Color="255,226,150,255"/>
-						<Box Anchor="L,T" Offset="0,64" Size="244,2" Color="255,226,150,255"/>
-						<Box Anchor="L,T" Offset="0,0" Size="2,66" Color="255,226,150,255"/>
-						<Box Anchor="L,T" Offset="242,0" Size="2,66" Color="255,226,150,255"/>
-					</Container>
-					<Button ID="Slot2Select" Anchor="L,T" Offset="0,0" Size="244,66"
-					        Texture="Han_Blank.dds" ConsumeMouse="1"/>
-					<Button ID="Slot2Clear" Anchor="L,T" Offset="222,3" Size="16,16"
-					        Texture="Han_Blank.dds" ConsumeMouse="1" Hidden="True">
-						<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha" String="X"/>
-					</Button>
-				</Container>
-
-				<!-- 槽 3 -->
-				<Container ID="Slot3Box" Anchor="L,T" Offset="580,116" Size="244,66">
-					<Box ID="Slot3Bg" Anchor="L,T" Offset="0,0" Size="244,66" Color="26,21,13,235"/>
-					<Box Anchor="L,T" Offset="0,0" Size="244,1" Color="176,142,84,220"/>
-					<Box Anchor="L,T" Offset="0,65" Size="244,1" Color="176,142,84,220"/>
-					<Image ID="Slot3Logo" Anchor="L,T" Offset="10,4" Size="20,20" Hidden="True"/>
-					<Label ID="Slot3Name" Anchor="L,T" Offset="36,5" Size="170,18" Font="TwCenMT14"
-					       ColorSet="Beige_Black"/>
-					<Label ID="Slot3Effect" Anchor="L,T" Offset="10,27" Size="224,34"
-					       ColorSet="Beige_Black_Alpha" WrapWidth="224" LeadingOffset="-2"/>
-					<!-- E：空槽提示 -->
-					<Label ID="Slot3Empty" Anchor="C,C" Offset="0,0" Font="TwCenMT14"
-					       ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_CHRON_SLOT_EMPTY" Hidden="True"/>
-					<!-- E：四角金饰（启用时显示） -->
-					<Container ID="Slot3Mark" Anchor="L,T" Offset="0,0" Size="244,66" Hidden="True">
-						<Box Anchor="L,T" Offset="0,0" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="0,0" Size="2,10" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="234,0" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="242,0" Size="2,10" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="0,64" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="0,62" Size="2,10" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="234,56" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="242,48" Size="2,10" Color="238,204,124,255"/>
-					</Container>
-					<!-- 满槽时标示替换目标 -->
-					<Container ID="Slot3Sel" Anchor="L,T" Offset="0,0" Size="244,66" Hidden="True">
-						<Box Anchor="L,T" Offset="0,0" Size="244,2" Color="255,226,150,255"/>
-						<Box Anchor="L,T" Offset="0,64" Size="244,2" Color="255,226,150,255"/>
-						<Box Anchor="L,T" Offset="0,0" Size="2,66" Color="255,226,150,255"/>
-						<Box Anchor="L,T" Offset="242,0" Size="2,66" Color="255,226,150,255"/>
-					</Container>
-					<Button ID="Slot3Select" Anchor="L,T" Offset="0,0" Size="244,66"
-					        Texture="Han_Blank.dds" ConsumeMouse="1"/>
-					<Button ID="Slot3Clear" Anchor="L,T" Offset="222,3" Size="16,16"
-					        Texture="Han_Blank.dds" ConsumeMouse="1" Hidden="True">
-						<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha" String="X"/>
-					</Button>
-				</Container>
-
-				<!-- 槽 4 -->
-				<Container ID="Slot4Box" Anchor="L,T" Offset="840,116" Size="244,66">
-					<Box ID="Slot4Bg" Anchor="L,T" Offset="0,0" Size="244,66" Color="26,21,13,235"/>
-					<Box Anchor="L,T" Offset="0,0" Size="244,1" Color="176,142,84,220"/>
-					<Box Anchor="L,T" Offset="0,65" Size="244,1" Color="176,142,84,220"/>
-					<Image ID="Slot4Logo" Anchor="L,T" Offset="10,4" Size="20,20" Hidden="True"/>
-					<Label ID="Slot4Name" Anchor="L,T" Offset="36,5" Size="170,18" Font="TwCenMT14"
-					       ColorSet="Beige_Black"/>
-					<Label ID="Slot4Effect" Anchor="L,T" Offset="10,27" Size="224,34"
-					       ColorSet="Beige_Black_Alpha" WrapWidth="224" LeadingOffset="-2"/>
-					<!-- E：空槽提示 -->
-					<Label ID="Slot4Empty" Anchor="C,C" Offset="0,0" Font="TwCenMT14"
-					       ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_CHRON_SLOT_EMPTY" Hidden="True"/>
-					<!-- E：四角金饰（启用时显示） -->
-					<Container ID="Slot4Mark" Anchor="L,T" Offset="0,0" Size="244,66" Hidden="True">
-						<Box Anchor="L,T" Offset="0,0" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="0,0" Size="2,10" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="234,0" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="242,0" Size="2,10" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="0,64" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="0,62" Size="2,10" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="234,56" Size="10,2" Color="238,204,124,255"/>
-						<Box Anchor="L,T" Offset="242,48" Size="2,10" Color="238,204,124,255"/>
-					</Container>
-					<!-- 满槽时标示替换目标 -->
-					<Container ID="Slot4Sel" Anchor="L,T" Offset="0,0" Size="244,66" Hidden="True">
-						<Box Anchor="L,T" Offset="0,0" Size="244,2" Color="255,226,150,255"/>
-						<Box Anchor="L,T" Offset="0,64" Size="244,2" Color="255,226,150,255"/>
-						<Box Anchor="L,T" Offset="0,0" Size="2,66" Color="255,226,150,255"/>
-						<Box Anchor="L,T" Offset="242,0" Size="2,66" Color="255,226,150,255"/>
-					</Container>
-					<Button ID="Slot4Select" Anchor="L,T" Offset="0,0" Size="244,66"
-					        Texture="Han_Blank.dds" ConsumeMouse="1"/>
-					<Button ID="Slot4Clear" Anchor="L,T" Offset="222,3" Size="16,16"
-					        Texture="Han_Blank.dds" ConsumeMouse="1" Hidden="True">
-						<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha" String="X"/>
-					</Button>
-				</Container>
-
-				<Label Anchor="L,T" Offset="580,188" Size="240,16"
-				       ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_CHRON_POLICY_POOL"/>
-				<Label ID="SlotHint" Anchor="R,T" Offset="16,198" Size="196,16"
+				<!-- 槽位条：4 张 140×44 的卡片条，只放「编号 + 政策名 + ×」。
+				     v1 的 244×66 大卡把右栏一半高度吃掉，却只显示一个「空」字；
+				     政策效果本来就在下面的清单里，不必重复。 -->
+				<Label Anchor="L,T" Offset="704,40" Size="200,18"
+				       ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_CHRON_SLOTS"/>
+				<Label ID="SlotHint" Anchor="R,T" Offset="28,40" Size="320,18"
 				       ColorSet="Beige_Black_Alpha"/>
-				<ScrollPanel ID="PolScroll" Anchor="L,T" Offset="580,208" Size="488,216" Vertical="1">
-					<ScrollBar ID="PolBar" Style="VertSlider" Length="170" Offset="0,18" Anchor="R,T" AnchorSide="O,I"/>
+
+				<Container ID="Slot1Chip" Anchor="L,T" Offset="704,64" Size="140,44">
+					<Box ID="Slot1Bg" Anchor="L,T" Offset="0,0" Size="140,44" Color="26,21,13,235"/>
+					<Box Anchor="L,T" Offset="0,0" Size="140,1" Color="176,142,84,220"/>
+					<Box Anchor="L,T" Offset="0,0" Size="1,44" Color="176,142,84,110"/>
+					<Box Anchor="L,T" Offset="139,0" Size="1,44" Color="176,142,84,110"/>
+					<Box Anchor="L,T" Offset="0,43" Size="140,1" Color="176,142,84,220"/>
+					<Label ID="Slot1No" Anchor="L,T" Offset="8,14" Size="18,16"
+					       ColorSet="Beige_Black" String="TXT_KEY_HAN_CHRON_SLOT1"/>
+					<Label ID="Slot1Name" Anchor="L,T" Offset="28,14" Size="88,16"
+					       ColorSet="Beige_Black"/>
+					<Container ID="Slot1Sel" Anchor="L,T" Offset="0,0" Size="140,44" Hidden="True">
+						<Box Anchor="L,T" Offset="0,0" Size="140,2" Color="255,226,150,255"/>
+						<Box Anchor="L,T" Offset="0,42" Size="140,2" Color="255,226,150,255"/>
+						<Box Anchor="L,T" Offset="0,0" Size="2,44" Color="255,226,150,255"/>
+						<Box Anchor="L,T" Offset="138,0" Size="2,44" Color="255,226,150,255"/>
+					</Container>
+					<Button ID="Slot1Select" Anchor="L,T" Offset="0,0" Size="140,44"
+					        Texture="Han_Blank.dds" ConsumeMouse="1"/>
+					<Button ID="Slot1Clear" Anchor="L,T" Offset="116,13" Size="18,18"
+					        Texture="Han_Blank.dds" ConsumeMouse="1" Hidden="True">
+						<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha" String="X"/>
+					</Button>
+				</Container>
+
+				<Container ID="Slot2Chip" Anchor="L,T" Offset="852,64" Size="140,44">
+					<Box ID="Slot2Bg" Anchor="L,T" Offset="0,0" Size="140,44" Color="26,21,13,235"/>
+					<Box Anchor="L,T" Offset="0,0" Size="140,1" Color="176,142,84,220"/>
+					<Box Anchor="L,T" Offset="0,0" Size="1,44" Color="176,142,84,110"/>
+					<Box Anchor="L,T" Offset="139,0" Size="1,44" Color="176,142,84,110"/>
+					<Box Anchor="L,T" Offset="0,43" Size="140,1" Color="176,142,84,220"/>
+					<Label ID="Slot2No" Anchor="L,T" Offset="8,14" Size="18,16"
+					       ColorSet="Beige_Black" String="TXT_KEY_HAN_CHRON_SLOT2"/>
+					<Label ID="Slot2Name" Anchor="L,T" Offset="28,14" Size="88,16"
+					       ColorSet="Beige_Black"/>
+					<Container ID="Slot2Sel" Anchor="L,T" Offset="0,0" Size="140,44" Hidden="True">
+						<Box Anchor="L,T" Offset="0,0" Size="140,2" Color="255,226,150,255"/>
+						<Box Anchor="L,T" Offset="0,42" Size="140,2" Color="255,226,150,255"/>
+						<Box Anchor="L,T" Offset="0,0" Size="2,44" Color="255,226,150,255"/>
+						<Box Anchor="L,T" Offset="138,0" Size="2,44" Color="255,226,150,255"/>
+					</Container>
+					<Button ID="Slot2Select" Anchor="L,T" Offset="0,0" Size="140,44"
+					        Texture="Han_Blank.dds" ConsumeMouse="1"/>
+					<Button ID="Slot2Clear" Anchor="L,T" Offset="116,13" Size="18,18"
+					        Texture="Han_Blank.dds" ConsumeMouse="1" Hidden="True">
+						<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha" String="X"/>
+					</Button>
+				</Container>
+
+				<Container ID="Slot3Chip" Anchor="L,T" Offset="1000,64" Size="140,44">
+					<Box ID="Slot3Bg" Anchor="L,T" Offset="0,0" Size="140,44" Color="26,21,13,235"/>
+					<Box Anchor="L,T" Offset="0,0" Size="140,1" Color="176,142,84,220"/>
+					<Box Anchor="L,T" Offset="0,0" Size="1,44" Color="176,142,84,110"/>
+					<Box Anchor="L,T" Offset="139,0" Size="1,44" Color="176,142,84,110"/>
+					<Box Anchor="L,T" Offset="0,43" Size="140,1" Color="176,142,84,220"/>
+					<Label ID="Slot3No" Anchor="L,T" Offset="8,14" Size="18,16"
+					       ColorSet="Beige_Black" String="TXT_KEY_HAN_CHRON_SLOT3"/>
+					<Label ID="Slot3Name" Anchor="L,T" Offset="28,14" Size="88,16"
+					       ColorSet="Beige_Black"/>
+					<Container ID="Slot3Sel" Anchor="L,T" Offset="0,0" Size="140,44" Hidden="True">
+						<Box Anchor="L,T" Offset="0,0" Size="140,2" Color="255,226,150,255"/>
+						<Box Anchor="L,T" Offset="0,42" Size="140,2" Color="255,226,150,255"/>
+						<Box Anchor="L,T" Offset="0,0" Size="2,44" Color="255,226,150,255"/>
+						<Box Anchor="L,T" Offset="138,0" Size="2,44" Color="255,226,150,255"/>
+					</Container>
+					<Button ID="Slot3Select" Anchor="L,T" Offset="0,0" Size="140,44"
+					        Texture="Han_Blank.dds" ConsumeMouse="1"/>
+					<Button ID="Slot3Clear" Anchor="L,T" Offset="116,13" Size="18,18"
+					        Texture="Han_Blank.dds" ConsumeMouse="1" Hidden="True">
+						<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha" String="X"/>
+					</Button>
+				</Container>
+
+				<Container ID="Slot4Chip" Anchor="L,T" Offset="1148,64" Size="140,44">
+					<Box ID="Slot4Bg" Anchor="L,T" Offset="0,0" Size="140,44" Color="26,21,13,235"/>
+					<Box Anchor="L,T" Offset="0,0" Size="140,1" Color="176,142,84,220"/>
+					<Box Anchor="L,T" Offset="0,0" Size="1,44" Color="176,142,84,110"/>
+					<Box Anchor="L,T" Offset="139,0" Size="1,44" Color="176,142,84,110"/>
+					<Box Anchor="L,T" Offset="0,43" Size="140,1" Color="176,142,84,220"/>
+					<Label ID="Slot4No" Anchor="L,T" Offset="8,14" Size="18,16"
+					       ColorSet="Beige_Black" String="TXT_KEY_HAN_CHRON_SLOT4"/>
+					<Label ID="Slot4Name" Anchor="L,T" Offset="28,14" Size="88,16"
+					       ColorSet="Beige_Black"/>
+					<Container ID="Slot4Sel" Anchor="L,T" Offset="0,0" Size="140,44" Hidden="True">
+						<Box Anchor="L,T" Offset="0,0" Size="140,2" Color="255,226,150,255"/>
+						<Box Anchor="L,T" Offset="0,42" Size="140,2" Color="255,226,150,255"/>
+						<Box Anchor="L,T" Offset="0,0" Size="2,44" Color="255,226,150,255"/>
+						<Box Anchor="L,T" Offset="138,0" Size="2,44" Color="255,226,150,255"/>
+					</Container>
+					<Button ID="Slot4Select" Anchor="L,T" Offset="0,0" Size="140,44"
+					        Texture="Han_Blank.dds" ConsumeMouse="1"/>
+					<Button ID="Slot4Clear" Anchor="L,T" Offset="116,13" Size="18,18"
+					        Texture="Han_Blank.dds" ConsumeMouse="1" Hidden="True">
+						<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black_Alpha" String="X"/>
+					</Button>
+				</Container>
+
+				<Box ID="MidHL" Anchor="L,T" Offset="704,112" Size="592,1" Color="120,100,72,140"/>
+				<Label Anchor="L,T" Offset="704,118" Size="300,18"
+				       ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_CHRON_POLICY_POOL"/>
+				<Label ID="PoolCount" Anchor="R,T" Offset="28,118" Size="220,18"
+				       ColorSet="Beige_Black_Alpha"/>
+
+				<ScrollPanel ID="PolScroll" Anchor="L,T" Offset="700,142" Size="596,336" Vertical="1">
+					<ScrollBar ID="PolBar" Style="VertSlider" Length="300" Offset="0,18" Anchor="R,T" AnchorSide="O,I"/>
 					<UpButton Style="ScrollBarUp" Offset="0,0" Anchor="R,T" AnchorSide="O,I"/>
 					<DownButton Style="ScrollBarDown" Offset="0,0" Anchor="R,B" AnchorSide="O,I"/>
-					<Stack ID="PolicyStack" Size="469,216" Anchor="L,T" StackGrowth="Bottom" Padding="8"/>
+					<Stack ID="PolicyStack" Size="575,336" Anchor="L,T" StackGrowth="Bottom" Padding="4"/>
 				</ScrollPanel>
 			</Container>
 
 			<!-- 页二：进度构成 -->
-			<Container ID="PageProgress" Anchor="L,T" Offset="0,0" Size="1100,484" Hidden="True">
-				<Label Anchor="L,T" Offset="580,34" Size="90,20" Font="TwCenMT16"
+			<Container ID="PageProgress" Anchor="L,T" Offset="0,0" Size="1320,512" Hidden="True">
+				<Label Anchor="L,T" Offset="704,44" Size="90,20" Font="TwCenMT16"
 				       ColorSet="Beige_Black" String="TXT_KEY_HAN_CHRON_WAR"/>
-				<Label ID="WarValue" Anchor="R,T" Offset="16,32" Size="70,20" Font="TwCenMT16"
+				<Label ID="WarValue" Anchor="R,T" Offset="28,42" Size="90,20" Font="TwCenMT16"
 				       ColorSet="Beige_Black"/>
-				<Box Anchor="L,T" Offset="580,58" Size="488,5" Color="0,0,0,180"/>
-				<Box ID="WarFill" Anchor="L,T" Offset="580,58" Size="0,5" Color="190,116,68,255"/>
+				<Box Anchor="L,T" Offset="704,70" Size="592,6" Color="0,0,0,180"/>
+				<Box ID="WarFill" Anchor="L,T" Offset="704,70" Size="0,6" Color="190,116,68,255"/>
 
-				<Label Anchor="L,T" Offset="580,74" Size="90,20" Font="TwCenMT16"
+				<Label Anchor="L,T" Offset="704,90" Size="90,20" Font="TwCenMT16"
 				       ColorSet="Beige_Black" String="TXT_KEY_HAN_CHRON_SERVICE"/>
-				<Label ID="ServiceValue" Anchor="R,T" Offset="16,72" Size="70,20" Font="TwCenMT16"
+				<Label ID="ServiceValue" Anchor="R,T" Offset="28,88" Size="90,20" Font="TwCenMT16"
 				       ColorSet="Beige_Black"/>
-				<Box Anchor="L,T" Offset="580,98" Size="488,5" Color="0,0,0,180"/>
-				<Box ID="ServiceFill" Anchor="L,T" Offset="580,98" Size="0,5" Color="110,160,150,255"/>
+				<Box Anchor="L,T" Offset="704,116" Size="592,6" Color="0,0,0,180"/>
+				<Box ID="ServiceFill" Anchor="L,T" Offset="704,116" Size="0,6" Color="110,160,150,255"/>
 
-				<Label Anchor="L,T" Offset="580,116" Size="468,18"
+				<Box ID="MidHL2" Anchor="L,T" Offset="704,132" Size="592,1" Color="120,100,72,140"/>
+				<Label Anchor="L,T" Offset="704,138" Size="468,18"
 				       ColorSet="Beige_Black_Alpha" String="TXT_KEY_HAN_CHRON_BREAKDOWN"/>
-				<ScrollPanel ID="ProgressScroll" Anchor="L,T" Offset="580,138" Size="488,258" Vertical="1">
-					<ScrollBar ID="ProgBar" Style="VertSlider" Length="222" Offset="0,18" Anchor="R,T" AnchorSide="O,I"/>
+				<ScrollPanel ID="ProgressScroll" Anchor="L,T" Offset="700,162" Size="596,286" Vertical="1">
+					<ScrollBar ID="ProgBar" Style="VertSlider" Length="258" Offset="0,18" Anchor="R,T" AnchorSide="O,I"/>
 					<UpButton Style="ScrollBarUp" Offset="0,0" Anchor="R,T" AnchorSide="O,I"/>
 					<DownButton Style="ScrollBarDown" Offset="0,0" Anchor="R,B" AnchorSide="O,I"/>
-					<Stack ID="ProgressStack" Size="469,258" Anchor="L,T" StackGrowth="Bottom" Padding="4"/>
+					<Stack ID="ProgressStack" Size="575,286" Anchor="L,T" StackGrowth="Bottom" Padding="4"/>
 				</ScrollPanel>
-				<Label ID="FloorText" Anchor="L,T" Offset="580,398" Size="488,26"
-				       ColorSet="Beige_Black_Alpha" WrapWidth="440" LeadingOffset="-2"/>
+				<Label ID="FloorText" Anchor="L,T" Offset="704,454" Size="592,26"
+				       ColorSet="Beige_Black_Alpha" WrapWidth="560" LeadingOffset="-2"/>
 			</Container>
 
 			<!-- 底部操作条 -->
-			<Box ID="BottomLine" Anchor="L,T" Offset="16,436" Size="1068,1" Color="120,100,72,120"/>
-			<Label ID="FootText" Anchor="L,T" Offset="20,444" Size="560,18"
+			<Box ID="BottomLine" Anchor="L,T" Offset="24,486" Size="1272,1" Color="120,100,72,120"/>
+			<Label ID="FootText" Anchor="L,T" Offset="28,492" Size="760,18"
 			       ColorSet="Beige_Black_Alpha"/>
-			<GridButton ID="DbgWar" Anchor="L,T" Offset="610,440" Size="76,22" Style="BaseButton" ConsumeMouse="1">
+			<GridButton ID="DbgWar" Anchor="L,T" Offset="900,488" Size="76,22" Style="BaseButton" ConsumeMouse="1">
 				<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_HAN_CHRON_DBG_WAR"/>
 			</GridButton>
-			<GridButton ID="DbgReset" Anchor="L,T" Offset="692,440" Size="76,22" Style="BaseButton" ConsumeMouse="1">
+			<GridButton ID="DbgReset" Anchor="L,T" Offset="982,488" Size="76,22" Style="BaseButton" ConsumeMouse="1">
 				<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_HAN_CHRON_DBG_RESET"/>
 			</GridButton>
-			<GridButton ID="DbgEra" Anchor="L,T" Offset="774,440" Size="90,22" Style="BaseButton" ConsumeMouse="1">
+			<GridButton ID="DbgEra" Anchor="L,T" Offset="1064,488" Size="90,22" Style="BaseButton" ConsumeMouse="1">
 				<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_HAN_CHRON_DBG_ERA"/>
 			</GridButton>
-			<GridButton ID="DbgSync" Anchor="L,T" Offset="870,440" Size="90,22" Style="BaseButton" ConsumeMouse="1">
+			<GridButton ID="DbgSync" Anchor="L,T" Offset="1160,488" Size="90,22" Style="BaseButton" ConsumeMouse="1">
 				<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_HAN_CHRON_DBG_SYNC"/>
 			</GridButton>
-			<GridButton ID="CloseBtn" Anchor="R,T" Offset="16,440" Size="56,22" Style="BaseButton" ConsumeMouse="1">
+			<GridButton ID="CloseBtn" Anchor="R,T" Offset="28,488" Size="56,22" Style="BaseButton" ConsumeMouse="1">
 				<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_CLOSE"/>
 			</GridButton>
 		</Container>
@@ -310,62 +262,60 @@
 	<!-- ==================== 模板 ==================== -->
 
 	<Instance Name="ChronNode">
-		<Container ID="NodeRoot" Anchor="L,T" Size="66,96">
-			<Image ID="NodeMark" Anchor="C,T" Offset="0,13" Size="56,42"
+		<Container ID="NodeRoot" Anchor="L,T" Size="72,96">
+			<Image ID="NodeMark" Anchor="C,T" Offset="0,6" Size="56,40"
 			       Texture="Han_ChronMark.dds"/>
-			<Image ID="NodeMarkCur" Anchor="C,T" Offset="0,9" Size="66,50"
+			<Image ID="NodeMarkCur" Anchor="C,T" Offset="0,2" Size="66,48"
 			       Texture="Han_ChronMarkCur.dds" Hidden="True"/>
-			<Label ID="NodeName" Anchor="C,T" Offset="0,56" Size="66,18" ColorSet="Beige_Black"/>
-			<Label ID="NodeTh" Anchor="C,T" Offset="0,74" Size="66,16" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="NodeName" Anchor="C,T" Offset="0,54" Size="72,18" ColorSet="Beige_Black"/>
+			<Label ID="NodeTh" Anchor="C,T" Offset="0,72" Size="72,16" ColorSet="Beige_Black_Alpha"/>
 		</Container>
 	</Instance>
 
-	<!-- 纪年行 525×48，两行式：上行 纪年/政策/徽标/状态，下行 效果（独占 415px）。
-     行内两行文字留 4px 空隙；行与行之间靠 Stack Padding 再留 4px。
-	     单行五列放不下 14pt 的效果文案（实测约 160px），会压到徽标列。 -->
+	<!-- 纪年行 615×58，两行式：上行 纪年/政策/徽标/状态，下行 效果（独占 500）。
+	     效果行给 30 高：万一以后文案再长，会折到第二行而不是压在滚动条上。 -->
 	<Instance Name="ChronEraRow">
-		<Container ID="EraRoot" Size="525,48">
-			<Box ID="RowBg" Anchor="L,T" Offset="0,0" Size="525,48" Color="0,0,0,0"/>
-			<Box ID="CurrentMark" Anchor="L,T" Offset="0,4" Size="2,40" Color="224,196,137,255" Hidden="True"/>
-			<Image ID="EraArt" Anchor="L,T" Offset="8,7" Size="80,34" Texture="HanEra0.dds"/>
+		<Container ID="EraRoot" Size="615,58">
+			<Box ID="RowBg" Anchor="L,T" Offset="0,0" Size="615,58" Color="0,0,0,0"/>
+			<Box ID="CurrentMark" Anchor="L,T" Offset="0,6" Size="2,46" Color="224,196,137,255" Hidden="True"/>
+			<Image ID="EraArt" Anchor="L,T" Offset="8,12" Size="80,34" Texture="HanEra0.dds"/>
 
 			<!-- 上行 -->
-			<Label ID="EraName" Anchor="L,T" Offset="94,4" Size="44,18" ColorSet="Beige_Black"/>
-			<Label ID="EraPolicy" Anchor="L,T" Offset="140,4" Size="90,18" ColorSet="Beige_Black_Alpha"/>
-			<Label ID="EraBadges" Anchor="R,T" Offset="68,5" Size="220,16" ColorSet="Beige_Black_Alpha"/>
-			<Label ID="EraStatus" Anchor="R,T" Offset="10,4" Size="52,18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="EraName" Anchor="L,T" Offset="100,5" Size="46,18" ColorSet="Beige_Black"/>
+			<Label ID="EraPolicy" Anchor="L,T" Offset="150,5" Size="110,18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="EraBadges" Anchor="R,T" Offset="76,6" Size="240,16" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="EraStatus" Anchor="R,T" Offset="12,5" Size="56,18" ColorSet="Beige_Black_Alpha"/>
 
-			<!-- 下行：效果独占 415px（实测最长文案 363px，余量 52） -->
-			<Label ID="EraEffect" Anchor="L,T" Offset="94,28" Size="415,16" ColorSet="Beige_Black_Alpha"/>
+			<!-- 下行：效果独占 500（实测最长 494） -->
+			<Label ID="EraEffect" Anchor="L,T" Offset="100,26" Size="500,30" ColorSet="Beige_Black_Alpha"
+			       WrapWidth="500" LeadingOffset="-2"/>
 
-			<Box ID="RowLine" Anchor="L,T" Offset="8,47" Size="509,1" Color="90,80,60,80"/>
+			<Box ID="RowLine" Anchor="L,T" Offset="8,57" Size="599,1" Color="90,80,60,80"/>
 		</Container>
 	</Instance>
 
-	<!-- 进度行 489 宽：名称 / 次数×单点 / 贡献（右锚不设宽度） -->
-
+	<!-- 进度行 575 宽：名称 / 次数×单点 / 贡献（右锚不设宽度） -->
 	<Instance Name="ChronProgressRow">
-		<Container ID="ProgRoot" Size="489,30">
-			<Box ID="ProgBg" Anchor="L,T" Offset="0,0" Size="489,30" Color="0,0,0,0"/>
-			<Label ID="ProgName" Anchor="L,T" Offset="6,5" Size="118,18" ColorSet="Beige_Black"/>
-			<Label ID="ProgCalc" Anchor="L,T" Offset="128,6" Size="240,16" ColorSet="Beige_Black_Alpha"/>
-			<Label ID="ProgPoints" Anchor="R,T" Offset="10,5" ColorSet="Beige_Black"/>
+		<Container ID="ProgRoot" Size="575,30">
+			<Box ID="ProgBg" Anchor="L,T" Offset="0,0" Size="575,30" Color="0,0,0,0"/>
+			<Label ID="ProgName" Anchor="L,T" Offset="8,5" Size="150,18" ColorSet="Beige_Black"/>
+			<Label ID="ProgCalc" Anchor="L,T" Offset="164,6" Size="300,16" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="ProgPoints" Anchor="R,T" Offset="12,5" ColorSet="Beige_Black"/>
 		</Container>
 	</Instance>
 
-	<!-- 政策行 469 宽、行高 44，两行式（与纪年行同一套写法）：
-	     上行 图标/名称/纪年，下行 效果独占 415px。
-	     单行式放不下：实测最长效果文案 363px，而图标+名称+纪年已占掉 190px，
-	     469 宽里只剩 321px，会溢出到右侧的「已 / 未达」列。 -->
+	<!-- 政策行 575×48，两行式：上行 图标/名称/纪年签，下行 效果（独占 520）。 -->
 	<Instance Name="ChronPolicyRow">
-		<Container ID="PolRoot" Size="469,48">
-			<Box ID="PolBg" Anchor="L,T" Offset="0,0" Size="469,48" Color="0,0,0,0"/>
-			<Image ID="PolLogo" Anchor="L,T" Offset="6,6" Size="20,20" Texture="HanPolicyAtlas20.dds"/>
-			<Button ID="PolButton" Anchor="L,T" Offset="0,0" Size="469,48"
+		<Container ID="PolRoot" Size="575,48">
+			<Box ID="PolBg" Anchor="L,T" Offset="0,0" Size="575,48" Color="0,0,0,0"/>
+			<Image ID="PolLogo" Anchor="L,T" Offset="8,6" Size="20,20" Texture="HanPolicyAtlas20.dds"/>
+			<Button ID="PolButton" Anchor="L,T" Offset="0,0" Size="575,48"
 			        Texture="Han_Blank.dds" ConsumeMouse="1"/>
-			<Label ID="PolName" Anchor="L,T" Offset="36,7" Size="160,18" ColorSet="Beige_Black"/>
-			<Label ID="PolEra" Anchor="R,T" Offset="10,7" ColorSet="Beige_Black_Alpha"/>
-			<Label ID="PolEffect" Anchor="L,T" Offset="36,30" Size="415,16" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="PolName" Anchor="L,T" Offset="36,7" Size="190,18" ColorSet="Beige_Black"/>
+			<Label ID="PolEra" Anchor="R,T" Offset="12,7" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="PolEffect" Anchor="L,T" Offset="36,26" Size="520,18" ColorSet="Beige_Black_Alpha"
+			       WrapWidth="520" LeadingOffset="-2"/>
+			<Box ID="PolLine" Anchor="L,T" Offset="8,47" Size="559,1" Color="90,80,60,80"/>
 		</Container>
 	</Instance>
 

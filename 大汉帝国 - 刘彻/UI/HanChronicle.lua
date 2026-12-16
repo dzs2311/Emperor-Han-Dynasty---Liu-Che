@@ -1,7 +1,8 @@
 --==========================================================================================================================
 -- 大汉编年 · 详情面板
---   1100 宽贴顶两态：收起 136 / 展开 620
+--   1320 宽贴顶两态：收起 152 / 展开 664
 --   骏马轴（EraAxis）位置恒定，展开区（DetailArea）向下生长
+--   版面尺寸与 UI/HanChronicle.xml 一一对应；改宽度前先看那里的注释。
 --==========================================================================================================================
 include("FLuaVector")
 include("InstanceManager")
@@ -30,45 +31,48 @@ local Refresh
 local RenderPolicyPage      -- 回调先注册，函数体在后面赋值，避免 Lua 5.1 的 local 作用域陷阱
 
 -- 面板宽度与右栏进度条宽度：与 UI/HanChronicle.xml 的 Root / WarFill 保持一致。
--- 1100 是按「实测文案最长 363px」倒推出来的，改小会让效果文案压到相邻列。
-local PANEL_W = 1100
-local BAR_W   = 488
--- 顶部点数条：与 HanChronicle.xml 的 Offset="660,128" Size="340,4" 一致
-local PTS_W   = 340
-local COLLAPSED_H = 136
-local EXPANDED_H = 620
+-- 1320 是按「实测最长效果文案 494px（封禅）」倒推的：左栏效果列给 500，余量 26。
+-- 别按注释里旧的 363px 估——那是没算 [ICON_*] 行内图标的宽度。
+local PANEL_W = 1320
+local BAR_W   = 592
+-- 顶部点数条：与 HanChronicle.xml 的 Offset="700,104" Size="220,6" 一致
+local PTS_W   = 220
+local COLLAPSED_H = 152
+local EXPANDED_H = 664
 local TOP_OFFSET = 126
 
 --==========================================================================================================================
 -- 纵向自适应
 --
---   XML 里的坐标是按 620 高写死的。但 620 在 1080p / 1440p 上会白白空出一截，
---   而内容本身又嫌挤（政策清单只看得见 4 行）。所以初始化时按屏幕实际高度
+--   XML 里的坐标是按 664 高写死的。但 664 在 1080p / 1440p 上会白白空出一截，
+--   而内容本身又嫌挤（政策清单只看得见 6 行）。所以初始化时按屏幕实际高度
 --   把余量分给三块滚动区：
 --
 --     可用高度 = 屏幕高 - TOP_OFFSET - 底部留白
---     目标高度 = clamp(620, 可用, 700)
+--     目标高度 = clamp(664, 可用, 780)
 --     extra    = 目标 - 基准
 --
---   给 extra 加上限 700：面板是 C,T 锚定的浮层，超宽屏上拉满会失去「浮层」感；
---   也不低于 620：任何屏幕都不会比改动前更差（矮屏直接退化为现在的样子）。
+--   给 extra 加上限 780：面板是 C,T 锚定的浮层，超宽屏上拉满会失去「浮层」感；
+--   也不低于 664：任何屏幕都不会比改动前更差（矮屏直接退化为现在的样子）。
+--   1080p 下 extra = 1080 - 126 - 44 - 664 = 246 → 封顶 780，多出的 116
+--   按比例进两侧滚动区（左栏 +116，右栏 +116）。
 --==========================================================================================================================
-local BASE_DETAIL_H  = 484      -- DetailArea 高
-local BASE_LEFT_BG   = 432      -- 左栏底色块高
-local BASE_RIGHT_BG  = 432      -- 右栏底色块高
-local BASE_ERA_H     = 404      -- 左栏滚动区高
-local BASE_POL_H     = 216      -- 政策清单滚动区高
-local BASE_PROG_H    = 258      -- 进度清单滚动区高
-local BASE_BAR_Y     = 436      -- 底部分隔线 Y
-local BASE_FOOT_Y    = 444      -- 底部提示文字 Y
-local BASE_CLOSE_Y   = 440      -- 关闭按钮 Y
-local BASE_FLOOR_Y   = 398      -- 进度页底注 Y
-local BASE_MID_LEN   = 420      -- 中缝线高
-local BASE_ERA_BAR   = 368      -- 左栏滚动条长
-local BASE_POL_BAR   = 170      -- 政策滚动条长
-local BASE_PROG_BAR  = 222      -- 进度滚动条长
-local BG_X           = 580      -- 右栏 X（资源配置用）
-local H_MIN, H_MAX   = 620, 700
+local BASE_DETAIL_H  = 512      -- DetailArea 高
+local BASE_LEFT_BG   = 480      -- 左栏底色块高
+local BASE_RIGHT_BG  = 480      -- 右栏底色块高
+local BASE_ERA_H     = 446      -- 左栏滚动区高
+local BASE_POL_H     = 336      -- 政策清单滚动区高
+local BASE_PROG_H    = 286      -- 进度清单滚动区高
+local BASE_BAR_Y     = 486      -- 底部分隔线 Y
+local BASE_FOOT_Y    = 492      -- 底部提示文字 Y
+local BASE_CLOSE_Y   = 488      -- 关闭按钮 Y
+local BASE_FLOOR_Y   = 454      -- 进度页底注 Y
+local BASE_MID_LEN   = 472      -- 中缝线高
+local BASE_ERA_BAR   = 410      -- 左栏滚动条长
+local BASE_POL_BAR   = 300      -- 政策滚动条长
+local BASE_PROG_BAR  = 258      -- 进度滚动条长
+local BG_X           = 704      -- 右栏 X（资源配置用）
+local H_MIN, H_MAX   = 664, 780
 local BOTTOM_MARGIN  = 44       -- 面板底部至少留这么多（原版底部有世界追踪器等）
 
 local ERAS = HanChronicleData.ERAS
@@ -114,44 +118,44 @@ local function ApplyExtraHeight(extra, quiet)
 	if Controls.DetailArea then Controls.DetailArea:SetSizeVal(PANEL_W, BASE_DETAIL_H + extra) end
 
 	-- 两个"页"容器是右栏滚动区的父级，也是真正的裁剪边界。
-	-- 不跟着长的话，PolScroll 长出去的部分会被 484 高的 PagePolicy 裁掉
+	-- 不跟着长的话，PolScroll 长出去的部分会被 512 高的 PagePolicy 裁掉
 	-- （左栏 EraScroll 直接挂在 DetailArea 下，所以没这个问题）。
 	if Controls.PagePolicy   then Controls.PagePolicy:SetSizeVal(PANEL_W, BASE_DETAIL_H + extra) end
 	if Controls.PageProgress then Controls.PageProgress:SetSizeVal(PANEL_W, BASE_DETAIL_H + extra) end
 
 	-- 左栏
-	if Controls.LeftBg    then Controls.LeftBg:SetSizeVal(556, BASE_LEFT_BG + extra) end
+	if Controls.LeftBg    then Controls.LeftBg:SetSizeVal(648, BASE_LEFT_BG + extra) end
 	if Controls.MidLine   then Controls.MidLine:SetSizeVal(1, BASE_MID_LEN + extra) end
-	if Controls.EraScroll then Controls.EraScroll:SetSizeVal(544, BASE_ERA_H + extra) end
-	if Controls.EraStack  then Controls.EraStack:SetSizeVal(525, BASE_ERA_H + extra) end
+	if Controls.EraScroll then Controls.EraScroll:SetSizeVal(636, BASE_ERA_H + extra) end
+	if Controls.EraStack  then Controls.EraStack:SetSizeVal(615, BASE_ERA_H + extra) end
 	GrowBar(Controls.EraBar, BASE_ERA_BAR, extra)
 
 	-- 右栏：底色块、政策清单、进度页滚动区一起长
-	if Controls.RightBg then Controls.RightBg:SetSizeVal(504, BASE_RIGHT_BG + extra) end
-	if Controls.PolScroll     then Controls.PolScroll:SetSizeVal(488, BASE_POL_H + extra) end
-	if Controls.PolicyStack   then Controls.PolicyStack:SetSizeVal(469, BASE_POL_H + extra) end
+	if Controls.RightBg then Controls.RightBg:SetSizeVal(616, BASE_RIGHT_BG + extra) end
+	if Controls.PolScroll     then Controls.PolScroll:SetSizeVal(596, BASE_POL_H + extra) end
+	if Controls.PolicyStack   then Controls.PolicyStack:SetSizeVal(575, BASE_POL_H + extra) end
 	GrowBar(Controls.PolBar, BASE_POL_BAR, extra)
-	if Controls.ProgressScroll then Controls.ProgressScroll:SetSizeVal(488, BASE_PROG_H + extra) end
-	if Controls.ProgressStack  then Controls.ProgressStack:SetSizeVal(469, BASE_PROG_H + extra) end
+	if Controls.ProgressScroll then Controls.ProgressScroll:SetSizeVal(596, BASE_PROG_H + extra) end
+	if Controls.ProgressStack  then Controls.ProgressStack:SetSizeVal(575, BASE_PROG_H + extra) end
 	GrowBar(Controls.ProgBar, BASE_PROG_BAR, extra)
 	if Controls.FloorText      then Controls.FloorText:SetOffsetVal(BG_X, BASE_FLOOR_Y + extra) end
 
 	-- 底部操作条整体下移
-	if Controls.BottomLine then Controls.BottomLine:SetOffsetVal(16, BASE_BAR_Y + extra) end
-	if Controls.FootText   then Controls.FootText:SetOffsetVal(20, BASE_FOOT_Y + extra) end
-	if Controls.CloseBtn   then Controls.CloseBtn:SetOffsetVal(16, BASE_CLOSE_Y + extra) end
+	if Controls.BottomLine then Controls.BottomLine:SetOffsetVal(24, BASE_BAR_Y + extra) end
+	if Controls.FootText   then Controls.FootText:SetOffsetVal(28, BASE_FOOT_Y + extra) end
+	if Controls.CloseBtn   then Controls.CloseBtn:SetOffsetVal(28, BASE_CLOSE_Y + extra) end
 
 	-- 调试按钮（默认隐藏，但位置也要跟，打开调试时才不会错位）
-	local dbgX = { DbgWar = 610, DbgReset = 692, DbgEra = 774, DbgSync = 870 }
+	local dbgX = { DbgWar = 900, DbgReset = 982, DbgEra = 1064, DbgSync = 1160 }
 	for id, x in pairs(dbgX) do
 		local c = Controls[id]
 		if c then c:SetOffsetVal(x, BASE_CLOSE_Y + extra) end
 	end
 
-	EXPANDED_H = BASE_DETAIL_H + 136 + extra
+	EXPANDED_H = BASE_DETAIL_H + 152 + extra
 	if quiet then return end
 
-	-- 首次套用时打一条，附实测尺寸，便于确认到底吃没吃进去
+	-- 首次套用时打一条，附实测尺寸，便于确认到底吃没进去
 	local polH, pageH = "?", "?"
 	pcall(function()
 		if Controls.PolScroll then polH = tostring(Controls.PolScroll:GetSizeY()) end
@@ -182,7 +186,7 @@ end
 --==========================================================================================================================
 -- 骏马轴
 --==========================================================================================================================
-local NODE_GAP, NODE_LEFT = 97, 20   -- 1100 宽、11 节点：20 + 10×97 + 66 = 1056，右留 44
+local NODE_GAP, NODE_LEFT = 119, 28  -- 1320 宽、11 节点：28 + 10×119 + 72 = 1290，右留 30
 
 local function RenderAxis()
 	if not g_NodeIM then
@@ -228,8 +232,9 @@ local function RenderAxis()
 	end
 
 	-- 轴线上填充到当前节点
-	local fillW = current * NODE_GAP + 33
-	Controls.AxisFill:SetSizeVal(math.max(0, fillW), 1)
+	-- 填充到当前节点中心（节点宽 72 → 半径 36）
+	local fillW = current * NODE_GAP + 36
+	Controls.AxisFill:SetSizeVal(math.max(0, fillW), 2)
 
 	-- 底部信息
 	local cur = HanChronicleData.GetEra()
@@ -354,6 +359,9 @@ local function AtlasOffset(idx, size)
 	return s * (idx % 4), s * math.floor(idx / 4)
 end
 
+-- 槽位条：4 条 140×30 的窄条（编号 + 政策名 + ×）。
+-- v1 用的 244×66 大卡把右栏一半高度让给了四个「空」字，
+-- 政策效果本来就在下面的清单里各占一行，没必要再抄一遍。
 local function RenderPolicySlots()
 	local slots = { HanChroniclePolicies.GetActiveSlots() }
 	local cap = HanChroniclePolicies.GetSlotCapacity()
@@ -363,61 +371,51 @@ local function RenderPolicySlots()
 	end
 	local full = (used >= cap)
 
+	local C_GOLD = Vector4(0.96, 0.85, 0.58, 1)
+	local C_BODY = Vector4(0.91, 0.86, 0.76, 1)
+	local C_GREY = Vector4(0.55, 0.53, 0.47, 1)
+
 	for s = 1, 4 do
 		local idx = slots[s] or -1
-		local box = Controls["Slot" .. s .. "Box"]
-		local bg = Controls["Slot" .. s .. "Bg"]
-		local logo = Controls["Slot" .. s .. "Logo"]
-		local nm = Controls["Slot" .. s .. "Name"]
-		local ef = Controls["Slot" .. s .. "Effect"]
+		local bg    = Controls["Slot" .. s .. "Bg"]
+		local no    = Controls["Slot" .. s .. "No"]
+		local nm    = Controls["Slot" .. s .. "Name"]
 		local clear = Controls["Slot" .. s .. "Clear"]
-		local empty = Controls["Slot" .. s .. "Empty"]
-		local mark = Controls["Slot" .. s .. "Mark"]
-		local sel = Controls["Slot" .. s .. "Sel"]
-		local btn = Controls["Slot" .. s .. "Select"]
+		local sel   = Controls["Slot" .. s .. "Sel"]
+		local btn   = Controls["Slot" .. s .. "Select"]
 
-		local unlocked = (s <= cap)
-		box:SetHide(false)
-		if not unlocked then
-			-- 未解锁槽：暗底、无角饰、不可选
-			bg:SetAlpha(0.28)
+		if s > cap then
+			-- 未解锁：压暗、不接点击
+			bg:SetColor(Vector4(0.10, 0.08, 0.05, 0.35))
+			no:SetColor(C_GREY)
 			nm:SetText(T("TXT_KEY_HAN_CHRON_SLOT_LOCKED"))
-			ef:SetText("")
-			logo:SetHide(true)
-			clear:SetHide(true)
-			empty:SetHide(true)
-			mark:SetHide(true)
-			sel:SetHide(true)
+			nm:SetColor(C_GREY)
 			btn:SetHide(true)
-		else
-			bg:SetAlpha(1)
+			clear:SetHide(true)
+			sel:SetHide(true)
+		elseif idx >= 0 then
+			bg:SetColor(Vector4(0.10, 0.08, 0.05, 0.92))
+			no:SetColor(C_BODY)
+			nm:SetText(T(POLICY_OF_ERA[idx + 1]))
+			nm:SetColor(C_GOLD)
 			btn:SetHide(false)
-			if idx >= 0 then
-				nm:SetText(T(POLICY_OF_ERA[idx + 1]))
-				ef:SetText(T(POLICY_EFFECT[idx + 1]))
-				logo:SetHide(false)
-				-- 槽卡 Logo 控件是 20×20（XML），必须配 20px 一格的图集；
-				-- 用 HanPolicyAtlas40 会只截到 40px 格子的左上四分之一。
-				logo:SetTexture("HanPolicyAtlas20.dds")
-				logo:SetTextureOffsetVal(AtlasOffset(idx, 20))
-				clear:SetHide(false)
-				empty:SetHide(true)
-				mark:SetHide(false)          -- E：启用角饰
-			else
-				nm:SetText("")
-				ef:SetText("")
-				logo:SetHide(true)
-				clear:SetHide(true)
-				empty:SetHide(false)         -- E：空槽提示
-				mark:SetHide(true)
-			end
-			-- 选中槽始终高亮（空槽也高亮，表示"下一个政策放这里"）
+			clear:SetHide(false)
+			sel:SetHide(g_SelectedSlot ~= s)
+		else
+			bg:SetColor(Vector4(0.10, 0.08, 0.05, 0.92))
+			no:SetColor(C_BODY)
+			nm:SetText(T("TXT_KEY_HAN_CHRON_SLOT_EMPTY"))
+			nm:SetColor(C_GREY)
+			btn:SetHide(false)
+			clear:SetHide(true)
 			sel:SetHide(g_SelectedSlot ~= s)
 		end
 	end
 
 	Controls.SlotHint:SetText(T(full and "TXT_KEY_HAN_CHRON_HINT_FULL"
 		or "TXT_KEY_HAN_CHRON_HINT_EMPTY"))
+	Controls.PoolCount:SetText(T("TXT_KEY_HAN_CHRON_SLOT_SUMMARY",
+		used, cap, HanChronicleData.GetEraIndex() + 1))
 end
 
 local function RenderPolicyPool()
@@ -557,8 +555,8 @@ local function RenderProgressPage()
 	local maxSvc = HanChronicleData.GetMaxServicePoints and HanChronicleData.GetMaxServicePoints() or 124
 	if maxWar <= 0 then maxWar = 138 end
 	if maxSvc <= 0 then maxSvc = 124 end
-	Controls.WarFill:SetSizeVal(math.floor(BAR_W * math.min(1, war / maxWar)), 5)
-	Controls.ServiceFill:SetSizeVal(math.floor(BAR_W * math.min(1, svc / maxSvc)), 5)
+	Controls.WarFill:SetSizeVal(math.floor(BAR_W * math.min(1, war / maxWar)), 6)
+	Controls.ServiceFill:SetSizeVal(math.floor(BAR_W * math.min(1, svc / maxSvc)), 6)
 
 	RenderBreakdown()
 
@@ -589,9 +587,13 @@ local function SetTab(tab)
 end
 
 local function ApplyExpanded()
-	-- 收起 = 根容器压到 136，展开区隐藏；展开 = 620
+	-- 收起 = 根容器压到 152（只留骏马轴），展开区隐藏；展开 = 664
 	Controls.Root:SetSizeVal(PANEL_W, g_Expanded and EXPANDED_H or COLLAPSED_H)
 	Controls.PanelBg:SetSizeVal(PANEL_W, g_Expanded and EXPANDED_H or COLLAPSED_H)
+	-- 不透明底垫必须跟着收起/展开一起改，否则收起时会在面板下方留一块黑
+	if Controls.PanelFill then
+		Controls.PanelFill:SetSizeVal(PANEL_W, g_Expanded and EXPANDED_H or COLLAPSED_H)
+	end
 	Controls.DetailArea:SetHide(not g_Expanded)
 	Controls.ToggleLabel:SetText(T(g_Expanded
 		and "TXT_KEY_HAN_CHRON_COLLAPSE" or "TXT_KEY_HAN_CHRON_EXPAND"))

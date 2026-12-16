@@ -408,5 +408,13 @@
 		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_LOCKED">
 			<Text>Locked</Text>
 		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOTS">
+			<Text>Policy Slots</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_SUMMARY">
+			<Text>Active {1_Num}/{2_Num} · Unlocked {3_Num}/11</Text>
+		</Row>
+
 	</Language_en_US>
 </GameData>

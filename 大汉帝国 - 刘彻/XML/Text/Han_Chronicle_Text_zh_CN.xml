@@ -408,5 +408,13 @@
 		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_LOCKED">
 			<Text>未解锁</Text>
 		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOTS">
+			<Text>政策槽</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_SUMMARY">
+			<Text>已启用 {1_Num}/{2_Num} · 已解锁 {3_Num}/11</Text>
+		</Row>
+
 	</Language_zh_CN>
 </GameData>
