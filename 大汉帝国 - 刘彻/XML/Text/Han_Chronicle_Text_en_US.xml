@@ -386,11 +386,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_HINT_FULL">
-			<Text>Full - pick a slot to replace</Text>
+			<Text>Full · click a new policy on the left, then a slot</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_HINT_EMPTY">
-			<Text>Pick a policy below</Text>
+			<Text>Click a policy on the left to enable</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SLOT3">
@@ -414,6 +414,42 @@
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_SUMMARY">
 			<Text>Active {1_Num}/{2_Num} · Unlocked {3_Num}/11</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_ACTIVE">
+			<Text>Active</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_LEFT_HINT">
+			<Text>Click a policy row to enable or revoke</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_LEFT_READONLY">
+			<Text>Switch back to Policy Slots to edit policies</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_LEFT_SELECTED">
+			<Text>Selected "{1_Str}" · click a slot on the right</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_REPLACE_ASK">
+			<Text>Replace which slot with "{1_Str}"?</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_PENDING_TIP">
+			<Text>Click a slot to replace · click the policy again to cancel</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_SELECTED_TAG">
+			<Text>Selected</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_PASSIVE_NOTE">
+			<Text>Confucianism is a permanent policy and uses no slot.</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_SLOT_LOCK_NOTE">
+			<Text>Unlocks with era / treasure conditions</Text>
 		</Row>
 
 	</Language_en_US>

@@ -386,11 +386,11 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_HINT_FULL">
-			<Text>满槽 · 点卡槽选替换位</Text>
+			<Text>满槽 · 点左侧新政策，再点卡槽替换</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_HINT_EMPTY">
-			<Text>点下方政策启用</Text>
+			<Text>点左侧政策启用</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SLOT3">
@@ -414,6 +414,42 @@
 
 		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_SUMMARY">
 			<Text>已启用 {1_Num}/{2_Num} · 已解锁 {3_Num}/11</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_ACTIVE">
+			<Text>当前启用</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_LEFT_HINT">
+			<Text>点击政策行启用或撤销</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_LEFT_READONLY">
+			<Text>切回「政策槽」后可修改政策</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_LEFT_SELECTED">
+			<Text>已选「{1_Str}」· 点右侧卡槽替换</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_REPLACE_ASK">
+			<Text>用「{1_Str}」替换哪一格？</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_PENDING_TIP">
+			<Text>点右侧卡槽完成替换 · 再点该政策取消</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_SELECTED_TAG">
+			<Text>已选</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_PASSIVE_NOTE">
+			<Text>独尊儒术为常驻政策，不占槽位。</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_SLOT_LOCK_NOTE">
+			<Text>达到纪年 / 宝物条件后开放</Text>
 		</Row>
 
 	</Language_zh_CN>
