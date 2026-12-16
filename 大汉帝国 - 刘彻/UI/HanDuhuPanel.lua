@@ -1297,8 +1297,10 @@ end
 local g_bExtSeen = false        -- provider 被城旗调用过 = SP 支持接口
 local g_ExtMarks = {}           -- ["playerID:cityID"] = mark 表
 local g_bExtRegistered = false
-local g_ExtMarkOffsetX = 26     -- 徽章圆心到旗可视右缘：三种章可见内容左缩进 8/8/5px，
-                                -- 26 → 城邦/属国可见间隙约 11.5px，都护府约 8.5px
+-- 徽章圆心到旗可视右缘。三张贴图的可见内容左缩进不同（都护府 5px、城邦/属国 8px），
+-- 同中心距会让城邦/属国章的可见左缘比都护府章远 3px；所以分别取值，保证可见间隙一致为 8.5px。
+local g_ExtMarkOffsetX = 26     -- Han_DuhuMark（可见内容从 x=5 起）
+local g_ExtMarkOffsetX_Cs = 23  -- Han_DuhuCsMark / Han_DuhuSubjMark（可见内容从 x=8 起）
 
 local function ExtKey(iPlayerID, iCityID)
 	return tostring(iPlayerID) .. ":" .. tostring(iCityID)
@@ -1416,7 +1418,7 @@ local function ExtBuildMarks()
 						end
 						local iOpen = tFirst[1] and tFirst[1].city or -1
 						g_ExtMarks[ExtKey(iMinor, pCapCity:GetID())] = {
-							texture = "Han_DuhuCsMark.dds", offsetX = g_ExtMarkOffsetX,
+							texture = "Han_DuhuCsMark.dds", offsetX = g_ExtMarkOffsetX_Cs,
 							tooltip = table.concat(tLines, "[NEWLINE]"),
 							onClick = function() if iOpen >= 0 then show(iOpen) end end,
 						}
@@ -1459,7 +1461,7 @@ local function ExtBuildMarks()
 						LocalDuhuGuardParts(iPlayer, pSubj:GetX(), pSubj:GetY(), nil, pSubj:GetID())) or ""
 					local iOpen = tLeads[1] and tLeads[1].duhu or -1
 					g_ExtMarks[ExtKey(iPlayer, cid)] = {
-						texture = "Han_DuhuSubjMark.dds", offsetX = g_ExtMarkOffsetX,
+						texture = "Han_DuhuSubjMark.dds", offsetX = g_ExtMarkOffsetX_Cs,
 						tooltip = table.concat(tST, "[NEWLINE]"),
 						onClick = function()
 							if iOpen < 0 then return end
