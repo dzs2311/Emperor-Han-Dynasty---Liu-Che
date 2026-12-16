@@ -362,12 +362,26 @@ local function hasReligiousIcon(pCity)
 	return ok and type(e) == "number" and e >= 0
 end
 
+-- 旗面上真正显示的名字：与 SP CityBannerManager.lua 的 CityName:SetText 完全同源
+--   （city:GetNameKey() → ConvertTextKey → ToUpper）
+-- 为什么要同源：TNL「真实世界」图会把城邦首都改名成「拉萨(布鲁塞尔)」
+--   （TNL_NameList.lua 末尾 SetName(GetName().."("..城邦名..")")），
+--   而 Player:GetName() 只有「布鲁塞尔」——按玩家名量宽度会少算 60+px，
+--   徽章就压到旗右端的圆片上（2026-12 实测）。
+local function bannerTextForCity(pCity)
+	local ok, s = pcall(function()
+		return Locale.ToUpper(Locale.ConvertTextKey(pCity:GetNameKey()))
+	end)
+	if ok and type(s) == "string" and s ~= "" then return s end
+	return Locale.ConvertTextKey(pCity:GetName())
+end
+
 -- NameStack 结构（SP CityBannerManager.xml）：
 --   Stack NameStack（Padding=2） = 城名 Label + ReligiousIconContainer(32×32)
 -- DoResizeBanner（己方城市）：iWidth = NameStack:GetSizeX() + 60
 local function bannerWidthForCity(pCity)
 	local iName = 108
-	local sName = Locale.ConvertTextKey(pCity:GetName())
+	local sName = bannerTextForCity(pCity)
 	if Controls.DuhuMeasure and Controls.DuhuMeasureText then
 		local ok, m = pcall(function()
 			Controls.DuhuMeasureText:SetText(sName)
@@ -1059,7 +1073,9 @@ function RefreshCsMarks()
 					local iNameW = 86        -- 兜底：32 + 2 + 约 52 的名字宽
 					if Controls.DuhuMeasure and Controls.DuhuMeasureText then
 						local okM, mw = pcall(function()
-							Controls.DuhuMeasureText:SetText(Locale.ConvertTextKey(pMinor:GetName()))
+							-- 量旗面显示的名字（城市名），不是城邦玩家名：
+							-- 真实世界图里城名 =「拉萨(布鲁塞尔)」，两者宽度差 60+px
+							Controls.DuhuMeasureText:SetText(bannerTextForCity(pCapCity))
 							Controls.DuhuMeasure:CalculateSize()
 							return Controls.DuhuMeasure:GetSizeX()
 						end)
@@ -1257,6 +1273,214 @@ local function RefreshMarksInner()
 	RefreshSubjMarks()
 end
 
+--==========================================================================================================================
+-- SP CityBanner ExtMark 接口（SP v11.1dev 起）
+--
+--   把三个徽章交给城旗渲染，而不是各自摆 WorldAnchor：
+--     · 同 Context / 同控件树 —— 不再和城旗抢图层，谁也不压谁；
+--     · 位置由旗按**真实旗宽**（BannerButton:GetSizeX()）算 —— 不用再估算，
+--       长名字（真实世界图的「拉萨(布鲁塞尔)」）也不会压到旗面上；
+--     · 雪雾 / 战略视图 / 城市界面 / 切换活动玩家 / 城被毁，都随旗实例自动带走。
+--
+--   接口（SP 侧）：LuaEvents.SP_CityBanner_AddMarkProvider("HAN_DUHU", fn)
+--                  fn(cityID, playerID) -> 徽章表
+--                  徽章表字段：texture / offsetX / offsetY / tooltip / onClick / onEnter / onExit
+--   SP 只提供「旗右缘锚点」，徽章圆心到旗边的距离（offsetX）由汉侧决定。
+--
+--   旧的世界锚点实现保留在上方作降级：SP 没有这个接口时（v11.0 及更早）自动回退。
+--   TODO: 下一版删掉旧路径（RefreshCsMarks / RefreshSubjMarks / RefreshMarksInner）
+--==========================================================================================================================
+-- 注意：Civ5 的 LuaEvents 对任意名字都返回一个事件对象（取了就有），
+-- 所以「LuaEvents.X ~= nil」不能用来判断 SP 有没有这个接口。
+-- 这里改用「回话探测」：乐观注册，provider 真被城旗调用过才认为接口存在；
+-- 在那之前继续走旧的 WorldAnchor 路径 —— 老 SP 上纯降级，新 SP 上第一面旗刷新就切过来。
+local g_bExtSeen = false        -- provider 被城旗调用过 = SP 支持接口
+local g_ExtMarks = {}           -- ["playerID:cityID"] = mark 表
+local g_bExtRegistered = false
+local g_ExtMarkOffsetX = 26     -- 徽章圆心到旗可视右缘：三种章可见内容左缩进 8/8/5px，
+                                -- 26 → 城邦/属国可见间隙约 11.5px，都护府约 8.5px
+
+local function ExtKey(iPlayerID, iCityID)
+	return tostring(iPlayerID) .. ":" .. tostring(iCityID)
+end
+
+-- 跨 context 发事件：老 SP 上没有监听者，必须容错
+local function ExtFire(sName, ...)
+	local ev = LuaEvents[sName]
+	if ev == nil then return end
+	pcall(ev, ...)
+end
+
+-- 确认走新接口后，把旧路径留下的世界锚点收掉
+local function ExtHideLegacy()
+	PoolHideAll(g_MarkPool)
+	PoolHideAll(g_CsPool)
+	PoolHideAll(g_SubjPool)
+	pcall(ClearClaimHighlight)
+end
+
+-- provider：城旗每刷一次就问一次，只做哈希查找
+local function ExtProvider(iCityID, iPlayerID)
+	if not g_bExtSeen then
+		g_bExtSeen = true               -- 城旗真的问过来了 → SP v11.1dev+
+		ExtHideLegacy()
+	end
+	local mk = g_ExtMarks[ExtKey(iPlayerID, iCityID)]
+	if mk == nil then return nil end
+	return { mk }
+end
+
+local function ExtRegister()
+	if g_bExtRegistered then return end
+	g_bExtRegistered = true
+	ExtFire("SP_CityBanner_AddMarkProvider", "HAN_DUHU", ExtProvider)
+end
+
+-- 把三个徽章算成数据表（不含任何控件）
+local function ExtBuildMarks()
+	g_ExtMarks = {}
+
+	local iPlayer = Game.GetActivePlayer()
+	local player = Players[iPlayer]
+	if player == nil or not player:IsHuman() or not HanCiv.IsHan(player) then return end
+	if UI.IsCityScreenUp() then return end          -- 与旧路径一致：进城市界面不画
+	local iTeam = player:GetTeam()
+	if iTeam == nil then return end
+
+	local tAllClaims = nil
+	if type(LocalDuhuClaims) == "function" then
+		local ok0, t = pcall(LocalDuhuClaims, iPlayer)
+		if ok0 then tAllClaims = t end
+	end
+
+	-- 1) 己方都护府城：白底座双阙
+	for pCity in player:Cities() do
+		if pCity:IsHasBuilding(g_DuhuID) and not pCity:IsPuppet() then
+			local pPlot = Map.GetPlot(pCity:GetX(), pCity:GetY())
+			if pPlot ~= nil and pPlot:IsVisible(iTeam) then
+				local iCid = pCity:GetID()
+				g_ExtMarks[ExtKey(iPlayer, iCid)] = {
+					texture = "Han_DuhuMark.dds", offsetX = g_ExtMarkOffsetX,
+					tooltip = markTooltip(pCity, tAllClaims),
+					onClick = function() if g_bOpen then hide() else show(iCid) end end,
+					onEnter = function() pcall(UpdateClaimHighlight, iCid) end,
+					onExit = function() if not g_bOpen then pcall(ClearClaimHighlight) end end,
+				}
+			end
+		end
+	end
+
+	-- 2) 被管辖城邦：挂在城邦首都那面旗上
+	if tAllClaims ~= nil and tAllClaims.byCity ~= nil then
+		local tByMinor, tOrder = {}, {}
+		for iCityID, tMine in pairs(tAllClaims.byCity) do
+			for k = 1, #tMine do
+				local iMinor = tMine[k].minor
+				if tByMinor[iMinor] == nil then
+					tByMinor[iMinor] = {}
+					tOrder[#tOrder + 1] = iMinor
+				end
+				tByMinor[iMinor][#tByMinor[iMinor] + 1] = {
+					city = iCityID, slice = tMine[k].slice, sliceCount = tMine[k].sliceCount,
+				}
+			end
+		end
+
+		for k = 1, #tOrder do
+			local iMinor = tOrder[k]
+			local pMinor = Players[iMinor]
+			if pMinor ~= nil and pMinor:IsAlive() then
+				local pCapCity = pMinor:GetCapitalCity()
+				if pCapCity ~= nil then
+					local pPlot = Map.GetPlot(pCapCity:GetX(), pCapCity:GetY())
+					if pPlot ~= nil and pPlot:IsVisible(iTeam) then
+						local tFirst = tByMinor[iMinor]
+						local tLines = { Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_CS_MARK_TIP") }
+						for j = 1, #tFirst do
+							local pOwner = player:GetCityByID(tFirst[j].city)
+							if pOwner ~= nil then
+								local sCity = Locale.ConvertTextKey(pOwner:GetName())
+								if tFirst[j].slice and (tFirst[j].sliceCount or 1) > 1 then
+									tLines[#tLines + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_CS_PROTECTED_SLICE",
+										Locale.ConvertTextKey(tFirst[j].slice), sCity)
+								else
+									tLines[#tLines + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_CS_PROTECTED_BY", sCity)
+								end
+							end
+						end
+						if g_bDuhuGuardEnabled then
+							local iGTotal, iGBase, iGExtra = LocalDuhuGuardParts(iPlayer,
+								pCapCity:GetX(), pCapCity:GetY(), iMinor)
+							tLines[#tLines + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_MARK_GUARD_SPLIT",
+								iGTotal, iGBase, iGExtra)
+						end
+						local iOpen = tFirst[1] and tFirst[1].city or -1
+						g_ExtMarks[ExtKey(iMinor, pCapCity:GetID())] = {
+							texture = "Han_DuhuCsMark.dds", offsetX = g_ExtMarkOffsetX,
+							tooltip = table.concat(tLines, "[NEWLINE]"),
+							onClick = function() if iOpen >= 0 then show(iOpen) end end,
+						}
+					end
+				end
+			end
+		end
+	end
+
+	-- 3) 属国：本方被领护的傀儡城，铜印黄绶
+	if type(LocalDuhuPuppetClaims) == "function" then
+		local okP, tAll = pcall(LocalDuhuPuppetClaims, iPlayer)
+		if okP and tAll then
+			local tByCity = {}
+			for iDuhuCity, t in pairs(tAll) do
+				for k = 1, #t do
+					local cid = t[k].city
+					tByCity[cid] = tByCity[cid] or {}
+					tByCity[cid][#tByCity[cid] + 1] = { duhu = iDuhuCity, slice = t[k].slice }
+				end
+			end
+			for cid, tLeads in pairs(tByCity) do
+				local pSubj = player:GetCityByID(cid)
+				local pPlot = pSubj and Map.GetPlot(pSubj:GetX(), pSubj:GetY()) or nil
+				if pSubj ~= nil and pPlot ~= nil and pPlot:IsVisible(iTeam) then
+					local tST = { Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUBJ_TIP2") }
+					for j = 1, #tLeads do
+						local pLead = player:GetCityByID(tLeads[j].duhu)
+						if pLead ~= nil then
+							local sLead = Locale.ConvertTextKey(pLead:GetName())
+							if tLeads[j].slice and #tLeads > 1 then
+								tST[#tST + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUBJ_PROTECTED_SLICE",
+									Locale.ConvertTextKey(tLeads[j].slice), sLead)
+							else
+								tST[#tST + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUBJ_PROTECTED_BY", sLead)
+							end
+						end
+					end
+					tST[#tST + 1] = g_bDuhuGuardEnabled and Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_MARK_GUARD_SPLIT",
+						LocalDuhuGuardParts(iPlayer, pSubj:GetX(), pSubj:GetY(), nil, pSubj:GetID())) or ""
+					local iOpen = tLeads[1] and tLeads[1].duhu or -1
+					g_ExtMarks[ExtKey(iPlayer, cid)] = {
+						texture = "Han_DuhuSubjMark.dds", offsetX = g_ExtMarkOffsetX,
+						tooltip = table.concat(tST, "[NEWLINE]"),
+						onClick = function()
+							if iOpen < 0 then return end
+							if g_bOpen and g_iCityID == iOpen then hide() else show(iOpen) end
+						end,
+					}
+				end
+			end
+		end
+	end
+end
+
+-- 走接口：算数据 → 让城旗重刷
+local function RefreshExtMarks()
+	ExtRegister()
+	ExtBuildMarks()
+	ExtFire("SP_CityBanner_RefreshMarks")
+end
+
+ExtRegister()
+
 -- 脏标记：RefreshMarks 挂在 SerialEventCityInfoDirty 上，过回合时每座城
 -- 信息变化都会触发一次。每次都要跑 markTooltip（遍历全部城邦）、
 -- RefreshCsMarks、RefreshSubjMarks、UpdateMarkPositions。
@@ -1264,7 +1488,10 @@ end
 local g_MarksDirty = true
 
 function RefreshMarks()
-	local ok, err = pcall(RefreshMarksInner)
+	-- 有 ExtMark 接口就走城旗渲染（同层、按真旗宽），否则回退到旧的 WorldAnchor 路径
+	local fn = RefreshMarksInner
+	if g_bExtSeen then fn = RefreshExtMarks end
+	local ok, err = pcall(fn)
 	if not ok then
 		print("[Han] DuhuPanel RefreshMarks 异常: " .. tostring(err))
 	end
