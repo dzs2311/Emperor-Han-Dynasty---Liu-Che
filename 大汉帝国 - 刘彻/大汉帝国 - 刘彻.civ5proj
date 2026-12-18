@@ -363,6 +363,18 @@
     <SubType>Lua</SubType>
     <ImportIntoVFS>True</ImportIntoVFS>
   </Content>
+  <Content Include="UI\Art\Duhu\Han_DuhuMark22.dds">
+    <SubType>Lua</SubType>
+    <ImportIntoVFS>True</ImportIntoVFS>
+  </Content>
+  <Content Include="UI\Art\Duhu\Han_DuhuCsMark22.dds">
+    <SubType>Lua</SubType>
+    <ImportIntoVFS>True</ImportIntoVFS>
+  </Content>
+  <Content Include="UI\Art\Duhu\Han_DuhuSubjMark22.dds">
+    <SubType>Lua</SubType>
+    <ImportIntoVFS>True</ImportIntoVFS>
+  </Content>
     <Content Include="Art\Flags\HanNuFlag.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>

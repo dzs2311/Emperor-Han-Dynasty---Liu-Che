@@ -1287,6 +1287,11 @@ end
 --                  徽章表字段：texture / offsetX / offsetY / tooltip / onClick / onEnter / onExit
 --   SP 只提供「旗右缘锚点」，徽章圆心到旗边的距离（offsetX）由汉侧决定。
 --
+--   底部图标行接口（SP v11.1dev 起）：
+--                  LuaEvents.SP_CityBanner_AddIconProvider("HAN_DUHU", fn)
+--                  fn(cityID, playerID) -> 图标表；字段 texture / tooltip / onClick / onEnter / onExit
+--                  贴图是 22×88 的四态竖条（常态/悬停/按下/禁用），尺寸与底部图标行一致。
+--
 --   旧的世界锚点实现保留在上方作降级：SP 没有这个接口时（v11.0 及更早）自动回退。
 --   TODO: 下一版删掉旧路径（RefreshCsMarks / RefreshSubjMarks / RefreshMarksInner）
 --==========================================================================================================================
@@ -1297,6 +1302,9 @@ end
 local g_bExtSeen = false        -- provider 被城旗调用过 = SP 支持接口
 local g_ExtMarks = {}           -- ["playerID:cityID"] = mark 表
 local g_bExtRegistered = false
+local g_bIconSeen = false       -- 底部图标行 provider 被调用过
+local g_ExtIcons = {}           -- ["playerID:cityID"] = 图标表
+local g_bIconRegistered = false
 -- 徽章圆心到旗可视右缘。三张贴图的可见内容左缩进不同（都护府 5px、城邦/属国 8px），
 -- 同中心距会让城邦/属国章的可见左缘比都护府章远 3px；所以分别取值，保证可见间隙一致为 8.5px。
 local g_ExtMarkOffsetX = 26     -- Han_DuhuMark（可见内容从 x=5 起）
@@ -1323,6 +1331,7 @@ end
 
 -- provider：城旗每刷一次就问一次，只做哈希查找
 local function ExtProvider(iCityID, iPlayerID)
+	if g_bIconSeen then return nil end   -- 新接口可用时不再显示右侧徽章
 	if not g_bExtSeen then
 		g_bExtSeen = true               -- 城旗真的问过来了 → SP v11.1dev+
 		ExtHideLegacy()
@@ -1332,15 +1341,47 @@ local function ExtProvider(iCityID, iPlayerID)
 	return { mk }
 end
 
+-- 底部图标行 provider：同样只做哈希查找
+local function ExtIconProvider(iCityID, iPlayerID)
+	if not g_bIconSeen then
+		g_bIconSeen = true
+		ExtHideLegacy()
+	end
+	local ic = g_ExtIcons[ExtKey(iPlayerID, iCityID)]
+	if ic == nil then return nil end
+	return { ic }
+end
+
 local function ExtRegister()
 	if g_bExtRegistered then return end
 	g_bExtRegistered = true
 	ExtFire("SP_CityBanner_AddMarkProvider", "HAN_DUHU", ExtProvider)
 end
 
+local function ExtRegisterIcons()
+	if g_bIconRegistered then return end
+	g_bIconRegistered = true
+	ExtFire("SP_CityBanner_AddIconProvider", "HAN_DUHU", ExtIconProvider)
+end
+
+-- 同一枚徽章同时准备右侧贴图和底部 22px 图标，由 SP 决定用哪套
+local function ExtAddMark(sKey, sTex45, sTex22, iOffsetX, sTip, fnClick, fnEnter, fnExit)
+	g_ExtMarks[sKey] = {
+		texture = sTex45, offsetX = iOffsetX,
+		tooltip = sTip,
+		onClick = fnClick, onEnter = fnEnter, onExit = fnExit,
+	}
+	g_ExtIcons[sKey] = {
+		texture = sTex22,
+		tooltip = sTip,
+		onClick = fnClick, onEnter = fnEnter, onExit = fnExit,
+	}
+end
+
 -- 把三个徽章算成数据表（不含任何控件）
 local function ExtBuildMarks()
 	g_ExtMarks = {}
+	g_ExtIcons = {}
 
 	local iPlayer = Game.GetActivePlayer()
 	local player = Players[iPlayer]
@@ -1361,13 +1402,12 @@ local function ExtBuildMarks()
 			local pPlot = Map.GetPlot(pCity:GetX(), pCity:GetY())
 			if pPlot ~= nil and pPlot:IsVisible(iTeam) then
 				local iCid = pCity:GetID()
-				g_ExtMarks[ExtKey(iPlayer, iCid)] = {
-					texture = "Han_DuhuMark.dds", offsetX = g_ExtMarkOffsetX,
-					tooltip = markTooltip(pCity, tAllClaims),
-					onClick = function() if g_bOpen then hide() else show(iCid) end end,
-					onEnter = function() pcall(UpdateClaimHighlight, iCid) end,
-					onExit = function() if not g_bOpen then pcall(ClearClaimHighlight) end end,
-				}
+				ExtAddMark(ExtKey(iPlayer, iCid),
+					"Han_DuhuMark.dds", "Han_DuhuMark22.dds", g_ExtMarkOffsetX,
+					markTooltip(pCity, tAllClaims),
+					function() if g_bOpen then hide() else show(iCid) end end,
+					function() pcall(UpdateClaimHighlight, iCid) end,
+					function() if not g_bOpen then pcall(ClearClaimHighlight) end end)
 			end
 		end
 	end
@@ -1417,11 +1457,10 @@ local function ExtBuildMarks()
 								iGTotal, iGBase, iGExtra)
 						end
 						local iOpen = tFirst[1] and tFirst[1].city or -1
-						g_ExtMarks[ExtKey(iMinor, pCapCity:GetID())] = {
-							texture = "Han_DuhuCsMark.dds", offsetX = g_ExtMarkOffsetX_Cs,
-							tooltip = table.concat(tLines, "[NEWLINE]"),
-							onClick = function() if iOpen >= 0 then show(iOpen) end end,
-						}
+						ExtAddMark(ExtKey(iMinor, pCapCity:GetID()),
+							"Han_DuhuCsMark.dds", "Han_DuhuCsMark22.dds", g_ExtMarkOffsetX_Cs,
+							table.concat(tLines, "[NEWLINE]"),
+							function() if iOpen >= 0 then show(iOpen) end end)
 					end
 				end
 			end
@@ -1460,14 +1499,13 @@ local function ExtBuildMarks()
 					tST[#tST + 1] = g_bDuhuGuardEnabled and Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_MARK_GUARD_SPLIT",
 						LocalDuhuGuardParts(iPlayer, pSubj:GetX(), pSubj:GetY(), nil, pSubj:GetID())) or ""
 					local iOpen = tLeads[1] and tLeads[1].duhu or -1
-					g_ExtMarks[ExtKey(iPlayer, cid)] = {
-						texture = "Han_DuhuSubjMark.dds", offsetX = g_ExtMarkOffsetX_Cs,
-						tooltip = table.concat(tST, "[NEWLINE]"),
-						onClick = function()
+					ExtAddMark(ExtKey(iPlayer, cid),
+						"Han_DuhuSubjMark.dds", "Han_DuhuSubjMark22.dds", g_ExtMarkOffsetX_Cs,
+						table.concat(tST, "[NEWLINE]"),
+						function()
 							if iOpen < 0 then return end
 							if g_bOpen and g_iCityID == iOpen then hide() else show(iOpen) end
-						end,
-					}
+						end)
 				end
 			end
 		end
@@ -1477,11 +1515,13 @@ end
 -- 走接口：算数据 → 让城旗重刷
 local function RefreshExtMarks()
 	ExtRegister()
+	ExtRegisterIcons()
 	ExtBuildMarks()
 	ExtFire("SP_CityBanner_RefreshMarks")
 end
 
 ExtRegister()
+ExtRegisterIcons()
 
 -- 脏标记：RefreshMarks 挂在 SerialEventCityInfoDirty 上，过回合时每座城
 -- 信息变化都会触发一次。每次都要跑 markTooltip（遍历全部城邦）、
@@ -1490,9 +1530,9 @@ ExtRegister()
 local g_MarksDirty = true
 
 function RefreshMarks()
-	-- 有 ExtMark 接口就走城旗渲染（同层、按真旗宽），否则回退到旧的 WorldAnchor 路径
+	-- 有城旗接口就走城旗渲染（底部图标行优先，其次右侧），否则回退旧的 WorldAnchor 路径
 	local fn = RefreshMarksInner
-	if g_bExtSeen then fn = RefreshExtMarks end
+	if g_bIconSeen or g_bExtSeen then fn = RefreshExtMarks end
 	local ok, err = pcall(fn)
 	if not ok then
 		print("[Han] DuhuPanel RefreshMarks 异常: " .. tostring(err))
