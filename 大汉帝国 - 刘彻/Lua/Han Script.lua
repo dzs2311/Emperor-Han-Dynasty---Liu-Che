@@ -92,9 +92,7 @@ function HanBattleCustomDamage(iBattleUnitType, iBattleType,
         -- and attUnit:GetDomainType() == DomainTypes.DOMAIN_LAND
         and not attUnit:GetPlot():IsFriendlyTerritory(iAttackPlayerID)
         then
-            -- 汉文明特性加成
-            additionalDamage = additionalDamage + 5
-			--冠军骠骑&期门禁军额外加成
+            -- 冠军骠骑&期门禁军额外加成（维天有汉的 +5 已由 UnitPromotions 列提供）
 			if attUnit:IsHasPromotion(HanRiderID) 
 			or attUnit:IsHasPromotion(HanEliteRiderID)
 			then

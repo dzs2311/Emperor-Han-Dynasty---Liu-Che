@@ -139,7 +139,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_TRAIT_SP_HAN">
-			<Text>[ICON_BULLET]Unique [COLOR_POSITIVE_TEXT]Han [ICON_HAN_CHRON]Chronicle[ENDCOLOR] system; [ICON_PEACE]Faith and [ICON_CULTURE]Culture buildings receive equal yield bonuses; land units suffer [COLOR_POSITIVE_TEXT]-5[ENDCOLOR] damage and inflict [COLOR_POSITIVE_TEXT]+5[ENDCOLOR] additional damage outside friendly territory.[NEWLINE][ICON_BULLET]First contact with a City-State grants [COLOR_POSITIVE_TEXT]200[ENDCOLOR][ICON_INFLUENCE] Influence; during a [ICON_GOLDEN_AGE]Golden Age, all discovered City-States grant [COLOR_POSITIVE_TEXT]+3[ENDCOLOR][ICON_INFLUENCE] Influence per turn; completing a City-State quest grants a [COLOR_POSITIVE_TEXT]Wusun Horse Archer[ENDCOLOR].</Text>
+			<Text>[ICON_BULLET]Unique [COLOR_POSITIVE_TEXT]Han [ICON_HAN_CHRON]Chronicle[ENDCOLOR] system; [ICON_PEACE]Faith and [ICON_CULTURE]Culture buildings receive equal yield bonuses; land units suffer [COLOR_POSITIVE_TEXT]-5[ENDCOLOR] damage and deal [COLOR_POSITIVE_TEXT]+5[ENDCOLOR] damage when fighting outside your territory.[NEWLINE][ICON_BULLET]First contact with a City-State grants [COLOR_POSITIVE_TEXT]200[ENDCOLOR][ICON_INFLUENCE] Influence; during a [ICON_GOLDEN_AGE]Golden Age, all discovered City-States grant [COLOR_POSITIVE_TEXT]+3[ENDCOLOR][ICON_INFLUENCE] Influence per turn; completing a City-State quest grants a [COLOR_POSITIVE_TEXT]Wusun Horse Archer[ENDCOLOR].</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_TRAIT_HAN_NOTI_1">
@@ -159,7 +159,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_SP_HAN_TRAIT_LAND_HELP">
-			<Text>Takes [COLOR_POSITIVE_TEXT]5[ENDCOLOR] less damage, and deals [COLOR_POSITIVE_TEXT]5[ENDCOLOR] extra damage outside friendly territory.</Text>
+			<Text>Takes [COLOR_POSITIVE_TEXT]5[ENDCOLOR] less damage; deals [COLOR_POSITIVE_TEXT]5[ENDCOLOR] extra damage when fighting outside your territory.</Text>
 		</Row>
 
 		<!--******************************* Historical bonus system 1: events *******************************-->
