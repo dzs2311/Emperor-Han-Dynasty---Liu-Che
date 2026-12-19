@@ -25,8 +25,6 @@ end
 --------------------------------------------------------------
 local KnightID              = GameInfo.UnitPromotions["PROMOTION_KNIGHT_COMBAT"].ID
 local TankID                = GameInfo.UnitPromotions["PROMOTION_TANK_COMBAT"].ID
-local HelicopterUnitID      = GameInfo.UnitPromotions["PROMOTION_HELI_ATTACK"].ID
-local HitAndRunUnitID       = GameInfo.UnitPromotions["PROMOTION_HITANDRUN"].ID
 local HanInfantryID			= GameInfo.UnitPromotions['PROMOTION_XILIUYING'].ID
 local HanNuID               = GameInfo.UnitPromotions["PROMOTION_HAN_CROSSBOWMAN"].ID
 local HanRiderID            = GameInfo.UnitPromotions["PROMOTION_HUOQUBING_RIDER"].ID
@@ -78,14 +76,6 @@ function HanBattleCustomDamage(iBattleUnitType, iBattleType,
 		if attUnit == nil then
 			return 0
 		end
-
-        if attUnit:IsHasPromotion(KnightID) or attUnit:IsHasPromotion(TankID) 
-        or attUnit:IsHasPromotion(HelicopterUnitID) or attUnit:IsHasPromotion(HitAndRunUnitID) 
-        then
-            -- 上林苑加成
-            local numShangLinYuan = math.min(10, attPlayer:CountNumBuildings(GameInfoTypes["BUILDING_HAN_GARDEN"]))
-            additionalDamage = additionalDamage + numShangLinYuan
-        end
 
 	end
 	return additionalDamage

@@ -264,7 +264,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_GARDEN_HELP">
-			<Text>Can only be built in a large city (population 26).[NEWLINE][ICON_BULLET]+25% [ICON_GREAT_PEOPLE]Great People points in this city.[NEWLINE][ICON_BULLET]+10 [ICON_RES_HORSE]Horses; all [ICON_RES_HORSE]Horse, [ICON_RES_COW]Cattle, [ICON_RES_SHEEP]Sheep and [ICON_RES_DEER]Deer tiles gain +1 of their matching yield.[NEWLINE][ICON_BULLET]+1 global [ICON_HAPPINESS_1]Happiness.[NEWLINE][ICON_BULLET]-3% empire-wide [ICON_HAPPINESS_3]Unhappiness.[NEWLINE][ICON_BULLET]Each Shanglin Park grants +1 extra damage to light and heavy cavalry and their armour successors, up to +10.[NEWLINE][ICON_BULLET]Level-1 cities gain +1 [ICON_FOOD]Food and +1 [ICON_RESEARCH]Science from each Shanglin Park.</Text>
+			<Text>Can only be built in a large city (population 26).[NEWLINE][ICON_BULLET]+25% [ICON_GREAT_PEOPLE]Great People points in this city.[NEWLINE][ICON_BULLET]+10 [ICON_RES_HORSE]Horses; all [ICON_RES_HORSE]Horse, [ICON_RES_COW]Cattle, [ICON_RES_SHEEP]Sheep and [ICON_RES_DEER]Deer tiles gain +1 of their matching yield.[NEWLINE][ICON_BULLET]+1 global [ICON_HAPPINESS_1]Happiness.[NEWLINE][ICON_BULLET]-3% empire-wide [ICON_HAPPINESS_3]Unhappiness.[NEWLINE][ICON_BULLET]Each Shanglin Park grants +1 extra damage to attacks and counter-attacks by light and heavy cavalry and their armour successors, up to +10.[NEWLINE][ICON_BULLET]Level-1 cities gain +1 [ICON_FOOD]Food and +1 [ICON_RESEARCH]Science from each Shanglin Park.</Text>
 		</Row>
 
 		<!--******************************* Unique units *******************************-->
