@@ -87,11 +87,6 @@ function HanBattleCustomDamage(iBattleUnitType, iBattleType,
             additionalDamage = additionalDamage + numShangLinYuan
         end
 
-        if attUnit:IsHasPromotion(HanNuID) then
-            -- 佽飞射士彍强弩
-            additionalDamage = additionalDamage + math.min(5, attUnit:GetFortifyTurns())
-        end
-
 	end
 	return additionalDamage
 end

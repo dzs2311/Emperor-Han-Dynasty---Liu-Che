@@ -113,6 +113,8 @@
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<PortraitIndex>7</PortraitIndex>
 			<IconAtlas>promoHan_atlas</IconAtlas>
+			<FortifyTurnsInflictDamageChange>1</FortifyTurnsInflictDamageChange>
+			<FortifyTurnsInflictDamageChangeMax>5</FortifyTurnsInflictDamageChangeMax>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_HAN_CROSSBOWMAN</PediaEntry>
 			<CannotBeChosen>true</CannotBeChosen>

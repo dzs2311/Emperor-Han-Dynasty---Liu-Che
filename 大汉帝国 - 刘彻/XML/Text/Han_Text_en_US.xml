@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_en_US>
 		<!--*********************************** Civilization ***********************************-->
@@ -285,7 +285,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_HAN_CROSSBOWMAN_HELP">
-			<Text>[ICON_BULLET]While garrisoned in a [COLOR_POSITIVE_TEXT]Silk Road Post[ENDCOLOR], gain [ICON_GOLD]Gold each turn equal to its maximum [ICON_STRENGTH]Ranged Combat Strength.[NEWLINE][ICON_BULLET]While garrisoned in a [COLOR_POSITIVE_TEXT]Han Fort[ENDCOLOR], heal an additional 5 HP each turn and gain [ICON_CULTURE]Culture equal to its base [ICON_STRENGTH]Ranged Combat Strength.[NEWLINE][ICON_BULLET]Deals additional damage according to the number of turns garrisoned, up to [COLOR_POSITIVE_TEXT]5[ENDCOLOR] extra.[NEWLINE][ICON_BULLET]Enemies it attacks lose all their [ICON_MOVES]Movement.</Text>
+			<Text>[ICON_BULLET]While garrisoned in a [COLOR_POSITIVE_TEXT]Silk Road Post[ENDCOLOR], gain [ICON_GOLD]Gold each turn equal to its maximum [ICON_STRENGTH]Ranged Combat Strength.[NEWLINE][ICON_BULLET]While garrisoned in a [COLOR_POSITIVE_TEXT]Han Fort[ENDCOLOR], heal an additional 5 HP each turn and gain [ICON_CULTURE]Culture equal to its base [ICON_STRENGTH]Ranged Combat Strength.[NEWLINE][ICON_BULLET]Deals additional damage when attacking or counter-attacking according to the number of turns fortified, up to [COLOR_POSITIVE_TEXT]5[ENDCOLOR] extra.[NEWLINE][ICON_BULLET]Enemies it attacks lose all their [ICON_MOVES]Movement.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_XILIUYING">
