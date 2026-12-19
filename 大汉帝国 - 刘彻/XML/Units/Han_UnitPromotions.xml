@@ -97,6 +97,8 @@
 			<MovesChange>1</MovesChange>
 			<MoveUsedAttackMod>10</MoveUsedAttackMod>
 			<IgnoreTerrainCost>true</IgnoreTerrainCost>
+			<InflictDamageBonusFromPromotion>PROMOTION_SP_HAN_TRAIT_LAND</InflictDamageBonusFromPromotion>
+			<InflictDamageBonusPercent>50</InflictDamageBonusPercent>
 			<PortraitIndex>6</PortraitIndex>
 			<IconAtlas>promoHan_atlas</IconAtlas>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
@@ -141,6 +143,8 @@
 			<MoveUsedAttackMod>10</MoveUsedAttackMod>
 			<IgnoreTerrainCost>true</IgnoreTerrainCost>
 			<ChangeDamageValue>-5</ChangeDamageValue>
+			<InflictDamageBonusFromPromotion>PROMOTION_SP_HAN_TRAIT_LAND</InflictDamageBonusFromPromotion>
+			<InflictDamageBonusPercent>50</InflictDamageBonusPercent>
 			<PortraitIndex>9</PortraitIndex>
 			<IconAtlas>promoHan_atlas</IconAtlas>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>

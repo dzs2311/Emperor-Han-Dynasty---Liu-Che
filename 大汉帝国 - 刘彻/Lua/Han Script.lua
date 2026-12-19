@@ -31,7 +31,6 @@ local HanInfantryID			= GameInfo.UnitPromotions['PROMOTION_XILIUYING'].ID
 local HanNuID               = GameInfo.UnitPromotions["PROMOTION_HAN_CROSSBOWMAN"].ID
 local HanRiderID            = GameInfo.UnitPromotions["PROMOTION_HUOQUBING_RIDER"].ID
 local HanSakaID             = GameInfo.UnitPromotions["PROMOTION_HAN_VASSAL_MOUNTEDXBOW"].ID
-local HanTraitLandID		= GameInfo.UnitPromotions["PROMOTION_SP_HAN_TRAIT_LAND"].ID
 local HanEliteRiderID       = GameInfo.UnitPromotions["PROMOTION_HAN_ELITE_RIDER"].ID
 local HanEliteRiderEffectID = GameInfo.UnitPromotions["PROMOTION_HAN_ELITE_RIDER_EFFECT"].ID
 local HanEliteRider1ID      = GameInfo.UnitPromotions["PROMOTION_HAN_ELITE_RIDER1"].ID
@@ -86,18 +85,6 @@ function HanBattleCustomDamage(iBattleUnitType, iBattleType,
             -- 上林苑加成
             local numShangLinYuan = math.min(10, attPlayer:CountNumBuildings(GameInfoTypes["BUILDING_HAN_GARDEN"]))
             additionalDamage = additionalDamage + numShangLinYuan
-        end
-
-        if attUnit:IsHasPromotion(HanTraitLandID)
-        -- and attUnit:GetDomainType() == DomainTypes.DOMAIN_LAND
-        and not attUnit:GetPlot():IsFriendlyTerritory(iAttackPlayerID)
-        then
-            -- 冠军骠骑&期门禁军额外加成（维天有汉的 +5 已由 UnitPromotions 列提供）
-			if attUnit:IsHasPromotion(HanRiderID) 
-			or attUnit:IsHasPromotion(HanEliteRiderID)
-			then
-				additionalDamage = additionalDamage + 2.5
-			end
         end
 
         if attUnit:IsHasPromotion(HanNuID) then

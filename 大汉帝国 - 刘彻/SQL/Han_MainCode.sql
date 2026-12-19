@@ -17,6 +17,7 @@ UPDATE CustomModOptions SET Value = 1 WHERE Name = 'PROMOTIONS_EXTRARES_BONUS';	
 UPDATE CustomModOptions SET Value = 1 WHERE Name = 'EVENTS_REBASE';						-- 开启飞机转场事件
 UPDATE CustomModOptions SET Value = 1 WHERE Name = 'PROMOTION_AURA_PROMOTION';			-- 开启光环
 UPDATE CustomModOptions SET Value = 1 WHERE Name = 'EVENTS_CITY_PUPPETED';			-- 开启城市变傀儡事件（都护府城防要立刻跟上）
+INSERT INTO CustomModDbUpdates (Name, Value) VALUES ('HAN_MOD_OPTIONS', 1);			-- 汉模组总开关（MPDLL 要求配套 DB 更新）
 --==========================================================================================================================
 -- Civilizations
 --==========================================================================================================================
