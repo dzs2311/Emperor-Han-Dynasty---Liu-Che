@@ -83,23 +83,23 @@ WHERE PromotionType IN ('PROMOTION_HAN_CROSSBOWMAN', 'PROMOTION_HAN_VASSAL_MOUNT
 
 -- 佽飞射士：战斗后定住对方单位
 INSERT INTO UnitPromotions_BattleEffects
-    (PromotionType, Trigger, BattleType, RequireNotCity, EffectType, Value, Formula)
-SELECT 'PROMOTION_HAN_CROSSBOWMAN', 'ATTACKER', NULL, 1, 'SET_OPPONENT_MOVES', 0, NULL;
+    (PromotionType, Trigger, BattleType, RequireNotCity, SetOpponentMoves)
+SELECT 'PROMOTION_HAN_CROSSBOWMAN', 'ATTACKER', NULL, 1, 0;
 
 -- 乌孙弓骑兵：按伤害转科研、近战回血、远程加移动力
 INSERT INTO UnitPromotions_BattleEffects
-    (PromotionType, Trigger, BattleType, RequireNotCity, EffectType, Value, Formula)
-SELECT 'PROMOTION_HAN_VASSAL_MOUNTEDXBOW', 'ATTACKER', NULL, 1, 'OVERFLOW_RESEARCH', 0, 'FORMULA_HAN_SAKA_DAMAGE_SCALE';
+    (PromotionType, Trigger, BattleType, RequireNotCity, OverflowResearchFormula)
+SELECT 'PROMOTION_HAN_VASSAL_MOUNTEDXBOW', 'ATTACKER', NULL, 1, 'FORMULA_HAN_SAKA_DAMAGE_SCALE';
 
 INSERT INTO UnitPromotions_BattleEffects
-    (PromotionType, Trigger, BattleType, RequireNotCity, EffectType, Value, Formula)
-SELECT 'PROMOTION_HAN_VASSAL_MOUNTEDXBOW', 'ATTACKER', 'BATTLETYPE_MELEE', 0, 'HEAL_SELF', 10, NULL;
+    (PromotionType, Trigger, BattleType, RequireNotCity, HealSelf)
+SELECT 'PROMOTION_HAN_VASSAL_MOUNTEDXBOW', 'ATTACKER', 'BATTLETYPE_MELEE', 0, 10;
 
 INSERT INTO UnitPromotions_BattleEffects
-    (PromotionType, Trigger, BattleType, RequireNotCity, EffectType, Value, Formula)
-SELECT 'PROMOTION_HAN_VASSAL_MOUNTEDXBOW', 'ATTACKER', 'BATTLETYPE_RANGED', 0, 'ADD_MOVES', 2, NULL;
+    (PromotionType, Trigger, BattleType, RequireNotCity, AddMoves)
+SELECT 'PROMOTION_HAN_VASSAL_MOUNTEDXBOW', 'ATTACKER', 'BATTLETYPE_RANGED', 0, 2;
 
 -- 六郡良家子：近战防御后定住攻击方
 INSERT INTO UnitPromotions_BattleEffects
-    (PromotionType, Trigger, BattleType, RequireNotCity, EffectType, Value, Formula)
-SELECT 'PROMOTION_HAN_HISTORY1', 'DEFENDER', 'BATTLETYPE_MELEE', 1, 'SET_OPPONENT_MOVES', 0, NULL;
+    (PromotionType, Trigger, BattleType, RequireNotCity, SetOpponentMoves)
+SELECT 'PROMOTION_HAN_HISTORY1', 'DEFENDER', 'BATTLETYPE_MELEE', 1, 0;

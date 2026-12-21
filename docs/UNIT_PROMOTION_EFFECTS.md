@@ -200,7 +200,7 @@ return math.ceil(math.log(2 * iDamage + 1)) * (1 + iEra)
 
 - 目标格上有多个单位时，每个单位都会单独结算伤害和经验。
 - 该流程不会对城市生效。
-- 射击非交战方不会触发普通战斗结算，所以 `UnitPromotions_BattleEffects` 里的 `OVERFLOW_RESEARCH` 等规则**不会**在非交战方射击里重复触发；非交战方射击的科研/信仰由 `RangeAttackYield*` 自己处理。
+- 射击非交战方不会触发普通战斗结算，所以 `UnitPromotions_BattleEffects` 里的 `OverflowResearchFormula` 等规则**不会**在非交战方射击里重复触发；非交战方射击的科研/信仰由 `RangeAttackYield*` 自己处理。
 - 没有 `RangeAttackYieldFormula` 时不会产出任何东西，即使填了 `RangeAttackYieldType`。
 
 ---
@@ -362,18 +362,19 @@ VALUES ('PROMOTION_HAN_CROSSBOWMAN', 'IMPROVEMENT_SP_HAN_POST',
 | `Trigger` | `ATTACKER`（攻击者触发）或 `DEFENDER`（防御者触发） |
 | `BattleType` | 可选，限制战斗类型：`BATTLETYPE_MELEE` / `BATTLETYPE_RANGED` / `BATTLETYPE_AIR` / `BATTLETYPE_SWEEP`；NULL 表示不限 |
 | `RequireNotCity` | 为 1 时，城市攻防战不触发 |
-| `EffectType` | 具体效果，见下表 |
-| `Value` | 效果的数值参数 |
-| `Formula` | 可选 `LuaFormula`，参数为 `(造成的伤害, 当前时代索引)` |
+| `SetOpponentMoves` | 把对方单位的移动力设为该值；`0` 表示定身；`-1` 表示不启用 |
+| `HealSelf` | 自己恢复该值点生命；`-1` 表示不启用 |
+| `AddMoves` | 自己增加该值 × `MOVE_DENOMINATOR` 点移动力；`-1` 表示不启用 |
+| `OverflowResearchFormula` | 攻击者所在玩家获得科研溢出，公式参数为 `(造成的伤害, 当前时代索引)`；NULL 表示不启用 |
 
-### 9.3 `EffectType`
+### 9.3 效果列
 
-| 值 | 作用 |
+| 列 | 作用 |
 |---|---|
-| `SET_OPPONENT_MOVES` | 把对方单位的移动力设为 `Value`；通常 `Value=0` 用来定身 |
-| `HEAL_SELF` | 自己恢复 `Value` 点生命 |
-| `ADD_MOVES` | 自己增加 `Value * MOVE_DENOMINATOR` 点移动力 |
-| `OVERFLOW_RESEARCH` | 攻击者所在玩家获得科研溢出；数值来自 `Formula`（没有公式时用 `Value`） |
+| `SetOpponentMoves` | 把对方单位的移动力设为该值；通常 `0` 用来定身 |
+| `HealSelf` | 自己恢复该值点生命 |
+| `AddMoves` | 自己增加该值 × `MOVE_DENOMINATOR` 点移动力 |
+| `OverflowResearchFormula` | 攻击者所在玩家获得科研溢出；公式参数为 `(造成的伤害, 当前时代索引)` |
 
 ### 9.4 例子
 
@@ -381,7 +382,7 @@ VALUES ('PROMOTION_HAN_CROSSBOWMAN', 'IMPROVEMENT_SP_HAN_POST',
 
 ```sql
 -- 攻击者持有 PROMOTION_HAN_CROSSBOWMAN，非城市战斗后把对方移动力设为 0
-('PROMOTION_HAN_CROSSBOWMAN', 'ATTACKER', NULL, 1, 'SET_OPPONENT_MOVES', 0, NULL)
+('PROMOTION_HAN_CROSSBOWMAN', 'ATTACKER', NULL, 1, SetOpponentMoves = 0)
 ```
 
 乌孙弓骑兵：
@@ -389,15 +390,15 @@ VALUES ('PROMOTION_HAN_CROSSBOWMAN', 'IMPROVEMENT_SP_HAN_POST',
 ```sql
 -- 任意非城市战斗后，按伤害给攻击者玩家科研溢出
 ('PROMOTION_HAN_VASSAL_MOUNTEDXBOW', 'ATTACKER', NULL, 1,
- 'OVERFLOW_RESEARCH', 0, 'FORMULA_HAN_SAKA_DAMAGE_SCALE')
+ OverflowResearchFormula = 'FORMULA_HAN_SAKA_DAMAGE_SCALE')
 
 -- 近战战斗后自己回 10 点血
 ('PROMOTION_HAN_VASSAL_MOUNTEDXBOW', 'ATTACKER', 'BATTLETYPE_MELEE',
- 0, 'HEAL_SELF', 10, NULL)
+ 0, HealSelf = 10)
 
 -- 远程战斗后自己加 2 移动力
 ('PROMOTION_HAN_VASSAL_MOUNTEDXBOW', 'ATTACKER', 'BATTLETYPE_RANGED',
- 0, 'ADD_MOVES', 2, NULL)
+ 0, AddMoves = 2)
 ```
 
 六郡良家子：
@@ -405,14 +406,14 @@ VALUES ('PROMOTION_HAN_CROSSBOWMAN', 'IMPROVEMENT_SP_HAN_POST',
 ```sql
 -- 防御者持有 PROMOTION_HAN_HISTORY1，近战且非城市战斗后，把攻击者移动力设为 0
 ('PROMOTION_HAN_HISTORY1', 'DEFENDER', 'BATTLETYPE_MELEE',
- 1, 'SET_OPPONENT_MOVES', 0, NULL)
+ 1, SetOpponentMoves = 0)
 ```
 
 ### 9.5 注意
 
-- `Trigger` 决定**检查谁的晋升**，也决定 `HEAL_SELF` / `ADD_MOVES` 作用在谁身上。
-- `SET_OPPONENT_MOVES` 的“对方”是相对 `Trigger` 那一方而言的。
-- `OVERFLOW_RESEARCH` 目前按攻击者玩家的科研溢出处理；建议只给 `Trigger='ATTACKER'` 使用。
+- `Trigger` 决定**检查谁的晋升**，也决定 `HealSelf` / `AddMoves` 作用在谁身上。
+- `SetOpponentMoves` 的“对方”是相对 `Trigger` 那一方而言的。
+- `OverflowResearchFormula` 目前按攻击者玩家的科研溢出处理，只对 `Trigger='ATTACKER'` 生效。
 - 这些规则在近战、远程单位对单位、城市近战、空袭、空中扫射结算后执行；核弹等特殊战斗不走这里。
 - 同一晋升可以有多行，全部都会执行。
 
