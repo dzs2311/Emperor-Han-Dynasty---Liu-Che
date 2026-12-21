@@ -210,6 +210,9 @@ return 3
 
 > 注意：出生等级只认“唯一项目”（`MaxGlobalInstances = 1`），与现有 `BirthRank` 一致；
 > 斩首分沿用现有 `IsEliteType` 的更宽判定（有任意 `ProjectPrereq` 或 Type 含 `ELITE`），两者保持各自语义。
+>
+> 2026-12-21：MPDLL 的独立 `LuaFormula` 求值器现在会注入 `GameInfo.Units`（`Type` / `ProjectPrereq`），
+> 这条公式才能在求值器内正常读到单位信息；此前 `GameInfo` 不在求值器环境内，公式会 `pcall` 失败。
 
 ### 2.7 B5 常量去哪了
 

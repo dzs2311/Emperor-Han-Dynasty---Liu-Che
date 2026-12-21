@@ -2,7 +2,7 @@
 
 > 写于 2026-12-15。配合 `HANDOVER.md` 阅读。
 > 定位：把现在"Lua 字面量 + ScriptData 字符串"的功能，逐项落到「DB 内容 + DLL 状态 + 开关」。
-> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C2 已落地；C3–C5 与 D–F 仍为规划。
+> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5 已落地；D–F 仍为规划。
 > 统一开关：`HAN_MOD_OPTIONS`（不设子开关）。
 >
 > **v2 修订**：上一版把功能都塞进一套平行的 `Mod*` 表，是过度设计。本版改成——
@@ -27,7 +27,7 @@
 - 已落地内容：
   - A1–A5：通用伤害/晋升列与 `UnitPromotions_BuildingInflictDamage`
   - B1–B7：`PromotionRank*` 表族 + `UnitPromotions_Rank` + `CvPromotionRank`
-  - C1–C2：通用 `CityAuraRanges` / `Policy_CityAuraRange` / `CityStateRelationTiers` + `CvCityAura`
+  - C1–C5：通用 `Building_CityAuras` 表族 + `CityStateRelationTiers` + `CvBuildingCityAura`；维护费与守备城防直接进 C++，不再使用效果载体建筑
 - MPDLL/SP 的模组版本保持 v70 / SP v11；`CvPlayer` 自身存档版本因玩家计数器字段由 16 升到 17（仅存档格式，不是模组版本）。
 
 ---
@@ -74,11 +74,11 @@
 | B5 | 军卫名额上限、计分常量（伤害除数 25、单场上限 6） | `HAN_MOD_OPTIONS` | ⑤ 独立表 `PromotionRankRules` + `PromotionRankCaps` | `HanMerit.lua:166-167`、`WEI_MAX` | 已实现 |
 | B6 | 单位状态：军功点 / 折算标记 | `HAN_MOD_OPTIONS` | C++ `CvUnit` 成员（爵位由最高晋升推导；`CONV` 由 `WU7+MIL8` 推导） | `HanMeritData.Get/Set`（`PTS` / `CONV`） | 已实现 |
 | B7 | 首功（玩家累计） | `HAN_MOD_OPTIONS` | C++ `CvPlayer` 命名计数器 + `PromotionRankRules`（`HAN_FIRST_MERIT`） | 现有 Lua 统计 | 已实现 |
-| C1 | 都护府辖区半径（基础 10，赞助政策各 +1） | `HAN_MOD_OPTIONS` | 通用表 `CityAuraRanges` + `Policy_CityAuraRange`，C++ `CvCityAura` | `UI/HanDuhuData.lua` `GetRange` | 已实现（待提交） |
-| C2 | 城邦关系阈值（≥30 友好 / <0 敌对） | `HAN_MOD_OPTIONS` | 通用表 `CityStateRelationTiers`，C++ `CvCityAura` | 同上 | 已实现（待提交） |
-| C3 | 领护一处藩属：文化 `4×(1+时代)`、食物 `4×ceil(ln(人口+1))×(1+时代)`、产能同理 | `HAN_MOD_OPTIONS` | ② 新增 3 列（存 `LuaFormula` 引用）或通用表参数 + C++ 公式 | `Lua/Han Script.lua:909-925` | P3 |
-| C4 | 傀儡城都护府产出、维护费、领护上限 | `HAN_MOD_OPTIONS` | 纯 C++ 逻辑（参数走 C1–C3） | `HanDuhuPuppetYields/Upkeep/Claims` | P3 |
-| C5 | 守备城生成与刷新 | `HAN_MOD_OPTIONS` | 纯 C++ 逻辑 | `HanDuhuGuardCities/RefreshGuard` | P3 |
+| C1 | 都护府辖区半径（基础 10，赞助政策各 +1） | `HAN_MOD_OPTIONS` | 通用表 `Building_CityAuras` + `Policy_BuildingCityAuraRange`，C++ `CvBuildingCityAura` | `UI/HanDuhuData.lua` `GetRange` | 已实现（未提交） |
+| C2 | 城邦关系阈值（≥30 友好 / <0 敌对） | `HAN_MOD_OPTIONS` | 通用表 `CityStateRelationTiers`，C++ `CvBuildingCityAura` | 同上 | 已实现（未提交） |
+| C3 | 领护一处藩属：文化 `4×(1+时代)`、食物 `4×ceil(ln(人口+1))×(1+时代)`、产能同理 | `HAN_MOD_OPTIONS` | 通用表 `BuildingCityAura_ClaimRules` / `ClaimCaps` / `Yields`；C++ 计算并发放 | `Lua/Han Script.lua` 旧公式 | 已实现（未提交） |
+| C4 | 傀儡城都护府产出、维护费、领护上限 | `HAN_MOD_OPTIONS` | 通用表 `BuildingCityAura_*`；维护费直接进 `CvTreasury::GetBuildingGoldMaintenance` | `HanDuhuPuppetYields/Upkeep/Claims` | 已实现（未提交） |
+| C5 | 守备城生成与刷新 | `HAN_MOD_OPTIONS` | 通用表 `BuildingCityAura_TargetModifiers`；城防直接进 `CvCityBuildings::GetBuildingDefense` | `HanDuhuGuardCities/RefreshGuard` | 已实现（未提交） |
 | C6 | 都护府赠佽飞射士 | `HAN_MOD_OPTIONS` | ① 现有 `Building_FreeUnits` | `XML/Buildings/Han_Buildings.xml:391` | 已实现 |
 | D1 | 事件定义（类别/标题/正文/权重/回合窗/冷却） | `HAN_EVENTS` | ⑤ 独立表 `ModEvent_Def` | `UI/HanEventsData.lua` | P4 |
 | D2 | 事件选项与效果 | `HAN_EVENTS` | ⑤ `ModEvent_Option` + `ModEvent_Effect` | `UI/HanEventsEffects.lua` | P4 |
@@ -91,8 +91,10 @@
 | F2 | 遗物 / 宝箱 | `HAN_RELICS` | 独立成员 `CvPlayer` | `HANBOX=` | P5 |
 | F3 | 全部面板 / HUD / 弹窗 | — | 留在 Lua（22 个 `.lua` + 20 个 `.xml`） | — | 不动 |
 
-**当前实际：** 已落地挂靠表 3 张（`UnitPromotions_BuildingInflictDamage`、`UnitPromotions_Rank`、`Policy_CityAuraRange`）、
-通用独立表 7 张（B 组 `PromotionRank*` 5 张 + C1/C2 `CityAuraRanges`/`CityStateRelationTiers` 2 张）；
+**当前实际：** 已落地挂靠表/子表 3 张（`UnitPromotions_BuildingInflictDamage`、`UnitPromotions_Rank`、`Policy_BuildingCityAuraRange`）、
+通用独立表 13 张：B 组 `PromotionRank*` 5 张；C 组 `Building_CityAuras`、`Building_CityAuraSource`、
+`BuildingCityAura_ClaimRules`、`BuildingCityAura_ClaimCaps`、`BuildingCityAura_Yields`、
+`BuildingCityAura_SourceModifiers`、`BuildingCityAura_TargetModifiers`、`CityStateRelationTiers` 共 8 张。
 事件 `ModEvent_*` 4 张仍为规划。
 
 ### 3.1 军功点的来源（已改由 `PromotionRankRules` 执行）
@@ -157,7 +159,7 @@ CREATE TABLE UnitPromotions_BuildingInflictDamage (
 另外已落地：
 
 - `UnitPromotions_Rank(PromotionType, RankType, RankOrder, PointsRequired, PurchaseCost, GatePointsRequired)`
-- `Policy_CityAuraRange(PolicyType, AuraType, RangeChange)`
+- `Policy_BuildingCityAuraRange(PolicyType, AuraType, RangeChange)`
 
 命名、外键写法与 `Building_YieldFromPillage`、`UnitPromotions_UnitCombats`、`Policy_CityNumberCityYieldModifier` 一致。
 
@@ -175,19 +177,31 @@ CREATE TABLE UnitPromotions_BuildingInflictDamage (
 | `PromotionRankBirths` | `ProjectPrereq` 指向唯一项目的单位 → MIL 5；`UNIT_HAN_CROSSBOWMAN` / `UNIT_HAN_VASSAL_MOUNTEDXBOW` → MIL 2 | B4 |
 | `PromotionRankRules` | 战斗伤害、斩首、破城、首功 4 条规则 | B1/B5/B7 |
 | `LuaFormula` | `FORMULA_HAN_MERIT_KILL_POINTS`（普通 3 / 精英 8） | B 组唯一公式 |
-| `CityAuraRanges` | `HAN_DUHU` 基础 10 | C1 |
-| `Policy_CityAuraRange` | `POLICY_PATRONAGE` / `POLICY_PATRONAGE_FINISHER` 各 +1 | C1 |
+| `Building_CityAuras` | `HAN_DUHU` 基础 10 | C1 |
+| `Building_CityAuraSource` | `BUILDING_DUHU` → `HAN_DUHU`，傀儡城不作为来源 | C1 |
+| `Policy_BuildingCityAuraRange` | `POLICY_PATRONAGE` / `POLICY_PATRONAGE_FINISHER` 各 +1 | C1 |
+| `BuildingCityAura_ClaimRules` | `CITY_STATE`: 需 `ally`；`PUPPET`: 每源最多 5 座 | C3/C4 |
+| `BuildingCityAura_ClaimCaps` | 城邦/傀儡通用：人口 1–4→1、5–9→2、10+→3 家 | C3/C4 |
+| `BuildingCityAura_Yields` | 城邦文化/食物/产能；傀儡科研/金币（ScaleType 见下） | C3/C4 |
+| `BuildingCityAura_SourceModifiers` | 都护府城维护费：每份 `领护排名 + 5×时代` | C4 |
+| `BuildingCityAura_TargetModifiers` | 城邦首都/傀儡城城防：领护家数 + 时代 + 驻军（1 + 时代）；`DefensePerLevel=2500`（引擎内部单位，显示 +25/层） | C5 |
 | `CityStateRelationTiers` | `HAN_DUHU` 档：`HOSTILE` / `NEUTRAL` / `FRIEND` | C2 |
 
 出生授爵未使用 `Unit_FreePromotions`：精英集合包含 SP 各文明的限量单位，按单位类型生效会发给非汉文明；
 改由 `PromotionRankBirths` 在 C++ `OnUnitCreated` 按阶梯 `CivType` 过滤。
+
+C 组的维护费与城防不再挂 `BUILDING_HAN_DUHU_UPKEEP` / `BUILDING_HAN_DUHU_GUARD`：
+维护费直接加进 `CvTreasury::GetBuildingGoldMaintenance` 的基数，城防直接加进
+`CvCityBuildings::GetBuildingDefense`；两条旧建筑定义保留但效果置 0，只供旧存档迁移清理。
 
 ### 4.4 独立表：已落地通用表 + 事件系统规划
 
 已落地的通用独立表（由 MPDLL 建表、模组填行）：
 
 - B 组：`PromotionRankLadders`、`PromotionRankConversions`、`PromotionRankCaps`、`PromotionRankBirths`、`PromotionRankRules`
-- C1/C2：`CityAuraRanges`、`CityStateRelationTiers`
+- C1–C5：`Building_CityAuras`、`Building_CityAuraSource`、`BuildingCityAura_ClaimRules`、
+  `BuildingCityAura_ClaimCaps`、`BuildingCityAura_Yields`、`BuildingCityAura_SourceModifiers`、
+  `BuildingCityAura_TargetModifiers`、`CityStateRelationTiers`
 
 以下 `ModEvent_*` 仍是事件系统（D 组）的未实现规划。事件在引擎里**没有宿主表**，命名用 `ModEvent_*`，前缀相同即同族：
 
@@ -237,8 +251,8 @@ CREATE TABLE ModEvent_Effect (
 
 - B 组：`CvGameCoreDLL_Expansion2/CvPromotionRank.h/.cpp`，首次访问时一次性 `SELECT *` 读入
   `std::vector` / `map`，`CvDllDatabaseUtility::PerformDatabasePostProcessing()` 负责清缓存。
-- C1/C2：`CvGameCoreDLL_Expansion2/CvCityAura.h/.cpp`，同样的惰性缓存方式，提供
-  `CityAura::GetRange(player, type)` 与 `CityAura::GetRelationTier(major, minor, tierSet)`。
+- C1–C5：`CvGameCoreDLL_Expansion2/CvBuildingCityAura.h/.cpp`，同样的惰性缓存方式，提供范围、关系档位、
+  领护、产出、维护费、守备城防和发放接口；`CvBuildingCityAura.cpp` 维护城防刷新目标缓存。
 - 伤害/晋升列（4.1）跟随 `CvPromotionEntry::CacheResults` 加载，与现有 `OutsideFriendlyLandsInflictDamageChange` 同构。
 - 未来事件表可用独立 `ModContent` 缓存模块；目前没有创建 `ModContent` 目录。
 
@@ -256,7 +270,7 @@ CREATE TABLE ModEvent_Effect (
 - 汉的数据行统一带两个保险丝：
   `CustomModOptions('HAN_MOD_OPTIONS')=1` 且 `CustomModDbUpdates('HAN_MOD_OPTIONS')=1`。
 - **不按 A/B/C 子领域拆子开关**。早期计划里的 `HAN_CORE / HAN_TRAITS / HAN_MERIT / HAN_DUHU` 等均未落地；`HAN_DUHU` 曾短暂加入后撤销。
-- `SQL/Han_Content_Compat.sql` 目前只承载 C1/C2 的通用表数据行（CityAura/关系档位）。
+- `SQL/Han_Content_Compat.sql` 承载 C 组通用表数据行（建筑城市光环、来源、领护规则/上限、产出、维护费/城防修正、关系档位）。
 
 ---
 
@@ -287,15 +301,38 @@ CREATE TABLE ModEvent_Effect (
 - MIL 5/11/12 特殊授予；精英出生 MIL5（16 点）、次级 MIL2（4 点）
 - 玩家计数器、`PromotionRankChanged` 事件、存读档状态保留
 - 出生 200 回合 AI 对局：汉军 50 个单位，MIL 分布 `0:43, 1:1, 2:1, 4:1, 5:1, 6:3`；其他文明全 0
+- 修复：MPDLL 的独立 `LuaFormula` 求值器注入 `GameInfo.Units`（`Type` / `ProjectPrereq`），
+  精英斩首公式不再因 `GameInfo` 缺失而 `pcall` 失败；全流程 200 回合对局 0 Lua 错误。
 
-### P3 · 都护府（C1/C2 已实现，C3–C5 待办）
+### P3 · 都护府（C1–C5 已实现，未提交）
 
-- C1/C2：通用表 `CityAuraRanges` + `Policy_CityAuraRange` + `CityStateRelationTiers`，C++ `CvCityAura`，
-  Lua 绑定 `CvPlayer:GetCityAuraRange` / `CvPlayer:GetCityStateRelationTier`。
-- 汉：数据行来自 `SQL/Han_Content_Compat.sql`；`Han Script.lua`、`HanDuhuData.lua`、`HanDuhuPanel.lua`
-  改用通用绑定，旧逻辑仅作接口缺失时回退。
-- 无头：基础 10、赞助开门 11、赞助完成 12、移除政策回 10；关系档位因测试局没有城邦只验证了非城邦回退。
-- C3 领护藩属产出公式、C4 傀儡城产出/维护费/上限、C5 守备城仍待办。
+- 通用表族：`Building_CityAuras`、`Building_CityAuraSource`、`Policy_BuildingCityAuraRange`、
+  `BuildingCityAura_ClaimRules`、`BuildingCityAura_ClaimCaps`、`BuildingCityAura_Yields`、
+  `BuildingCityAura_SourceModifiers`、`BuildingCityAura_TargetModifiers`、`CityStateRelationTiers`。
+- C++：`CvBuildingCityAura.h/.cpp` 负责范围、关系档位、领护（城邦/傀儡）、领护上限、
+  五类产出、维护费、守备城防；C1/C2 旧名 `CvCityAura` 已重命名。
+- 直接修正：维护费进入 `CvTreasury::GetBuildingGoldMaintenance`，城防进入
+  `CvCityBuildings::GetBuildingDefense`，不再挂两个效果载体建筑。
+- Lua 绑定：`Player:GetBuildingCityAuraRange / Claims / PuppetClaims / Yields / Upkeep / Guard /
+  RefreshBuildingCityAuraDefense / GrantBuildingCityAuraYields`；`GetCityStateRelationTier` 保留。
+- 汉：`SQL/Han_Content_Compat.sql` 填入全部 C 组数据；`Han Script.lua` 只保留事件触发、弹字、
+  旧建筑清理；`HanDuhuData.lua` / `HanDuhuPanel.lua` 改读 C++ 查询，不再各自计算领护/产出/维护费/城防。
+- 无头已验证（Tiny 测试局与 128×80 极大图测试局）：
+  - 基础范围 10、赞助开门 11、赞助完成 12、移除政策回 10；
+  - 傀儡城 1 个领护：产出 科研 3、金币 6（人口 6、时代 0），维护费 0；
+  - 守备城防显示 50（基础 25 + 驻军 25），引擎内部 5000，移除来源后回落到 0，城市战力同步下降；
+  - 发放产出触发 `BuildingCityAuraYieldsGranted`，旧维护费/守备建筑实例为 0；
+  - 旧存档遗留建筑可被 `HanDuhuCleanLegacyBuildings` 清理。
+- 极大图（12 主要文明、实际生成 22 个城邦）城邦路径：
+  - 城邦首都同盟关系 `ally`，Han 都护府领护 1 份；
+  - 产出 文化 4 / 食物 4 / 产能 0（首都人口 5、城邦单位 0、时代 0）；
+  - 来源城维护费 1；
+  - 城邦首都守备城防显示 50（内部 5000），移除来源后战力 `8342 → 2592`；
+  - 发放产出使玩家文化 `3 → 7` 并触发事件。
+  - 无头服务器需要 `GAMEOPTION_SP_CS_ENABLED=1` 并至少填入一个合法
+    `GAMEOPTION_SP_CS_<slot>`，否则前端未参与的服务器不会给城邦槽位分配类型。
+- 极大图完整 AI 对局（128×80、12 主要文明、22 城邦）跑到第 91 回合触发胜利，
+  0 Lua 错误、无崩溃；单回合耗时约 0.47 秒。
 
 ### P4 · 事件（`HAN_EVENTS`，未开始）
 ### P5 · 编年 / 侯 / 遗物
@@ -347,10 +384,9 @@ B 组已实现（旧 `ScriptData` 键只读，不写回）：
 
 ## 9. 还没定的事
 
-1. **C3** 用 `LuaFormula` 列（改动不重编）还是通用表参数 + C++ 公式（更简单）
-2. **C3–C5** 哪些走通用表、哪些直接进 C++（如都护府维护费/守备城刷新）
-3. 事件效果是全部走 `LuaFormula`，还是只给枚举覆盖不到的开 `FORMULA` 后门
-4. 通用表独立命名是否统一改成复数形式（见第 10 节）
+1. 事件效果是全部走 `LuaFormula`，还是只给枚举覆盖不到的开 `FORMULA` 后门
+2. 旧的两个效果载体建筑定义何时从数据库彻底删除（目前保留定义以兼容旧存档，效果已置 0）
+3. 通用表独立命名是否统一改成复数形式（见第 10 节）
 
 ---
 
@@ -367,14 +403,17 @@ B 组已实现（旧 `ScriptData` 键只读，不写回）：
 | 表名 | 类型 | 评价 |
 |---|---|---|
 | `UnitPromotions_Rank` | 挂靠表 | 符合 `父表_子概念`；单数写法，`UnitPromotions_Terrains` 为复数，属轻微不一致；已由你拍板命名 |
-| `Policy_CityAuraRange` | 挂靠表 | 符合 `Policy_*` 挂靠表写法 |
+| `Building_CityAuraSource` | 挂靠表 | `父表_子概念`，明确是建筑提供的城市光环 |
+| `Policy_BuildingCityAuraRange` | 挂靠表 | `Policy_*` 写法，政策给建筑城市光环加范围 |
 | `PromotionRankLadders` / `PromotionRankConversions` / `PromotionRankCaps` / `PromotionRankBirths` / `PromotionRankRules` | 独立表 | PascalCase 与 `PromotionRank*` 家族一致，已统一为复数 |
-| `CityAuraRanges` / `CityStateRelationTiers` | 独立表 | PascalCase，已统一为复数 |
+| `Building_CityAuras` | 独立表 | 建筑城市光环定义，PascalCase |
+| `BuildingCityAura_ClaimRules` / `ClaimCaps` / `Yields` / `SourceModifiers` / `TargetModifiers` | 子表 | 挂在建筑城市光环上的规则族，命名与 `CityStateUAEffect_*` 同风格 |
+| `CityStateRelationTiers` | 独立表 | 城邦关系档位，通用且不绑定光环，复数 |
 
 结论：**硬规范（挂靠表父表_子概念、独立表 PascalCase、列 camelCase、外键写法、通用表不带 HAN_ 前缀）都符合**。
 本次已把独立表统一为复数：
 
 - `UnitPromotions_Rank` 保持（你已指定）；
 - `PromotionRank*` 5 张独立表改为复数；
-- `CityAuraRanges` / `CityStateRelationTiers` 改为复数；
+- `Building_CityAuras` / `CityStateRelationTiers` 改为复数；
 - 同步更新了 SQL、C++ `SelectAll` 表名、`GameInfo` 读取、文档、部署与测试库。
