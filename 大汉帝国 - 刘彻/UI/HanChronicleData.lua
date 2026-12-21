@@ -357,6 +357,23 @@ end
 --==========================================================================================================================
 local ScanOwnedWonders
 
+-- 封侯当前名单优先读 C++ PlayerFief；旧 DLL 没有该接口时才回退 HANHOU=。
+local function GetHouRecords(p)
+	if p and p.GetFiefSlots then
+		local ok, t = pcall(function() return p:GetFiefSlots("HAN_HOU") end)
+		if ok and type(t) == "table" then return t end
+	end
+	local t = {}
+	local seg = (p and p:GetScriptData() or ""):match("HANHOU=([^;]*)") or ""
+	for part in seg:gmatch("([^|]+)") do
+		local slot = tonumber(part:match("^(%d+),"))
+		if slot and slot >= 1 and slot <= 7 then
+			t[slot] = true
+		end
+	end
+	return t
+end
+
 function D.MigrateLegacy()
 	local p = ActivePlayer()
 	if not p then return false end
@@ -364,11 +381,8 @@ function D.MigrateLegacy()
 	if okFlag and done then return false end
 
 	local counters = D.GetCounters()
-	local data = p:GetScriptData() or ""
 	local houCount, mask = 0, 0
-	local seg = data:match("HANHOU=([^;]*)") or ""
-	for part in seg:gmatch("([^|]+)") do
-		local slot = tonumber(part:match("^(%d+),"))
+	for slot in pairs(GetHouRecords(p)) do
 		if slot and slot >= 1 and slot <= 7 then
 			houCount = houCount + 1
 			mask = mask + 2 ^ slot
@@ -416,9 +430,7 @@ function D.MigrateLegacyV2()
 	if okFlag and done then return false end
 
 	local houMask = 0
-	local seg = (p:GetScriptData() or ""):match("HANHOU=([^;]*)") or ""
-	for part in seg:gmatch("([^|]+)") do
-		local slot = tonumber(part:match("^(%d+),"))
+	for slot in pairs(GetHouRecords(p)) do
 		if slot and slot >= 1 and slot <= 7 then houMask = houMask + 2 ^ slot end
 	end
 	local allies = {}

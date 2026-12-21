@@ -9,6 +9,7 @@
 include("HanChronicleData")
 
 local HOU_MAX = 7
+local FIEF_TYPE = "HAN_HOU"
 local JINJUN_UNIT = "UNIT_HAN_ELITE_RIDER"
 local JINJUN_CITY_KEY = "TXT_KEY_HAN_HOU_S00"
 local JINJUN_TITLES = { "TXT_KEY_HAN_HOU_CHANGPING", "TXT_KEY_HAN_HOU_CHAMPION" }
@@ -244,7 +245,14 @@ end
 
 HanHou = {}
 
-function HanHou.GetMax() return HOU_MAX end
+function HanHou.GetMax()
+	local p = Players[Game.GetActivePlayer()]
+	if p and p.GetFiefMaxSlots then
+		local ok, n = pcall(function() return p:GetFiefMaxSlots(FIEF_TYPE) end)
+		if ok and type(n) == "number" and n > 0 then return n end
+	end
+	return HOU_MAX
+end
 function HanHou.GetUnlockedMax() return HanChronicleData.GetTotalHouCap() end
 function HanHou.IsSlotUnlocked(slot)
 	if slot == 1 then return true end   -- 期门特例
@@ -264,47 +272,35 @@ function HanHou.IsSeat(city)
 end
 
 --==================== 存档 ====================
--- 格式：HANHOU=slot,countyKey,junKey,plotX,plotY,founder,founderType,state,lostTurn|...
+-- 状态由 MPDLL 的 PlayerFief C++ 状态保存；旧档 HANHOU= 由 C++ 惰性迁移。
 -- 不存城市名、不存城市 ID：改城名、地块在两城之间划转都不影响侯国（设计文档 §3.2）
 local function GetPD(p)
-	local seg = (p:GetScriptData() or ""):match("HANHOU=([^;]*)")
-	local t = {}
-	if not seg then return t end
-	for part in seg:gmatch("([^|]+)") do
-		local slot, cty, jun, px, py, found, ftype, st, lost = part:match(
-			"(%d+),([^,]*),([^,]*),(%-?%d+),(%-?%d+),(%-?%d+),(%-?%d+),([%w_]*),(%-?%d+)")
-		if slot then
-			t[tonumber(slot)] = {
-				countyKey = (cty ~= "" and cty) or nil,
-				junKey    = (jun ~= "" and jun) or nil,
-				plotX   = tonumber(px) or -1,
-				plotY   = tonumber(py) or -1,
-				founder = tonumber(found) or -1,
-				founderType = tonumber(ftype) or -1,
-				state   = (st ~= "" and st) or "NORMAL",
-				lostTurn = tonumber(lost) or 0,
-			}
-		end
-	end
+	if not p or not p.GetFiefSlots then return {} end
+	local ok, t = pcall(function() return p:GetFiefSlots(FIEF_TYPE) end)
+	if not ok or type(t) ~= "table" then return {} end
 	return t
 end
 
 local function SetPD(p, t)
-	local parts = {}
-	for slot = 1, HOU_MAX do
-		local r = t[slot]
-		if r then
-			parts[#parts + 1] = string.format("%d,%s,%s,%d,%d,%d,%d,%s,%d",
-				slot, r.countyKey or "", r.junKey or "",
-				r.plotX or -1, r.plotY or -1, r.founder or -1,
-				r.founderType or -1,
+	if not p or not p.SetFiefSlot or not p.ClearFiefSlot then return false end
+	local old = GetPD(p)
+	for slot, r in pairs(t) do
+		local ok, res = pcall(function()
+			return p:SetFiefSlot(FIEF_TYPE, slot,
+				r.countyKey or "", r.junKey or "",
+				r.plotX or -1, r.plotY or -1,
+				r.founder or -1, r.founderType or -1,
 				r.state or "NORMAL", r.lostTurn or 0)
+		end)
+		if not ok or not res then return false end
+	end
+	for slot in pairs(old) do
+		if not t[slot] then
+			local ok = pcall(function() return p:ClearFiefSlot(FIEF_TYPE, slot) end)
+			if not ok then return false end
 		end
 	end
-	local old = p:GetScriptData() or ""
-	local new = old:gsub("HANHOU=[^;]*;?", "")
-	if new ~= "" and not new:match(";$") then new = new .. ";" end
-	p:SetScriptData(new .. "HANHOU=" .. table.concat(parts, "|") .. ";")
+	return true
 end
 
 function HanHou.Player() return Players[Game.GetActivePlayer()] end
@@ -317,12 +313,15 @@ function HanHou.UsedCount()
 	return n
 end
 
-local function UnitMerit(u)
-	local d = {}
-	for k, v in (u:GetScriptData() or ""):gmatch("([%w_]+)=(%-?%d+)") do d[k] = tonumber(v) end
-	d.MIL = d.MIL or 0
-	d.WU = d.WU or 0
-	return d
+local function UnitRanks(u)
+	local mil, wu = 0, 0
+	if u and u.GetPromotionRank then
+		local ok, v = pcall(function() return u:GetPromotionRank("HAN_MERIT_MIL") end)
+		if ok and type(v) == "number" then mil = v end
+		local ok2, v2 = pcall(function() return u:GetPromotionRank("HAN_MERIT_WU") end)
+		if ok2 and type(v2) == "number" then wu = v2 end
+	end
+	return mil, wu
 end
 
 --==================== 侯国改良 ====================
@@ -342,22 +341,13 @@ local function EnsureLiehou(p, r)
 	if (r.founderType or -1) > 0 and u:GetUnitType() ~= r.founderType then
 		return false
 	end
-	local d = UnitMerit(u)
-	if (d.MIL or 0) >= LIEHOU_LV then return false end
-
-	d.MIL = LIEHOU_LV
-	local keys = {}
-	for k in pairs(d) do keys[#keys + 1] = k end
-	table.sort(keys)
-	local out = {}
-	for _, k in ipairs(keys) do out[#out + 1] = k .. "=" .. tostring(d[k]) end
-	u:SetScriptData(table.concat(out, ";") .. ";")
-
-	-- 爵位链 1..12 全部授上，单位面板才会显示完整
-	for i = 1, LIEHOU_LV do
-		local pid = GameInfoTypes["PROMOTION_HAN_MIL_" .. i]
-		if pid then u:SetHasPromotion(pid, true) end
-	end
+	local mil = UnitRanks(u)
+	if mil >= LIEHOU_LV then return false end
+	if not u.GrantPromotionRank then return false end
+	local ok, granted = pcall(function()
+		return u:GrantPromotionRank("HAN_MERIT_MIL", LIEHOU_LV)
+	end)
+	if not ok or not granted then return false end
 	-- 封侯是爵位体系的顶点：补一记奇观完成音，与「只升一级爵位」区分开
 	pcall(function() Events.AudioPlay2DSound("AS2D_INTERFACE_WONDER_COMPLETED") end)
 	print("[Han] liehou granted  unit=" .. tostring(r.founder)
@@ -674,16 +664,16 @@ function HanHou.CanEnfeoff(unit, slot)
 	end
 	if not HanHou.IsSlotUnlocked(slot) then return false, "CHRONICLE" end
 	if HanHou.UsedCount() >= HanHou.GetUnlockedMax() then return false, "FULL" end
-	local d = UnitMerit(unit)
+	local mil, wu = UnitRanks(unit)
 	if slot == 1 then
 		if unit:GetUnitType() ~= GameInfoTypes[JINJUN_UNIT] then return false, "NOTJINJUN" end
-		if d.MIL < MIL_REQ then return false, "LOWRANK" end
+		if mil < MIL_REQ then return false, "LOWRANK" end
 		return true, "OK"
 	end
 	if unit:GetUnitType() == GameInfoTypes[JINJUN_UNIT] then
 		return false, "JINJUNONLY"   -- 期门禁军只能受封禁军专属侯位
 	end
-	if d.MIL < MIL_REQ and d.WU < MIL_REQ then return false, "LOWRANK" end
+	if mil < MIL_REQ and wu < MIL_REQ then return false, "LOWRANK" end
 	return true, "OK"
 end
 
@@ -710,17 +700,25 @@ function HanHou.Enfeoff(unit, slot, cand)
 		state = "NORMAL",
 		lostTurn = 0,
 	}
-	SetPD(p, t)
+	if not SetPD(p, t) then return false, "FIEF_WRITE_FAILED" end
 
 	-- 传侯国名（县名），让长卷能记录「封了哪个侯国」
 	local houName = ""
 	pcall(function() houName = HanHou.CountyNameOf(t[slot]) end)
-	local counted = HanChronicleData.RecordEnfeoffment(slot, houName)
-	if not counted then
-		-- 编年写入失败：此时还没动地块与单位，只需回滚侯国数据
-		t[slot] = nil
-		SetPD(p, t)
-		return false, "CHRON_WRITE_FAILED"
+	local mask = 0
+	if p.GetChronicleHouMask then
+		local okMask, m = pcall(function() return p:GetChronicleHouMask("HAN_CHRONICLE") end)
+		if okMask and type(m) == "number" then mask = m end
+	end
+	local alreadyCounted = math.floor(mask / (2 ^ slot)) % 2 == 1
+	if not alreadyCounted then
+		local counted = HanChronicleData.RecordEnfeoffment(slot, houName)
+		if not counted then
+			-- 编年写入失败：此时还没动地块与单位，只需回滚侯国数据
+			t[slot] = nil
+			SetPD(p, t)
+			return false, "CHRON_WRITE_FAILED"
+		end
 	end
 
 	-- 编年计数成功后才铺改良/授列侯，失败回滚不会留下半成品
@@ -736,17 +734,19 @@ local function DemoteLiehou(p, r)
 	local u = p:GetUnitByID(r.founder)
 	if not u then return end
 	if (r.founderType or -1) > 0 and u:GetUnitType() ~= r.founderType then return end
-	local d = UnitMerit(u)
-	if (d.MIL or 0) < LIEHOU_LV then return end
-	d.MIL = LIEHOU_LV - 1
-	local keys = {}
-	for k in pairs(d) do keys[#keys + 1] = k end
-	table.sort(keys)
-	local out = {}
-	for _, k in ipairs(keys) do out[#out + 1] = k .. "=" .. tostring(d[k]) end
-	u:SetScriptData(table.concat(out, ";") .. ";")
-	local pid = GameInfoTypes["PROMOTION_HAN_MIL_" .. LIEHOU_LV]
-	if pid then u:SetHasPromotion(pid, false) end
+	local mil = UnitRanks(u)
+	if mil < LIEHOU_LV then return end
+	local revoked = false
+	if u.RevokePromotionRank then
+		local ok, res = pcall(function()
+			return u:RevokePromotionRank("HAN_MERIT_MIL", LIEHOU_LV)
+		end)
+		revoked = ok and res == true
+	end
+	if not revoked then
+		local pid = GameInfoTypes["PROMOTION_HAN_MIL_" .. LIEHOU_LV]
+		if pid then u:SetHasPromotion(pid, false) end
+	end
 	print("[Han] fief lost, liehou revoked unit=" .. tostring(r.founder))
 end
 
@@ -759,10 +759,10 @@ function HanHou.Repair(slot)
 	local plot = HanHou.PlotOf(r)
 	if not plot or plot:GetOwner() ~= p:GetID() then return false, "PLOT" end
 	if p:GetGold() < REPAIR_COST then return false, "GOLD" end
+	r.state = "NORMAL"
+	if not SetPD(p, t) then return false, "FIEF_WRITE_FAILED" end
 	plot:SetImprovementPillaged(false)
 	p:ChangeGold(-REPAIR_COST)
-	r.state = "NORMAL"
-	SetPD(p, t)
 	HanHou.NotifyChanged()
 	return true, "OK"
 end
@@ -774,7 +774,7 @@ function HanHou.Strip(slot)
 	if not r then return false, "EMPTY" end
 	if r.state ~= "LOST" then return false, "STATE" end
 	t[slot] = nil
-	SetPD(p, t)
+	if not SetPD(p, t) then return false, "FIEF_WRITE_FAILED" end
 	HanHou.NotifyChanged()
 	return true, "OK"
 end
@@ -790,6 +790,15 @@ end
 -- 按开国单位反查侯位：返回 slot, rec
 function HanHou.SlotOfUnit(uid)
 	if not uid or uid < 0 then return nil end
+	local p = HanHou.Player()
+	if p and p.FindFiefSlotByFounder then
+		local ok, slot = pcall(function() return p:FindFiefSlotByFounder(FIEF_TYPE, uid) end)
+		if ok and type(slot) == "number" then
+			if slot <= 0 then return nil end
+			local rec = GetPD(p)[slot]
+			if rec then return slot, rec end
+		end
+	end
 	for slot, r in pairs(HanHou.Slots()) do
 		if (r.founder or -1) == uid then return slot, r end
 	end
@@ -829,7 +838,9 @@ function HanHou.Validate()
 			end
 		end
 	end
-	if changed then SetPD(p, t) end
+	if changed and not SetPD(p, t) then
+		print("[Han] fief state write failed during validate")
+	end
 	-- 有效侯位的开国单位保持列侯（含读档/老档补齐）
 	for _, r in pairs(t) do
 		if (r.state or "NORMAL") == "NORMAL" then

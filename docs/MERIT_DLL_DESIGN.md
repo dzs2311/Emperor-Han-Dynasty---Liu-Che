@@ -355,6 +355,7 @@ GameEvents.PromotionRankChanged(iPlayer, iUnit, iLadderID, iOldRank, iNewRank, i
 | `CanConvertPromotionRank(sSourceLadder, sTargetLadder)` | bool | 是否可折算 |
 | `ConvertPromotionRank(sSourceLadder, sTargetLadder)` | bool | 实际折算 |
 | `GrantPromotionRank(sLadder, iRank)` | bool | 特殊授予（册封/调试） |
+| `RevokePromotionRank(sLadder, iRank)` | bool | 撤销该阶及以上晋升（列侯褫夺/调试） |
 | `GetPromotionRankLadderType(iLadderID)` | string | 事件里 ID → RankType（可选，便于 Lua 不依赖 GameInfo 索引） |
 
 ### 5.2 `CvPlayer`（`CvLuaPlayer.cpp` 注册）

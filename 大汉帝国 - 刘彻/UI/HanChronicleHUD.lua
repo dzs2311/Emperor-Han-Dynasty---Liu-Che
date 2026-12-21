@@ -213,19 +213,20 @@ local function Refresh()
 	-- 数字与界面不符时，看 Lua.log 这一行就能定位是"没数据"还是"算错"。
 	if (g_DiagCount or 0) < 3 then
 		g_DiagCount = (g_DiagCount or 0) + 1
-		local houSeg, duhuSeg = "", ""
+		local duhuSeg = ""
+		local fiefCount = 0
 		pcall(function()
 			local sd = p:GetScriptData() or ""
-			houSeg = sd:match("HANHOU=([^;]*)") or ""
 			duhuSeg = sd:match("HAN_HDUHU=([^;]*)") or ""
+			fiefCount = p:GetFiefCount("HAN_HOU")
 		end)
 		local okHou, used = pcall(function() return HanHou.UsedCount() end)
 		local okCap, cap = pcall(function() return HanHou.GetUnlockedMax() end)
 		print(string.format(
-			"[Han] HUD diag: rank=%d merit=%s treasure=%d duhu=%d states=%d hou=%s/%s | HANHOU len=%d rec=%d",
+			"[Han] HUD diag: rank=%d merit=%s treasure=%d duhu=%d states=%d hou=%s/%s | fief=%d duhuState=%d",
 			CountRanks(p), tostring(Fmt(points)), relicN, duhuN, CountDuhuStates(p),
 			okHou and tostring(used) or "ERR", okCap and tostring(cap) or "ERR",
-			#houSeg, select(2, houSeg:gsub("[^|]+", "")), #duhuSeg))
+			fiefCount, #duhuSeg))
 	end
 end
 

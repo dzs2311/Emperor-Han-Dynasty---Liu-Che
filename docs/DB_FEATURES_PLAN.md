@@ -2,7 +2,7 @@
 
 > 写于 2026-12-15。配合 `HANDOVER.md` 阅读。
 > 定位：把现在"Lua 字面量 + ScriptData 字符串"的功能，逐项落到「DB 内容 + DLL 状态 + 开关」。
-> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5、E1/E3a/E3b 已落地；D、F 仍为规划。
+> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5、E1/E3a/E3b、F1 已落地；D、F2 仍为规划。
 > 统一开关：`HAN_MOD_OPTIONS`（不设子开关）。
 >
 > **v2 修订**：上一版把功能都塞进一套平行的 `Mod*` 表，是过度设计。本版改成——
@@ -30,7 +30,8 @@
   - C1–C5：通用 `Building_CityAuras` 表族 + `CityStateRelationTiers` + `CvBuildingCityAura`；维护费与守备城防直接进 C++，不再使用效果载体建筑
   - E1/E3a：`PlayerChronicles` 表族 + `CvPlayerChronicle`；编年点数/层级/盟友/封侯掩码/年表日志进入 C++ 状态，`HAN_CHRONICLE` 与爵位计数器联动
   - E3b：`PolicySlotSets` 表族 + `CvPolicySlots`；编年政策槽位、基线、解锁、马邑之谋晋升同步和每回合政策效果进入 C++
-- MPDLL/SP 的模组版本保持 v70 / SP v11；`CvPlayer` 自身存档版本因玩家计数器、编年状态与政策槽位状态字段由 16 升到 19（仅存档格式，不是模组版本）。
+  - F1：`PlayerFiefs` 表族 + `CvPlayerFief`；封侯名单进入 C++ 状态，列侯晋升改走 `PromotionRank`
+- MPDLL/SP 的模组版本保持 v70 / SP v11；`CvPlayer` 自身存档版本因玩家计数器、编年、政策槽位与封侯状态字段由 16 升到 20（仅存档格式，不是模组版本）。
 
 ---
 
@@ -86,22 +87,22 @@
 | D2 | 事件选项与效果 | `HAN_EVENTS` | ⑤ `ModEvent_Option` + `ModEvent_Effect` | `UI/HanEventsEffects.lua` | P4 |
 | D3 | 事件条件 | `HAN_EVENTS` | ⑤ `ModEvent_Cond` | `UI/HanEventsTrigger.lua` | P4 |
 | D4 | 事件状态：已触发 / 队列 / 变量 | `HAN_EVENTS` | 独立成员 `CvPlayer` | `HANEVT=` / `HANEVTQ=` / `HANVAR=` | P4 |
-| E1 | 编年 11 级门槛（0/24/42/60/80/102/120/140/160/180/208）与每级军卫/封侯上限 | `HAN_CHRONICLE` | `PlayerChronicle_Tiers` / `TierValues` / `TierPolicies` | `UI/HanChronicleData.lua` `ERAS` | 已实现 |
+| E1 | 编年 11 级门槛（0/24/42/60/80/102/120/140/160/180/208）与每级军卫/封侯上限 | `HAN_CHRONICLE` | `PlayerChronicle_Tiers` / `TierValues` / `TierPolicies` | `UI/HanChronicleData.lua` `TIERS` | 已实现 |
 | E2 | 编年政策自动授予 + 威望 | `HAN_CHRONICLE` | ① 现有 SQL（`DiplomaticPrestige`） | `SQL/Han_Prestige.sql` | 已实现 |
 | E3a | 编年点数 / 层级 / 盟友 / 封侯掩码 / 年表日志 | `HAN_CHRONICLE` | `PlayerChronicles` 表族 + `CvPlayerChronicle`（`CvPlayer` 状态串） | `HanChronicleData` | 已实现 |
 | E3b | 编年政策槽位 / 基线 / 马邑之谋同步 / 每回合政策效果 | `HAN_CHRONICLE` | `PolicySlotSets` 表族 + `CvPolicySlots` | `HanChroniclePolicies` | 已实现 |
-| F1 | 封侯名单 | `HAN_HOU` | 独立成员 `CvPlayer` | `HANHOU=` | P5 |
+| F1 | 封侯名单 | `HAN_HOU` | `PlayerFiefs` 表族 + `CvPlayerFief`（`CvPlayer` 状态串） | `HanHou` | 已实现 |
 | F2 | 遗物 / 宝箱 | `HAN_RELICS` | 独立成员 `CvPlayer` | `HANBOX=` | P5 |
 | F3 | 全部面板 / HUD / 弹窗 | — | 留在 Lua（22 个 `.lua` + 20 个 `.xml`） | — | 不动 |
 
 **当前实际：** 已落地挂靠表/子表 3 张（`UnitPromotions_BuildingInflictDamage`、`UnitPromotions_Rank`、`Policy_BuildingCityAuraRange`）、
-通用独立表 26 张：B 组 `PromotionRank*` 5 张；C 组 `Building_CityAuras`、`Building_CityAuraSource`、
+通用独立表 28 张：B 组 `PromotionRank*` 5 张；C 组 `Building_CityAuras`、`Building_CityAuraSource`、
 `BuildingCityAura_ClaimRules`、`BuildingCityAura_ClaimCaps`、`BuildingCityAura_Yields`、
 `BuildingCityAura_SourceModifiers`、`BuildingCityAura_TargetModifiers`、`CityStateRelationTiers` 共 8 张；
 E 组 `PlayerChronicles`、`PlayerChronicle_Counters`、`PlayerChronicle_Tiers`、`PlayerChronicle_TierValues`、
 `PlayerChronicle_TierPolicies`、`PlayerChronicle_LegacyKeys` 6 张；E3b 的 `PolicySlotSets`、`PolicySlotSet_Options`、
 `PolicySlotSet_Unlocks`、`PolicySlotSet_Baseline`、`PolicySlotSet_TurnEffects`、`PolicySlotSet_PromotionSync`、
-`PolicySlotSet_LegacyKeys` 共 7 张。
+`PolicySlotSet_LegacyKeys` 共 7 张；F1 的 `PlayerFiefs`、`PlayerFief_LegacyKeys` 共 2 张。
 事件 `ModEvent_*` 4 张仍为规划。
 
 ### 3.1 军功点的来源（已改由 `PromotionRankRules` 执行）
@@ -214,6 +215,7 @@ C 组的维护费与城防不再挂 `BUILDING_HAN_DUHU_UPKEEP` / `BUILDING_HAN_D
   `PlayerChronicle_TierValues`、`PlayerChronicle_TierPolicies`、`PlayerChronicle_LegacyKeys`
 - E3b：`PolicySlotSets`、`PolicySlotSet_Options`、`PolicySlotSet_Unlocks`、`PolicySlotSet_Baseline`、
   `PolicySlotSet_TurnEffects`、`PolicySlotSet_PromotionSync`、`PolicySlotSet_LegacyKeys`
+- F1：`PlayerFiefs`、`PlayerFief_LegacyKeys`
 
 以下 `ModEvent_*` 仍是事件系统（D 组）的未实现规划。事件在引擎里**没有宿主表**，命名用 `ModEvent_*`，前缀相同即同族：
 
@@ -271,6 +273,9 @@ CREATE TABLE ModEvent_Effect (
 - E3b：`CvGameCoreDLL_Expansion2/CvPolicySlots.h/.cpp`，读 `PolicySlotSet*` 表族，
   状态存入 `CvPlayer` 的 `m_strPolicySlotState`；`CvPlayer::doTurn` 调用回合效果，
   `CvUnit::create` 调用新单位晋升同步，Lua 绑定挂到 `Player:*PolicySlot*` 方法。
+- F1：`CvGameCoreDLL_Expansion2/CvPlayerFief.h/.cpp`，读 `PlayerFief*` 表族，
+  状态存入 `CvPlayer` 的 `m_strPlayerFiefState`；Lua 绑定挂到 `Player:*Fief*` 方法，
+  旧 `HANHOU=` 在首次访问时惰性迁移。
 - 伤害/晋升列（4.1）跟随 `CvPromotionEntry::CacheResults` 加载，与现有 `OutsideFriendlyLandsInflictDamageChange` 同构。
 - 未来事件表可用独立 `ModContent` 缓存模块；目前没有创建 `ModContent` 目录。
 
@@ -355,11 +360,11 @@ CREATE TABLE ModEvent_Effect (
 ### P4 · 事件（`HAN_EVENTS`，未开始）
 ### P5 · 编年 / 侯 / 遗物
 
-- E1/E3a/E3b 已实现，未提交：
+- E1/E3a/E3b 已实现并提交：
   - MPDLL：`DB/API/PlayerChronicle.sql` 建 `PlayerChronicles` 表族；`CvPlayerChronicle.h/.cpp` 提供点数、层级、
     计数器、盟友、封侯掩码、年表日志和旧档迁移；`DB/API/PolicySlots.sql` 建 `PolicySlotSets` 表族，
     `CvPolicySlots.h/.cpp` 提供槽位、解锁、基线、晋升同步和回合效果。`CvPlayer` 新增
-    `m_strPlayerChronicleState` 与 `m_strPolicySlotState`（当前存档版本 19）。
+    `m_strPlayerChronicleState` 与 `m_strPolicySlotState`。
   - Lua：`HanChronicleData.lua` 从 C++ 读取全部数据，`ERAS`/`COUNTER_DEFS` 由表生成；点数、层级、日志、
     盟友、封侯掩码和 `HAN_CHRONICLE` 同步不再写 `ScriptData`。
     `HanChroniclePolicies.lua` 改为薄封装；`HanRelics.Count` 用非计分状态计数器 `HAN_RELICS` 向 C++ 同步宝物件数。
@@ -369,7 +374,21 @@ CREATE TABLE ModEvent_Effect (
      `PlayerChronicle_Counters.Scoring=0` 的 `HAN_RELICS` 只用于政策槽位解锁，不计入编年点数与进度列表。
   - 无头验证：点数/层级/溢出/封侯上限/军卫上限、`HAN_CHRONICLE` 联动、旧档 `HANCHRON_*` 与
     `HANCHRON_POL*` 迁移、槽位替换/清空/基线、新旧的马邑之谋晋升、信仰回合效果、存读档保留。
-  - 尚待：事件/HOU/RELICS 的 C++ 状态迁移。
+  - 尚待：事件状态、F2 遗物的 C++ 状态迁移。
+
+- F1 已实现（未提交）：
+  - MPDLL：`DB/API/PlayerFief.sql` 建 `PlayerFiefs` 与 `PlayerFief_LegacyKeys`；
+    `CvPlayerFief.h/.cpp` 提供封侯记录增删改查和 `HANHOU=` 惰性迁移；`CvPlayer` 新增
+    `m_strPlayerFiefState`（当前存档版本 20）。`CvPromotionRank` 新增 `RevokeRank` 及 Lua 绑定
+    `RevokePromotionRank`，用于撤销列侯阶位。
+  - 汉：`SQL/Han_Fiefs.sql` 写入 `HAN_HOU` 定义和旧键映射；`HanHou.lua` 改为薄封装，读写
+    `Player:GetFief* / SetFiefSlot / ClearFiefSlot`，列侯授予/撤销改走 `PromotionRank`，
+    不再读写 `HANHOU=` 或单位 `MIL/WU` ScriptData；`HanChronicleData` 迁移优先读取
+    `PlayerFief` 状态，`HanChronicleHUD` 诊断不再解析 `HANHOU=`。
+  - 行为修正：褫夺后重封不再因为 `RecordEnfeoffment` 返回“已计过”而失败；重封不会重复增加
+    `WAR_HOU`。
+  - 无头验证：封侯 CRUD、`HANHOU=` 迁移、存读档、册封/失地/修复/褫夺/重封、列侯 `MIL_12`
+    授予与撤销、不写 ScriptData、编年 `WAR_HOU`/`houMask` 联动、20/90 回合回归。
 
 ---
 
@@ -391,7 +410,7 @@ B 组已实现（旧 `ScriptData` 键只读，不写回）：
 2. 首次访问该单位时惰性迁移：解析旧 `ScriptData`，写入点数并按 `PromotionRankLadders.LegacyPointsKey/LegacyRankKey` 补发晋升；
    旧档没有任何记录时按 `PromotionRankBirths` 补发（替代旧 `EnsureElite`）。
 3. `CvPlayer` 的状态串在 `Read/Write` 末尾显式读写，`g_CurrentCvPlayerVersion` 16→17（B 组）/
-   17→18（E 组编年）/ 18→19（E 组政策槽位）。
+   17→18（E 组编年）/ 18→19（E 组政策槽位）/ 19→20（F1 封侯）。
 4. 迁移不修改旧 `ScriptData`；B 组不再有任何 Lua 写入 `PTS/MIL/WU/CONV`。
 
 E 组 E3a 已实现（旧按键由 `CvPlayerChronicle` 首次访问时惰性迁移，旧键只读）：
@@ -412,12 +431,18 @@ E 组 E3b 已实现（旧政策槽位键由 `CvPolicySlots` 首次访问时惰�
 | `HANCHRON_POLBASE=` | 已自动补齐的基线进度 | 同上 |
 | `HANCHRON_POL_INIT=` | 是否已初始化 | 同上 |
 
+F1 已实现（旧封侯名单由 `CvPlayerFief` 首次访问时惰性迁移，旧键只读）：
+
+| 键 | 内容 | 迁移后的位置 |
+|---|---|---|
+| `HANHOU=` | 当前封侯名单（槽位、县/郡键、坐标、开国单位、状态、失地回合） | `CvPlayer::m_strPlayerFiefState` |
+
 尚未迁移（仍为规划）：
 
 | 键 | 内容 | 未来位置 |
 |---|---|---|
 | `HANEVT=` / `HANEVTQ=` / `HANVAR=` | 事件状态 | C++ 成员 |
-| `HANHOU=` / `HANBOX=` | 侯 / 遗物 | C++ 成员 |
+| `HANBOX=` | 遗物掩码 | C++ 成员 |
 
 ---
 
@@ -425,7 +450,7 @@ E 组 E3b 已实现（旧政策槽位键由 `CvPolicySlots` 首次访问时惰�
 
 1. **列只增不改**：加列必须带默认值；改名/改语义/改类型禁止，只能新列 + 新版本号
 2. 本批不升 `MOD_DLL_VERSION_NUMBER` / 模组 `ModVersion`（保持 DLL 170、MPDLL v70、SP v11）；
-   仅因 `CvPlayer` 新增持久化计数器/编年/政策槽位状态字段，把引擎自带存档版本 `g_CurrentCvPlayerVersion` 16→19，用于旧档读取兼容
+   仅因 `CvPlayer` 新增持久化计数器/编年/政策槽位/封侯状态字段，把引擎自带存档版本 `g_CurrentCvPlayerVersion` 16→20，用于旧档读取兼容
 3. `MOD_DLL_GUID` 永远不动
 4. 汉模组对 MPDLL 的依赖保持 `minversion="69"`，不改
 5. 发布物不带 `.pdb`
@@ -463,6 +488,8 @@ E 组 E3b 已实现（旧政策槽位键由 `CvPolicySlots` 首次访问时惰�
 | `PlayerChronicle_Counters` / `Tiers` / `TierValues` / `TierPolicies` / `LegacyKeys` | 子表 | 挂在 `PlayerChronicles` 上的计分、层级、旧档等规则 |
 | `PolicySlotSets` | 主表 | 通用政策槽位集合定义，明确属于政策槽位系统 |
 | `PolicySlotSet_Options` / `Unlocks` / `Baseline` / `TurnEffects` / `PromotionSync` / `LegacyKeys` | 子表 | 挂在 `PolicySlotSets` 上的选项、解锁、基线、回合效果、晋升同步和旧档键规则 |
+| `PlayerFiefs` | 主表 | 通用玩家封地/封侯定义，明确属于封侯系统 |
+| `PlayerFief_LegacyKeys` | 子表 | 挂在 `PlayerFiefs` 上的旧 ScriptData 键映射 |
 
 结论：**硬规范（挂靠表父表_子概念、独立表 PascalCase、列 camelCase、外键写法、通用表不带 HAN_ 前缀）都符合**。
 本次已把独立表统一为复数：
