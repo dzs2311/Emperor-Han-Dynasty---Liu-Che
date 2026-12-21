@@ -1,0 +1,1813 @@
+{
+ "source": "t109_manual body -> Player[0]:GetScriptData()",
+ "counters": {
+  "WAR_HOU": 2,
+  "WAR_CITY": 18,
+  "WAR_ELITE": 1,
+  "WAR_LEVEL": 322,
+  "SVC_WONDER": 22,
+  "SVC_NWONDER": 20,
+  "SVC_ALLY": 11,
+  "SVC_GP": 32,
+  "SVC_CITY": 10,
+  "SVC_EVENT": 71
+ },
+ "war": [
+  {
+   "key": "WAR_HOU",
+   "label": "封侯",
+   "count": 2,
+   "cap": 7,
+   "points": 4,
+   "pts": 8
+  },
+  {
+   "key": "WAR_CITY",
+   "label": "取城",
+   "count": 18,
+   "cap": 30,
+   "points": 1,
+   "pts": 18
+  },
+  {
+   "key": "WAR_ELITE",
+   "label": "精锐",
+   "count": 1,
+   "cap": 20,
+   "points": 2,
+   "pts": 2
+  },
+  {
+   "key": "WAR_LEVEL",
+   "label": "等级",
+   "count": 322,
+   "cap": 40,
+   "points": 1,
+   "pts": 40
+  }
+ ],
+ "svc": [
+  {
+   "key": "SVC_WONDER",
+   "label": "世界奇观",
+   "count": 22,
+   "cap": 45,
+   "points": 1,
+   "pts": 22.0
+  },
+  {
+   "key": "SVC_NWONDER",
+   "label": "国家奇观",
+   "count": 20,
+   "cap": 12,
+   "points": 0.5,
+   "pts": 6.0
+  },
+  {
+   "key": "SVC_ALLY",
+   "label": "城邦盟友",
+   "count": 11,
+   "cap": 16,
+   "points": 1,
+   "pts": 11
+  },
+  {
+   "key": "SVC_GP",
+   "label": "伟人",
+   "count": 32,
+   "cap": 25,
+   "points": 1,
+   "pts": 25
+  },
+  {
+   "key": "SVC_CITY",
+   "label": "建城",
+   "count": 10,
+   "cap": 12,
+   "points": 1,
+   "pts": 10
+  },
+  {
+   "key": "SVC_EVENT",
+   "label": "编年事件",
+   "count": 71,
+   "cap": 53,
+   "points": 0.5,
+   "pts": 26.5
+  }
+ ],
+ "points_total": 168.5,
+ "era_index": 8,
+ "era_name": "太始",
+ "era_threshold": 160,
+ "next_era": {
+  "name": "征和",
+  "threshold": 180,
+  "need": 11.5
+ },
+ "eras": [
+  {
+   "name": "建元",
+   "threshold": 0,
+   "reached": true,
+   "current": false,
+   "history": "察举制推行"
+  },
+  {
+   "name": "元光",
+   "threshold": 24,
+   "reached": true,
+   "current": false,
+   "history": "马邑之谋"
+  },
+  {
+   "name": "元朔",
+   "threshold": 42,
+   "reached": true,
+   "current": false,
+   "history": "卫青收河南地"
+  },
+  {
+   "name": "元狩",
+   "threshold": 60,
+   "reached": true,
+   "current": false,
+   "history": "霍去病封冠军侯"
+  },
+  {
+   "name": "元鼎",
+   "threshold": 80,
+   "reached": true,
+   "current": false,
+   "history": "南越归汉"
+  },
+  {
+   "name": "元封",
+   "threshold": 102,
+   "reached": true,
+   "current": false,
+   "history": "封禅泰山"
+  },
+  {
+   "name": "太初",
+   "threshold": 120,
+   "reached": true,
+   "current": false,
+   "history": "大宛之战"
+  },
+  {
+   "name": "天汉",
+   "threshold": 140,
+   "reached": true,
+   "current": false,
+   "history": "李陵降匈、苏武牧羊"
+  },
+  {
+   "name": "太始",
+   "threshold": 160,
+   "reached": true,
+   "current": true,
+   "history": "西域都护成形"
+  },
+  {
+   "name": "征和",
+   "threshold": 180,
+   "reached": false,
+   "current": false,
+   "history": "巫蛊之祸"
+  },
+  {
+   "name": "后元",
+   "threshold": 208,
+   "reached": false,
+   "current": false,
+   "history": "轮台诏"
+  }
+ ],
+ "era_saved": "8",
+ "policies": [
+  {
+   "idx": 3,
+   "name": "盐铁官营"
+  },
+  {
+   "idx": 2,
+   "name": "推恩令"
+  },
+  {
+   "idx": 7,
+   "name": "苏武持节"
+  },
+  {
+   "idx": -1,
+   "name": ""
+  }
+ ],
+ "policy_base": "2",
+ "relics": [
+  {
+   "id": "T01",
+   "n": 1,
+   "name": "赤帝子斩蛇剑",
+   "owned": true
+  },
+  {
+   "id": "T03",
+   "n": 3,
+   "name": "王莽头",
+   "owned": true
+  },
+  {
+   "id": "T04",
+   "n": 4,
+   "name": "受命于天",
+   "owned": true
+  },
+  {
+   "id": "T05",
+   "n": 5,
+   "name": "苏武持节",
+   "owned": true
+  },
+  {
+   "id": "T06",
+   "n": 6,
+   "name": "铜虎符",
+   "owned": true
+  },
+  {
+   "id": "T08",
+   "n": 8,
+   "name": "祭天金人",
+   "owned": true
+  },
+  {
+   "id": "T09",
+   "n": 9,
+   "name": "泗水捞鼎",
+   "owned": true
+  },
+  {
+   "id": "T02",
+   "n": 2,
+   "name": "素纱襌衣",
+   "owned": false
+  },
+  {
+   "id": "T07",
+   "n": 7,
+   "name": "长信宫灯",
+   "owned": true
+  },
+  {
+   "id": "T10",
+   "n": 10,
+   "name": "玉匣金缕",
+   "owned": false
+  }
+ ],
+ "owned_relics": [
+  {
+   "id": "T01",
+   "n": 1,
+   "name": "赤帝子斩蛇剑",
+   "owned": true
+  },
+  {
+   "id": "T03",
+   "n": 3,
+   "name": "王莽头",
+   "owned": true
+  },
+  {
+   "id": "T04",
+   "n": 4,
+   "name": "受命于天",
+   "owned": true
+  },
+  {
+   "id": "T05",
+   "n": 5,
+   "name": "苏武持节",
+   "owned": true
+  },
+  {
+   "id": "T06",
+   "n": 6,
+   "name": "铜虎符",
+   "owned": true
+  },
+  {
+   "id": "T08",
+   "n": 8,
+   "name": "祭天金人",
+   "owned": true
+  },
+  {
+   "id": "T09",
+   "n": 9,
+   "name": "泗水捞鼎",
+   "owned": true
+  },
+  {
+   "id": "T07",
+   "n": 7,
+   "name": "长信宫灯",
+   "owned": true
+  }
+ ],
+ "missing_relics": [
+  {
+   "id": "T02",
+   "n": 2,
+   "name": "素纱襌衣",
+   "owned": false
+  },
+  {
+   "id": "T10",
+   "n": 10,
+   "name": "玉匣金缕",
+   "owned": false
+  }
+ ],
+ "relic_mask": 509,
+ "fiefs": [
+  {
+   "slot": 2,
+   "county": "武安",
+   "jun": "赵国",
+   "x": 47,
+   "y": 26,
+   "founder": 671780,
+   "founderType": 242,
+   "state": "NORMAL",
+   "lostTurn": 0,
+   "countyKey": "TXT_KEY_HAN_HOU_J11_C01",
+   "junKey": "TXT_KEY_HAN_HOU_J11"
+  },
+  {
+   "slot": 3,
+   "county": "榆次",
+   "jun": "太原郡",
+   "x": 63,
+   "y": 29,
+   "founder": 2564156,
+   "founderType": 103,
+   "state": "NORMAL",
+   "lostTurn": 0,
+   "countyKey": "TXT_KEY_HAN_HOU_J20_C01",
+   "junKey": "TXT_KEY_HAN_HOU_J20"
+  }
+ ],
+ "var": {
+  "c_captured": 18,
+  "c_founded": 11,
+  "c_kills": 289,
+  "c_lost": 13,
+  "c_peaces": 4,
+  "f_garden": 1,
+  "f_granary": 1,
+  "f_monument": 1,
+  "f_mounted": 1,
+  "f_temple": 1,
+  "f_tradeRoute": 1,
+  "f_wonder": 1,
+  "fe_garden": 7,
+  "fe_granary": 7,
+  "fe_monument": 8,
+  "fe_mounted": 2,
+  "fe_temple": 8,
+  "fe_tradeRoute": 0,
+  "fe_wonder": 8
+ },
+ "queue": [],
+ "events_done": [
+  {
+   "id": "JY2",
+   "opt": 1,
+   "turn": 0,
+   "opt_label": "甲",
+   "choice": "长揖直谏",
+   "tip": "长揖直谏\n 文化 +#N#",
+   "poemname": "大隐金门者",
+   "title": "东方朔上书",
+   "era": "建元",
+   "src": "唐·李白·玉壶吟",
+   "poem": "世人不识东方朔，\n大隐金门是谪仙。",
+   "trig": "首项政策",
+   "a_phrase": "长揖直谏",
+   "b_phrase": "举贤对策",
+   "a_tip": "长揖直谏\n 文化 +#N#",
+   "b_tip": "举贤对策\n 科技 +#N#"
+  },
+  {
+   "id": "JY6",
+   "opt": 1,
+   "turn": 4,
+   "opt_label": "甲",
+   "choice": "招致方士",
+   "tip": "招致方士\n 信仰 +#N#",
+   "poemname": "昼短苦夜长",
+   "title": "淮南王求仙",
+   "era": "建元",
+   "src": "古诗十九首·生年不满百",
+   "poem": "生年不满百，常怀千岁忧。\n昼短苦夜长，何不秉烛游。",
+   "trig": "建成首座神庙",
+   "a_phrase": "招致方士",
+   "b_phrase": "著书立言",
+   "a_tip": "招致方士\n 信仰 +#N#",
+   "b_tip": "著书立言\n 黄金时代 +6 回合"
+  },
+  {
+   "id": "YS2",
+   "opt": 2,
+   "turn": 5,
+   "opt_label": "乙",
+   "choice": "通商互市",
+   "tip": "通商互市\n首都赠送「马厩」",
+   "poemname": "无处问张骞",
+   "title": "张骞初凿空",
+   "era": "元朔",
+   "src": "唐·杜甫·有感",
+   "poem": "乘槎消息近，\n无处问张骞。",
+   "trig": "与城邦结盟 1 个",
+   "a_phrase": "凿空西域",
+   "b_phrase": "通商互市",
+   "a_tip": "凿空西域\n 各城邦影响力 +#N#",
+   "b_tip": "通商互市\n首都赠送「马厩」"
+  },
+  {
+   "id": "YF2",
+   "opt": 2,
+   "turn": 6,
+   "opt_label": "乙",
+   "choice": "歌舞倾城",
+   "tip": "歌舞倾城\n宝物「素纱襌衣」",
+   "poemname": "北方有佳人",
+   "title": "李延年新声",
+   "era": "元封",
+   "src": "汉·李延年·北方有佳人",
+   "poem": "北方有佳人，绝世而独立。\n一顾倾人城，再顾倾人国。",
+   "trig": "与 3 个城邦结盟",
+   "a_phrase": "新声变曲",
+   "b_phrase": "歌舞倾城",
+   "a_tip": "新声变曲\n 文化 +#N#",
+   "b_tip": "歌舞倾城\n宝物「素纱襌衣」"
+  },
+  {
+   "id": "YD2",
+   "opt": 1,
+   "turn": 7,
+   "opt_label": "甲",
+   "choice": "池象神山",
+   "tip": "池象神山\n 首都产能 +#N#",
+   "poemname": "太液芙蓉开",
+   "title": "太液池三山",
+   "era": "元鼎",
+   "src": "唐·白居易·长恨歌",
+   "poem": "太液芙蓉未央柳，\n芙蓉如面柳如眉。",
+   "trig": "拥有 2 座世界奇观",
+   "a_phrase": "池象神山",
+   "b_phrase": "泛舟太液",
+   "a_tip": "池象神山\n 首都产能 +#N#",
+   "b_tip": "泛舟太液\n 黄金时代 +6 回合"
+  },
+  {
+   "id": "JY5",
+   "opt": 1,
+   "turn": 8,
+   "opt_label": "甲",
+   "choice": "歌筵承宠",
+   "tip": "歌筵承宠\n 信仰 +#N#",
+   "poemname": "卫娘发薄时",
+   "title": "卫子夫为后",
+   "era": "建元",
+   "src": "唐·李贺·浩歌",
+   "poem": "漏催水咽玉蟾蜍，\n卫娘发薄不胜梳。",
+   "trig": "采纳 3 项政策",
+   "a_phrase": "歌筵承宠",
+   "b_phrase": "椒房专宠",
+   "a_tip": "歌筵承宠\n 信仰 +#N#",
+   "b_tip": "椒房专宠\n 金钱 +#N#"
+  },
+  {
+   "id": "JY1",
+   "opt": 2,
+   "turn": 9,
+   "opt_label": "乙",
+   "choice": "击筑自歌",
+   "tip": "击筑自歌\n宝物「赤帝子斩蛇剑」",
+   "poemname": "大风起兮日",
+   "title": "高祖歌大风",
+   "era": "建元",
+   "src": "汉·刘邦·大风歌",
+   "poem": "大风起兮云飞扬，威加海内兮归故乡。\n安得猛士兮守四方！",
+   "trig": "建成首座纪念碑",
+   "a_phrase": "置酒沛宫",
+   "b_phrase": "击筑自歌",
+   "a_tip": "置酒沛宫\n 文化 +#N#",
+   "b_tip": "击筑自歌\n宝物「赤帝子斩蛇剑」"
+  },
+  {
+   "id": "TC1",
+   "opt": 1,
+   "turn": 10,
+   "opt_label": "甲",
+   "choice": "天马西来",
+   "tip": "天马西来\n骑乘与装甲单位（现有与未来）获得晋升：西极天马",
+   "poemname": "天马徕西极",
+   "title": "汗血马入汉",
+   "era": "太初",
+   "src": "汉·汉武帝·天马歌",
+   "poem": "天马徕，从西极，\n涉流沙，九夷服。",
+   "trig": "拥有马资源 ≥ 3",
+   "a_phrase": "天马西来",
+   "b_phrase": "悬弓纪功",
+   "a_tip": "天马西来\n骑乘与装甲单位（现有与未来）获得晋升：西极天马",
+   "b_tip": "悬弓纪功\n赠送「乌孙弓骑兵」"
+  },
+  {
+   "id": "JY3",
+   "opt": 2,
+   "turn": 11,
+   "opt_label": "乙",
+   "choice": "琴心相挑",
+   "tip": "琴心相挑\n 文化 +#N#",
+   "poemname": "皑如山上雪",
+   "title": "卓文君当垆",
+   "era": "建元",
+   "src": "汉·卓文君·白头吟",
+   "poem": "皑如山上雪，皎若云间月。\n闻君有两意，故来相决绝。",
+   "trig": "建立首条商路",
+   "a_phrase": "临邛卖酒",
+   "b_phrase": "琴心相挑",
+   "a_tip": "临邛卖酒\n 金钱 +#N#",
+   "b_tip": "琴心相挑\n 文化 +#N#"
+  },
+  {
+   "id": "YD4",
+   "opt": 1,
+   "turn": 12,
+   "opt_label": "甲",
+   "choice": "横汾击棹",
+   "tip": "横汾击棹\n 文化 +#N#",
+   "poemname": "秋风起兮时",
+   "title": "武帝秋风辞",
+   "era": "元鼎",
+   "src": "汉·汉武帝·秋风辞",
+   "poem": "秋风起兮白云飞，\n草木黄落兮雁南归。",
+   "trig": "研究 5 项科技",
+   "a_phrase": "横汾击棹",
+   "b_phrase": "玉印传家",
+   "a_tip": "横汾击棹\n 文化 +#N#",
+   "b_tip": "玉印传家\n 科技 +#N#"
+  },
+  {
+   "id": "YS5",
+   "opt": 2,
+   "turn": 15,
+   "opt_label": "乙",
+   "choice": "拜为太守",
+   "tip": "拜为太守\n 科技 +#N#",
+   "poemname": "会稽愚妇轻",
+   "title": "朱买臣负薪",
+   "era": "元朔",
+   "src": "唐·李白·南陵别儿童入京",
+   "poem": "会稽愚妇轻买臣，\n余亦辞家西入秦。",
+   "trig": "建成首座粮仓",
+   "a_phrase": "负薪读书",
+   "b_phrase": "拜为太守",
+   "a_tip": "负薪读书\n 金钱 +#N#",
+   "b_tip": "拜为太守\n 科技 +#N#"
+  },
+  {
+   "id": "YF5",
+   "opt": 2,
+   "turn": 17,
+   "opt_label": "乙",
+   "choice": "均输平准",
+   "tip": "均输平准\n 首都产能 +#N#",
+   "poemname": "盐商十五年",
+   "title": "盐铁均输法",
+   "era": "元封",
+   "src": "唐·白居易·盐商妇",
+   "poem": "婿作盐商十五年，\n不属州县属天子。",
+   "trig": "金钱 ≥ 800",
+   "a_phrase": "尽榷盐铁",
+   "b_phrase": "均输平准",
+   "a_tip": "尽榷盐铁\n首都赠送「市场」",
+   "b_tip": "均输平准\n 首都产能 +#N#"
+  },
+  {
+   "id": "YS3",
+   "opt": 1,
+   "turn": 18,
+   "opt_label": "甲",
+   "choice": "设坛问神",
+   "tip": "设坛问神\n 信仰 +#N#",
+   "poemname": "夜半虚前席",
+   "title": "宣室问鬼神",
+   "era": "元朔",
+   "src": "唐·李商隐·贾生",
+   "poem": "可怜夜半虚前席，\n不问苍生问鬼神。",
+   "trig": "建成 2 座神庙",
+   "a_phrase": "设坛问神",
+   "b_phrase": "受厘宣室",
+   "a_tip": "设坛问神\n 信仰 +#N#",
+   "b_tip": "受厘宣室\n 科技 +#N#"
+  },
+  {
+   "id": "TC2",
+   "opt": 2,
+   "turn": 19,
+   "opt_label": "乙",
+   "choice": "宝鼎镇国",
+   "tip": "宝鼎镇国\n宝物「泗水捞鼎」",
+   "poemname": "宝鼎出兮时",
+   "title": "汾阴得宝鼎",
+   "era": "太初",
+   "src": "汉·汉武帝·宝鼎歌",
+   "poem": "宝鼎出兮白麟至，\n渥洼水兮出天马。",
+   "trig": "建成 3 座神庙",
+   "a_phrase": "迎鼎甘泉",
+   "b_phrase": "宝鼎镇国",
+   "a_tip": "迎鼎甘泉\n 信仰 +#N#",
+   "b_tip": "宝鼎镇国\n宝物「泗水捞鼎」"
+  },
+  {
+   "id": "HY4",
+   "opt": 1,
+   "turn": 20,
+   "opt_label": "甲",
+   "choice": "弦歌感人",
+   "tip": "弦歌感人\n 文化 +#N#",
+   "poemname": "西北有高楼",
+   "title": "知音何处寻",
+   "era": "后元",
+   "src": "古诗十九首·西北有高楼",
+   "poem": "西北有高楼，上与浮云齐。\n上有弦歌声，音响一何悲。",
+   "trig": "拥有 4 座世界奇观",
+   "a_phrase": "弦歌感人",
+   "b_phrase": "知音难遇",
+   "a_tip": "弦歌感人\n 文化 +#N#",
+   "b_tip": "知音难遇\n 大音乐家点 +#N#"
+  },
+  {
+   "id": "YF4",
+   "opt": 2,
+   "turn": 21,
+   "opt_label": "乙",
+   "choice": "藏简秘阁",
+   "tip": "藏简秘阁\n 文化 +#N#",
+   "poemname": "少壮不努力",
+   "title": "劝学惜寸阴",
+   "era": "元封",
+   "src": "汉乐府·长歌行",
+   "poem": "百川东到海，何时复西归？\n少壮不努力，老大徒伤悲。",
+   "trig": "研究 8 项科技",
+   "a_phrase": "劝学兴教",
+   "b_phrase": "藏简秘阁",
+   "a_tip": "劝学兴教\n 科技 +#N#",
+   "b_tip": "藏简秘阁\n 文化 +#N#"
+  },
+  {
+   "id": "TS2",
+   "opt": 2,
+   "turn": 22,
+   "opt_label": "乙",
+   "choice": "照镜怀人",
+   "tip": "照镜怀人\n宝物「长信宫灯」",
+   "poemname": "新裂齐纨素",
+   "title": "班婕妤退居",
+   "era": "太始",
+   "src": "汉·班婕妤·怨歌行",
+   "poem": "新裂齐纨素，鲜洁如霜雪。\n裁为合欢扇，团团似明月。",
+   "trig": "政策数 ≥ 8",
+   "a_phrase": "纨扇题诗",
+   "b_phrase": "照镜怀人",
+   "a_tip": "纨扇题诗\n 文化 +#N#",
+   "b_tip": "照镜怀人\n宝物「长信宫灯」"
+  },
+  {
+   "id": "JY4",
+   "opt": 1,
+   "turn": 23,
+   "opt_label": "甲",
+   "choice": "采桑城南",
+   "tip": "采桑城南\n 首都人口 +#N#",
+   "poemname": "日出东南隅",
+   "title": "罗敷采桑时",
+   "era": "建元",
+   "src": "汉乐府·陌上桑",
+   "poem": "日出东南隅，照我秦氏楼。\n秦氏有好女，自名为罗敷。",
+   "trig": "拥有 3 座城市",
+   "a_phrase": "采桑城南",
+   "b_phrase": "陌上逢迎",
+   "a_tip": "采桑城南\n 首都人口 +#N#",
+   "b_tip": "陌上逢迎\n 黄金时代 +6 回合"
+  },
+  {
+   "id": "ZH2",
+   "opt": 1,
+   "turn": 30,
+   "opt_label": "甲",
+   "choice": "君臣联句",
+   "tip": "君臣联句\n 文化 +#N#",
+   "poemname": "日月星辰和",
+   "title": "柏梁台联句",
+   "era": "征和",
+   "src": "汉·汉武帝·柏梁台诗",
+   "poem": "日月星辰和四时，\n骖驾驷马从梁来。",
+   "trig": "政策数 ≥ 12",
+   "a_phrase": "君臣联句",
+   "b_phrase": "登台赋诗",
+   "a_tip": "君臣联句\n 文化 +#N#",
+   "b_tip": "登台赋诗\n 金钱 +#N#"
+  },
+  {
+   "id": "YS6",
+   "opt": 1,
+   "turn": 31,
+   "opt_label": "甲",
+   "choice": "分封子弟",
+   "tip": "分封子弟\n 金钱 +#N#",
+   "poemname": "长安有狭斜",
+   "title": "推恩令初下",
+   "era": "元朔",
+   "src": "汉乐府·长安有狭斜行",
+   "poem": "长安有狭斜，\n狭斜不容车。",
+   "trig": "拥有 4 座城市",
+   "a_phrase": "分封子弟",
+   "b_phrase": "削其国邑",
+   "a_tip": "分封子弟\n 金钱 +#N#",
+   "b_tip": "削其国邑\n 科技 +#N#"
+  },
+  {
+   "id": "ZH5",
+   "opt": 1,
+   "turn": 35,
+   "opt_label": "甲",
+   "choice": "忍辱著书",
+   "tip": "忍辱著书\n 文化 +#N#",
+   "poemname": "史家之绝唱",
+   "title": "司马迁著书",
+   "era": "征和",
+   "src": "鲁迅·汉文学史纲要",
+   "poem": "史家之绝唱，\n无韵之离骚。",
+   "trig": "政策数 ≥ 16",
+   "a_phrase": "忍辱著书",
+   "b_phrase": "藏之名山",
+   "a_tip": "忍辱著书\n 文化 +#N#",
+   "b_tip": "藏之名山\n 科技 +#N#"
+  },
+  {
+   "id": "YX3",
+   "opt": 1,
+   "turn": 37,
+   "opt_label": "甲",
+   "choice": "开仓赈饥",
+   "tip": "开仓赈饥\n 首都人口 +#N#",
+   "poemname": "出东门不顾",
+   "title": "贫士迫饥寒",
+   "era": "元狩",
+   "src": "汉乐府·东门行",
+   "poem": "出东门，不顾归；\n来入门，怅欲悲。",
+   "trig": "拥有 5 座城市",
+   "a_phrase": "开仓赈饥",
+   "b_phrase": "赐帛赡贫",
+   "a_tip": "开仓赈饥\n 首都人口 +#N#",
+   "b_tip": "赐帛赡贫\n 金钱 +#N#"
+  },
+  {
+   "id": "YD3",
+   "opt": 2,
+   "turn": 45,
+   "opt_label": "乙",
+   "choice": "鱼戏莲叶",
+   "tip": "鱼戏莲叶\n 金钱 +#N#",
+   "poemname": "江南可采莲",
+   "title": "江南采莲时",
+   "era": "元鼎",
+   "src": "汉乐府·江南",
+   "poem": "江南可采莲，莲叶何田田。\n鱼戏莲叶间。",
+   "trig": "拥有 5 个同盟城邦",
+   "a_phrase": "采莲南塘",
+   "b_phrase": "鱼戏莲叶",
+   "a_tip": "采莲南塘\n 首都人口 +#N#",
+   "b_tip": "鱼戏莲叶\n 金钱 +#N#"
+  },
+  {
+   "id": "YG1",
+   "opt": 2,
+   "turn": 46,
+   "opt_label": "乙",
+   "choice": "胡马不度",
+   "tip": "胡马不度\n 黄金时代 +6 回合",
+   "poemname": "龙城飞将在",
+   "title": "李广出雁门",
+   "era": "元光",
+   "src": "唐·王昌龄·出塞",
+   "poem": "秦时明月汉时关，万里长征人未还。\n但使龙城飞将在，不教胡马度阴山。",
+   "trig": "击杀 10 个敌方单位",
+   "a_phrase": "林暗引弓",
+   "b_phrase": "胡马不度",
+   "a_tip": "林暗引弓\n战功 +3",
+   "b_tip": "胡马不度\n 黄金时代 +6 回合"
+  },
+  {
+   "id": "TH1",
+   "opt": 2,
+   "turn": 47,
+   "opt_label": "乙",
+   "choice": "符节归汉",
+   "tip": "符节归汉\n宝物「苏武持节」",
+   "poemname": "陇上羊归时",
+   "title": "苏武牧北海",
+   "era": "天汉",
+   "src": "唐·温庭筠·苏武庙",
+   "poem": "云边雁断胡天月，\n陇上羊归塞草烟。",
+   "trig": "拥有 9 个同盟城邦",
+   "a_phrase": "持节不屈",
+   "b_phrase": "符节归汉",
+   "a_tip": "持节不屈\n 各城邦影响力 +#N#",
+   "b_tip": "符节归汉\n宝物「苏武持节」"
+  },
+  {
+   "id": "YG2",
+   "opt": 1,
+   "turn": 48,
+   "opt_label": "甲",
+   "choice": "简选良家",
+   "tip": "简选良家\n近战、弓弩、骑乘与装甲单位（现有与未来）获得晋升：六郡良家子",
+   "poemname": "牙璋辞凤阙",
+   "title": "卫青出上谷",
+   "era": "元光",
+   "src": "唐·杨炯·从军行",
+   "poem": "牙璋辞凤阙，\n铁骑绕龙城。",
+   "trig": "首建骑乘单位",
+   "a_phrase": "简选良家",
+   "b_phrase": "赏功酬劳",
+   "a_tip": "简选良家\n近战、弓弩、骑乘与装甲单位（现有与未来）获得晋升：六郡良家子",
+   "b_tip": "赏功酬劳\n战功 +5"
+  },
+  {
+   "id": "YD1",
+   "opt": 2,
+   "turn": 58,
+   "opt_label": "乙",
+   "choice": "凿地通渠",
+   "tip": "凿地通渠\n 首都产能 +#N#",
+   "poemname": "昆明池水功",
+   "title": "昆明池初成",
+   "era": "元鼎",
+   "src": "唐·杜甫·秋兴八首",
+   "poem": "昆明池水汉时功，\n武帝旌旗在眼中。",
+   "trig": "拥有 7 座城市",
+   "a_phrase": "穿池习战",
+   "b_phrase": "凿地通渠",
+   "a_tip": "穿池习战\n首都赠送「粮仓」",
+   "b_tip": "凿地通渠\n 首都产能 +#N#"
+  },
+  {
+   "id": "ZH1",
+   "opt": 1,
+   "turn": 61,
+   "opt_label": "甲",
+   "choice": "负薪塞河",
+   "tip": "负薪塞河\n 首都人口 +#N#",
+   "poemname": "瓠子决兮时",
+   "title": "瓠子治黄河",
+   "era": "征和",
+   "src": "汉·汉武帝·瓠子歌",
+   "poem": "瓠子决兮将奈何，\n皓皓旰旰兮闾殚为河。",
+   "trig": "拥有 9 座城市",
+   "a_phrase": "负薪塞河",
+   "b_phrase": "沉璧祷神",
+   "a_tip": "负薪塞河\n 首都人口 +#N#",
+   "b_tip": "沉璧祷神\n首都赠送「引水渠」"
+  },
+  {
+   "id": "YF3",
+   "opt": 1,
+   "turn": 62,
+   "opt_label": "甲",
+   "choice": "金屋贮娇",
+   "tip": "金屋贮娇\n 金钱 +#N#",
+   "poemname": "金屋无人时",
+   "title": "金屋藏娇事",
+   "era": "元封",
+   "src": "唐·李白·长门怨",
+   "poem": "天回北斗挂西楼，\n金屋无人萤火流。",
+   "trig": "首都人口 ≥ 15",
+   "a_phrase": "金屋贮娇",
+   "b_phrase": "立为皇后",
+   "a_tip": "金屋贮娇\n 金钱 +#N#",
+   "b_tip": "立为皇后\n 信仰 +#N#"
+  },
+  {
+   "id": "YS1",
+   "opt": 2,
+   "turn": 69,
+   "opt_label": "乙",
+   "choice": "开道置吏",
+   "tip": "开道置吏\n宝物「铜虎符」",
+   "poemname": "直到夜郎西",
+   "title": "唐蒙通夜郎",
+   "era": "元朔",
+   "src": "唐·李白·闻王昌龄左迁龙标",
+   "poem": "我寄愁心与明月，\n随君直到夜郎西。",
+   "trig": "与任意文明宣战",
+   "a_phrase": "远通夜郎",
+   "b_phrase": "开道置吏",
+   "a_tip": "远通夜郎\n 各城邦影响力 +#N#",
+   "b_tip": "开道置吏\n宝物「铜虎符」"
+  },
+  {
+   "id": "YX1",
+   "opt": 1,
+   "turn": 70,
+   "opt_label": "甲",
+   "choice": "封山勒石",
+   "tip": "封山勒石\n战功 +5",
+   "poemname": "封狼居胥处",
+   "title": "霍去病出塞",
+   "era": "元狩",
+   "src": "宋·辛弃疾·永遇乐",
+   "poem": "元嘉草草，封狼居胥，\n赢得仓皇北顾。",
+   "trig": "击杀 25 个敌方单位",
+   "a_phrase": "封山勒石",
+   "b_phrase": "玄甲入藏",
+   "a_tip": "封山勒石\n战功 +5",
+   "b_tip": "玄甲入藏\n 黄金时代 +6 回合"
+  },
+  {
+   "id": "TC5",
+   "opt": 1,
+   "turn": 71,
+   "opt_label": "甲",
+   "choice": "远征大宛",
+   "tip": "远征大宛\n战功 +5",
+   "poemname": "空见蒲桃入",
+   "title": "贰师伐大宛",
+   "era": "太初",
+   "src": "唐·李颀·古从军行",
+   "poem": "年年战骨埋荒外，\n空见蒲桃入汉家。",
+   "trig": "击杀 40 个敌方单位",
+   "a_phrase": "远征大宛",
+   "b_phrase": "取其天马",
+   "a_tip": "远征大宛\n战功 +5",
+   "b_tip": "取其天马\n赠送「乌孙弓骑兵」"
+  },
+  {
+   "id": "ZH3",
+   "opt": 2,
+   "turn": 72,
+   "opt_label": "乙",
+   "choice": "遗所思兮",
+   "tip": "遗所思兮\n 金钱 +#N#",
+   "poemname": "涉江采芙蓉",
+   "title": "采芳寄所思",
+   "era": "征和",
+   "src": "古诗十九首·涉江采芙蓉",
+   "poem": "涉江采芙蓉，兰泽多芳草。\n采之欲遗谁，所思在远道。",
+   "trig": "拥有 12 座城市",
+   "a_phrase": "涉江采芳",
+   "b_phrase": "遗所思兮",
+   "a_tip": "涉江采芳\n 信仰 +#N#",
+   "b_tip": "遗所思兮\n 金钱 +#N#"
+  },
+  {
+   "id": "HY3",
+   "opt": 2,
+   "turn": 78,
+   "opt_label": "乙",
+   "choice": "园柳郁青",
+   "tip": "园柳郁青\n 文化 +#N#",
+   "poemname": "青青河畔草",
+   "title": "思妇望远人",
+   "era": "后元",
+   "src": "古诗十九首·青青河畔草",
+   "poem": "青青河畔草，郁郁园中柳。\n盈盈楼上女，皎皎当窗牖。",
+   "trig": "首都人口 ≥ 20",
+   "a_phrase": "登楼远望",
+   "b_phrase": "园柳郁青",
+   "a_tip": "登楼远望\n 首都人口 +#N#",
+   "b_tip": "园柳郁青\n 文化 +#N#"
+  },
+  {
+   "id": "YG3",
+   "opt": 1,
+   "turn": 87,
+   "opt_label": "甲",
+   "choice": "献赋陈情",
+   "tip": "献赋陈情\n 文化 +#N#",
+   "poemname": "子虚赋初奏",
+   "title": "相如奏子虚",
+   "era": "元光",
+   "src": "汉·司马相如·子虚赋",
+   "poem": "楚亦有平原广泽游猎之地，\n饶乐若此者乎。",
+   "trig": "建成首座园林",
+   "a_phrase": "献赋陈情",
+   "b_phrase": "擢为郎官",
+   "a_tip": "献赋陈情\n 文化 +#N#",
+   "b_tip": "擢为郎官\n 金钱 +#N#"
+  },
+  {
+   "id": "YF1",
+   "opt": 2,
+   "turn": 88,
+   "opt_label": "乙",
+   "choice": "奉玺受命",
+   "tip": "奉玺受命\n宝物「受命于天」",
+   "poemname": "一览众山小",
+   "title": "封禅泰山礼",
+   "era": "元封",
+   "src": "唐·杜甫·望岳",
+   "poem": "会当凌绝顶，\n一览众山小。",
+   "trig": "进入元封纪年",
+   "a_phrase": "登封泰山",
+   "b_phrase": "奉玺受命",
+   "a_tip": "登封泰山\n 黄金时代 +6 回合",
+   "b_tip": "奉玺受命\n宝物「受命于天」"
+  },
+  {
+   "id": "YX2",
+   "opt": 2,
+   "turn": 93,
+   "opt_label": "乙",
+   "choice": "骋游长杨",
+   "tip": "骋游长杨\n 大工程师点 +#N#",
+   "poemname": "长杨羽猎时",
+   "title": "上林苑校猎",
+   "era": "元狩",
+   "src": "汉·扬雄·长杨赋",
+   "poem": "振师五柞，习马长杨；\n校猎之盛，甲于天下。",
+   "trig": "建成 2 座园林",
+   "a_phrase": "讲武习射",
+   "b_phrase": "骋游长杨",
+   "a_tip": "讲武习射\n全国大军点 +40",
+   "b_tip": "骋游长杨\n 大工程师点 +#N#"
+  },
+  {
+   "id": "TC4",
+   "opt": 1,
+   "turn": 96,
+   "opt_label": "甲",
+   "choice": "山盟海誓",
+   "tip": "山盟海誓\n 各城邦影响力 +#N#",
+   "poemname": "山无陵乃敢",
+   "title": "誓言不相负",
+   "era": "太初",
+   "src": "汉乐府·上邪",
+   "poem": "山无陵，江水为竭，\n冬雷震震，夏雨雪，天地合，乃敢与君绝。",
+   "trig": "与 8 个城邦结盟",
+   "a_phrase": "山盟海誓",
+   "b_phrase": "信义相孚",
+   "a_tip": "山盟海誓\n 各城邦影响力 +#N#",
+   "b_tip": "信义相孚\n 金钱 +#N#"
+  },
+  {
+   "id": "TS4",
+   "opt": 1,
+   "turn": 100,
+   "opt_label": "甲",
+   "choice": "投珠赠远",
+   "tip": "投珠赠远\n 各城邦影响力 +#N#",
+   "poemname": "有所思海南",
+   "title": "相思隔山海",
+   "era": "太始",
+   "src": "汉乐府·有所思",
+   "poem": "有所思，乃在大海南。\n何用问遗君，双珠玳瑁簪。",
+   "trig": "与 10 个城邦结盟",
+   "a_phrase": "投珠赠远",
+   "b_phrase": "烧之扬灰",
+   "a_tip": "投珠赠远\n 各城邦影响力 +#N#",
+   "b_tip": "烧之扬灰\n 黄金时代 +6 回合"
+  },
+  {
+   "id": "YG4",
+   "opt": 1,
+   "turn": 101,
+   "opt_label": "甲",
+   "choice": "抚恤遗属",
+   "tip": "抚恤遗属\n 首都人口 +#N#",
+   "poemname": "战城南郭北",
+   "title": "士卒死塞外",
+   "era": "元光",
+   "src": "汉乐府·战城南",
+   "poem": "战城南，死郭北，\n野死不葬乌可食。",
+   "trig": "累计损失 4 个单位",
+   "a_phrase": "抚恤遗属",
+   "b_phrase": "赙赠钱帛",
+   "a_tip": "抚恤遗属\n 首都人口 +#N#",
+   "b_tip": "赙赠钱帛\n 金钱 +#N#"
+  },
+  {
+   "id": "TC3",
+   "opt": 1,
+   "turn": 102,
+   "opt_label": "甲",
+   "choice": "结发同穴",
+   "tip": "结发同穴\n 大作家点 +#N#",
+   "poemname": "孔雀东南飞",
+   "title": "焦刘殉情事",
+   "era": "太初",
+   "src": "汉乐府·孔雀东南飞",
+   "poem": "孔雀东南飞，五里一徘徊。\n十三能织素，十四学裁衣。",
+   "trig": "达成停战 2 次",
+   "a_phrase": "结发同穴",
+   "b_phrase": "连理相守",
+   "a_tip": "结发同穴\n 大作家点 +#N#",
+   "b_tip": "连理相守\n 金钱 +#N#"
+  },
+  {
+   "id": "YS4",
+   "opt": 1,
+   "turn": 103,
+   "opt_label": "甲",
+   "choice": "录其战功",
+   "tip": "录其战功\n 金钱 +#N#",
+   "poemname": "十五从军征",
+   "title": "老兵还故乡",
+   "era": "元朔",
+   "src": "汉乐府·十五从军征",
+   "poem": "十五从军征，八十始得归。\n道逢乡里人，家中有阿谁。",
+   "trig": "累计损失 8 个单位",
+   "a_phrase": "录其战功",
+   "b_phrase": "免其赋役",
+   "a_tip": "录其战功\n 金钱 +#N#",
+   "b_tip": "免其赋役\n 首都人口 +#N#"
+  },
+  {
+   "id": "TH3",
+   "opt": 2,
+   "turn": 104,
+   "opt_label": "乙",
+   "choice": "保塞请盟",
+   "tip": "保塞请盟\n 文化 +#N#",
+   "poemname": "独留青冢在",
+   "title": "昭君出塞外",
+   "era": "天汉",
+   "src": "唐·杜甫·咏怀古迹",
+   "poem": "一去紫台连朔漠，\n独留青冢向黄昏。",
+   "trig": "达成停战 1 次",
+   "a_phrase": "出塞和亲",
+   "b_phrase": "保塞请盟",
+   "a_tip": "出塞和亲\n 各城邦影响力 +#N#",
+   "b_tip": "保塞请盟\n 文化 +#N#"
+  },
+  {
+   "id": "TS1",
+   "opt": 1,
+   "turn": 105,
+   "opt_label": "甲",
+   "choice": "远嫁乌孙",
+   "tip": "远嫁乌孙\n 各城邦影响力 +#N#",
+   "poemname": "吾家嫁我兮",
+   "title": "细君嫁乌孙",
+   "era": "太始",
+   "src": "汉·刘细君·悲愁歌",
+   "poem": "吾家嫁我兮天一方，\n远托异国兮乌孙王。",
+   "trig": "达成停战 3 次",
+   "a_phrase": "远嫁乌孙",
+   "b_phrase": "设祠望乡",
+   "a_tip": "远嫁乌孙\n 各城邦影响力 +#N#",
+   "b_tip": "设祠望乡\n 信仰 +#N#"
+  },
+  {
+   "id": "YX4",
+   "opt": 2,
+   "turn": 108,
+   "opt_label": "乙",
+   "choice": "立祠致祭",
+   "tip": "立祠致祭\n宝物「祭天金人」",
+   "poemname": "驱车上东门",
+   "title": "人生如朝露",
+   "era": "元狩",
+   "src": "古诗十九首·驱车上东门",
+   "poem": "驱车上东门，遥望郭北墓。\n白杨何萧萧，松柏夹广路。",
+   "trig": "累计损失 12 个单位",
+   "a_phrase": "厚葬其亲",
+   "b_phrase": "立祠致祭",
+   "a_tip": "厚葬其亲\n 信仰 +#N#",
+   "b_tip": "立祠致祭\n宝物「祭天金人」"
+  }
+ ],
+ "events_missing": [
+  {
+   "id": "TH2",
+   "era_idx": 7,
+   "trig_key": "LOSE_3_2",
+   "poemname": "径万里度沙",
+   "title": "李陵降匈奴",
+   "era": "天汉",
+   "src": "汉·李陵·别歌",
+   "poem": "径万里兮度沙漠，\n为君将兮奋匈奴。",
+   "trig": "累计损失 16 个单位",
+   "a_phrase": "力战穷沙",
+   "b_phrase": "赎还离散",
+   "a_tip": "力战穷沙\n战功 +3",
+   "b_tip": "赎还离散\n赠送「佽飞射士」"
+  },
+  {
+   "id": "TH4",
+   "era_idx": 7,
+   "trig_key": "LOSE_ELITE_2",
+   "poemname": "薤上露易晞",
+   "title": "王公挽歌起",
+   "era": "天汉",
+   "src": "汉乐府·薤露",
+   "poem": "薤上露，何易晞！\n露晞明朝更复落，人死一去何时归。",
+   "trig": "累计损失 25 个单位",
+   "a_phrase": "挽歌送葬",
+   "b_phrase": "岁时奉祀",
+   "a_tip": "挽歌送葬\n 信仰 +#N#",
+   "b_tip": "岁时奉祀\n宝物「玉匣金缕」"
+  },
+  {
+   "id": "TS3",
+   "era_idx": 8,
+   "trig_key": "GREAT_PEOPLE_15",
+   "poemname": "是邪非邪否",
+   "title": "李夫人之殇",
+   "era": "太始",
+   "src": "汉·汉武帝·李夫人歌",
+   "poem": "是邪非邪？立而望之，\n偏何姗姗其来迟。",
+   "trig": "伟人数 ≥ 6",
+   "a_phrase": "图其形貌",
+   "b_phrase": "招魂致祭",
+   "a_tip": "图其形貌\n 文化 +#N#",
+   "b_tip": "招魂致祭\n 信仰 +#N#"
+  },
+  {
+   "id": "TS5",
+   "era_idx": 8,
+   "trig_key": "GREAT_PEOPLE_12",
+   "poemname": "飞燕倚新妆",
+   "title": "赵飞燕入宫",
+   "era": "太始",
+   "src": "唐·李白·清平调",
+   "poem": "借问汉宫谁得似，\n可怜飞燕倚新妆。",
+   "trig": "伟人数 ≥ 12",
+   "a_phrase": "掌上起舞",
+   "b_phrase": "宠冠六宫",
+   "a_tip": "掌上起舞\n 金钱 +#N#",
+   "b_tip": "宠冠六宫\n 大艺术家点 +#N#"
+  },
+  {
+   "id": "ZH4",
+   "era_idx": 9,
+   "trig_key": "GREAT_PEOPLE_20",
+   "poemname": "迢迢牵牛星",
+   "title": "牛女隔银河",
+   "era": "征和",
+   "src": "古诗十九首·迢迢牵牛星",
+   "poem": "迢迢牵牛星，皎皎河汉女。\n纤纤擢素手，札札弄机杼。",
+   "trig": "伟人数 ≥ 20",
+   "a_phrase": "河汉迢迢",
+   "b_phrase": "鹊桥相会",
+   "a_tip": "河汉迢迢\n 大作家点 +#N#",
+   "b_tip": "鹊桥相会\n 信仰 +#N#"
+  },
+  {
+   "id": "HY1",
+   "era_idx": 10,
+   "trig_key": "ERA_REACHED_10",
+   "poemname": "白圭之玷也",
+   "title": "轮台罪己诏",
+   "era": "后元",
+   "src": "诗经·大雅·抑",
+   "poem": "白圭之玷，尚可磨也；\n斯言之玷，不可为也。",
+   "trig": "进入后元纪年",
+   "a_phrase": "深陈既往",
+   "b_phrase": "藏诏秘府",
+   "a_tip": "深陈既往\n 黄金时代 +6 回合",
+   "b_tip": "藏诏秘府\n 首都人口 +#N#"
+  },
+  {
+   "id": "HY2",
+   "era_idx": 10,
+   "trig_key": "LOSE_5_2",
+   "poemname": "行行重行行",
+   "title": "游子远别离",
+   "era": "后元",
+   "src": "古诗十九首·行行重行行",
+   "poem": "行行重行行，与君生别离。\n相去万余里，各在天一涯。",
+   "trig": "累计损失 30 个单位",
+   "a_phrase": "远道相思",
+   "b_phrase": "资遣归乡",
+   "a_tip": "远道相思\n 文化 +#N#",
+   "b_tip": "资遣归乡\n 信仰 +#N#"
+  },
+  {
+   "id": "HY5",
+   "era_idx": 10,
+   "trig_key": "GREAT_PEOPLE_15_2",
+   "poemname": "泪下一何翩",
+   "title": "钩弋夫人死",
+   "era": "后元",
+   "src": "汉乐府·妇病行",
+   "poem": "当言未及得言，\n不知泪下一何翩翩。",
+   "trig": "伟人数 ≥ 24",
+   "a_phrase": "立其子嗣",
+   "b_phrase": "赐死云阳",
+   "a_tip": "立其子嗣\n 信仰 +#N#",
+   "b_tip": "赐死云阳\n宝物「王莽头」"
+  }
+ ],
+ "event_defs": [
+  {
+   "id": "JY1",
+   "era": "0",
+   "trig": "BUILDING_FIRST_MONUMENT"
+  },
+  {
+   "id": "JY2",
+   "era": "0",
+   "trig": "POLICY_FIRST"
+  },
+  {
+   "id": "JY3",
+   "era": "0",
+   "trig": "TRADE_ROUTE_FIRST"
+  },
+  {
+   "id": "JY4",
+   "era": "0",
+   "trig": "CITY_COUNT_3"
+  },
+  {
+   "id": "JY5",
+   "era": "0",
+   "trig": "POLICY_COUNT_2"
+  },
+  {
+   "id": "JY6",
+   "era": "0",
+   "trig": "BUILDING_FIRST_TEMPLE"
+  },
+  {
+   "id": "YG1",
+   "era": "1",
+   "trig": "KILL_10"
+  },
+  {
+   "id": "YG2",
+   "era": "1",
+   "trig": "UNIT_MOUNTED_FIRST"
+  },
+  {
+   "id": "YG3",
+   "era": "1",
+   "trig": "BUILDING_FIRST_GARDEN"
+  },
+  {
+   "id": "YG4",
+   "era": "1",
+   "trig": "LOSE_3"
+  },
+  {
+   "id": "YS1",
+   "era": "2",
+   "trig": "DECLARE_WAR_ANY"
+  },
+  {
+   "id": "YS2",
+   "era": "2",
+   "trig": "ALLY_1"
+  },
+  {
+   "id": "YS3",
+   "era": "2",
+   "trig": "BUILDING_TEMPLE_2"
+  },
+  {
+   "id": "YS4",
+   "era": "2",
+   "trig": "LOSE_5"
+  },
+  {
+   "id": "YS5",
+   "era": "2",
+   "trig": "BUILDING_FIRST_GRANARY"
+  },
+  {
+   "id": "YS6",
+   "era": "2",
+   "trig": "CITY_COUNT_8"
+  },
+  {
+   "id": "YX1",
+   "era": "3",
+   "trig": "KILL_25"
+  },
+  {
+   "id": "YX2",
+   "era": "3",
+   "trig": "BUILDING_GARDEN_2"
+  },
+  {
+   "id": "YX3",
+   "era": "3",
+   "trig": "CITY_COUNT_5"
+  },
+  {
+   "id": "YX4",
+   "era": "3",
+   "trig": "LOSE_ELITE"
+  },
+  {
+   "id": "YD1",
+   "era": "4",
+   "trig": "CITY_COUNT_7"
+  },
+  {
+   "id": "YD2",
+   "era": "4",
+   "trig": "BUILDING_WONDER_2"
+  },
+  {
+   "id": "YD3",
+   "era": "4",
+   "trig": "ALLY_3"
+  },
+  {
+   "id": "YD4",
+   "era": "4",
+   "trig": "TECH_5"
+  },
+  {
+   "id": "YF1",
+   "era": "5",
+   "trig": "ERA_REACHED_5"
+  },
+  {
+   "id": "YF2",
+   "era": "5",
+   "trig": "ALLY_2"
+  },
+  {
+   "id": "YF3",
+   "era": "5",
+   "trig": "POP_CAPITAL_15"
+  },
+  {
+   "id": "YF4",
+   "era": "5",
+   "trig": "TECH_8"
+  },
+  {
+   "id": "YF5",
+   "era": "5",
+   "trig": "GOLD_800"
+  },
+  {
+   "id": "TC1",
+   "era": "6",
+   "trig": "RESOURCE_HORSE_3"
+  },
+  {
+   "id": "TC2",
+   "era": "6",
+   "trig": "BUILDING_TEMPLE_3"
+  },
+  {
+   "id": "TC3",
+   "era": "6",
+   "trig": "PEACE_3"
+  },
+  {
+   "id": "TC4",
+   "era": "6",
+   "trig": "ALLY_3_2"
+  },
+  {
+   "id": "TC5",
+   "era": "6",
+   "trig": "KILL_40"
+  },
+  {
+   "id": "TH1",
+   "era": "7",
+   "trig": "ALLY_ATTACKED"
+  },
+  {
+   "id": "TH2",
+   "era": "7",
+   "trig": "LOSE_3_2"
+  },
+  {
+   "id": "TH3",
+   "era": "7",
+   "trig": "PEACE_2"
+  },
+  {
+   "id": "TH4",
+   "era": "7",
+   "trig": "LOSE_ELITE_2"
+  },
+  {
+   "id": "TS1",
+   "era": "8",
+   "trig": "PEACE_3_2"
+  },
+  {
+   "id": "TS2",
+   "era": "8",
+   "trig": "POLICY_COUNT_8"
+  },
+  {
+   "id": "TS3",
+   "era": "8",
+   "trig": "GREAT_PEOPLE_15"
+  },
+  {
+   "id": "TS4",
+   "era": "8",
+   "trig": "ALLY_3_3"
+  },
+  {
+   "id": "TS5",
+   "era": "8",
+   "trig": "GREAT_PEOPLE_12"
+  },
+  {
+   "id": "ZH1",
+   "era": "9",
+   "trig": "CITY_COUNT_10"
+  },
+  {
+   "id": "ZH2",
+   "era": "9",
+   "trig": "POLICY_10"
+  },
+  {
+   "id": "ZH3",
+   "era": "9",
+   "trig": "CITY_COUNT_12"
+  },
+  {
+   "id": "ZH4",
+   "era": "9",
+   "trig": "GREAT_PEOPLE_20"
+  },
+  {
+   "id": "ZH5",
+   "era": "9",
+   "trig": "POLICY_COUNT_12"
+  },
+  {
+   "id": "HY1",
+   "era": "10",
+   "trig": "ERA_REACHED_10"
+  },
+  {
+   "id": "HY2",
+   "era": "10",
+   "trig": "LOSE_5_2"
+  },
+  {
+   "id": "HY3",
+   "era": "10",
+   "trig": "CAPITAL_POP_20"
+  },
+  {
+   "id": "HY4",
+   "era": "10",
+   "trig": "BUILDING_WONDER_4"
+  },
+  {
+   "id": "HY5",
+   "era": "10",
+   "trig": "GREAT_PEOPLE_15_2"
+  }
+ ],
+ "log_total": 200,
+ "log_counts": {
+  "M": 180,
+  "S": 7,
+  "E": 2,
+  "W": 11
+ },
+ "log_non_m": [
+  {
+   "kind": "S",
+   "turn": 105,
+   "era": 7,
+   "key": "SVC_GP",
+   "name": "米尔顿·斯内夫利·赫尔希 (大商业家)",
+   "raw": "S:105:7:SVC_GP:米尔顿·斯内夫利·赫尔希 (大商业家)"
+  },
+  {
+   "kind": "S",
+   "turn": 105,
+   "era": 7,
+   "key": "SVC_GP",
+   "name": "斯蒂夫·莱奇 (大音乐家)",
+   "raw": "S:105:7:SVC_GP:斯蒂夫·莱奇 (大音乐家)"
+  },
+  {
+   "kind": "E",
+   "turn": 105,
+   "era": 7,
+   "key": "TS1",
+   "name": "2",
+   "raw": "E:105:7:TS1:2"
+  },
+  {
+   "kind": "W",
+   "turn": 105,
+   "era": 7,
+   "key": "WAR_CITY",
+   "name": "格拉茨",
+   "raw": "W:105:7:WAR_CITY:格拉茨"
+  },
+  {
+   "kind": "W",
+   "turn": 105,
+   "era": 7,
+   "key": "WAR_CITY",
+   "name": "萨尔茨堡",
+   "raw": "W:105:7:WAR_CITY:萨尔茨堡"
+  },
+  {
+   "kind": "S",
+   "turn": 106,
+   "era": 7,
+   "key": "SVC_GP",
+   "name": "阿辉佐特尔 (陆军统帅)",
+   "raw": "S:106:7:SVC_GP:阿辉佐特尔 (陆军统帅)"
+  },
+  {
+   "kind": "W",
+   "turn": 106,
+   "era": 7,
+   "key": "WAR_CITY",
+   "name": "克拉根福",
+   "raw": "W:106:7:WAR_CITY:克拉根福"
+  },
+  {
+   "kind": "W",
+   "turn": 106,
+   "era": 8,
+   "key": "WAR_HOU",
+   "name": "榆次",
+   "raw": "W:106:8:WAR_HOU:榆次"
+  },
+  {
+   "kind": "S",
+   "turn": 106,
+   "era": 8,
+   "key": "SVC_GP",
+   "name": "安德烈亚·多里亚 (海军统帅)",
+   "raw": "S:106:8:SVC_GP:安德烈亚·多里亚 (海军统帅)"
+  },
+  {
+   "kind": "W",
+   "turn": 107,
+   "era": 8,
+   "key": "WAR_CITY",
+   "name": "因斯布鲁克",
+   "raw": "W:107:8:WAR_CITY:因斯布鲁克"
+  },
+  {
+   "kind": "W",
+   "turn": 107,
+   "era": 8,
+   "key": "WAR_CITY",
+   "name": "林茨",
+   "raw": "W:107:8:WAR_CITY:林茨"
+  },
+  {
+   "kind": "S",
+   "turn": 108,
+   "era": 8,
+   "key": "SVC_GP",
+   "name": "安德烈·萨哈罗夫 (大科学家)",
+   "raw": "S:108:8:SVC_GP:安德烈·萨哈罗夫 (大科学家)"
+  },
+  {
+   "kind": "S",
+   "turn": 108,
+   "era": 8,
+   "key": "SVC_WONDER",
+   "name": "鲁尔工业区",
+   "raw": "S:108:8:SVC_WONDER:鲁尔工业区"
+  },
+  {
+   "kind": "S",
+   "turn": 108,
+   "era": 8,
+   "key": "SVC_GP",
+   "name": "爱德华·哈里曼 (大商业家)",
+   "raw": "S:108:8:SVC_GP:爱德华·哈里曼 (大商业家)"
+  },
+  {
+   "kind": "E",
+   "turn": 108,
+   "era": 8,
+   "key": "YX4",
+   "name": "1",
+   "raw": "E:108:8:YX4:1"
+  },
+  {
+   "kind": "W",
+   "turn": 108,
+   "era": 8,
+   "key": "WAR_CITY",
+   "name": "福斯塔特",
+   "raw": "W:108:8:WAR_CITY:福斯塔特"
+  },
+  {
+   "kind": "W",
+   "turn": 108,
+   "era": 8,
+   "key": "WAR_CITY",
+   "name": "开普敦",
+   "raw": "W:108:8:WAR_CITY:开普敦"
+  },
+  {
+   "kind": "W",
+   "turn": 108,
+   "era": 8,
+   "key": "WAR_CITY",
+   "name": "维也纳",
+   "raw": "W:108:8:WAR_CITY:维也纳"
+  },
+  {
+   "kind": "W",
+   "turn": 108,
+   "era": 8,
+   "key": "WAR_CITY",
+   "name": "奈梅亨",
+   "raw": "W:108:8:WAR_CITY:奈梅亨"
+  },
+  {
+   "kind": "W",
+   "turn": 109,
+   "era": 8,
+   "key": "WAR_CITY",
+   "name": "海牙",
+   "raw": "W:109:8:WAR_CITY:海牙"
+  }
+ ],
+ "log_m_summary": {
+  "total": 180,
+  "mil": 173,
+  "wu": 7,
+  "top": [
+   {
+    "name": "长平烈侯[ENDCOLOR] (枪骑兵)",
+    "lv": 11
+   },
+   {
+    "name": "枪骑兵",
+    "lv": 10
+   },
+   {
+    "name": "陆地铁甲舰[ENDCOLOR]",
+    "lv": 10
+   },
+   {
+    "name": "鹦鹉螺号[ENDCOLOR] (潜艇原型[ENDCOLOR])",
+    "lv": 10
+   },
+   {
+    "name": "郑和宝船[ENDCOLOR]",
+    "lv": 9
+   },
+   {
+    "name": "火枪骑兵",
+    "lv": 7
+   },
+   {
+    "name": "南洋海盗船[ENDCOLOR]",
+    "lv": 7
+   },
+   {
+    "name": "医院骑士[ENDCOLOR] (胸甲骑兵)",
+    "lv": 7
+   },
+   {
+    "name": "巡航舰",
+    "lv": 6
+   },
+   {
+    "name": "努米底亚骑兵[ENDCOLOR] (火枪骑兵)",
+    "lv": 6
+   },
+   {
+    "name": "纵火帆船[ENDCOLOR]",
+    "lv": 6
+   },
+   {
+    "name": "火厢车[ENDCOLOR] (火箭炮原型[ENDCOLOR])",
+    "lv": 6
+   }
+  ],
+  "wu_names": [
+   "大方阵"
+  ]
+ },
+ "log_capped_at": 200
+}

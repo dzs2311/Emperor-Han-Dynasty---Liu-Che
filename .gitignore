@@ -1,4 +1,4 @@
-﻿# 备份与临时文件
+# 备份与临时文件
 *.bak
 *.bak-*
 *.bak8-*
@@ -21,3 +21,6 @@ build-*.log
 
 # 大体积图集（>10MB，可由 tools 重新生成）不进仓库
 大汉帝国 - 刘彻/Art/Icons/Han_Merit_256.dds
+
+# ComfyUI 原始出图（成品裁切图已入库）
+dsh-image-gen/
