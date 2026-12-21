@@ -101,6 +101,10 @@ local g_SubjIM = nil
 --==========================================================================================================================
 local function LocalDuhuRange(iPlayer, iCity)
 	local player = Players[iPlayer]
+	if player and player.GetCityAuraRange then
+		local ok, range = pcall(function() return player:GetCityAuraRange("HAN_DUHU") end)
+		if ok and range and range > 0 then return range end
+	end
 	local iRange = 10
 	if player == nil then return iRange end
 	if player:HasPolicy(GameInfoTypes.POLICY_PATRONAGE) then iRange = iRange + 1 end
@@ -420,13 +424,16 @@ local function getNearbyCityStates(pCity, bNoGuard)
 			if pCap then
 				local d = Map.PlotDistance(pCity:GetX(), pCity:GetY(), pCap:GetX(), pCap:GetY())
 				if d <= LocalDuhuRange(iPlayer, -1) then
+					local rel = "neutral"
+					pcall(function()
+						rel = Players[iPlayer]:GetCityStateRelationTier(i, "HAN_DUHU") or "neutral"
+					end)
+					local ally = (rel == "ally")
 					table.insert(t, {
 						name = Locale.ConvertTextKey(pMinor:GetName()),
 						dist = d,
-						ally = (pMinor:GetAlly() == iPlayer),
-						rel = (pMinor:GetAlly() == iPlayer) and "ally"
-							or ((pMinor:GetMinorCivFriendshipWithMajor(iPlayer) >= 30) and "friend"
-							or ((pMinor:GetMinorCivFriendshipWithMajor(iPlayer) < 0) and "hostile" or "neutral")),
+						ally = ally,
+						rel = rel,
 						pop = pCap:GetPopulation(),
 						units = pMinor:GetNumMilitaryUnits(),
 						-- 护城数值（仅同盟且受护时显示）

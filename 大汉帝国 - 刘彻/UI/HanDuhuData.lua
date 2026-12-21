@@ -15,8 +15,12 @@ local MAX_PLAYERS = GameDefines.MAX_PLAYERS
 
 -- 辖区半径：基础 8 格，赞助政策各 +1
 function D.GetRange(iPlayer)
-	local range = 10
 	local p = Players[iPlayer]
+	if p and p.GetCityAuraRange then
+		local ok, range = pcall(function() return p:GetCityAuraRange("HAN_DUHU") end)
+		if ok and range and range > 0 then return range end
+	end
+	local range = 10
 	if p then
 		pcall(function()
 			if p:HasPolicy(GameInfoTypes.POLICY_PATRONAGE) then range = range + 1 end
@@ -41,19 +45,15 @@ function D.GetNearbyCityStates(pCity)
 					local dist = Map.PlotDistance(pCity:GetX(), pCity:GetY(),
 						cap:GetX(), cap:GetY())
 					if dist <= range then
-						local ally = (minor:GetAlly() == iPlayer)
 						local score = 0
 						pcall(function()
 							score = minor:GetMinorCivFriendshipWithMajor(iPlayer) or 0
 						end)
 						local rel = "neutral"
-						if ally then
-							rel = "ally"
-						elseif score >= 30 then
-							rel = "friend"
-						elseif score < 0 then
-							rel = "hostile"
-						end
+						pcall(function()
+							rel = Players[iPlayer]:GetCityStateRelationTier(i, "HAN_DUHU") or "neutral"
+						end)
+						local ally = (rel == "ally")
 						out[#out + 1] = {
 							minor = i,
 							name = minor:GetName(),
@@ -110,20 +110,18 @@ function D.GetRelationStats(iPlayer)
 				end)
 				if met then
 					stats.total = stats.total + 1
-					if minor:GetAlly() == iPlayer then
+					local rel = "neutral"
+					pcall(function()
+						rel = p:GetCityStateRelationTier(i, "HAN_DUHU") or "neutral"
+					end)
+					if rel == "ally" then
 						stats.ally = stats.ally + 1
+					elseif rel == "friend" then
+						stats.friend = stats.friend + 1
+					elseif rel == "hostile" then
+						stats.hostile = stats.hostile + 1
 					else
-						local score = 0
-						pcall(function()
-							score = minor:GetMinorCivFriendshipWithMajor(iPlayer) or 0
-						end)
-						if score >= 30 then
-							stats.friend = stats.friend + 1
-						elseif score < 0 then
-							stats.hostile = stats.hostile + 1
-						else
-							stats.neutral = stats.neutral + 1
-						end
+						stats.neutral = stats.neutral + 1
 					end
 				end
 			end

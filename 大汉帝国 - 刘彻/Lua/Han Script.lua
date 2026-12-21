@@ -786,9 +786,9 @@ Events.SerialEventUnitCreated.Add(SetEliteUnitName)
 -- 都护府：管辖范围（v1 无状态；面板与建造判定共用）
 --==========================================================================================================================
 g_DuhuCfg = {
-	baseRange            = 10,  -- 基础范围（格）
-	rangePatronage       = 1,   -- 赞助开门 +1
-	rangePatronageDone   = 1,   -- 赞助完成 +1
+	baseRange            = 10,  -- 兼容回退值（通用接口不可用时使用）
+	rangePatronage       = 1,   -- 兼容回退值
+	rangePatronageDone   = 1,   -- 兼容回退值
 	-- rangeYumenPass   = 1,    -- TODO 玉门关（国家奇观）建成后 +1：等奇观做好再启用
 	-- rangeYear        = 1,    -- TODO 公元前 60 年（汉宣帝设西域都护府）+1：等大汉编年系统做完再接
 }
@@ -797,6 +797,10 @@ g_DuhuCfg = {
 function HanDuhuRange(iPlayer, iCity)
 	local cfg = g_DuhuCfg
 	local player = Players[iPlayer]
+	if player ~= nil and player.GetCityAuraRange then
+		local ok, range = pcall(function() return player:GetCityAuraRange("HAN_DUHU") end)
+		if ok and range and range > 0 then return range end
+	end
 	local iRange = cfg.baseRange
 	if player == nil then return iRange end
 	if player:HasPolicy(GameInfoTypes.POLICY_PATRONAGE) then
