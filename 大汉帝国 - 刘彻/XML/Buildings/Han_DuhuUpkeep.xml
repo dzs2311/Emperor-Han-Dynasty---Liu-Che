@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 都护府相关隐藏建筑（不再单独建文件，统一放这里）
-     ① BUILDING_HAN_DUHU_UPKEEP：维护费，Cost=-1 不可建、GoldMaintenance=1；由 Lua 按应付金额挂数量
-     ② BUILDING_HAN_DUHU_GUARD：都护城防载体，Cost=-1；Defense=2500 → 游戏内 +25/份（引擎内部 1/100）
-        · 挂在受护的同盟城邦城 / 属国（傀儡）城上，份数由 Lua 计算（领护家数 + 时代 + 驻军）
-        · 已启用：Han Script.lua 与 HanDuhuPanel.lua 的 g_bDuhuGuardEnabled 必须为 true
+<!-- 都护府旧效果载体（仅保留数据库定义以兼容旧存档；新存档不再挂载）
+     维护费与城防已改由 MPDLL 的 BuildingCityAura 规则直接修正；
+     旧存档里的实例由 HanDuhuCleanLegacyBuildings 清理。
+     建筑效果值必须保留原值，清理旧实例时才能从存档中扣回原有维护费/城防。
 -->
 <GameData>
 	<BuildingClasses>

@@ -13,11 +13,11 @@ local D = HanDuhuData
 local MAX_MAJOR = GameDefines.MAX_MAJOR_CIVS
 local MAX_PLAYERS = GameDefines.MAX_PLAYERS
 
--- 辖区半径：基础 8 格，赞助政策各 +1
+-- 辖区半径：由 DLL 的 Building_CityAuras / Policy_BuildingCityAuraRange 读取
 function D.GetRange(iPlayer)
 	local p = Players[iPlayer]
-	if p and p.GetCityAuraRange then
-		local ok, range = pcall(function() return p:GetCityAuraRange("HAN_DUHU") end)
+	if p and p.GetBuildingCityAuraRange then
+		local ok, range = pcall(function() return p:GetBuildingCityAuraRange("HAN_DUHU") end)
 		if ok and range and range > 0 then return range end
 	end
 	local range = 10

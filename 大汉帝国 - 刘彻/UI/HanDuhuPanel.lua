@@ -101,8 +101,8 @@ local g_SubjIM = nil
 --==========================================================================================================================
 local function LocalDuhuRange(iPlayer, iCity)
 	local player = Players[iPlayer]
-	if player and player.GetCityAuraRange then
-		local ok, range = pcall(function() return player:GetCityAuraRange("HAN_DUHU") end)
+	if player and player.GetBuildingCityAuraRange then
+		local ok, range = pcall(function() return player:GetBuildingCityAuraRange("HAN_DUHU") end)
 		if ok and range and range > 0 then return range end
 	end
 	local iRange = 10
@@ -111,18 +111,6 @@ local function LocalDuhuRange(iPlayer, iCity)
 	if player:HasPolicy(GameInfoTypes.POLICY_PATRONAGE_FINISHER) then iRange = iRange + 1 end
 	-- TODO 玉门关 +1、公元前 60 年 +1：等奇观与编年系统
 	return iRange
-end
-
-local function LocalDuhuCap(iMinorPlayer)
-	local pMinor = Players[iMinorPlayer]
-	if pMinor == nil then return 1 end
-	local pCapCity = pMinor:GetCapitalCity()
-	local iPop = 1
-	if pCapCity ~= nil then iPop = pCapCity:GetPopulation() end
-	local iCap = 1 + math.floor((iPop - 1) / 5)
-	if iCap > 3 then iCap = 3 end
-	if iCap < 1 then iCap = 1 end
-	return iCap
 end
 
 local function LocalDuhuSliceNames(tPick, n)
@@ -166,62 +154,44 @@ local function LocalDuhuSliceNames(tPick, n)
 	return out
 end
 
-local function LocalDuhuClaims(iPlayer)
-	local out = { byCity = {}, byMinor = {} }
+local function LocalSliceFor(iPlayer, tCandidates, iRank, iTargetX, iTargetY)
 	local player = Players[iPlayer]
-	if player == nil then return out end
-
-	local tMine = {}
-	for pCity in player:Cities() do
-		if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) and not pCity:IsPuppet() then
-			tMine[#tMine + 1] = {
-				id = pCity:GetID(), x = pCity:GetX(), y = pCity:GetY(),
-				range = LocalDuhuRange(iPlayer, pCity:GetID()),
+	if player == nil then return "" end
+	local tPick = {}
+	for k, cid in ipairs(tCandidates or {}) do
+		local c = player:GetCityByID(cid)
+		if c then
+			local iDist = 0
+			if iTargetX ~= nil and iTargetY ~= nil then
+				iDist = Map.PlotDistance(c:GetX(), c:GetY(), iTargetX, iTargetY)
+			end
+			tPick[#tPick + 1] = {
+				city = { x = c:GetX(), y = c:GetY() }, dist = iDist,
 			}
 		end
 	end
-	if #tMine == 0 then return out end
+	local tNames = LocalDuhuSliceNames(tPick, #tPick)
+	return tNames[iRank] or ""
+end
 
-	for iMinor = GameDefines.MAX_MAJOR_CIVS, GameDefines.MAX_PLAYERS - 2 do
-		local pMinor = Players[iMinor]
-		if pMinor ~= nil and pMinor:IsAlive() and pMinor:IsMinorCiv() and pMinor:GetAlly() == iPlayer then
-			local pCapCity = pMinor:GetCapitalCity()
-			if pCapCity ~= nil then
-				local iCap = LocalDuhuCap(iMinor)
-				local tCand = {}
-				for k = 1, #tMine do
-					local c = tMine[k]
-					local d = Map.PlotDistance(c.x, c.y, pCapCity:GetX(), pCapCity:GetY())
-					if d <= c.range then
-						tCand[#tCand + 1] = { city = c, dist = d }
-					end
-				end
-				table.sort(tCand, function(a, b)
-					if a.dist ~= b.dist then return a.dist < b.dist end
-					return a.city.id < b.city.id
-				end)
-				local n = #tCand
-				if n > iCap then n = iCap end
-				if n > 0 then
-					local tPick = {}
-					for k = 1, n do tPick[k] = tCand[k] end
-					local tNames = LocalDuhuSliceNames(tPick, n)
-					for k = 1, n do
-						local cid = tPick[k].city.id
-						out.byCity[cid] = out.byCity[cid] or {}
-						table.insert(out.byCity[cid], {
-							minor = iMinor, dist = tPick[k].dist, rank = k,
-							slice = tNames[k], sliceCount = n, cap = iCap,
-						})
-					end
-					local tCityIDs = {}
-					for k = 1, n do tCityIDs[k] = tPick[k].city.id end
-					out.byMinor[iMinor] = { n = n, cap = iCap, cities = tCityIDs }
-				end
-			end
+local function LocalDuhuClaims(iPlayer)
+	local out = { byCity = {}, byMinor = {} }
+	local player = Players[iPlayer]
+	if player == nil or not player.GetBuildingCityAuraClaims then return out end
+	local ok, cl = pcall(function() return player:GetBuildingCityAuraClaims("HAN_DUHU") end)
+	if not ok or type(cl) ~= "table" then return out end
+	cl.byCity = cl.byCity or {}
+	cl.byMinor = cl.byMinor or {}
+	for _, tList in pairs(cl.byCity) do
+		for _, e in ipairs(tList) do
+			local pMinor = Players[e.minor]
+			local pCap = pMinor and pMinor:GetCapitalCity() or nil
+			local iTX = pCap and pCap:GetX() or nil
+			local iTY = pCap and pCap:GetY() or nil
+			e.slice = LocalSliceFor(iPlayer, e.candidates, e.rank, iTX, iTY)
 		end
 	end
-	return out
+	return cl
 end
 
 
@@ -233,110 +203,47 @@ end
 -- 属国（内属傀儡）：面板侧归属与收益（与引擎同一套规则）
 --==========================================================================================================================
 -- 傀儡城可被几家都护府领护：1-4 人口 1 家，5-9 人口 2 家，10+ 人口 3 家（与城邦同规则）
-local function LocalPuppetCap(iPop)
-	local iCap = 1 + math.floor((iPop - 1) / 5)
-	if iCap > 3 then iCap = 3 end
-	if iCap < 1 then iCap = 1 end
-	return iCap
-end
-
 function LocalDuhuPuppetClaims(iPlayer)
 	local out = {}
 	local player = Players[iPlayer]
-	if player == nil then return out end
-
-	local tDuhu = {}
-	for pCity in player:Cities() do
-		if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DUHU) and not pCity:IsPuppet() then
-			tDuhu[#tDuhu + 1] = { id = pCity:GetID(), x = pCity:GetX(), y = pCity:GetY(),
-			                       range = LocalDuhuRange(iPlayer, pCity:GetID()) }
+	if player == nil or not player.GetBuildingCityAuraPuppetClaims then return out end
+	local ok, tp = pcall(function() return player:GetBuildingCityAuraPuppetClaims("HAN_DUHU") end)
+	if not ok or type(tp) ~= "table" then return out end
+	for _, tList in pairs(tp) do
+		for _, e in ipairs(tList) do
+			local pTarget = player:GetCityByID(e.city)
+			local iTX = pTarget and pTarget:GetX() or nil
+			local iTY = pTarget and pTarget:GetY() or nil
+			e.slice = LocalSliceFor(iPlayer, e.candidates, e.rank, iTX, iTY)
 		end
 	end
-	if #tDuhu == 0 then return out end
-
-	local tUsed = {}
-	for pCity in player:Cities() do
-		if pCity:IsPuppet() and not pCity:IsCapital() then
-			local iPop = pCity:GetPopulation()
-			local tCand = {}
-			for k = 1, #tDuhu do
-				local d = Map.PlotDistance(tDuhu[k].x, tDuhu[k].y, pCity:GetX(), pCity:GetY())
-				if d <= tDuhu[k].range then
-					tCand[#tCand + 1] = { city = tDuhu[k], dist = d }
-				end
-			end
-			table.sort(tCand, function(a, b)
-				if a.dist ~= b.dist then return a.dist < b.dist end
-				return a.city.id < b.city.id
-			end)
-			-- 每家都护府算一道（与城邦同一套规则）；只有一家时不加前缀
-			local iCap = LocalPuppetCap(iPop)
-			local n = #tCand
-			if n > iCap then n = iCap end
-			local tPick = {}
-			for k = 1, n do tPick[k] = tCand[k] end
-			local tNames = LocalDuhuSliceNames(tPick, n)
-			for k = 1, n do
-				local iId = tPick[k].city.id
-				tUsed[iId] = tUsed[iId] or 0
-				if tUsed[iId] < 5 then
-					tUsed[iId] = tUsed[iId] + 1
-					out[iId] = out[iId] or {}
-					local t = out[iId]
-					t[#t + 1] = { city = pCity:GetID(), pop = iPop, dist = tPick[k].dist,
-					              slice = tNames[k], sliceCount = n }
-				end
-			end
-		end
-	end
-	return out
+	return tp
 end
 
--- 城防开关：与 Han Script.lua 保持一致（建筑暂停时置 false，面板不显示城防）
+-- 城防由 DLL 直接计算；保留开关用于面板紧急关闭显示
 local g_bDuhuGuardEnabled = true
-
--- 都护护城：每家 +25 基础；时代与驻军按“一座城”算一次
---   －－ 城防 = 25×(领护家数 + 时代) + 驻军 25×(1 + 时代)
--- 返回：总城防, 都护府部分, 驻军部分
-local function LocalGuardClaimCount(iPlayer, iMinor, iCityID)
-	local n = 0
-	if iMinor ~= nil then
-		local ok, cl = pcall(LocalDuhuClaims, iPlayer)
-		if ok and cl and cl.byMinor and cl.byMinor[iMinor] then
-			n = cl.byMinor[iMinor].n or 1
-		end
-	elseif iCityID ~= nil then
-		local ok, tp = pcall(LocalDuhuPuppetClaims, iPlayer)
-		if ok and tp then
-			for _d, t in pairs(tp) do
-				for k = 1, #t do
-					if t[k].city == iCityID then n = n + 1 end
-				end
-			end
-		end
-	end
-	if n < 1 then n = 1 end
-	return n
-end
 
 local function LocalDuhuGuardParts(iPlayer, iX, iY, iMinor, iCityID)
 	local player = Players[iPlayer]
-	if player == nil then return 25, 25, 0 end
-	local iEra = 0
-	local okE, e = pcall(function() return player:GetCurrentEra() end)
-	if okE and e then iEra = e end
-	local iN = LocalGuardClaimCount(iPlayer, iMinor, iCityID)
-	local iBase = 25 * (iN + iEra)
-	local iExtra = 0
-	if iX ~= nil and iY ~= nil then
-		for pUnit in player:Units() do
-			if Map.PlotDistance(iX, iY, pUnit:GetX(), pUnit:GetY()) <= 1 then
-				iExtra = 25 * (1 + iEra)
-				break
-			end
+	if player == nil or not player.GetBuildingCityAuraGuard then return 0, 0, 0 end
+	local iOwner, iTargetCity = nil, nil
+	if iMinor ~= nil then
+		local pMinor = Players[iMinor]
+		local pCap = pMinor and pMinor:GetCapitalCity() or nil
+		if pCap then
+			iOwner = iMinor
+			iTargetCity = pCap:GetID()
 		end
+	elseif iCityID ~= nil then
+		iOwner = iPlayer
+		iTargetCity = iCityID
 	end
-	return iBase + iExtra, iBase, iExtra
+	if iOwner == nil or iTargetCity == nil then return 0, 0, 0 end
+	local ok, iTotal, iBase, iExtra = pcall(function()
+		return player:GetBuildingCityAuraGuard("HAN_DUHU", iOwner, iTargetCity)
+	end)
+	if ok then return iTotal or 0, iBase or 0, iExtra or 0 end
+	return 0, 0, 0
 end
 
 local function LocalDuhuGuardValue(iPlayer, iX, iY, iMinor, iCityID)
@@ -346,12 +253,12 @@ end
 
 
 function LocalDuhuPuppetYields(iPlayer, iCityID)
-	local iEra = Players[iPlayer]:GetCurrentEra()
-	local t = LocalDuhuPuppetClaims(iPlayer)[iCityID] or {}
-	local iN, iPop = #t, 0
-	for k = 1, iN do iPop = iPop + (t[k].pop or 0) end
-	if iN == 0 then return 0, 0, 0, 0 end
-	return 3 * iN * (1 + iEra), 3 * math.ceil(math.log(iPop + 1)) * (1 + iEra), iN, iPop
+	local player = Players[iPlayer]
+	if player == nil or not player.GetBuildingCityAuraYields then return 0, 0, 0, 0 end
+	local ok, iCulture, iFood, iProd, iSci, iGold, iCs, iPups, iPupPop =
+		pcall(function() return player:GetBuildingCityAuraYields("HAN_DUHU", iCityID) end)
+	if ok then return iSci or 0, iGold or 0, iPups or 0, iPupPop or 0 end
+	return 0, 0, 0, 0
 end
 
 -- 城市横幅的宗教图标是否显示
@@ -470,38 +377,26 @@ local tRelText = {
 }
 
 
--- 与引擎同一套公式：按本城的管辖份结算 / 维护费
+-- 产出/维护费统一由 DLL 的 BuildingCityAura 规则计算
 local function LocalDuhuCityYields(iPlayer, iCity, tByCity)
 	local player = Players[iPlayer]
-	if player == nil then return 0, 0, 0 end
-	local iEra = player:GetCurrentEra()
-	local iCulture, iFood, iProd = 0, 0, 0
-	local tMine = (tByCity and tByCity[iCity]) or {}
-	for k = 1, #tMine do
-		local iMinor = tMine[k].minor
-		-- 城邦可能已在「占领记录」之后灭亡：Players[iMinor] 会变成 nil，
-		-- 内联索引 nil 会抛 "attempt to index field '?'"，整段结算被打断。
-		local pMinor = Players[iMinor]
-		local pCapCity = pMinor and pMinor:GetCapitalCity() or nil
-		local iPop = pCapCity and pCapCity:GetPopulation() or 1
-		local iUnits = (pMinor and pMinor:GetNumUnits()) or 0
-		-- 与 Han Script.lua / HanDuhuCityYields 保持一致：每份系数为 4
-		iCulture = iCulture + 4 * (1 + iEra)
-		iFood = iFood + 4 * math.ceil(math.log(iPop + 1)) * (1 + iEra)
-		iProd = iProd + 4 * math.ceil(math.log(iUnits + 1)) * (1 + iEra)
-	end
-	return iCulture, iFood, iProd
+	if player == nil or not player.GetBuildingCityAuraYields then return 0, 0, 0 end
+	local ok, iCulture, iFood, iProd = pcall(function()
+		return player:GetBuildingCityAuraYields("HAN_DUHU", iCity)
+	end)
+	if ok then return iCulture or 0, iFood or 0, iProd or 0 end
+	return 0, 0, 0
 end
 
 local function LocalDuhuUpkeep(iPlayer, tByCity)
-	local iEra = Players[iPlayer]:GetCurrentEra()
+	local player = Players[iPlayer]
+	if player == nil or not player.GetBuildingCityAuraUpkeep then return 0 end
 	local iSum = 0
-	for _, tMine in pairs(tByCity or {}) do
-		for k = 1, #tMine do
-			local iRank = tMine[k].rank or 1
-			if iRank > 3 then iRank = 3 end
-			iSum = iSum + iRank + 5 * iEra
-		end
+	for iCity in pairs(tByCity or {}) do
+		local ok, iValue = pcall(function()
+			return player:GetBuildingCityAuraUpkeep("HAN_DUHU", iCity)
+		end)
+		if ok and iValue then iSum = iSum + iValue end
 	end
 	return iSum
 end
