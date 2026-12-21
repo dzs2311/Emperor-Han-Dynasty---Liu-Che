@@ -1,7 +1,7 @@
 # 额外伤害来源显示接口（设计稿）
 
 > 状态：设计稿，**未实现**。先记录方案，等后续批次再做。
-> 关联：MPDLL `CvUnit` / `CvLuaUnit` / `CvPromotionClasses`，SP `EnemyUnitPanel.lua`，汉 `Han_UnitPromotions`、`SQL/Han_TraitOptions.sql`。
+> 关联：MPDLL `CvUnit` / `CvLuaUnit` / `CvPromotionClasses`，SP `EnemyUnitPanel.lua`，汉 `SQL/Han_Units.sql`、`SQL/Han_Content_Compat.sql`。
 
 ---
 

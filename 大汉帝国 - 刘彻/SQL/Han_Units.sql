@@ -312,3 +312,17 @@ INSERT INTO Unit_ResourceQuantityRequirements
 		(UnitType, 			ResourceType, Cost)
 SELECT	'UNIT_HAN_XUANNV',  ResourceType, Cost
 FROM Unit_ResourceQuantityRequirements WHERE UnitType = 'UNIT_INTERCEPTER';
+
+--==========================================================================================================================
+-- 精英单位晋升修正（原 SQL/Han_UnitPromotions.sql）
+--==========================================================================================================================
+-- 幕府将军
+INSERT INTO UnitPromotions_PromotionModifiers(PromotionType, OtherPromotionType, Modifier)
+SELECT t1.PromotionType, 'PROMOTION_HAN_ELITE_RIDER_EFFECT', -0.5 * t1.Modifier
+FROM UnitPromotions_UnitCombatMods t1
+WHERE t1.Modifier > 0 AND (t1.UnitCombatType = 'UNITCOMBAT_ARMOR' OR t1.UnitCombatType = 'UNITCOMBAT_MOUNTED' );
+-- 天子剑 - 不受克制
+INSERT INTO UnitPromotions_PromotionModifiers(PromotionType, OtherPromotionType, Modifier)
+SELECT t1.PromotionType, 'PROMOTION_HAN_ELITE_MECH', -t1.Modifier
+FROM UnitPromotions_UnitCombatMods t1
+WHERE t1.Modifier > 0 AND (t1.UnitCombatType = 'UNITCOMBAT_ARMOR' OR t1.UnitCombatType = 'UNITCOMBAT_MOUNTED' );

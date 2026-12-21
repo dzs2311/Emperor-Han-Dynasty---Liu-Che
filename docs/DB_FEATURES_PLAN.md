@@ -2,7 +2,7 @@
 
 > 写于 2026-12-15。配合 `HANDOVER.md` 阅读。
 > 定位：把现在"Lua 字面量 + ScriptData 字符串"的功能，逐项落到「DB 内容 + DLL 状态 + 开关」。
-> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5、E1/E3a/E3b、F1 已落地；D、F2 仍为规划。
+> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5、E1/E3a/E3b、F1、单位晋升效果首批已落地；D、F2 仍为规划。
 > 统一开关：`HAN_MOD_OPTIONS`（不设子开关）。
 >
 > **v2 修订**：上一版把功能都塞进一套平行的 `Mod*` 表，是过度设计。本版改成——
@@ -21,8 +21,9 @@
 ## 1. 当前开关与已落地内容
 
 - `HAN_MOD_OPTIONS`：MPDLL Class 2 API 总开关，`Value=1, DbUpdates=1`。
-- 汉侧所有数据行统一由 `CustomModOptions('HAN_MOD_OPTIONS')=1` 且
-  `CustomModDbUpdates('HAN_MOD_OPTIONS')=1` 双重保险丝控制。
+- 汉侧数据行在 MPDLL 之后直接写入；汉模组硬依赖 MPDLL，`HAN_MOD_OPTIONS` 由 MPDLL
+  `CustomModOptions.xml` 定义为 1，`CustomModDbUpdates` 由 `Han_MainCode.sql` 写入。
+  数据 SQL 不再每行重复 `EXISTS` 守卫。
 - **不设子开关**：早期方案中的 `HAN_CORE / HAN_TRAITS / HAN_MERIT / HAN_DUHU / HAN_EVENTS / HAN_CHRONICLE / HAN_HOU / HAN_RELICS` 均未落地；`HAN_DUHU` 曾短暂加入，已撤销。
 - 已落地内容：
   - A1–A5：通用伤害/晋升列与 `UnitPromotions_BuildingInflictDamage`
@@ -31,6 +32,7 @@
   - E1/E3a：`PlayerChronicles` 表族 + `CvPlayerChronicle`；编年点数/层级/盟友/封侯掩码/年表日志进入 C++ 状态，`HAN_CHRONICLE` 与爵位计数器联动
   - E3b：`PolicySlotSets` 表族 + `CvPolicySlots`；编年政策槽位、基线、解锁、马邑之谋晋升同步和每回合政策效果进入 C++
   - F1：`PlayerFiefs` 表族 + `CvPlayerFief`；封侯名单进入 C++ 状态，列侯晋升改走 `PromotionRank`
+  - 单位晋升效果首批：`UnitPromotions` 触发列 + `UnitPromotions_ImprovementTurnEffects` / `UnitPromotions_BattleEffects` + `CvUnitPromotionEffects`；`Han Script.lua` 中佽飞射士、乌孙弓骑兵、霍去病骑、九天玄女、期门禁军相关玩法逻辑迁入 C++
 - MPDLL/SP 的模组版本保持 v70 / SP v11；`CvPlayer` 自身存档版本因玩家计数器、编年、政策槽位与封侯状态字段由 16 升到 20（仅存档格式，不是模组版本）。
 
 ---
@@ -177,7 +179,7 @@ CREATE TABLE UnitPromotions_BuildingInflictDamage (
 |---|---|---|
 | `UnitPromotions`（UPDATE） | `PROMOTION_SP_HAN_TRAIT_LAND` 的 `OutsideFriendlyLandsInflictDamageChange = 5` | A2 |
 | `UnitPromotions`（UPDATE） | 骠骑/期门两个晋升的 `OutsideFriendlyLandsInflictDamageBonusFromPromotion` / `...Percent` | A3 |
-| `UnitPromotions_BuildingInflictDamage` | 四个骑/装甲晋升 × `BUILDING_HAN_GARDEN`，每座 1，上限 10 | A4（`SQL/Han_TraitOptions.sql`） |
+| `UnitPromotions_BuildingInflictDamage` | 四个骑/装甲晋升 × `BUILDING_HAN_GARDEN`，每座 1，上限 10 | A4（`SQL/Han_Content_Compat.sql`） |
 | `UnitPromotions`（UPDATE） | `PROMOTION_HAN_CROSSBOWMAN` 的 `FortifyTurnsInflictDamageChange=1`、`...Max=5` | A5 |
 | `PromotionRankLadders` | `HAN_MERIT_MIL` / `HAN_MERIT_WU`，均 `ExclusiveGroup=HAN_MERIT`；WU 的门槛计数器为 `HAN_CHRONICLE` | B 组（`SQL/Han_MeritRanks.sql`） |
 | `PromotionRankConversions` | `HAN_MERIT_WU` 7 级 → `HAN_MERIT_MIL` 8 级 | B 组 |
@@ -216,6 +218,7 @@ C 组的维护费与城防不再挂 `BUILDING_HAN_DUHU_UPKEEP` / `BUILDING_HAN_D
 - E3b：`PolicySlotSets`、`PolicySlotSet_Options`、`PolicySlotSet_Unlocks`、`PolicySlotSet_Baseline`、
   `PolicySlotSet_TurnEffects`、`PolicySlotSet_PromotionSync`、`PolicySlotSet_LegacyKeys`
 - F1：`PlayerFiefs`、`PlayerFief_LegacyKeys`
+- 单位晋升效果首批：`UnitPromotions_ImprovementTurnEffects`、`UnitPromotions_BattleEffects`
 
 以下 `ModEvent_*` 仍是事件系统（D 组）的未实现规划。事件在引擎里**没有宿主表**，命名用 `ModEvent_*`，前缀相同即同族：
 
@@ -290,8 +293,8 @@ CREATE TABLE ModEvent_Effect (
 | `HAN_MOD_OPTIONS` | 2 API | 1 | ✅ | 汉全部数据行与 DLL 扩展 |
 
 - 位置：MPDLL `CustomModOptions.xml` 一行；`MOD_OPT_DECL` / `MOD_OPT_CACHE` 各一处。
-- 汉的数据行统一带两个保险丝：
-  `CustomModOptions('HAN_MOD_OPTIONS')=1` 且 `CustomModDbUpdates('HAN_MOD_OPTIONS')=1`。
+- 汉的数据行在 MPDLL 加载后直接写入；`HAN_MOD_OPTIONS` 由 MPDLL 定义，`CustomModDbUpdates`
+  由 `Han_MainCode.sql` 写入，数据文件不再重复写两段 `EXISTS` 守卫。
 - **不按 A/B/C 子领域拆子开关**。早期计划里的 `HAN_CORE / HAN_TRAITS / HAN_MERIT / HAN_DUHU` 等均未落地；`HAN_DUHU` 曾短暂加入后撤销。
 - `SQL/Han_Content_Compat.sql` 承载 C 组通用表数据行（建筑城市光环、来源、领护规则/上限、产出、维护费/城防修正、关系档位）。
 
@@ -301,7 +304,7 @@ CREATE TABLE ModEvent_Effect (
 
 ### P1 · 特性数值收尾（已实现，`HAN_MOD_OPTIONS`）
 
-- A2：`UPDATE UnitPromotions SET OutsideFriendlyLandsInflictDamageChange = 5 WHERE Type='PROMOTION_SP_HAN_TRAIT_LAND' AND EXISTS(SELECT 1 FROM CustomModOptions WHERE Name='HAN_MOD_OPTIONS' AND Value=1)`
+- A2：`UPDATE UnitPromotions SET OutsideFriendlyLandsInflictDamageChange = 5 WHERE Type='PROMOTION_SP_HAN_TRAIT_LAND'`
 - A3：新增 2 列 + 骑/期门两行
 - A4：挂靠表 1 张 + 汉的数据行 + C++ 读取
 - A5：新增 2 列 + `PROMOTION_HAN_CROSSBOWMAN` 行
@@ -369,19 +372,19 @@ CREATE TABLE ModEvent_Effect (
     盟友、封侯掩码和 `HAN_CHRONICLE` 同步不再写 `ScriptData`。
     `HanChroniclePolicies.lua` 改为薄封装；`HanRelics.Count` 用非计分状态计数器 `HAN_RELICS` 向 C++ 同步宝物件数。
   - 汉：`SQL/Han_ChronicleData.sql` 写入 11 级门槛、每级 `WEI_MAX`/`HOU_CAP`、10 个计分计数器、
-    1 个非计分状态计数器、11 个政策关联与旧键映射；`SQL/Han_PolicySlots.sql` 写入政策选项、解锁条件、
-    基线、每回合效果、马邑之谋晋升同步和旧政策槽位键映射。
+    1 个非计分状态计数器、11 个政策关联与旧键映射，以及政策选项、解锁条件、基线、每回合效果、
+    马邑之谋晋升同步和旧政策槽位键映射。
      `PlayerChronicle_Counters.Scoring=0` 的 `HAN_RELICS` 只用于政策槽位解锁，不计入编年点数与进度列表。
   - 无头验证：点数/层级/溢出/封侯上限/军卫上限、`HAN_CHRONICLE` 联动、旧档 `HANCHRON_*` 与
     `HANCHRON_POL*` 迁移、槽位替换/清空/基线、新旧的马邑之谋晋升、信仰回合效果、存读档保留。
   - 尚待：事件状态、F2 遗物的 C++ 状态迁移。
 
-- F1 已实现（未提交）：
+- F1 已实现并提交：
   - MPDLL：`DB/API/PlayerFief.sql` 建 `PlayerFiefs` 与 `PlayerFief_LegacyKeys`；
     `CvPlayerFief.h/.cpp` 提供封侯记录增删改查和 `HANHOU=` 惰性迁移；`CvPlayer` 新增
     `m_strPlayerFiefState`（当前存档版本 20）。`CvPromotionRank` 新增 `RevokeRank` 及 Lua 绑定
     `RevokePromotionRank`，用于撤销列侯阶位。
-  - 汉：`SQL/Han_Fiefs.sql` 写入 `HAN_HOU` 定义和旧键映射；`HanHou.lua` 改为薄封装，读写
+  - 汉：`SQL/Han_Content_Compat.sql` 写入 `HAN_HOU` 定义和旧键映射；`HanHou.lua` 改为薄封装，读写
     `Player:GetFief* / SetFiefSlot / ClearFiefSlot`，列侯授予/撤销改走 `PromotionRank`，
     不再读写 `HANHOU=` 或单位 `MIL/WU` ScriptData；`HanChronicleData` 迁移优先读取
     `PlayerFief` 状态，`HanChronicleHUD` 诊断不再解析 `HANHOU=`。
@@ -389,6 +392,21 @@ CREATE TABLE ModEvent_Effect (
     `WAR_HOU`。
   - 无头验证：封侯 CRUD、`HANHOU=` 迁移、存读档、册封/失地/修复/褫夺/重封、列侯 `MIL_12`
     授予与撤销、不写 ScriptData、编年 `WAR_HOU`/`houMask` 联动、20/90 回合回归。
+
+- 单位晋升效果首批已实现（未提交）：
+  列与子表的详细说明见 [`UNIT_PROMOTION_EFFECTS.md`](UNIT_PROMOTION_EFFECTS.md)。
+  - MPDLL：`DB/PROMOTIONS/UnitPromotionEffects.sql` 给 `UnitPromotions` 增加单位创建、城邦见面、
+    射击、转场、命名等单值列，并新增 `UnitPromotions_ImprovementTurnEffects`、
+    `UnitPromotions_BattleEffects` 两张子表；`CvUnitPromotionEffects.h/.cpp` 在
+    `CvUnit::doTurn`、`CvUnit::create`、`CvTeam::meet`、`CvUnitCombat::AttackRanged`、
+    战斗结算、`CvUnit::canRebaseAt`、`CvUnit::rebase` 中执行规则。
+    命名按 `UnitNamePriority` 取最高优先级；射击产出按 `RangeAttackYieldType` 支持信仰/金币/文化，
+    公式统一走 `LuaFormula`。
+  - 汉：`SQL/Han_UnitPromotionEffects.sql` 写入佽飞射士、乌孙弓骑兵、霍去病骑、六郡良家子、
+    九天玄女、期门禁军的规则；`Han Script.lua` 删除对应的单位回合、单位创建、城邦见面、
+    射击、战斗、转场、命名处理，并内联原 `UI/HanEffectBridge.lua` 的弹字桥。
+  - 无头验证：单位创建强化、城邦见面强化、佽飞射士驿站产金、乌孙弓骑兵可射击己方单位并产生信仰、
+    原有编年/政策槽位/封侯回归、20 回合与 90 回合回归。
 
 ---
 
@@ -490,6 +508,8 @@ F1 已实现（旧封侯名单由 `CvPlayerFief` 首次访问时惰性迁移，�
 | `PolicySlotSet_Options` / `Unlocks` / `Baseline` / `TurnEffects` / `PromotionSync` / `LegacyKeys` | 子表 | 挂在 `PolicySlotSets` 上的选项、解锁、基线、回合效果、晋升同步和旧档键规则 |
 | `PlayerFiefs` | 主表 | 通用玩家封地/封侯定义，明确属于封侯系统 |
 | `PlayerFief_LegacyKeys` | 子表 | 挂在 `PlayerFiefs` 上的旧 ScriptData 键映射 |
+| `UnitPromotions_ImprovementTurnEffects` | 挂靠子表 | 挂在 `UnitPromotions` 上的改良回合效果规则 |
+| `UnitPromotions_BattleEffects` | 挂靠子表 | 挂在 `UnitPromotions` 上的战斗触发效果规则 |
 
 结论：**硬规范（挂靠表父表_子概念、独立表 PascalCase、列 camelCase、外键写法、通用表不带 HAN_ 前缀）都符合**。
 本次已把独立表统一为复数：
