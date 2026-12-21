@@ -9,8 +9,10 @@
 INSERT OR REPLACE INTO Building_CityAuras (Type, BaseRange)
 SELECT 'HAN_DUHU', 10;
 
-INSERT OR REPLACE INTO Building_CityAuraSource (BuildingType, AuraType, ExcludePuppetSource)
-SELECT 'BUILDING_DUHU', 'HAN_DUHU', 1;
+INSERT OR REPLACE INTO Building_CityAuraSource
+    (BuildingType, AuraType, ExcludePuppetSource, DisallowCapital, DisallowPuppet,
+     RequireCityStateCapitalInRange, RemoveOnCapture)
+SELECT 'BUILDING_DUHU', 'HAN_DUHU', 1, 1, 1, 1, 1;
 
 INSERT OR REPLACE INTO Policy_BuildingCityAuraRange (PolicyType, AuraType, RangeChange)
 SELECT 'POLICY_PATRONAGE', 'HAN_DUHU', 1;

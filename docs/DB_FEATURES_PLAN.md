@@ -2,7 +2,7 @@
 
 > 写于 2026-12-15。配合 `HANDOVER.md` 阅读。
 > 定位：把现在"Lua 字面量 + ScriptData 字符串"的功能，逐项落到「DB 内容 + DLL 状态 + 开关」。
-> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5、E1/E3a/E3b、F1、单位晋升效果首批已落地；D、F2 仍为规划。
+> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5、E1/E3a/E3b、F1、单位晋升效果首批、城邦首次见面/任务、都护府剩余规则、编年事件规则已落地；D、F2 仍为规划。
 > 统一开关：`HAN_MOD_OPTIONS`（不设子开关）。
 >
 > **v2 修订**：上一版把功能都塞进一套平行的 `Mod*` 表，是过度设计。本版改成——
@@ -33,6 +33,7 @@
   - E3b：`PolicySlotSets` 表族 + `CvPolicySlots`；编年政策槽位、基线、解锁、马邑之谋晋升同步和每回合政策效果进入 C++
   - F1：`PlayerFiefs` 表族 + `CvPlayerFief`；封侯名单进入 C++ 状态，列侯晋升改走 `PromotionRank`
   - 单位晋升效果首批：`UnitPromotions` 触发列 + `UnitPromotions_ImprovementTurnEffects` / `UnitPromotions_BattleEffects` + `CvUnitPromotionEffects`；`Han Script.lua` 中佽飞射士、乌孙弓骑兵、霍去病骑、九天玄女、期门禁军相关玩法逻辑迁入 C++
+  - 城邦/都护府/编年事件：`Traits` 首次见面与任务奖励列 + `CvTraitEffects`；`Building_CityAuraSource` 建造/清理规则列 + `CvBuildingCityAura`；`PlayerChronicle_EventRules` + `CvPlayerChronicle` 事件处理
 - MPDLL/SP 的模组版本保持 v70 / SP v11；`CvPlayer` 自身存档版本因玩家计数器、编年、政策槽位与封侯状态字段由 16 升到 20（仅存档格式，不是模组版本）。
 
 ---
@@ -408,6 +409,33 @@ CREATE TABLE ModEvent_Effect (
   - 无头验证：单位创建强化、城邦见面强化、佽飞射士驿站产金、乌孙弓骑兵可射击己方单位并产生信仰、
     原有编年/政策槽位/封侯回归、20 回合与 90 回合回归。
 
+- 城邦首次见面 / 任务、都护府剩余规则、编年事件规则已实现（未提交）：
+  - 第 1 块：`DB/TRAITS/DDL_Traits.sql` 给 `Traits` 增加 `MinorFirstMeetInfluence`、
+    `MinorFirstMeetInfluencePerEra`（默认 0）、`MinorFirstMeetRequireUnmetMajor`、
+    `MinorQuestRewardUnit`、`MinorQuestRewardUnitCount`、`MinorQuestRewardUnitAI`、
+    `MinorQuestRewardCapitalExperience`、`MinorQuestRewardJumpToNearest`、
+    `GoldenAgeMinorPerTurnInfluencePerEra`（默认 0）；新增 `CvTraitEffects.h/.cpp`，
+    在 `CvTeam::meet` 与 `CvMinorCivAI::DoCompletedQuestsForPlayer` 中执行；
+    `Han_MainCode.sql` 给 `TRAIT_SP_HAN` 填值；`Han Script.lua` 删除旧见面/任务逻辑，
+    只保留 `TraitMinorFirstMeet` 通知显示。
+  - 第 2 块：`DB/API/BuildingCityAura.sql` 给 `Building_CityAuraSource` 增加
+    `DisallowCapital`、`DisallowPuppet`、`RequireCityStateCapitalInRange`、`RemoveOnCapture`；
+    `CvBuildingCityAura` 增加 `CanConstruct`、`OnCityAcquired`、`OnCityPuppetChanged`、
+    `OnCityCompletion`，分别接入 `CvCity::canConstruct`、`CvPlayer::acquireCity`、
+    `CvCity::SetPuppet` 与城市训练/建造/买地事件；`Han_Content_Compat.sql` 给
+    `BUILDING_DUHU` 设置四个规则列；`Han Script.lua` 删除 `HanUB`、`HanCityProcessCompleted`、
+    占领移除与傀儡运行时清理。
+  - 第 3 块：`DB/API/PlayerChronicle.sql` 新增 `PlayerChronicle_EventRules`；
+    `CvPlayerChronicle` 增加事件规则缓存与 `OnCityCaptured`、`OnBuildingConstructed`、
+    `OnCityFounded`、`OnAllianceChanged`、`OnUnitCreated`、`OnProjectCompleted`；
+    `Han_ChronicleData.sql` 写入 7 条规则（精英项目按 `MaxGlobalInstances=1` 判定）；`Han Script.lua` 删除对应 Lua 事件计数钩子，
+    只保留 `PlayerChronicleChanged` 的 UI 刷新监听。
+  - 新增 GameEvent：`TraitMinorFirstMeet`、`PlayerChronicleChanged`（仅 UI）。
+  - 无头验证：首次见面 +200 / 已见其他主要文明不加 / 双向触发、城邦任务送 1 个乌孙弓骑兵、
+    都护府首都/傀儡/范围限制与傀儡/占领清理、训练/建造/买地产出触发、
+    自建城/伟人/盟友/世界奇观/国家奇观/精英项目编年计数、城市征服计 `WAR_CITY` 且赠予不计、
+    原有编年/政策槽位/封侯/单位晋升回归、20 回合与 90 回合回归。
+
 ---
 
 ## 7. 存档迁移策略
@@ -504,6 +532,7 @@ F1 已实现（旧封侯名单由 `CvPlayerFief` 首次访问时惰性迁移，�
 | `CityStateRelationTiers` | 独立表 | 城邦关系档位，通用且不绑定光环，复数 |
 | `PlayerChronicles` | 主表 | 通用玩家编年/进度系统定义，PascalCase，复数 |
 | `PlayerChronicle_Counters` / `Tiers` / `TierValues` / `TierPolicies` / `LegacyKeys` | 子表 | 挂在 `PlayerChronicles` 上的计分、层级、旧档等规则 |
+| `PlayerChronicle_EventRules` | 子表 | 挂在 `PlayerChronicles` 上的引擎事件计数规则 |
 | `PolicySlotSets` | 主表 | 通用政策槽位集合定义，明确属于政策槽位系统 |
 | `PolicySlotSet_Options` / `Unlocks` / `Baseline` / `TurnEffects` / `PromotionSync` / `LegacyKeys` | 子表 | 挂在 `PolicySlotSets` 上的选项、解锁、基线、回合效果、晋升同步和旧档键规则 |
 | `PlayerFiefs` | 主表 | 通用玩家封地/封侯定义，明确属于封侯系统 |

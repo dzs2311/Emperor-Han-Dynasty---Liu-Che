@@ -312,6 +312,18 @@ VALUES		('LEADER_SP_LIUCHE', 	'TRAIT_SP_HAN');
 INSERT INTO Traits 
 			(Type, 				Description, 				ShortDescription,				GoldenAgeMinorPerTurnInfluence)
 VALUES		('TRAIT_SP_HAN', 	'TXT_KEY_TRAIT_SP_HAN', 	'TXT_KEY_TRAIT_SP_HAN_SHORT',	300);
+
+UPDATE Traits SET
+	MinorFirstMeetInfluence = 200,
+	MinorFirstMeetInfluencePerEra = 0,
+	MinorFirstMeetRequireUnmetMajor = 1,
+	MinorQuestRewardUnit = 'UNIT_HAN_VASSAL_MOUNTEDXBOW',
+	MinorQuestRewardUnitCount = 1,
+	MinorQuestRewardUnitAI = 'UNITAI_ATTACK',
+	MinorQuestRewardCapitalExperience = 1,
+	MinorQuestRewardJumpToNearest = 1,
+	GoldenAgeMinorPerTurnInfluencePerEra = 0
+WHERE Type = 'TRAIT_SP_HAN';
 --==========================================================================================================================	
 -- Trait_BuildingClassYieldChanges
 --==========================================================================================================================	

@@ -106,123 +106,25 @@ end
 --------------------------------------------------------------
 -- 发现城邦
 --------------------------------------------------------------
-function HanTeamMeetHook (eTeamMet, eTeamMoving)
-	local pPlayerMoving
-	for iPlayer = 0, GameDefines.MAX_CIV_PLAYERS - 1, 1 do
-		local pPlayer = Players[iPlayer]
-		if(pPlayer:GetTeam() == eTeamMoving) then
-			pPlayerMoving = pPlayer
+-- 城邦首次见面的关系由 DLL 的 TraitEffects 处理；这里只负责汉玩家通知。
+if GameEvents and GameEvents.TraitMinorFirstMeet then
+	GameEvents.TraitMinorFirstMeet.Add(function(iMajor, iMinor)
+		local pMajor = Players[iMajor]
+		local pMinor = Players[iMinor]
+		if pMajor == nil or pMinor == nil or not pMajor:IsHuman() then return end
+		local citystateCapital = pMinor:GetCapitalCity()
+		if citystateCapital ~= nil then
+			pMajor:AddNotification(NotificationTypes.NOTIFICATION_MINOR_QUEST,
+				Locale.ConvertTextKey("TXT_KEY_TRAIT_HAN_NOTI_2"),
+				Locale.ConvertTextKey("TXT_KEY_TRAIT_HAN_NOTI_1"),
+				citystateCapital:GetX(), citystateCapital:GetY())
+		else
+			pMajor:AddNotification(NotificationTypes.NOTIFICATION_MINOR_QUEST,
+				Locale.ConvertTextKey("TXT_KEY_TRAIT_HAN_NOTI_2"),
+				Locale.ConvertTextKey("TXT_KEY_TRAIT_HAN_NOTI_1"), -1, -1)
 		end
-	end
-	
-	local pPlayerMet
-	for iPlayer = 0, GameDefines.MAX_CIV_PLAYERS - 1, 1 do
-		local pPlayer = Players[iPlayer]
-		if(pPlayer:GetTeam() == eTeamMet) then
-			pPlayerMet = pPlayer
-		end
-	end
-
-    -- 文明被城邦发现
-    if(pPlayerMet ~= nil and (pPlayerMet:GetCivilizationType() == GameInfoTypes.CIVILIZATION_SP_HAN)) then
-        if (Teams[eTeamMoving] ~= nil and Teams[eTeamMoving]:IsMinorCiv()) then
-			-- 城邦没有见过其他主要文明
-			local bFirstMajorCiv = true
-			for iPlayer = 0, GameDefines.MAX_MAJOR_CIVS - 1, 1 do
-				local pPlayer = Players[iPlayer]
-				if (iPlayer ~= pPlayerMet:GetID() and pPlayer:IsAlive() and not pPlayer:IsMinorCiv() 
-				and Teams[eTeamMoving]:IsHasMet(pPlayer:GetTeam())) 
-				then
-					bFirstMajorCiv = false
-					break
-				end
-			end
-			-- 汉文明加关系
-			if (bFirstMajorCiv) then
-				pPlayerMoving:ChangeMinorCivFriendshipWithMajor(pPlayerMet:GetID(), 200)		----增加200点关系
-				if pPlayerMet:IsHuman() then
-					local citystateCapital = pPlayerMoving:GetCapitalCity()	---获取城邦的首都
-					if citystateCapital ~= nil then
-						pPlayerMet:AddNotification(NotificationTypes.NOTIFICATION_MINOR_QUEST, 
-						Locale.ConvertTextKey("TXT_KEY_TRAIT_HAN_NOTI_2") , 
-						Locale.ConvertTextKey("TXT_KEY_TRAIT_HAN_NOTI_1"), 
-						citystateCapital:GetX(), citystateCapital:GetY())
-					else
-						pPlayerMet:AddNotification(NotificationTypes.NOTIFICATION_MINOR_QUEST, 
-						Locale.ConvertTextKey("TXT_KEY_TRAIT_HAN_NOTI_2") , 
-						Locale.ConvertTextKey("TXT_KEY_TRAIT_HAN_NOTI_1"), -1,-1)
-					end
-				end
-			end
-        end
-    end
-
-    -- 文明发现城邦
-    if (pPlayerMoving ~= nil and (pPlayerMoving:GetCivilizationType() == GameInfoTypes.CIVILIZATION_SP_HAN)) then
-	    if (Teams[eTeamMet] ~= nil and Teams[eTeamMet]:IsMinorCiv()) then
-			-- 城邦没有见过其他主要文明
-			local bFirstMajorCiv = true
-			for iPlayer = 0, GameDefines.MAX_MAJOR_CIVS - 1, 1 do
-				local pPlayer = Players[iPlayer]
-				if (iPlayer ~= pPlayerMoving:GetID() and pPlayer:IsAlive() and not pPlayer:IsMinorCiv() 
-				and Teams[eTeamMet]:IsHasMet(pPlayer:GetTeam())) 
-				then
-					bFirstMajorCiv = false
-					break
-				end
-			end
-			-- 汉文明加关系
-			if (bFirstMajorCiv) then
-				pPlayerMet:ChangeMinorCivFriendshipWithMajor(pPlayerMoving:GetID(), 200)		----增加200点关系
-				if pPlayerMoving:IsHuman() then
-					local citystateCapital = pPlayerMet:GetCapitalCity()	---获取城邦的首都
-					if citystateCapital ~= nil then
-						pPlayerMoving:AddNotification(NotificationTypes.NOTIFICATION_MINOR_QUEST, 
-						Locale.ConvertTextKey("TXT_KEY_TRAIT_HAN_NOTI_2") , 
-						Locale.ConvertTextKey("TXT_KEY_TRAIT_HAN_NOTI_1"), 
-						citystateCapital:GetX(), citystateCapital:GetY())
-					else
-						pPlayerMoving:AddNotification(NotificationTypes.NOTIFICATION_MINOR_QUEST, 
-						Locale.ConvertTextKey("TXT_KEY_TRAIT_HAN_NOTI_2") , 
-						Locale.ConvertTextKey("TXT_KEY_TRAIT_HAN_NOTI_1"), -1,-1)
-					end
-				end
-			end
-	    end
-	end
+	end)
 end
-GameEvents.TeamMeet.Add(HanTeamMeetHook)
---------------------------------------------------------------
--- 完成城邦任务
---------------------------------------------------------------
-function HanPlayerCompletedMinorCivQuest(iMajor, iMinor, iQuestType, iStartTurn, iOldInfluence, iNewInfluence) 
-	local pPlayer = Players[iMajor]
-	local civPlayer = Players[iMinor]
-	if pPlayer == nil or civPlayer == nil or pPlayer:IsMinorCiv() or pPlayer:IsBarbarian() then
-	 	return
-	end
-
-	if pPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_SP_HAN"] then
-		-- 完成城邦任务送乌孙弓骑兵
-		local capCity = pPlayer:GetCapitalCity()
-		if capCity ~= nil then
-			local unitType = GameInfoTypes["UNIT_HAN_VASSAL_MOUNTEDXBOW"]
-			local plotX = capCity:GetX()
-			local plotY = capCity:GetY()
-			
-			local NewUnit = pPlayer:InitUnit(unitType, plotX, plotY, GameInfoTypes.UNITAI_ATTACK)
-			if NewUnit then
-				NewUnit:JumpToNearestValidPlot()
-				local domainLandID = GameInfoTypes["DOMAIN_LAND"]
-				local LANDTotal =  capCity:GetFreeExperience() + capCity:GetDomainFreeExperience(domainLandID)
-				NewUnit:ChangeExperience(LANDTotal)
-			end
-		end
-	end
-
-
-end
-GameEvents.PlayerCompletedQuest.Add(HanPlayerCompletedMinorCivQuest)
 --------------------------------------------------------------
 --==========================================================================================================================
 -- 都护府：管辖范围（v1 无状态；面板与建造判定共用）
@@ -290,37 +192,6 @@ function Han_AllyCityStateData(playerID)
 	return g_MinorCivsAndPopWithMajor;
 end
 --------------------------------------------------------------
--- 都护府建造城市限制
---------------------------------------------------------------
-function HanUB(iPlayer, iCity, iBuilding)
-	if iBuilding ~= GameInfoTypes.BUILDING_DUHU then return true end
-
-	local pPlayer = Players[iPlayer]
-	local pCity = pPlayer and pPlayer:GetCityByID(iCity)
-	if pCity == nil then return true end
-
-	-- 首都不设都护府；傀儡城也不设（傀儡无外交与基建自主权）
-	if pCity:IsCapital() then return false end
-	if pCity:IsPuppet() then return false end
-
-	-- 本城管辖范围内必须有城邦首都（范围随政策/奇观/纪年变化）
-	local iRange = HanDuhuRange(iPlayer, iCity)
-	for iCS = GameDefines.MAX_MAJOR_CIVS, GameDefines.MAX_PLAYERS - 2, 1 do
-		local pCS = Players[iCS]
-		if pCS ~= nil and pCS:IsAlive() and pCS:IsMinorCiv() then
-			local pCap = pCS:GetCapitalCity()
-			if pCap ~= nil then
-				local d = Map.PlotDistance(pCity:GetX(), pCity:GetY(), pCap:GetX(), pCap:GetY())
-				if d <= iRange then
-					return true
-				end
-			end
-		end
-	end
-	return false
-end
-GameEvents.CityCanConstruct.Add(HanUB)
---------------------------------------------------------------
 -- 都护府：产出结算由 MPDLL 的 BuildingCityAura 规则计算并发放；
 -- 这里只保留 Lua 侧的触发入口、弹字和旧建筑清理。
 --==========================================================================================================================
@@ -372,18 +243,6 @@ function HanDuhuRefreshGuard(iPlayer)
 	pcall(function() player:RefreshBuildingCityAuraDefense("HAN_DUHU") end)
 end
 
--- 产出触发（保持原有“建筑/训练/买地完成时结算一次”的节奏）
-function HanCityProcessCompleted(iPlayer, iCity)
-	local player = Players[iPlayer]
-	if player == nil or not player:IsAlive() then return end
-	if player.GrantBuildingCityAuraYields then
-		player:GrantBuildingCityAuraYields("HAN_DUHU", iCity)
-	end
-end
-GameEvents.CityTrained.Add(HanCityProcessCompleted)
-GameEvents.CityConstructed.Add(HanCityProcessCompleted)
-GameEvents.CityBoughtPlot.Add(HanCityProcessCompleted)
-
 -- 弹字：DLL 结算并发放后触发
 local function HanOnBuildingCityAuraYields(iPlayer, iCity, iCulture, iFood, iProd, iSci, iGold, iSlices, iPups)
 	if iPlayer ~= Game.GetActivePlayer() then return end
@@ -422,18 +281,6 @@ Events.LoadScreenClose.Add(function()
 				end
 			end
 			HanDuhuCleanLegacyBuildings(i)
-		end
-	end
-end)
-
--- 城市被占领后不保留都护府
-GameEvents.CityCaptureComplete.Add(function(iOldOwner, bIsCapital, iX, iY, iNewOwner)
-	local iDuhuB = GameInfoTypes.BUILDING_DUHU
-	if iDuhuB ~= nil and iOldOwner ~= iNewOwner then
-		local plot = Map.GetPlot(iX, iY)
-		local city = plot and plot:GetPlotCity()
-		if city ~= nil and city:GetOwner() == iNewOwner and city:IsHasBuilding(iDuhuB) then
-			city:SetNumRealBuilding(iDuhuB, 0)
 		end
 	end
 end)
@@ -490,7 +337,8 @@ end)
 GameEvents.PlayerDoTurn.Add(HanDuhuDoTurn)
 
 --==========================================================================================================================
--- 大汉编年：事件计数（签名以本机 MPDLL 源码为准）
+-- 大汉编年：事件计数由 DLL 的 PlayerChronicle_EventRules 处理；
+-- 这里只负责 UI 刷新和剩余每回合校验。
 --==========================================================================================================================
 local function HanChronicleTarget(iPlayer)
 	local p = Players[iPlayer]
@@ -499,99 +347,16 @@ local function HanChronicleTarget(iPlayer)
 	return p:GetCivilizationType() == GameInfoTypes.CIVILIZATION_SP_HAN
 end
 
-local function HanChronicleBump(key, n, ctx)
-	-- ctx = 相关对象名（城市/奇观/伟人），写进年表供长卷显示
-	if not HanChronicleData.AddCounter(key, n or 1, ctx) then
-		print("[Han] Chronicle counter write failed: " .. tostring(key))
-	end
+if GameEvents and GameEvents.PlayerChronicleChanged then
+	GameEvents.PlayerChronicleChanged.Add(function(iPlayer, sType)
+		if iPlayer == Game.GetActivePlayer() and sType == "HAN_CHRONICLE" then
+			HanChronicleData.NotifyChanged()
+		end
+	end)
 end
 
-GameEvents.CityCaptureComplete.Add(function(iOldOwner, bIsCapital, iX, iY, iNewOwner,
-	iOldPopulation, bConquest, iGWPresent, iGWXferred, iCityID)
-	if bConquest and iOldOwner ~= iNewOwner and HanChronicleTarget(iNewOwner) then
-		local cname = ""
-		pcall(function()
-			local pl = Map.GetPlot(iX, iY)
-			local ct = pl and pl:GetPlotCity()
-			if ct then cname = ct:GetName() end
-		end)
-		HanChronicleBump("WAR_CITY", 1, cname)
-	end
-end)
-
-GameEvents.CityConstructed.Add(function(iPlayer, iCity, iBuilding, bGold, bFaith)
-	if not HanChronicleTarget(iPlayer) then return end
-	local info = GameInfo.Buildings[iBuilding]
-	if info and info.BuildingClass == "BUILDINGCLASS_PALACE" then return end
-	local cls = info and GameInfo.BuildingClasses[info.BuildingClass]
-	if not cls then return end
-	local bname = ""
-	pcall(function() bname = Locale.Lookup(info.Description) end)
-	if (cls.MaxGlobalInstances or 0) == 1 then
-		HanChronicleBump("SVC_WONDER", 1, bname)
-	elseif (cls.MaxPlayerInstances or 0) == 1 then
-		HanChronicleBump("SVC_NWONDER", 1, bname)
-	end
-end)
-
-GameEvents.PlayerCityFounded.Add(function(iPlayer, x, y)
-	if not HanChronicleTarget(iPlayer) then return end
-	local plot = Map.GetPlot(x, y)
-	local city = plot and plot:GetPlotCity()
-	if city and city:GetOwner() == iPlayer and not city:IsOriginalCapital()
-	and city:GetOriginalOwner() == iPlayer then
-		local cname = ""
-		pcall(function() cname = city:GetName() end)
-		print(string.format("[Han] Chronicle 自建城 %s (%d,%d) 原主=%s",
-			tostring(cname), x, y, tostring(city:GetOriginalOwner())))
-		HanChronicleBump("SVC_CITY", 1, cname)
-	else
-		print(string.format("[Han] Chronicle 建城未计数 (%d,%d) city=%s owner=%s origOwner=%s isOrigCap=%s",
-			x, y, tostring(city ~= nil),
-			city and tostring(city:GetOwner()) or "-",
-			city and tostring(city:GetOriginalOwner()) or "-",
-			city and tostring(city:IsOriginalCapital()) or "-"))
-	end
-end)
-
-GameEvents.SetAlly.Add(function(iMinor, iOldAlly, iNewAlly)
-	if iNewAlly ~= iOldAlly and HanChronicleTarget(iNewAlly) then
-		HanChronicleData.RecordAlliance(iMinor)
-	end
-end)
-
-GameEvents.UnitCreated.Add(function(iPlayer, iUnit, iUnitType, x, y)
-	if not HanChronicleTarget(iPlayer) then return end
-	local u = Players[iPlayer]:GetUnitByID(iUnit)
-	if u and not u:IsDead() and u:IsGreatPerson() then
-		local uname = ""
-		pcall(function() uname = u:GetName() end)
-		HanChronicleBump("SVC_GP", 1, uname)
-	end
-end)
-
-GameEvents.CityCreated.Add(function(iPlayer, iCity, iProject, bGold, bFaith)
-	if not HanChronicleTarget(iPlayer) then return end
-	local info = GameInfo.Projects[iProject]
-	local t = info and info.Type
-	if t == "PROJECT_HAN_ELITE_RIDER_TRAINING"
-	or t == "PROJECT_HAN_ELITE_MECH_TRAINING" then
-		local pname = ""
-		pcall(function() pname = Locale.Lookup(info.Description) end)
-		HanChronicleBump("WAR_ELITE", 1, pname)
-	end
-end)
-
 GameEvents.PlayerDoTurn.Add(function(iPlayer)
-	-- 不在这里扫奇观：单次 30 城 × 280 建筑 ≈ 8400 次 IsHasBuilding，
-	-- 每回合都做是浪费。正常建造有 CityConstructed 事件实时计数，
-	-- IGE 等外部改动在读档或手动「同步奇观」时对账即可。
 	if HanChronicleTarget(iPlayer) then
-		-- 每回合对账自建城：PlayerCityFounded 有静默漏计的可能
-		-- （此前只在读档时对账一次，中途建的城永远补不上）。
-		-- 只遍历自己的城市，开销可忽略。
-		pcall(HanChronicleData.SyncCities)
-		HanChronicleData.NotifyChanged()
 		-- 秘府主题套装文化（汉室三宝）与侯国失地/掠夺校验：只在主回合钩子里各跑一次
 		pcall(function() HanRelics.ApplySetBonuses() end)
 		pcall(function() HanHou.Validate() end)
