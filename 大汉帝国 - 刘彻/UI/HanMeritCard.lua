@@ -1332,30 +1332,6 @@ if not g_DbgOn then
 	print("[Han] MeritCard debug bar hidden (HanDebug.ENABLE=false)")
 end
 
-local SetD=HanMeritData.Set
-
-local function PromoID(route, lv)
-	if lv<=0 then return nil end
-	if route=="MIL" then
-		if lv>12 then return nil end
-		return GameInfoTypes["PROMOTION_HAN_MIL_"..lv]
-	end
-	if lv>11 then return nil end
-	return GameInfoTypes["PROMOTION_HAN_WU_"..lv]
-end
-
-local function SyncPromos(u, d)
-	if not u:IsCombatUnit() then return end
-	for i=1,12 do
-		local id=GameInfoTypes["PROMOTION_HAN_MIL_"..i]
-		if id then u:SetHasPromotion(id, i<=d.MIL) end
-	end
-	for i=1,11 do
-		local id=GameInfoTypes["PROMOTION_HAN_WU_"..i]
-		if id then u:SetHasPromotion(id, i<=d.WU) end
-	end
-end
-
 function RefreshDbg()
 	if not g_Unit then return end
 	local d=GetD(g_Unit)
@@ -1363,31 +1339,9 @@ function RefreshDbg()
 end
 
 local g_DbgBusy=false
-local function DbgApply(fn)
+local function DbgApply()
 	if not g_Unit or g_DbgBusy then return end
 	g_DbgBusy=true
-	local d=GetD(g_Unit)
-	local oldMil = d.MIL or 0
-	fn(d)
-	d.MIL=math.max(0, math.min(11, d.MIL or 0))
-	d.WU=math.max(0, math.min(11, d.WU or 0))
-	d.PTS=math.max(0, d.PTS or 0)
-	pcall(function() SetD(g_Unit, d) end)
-	pcall(function() SyncPromos(g_Unit, d) end)
-
-	-- 修改器升爵也计入战功与年表（与自然升爵走同一条记账链路）。
-	-- 自然升爵在 HanMerit.AddPoints 里做：AddCounter("WAR_LEVEL", 级数差)
-	-- + AddMeritLog("MIL", 等级, 单位名)；这里照同一口径补上。
-	local delta = (d.MIL or 0) - oldMil
-	if delta > 0 and HanChronicleData then
-		local un = ""
-		pcall(function() un = g_Unit:GetName() end)
-		pcall(function() HanChronicleData.AddCounter("WAR_LEVEL", delta, un) end)
-		pcall(function() HanChronicleData.AddMeritLog("MIL", d.MIL, un) end)
-		print(string.format("[Han] DbgApply: MIL %d->%d 记战功 %d",
-			oldMil, d.MIL, delta))
-	end
-
 	pcall(function() Render(g_Unit) end)
 	pcall(function() RefreshDbg() end)
 	g_DbgBusy=false
@@ -1405,17 +1359,34 @@ Controls.DbgTopBtn:RegisterCallback(Mouse.eLClick,function()
 	DbgToggle()
 end)
 Controls.DbgMilPlus:RegisterCallback(Mouse.eLClick,function()
-	DbgApply(function(d) d.MIL=(d.MIL or 0)+1; d.WU=0 end) end)
+	if g_Unit then
+		local d=GetD(g_Unit)
+		g_Unit:GrantPromotionRank(HanMeritData.LADDER_MIL, math.min(12, (d.MIL or 0)+1))
+	end
+	DbgApply()
+end)
 Controls.DbgMilMinus:RegisterCallback(Mouse.eLClick,function()
-	DbgApply(function(d) d.MIL=(d.MIL or 0)-1 end) end)
+	print("[Han] DbgMilMinus disabled in DLL mode")
+end)
 Controls.DbgWuPlus:RegisterCallback(Mouse.eLClick,function()
-	DbgApply(function(d) d.WU=(d.WU or 0)+1; d.MIL=0 end) end)
+	if g_Unit then
+		local d=GetD(g_Unit)
+		g_Unit:GrantPromotionRank(HanMeritData.LADDER_WU, math.min(11, (d.WU or 0)+1))
+	end
+	DbgApply()
+end)
 Controls.DbgWuMinus:RegisterCallback(Mouse.eLClick,function()
-	DbgApply(function(d) d.WU=(d.WU or 0)-1 end) end)
+	print("[Han] DbgWuMinus disabled in DLL mode")
+end)
 Controls.DbgPtsPlus:RegisterCallback(Mouse.eLClick,function()
-	DbgApply(function(d) d.PTS=(d.PTS or 0)+10 end) end)
+	if g_Unit then
+		g_Unit:AddPromotionRankPoints(HanMeritData.LADDER_MIL, 10)
+	end
+	DbgApply()
+end)
 Controls.DbgReset:RegisterCallback(Mouse.eLClick,function()
-	DbgApply(function(d) d.MIL=0; d.WU=0; d.PTS=0; d.CONV=0 end) end)
+	print("[Han] DbgReset disabled in DLL mode")
+end)
 end
 
 print("[Han] MeritCard loaded")

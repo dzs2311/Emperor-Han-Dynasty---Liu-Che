@@ -14,42 +14,90 @@ HanMeritData = {}
 --============================================================================================================
 -- 一、常量
 --============================================================================================================
-HanMeritData.ATLAS   = "Han_Merit_atlas"
-HanMeritData.MIL_MAX = 12      -- 军功爵 1..12（最高列侯）
-HanMeritData.WU_MAX  = 11      -- 武功爵 1..11
-HanMeritData.WEI_MAX = 11      -- 军卫名额上限
+HanMeritData.ATLAS      = "Han_Merit_atlas"
+HanMeritData.LADDER_MIL = "HAN_MERIT_MIL"
+HanMeritData.LADDER_WU  = "HAN_MERIT_WU"
 
--- 军功爵：升到第 N+1 级所需的累计战功
--- 军功爵累计门槛（11 级：右庶长）
---	2026-12-13 下调：原 {2,5,9,15,23,34,48,66,88,116,150}
---	依据 136 回合无头实测（回合 90→226，9133 场战斗）：
---	  旧门槛下一整局打完全军最高只到 5 级，11 级阶梯有 6 级永远够不到。
---	  新门槛约 9~13 个单位可到 11 级（下城项修好后），符合「大庶长是精锐荣誉」。
---	  2026-12-14 微调：10→11 级台阶 9 分 → 14 分（46/52/66）。
---	    原 49/57/66 时实测「10 级 0~1 人、11 级 8~9 人」，两级台阶被跳过；
---	    拉开后终局 10 级 4 人、11 级 9 人，每级都有人。
-HanMeritData.MIL_CUM = { 2, 4, 7, 11, 16, 23, 31, 40, 46, 52, 66 }
-
--- 武功爵：购买第 N 级的价格
-HanMeritData.WU_PRICE = { 100, 150, 200, 300, 450, 650, 900, 1000, 1200, 1500, 2000 }
-
--- 8-11 级所需编年点数（= 功勋总分，与 HanChronicleData.ERAS 的 threshold 同源）
--- 武功爵 8/9/10/11 级分别对应元光 24 / 元朔 42 / 元狩 60 / 元鼎 80。
--- ⚠️ 必须与 ERAS.threshold 保持一致：曾因阈值翻倍而此表漏改，
---    导致 8~11 级在纪年到达之前就能购买（提前约一倍）。
-HanMeritData.ERA_NEED = { 0, 0, 0, 0, 0, 0, 0, 24, 42, 60, 80 }
-
---============================================================================================================
--- 二、晋升 ID 缓存（GameInfoTypes 查询有开销）
---============================================================================================================
-HanMeritData.PromMil = {}
-HanMeritData.PromWu  = {}
-for i = 1, HanMeritData.MIL_MAX do
-	HanMeritData.PromMil[i] = GameInfoTypes["PROMOTION_HAN_MIL_" .. i]
+-- 阶梯数据从 MPDLL 的通用表读取；表不存在时（旧 DLL / 开关关闭）保持空表，不再回退旧常量。
+-- 军功爵累计门槛历史（现以 DB 的 UnitPromotions_Rank 为准）：
+--   2026-12-13 下调：{2,5,9,15,23,34,48,66,88,116,150} → {2,4,7,11,16,23,31,40,46,52,66}
+--   2026-12-14 微调：10→11 级台阶 9 分 → 14 分（46/52/66）
+local function ReadRankRows(rankType)
+	local rows = {}
+	local ok = pcall(function()
+		for row in GameInfo.UnitPromotions_Rank() do
+			if row.RankType == rankType then
+				rows[#rows + 1] = row
+			end
+		end
+	end)
+	if not ok then return nil end
+	table.sort(rows, function(a, b) return a.RankOrder < b.RankOrder end)
+	return rows
 end
-for i = 1, HanMeritData.WU_MAX do
-	HanMeritData.PromWu[i] = GameInfoTypes["PROMOTION_HAN_WU_" .. i]
+
+local function BuildMilData()
+	local rows = ReadRankRows(HanMeritData.LADDER_MIL)
+	if not rows or #rows == 0 then return nil end
+	local prom, cum, maxRank = {}, {}, 0
+	for _, row in ipairs(rows) do
+		local r = row.RankOrder
+		if r > maxRank then maxRank = r end
+		prom[r] = GameInfoTypes[row.PromotionType]
+		local pts = row.PointsRequired or 0
+		-- 0 = 不走点数晋升（如列侯），保持 MIL_CUM[12] 为 nil 的现有 UI 语义
+		cum[r] = (pts > 0) and pts or nil
+	end
+	return prom, cum, maxRank
 end
+
+local function BuildWuData()
+	local rows = ReadRankRows(HanMeritData.LADDER_WU)
+	if not rows or #rows == 0 then return nil end
+	local prom, price, gate, maxRank = {}, {}, {}, 0
+	for _, row in ipairs(rows) do
+		local r = row.RankOrder
+		if r > maxRank then maxRank = r end
+		prom[r] = GameInfoTypes[row.PromotionType]
+		price[r] = row.PurchaseCost or 0
+		gate[r] = row.GatePointsRequired or 0
+	end
+	return prom, price, gate, maxRank
+end
+
+local milProm, milCum, milMax = BuildMilData()
+if not milProm then
+	print("[Han] MeritData: PromotionRank tables missing; MIL ladder unavailable")
+	milProm, milCum, milMax = {}, {}, 0
+end
+HanMeritData.PromMil = milProm
+HanMeritData.MIL_CUM = milCum
+HanMeritData.MIL_MAX = milMax
+
+local wuProm, wuPrice, wuGate, wuMax = BuildWuData()
+if not wuProm then
+	print("[Han] MeritData: PromotionRank tables missing; WU ladder unavailable")
+	wuProm, wuPrice, wuGate, wuMax = {}, {}, {}, 0
+end
+HanMeritData.PromWu = wuProm
+HanMeritData.WU_PRICE = wuPrice
+HanMeritData.ERA_NEED = wuGate
+HanMeritData.WU_MAX = wuMax
+
+local function ReadWeiMax()
+	local best = nil
+	local ok = pcall(function()
+		for row in GameInfo.PromotionRankCap() do
+			if row.LadderType == HanMeritData.LADDER_WU and row.RankOrder == 11 then
+				local n = row.MaxCount or 0
+				if n > 0 and (best == nil or n > best) then best = n end
+			end
+		end
+	end)
+	if ok then return best end
+	return nil
+end
+HanMeritData.WEI_MAX = ReadWeiMax() or 11
 
 --============================================================================================================
 -- 三、精英单位（出生带爵）
@@ -80,27 +128,18 @@ for _, t in ipairs({ "UNIT_HAN_CROSSBOWMAN", "UNIT_HAN_VASSAL_MOUNTEDXBOW" }) do
 end
 
 --============================================================================================================
--- 四、单位 ScriptData 读写
---     格式：k=v;k=v;  保留其它 mod 写入的数值键
+-- 四、单位状态读取（来自 MPDLL 的 CvUnit 状态，不再读写 ScriptData）
 --============================================================================================================
 function HanMeritData.Get(unit)
-	local d = {}
-	local s = unit:GetScriptData() or ""
-	for k, v in s:gmatch("([%w_]+)=(%-?%d+)") do d[k] = tonumber(v) end
-	d.MIL  = d.MIL  or 0
-	d.PTS  = d.PTS  or 0
-	d.WU   = d.WU   or 0
-	d.CONV = d.CONV or 0
-	return d
-end
-
-function HanMeritData.Set(unit, d)
-	local keys = {}
-	for k in pairs(d) do keys[#keys + 1] = k end
-	table.sort(keys)
-	local out = {}
-	for _, k in ipairs(keys) do out[#out + 1] = k .. "=" .. tostring(d[k]) end
-	unit:SetScriptData(table.concat(out, ";") .. ";")
+	local pts = unit:GetPromotionRankPoints(HanMeritData.LADDER_MIL)
+	local mil = unit:GetPromotionRank(HanMeritData.LADDER_MIL)
+	local wu = unit:GetPromotionRank(HanMeritData.LADDER_WU)
+	return {
+		MIL = mil,
+		PTS = pts,
+		WU = wu,
+		CONV = (wu == 7 and mil >= 8) and 1 or 0,
+	}
 end
 
 --============================================================================================================
@@ -129,19 +168,11 @@ function HanMeritData.IsEliteType(ut)
 	return false
 end
 
--- 已占用的军卫名额：以存活单位的实际 WU 为准。
--- 不依赖 HAN_WEI_USED：该键没有写入者，且单位阵亡后名额必须自然释放。
+-- 已占用的军卫名额：由 C++ 按存活单位中 WU 11 的数量统计。
 function HanMeritData.GetWeiUsed()
 	local p = Players[Game.GetActivePlayer()]
 	if not p then return 0 end
-	local n = 0
-	for u in p:Units() do
-		if not u:IsDead() then
-			local d = HanMeritData.Get(u)
-			if d and (d.WU or 0) >= 11 then n = n + 1 end
-		end
-	end
-	return n
+	return p:CountPromotionRankUnits(HanMeritData.LADDER_WU, 11)
 end
 
 -- 编年：当前纪年序号与点数；数据层未载入时保留安全回退。
@@ -153,10 +184,29 @@ function HanMeritData.GetEraPoints()
 end
 
 function HanMeritData.GetWeiMax()
+	local p = Players[Game.GetActivePlayer()]
+	if p then
+		HanMeritData.SyncChronicleCounter(p)
+		local cap = p:GetPromotionRankMaxCount(HanMeritData.LADDER_WU, 11)
+		if cap and cap > 0 then
+			return cap
+		end
+	end
 	if HanChronicleData and HanChronicleData.GetWeiMax then
 		return HanChronicleData.GetWeiMax()
 	end
 	return HanMeritData.WEI_MAX
+end
+
+-- 编年点数存放在 Lua 的 HanChronicleData 中；E3 之前把当前值同步给 C++ 计数器。
+function HanMeritData.SyncChronicleCounter(p)
+	p = p or Players[Game.GetActivePlayer()]
+	if p and p.SetPromotionRankCounter then
+		local pts = HanMeritData.GetEraPoints() or 0
+		if p:GetPromotionRankCounter("HAN_CHRONICLE") ~= pts then
+			p:SetPromotionRankCounter("HAN_CHRONICLE", pts)
+		end
+	end
 end
 
 print("[Han] MeritData loaded: MIL_MAX=" .. HanMeritData.MIL_MAX

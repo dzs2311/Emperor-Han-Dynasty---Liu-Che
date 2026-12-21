@@ -814,6 +814,12 @@ end
 function HanChronicleData.NotifyChanged()
 	-- 先检查改元：若纪年推进，会触发 HanChronicle_EraChanged → 弹窗
 	pcall(function() HanChronicleData.CheckEraChange() end)
+	-- 同步给 MPDLL 的通用门槛计数器（军功爵购买门槛/军卫上限）
+	pcall(function()
+		if HanMeritData and HanMeritData.SyncChronicleCounter then
+			HanMeritData.SyncChronicleCounter()
+		end
+	end)
 
 	local ok = pcall(function()
 		if LuaEvents ~= nil and LuaEvents.HanChronicle_Updated ~= nil then

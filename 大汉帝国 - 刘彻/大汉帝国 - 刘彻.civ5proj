@@ -147,7 +147,12 @@
         <Type>UpdateDatabase</Type>
         <FileName>SQL/Han_Merit.sql</FileName>
       </Action>
-    <Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>SQL/Han_MeritRanks.sql</FileName>
+      </Action>
+      <Action>
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
         <FileName>SQL/Han_Relics.sql</FileName>
@@ -1308,6 +1313,10 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
       </Content>
+    <Content Include="SQL\Han_MeritRanks.sql">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
     <Content Include="XML\Text\Han_Merit_Labels_zh_CN.xml">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>

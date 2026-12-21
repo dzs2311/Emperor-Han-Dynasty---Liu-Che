@@ -1,10 +1,9 @@
 --[[ ==========================================================================
-  大汉爵位 UI（第一版接入）
+  大汉爵位 UI（DLL 版）
   - 入口：单位面板上方的爵位牌（选中单位时显示）
   - 单位爵位卡：军功爵 / 武功爵 / 购爵 / 折算
-  - 武功爵购爵：逐级购买；8–11 级编年门槛、11 级军卫名额
-  - 编年 / 时间：本版固定建元（0），GetEraIndex / GetWeiUsed 留 TODO
-  - 与都护府面板完全独立：新文件，不碰 HanDuhuPanel.* / 既有文本文件
+  - 武功爵购爵：逐级购买；8–11 级编年门槛、11 级军卫名额由 MPDLL 校验
+  - 状态、点数、晋升、购买、折算、出生/升级均来自 MPDLL；本文件只负责展示与交互
 ========================================================================== ]]
 
 include("InstanceManager")
@@ -17,30 +16,19 @@ print("[Han] MeritUI loading")
 local g_ScreenX, g_ScreenY = UIManager:GetScreenSizeVal()
 print(string.format("[Han] MeritUI screen %dx%d", g_ScreenX or -1, g_ScreenY or -1))
 
--- 数据层：常量、晋升 ID、精英表统一由 HanMeritData 提供
-local ATLAS    = HanMeritData.ATLAS
-local MIL_CUM  = HanMeritData.MIL_CUM
-local WU_PRICE = HanMeritData.WU_PRICE
-local ERA_NEED = HanMeritData.ERA_NEED
-local g_PromMil, g_PromWu = HanMeritData.PromMil, HanMeritData.PromWu
-local g_Elite  = HanMeritData.Elite
-local g_Junior = HanMeritData.Junior or {}
-
--- 出生授爵等级：精英 5 级（大夫）、次级 2 级（上造）、普通 0（无爵）。
---   精英与次级的出生授爵有两条路径（单位创建时的 OnUnitCreated、选中时的 EnsureElite），
---   两条必须用同一套等级，否则同一个精英单位会因为「什么时候被检查到」而拿到 5 级或 9 级。
---   2026-12-14：EnsureElite 原先固定给 9 级，与 OnUnitCreated 的 5 级不一致，已统一到本函数。
-local function BirthRank(ut)
-	if g_Elite[ut] then return 5 end
-	if g_Junior[ut] then return 2 end
-	return 0
-end
-local SMALL = OptionsManager.GetSmallUIAssets() and not UI.IsTouchScreenEnabled()
+local GetD    = HanMeritData.Get
+local WuName  = HanMeritData.WuName
+local LADDER_MIL = HanMeritData.LADDER_MIL
+local LADDER_WU  = HanMeritData.LADDER_WU
 
 local g_Unit = nil
 local g_PlayerID = -1
 local g_ConfirmQueued = false
 local g_Pending = nil
+
+local REASON_POINTS = 0
+local REASON_PURCHASE = 1
+local REASON_CONVERSION = 2
 
 -- 当前行动玩家必须是汉文明。AI 汉也要能正常获得军功爵等机制（不会弹人类 UI）；
 -- 其它文明则完全跳过，避免这个全局 InGameUIAddin 给别国套用汉爵位。
@@ -55,277 +43,7 @@ local function ActiveHumanHan()
 end
 
 --==========================================================================================================================
--- 编年 / 时间占位：等编年系统统一接入后替换
---==========================================================================================================================
--- 编年 / 军卫名额：实现移到 HanMeritData
-local GetEraPoints = HanMeritData.GetEraPoints
-local GetWeiUsed  = HanMeritData.GetWeiUsed
-local function WeiMax() return HanChronicleData.GetWeiMax() end
-
---==========================================================================================================================
--- 单位数据（ScriptData：MIL / PTS / WU / CONV）
---==========================================================================================================================
--- ScriptData 读写：实现移到 HanMeritData
-local GetD = HanMeritData.Get
-local SetD = HanMeritData.Set
-
-local MilName = HanMeritData.MilName
-local WuName  = HanMeritData.WuName
-
-local function GrantMil(u, lv)
-	if not u:IsCombatUnit() then return end
-	for i = 1, lv do
-		local id = g_PromMil[i]
-		-- 精英出生自带爵位；重复授爵不能把后续真实晋升吞掉。
-		if id and not u:IsHasPromotion(id) then u:SetHasPromotion(id, true) end
-	end
-end
-
-local function GrantWu(u, lv)
-	if not u:IsCombatUnit() then return end
-	for i = 1, lv do
-		local id = g_PromWu[i]
-		if id and not u:IsHasPromotion(id) then u:SetHasPromotion(id, true) end
-	end
-end
-
---==========================================================================================================================
--- 战功 / 晋爵
---==========================================================================================================================
-local IsEliteType = HanMeritData.IsEliteType
-
-local function AddPoints(u, pts)
-	if not u:IsCombatUnit() then return end
-	local d = GetD(u)
-	-- 双轨互斥：买了武功爵就冻结战功，直到千夫折算；8 级以上永久冻结
-	if d.WU > 0 and d.CONV == 0 then return end
-	d.PTS = d.PTS + pts
-	local oldMil = d.MIL
-	while d.MIL < 11 and d.PTS >= MIL_CUM[d.MIL + 1] do
-		d.MIL = d.MIL + 1
-		GrantMil(u, d.MIL)
-	end
-	SetD(u, d)
-	if d.MIL > oldMil then
-		-- 编年计数/音效/提示只服务于人类汉玩家；AI 汉只获得爵位晋升本身
-		if ActiveHumanHan() then
-		-- 一次战斗可能连升数级，按实际级数计数，而不是每次战斗只算 1。
-		local okC, resC = pcall(function()
-			return HanChronicleData.AddCounter("WAR_LEVEL", d.MIL - oldMil)
-		end)
-		print(string.format("[Han] LEVELUP diag: unit=%s %d->%d counter=%s ok=%s",
-			tostring(u:GetName()), oldMil, d.MIL, tostring(resC), tostring(okC)))
-		-- 升爵音效：用单位晋升那一档，语义完全对应
-		pcall(function() Events.AudioPlay2DSound("AS2D_INTERFACE_UNIT_PROMOTION") end)
-		LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", d.MIL)
-		pcall(function()
-		local un = ""
-		pcall(function() un = u:GetName() end)
-		HanChronicleData.AddMeritLog("MIL", d.MIL, un)
-	end)
-		end
-	end
-	if g_Unit and g_Unit:GetID() == u:GetID() then RefreshAll() end
-end
-
--- BattleJoined / BattleCustomDamage 的角色参数是 C++ 枚举 BattleUnitTypes 的序号
--- （BATTLE_UNIT_ATTACKER=0 / DEFENDER=1 / INTERCEPTOR=2 / BYSTANDER=3，见 CustomMods.h）。
--- 数据库里另有 BattleRoles 表（BATTLEROLE_ATTACKER=0 …），GameInfoTypes 也能取到同样的值；
--- 这里直接用裸数字，避免依赖那张表是否存在。
-local ROLE_ATTACKER    = 0   -- BATTLE_UNIT_ATTACKER
-local ROLE_DEFENDER    = 1   -- BATTLE_UNIT_DEFENDER
-local ROLE_INTERCEPTOR = 2   -- BATTLE_UNIT_INTERCEPTOR
-local g_Battle = nil
-
-local function OnBattleStarted(iType, x, y)
-	if not ActiveHanCiv() then
-		g_Battle = nil
-		return
-	end
-	-- x,y 是战斗目标格（攻方打的那一格）。攻城时就是城格坐标 ——
-	-- 破城后城市 ID 会变（acquireCity 重建城市对象），但坐标不变，
-	-- 所以战后用坐标确认「这座城现在是不是我的」。
-	g_Battle = { attPlayer = -1, attUnit = -1, defPlayer = -1, defUnit = -1, defType = -1,
-	             bCity = false, attDmg = 0, defDmg = 0, dmgDone = false,
-	             x = x, y = y }
-end
-
---==================================================================================================
--- 伤害计功：GameEvents.BattleCustomDamage
---
---   为什么需要它：原来只按斩首给分（普通+1/精英+3），一个单位一辈子最多打 10~30 次仗，
---   13 回合激战下来全军最高只到 5 级。按「造成伤害 + 承受伤害」计功后，
---   顶阵线的肉盾、远程支援同样能积累军功，符合西汉军功爵「斩首/破阵/先登/抗敌」的多元口径。
---
---   两个必须注意的实现细节（无头实测踩到的）：
---     1. 这个事件每场战斗触发 2 次（iBattleUnitType=0 攻方视角、=1 守方视角，
---        两次数值相同）。只取 type==0，否则伤害翻倍。
---     2. 偶发 31903 这种异常伤害值（SP 的秒杀/溢出机制）。单次 clamp 到 200，
---        否则一场普通战斗就能刷满封顶分。
---==================================================================================================
-local DMG_DIVISOR = 25      -- 每 25 点伤害 = 1 分
-local DMG_PER_BATTLE_CAP = 6 -- 单次战斗的伤害分上限
-local DMG_CLAMP = 200       -- 单次数值上限（过滤异常值）
-
-local function clampDmg(v)
-	if v == nil or v < 0 then return 0 end
-	if v > DMG_CLAMP then return DMG_CLAMP end
-	return v
-end
-
-local function OnBattleDamage(iBattleUnitType, iBattleType,
-	iAttP, iAttU, bAttCity, iAttDmg,
-	iDefP, iDefU, bDefCity, iDefDmg)
-	-- 注意：这个事件走引擎的 CallAccumulator，会把所有回调的返回值累加。
-	-- Han Script.lua 里已有 HanBattleCustomDamage 返回伤害修正，这里必须显式返回 0，
-	-- 否则 nil 在累加语义下行为不确定。本函数只做记账，不改伤害。
-	if iBattleUnitType ~= 0 then return 0 end     -- 只取攻方视角，避免重复
-	if not g_Battle then return 0 end
-	if g_Battle.dmgDone then return 0 end
-	g_Battle.dmgDone = true
-	g_Battle.attDmg = clampDmg(iAttDmg)
-	g_Battle.defDmg = clampDmg(iDefDmg)
-	return 0
-end
-
-local function OnBattleJoined(iPlayer, iUnitOrCity, iRole, bIsCity)
-	if not g_Battle then return end
-	if bIsCity then
-		g_Battle.bCity = true
-		g_Battle.defPlayer = iPlayer
-		-- 城战时 iUnitOrCity 是【城市 ID】。必须记下来，
-		-- 否则破城时无法知道「刚才打的是哪座城」，只能按玩家取最近一次攻城，
-		-- 攻打多座城时会记给错城的攻方。
-		g_Battle.defUnit = iUnitOrCity
-	elseif iRole == ROLE_ATTACKER then
-		g_Battle.attPlayer = iPlayer
-		g_Battle.attUnit = iUnitOrCity
-	elseif iRole == ROLE_DEFENDER or iRole == ROLE_INTERCEPTOR then
-		g_Battle.defPlayer = iPlayer
-		g_Battle.defUnit = iUnitOrCity
-		local du = Players[iPlayer] and Players[iPlayer]:GetUnitByID(iUnitOrCity)
-		if du then g_Battle.defType = du:GetUnitType() end
-	end
-end
-
--- 攻城记账已并入 OnBattleFinished（战后城格归属判定），不再需要全局表
-
--- 出战分：造成伤害 + 承受伤害，每 25 点 1 分，单次战斗封顶 6 分。
---   攻守双方都给 —— 顶阵线的肉盾、远程支援、抗住猛攻同样是军功。
-local function BattleDamagePoints(b)
-	local n = math.floor((b.attDmg + b.defDmg) / DMG_DIVISOR)
-	if n > DMG_PER_BATTLE_CAP then n = DMG_PER_BATTLE_CAP end
-	return n
-end
-
-local function OnBattleFinished()
-	if not ActiveHanCiv() then
-		g_Battle = nil
-		return
-	end
-	local b = g_Battle
-	g_Battle = nil
-	if not b then return end
-	local iMe = Game.GetActivePlayer()
-
-	--============================================================
-	-- 情况一：我方是攻方
-	--============================================================
-	if b.attPlayer == iMe and b.attUnit >= 0 then
-		local p = Players[b.attPlayer]
-		local u = p and p:GetUnitByID(b.attUnit)
-
-		-- 攻城战：先记伤害分，再把攻方记下来等 CityCaptureComplete 结算破城功。
-		--   原来这里先 return 了，导致「攻城造成的伤害」一分不算。
-		--   攻城打的是城市，同样是实打实的战功；只是不给斩首分（城不是单位）。
-		if b.bCity then
-			if u == nil or u:IsDead() then return end
-
-			-- ① 攻城伤害分（打城同样是战功）
-			local dmgPts = BattleDamagePoints(b)
-			if dmgPts > 0 then
-				AddPoints(u, dmgPts)
-				print("[Han] Merit siege dmg=" .. dmgPts .. " unit=" .. tostring(b.attUnit))
-			end
-
-			-- ② 破城功：BattleFinished 在「攻方入城」之后触发，
-			--    此时城格上若已有我方城市，就是这一仗打下来的。
-			--    用坐标判定（城市 ID 破城后会变），攻方直接就是 b.attUnit。
-			if b.x and b.y then
-				local plot = Map.GetPlot(b.x, b.y)
-				local c = plot and plot:GetPlotCity()
-				if c and c:GetOwner() == iMe then
-					local pts = 15 + math.floor(c:GetPopulation() / 4)
-					AddPoints(u, pts)
-					print(string.format("[Han] Merit city captured %s pop=%d +%d unit=%d",
-						tostring(c:GetName()), c:GetPopulation(), pts, b.attUnit))
-				end
-			end
-			return
-		end
-
-		if u and not u:IsDead() then
-			local dmgPts = BattleDamagePoints(b)
-			if dmgPts > 0 then AddPoints(u, dmgPts) end
-
-			-- 斩首分：普通 +3 / 精英 +8
-			if b.defUnit >= 0 then
-				local dp = Players[b.defPlayer]
-				local du = dp and dp:GetUnitByID(b.defUnit)
-				if du == nil or du:IsDead() then
-					local pts = 3
-					if b.defType and b.defType >= 0 and IsEliteType(b.defType) then pts = 8 end
-					AddPoints(u, pts)
-					print("[Han] Merit battle dmg=" .. dmgPts .. " kill=" .. pts
-						.. " att=" .. tostring(b.attUnit) .. " def=" .. tostring(b.defUnit))
-				else
-					if dmgPts > 0 then
-						print("[Han] Merit battle dmg=" .. dmgPts .. " att=" .. tostring(b.attUnit))
-					end
-				end
-			end
-		end
-		return
-	end
-
-	--============================================================
-	-- 情况二：我方是守方（被打）
-	--   这是「顶住阵线」的路径：原来这里直接 return 了，防守一分不给。
-	--   只记伤害分（防守没有斩首）；单位战死则不给（人没了谈不上晋爵）。
-	--============================================================
-	if b.defPlayer == iMe and b.defUnit and b.defUnit >= 0 and not b.bCity then
-		local p = Players[iMe]
-		local u = p and p:GetUnitByID(b.defUnit)
-		if u and not u:IsDead() then
-			local dmgPts = BattleDamagePoints(b)
-			if dmgPts > 0 then
-				AddPoints(u, dmgPts)
-				print("[Han] Merit battle dmg=" .. dmgPts .. " (def) unit=" .. tostring(b.defUnit))
-			end
-		end
-	end
-end
-
-local function OnUnitCreated(playerID, unitID, hexVec, unitType)
-	if playerID ~= Game.GetActivePlayer() then return end
-	local p = Players[playerID]
-	if not p or not p:IsAlive() or not HanCiv.IsHan(p) then return end
-	local u = p:GetUnitByID(unitID)
-	if not u or not u:IsCombatUnit() then return end
-	local ut = u:GetUnitType()
-	local birth = BirthRank(ut)
-	if birth == 0 then return end
-	local d = GetD(u)
-	if d.MIL > 0 then return end
-	d.MIL = birth
-	d.PTS = MIL_CUM[birth] or 0
-	SetD(u, d)
-	GrantMil(u, birth)
-	print("[Han] Merit birth rank " .. birth .. " unit=" .. tostring(u:GetName()))
-end
-
---==========================================================================================================================
--- 显示
+-- 显示 / 确认框
 --==========================================================================================================================
 local function ShowConfirm(title, body, fn)
 	g_Pending = fn
@@ -358,83 +76,6 @@ function RefreshAll()
 	LuaEvents.HanMerit_Refresh()
 end
 
---==========================================================================================================================
--- 购爵 / 折算
---==========================================================================================================================
-function BuyLevel(lv)
-	if not g_Unit then return end
-	local p = Players[g_PlayerID]
-	local u = g_Unit
-	local d = GetD(u)
-	if d.MIL > 0 then return end
-	if lv ~= d.WU + 1 then return end
-	local cost = WU_PRICE[lv]
-	if not cost then return end
-	-- LuaEvents 也可直达这里，不能只靠商店行的隐藏状态拦截。
-	if lv >= 8 and GetEraPoints() < ERA_NEED[lv] then return end
-	if lv == 11 and GetWeiUsed() >= WeiMax() then return end
-	if p:GetGold() < cost then
-		return
-	end
-	ShowConfirm(
-		Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_BUY"),
-		string.format(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_BUY_BODY"),
-			cost, WuName(lv)),
-		function()
-			p:ChangeGold(-cost)
-			d.WU = lv
-			GrantWu(u, lv)
-			SetD(u, d)
-			-- 花金币买爵：用购买音；买到顶点（12 级列侯）再补一记奇观完成音
-			pcall(function()
-				Events.AudioPlay2DSound("AS2D_INTERFACE_CITY_SCREEN_PURCHASE")
-			end)
-			if lv >= 11 then
-				pcall(function()
-					Events.AudioPlay2DSound("AS2D_INTERFACE_WONDER_COMPLETED")
-				end)
-			end
-			LuaEvents.HanMerit_LevelUp(u:GetID(), "WU", lv)
-			pcall(function()
-		local un = ""
-		pcall(function() un = u:GetName() end)
-		HanChronicleData.AddMeritLog("WU", lv, un)
-	end)
-			CloseConfirm()
-			RefreshAll()
-		end)
-end
-
-local function Convert()
-	if not g_Unit then return end
-	local u = g_Unit
-	local d = GetD(u)
-	if d.WU ~= 7 or d.CONV == 1 then return end
-	ShowConfirm(
-		Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_CONV"),
-		Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_CONV_BODY"),
-		function()
-			d.CONV = 1
-			if d.MIL < 8 then
-				d.MIL = 8
-				d.PTS = math.max(d.PTS, MIL_CUM[8])
-				GrantMil(u, 8)
-			end
-			SetD(u, d)
-			LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", d.MIL)
-			pcall(function()
-		local un = ""
-		pcall(function() un = u:GetName() end)
-		HanChronicleData.AddMeritLog("MIL", d.MIL, un)
-	end)
-			CloseConfirm()
-			RefreshAll()
-		end)
-end
-
---==========================================================================================================================
--- 交互
---==========================================================================================================================
 local function HideAll()
 	-- 旧卡 / 旧购爵窗口已移除，这里只负责收掉确认弹窗
 	if g_ConfirmQueued then
@@ -448,89 +89,95 @@ local function HideAll()
 	ContextPtr:SetHide(true)
 end
 
-local function EnsureElite(u)
-	if not u:IsCombatUnit() then return end
-	if not ActiveHanCiv() then return end
-	local ut = u:GetUnitType()
-	-- 与 OnUnitCreated 同一套出生等级（精英 5 / 次级 2）。
-	--   原来这里是精英固定 9 级，导致「新建的精英 5 级、旧存档 MIL=0 的精英补到 9 级」。
-	local birth = BirthRank(ut)
-	if birth == 0 then return end
-	local d = GetD(u)
-	if d.MIL == 0 and d.WU == 0 then
-		d.MIL = birth
-		d.PTS = MIL_CUM[birth] or 0
-		SetD(u, d)
-		GrantMil(u, birth)
-		print("[Han] Merit birth rank (ensure) " .. birth .. " unit=" .. tostring(u:GetName()))
-	end
+local function PlaySound(name)
+	pcall(function() Events.AudioPlay2DSound(name) end)
 end
 
---==================================================================================================
--- 单位升级：军功与爵位要跟着走
---
---   军功和爵位都存在单位的 ScriptData 里（HanMeritData.Get / Set）。
---   Civ5 的升级是「销毁旧单位 → 创建新单位」，新单位既没有旧单位的
---   ScriptData，也没有旧单位的晋升 —— 于是升级后军功归零、爵位消失。
---
---   GameEvents.UnitUpgraded(iPlayer, iOldUnit, iNewUnit, bGoodyHut)
---   （CustomMods.h：参数类型 "iiib"）
---==================================================================================================
-local function MergeMerit(oldD, newD)
-	-- 以旧单位为权威；但新单位可能已被「出生授爵」写过数据（精英 5 级），
-	-- 所以遇到更大的值就采纳，避免事件顺序不同导致等级倒退。
-	-- MIL / WU 是双轨互斥，保证合并后只有一个 > 0。
-	local out = {
-		MIL  = oldD.MIL  or 0,
-		PTS  = oldD.PTS  or 0,
-		WU   = oldD.WU   or 0,
-		CONV = oldD.CONV or 0,
-	}
-	local nMil = newD.MIL or 0
-	local nWu  = newD.WU  or 0
-	if nMil > out.MIL and out.WU == 0 then out.MIL = nMil end
-	if nWu  > out.WU  and out.MIL == 0 then out.WU = nWu end
-	if (newD.PTS or 0) > out.PTS then out.PTS = newD.PTS end
-	return out
-end
-
-local function OnUnitUpgraded(iPlayer, iOldID, iNewID, bGoodyHut)
+--==========================================================================================================================
+-- 引擎等级变化事件：音效 / 编年记录 / 刷新
+--==========================================================================================================================
+local function OnRankChanged(iPlayer, iUnit, iLadderID, iOldRank, iNewRank, iPromotion, iReason)
+	if iPlayer ~= Game.GetActivePlayer() then return end
 	local p = Players[iPlayer]
-	if not p or not p:IsAlive() or not HanCiv.IsHan(p) then return end
+	if not p or not p:IsHuman() or not HanCiv.IsHan(p) then return end
+	local u = p:GetUnitByID(iUnit)
+	if not u then return end
 
-	local old = p:GetUnitByID(iOldID)
-	if not old then
-		-- 旧单位已被移除：无法迁移。升级链路上这是唯一的信息来源，
-		-- 拿不到就只能放弃（并在日志里留痕，便于排查）。
-		print("[Han] Merit upgrade: 旧单位已移除，军功未迁移 old=" .. tostring(iOldID))
-		return
+	local ladderType = u:GetPromotionRankLadderType(iLadderID)
+	local unitName = ""
+	pcall(function() unitName = u:GetName() end)
+
+	if iReason == REASON_POINTS then
+		if ladderType == LADDER_MIL and iNewRank > iOldRank then
+			local delta = iNewRank - iOldRank
+			pcall(function() HanChronicleData.AddCounter("WAR_LEVEL", delta) end)
+			PlaySound("AS2D_INTERFACE_UNIT_PROMOTION")
+			LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", iNewRank)
+			pcall(function() HanChronicleData.AddMeritLog("MIL", iNewRank, unitName) end)
+		end
+	elseif iReason == REASON_PURCHASE then
+		if ladderType == LADDER_WU then
+			PlaySound("AS2D_INTERFACE_CITY_SCREEN_PURCHASE")
+			if iNewRank >= 11 then
+				PlaySound("AS2D_INTERFACE_WONDER_COMPLETED")
+			end
+			LuaEvents.HanMerit_LevelUp(u:GetID(), "WU", iNewRank)
+			pcall(function() HanChronicleData.AddMeritLog("WU", iNewRank, unitName) end)
+		end
+	elseif iReason == REASON_CONVERSION then
+		if ladderType == LADDER_MIL and iNewRank > iOldRank then
+			LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", iNewRank)
+			pcall(function() HanChronicleData.AddMeritLog("MIL", iNewRank, unitName) end)
+		end
 	end
-	local oldD = GetD(old)
-	-- 注意也要看 PTS：无爵（MIL=0）但已经攒了零头战功的单位很常见，
-	--   原来只判断 MIL/WU，这类单位升级时直接 return，攒的点数就丢了。
-	if (oldD.MIL or 0) <= 0 and (oldD.WU or 0) <= 0 and (oldD.PTS or 0) <= 0 then
-		return                                  -- 什么记录都没有，不用管
+
+	if g_Unit and g_Unit:GetID() == u:GetID() then
+		RefreshAll()
 	end
-
-	local new = p:GetUnitByID(iNewID)
-	if not new then
-		print("[Han] Merit upgrade: 新单位不存在 new=" .. tostring(iNewID))
-		return
-	end
-
-	local d = MergeMerit(oldD, GetD(new))
-	SetD(new, d)
-	if d.MIL > 0 then GrantMil(new, d.MIL) end
-	if d.WU  > 0 then GrantWu(new, d.WU)  end
-
-	print(string.format("[Han] Merit upgrade 迁移: %d→%d  MIL=%d WU=%d PTS=%d",
-		iOldID, iNewID, d.MIL, d.WU, d.PTS))
 end
 
-GameEvents.UnitUpgraded.Add(function(iPlayer, iOldID, iNewID, bGoodyHut)
-	pcall(OnUnitUpgraded, iPlayer, iOldID, iNewID, bGoodyHut)
-end)
+--==========================================================================================================================
+-- 购爵 / 折算
+--==========================================================================================================================
+function BuyLevel(lv)
+	if not g_Unit then return end
+	local p = Players[g_PlayerID]
+	local u = g_Unit
+	if not p or not u then return end
+	if HanMeritData.SyncChronicleCounter then
+		HanMeritData.SyncChronicleCounter(p)
+	end
+	if not u:CanBuyPromotionRank(LADDER_WU, lv) then return end
+	local cost = u:GetPromotionRankPurchaseCost(LADDER_WU, lv)
+	if not cost or cost <= 0 then return end
+	ShowConfirm(
+		Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_BUY"),
+		string.format(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_BUY_BODY"),
+			cost, WuName(lv)),
+		function()
+			u:BuyPromotionRank(LADDER_WU, lv)
+			CloseConfirm()
+			RefreshAll()
+		end)
+end
 
+local function Convert()
+	if not g_Unit then return end
+	local u = g_Unit
+	if not u:CanConvertPromotionRank(LADDER_WU, LADDER_MIL) then return end
+	ShowConfirm(
+		Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_CONV"),
+		Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_CONV_BODY"),
+		function()
+			u:ConvertPromotionRank(LADDER_WU, LADDER_MIL)
+			CloseConfirm()
+			RefreshAll()
+		end)
+end
+
+--==========================================================================================================================
+-- 交互
+--==========================================================================================================================
 local function OnSelectionChanged(playerID, unitID, x, y, z, isSelected)
 	if playerID ~= Game.GetActivePlayer() or not isSelected then
 		g_Unit = nil
@@ -551,9 +198,10 @@ local function OnSelectionChanged(playerID, unitID, x, y, z, isSelected)
 	end
 	g_Unit = u
 	g_PlayerID = playerID
-	EnsureElite(u)
+	local d = GetD(u)
 	LuaEvents.HanMerit_Refresh()
-	print("[Han] Merit select", unitID, u:GetUnitType(), g_Elite[u:GetUnitType()] and "elite" or "normal", GetD(u).MIL)
+	print("[Han] Merit select", unitID, u:GetUnitType(),
+		HanMeritData.IsEliteType(u:GetUnitType()) and "elite" or "normal", d.MIL)
 end
 
 Controls.Dim:SetHide(true)
@@ -571,9 +219,8 @@ LuaEvents.HanMerit_CardAction.Add(function(unitID)
 	if not u or not u:IsCombatUnit() then return end
 	g_Unit = u
 	g_PlayerID = Game.GetActivePlayer()
-	EnsureElite(u)
-	LuaEvents.HanMerit_Refresh()
 	local d = GetD(u)
+	LuaEvents.HanMerit_Refresh()
 	if d.WU == 7 and d.CONV == 0 then
 		Convert()
 	elseif d.WU < 11 then
@@ -588,7 +235,6 @@ LuaEvents.HanMerit_Buy.Add(function(unitID, lv)
 	if not u or not u:IsCombatUnit() then return end
 	g_Unit = u
 	g_PlayerID = Game.GetActivePlayer()
-	EnsureElite(u)
 	BuyLevel(lv)
 end)
 
@@ -599,14 +245,10 @@ LuaEvents.HanMerit_Enfeoff.Add(function(unitID)
 end)
 
 Events.UnitSelectionChanged.Add(OnSelectionChanged)
-Events.SerialEventUnitCreated.Add(OnUnitCreated)
-GameEvents.BattleStarted.Add(OnBattleStarted)
-GameEvents.BattleJoined.Add(OnBattleJoined)
-GameEvents.BattleFinished.Add(OnBattleFinished)
--- 下城结算已并入 OnBattleFinished 的「战后城格归属」判定，不再单独挂 CityCaptureComplete。
---   （那次事件在 acquireCity 内部触发，破城单位尚未入城，拿不到攻方。）
-
--- 伤害计功：BattleCustomDamage 是「返回值」事件，Lua 侧不返回值 = 不改伤害
-pcall(function() GameEvents.BattleCustomDamage.Add(OnBattleDamage) end)
+if GameEvents and GameEvents.PromotionRankChanged then
+	GameEvents.PromotionRankChanged.Add(OnRankChanged)
+else
+	print("[Han] WARNING: GameEvents.PromotionRankChanged is not available")
+end
 
 print("[Han] MeritUI loaded")
