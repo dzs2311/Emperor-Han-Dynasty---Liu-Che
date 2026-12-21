@@ -423,7 +423,8 @@ CREATE TABLE ModEvent_Effect (
     `EnsureBuildings`/`OnPlayerTurn` 会清理没有对应宝物且没有杰作的空馆；
     `CvPlayer::doTurn` 调用 `PlayerRelic::OnPlayerTurn` 结算主题文化、多产出和计数器。
     多产出不走假政策：`PlayerRelic_Yields` 按 `Scope`（主题或 `COMPLETE`）/`ApplyTo`（`PLAYER` 或 `BUILDING`）/
-    `YieldType`（引用 `Yields`）配置产出，`PlayerRelic_Effects` 配置快乐/伟人点/建筑旅游修正。
+    `YieldType`（引用 `Yields`）配置产出，`PlayerRelic_Effects` 按 `Scope` 用显式列
+    `ExtraHappiness` / `GreatPeopleRateModifier` / `BuildingClassTourismModifier` 配置非产出修正。
     文化/信仰/科研/金币/黄金时代进度每回合直发，快乐/伟人点/旅游/建筑类产出由
     `CvPlayer::DoUpdateTotalHappiness`、`CvPlayer::recomputeGreatPeopleModifiers`、
     `CvCityCulture::CalculateBaseTourism`、`CvCity::GetBaseYieldRateFromRelic` 动态读取。
@@ -582,7 +583,7 @@ F2 已实现（旧遗物掩码由 `CvPlayerRelic` 首次访问时惰性迁移，
 | `PlayerRelic_Items` | 子表 | 挂在 `PlayerRelics` 上的宝物、建筑、槽位和杰作映射 |
 | `PlayerRelic_Themes` | 子表 | 挂在 `PlayerRelics` 上的主题文化规则 |
 | `PlayerRelic_Yields` | 子表 | 挂在 `PlayerRelics` 上的产出规则，`YieldType` 引用 `Yields`，`ApplyTo` 为 `PLAYER` 或 `BUILDING` |
-| `PlayerRelic_Effects` | 子表 | 挂在 `PlayerRelics` 上的非产出效果规则（快乐、伟人点、建筑旅游修正） |
+| `PlayerRelic_Effects` | 子表 | 挂在 `PlayerRelics` 上的非产出效果规则，按 `Scope` 显式列：`ExtraHappiness` / `GreatPeopleRateModifier` / `BuildingClassTourismModifier` |
 | `UnitPromotions_ImprovementTurnEffects` | 挂靠子表 | 挂在 `UnitPromotions` 上的改良回合效果规则 |
 | `UnitPromotions_BattleEffects` | 挂靠子表 | 挂在 `UnitPromotions` 上的战斗触发效果规则 |
 

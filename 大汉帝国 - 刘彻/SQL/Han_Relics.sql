@@ -145,10 +145,7 @@ VALUES
     ('HAN_RELICS', 'COMPLETE', 'BUILDING', 'YIELD_SCIENCE',            1);
 
 INSERT OR REPLACE INTO PlayerRelic_Effects
-    (RelicType, Scope, EffectType, Value)
+    (RelicType, Scope, ExtraHappiness, GreatPeopleRateModifier, BuildingClassTourismModifier)
 VALUES
-    ('HAN_RELICS', 'SANBAO',   'HAPPINESS',         1),
-    ('HAN_RELICS', 'SANBAO',   'GREAT_PERSON_RATE', 10),
-    ('HAN_RELICS', 'COMPLETE', 'HAPPINESS',         2),
-    ('HAN_RELICS', 'COMPLETE', 'GREAT_PERSON_RATE', 15),
-    ('HAN_RELICS', 'COMPLETE', 'BUILDING_TOURISM',  50);
+    ('HAN_RELICS', 'SANBAO',   1, 10, 0),
+    ('HAN_RELICS', 'COMPLETE', 2, 15, 50);

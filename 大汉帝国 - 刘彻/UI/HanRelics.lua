@@ -554,12 +554,6 @@ local YIELD_FIELDS = {
 	YIELD_GOLDEN_AGE_POINTS = "goldenAge",
 }
 
-local EFFECT_FIELDS = {
-	HAPPINESS = "happiness",
-	GREAT_PERSON_RATE = "greatPersonRate",
-	BUILDING_TOURISM = "buildingTourism",
-}
-
 local YIELD_ROWS = {}
 local EFFECT_ROWS = {}
 local function BuildEffectRowsFromDB()
@@ -597,9 +591,14 @@ local function AddEffectFields(target, scope)
 	end
 	for _, er in ipairs(EFFECT_ROWS) do
 		if er.Scope == scope then
-			local field = EFFECT_FIELDS[er.EffectType]
-			if field then
-				target[field] = (target[field] or 0) + (er.Value or 0)
+			if er.ExtraHappiness then
+				target.happiness = (target.happiness or 0) + er.ExtraHappiness
+			end
+			if er.GreatPeopleRateModifier then
+				target.greatPersonRate = (target.greatPersonRate or 0) + er.GreatPeopleRateModifier
+			end
+			if er.BuildingClassTourismModifier then
+				target.buildingTourism = (target.buildingTourism or 0) + er.BuildingClassTourismModifier
 			end
 		end
 	end
