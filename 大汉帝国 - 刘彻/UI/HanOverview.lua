@@ -55,8 +55,8 @@ local function Fmt(n)
 end
 
 -- 纪年名（总览多个页面都要用）
-local function EraName(era)
-	return era and era.nameKey and T(era.nameKey) or ""
+local function TierName(tier)
+	return tier and tier.nameKey and T(tier.nameKey) or ""
 end
 
 local function Player()
@@ -380,9 +380,9 @@ local function RenderMeritPage()
 	local war = HanChronicleData.GetWarPoints()
 	local svc = HanChronicleData.GetServicePoints()
 	Controls.MeritCount:SetText(T("TXT_KEY_HAN_OVW_MERIT_SUM", Fmt(war + svc)))
-	local nxt = HanChronicleData.GetNextEra()
+	local nxt = HanChronicleData.GetNextChronicleTier()
 	Controls.MeritEra:SetText(nxt
-		and T("TXT_KEY_HAN_OVW_ERA_FMT", HanChronicleData.GetEraIndex() + 1,
+		and T("TXT_KEY_HAN_OVW_ERA_FMT", HanChronicleData.GetChronicleTierIndex() + 1,
 			Fmt(math.max(0, nxt.threshold - (war + svc))))
 		or T("TXT_KEY_HAN_OVW_ERA_LAST"))
 
@@ -729,9 +729,9 @@ local function RenderHouPage()
 	-- 未解锁提示
 	local lockedN = 7 - unlockedSlots
 	if lockedN > 0 then
-		local nxt = HanChronicleData.GetNextEra()
+		local nxt = HanChronicleData.GetNextChronicleTier()
 		Controls.SeatLocked:SetText(T("TXT_KEY_HAN_OVW_SEAT_LOCKED_N", lockedN,
-			nxt and EraName(nxt) or ""))
+			nxt and TierName(nxt) or ""))
 		Controls.SeatLocked:SetHide(false)
 	else
 		Controls.SeatLocked:SetHide(true)
@@ -834,9 +834,9 @@ local function ScrollLogIndex()
 	if not ok or type(log) ~= "table" then return byId, byEra end
 	for _, e in ipairs(log) do
 		if e.kind == "E" then byId[e.a] = e end
-		local era = e.era or 0
-		byEra[era] = byEra[era] or {}
-		table.insert(byEra[era], e)
+		local tier = e.tier or 0
+		byEra[tier] = byEra[tier] or {}
+		table.insert(byEra[tier], e)
 	end
 	return byId, byEra
 end
@@ -919,9 +919,9 @@ local function RenderScrollPage()
 	pcall(function() done = HanEventsData.GetDone() or {} end)
 	local logById, logByEra = ScrollLogIndex()
 
-	local ERAS = HanChronicleData.ERAS or {}
-	local curEra = 0
-	pcall(function() curEra = HanChronicleData.GetEraIndex() or 0 end)
+	local TIERS = HanChronicleData.TIERS or {}
+	local curTier = 0
+	pcall(function() curTier = HanChronicleData.GetChronicleTierIndex() or 0 end)
 
 	local totalAll, totalDone, totalPts = 0, 0, 0
 	local LIST = HanEventsData.LIST or {}
@@ -941,19 +941,19 @@ local function RenderScrollPage()
 		totalDone = totalDone + nDone
 
 		-- ---------- 纪年横幅 ----------
-		local eraInfo = ERAS[era + 1] or {}
+		local tierInfo = TIERS[era + 1] or {}
 		local head = g_ScrollEraIM:GetInstance()
 		pcall(function()
-			head.ScEraName:SetText(eraInfo.nameKey and T(eraInfo.nameKey) or tostring(era))
+			head.ScEraName:SetText(tierInfo.nameKey and T(tierInfo.nameKey) or tostring(era))
 		end)
 		pcall(function()
-			head.ScEraTh:SetText(T("TXT_KEY_HAN_SCROLL_TH_FMT", eraInfo.threshold or 0))
+			head.ScEraTh:SetText(T("TXT_KEY_HAN_SCROLL_TH_FMT", tierInfo.threshold or 0))
 		end)
 		pcall(function()
 			head.ScEraCnt:SetText(T("TXT_KEY_HAN_SCROLL_CNT_FMT", nDone, #evs))
 		end)
 		pcall(function()
-			head.ScEraBar:SetColor(era == curEra and Vector4(0.94, 0.78, 0.42, 1)
+			head.ScEraBar:SetColor(era == curTier and Vector4(0.94, 0.78, 0.42, 1)
 			                                        or Vector4(0.45, 0.40, 0.28, 1), 0)
 		end)
 
@@ -1066,7 +1066,7 @@ local function RenderScrollPage()
 		if HanChronicleData.GetPoints then realPts = HanChronicleData.GetPoints() or totalPts end
 	end)
 	pcall(function()
-		Controls.ScrollSub:SetText(T("TXT_KEY_HAN_SCROLL_SUB_FMT", curEra + 1, totalDone, realPts))
+	Controls.ScrollSub:SetText(T("TXT_KEY_HAN_SCROLL_SUB_FMT", curTier + 1, totalDone, realPts))
 	end)
 end
 

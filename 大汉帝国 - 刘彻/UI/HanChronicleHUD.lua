@@ -19,8 +19,8 @@ local function T(key, ...)
 	return key
 end
 
-local function EraName(era)
-	return era and era.nameKey and T(era.nameKey) or ""
+local function TierName(tier)
+	return tier and tier.nameKey and T(tier.nameKey) or ""
 end
 
 local function CountRanks(p)
@@ -85,7 +85,7 @@ end
 local BAR_X, BAR_W = 16, 344
 local DOT_X0, DOT_PITCH, DOT_W, DOT_LAST_W = 16, 31, 18, 30
 
-local g_EraPopupOpen = false
+local g_TierPopupOpen = false
 local g_DiagCount = 0
 local g_FirstShownLogged = false
 
@@ -118,7 +118,7 @@ local function Refresh()
 	local isHan = p and p:IsHuman() and HanCiv and HanCiv.IsHan and HanCiv.IsHan(p)
 	-- 面板打开时也让位给面板
 	-- HUD 与详情面板常驻共存；只有城市界面和改元模态弹窗让位。
-	local show = (p ~= nil) and isHan and not inCity and not g_EraPopupOpen
+	local show = (p ~= nil) and isHan and not inCity and not g_TierPopupOpen
 	Controls.HUDRoot:SetHide(not show)
 	if not show then return end
 	if not g_FirstShownLogged then
@@ -126,13 +126,13 @@ local function Refresh()
 		print("[Han] ChronicleHUD visible")
 	end
 
-	local cur = HanChronicleData.GetEra()
-	local nxt = HanChronicleData.GetNextEra()
+	local cur = HanChronicleData.GetChronicleTier()
+	local nxt = HanChronicleData.GetNextChronicleTier()
 	local points = HanChronicleData.GetPoints()
-	local current = HanChronicleData.GetEraIndex()
+	local current = HanChronicleData.GetChronicleTierIndex()
 
-	Controls.EraName:SetText(EraName(cur))
-	Controls.NextEra:SetText(nxt and ("→ " .. EraName(nxt)) or "")
+	Controls.EraName:SetText(TierName(cur))
+	Controls.NextEra:SetText(nxt and ("→ " .. TierName(nxt)) or "")
 	local function Fmt(n) return string.format("%g", n or 0) end
 	local ptxt = nxt and (Fmt(points) .. " / " .. nxt.threshold) or Fmt(points)
 	Controls.Points:SetText(ptxt)
@@ -292,8 +292,8 @@ ContextPtr:SetUpdate(function()
 end)
 
 -- HUD 与详情可同时显示；改元模态弹窗期间才暂时让位。
-LuaEvents.HanChronicle_EraPopupVisibility.Add(function(isOpen)
-	g_EraPopupOpen = isOpen and true or false
+LuaEvents.HanChronicle_TierPopupVisibility.Add(function(isOpen)
+	g_TierPopupOpen = isOpen and true or false
 	g_Dirty = true
 end)
 

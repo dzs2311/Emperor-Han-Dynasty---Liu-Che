@@ -5,7 +5,7 @@
      约束：
        1) 独立 InGameUIAddin，不覆盖 SP 的 UnitPanel / TopPanel
        2) 面板只嵌一层 Grid9DetailFive140；内容绝对定位
-       3) 编年 / 时间：见 Lua 的 GetEraIndex / GetWeiUsed TODO
+3) 编年 / 时间：见 Lua 的 GetChronicleTierIndex / GetWeiUsed TODO
 -->
 <Context Font="TwCenMT24" ColorSet="Beige_Black" FontStyle="Shadow">
 

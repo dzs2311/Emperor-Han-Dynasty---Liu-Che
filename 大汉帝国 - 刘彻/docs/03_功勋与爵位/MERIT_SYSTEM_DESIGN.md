@@ -41,7 +41,7 @@ GetMeritPoints() = GetWarPoints() + GetServicePoints()
 
 ## 二、时代阈值
 
-纪年由功勋决定，`GetEraIndex()` 读阈值表：
+纪年由功勋决定，`GetChronicleTierIndex()` 读阈值表：
 
 ```
 建元 0 → 元光 24 → 元朔 42 → 元狩 60 → 元鼎 80 → 元封 102
@@ -50,7 +50,7 @@ GetMeritPoints() = GetWarPoints() + GetServicePoints()
 
 满功勋 262，末代阈值 208 占 79%——要拿满大半才进后元。
 
-**⚠️ 阈值表必须单调递增**：`GetEraIndex` 是「遇到功勋 < 阈值就 break」，
+**⚠️ 阈值表必须单调递增**：`GetChronicleTierIndex` 是「遇到功勋 < 阈值就 break」，
 非单调会让纪年永远算错。
 
 ---

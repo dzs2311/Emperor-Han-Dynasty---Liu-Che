@@ -54,7 +54,7 @@
 |---|---|---|
 | 16 | `MIL_CUM` 抄了 **4 份**、`WU_PRICE` 3 份、`MilName/WuName` 4 份 → 改一处会漂移 | 4 个 Lua 各有一份 |
 | 17 | 硬编码中文 **170 处**（正则关键词占多数，显示文案约 40 处） | `"大汉 · "`、`"累计战功 "`、`"战功冻结 · 可折算"` 等 |
-| 18 | `GetEraIndex()` / `GetWeiUsed()` 恒返回 0 → 位阶/威望相关显示是空壳 | 桩函数 |
+| 18 | `GetChronicleTierIndex()` / `GetWeiUsed()` 恒返回 0 → 位阶/威望相关显示是空壳 | 桩函数 |
 | 19 | `HanMerit.xml` 的 `PlaqueArrow`、`ShopTitle`、`HanMeritPlaque.xml` 的 `PlaqueArrow` 未使用 | 无引用 |
 | 20 | 三个界面三套边距（18/20/30），无共享规范 | 目测 + 坐标 |
 

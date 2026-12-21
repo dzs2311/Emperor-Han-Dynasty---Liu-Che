@@ -136,3 +136,5 @@ INSERT OR REPLACE INTO CityStateRelationTiers (TierSet, Tier, MinInfluence, MaxI
 SELECT 'HAN_DUHU', 'FRIEND', 30, 2147483647, 30
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
+
+-- 编年通用表数据见 SQL/Han_ChronicleData.sql（在 Han_ChroniclePolicies 之后执行，依赖 HAN_MOD_OPTIONS 保险丝）

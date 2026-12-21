@@ -176,7 +176,12 @@ function HanMeritData.GetWeiUsed()
 end
 
 -- 编年：当前纪年序号与点数；数据层未载入时保留安全回退。
-function HanMeritData.GetEraPoints()
+function HanMeritData.GetChroniclePoints()
+	local p = Players[Game.GetActivePlayer()]
+	if p and p.GetChroniclePoints then
+		local ok, pts = pcall(function() return p:GetChroniclePoints("HAN_CHRONICLE") end)
+		if ok and type(pts) == "number" then return pts end
+	end
 	if HanChronicleData and HanChronicleData.GetPoints then
 		return HanChronicleData.GetPoints()
 	end
@@ -186,7 +191,9 @@ end
 function HanMeritData.GetWeiMax()
 	local p = Players[Game.GetActivePlayer()]
 	if p then
-		HanMeritData.SyncChronicleCounter(p)
+		if p.GetChroniclePoints then
+			pcall(function() p:GetChroniclePoints("HAN_CHRONICLE") end)
+		end
 		local cap = p:GetPromotionRankMaxCount(HanMeritData.LADDER_WU, 11)
 		if cap and cap > 0 then
 			return cap
@@ -196,17 +203,6 @@ function HanMeritData.GetWeiMax()
 		return HanChronicleData.GetWeiMax()
 	end
 	return HanMeritData.WEI_MAX
-end
-
--- 编年点数存放在 Lua 的 HanChronicleData 中；E3 之前把当前值同步给 C++ 计数器。
-function HanMeritData.SyncChronicleCounter(p)
-	p = p or Players[Game.GetActivePlayer()]
-	if p and p.SetPromotionRankCounter then
-		local pts = HanMeritData.GetEraPoints() or 0
-		if p:GetPromotionRankCounter("HAN_CHRONICLE") ~= pts then
-			p:SetPromotionRankCounter("HAN_CHRONICLE", pts)
-		end
-	end
 end
 
 print("[Han] MeritData loaded: MIL_MAX=" .. HanMeritData.MIL_MAX

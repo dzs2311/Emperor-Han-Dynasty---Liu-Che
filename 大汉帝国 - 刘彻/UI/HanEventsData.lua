@@ -26,7 +26,7 @@ local ERA_COUNT = 11
 -- 事件表
 --   { id, era, trig, a, b }
 --     id    事件 ID（TXT_KEY_HAN_EVT_<id>_* 的后缀）
---     era   纪年在 ERAS 中的索引（0 起）
+--     era   纪年在 TIERS 中的索引（0 起）
 --     trig  触发条件键（HanEventsTrigger 的 COND 表里判定）
 --     a / b 甲乙效果串（HanEventsEffects.Parse 解析执行）
 --
@@ -282,8 +282,8 @@ end
 function E.EraName(index)
 	-- 显示名取编年的 nameKey（XML 文本），语言无关
 	local ok, v = pcall(function()
-		local e = HanChronicleData and HanChronicleData.ERAS
-			and HanChronicleData.ERAS[(index or 0) + 1]
+	local e = HanChronicleData and HanChronicleData.TIERS
+		and HanChronicleData.TIERS[(index or 0) + 1]
 		if e and e.nameKey and Locale then
 			return Locale.ConvertTextKey(e.nameKey)
 		end
@@ -471,7 +471,7 @@ end
 
 -- 当前纪年索引（由编年系统提供）
 function E.CurrentEra()
-	local ok, v = pcall(function() return HanChronicleData.GetEraIndex() end)
+	local ok, v = pcall(function() return HanChronicleData.GetChronicleTierIndex() end)
 	if ok and type(v) == "number" then return v end
 	return 0
 end

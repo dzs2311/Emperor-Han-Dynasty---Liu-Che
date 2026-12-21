@@ -403,8 +403,8 @@ local ladder = GameInfo.PromotionRankLadders["HAN_MERIT_MIL"]
   `CONV = (MIL >= 8 and WU == 7) and 1 or 0`。
 - `Set` 删除；`GetWeiUsed` → `player:CountPromotionRankUnits("HAN_MERIT_WU", 11)`；
   `GetWeiMax` → `player:GetPromotionRankMaxCount("HAN_MERIT_WU", 11)`（或继续用 `HanChronicleData.GetWeiMax`，两处需保持一致）。
-- `GetEraPoints` → `player:GetPromotionRankCounter("HAN_CHRONICLE")`；
-  编年点数变化时同步 `player:SetPromotionRankCounter("HAN_CHRONICLE", points)`。
+- `GetChroniclePoints` → `player:GetChroniclePoints("HAN_CHRONICLE")`；
+  编年点数变化时由 C++ `CvPlayerChronicle` 自动同步 `HAN_CHRONICLE` 爵位计数器，Lua 不再写回。
 - `IsEliteType` 保留给 UI 显示/公式使用；`BirthRank` 删除（出生由 C++ 按表处理）。
 
 ### 6.3 `UI/HanMerit.lua`

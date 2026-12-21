@@ -144,9 +144,6 @@ function BuyLevel(lv)
 	local p = Players[g_PlayerID]
 	local u = g_Unit
 	if not p or not u then return end
-	if HanMeritData.SyncChronicleCounter then
-		HanMeritData.SyncChronicleCounter(p)
-	end
 	if not u:CanBuyPromotionRank(LADDER_WU, lv) then return end
 	local cost = u:GetPromotionRankPurchaseCost(LADDER_WU, lv)
 	if not cost or cost <= 0 then return end

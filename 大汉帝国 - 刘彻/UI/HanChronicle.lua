@@ -28,7 +28,7 @@ local g_RowWired = {}
 local g_PendingPolicy = nil
 local g_FirstShownLogged = false
 local g_ProgressIM = nil
-local g_SuspendedForEraPopup = false
+local g_SuspendedForTierPopup = false
 local Refresh
 local RenderPolicyPage      -- 回调先注册，函数体在后面赋值，避免 Lua 5.1 的 local 作用域陷阱
 
@@ -58,7 +58,7 @@ local BG_X           = 944      -- 右栏内容 X
 local H_MIN, H_MAX   = 720, 820
 local BOTTOM_MARGIN  = 44       -- 面板底部至少留这么多（原版底部有世界追踪器等）
 
-local ERAS = HanChronicleData.ERAS
+local TIERS = HanChronicleData.TIERS
 
 local function T(k, ...)
 	if Locale and Locale.ConvertTextKey then
@@ -67,8 +67,8 @@ local function T(k, ...)
 	return k
 end
 
-local function EraName(era)
-	return era and era.nameKey and T(era.nameKey) or ""
+local function TierName(tier)
+	return tier and tier.nameKey and T(tier.nameKey) or ""
 end
 
 local function Fmt(n)
@@ -186,14 +186,14 @@ local function RenderAxis()
 	end
 	g_NodeIM:ResetInstances()
 
-	local current = HanChronicleData.GetEraIndex()
+	local current = HanChronicleData.GetChronicleTierIndex()
 	local points = HanChronicleData.GetPoints()
 
-	for i, era in ipairs(ERAS) do
+	for i, era in ipairs(TIERS) do
 		local idx = i - 1
 		local node = g_NodeIM:GetInstance()
 		node.NodeRoot:SetOffsetVal(NODE_LEFT + (i - 1) * NODE_GAP, 0)
-		node.NodeName:SetText(EraName(era))
+		node.NodeName:SetText(TierName(era))
 		node.NodeTh:SetText(tostring(era.threshold))
 
 		if idx == current then
@@ -226,8 +226,8 @@ local function RenderAxis()
 	local fillW = current * NODE_GAP + 36
 	Controls.AxisFill:SetSizeVal(math.max(0, fillW), 2)
 
-	local cur = HanChronicleData.GetEra()
-	local nxt = HanChronicleData.GetNextEra()
+	local cur = HanChronicleData.GetChronicleTier()
+	local nxt = HanChronicleData.GetNextChronicleTier()
 	local houUsed = HanHou and HanHou.UsedCount and HanHou.UsedCount() or 0
 	local houMax = HanChronicleData.GetTotalHouCap and HanChronicleData.GetTotalHouCap() or 7
 
@@ -254,7 +254,7 @@ end
 --==========================================================================================================================
 -- 左侧：纪年政策清单
 --==========================================================================================================================
-local POLICY_OF_ERA = {
+local POLICY_OF_TIER = {
 	"TXT_KEY_HAN_CHRON_POLICY_0", "TXT_KEY_HAN_CHRON_POLICY_1",
 	"TXT_KEY_HAN_CHRON_POLICY_2", "TXT_KEY_HAN_CHRON_POLICY_3",
 	"TXT_KEY_HAN_CHRON_POLICY_4", "TXT_KEY_HAN_CHRON_POLICY_5",
@@ -303,7 +303,7 @@ end
 local function ValidatePending()
 	if not g_PendingPolicy then return end
 	local idx = g_PendingPolicy
-	if idx <= 0 or idx > HanChronicleData.GetEraIndex()
+	if idx <= 0 or idx > HanChronicleData.GetChronicleTierIndex()
 		or HanChroniclePolicies.SlotIndexOf(idx) > 0 then
 		g_PendingPolicy = nil
 		return
@@ -319,7 +319,7 @@ local function UpdateLeftHint()
 		Controls.LeftHint:SetColor(Vector4(0.62, 0.58, 0.50, 1), 0)
 	elseif g_PendingPolicy then
 		Controls.LeftHint:SetText(T("TXT_KEY_HAN_CHRON_LEFT_SELECTED",
-			T(POLICY_OF_ERA[g_PendingPolicy + 1])))
+			T(POLICY_OF_TIER[g_PendingPolicy + 1])))
 		Controls.LeftHint:SetColor(Vector4(0.95, 0.88, 0.70, 1), 0)
 	else
 		Controls.LeftHint:SetText(T("TXT_KEY_HAN_CHRON_LEFT_HINT"))
@@ -331,7 +331,7 @@ local function HandleRowClick(row)
 	if g_Tab ~= "POLICY" then return end
 	local idx = g_RowIdx[row]
 	if idx == nil or idx <= 0 then return end
-	if idx > HanChronicleData.GetEraIndex() then return end
+	if idx > HanChronicleData.GetChronicleTierIndex() then return end
 
 	local mine = HanChroniclePolicies.SlotIndexOf(idx)
 	if mine > 0 then
@@ -360,12 +360,12 @@ local function RenderRows()
 	end
 	g_RowIM:ResetInstances()
 
-	local current = HanChronicleData.GetEraIndex()
+	local current = HanChronicleData.GetChronicleTierIndex()
 	local points = HanChronicleData.GetPoints()
 	local pending = g_PendingPolicy
 	local hasPending = (pending ~= nil)
 
-	for i, era in ipairs(ERAS) do
+	for i, era in ipairs(TIERS) do
 		local idx = i - 1
 		local row = g_RowIM:GetInstance()
 		local activeSlot = HanChroniclePolicies.SlotIndexOf(idx)
@@ -374,8 +374,8 @@ local function RenderRows()
 		local dimF = (hasPending and not isPending) and COLOR.PENDING_DIM or 1
 
 		row.EraArt:SetTexture("HanEra" .. idx .. ".dds")
-		row.EraName:SetText(EraName(era))
-		row.EraPolicy:SetText(T(POLICY_OF_ERA[i] or ""))
+		row.EraName:SetText(TierName(era))
+		row.EraPolicy:SetText(T(POLICY_OF_TIER[i] or ""))
 		row.EraEffect:SetText(T(POLICY_EFFECT[i] or ""))
 		row.EraBadges:SetText(BadgeText(idx))
 		row.CurrentMark:SetHide(idx ~= current)
@@ -488,7 +488,7 @@ local function RenderPolicySlots()
 	if Controls.ActiveTitle then
 		if pending then
 			Controls.ActiveTitle:SetText(T("TXT_KEY_HAN_CHRON_REPLACE_ASK",
-				T(POLICY_OF_ERA[pending + 1])))
+				T(POLICY_OF_TIER[pending + 1])))
 			Controls.ActiveTitle:SetColor(Vector4(0.96, 0.90, 0.78, 1), 0)
 		else
 			Controls.ActiveTitle:SetText(T("TXT_KEY_HAN_CHRON_ACTIVE"))
@@ -497,7 +497,7 @@ local function RenderPolicySlots()
 	end
 	if Controls.SlotSummary then
 		Controls.SlotSummary:SetText(T("TXT_KEY_HAN_CHRON_SLOT_SUMMARY",
-			used, cap, HanChronicleData.GetEraIndex() + 1))
+			used, cap, HanChronicleData.GetChronicleTierIndex() + 1))
 	end
 	if Controls.RightHint then
 		if pending then
@@ -538,9 +538,9 @@ local function RenderPolicySlots()
 		elseif idx >= 0 then
 			bg:SetColor(Vector4(0.11, 0.09, 0.06, 0.86))
 			no:SetColor(Vector4(0.80, 0.73, 0.56, 1), 0)
-			nm:SetText(T(POLICY_OF_ERA[idx + 1]))
+			nm:SetText(T(POLICY_OF_TIER[idx + 1]))
 			nm:SetColor(Vector4(0.94, 0.89, 0.76, 1), 0)
-			sub:SetText(EraName(ERAS[idx + 1]))
+			sub:SetText(TierName(TIERS[idx + 1]))
 			sub:SetColor(Vector4(0.58, 0.54, 0.44, 1), 0)
 			logo:SetHide(false)
 			logo:SetTexture("HanPolicyAtlas40.dds")
@@ -696,14 +696,14 @@ end
 --==========================================================================================================================
 Refresh = function()
 	RenderAxis()
-	local nxt = HanChronicleData.GetNextEra()
+	local nxt = HanChronicleData.GetNextChronicleTier()
 	if nxt then
 		Controls.FootText:SetText(T("TXT_KEY_HAN_CHRON_FOOT_FMT",
-			HanChronicleData.GetEraIndex() + 1, EraName(nxt),
+			HanChronicleData.GetChronicleTierIndex() + 1, TierName(nxt),
 			Fmt(math.max(0, nxt.threshold - HanChronicleData.GetPoints()))))
 	else
 		Controls.FootText:SetText(T("TXT_KEY_HAN_CHRON_FOOT_LAST_FMT",
-			HanChronicleData.GetEraIndex() + 1))
+			HanChronicleData.GetChronicleTierIndex() + 1))
 	end
 	if g_Expanded then
 		SetTab(g_Tab)
@@ -794,8 +794,8 @@ for s = 1, 4 do
 		local oldIdx = slots[slot]
 		if not oldIdx or oldIdx < 0 then return end
 		Controls.RightHint:SetText(SlotTagText(slot) .. " "
-			.. T(POLICY_OF_ERA[oldIdx + 1]) .. " → "
-			.. T(POLICY_OF_ERA[g_PendingPolicy + 1]))
+			.. T(POLICY_OF_TIER[oldIdx + 1]) .. " → "
+			.. T(POLICY_OF_TIER[g_PendingPolicy + 1]))
 		Controls.RightHint:SetColor(Vector4(0.96, 0.90, 0.78, 1), 0)
 	end)
 	Controls["Slot" .. slot .. "Select"]:RegisterCallback(Mouse.eMouseExit, function()
@@ -824,12 +824,12 @@ Controls.DbgWar:RegisterCallback(Mouse.eLClick, function()
 end)
 Controls.DbgReset:RegisterCallback(Mouse.eLClick, function()
 	HanChronicleData.ResetCounters()
-	HanChronicleData.ResetEraNotice()
+	HanChronicleData.ResetChronicleTierNotice()
 	HanChroniclePolicies.ResetForDebug()
 	Refresh()
 end)
 Controls.DbgEra:RegisterCallback(Mouse.eLClick, function()
-	local nxt = HanChronicleData.GetNextEra()
+	local nxt = HanChronicleData.GetNextChronicleTier()
 	if not nxt then return end
 	local need = math.max(1, nxt.threshold - HanChronicleData.GetPoints())
 	local counters = HanChronicleData.GetCounters()
@@ -863,15 +863,15 @@ LuaEvents.HanChronicle_Toggle.Add(function()
 		Show()
 	end
 end)
-LuaEvents.HanChronicle_EraPopupVisibility.Add(function(isOpen)
+LuaEvents.HanChronicle_TierPopupVisibility.Add(function(isOpen)
 	if isOpen then
 		if g_Open then
-			g_SuspendedForEraPopup = true
+			g_SuspendedForTierPopup = true
 			ContextPtr:SetHide(true)
 			pcall(function() LuaEvents.HanChronicle_PanelToggled(true) end)
 		end
-	elseif g_SuspendedForEraPopup then
-		g_SuspendedForEraPopup = false
+	elseif g_SuspendedForTierPopup then
+		g_SuspendedForTierPopup = false
 		ContextPtr:SetHide(false)
 		Refresh()
 	end

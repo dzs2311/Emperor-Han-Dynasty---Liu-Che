@@ -170,6 +170,14 @@ function R.Count()
 	for i = 1, #DEFS do
 		if BitSet(m, i) then n = n + 1 end
 	end
+	-- 编年政策槽位通过通用状态计数器判断宝物数量。
+	local p = Player()
+	if p and p.SetChronicleCounter then
+		local ok, cur = pcall(function() return p:GetChronicleCounter("HAN_CHRONICLE", "HAN_RELICS") end)
+		if ok and cur ~= n then
+			pcall(function() p:SetChronicleCounter("HAN_CHRONICLE", "HAN_RELICS", n) end)
+		end
+	end
 	return n
 end
 

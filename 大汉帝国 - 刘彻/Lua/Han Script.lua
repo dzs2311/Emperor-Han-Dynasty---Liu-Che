@@ -1145,8 +1145,6 @@ GameEvents.PlayerDoTurn.Add(function(iPlayer)
 	-- 每回合都做是浪费。正常建造有 CityConstructed 事件实时计数，
 	-- IGE 等外部改动在读档或手动「同步奇观」时对账即可。
 	if HanChronicleTarget(iPlayer) then
-		HanChroniclePolicies.ApplyTurnEffects()
-		HanChroniclePolicies.SyncMayiPromotions()
 		-- 每回合对账自建城：PlayerCityFounded 有静默漏计的可能
 		-- （此前只在读档时对账一次，中途建的城永远补不上）。
 		-- 只遍历自己的城市，开销可忽略。
@@ -1156,10 +1154,6 @@ GameEvents.PlayerDoTurn.Add(function(iPlayer)
 		pcall(function() HanRelics.ApplySetBonuses() end)
 		pcall(function() HanHou.Validate() end)
 	end
-end)
-
-GameEvents.UnitCreated.Add(function(iPlayer, iUnit)
-	if HanChronicleTarget(iPlayer) then HanChroniclePolicies.OnUnitCreated(iPlayer, iUnit) end
 end)
 
 print("[Han] Chronicle hooks loaded")

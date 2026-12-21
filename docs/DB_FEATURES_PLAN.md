@@ -2,7 +2,7 @@
 
 > 写于 2026-12-15。配合 `HANDOVER.md` 阅读。
 > 定位：把现在"Lua 字面量 + ScriptData 字符串"的功能，逐项落到「DB 内容 + DLL 状态 + 开关」。
-> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5 已落地；D–F 仍为规划。
+> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5、E1/E3a/E3b 已落地；D、F 仍为规划。
 > 统一开关：`HAN_MOD_OPTIONS`（不设子开关）。
 >
 > **v2 修订**：上一版把功能都塞进一套平行的 `Mod*` 表，是过度设计。本版改成——
@@ -28,7 +28,9 @@
   - A1–A5：通用伤害/晋升列与 `UnitPromotions_BuildingInflictDamage`
   - B1–B7：`PromotionRank*` 表族 + `UnitPromotions_Rank` + `CvPromotionRank`
   - C1–C5：通用 `Building_CityAuras` 表族 + `CityStateRelationTiers` + `CvBuildingCityAura`；维护费与守备城防直接进 C++，不再使用效果载体建筑
-- MPDLL/SP 的模组版本保持 v70 / SP v11；`CvPlayer` 自身存档版本因玩家计数器字段由 16 升到 17（仅存档格式，不是模组版本）。
+  - E1/E3a：`PlayerChronicles` 表族 + `CvPlayerChronicle`；编年点数/层级/盟友/封侯掩码/年表日志进入 C++ 状态，`HAN_CHRONICLE` 与爵位计数器联动
+  - E3b：`PolicySlotSets` 表族 + `CvPolicySlots`；编年政策槽位、基线、解锁、马邑之谋晋升同步和每回合政策效果进入 C++
+- MPDLL/SP 的模组版本保持 v70 / SP v11；`CvPlayer` 自身存档版本因玩家计数器、编年状态与政策槽位状态字段由 16 升到 19（仅存档格式，不是模组版本）。
 
 ---
 
@@ -74,27 +76,32 @@
 | B5 | 军卫名额上限、计分常量（伤害除数 25、单场上限 6） | `HAN_MOD_OPTIONS` | ⑤ 独立表 `PromotionRankRules` + `PromotionRankCaps` | `HanMerit.lua:166-167`、`WEI_MAX` | 已实现 |
 | B6 | 单位状态：军功点 / 折算标记 | `HAN_MOD_OPTIONS` | C++ `CvUnit` 成员（爵位由最高晋升推导；`CONV` 由 `WU7+MIL8` 推导） | `HanMeritData.Get/Set`（`PTS` / `CONV`） | 已实现 |
 | B7 | 首功（玩家累计） | `HAN_MOD_OPTIONS` | C++ `CvPlayer` 命名计数器 + `PromotionRankRules`（`HAN_FIRST_MERIT`） | 现有 Lua 统计 | 已实现 |
-| C1 | 都护府辖区半径（基础 10，赞助政策各 +1） | `HAN_MOD_OPTIONS` | 通用表 `Building_CityAuras` + `Policy_BuildingCityAuraRange`，C++ `CvBuildingCityAura` | `UI/HanDuhuData.lua` `GetRange` | 已实现（未提交） |
-| C2 | 城邦关系阈值（≥30 友好 / <0 敌对） | `HAN_MOD_OPTIONS` | 通用表 `CityStateRelationTiers`，C++ `CvBuildingCityAura` | 同上 | 已实现（未提交） |
-| C3 | 领护一处藩属：文化 `4×(1+时代)`、食物 `4×ceil(ln(人口+1))×(1+时代)`、产能同理 | `HAN_MOD_OPTIONS` | 通用表 `BuildingCityAura_ClaimRules` / `ClaimCaps` / `Yields`；C++ 计算并发放 | `Lua/Han Script.lua` 旧公式 | 已实现（未提交） |
-| C4 | 傀儡城都护府产出、维护费、领护上限 | `HAN_MOD_OPTIONS` | 通用表 `BuildingCityAura_*`；维护费直接进 `CvTreasury::GetBuildingGoldMaintenance` | `HanDuhuPuppetYields/Upkeep/Claims` | 已实现（未提交） |
-| C5 | 守备城生成与刷新 | `HAN_MOD_OPTIONS` | 通用表 `BuildingCityAura_TargetModifiers`；城防直接进 `CvCityBuildings::GetBuildingDefense` | `HanDuhuGuardCities/RefreshGuard` | 已实现（未提交） |
+| C1 | 都护府辖区半径（基础 10，赞助政策各 +1） | `HAN_MOD_OPTIONS` | 通用表 `Building_CityAuras` + `Policy_BuildingCityAuraRange`，C++ `CvBuildingCityAura` | `UI/HanDuhuData.lua` `GetRange` | 已实现 |
+| C2 | 城邦关系阈值（≥30 友好 / <0 敌对） | `HAN_MOD_OPTIONS` | 通用表 `CityStateRelationTiers`，C++ `CvBuildingCityAura` | 同上 | 已实现 |
+| C3 | 领护一处藩属：文化 `4×(1+时代)`、食物 `4×ceil(ln(人口+1))×(1+时代)`、产能同理 | `HAN_MOD_OPTIONS` | 通用表 `BuildingCityAura_ClaimRules` / `ClaimCaps` / `Yields`；C++ 计算并发放 | `Lua/Han Script.lua` 旧公式 | 已实现 |
+| C4 | 傀儡城都护府产出、维护费、领护上限 | `HAN_MOD_OPTIONS` | 通用表 `BuildingCityAura_*`；维护费直接进 `CvTreasury::GetBuildingGoldMaintenance` | `HanDuhuPuppetYields/Upkeep/Claims` | 已实现 |
+| C5 | 守备城生成与刷新 | `HAN_MOD_OPTIONS` | 通用表 `BuildingCityAura_TargetModifiers`；城防直接进 `CvCityBuildings::GetBuildingDefense` | `HanDuhuGuardCities/RefreshGuard` | 已实现 |
 | C6 | 都护府赠佽飞射士 | `HAN_MOD_OPTIONS` | ① 现有 `Building_FreeUnits` | `XML/Buildings/Han_Buildings.xml:391` | 已实现 |
 | D1 | 事件定义（类别/标题/正文/权重/回合窗/冷却） | `HAN_EVENTS` | ⑤ 独立表 `ModEvent_Def` | `UI/HanEventsData.lua` | P4 |
 | D2 | 事件选项与效果 | `HAN_EVENTS` | ⑤ `ModEvent_Option` + `ModEvent_Effect` | `UI/HanEventsEffects.lua` | P4 |
 | D3 | 事件条件 | `HAN_EVENTS` | ⑤ `ModEvent_Cond` | `UI/HanEventsTrigger.lua` | P4 |
 | D4 | 事件状态：已触发 / 队列 / 变量 | `HAN_EVENTS` | 独立成员 `CvPlayer` | `HANEVT=` / `HANEVTQ=` / `HANVAR=` | P4 |
-| E1 | 编年 11 级门槛（0/24/42/60/80/102/120/140/160/180/208） | `HAN_CHRONICLE` | ② 新增列 `Policies.ChroniclePointsRequired` | `UI/HanChronicleData.lua` `ERAS` | P5 |
+| E1 | 编年 11 级门槛（0/24/42/60/80/102/120/140/160/180/208）与每级军卫/封侯上限 | `HAN_CHRONICLE` | `PlayerChronicle_Tiers` / `TierValues` / `TierPolicies` | `UI/HanChronicleData.lua` `ERAS` | 已实现 |
 | E2 | 编年政策自动授予 + 威望 | `HAN_CHRONICLE` | ① 现有 SQL（`DiplomaticPrestige`） | `SQL/Han_Prestige.sql` | 已实现 |
-| E3 | 编年点数 / 时代 / 盟友 / 政策基线 | `HAN_CHRONICLE` | 独立成员 `CvPlayer` | `HANCHRON_*` | P5 |
+| E3a | 编年点数 / 层级 / 盟友 / 封侯掩码 / 年表日志 | `HAN_CHRONICLE` | `PlayerChronicles` 表族 + `CvPlayerChronicle`（`CvPlayer` 状态串） | `HanChronicleData` | 已实现 |
+| E3b | 编年政策槽位 / 基线 / 马邑之谋同步 / 每回合政策效果 | `HAN_CHRONICLE` | `PolicySlotSets` 表族 + `CvPolicySlots` | `HanChroniclePolicies` | 已实现 |
 | F1 | 封侯名单 | `HAN_HOU` | 独立成员 `CvPlayer` | `HANHOU=` | P5 |
 | F2 | 遗物 / 宝箱 | `HAN_RELICS` | 独立成员 `CvPlayer` | `HANBOX=` | P5 |
 | F3 | 全部面板 / HUD / 弹窗 | — | 留在 Lua（22 个 `.lua` + 20 个 `.xml`） | — | 不动 |
 
 **当前实际：** 已落地挂靠表/子表 3 张（`UnitPromotions_BuildingInflictDamage`、`UnitPromotions_Rank`、`Policy_BuildingCityAuraRange`）、
-通用独立表 13 张：B 组 `PromotionRank*` 5 张；C 组 `Building_CityAuras`、`Building_CityAuraSource`、
+通用独立表 26 张：B 组 `PromotionRank*` 5 张；C 组 `Building_CityAuras`、`Building_CityAuraSource`、
 `BuildingCityAura_ClaimRules`、`BuildingCityAura_ClaimCaps`、`BuildingCityAura_Yields`、
-`BuildingCityAura_SourceModifiers`、`BuildingCityAura_TargetModifiers`、`CityStateRelationTiers` 共 8 张。
+`BuildingCityAura_SourceModifiers`、`BuildingCityAura_TargetModifiers`、`CityStateRelationTiers` 共 8 张；
+E 组 `PlayerChronicles`、`PlayerChronicle_Counters`、`PlayerChronicle_Tiers`、`PlayerChronicle_TierValues`、
+`PlayerChronicle_TierPolicies`、`PlayerChronicle_LegacyKeys` 6 张；E3b 的 `PolicySlotSets`、`PolicySlotSet_Options`、
+`PolicySlotSet_Unlocks`、`PolicySlotSet_Baseline`、`PolicySlotSet_TurnEffects`、`PolicySlotSet_PromotionSync`、
+`PolicySlotSet_LegacyKeys` 共 7 张。
 事件 `ModEvent_*` 4 张仍为规划。
 
 ### 3.1 军功点的来源（已改由 `PromotionRankRules` 执行）
@@ -192,7 +199,8 @@ CREATE TABLE UnitPromotions_BuildingInflictDamage (
 
 C 组的维护费与城防不再挂 `BUILDING_HAN_DUHU_UPKEEP` / `BUILDING_HAN_DUHU_GUARD`：
 维护费直接加进 `CvTreasury::GetBuildingGoldMaintenance` 的基数，城防直接加进
-`CvCityBuildings::GetBuildingDefense`；两条旧建筑定义保留但效果置 0，只供旧存档迁移清理。
+`CvCityBuildings::GetBuildingDefense`；两条旧建筑定义保留原效果值以供旧存档清理时扣回，
+新游戏不再挂载，旧实例由清理逻辑移除。
 
 ### 4.4 独立表：已落地通用表 + 事件系统规划
 
@@ -202,6 +210,10 @@ C 组的维护费与城防不再挂 `BUILDING_HAN_DUHU_UPKEEP` / `BUILDING_HAN_D
 - C1–C5：`Building_CityAuras`、`Building_CityAuraSource`、`BuildingCityAura_ClaimRules`、
   `BuildingCityAura_ClaimCaps`、`BuildingCityAura_Yields`、`BuildingCityAura_SourceModifiers`、
   `BuildingCityAura_TargetModifiers`、`CityStateRelationTiers`
+- E1/E3a：`PlayerChronicles`、`PlayerChronicle_Counters`、`PlayerChronicle_Tiers`、
+  `PlayerChronicle_TierValues`、`PlayerChronicle_TierPolicies`、`PlayerChronicle_LegacyKeys`
+- E3b：`PolicySlotSets`、`PolicySlotSet_Options`、`PolicySlotSet_Unlocks`、`PolicySlotSet_Baseline`、
+  `PolicySlotSet_TurnEffects`、`PolicySlotSet_PromotionSync`、`PolicySlotSet_LegacyKeys`
 
 以下 `ModEvent_*` 仍是事件系统（D 组）的未实现规划。事件在引擎里**没有宿主表**，命名用 `ModEvent_*`，前缀相同即同族：
 
@@ -253,6 +265,12 @@ CREATE TABLE ModEvent_Effect (
   `std::vector` / `map`，`CvDllDatabaseUtility::PerformDatabasePostProcessing()` 负责清缓存。
 - C1–C5：`CvGameCoreDLL_Expansion2/CvBuildingCityAura.h/.cpp`，同样的惰性缓存方式，提供范围、关系档位、
   领护、产出、维护费、守备城防和发放接口；`CvBuildingCityAura.cpp` 维护城防刷新目标缓存。
+- E1/E3a：`CvGameCoreDLL_Expansion2/CvPlayerChronicle.h/.cpp`，读 `PlayerChronicle*` 表族，
+  状态存入 `CvPlayer` 的 `m_strPlayerChronicleState`；Lua 绑定挂到 `Player:GetChronicle*` /
+  `Add/Set/ResetChronicle*` 等方法。
+- E3b：`CvGameCoreDLL_Expansion2/CvPolicySlots.h/.cpp`，读 `PolicySlotSet*` 表族，
+  状态存入 `CvPlayer` 的 `m_strPolicySlotState`；`CvPlayer::doTurn` 调用回合效果，
+  `CvUnit::create` 调用新单位晋升同步，Lua 绑定挂到 `Player:*PolicySlot*` 方法。
 - 伤害/晋升列（4.1）跟随 `CvPromotionEntry::CacheResults` 加载，与现有 `OutsideFriendlyLandsInflictDamageChange` 同构。
 - 未来事件表可用独立 `ModContent` 缓存模块；目前没有创建 `ModContent` 目录。
 
@@ -290,7 +308,7 @@ CREATE TABLE ModEvent_Effect (
 
 - MPDLL：`DB/PROMOTIONS/PromotionRank.sql` 建 6 张表（`PromotionRankLadders`、`UnitPromotions_Rank`、`PromotionRankConversions`、`PromotionRankCaps`、`PromotionRankBirths`、`PromotionRankRules`）
 - MPDLL：`CvPromotionRank.h/.cpp` 实现点数结算、出生、升级、购买、折算、破城、事件与 Lua 绑定
-- 状态：`CvUnit::m_strPromotionRankState`（追加到 sync archive）、`CvPlayer::m_strPromotionRankState`（`CvPlayer` 存档版本 16→17）
+- 状态：`CvUnit::m_strPromotionRankState`（追加到 sync archive）、`CvPlayer::m_strPromotionRankState`（B 组时存档版本 16→17；E 组新增编年状态后当前为 18）
 - 汉：`SQL/Han_MeritRanks.sql` 填入数据；`HanMeritData` / `HanMerit` / `HanMeritCard` / `HanChronicleData` 改读 C++ 绑定
 - 设计文档见 `docs/MERIT_DLL_DESIGN.md`
 
@@ -304,7 +322,7 @@ CREATE TABLE ModEvent_Effect (
 - 修复：MPDLL 的独立 `LuaFormula` 求值器注入 `GameInfo.Units`（`Type` / `ProjectPrereq`），
   精英斩首公式不再因 `GameInfo` 缺失而 `pcall` 失败；全流程 200 回合对局 0 Lua 错误。
 
-### P3 · 都护府（C1–C5 已实现，未提交）
+### P3 · 都护府（C1–C5 已实现，已提交）
 
 - 通用表族：`Building_CityAuras`、`Building_CityAuraSource`、`Policy_BuildingCityAuraRange`、
   `BuildingCityAura_ClaimRules`、`BuildingCityAura_ClaimCaps`、`BuildingCityAura_Yields`、
@@ -337,6 +355,22 @@ CREATE TABLE ModEvent_Effect (
 ### P4 · 事件（`HAN_EVENTS`，未开始）
 ### P5 · 编年 / 侯 / 遗物
 
+- E1/E3a/E3b 已实现，未提交：
+  - MPDLL：`DB/API/PlayerChronicle.sql` 建 `PlayerChronicles` 表族；`CvPlayerChronicle.h/.cpp` 提供点数、层级、
+    计数器、盟友、封侯掩码、年表日志和旧档迁移；`DB/API/PolicySlots.sql` 建 `PolicySlotSets` 表族，
+    `CvPolicySlots.h/.cpp` 提供槽位、解锁、基线、晋升同步和回合效果。`CvPlayer` 新增
+    `m_strPlayerChronicleState` 与 `m_strPolicySlotState`（当前存档版本 19）。
+  - Lua：`HanChronicleData.lua` 从 C++ 读取全部数据，`ERAS`/`COUNTER_DEFS` 由表生成；点数、层级、日志、
+    盟友、封侯掩码和 `HAN_CHRONICLE` 同步不再写 `ScriptData`。
+    `HanChroniclePolicies.lua` 改为薄封装；`HanRelics.Count` 用非计分状态计数器 `HAN_RELICS` 向 C++ 同步宝物件数。
+  - 汉：`SQL/Han_ChronicleData.sql` 写入 11 级门槛、每级 `WEI_MAX`/`HOU_CAP`、10 个计分计数器、
+    1 个非计分状态计数器、11 个政策关联与旧键映射；`SQL/Han_PolicySlots.sql` 写入政策选项、解锁条件、
+    基线、每回合效果、马邑之谋晋升同步和旧政策槽位键映射。
+     `PlayerChronicle_Counters.Scoring=0` 的 `HAN_RELICS` 只用于政策槽位解锁，不计入编年点数与进度列表。
+  - 无头验证：点数/层级/溢出/封侯上限/军卫上限、`HAN_CHRONICLE` 联动、旧档 `HANCHRON_*` 与
+    `HANCHRON_POL*` 迁移、槽位替换/清空/基线、新旧的马邑之谋晋升、信仰回合效果、存读档保留。
+  - 尚待：事件/HOU/RELICS 的 C++ 状态迁移。
+
 ---
 
 ## 7. 存档迁移策略
@@ -348,7 +382,7 @@ B 组已实现（旧 `ScriptData` 键只读，不写回）：
 | 单位 `PTS` / `MIL` | 军功点 / 军功爵等级 | `CvUnit::m_strPromotionRankState` 的 `HAN_MERIT_MIL`；等级由晋升推导 |
 | 单位 `WU` | 武功爵等级 | 由阶梯晋升推导（`HAN_MERIT_WU`） |
 | 单位 `CONV` | 折算标记 | 不迁移；由 `WU7 + MIL8` 推导 |
-| 玩家 `HAN_CHRONICLE` | 编年点数 | `CvPlayer::m_strPromotionRankState`（由 Lua 同步写入，E3 搬入 C++） |
+| 玩家 `HAN_CHRONICLE` | 编年点数 | `CvPlayerChronicle` 状态，并自动同步到 `CvPlayer::m_strPromotionRankState` 的 `HAN_CHRONICLE` 计数器 |
 | 玩家 `HAN_FIRST_MERIT` | 首功 | `CvPlayer::m_strPromotionRankState`（C++ 战斗规则累加） |
 
 做法（`CvPromotionRank.cpp`）：
@@ -356,16 +390,32 @@ B 组已实现（旧 `ScriptData` 键只读，不写回）：
 1. `CvUnit` 的状态串追加在 `m_syncArchive` 末尾；旧档读取后为空串。
 2. 首次访问该单位时惰性迁移：解析旧 `ScriptData`，写入点数并按 `PromotionRankLadders.LegacyPointsKey/LegacyRankKey` 补发晋升；
    旧档没有任何记录时按 `PromotionRankBirths` 补发（替代旧 `EnsureElite`）。
-3. `CvPlayer` 的状态串在 `Read/Write` 末尾显式读写，`g_CurrentCvPlayerVersion` 16→17。
+3. `CvPlayer` 的状态串在 `Read/Write` 末尾显式读写，`g_CurrentCvPlayerVersion` 16→17（B 组）/
+   17→18（E 组编年）/ 18→19（E 组政策槽位）。
 4. 迁移不修改旧 `ScriptData`；B 组不再有任何 Lua 写入 `PTS/MIL/WU/CONV`。
+
+E 组 E3a 已实现（旧按键由 `CvPlayerChronicle` 首次访问时惰性迁移，旧键只读）：
+
+| 键 | 内容 | 迁移后的位置 |
+|---|---|---|
+| `HANCHRON=` | 10 个计数器 | `CvPlayer::m_strPlayerChronicleState` |
+| `HANCHRON_ERA=` | 已通知层级 | 同上 |
+| `HANCHRON_ALLIES=` | 已计功盟友 | 同上 |
+| `HANCHRON_HOUMASK=` | 封侯掩码 | 同上 |
+| `HANCHRON_LOG=` | 年表日志 | 同上 |
+
+E 组 E3b 已实现（旧政策槽位键由 `CvPolicySlots` 首次访问时惰性迁移，旧键只读）：
+
+| 键 | 内容 | 迁移后的位置 |
+|---|---|---|
+| `HANCHRON_POL=` | 四个槽位的政策索引 | `CvPlayer::m_strPolicySlotState` |
+| `HANCHRON_POLBASE=` | 已自动补齐的基线进度 | 同上 |
+| `HANCHRON_POL_INIT=` | 是否已初始化 | 同上 |
 
 尚未迁移（仍为规划）：
 
 | 键 | 内容 | 未来位置 |
 |---|---|---|
-| `HANCHRON=` / `_ERA=` / `_ALLIES=` / `_HOUMASK=` | 编年进度 | C++ 成员 |
-| `HANCHRON_LOG=` | 编年日志正文 | C++ 成员或独立表 |
-| `HANCHRON_POL=` / `_POLBASE=` / `_POL_INIT=` | 政策基线 | C++ 成员 |
 | `HANEVT=` / `HANEVTQ=` / `HANVAR=` | 事件状态 | C++ 成员 |
 | `HANHOU=` / `HANBOX=` | 侯 / 遗物 | C++ 成员 |
 
@@ -375,7 +425,7 @@ B 组已实现（旧 `ScriptData` 键只读，不写回）：
 
 1. **列只增不改**：加列必须带默认值；改名/改语义/改类型禁止，只能新列 + 新版本号
 2. 本批不升 `MOD_DLL_VERSION_NUMBER` / 模组 `ModVersion`（保持 DLL 170、MPDLL v70、SP v11）；
-   仅因 `CvPlayer` 新增持久化计数器字段，把引擎自带存档版本 `g_CurrentCvPlayerVersion` 16→17，用于旧档读取兼容
+   仅因 `CvPlayer` 新增持久化计数器/编年/政策槽位状态字段，把引擎自带存档版本 `g_CurrentCvPlayerVersion` 16→19，用于旧档读取兼容
 3. `MOD_DLL_GUID` 永远不动
 4. 汉模组对 MPDLL 的依赖保持 `minversion="69"`，不改
 5. 发布物不带 `.pdb`
@@ -385,7 +435,7 @@ B 组已实现（旧 `ScriptData` 键只读，不写回）：
 ## 9. 还没定的事
 
 1. 事件效果是全部走 `LuaFormula`，还是只给枚举覆盖不到的开 `FORMULA` 后门
-2. 旧的两个效果载体建筑定义何时从数据库彻底删除（目前保留定义以兼容旧存档，效果已置 0）
+2. 旧的两个效果载体建筑定义何时从数据库彻底删除（目前保留原定义以兼容旧存档并扣回旧实例；新游戏不再挂载）
 3. 通用表独立命名是否统一改成复数形式（见第 10 节）
 
 ---
@@ -409,6 +459,10 @@ B 组已实现（旧 `ScriptData` 键只读，不写回）：
 | `Building_CityAuras` | 独立表 | 建筑城市光环定义，PascalCase |
 | `BuildingCityAura_ClaimRules` / `ClaimCaps` / `Yields` / `SourceModifiers` / `TargetModifiers` | 子表 | 挂在建筑城市光环上的规则族，命名与 `CityStateUAEffect_*` 同风格 |
 | `CityStateRelationTiers` | 独立表 | 城邦关系档位，通用且不绑定光环，复数 |
+| `PlayerChronicles` | 主表 | 通用玩家编年/进度系统定义，PascalCase，复数 |
+| `PlayerChronicle_Counters` / `Tiers` / `TierValues` / `TierPolicies` / `LegacyKeys` | 子表 | 挂在 `PlayerChronicles` 上的计分、层级、旧档等规则 |
+| `PolicySlotSets` | 主表 | 通用政策槽位集合定义，明确属于政策槽位系统 |
+| `PolicySlotSet_Options` / `Unlocks` / `Baseline` / `TurnEffects` / `PromotionSync` / `LegacyKeys` | 子表 | 挂在 `PolicySlotSets` 上的选项、解锁、基线、回合效果、晋升同步和旧档键规则 |
 
 结论：**硬规范（挂靠表父表_子概念、独立表 PascalCase、列 camelCase、外键写法、通用表不带 HAN_ 前缀）都符合**。
 本次已把独立表统一为复数：
