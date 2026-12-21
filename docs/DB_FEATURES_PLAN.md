@@ -1,0 +1,380 @@
+# 汉模组 · DB / DLL 迁移功能清单
+
+> 写于 2026-12-15。配合 `HANDOVER.md` 阅读。
+> 定位：把现在"Lua 字面量 + ScriptData 字符串"的功能，逐项落到「DB 内容 + DLL 状态 + 开关」。
+> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C2 已落地；C3–C5 与 D–F 仍为规划。
+> 统一开关：`HAN_MOD_OPTIONS`（不设子开关）。
+>
+> **v2 修订**：上一版把功能都塞进一套平行的 `Mod*` 表，是过度设计。本版改成——
+> **优先在现有表上加减列，其次加挂靠表（`父表_子概念`），只有找不到宿主的才建独立表。**
+
+---
+
+## 0. 三条铁律
+
+1. **DB 只装内容，不装状态。** 阶梯、阈值、系数是内容，进表/列；某单位现在几点军功、某事件触发过没有，是状态，进 C++ 成员。
+2. **统一总开关。** 目前只用 `HAN_MOD_OPTIONS`，不按 A/B/C 玩法领域拆 `HAN_TRAITS` / `HAN_MERIT` 等子开关。
+3. **先问"现有表能不能挂"，别急着建新表。** 见第 2 节。
+
+---
+
+## 1. 当前开关与已落地内容
+
+- `HAN_MOD_OPTIONS`：MPDLL Class 2 API 总开关，`Value=1, DbUpdates=1`。
+- 汉侧所有数据行统一由 `CustomModOptions('HAN_MOD_OPTIONS')=1` 且
+  `CustomModDbUpdates('HAN_MOD_OPTIONS')=1` 双重保险丝控制。
+- **不设子开关**：早期方案中的 `HAN_CORE / HAN_TRAITS / HAN_MERIT / HAN_DUHU / HAN_EVENTS / HAN_CHRONICLE / HAN_HOU / HAN_RELICS` 均未落地；`HAN_DUHU` 曾短暂加入，已撤销。
+- 已落地内容：
+  - A1–A5：通用伤害/晋升列与 `UnitPromotions_BuildingInflictDamage`
+  - B1–B7：`PromotionRank*` 表族 + `UnitPromotions_Rank` + `CvPromotionRank`
+  - C1–C2：通用 `CityAuraRanges` / `Policy_CityAuraRange` / `CityStateRelationTiers` + `CvCityAura`
+- MPDLL/SP 的模组版本保持 v70 / SP v11；`CvPlayer` 自身存档版本因玩家计数器字段由 16 升到 17（仅存档格式，不是模组版本）。
+
+---
+
+## 2. 载体选择：五级优先
+
+按这个顺序往下找，能用上面的就别用下面的：
+
+| 级 | 载体 | 样子 | 什么时候用 |
+|---|---|---|---|
+| ① | **引擎/MPDLL 已有列** | `UnitPromotions.OutsideFriendlyLandsInflictDamageChange` | 语义正好对上 |
+| ② | **现有表加列** | `alter table UnitPromotions add FortifyTurnsInflictDamageChange integer default 0` | 该值天然属于某一张实体（晋升、建筑、政策） |
+| ③ | **挂靠表**（`父表_子概念`） | `UnitPromotions_BuildingInflictDamage(PromotionType, BuildingType, ...)` | 一对多：某晋升对多种建筑/资源/晋升有不同数值 |
+| ④ | **现有表的行** | `Defines` 加一行、`Unit_FreePromotions` 加行 | 全局常量、引擎本来就有的挂接点 |
+| ⑤ | **独立表** | `ModEvent_Def` 等 | 该概念在引擎里**没有宿主**（如事件） |
+
+理由：
+
+- ①②③ 跟 MPDLL 一贯做法一致（`UnitPromotions` 上已有约 200 个自定义列，`Building_YieldFrom*` 是挂靠表的标准写法）；`GameInfo` 自动可用，别的模组也能直接引用
+- ④ 里 `Defines` 是引擎的全局常量表，加行不用改 schema，C++ 端 `GC.getDefineINT` 直接读
+- ⑤ 只有事件系统真的没有宿主，所以它才值得一整套表
+
+**命名**（沿用引擎习惯，不需要新前缀）：
+
+- 列：camelCase、不加前缀，与 `OutsideFriendlyLandsInflictDamageChange`、`PerKillDefenseDamageChange` 同风格
+- 挂靠表：`父表_子概念`，如 `UnitPromotions_BuildingInflictDamage`、`Building_YieldFromPillage`
+- 外键：`text references UnitPromotions(Type)`，与引擎自己的写法一致
+
+---
+
+## 3. 功能清单
+
+| 编号 | 功能 | 开关 | 载体 | 现状出处 | 批次 |
+|---|---|---|---|---|---|
+| A1 | 维天有汉 · 受到的最终伤害 −5 | `HAN_MOD_OPTIONS` | ① 现有列 `UnitPromotions.ChangeDamageValue` | `XML/Units/Han_UnitPromotions.xml` | 已实现 |
+| A2 | 维天有汉 · 境外造成固定伤害 +5 | `HAN_MOD_OPTIONS` | ① 现有列 `UnitPromotions.OutsideFriendlyLandsInflictDamageChange` | `Lua/Han Script.lua:96` | 已实现 |
+| A3 | 冠军骠骑「封狼居胥」/ 期门禁军「虎贲拥仗」：维天有汉的境外固伤 +50% | `HAN_MOD_OPTIONS` | ② 新增 2 列：`OutsideFriendlyLandsInflictDamageBonusFromPromotion` + `...Percent` | `Lua/Han Script.lua:98-102`（硬编码 +2.5） | 已实现 |
+| A4 | 上林苑 · 每座建筑 +1 固定伤害（上限 10，仅骑/坦克/直升机/骑射） | `HAN_MOD_OPTIONS` | ③ 挂靠表 `UnitPromotions_BuildingInflictDamage` | `Lua/Han Script.lua:83-89` | 已实现 |
+| A5 | 佽飞射士 · 固守回合 +1 固定伤害（上限 5） | `HAN_MOD_OPTIONS` | ② 新增 2 列：`FortifyTurnsInflictDamageChange` + `...Max` | `Lua/Han Script.lua:105-108` | 已实现 |
+| B1 | 军功爵 12 级 · 累计军功点门槛 | `HAN_MOD_OPTIONS` | ③ 挂靠表 `UnitPromotions_Rank` | `UI/HanMeritData.lua` `MIL_CUM` | 已实现 |
+| B2 | 武功爵 11 级 · 购买价格 | `HAN_MOD_OPTIONS` | ③ 挂靠表 `UnitPromotions_Rank` | 同上 `WU_PRICE` | 已实现 |
+| B3 | 武功爵 8–11 级需编年点数 | `HAN_MOD_OPTIONS` | ③ 挂靠表 `UnitPromotions_Rank.GatePointsRequired` | 同上 `ERA_NEED` | 已实现 |
+| B4 | 出生授爵：精英 5 级 / 次级 2 级 / 普通 0 | `HAN_MOD_OPTIONS` | ⑤ 独立表 `PromotionRankBirths` | `UI/HanMerit.lua` `BirthRank()` | 已实现 |
+| B5 | 军卫名额上限、计分常量（伤害除数 25、单场上限 6） | `HAN_MOD_OPTIONS` | ⑤ 独立表 `PromotionRankRules` + `PromotionRankCaps` | `HanMerit.lua:166-167`、`WEI_MAX` | 已实现 |
+| B6 | 单位状态：军功点 / 折算标记 | `HAN_MOD_OPTIONS` | C++ `CvUnit` 成员（爵位由最高晋升推导；`CONV` 由 `WU7+MIL8` 推导） | `HanMeritData.Get/Set`（`PTS` / `CONV`） | 已实现 |
+| B7 | 首功（玩家累计） | `HAN_MOD_OPTIONS` | C++ `CvPlayer` 命名计数器 + `PromotionRankRules`（`HAN_FIRST_MERIT`） | 现有 Lua 统计 | 已实现 |
+| C1 | 都护府辖区半径（基础 10，赞助政策各 +1） | `HAN_MOD_OPTIONS` | 通用表 `CityAuraRanges` + `Policy_CityAuraRange`，C++ `CvCityAura` | `UI/HanDuhuData.lua` `GetRange` | 已实现（待提交） |
+| C2 | 城邦关系阈值（≥30 友好 / <0 敌对） | `HAN_MOD_OPTIONS` | 通用表 `CityStateRelationTiers`，C++ `CvCityAura` | 同上 | 已实现（待提交） |
+| C3 | 领护一处藩属：文化 `4×(1+时代)`、食物 `4×ceil(ln(人口+1))×(1+时代)`、产能同理 | `HAN_MOD_OPTIONS` | ② 新增 3 列（存 `LuaFormula` 引用）或通用表参数 + C++ 公式 | `Lua/Han Script.lua:909-925` | P3 |
+| C4 | 傀儡城都护府产出、维护费、领护上限 | `HAN_MOD_OPTIONS` | 纯 C++ 逻辑（参数走 C1–C3） | `HanDuhuPuppetYields/Upkeep/Claims` | P3 |
+| C5 | 守备城生成与刷新 | `HAN_MOD_OPTIONS` | 纯 C++ 逻辑 | `HanDuhuGuardCities/RefreshGuard` | P3 |
+| C6 | 都护府赠佽飞射士 | `HAN_MOD_OPTIONS` | ① 现有 `Building_FreeUnits` | `XML/Buildings/Han_Buildings.xml:391` | 已实现 |
+| D1 | 事件定义（类别/标题/正文/权重/回合窗/冷却） | `HAN_EVENTS` | ⑤ 独立表 `ModEvent_Def` | `UI/HanEventsData.lua` | P4 |
+| D2 | 事件选项与效果 | `HAN_EVENTS` | ⑤ `ModEvent_Option` + `ModEvent_Effect` | `UI/HanEventsEffects.lua` | P4 |
+| D3 | 事件条件 | `HAN_EVENTS` | ⑤ `ModEvent_Cond` | `UI/HanEventsTrigger.lua` | P4 |
+| D4 | 事件状态：已触发 / 队列 / 变量 | `HAN_EVENTS` | 独立成员 `CvPlayer` | `HANEVT=` / `HANEVTQ=` / `HANVAR=` | P4 |
+| E1 | 编年 11 级门槛（0/24/42/60/80/102/120/140/160/180/208） | `HAN_CHRONICLE` | ② 新增列 `Policies.ChroniclePointsRequired` | `UI/HanChronicleData.lua` `ERAS` | P5 |
+| E2 | 编年政策自动授予 + 威望 | `HAN_CHRONICLE` | ① 现有 SQL（`DiplomaticPrestige`） | `SQL/Han_Prestige.sql` | 已实现 |
+| E3 | 编年点数 / 时代 / 盟友 / 政策基线 | `HAN_CHRONICLE` | 独立成员 `CvPlayer` | `HANCHRON_*` | P5 |
+| F1 | 封侯名单 | `HAN_HOU` | 独立成员 `CvPlayer` | `HANHOU=` | P5 |
+| F2 | 遗物 / 宝箱 | `HAN_RELICS` | 独立成员 `CvPlayer` | `HANBOX=` | P5 |
+| F3 | 全部面板 / HUD / 弹窗 | — | 留在 Lua（22 个 `.lua` + 20 个 `.xml`） | — | 不动 |
+
+**当前实际：** 已落地挂靠表 3 张（`UnitPromotions_BuildingInflictDamage`、`UnitPromotions_Rank`、`Policy_CityAuraRange`）、
+通用独立表 7 张（B 组 `PromotionRank*` 5 张 + C1/C2 `CityAuraRanges`/`CityStateRelationTiers` 2 张）；
+事件 `ModEvent_*` 4 张仍为规划。
+
+### 3.1 军功点的来源（已改由 `PromotionRankRules` 执行）
+
+军功爵升的是**累计军功点**，不是斩首数。点数来源现在由 C++ 按 `PromotionRankRules` 行结算：
+
+| 来源（规则 Type） | 计分 | 备注 |
+|---|---|---|
+| `HAN_MERIT_BATTLE_DAMAGE` | `floor(attDmg + defDmg) / 25`，单场上限 6，输入 clamp 200 | `Role=BOTH`，攻击方、防守方都记 |
+| `HAN_MERIT_BATTLE_KILL` | 普通 +3，精英 +8 | `Role=KILLER`，守方击毁攻方不给 |
+| `HAN_MERIT_CITY_CAPTURE` | `15 + floor(城人口 / 4)` | `Role=CAPTOR`，只给入城单位 |
+| `HAN_MERIT_FIRST_MERIT` | 普通击毁/俘获 +1 | `Target=PLAYER`，写入 `HAN_FIRST_MERIT` 玩家计数器 |
+| 武功爵产出 | `UnitPromotions_YieldFromKills`（文化/科研/金币） | 走 SQL，已在 `Han_Merit.sql` |
+
+参数都在 `PromotionRankRules` 行里（`BasePoints/Divisor/InputCap/CapPerEvent/Formula`），不再用 `Defines`。
+
+精英 / 次级的判定：
+
+- **精英不是固定名单**，而是扫 `Units` 里 `ProjectPrereq` 指向 `MaxGlobalInstances == 1` 项目的单位（`HanMeritData.lua:62-71`），会把 SP 的全部限量单位都算进来
+- 次级写死两个：`UNIT_HAN_CROSSBOWMAN`、`UNIT_HAN_VASSAL_MOUNTEDXBOW`
+- 出生授爵有两条路径（`OnUnitCreated`、选中时的 `EnsureElite`），2026-12-14 已统一到 `BirthRank()`；搬到 C++ 时必须**只保留一处入口**（历史上出现过 9 级 vs 5 级）
+
+### 3.2 等级 = 晋升（阶梯数据改走通用挂靠表）
+
+军功爵 12 级、武功爵 11 级本来就是 23 个晋升（`PROMOTION_HAN_MIL_1..12` / `PROMOTION_HAN_WU_1..11`，见 `SQL/Han_Merit.sql`）。
+
+最终实现新增通用挂靠表 `UnitPromotions_Rank(PromotionType, RankType, RankOrder, PointsRequired, PurchaseCost, GatePointsRequired)`，
+因为一条阶梯上的晋升有序号、门槛、价格和门槛点数；`PromotionRankLadders` 提供阶梯元数据，`PromotionRankCaps` 提供名额上限。
+
+**推论**：单位的“当前爵位”不单独存——查身上最高 `RankOrder` 的晋升即可；单位只存每阶梯累计点数
+（`CvUnit::m_strPromotionRankState`），`CONV` 由 `WU7 + MIL8` 推导。
+
+---
+
+## 4. Schema 变更清单
+
+### 4.1 实际新增列（伤害/晋升相关）
+
+| 表 | 列 | 类型 | 默认 | 语义 | 使用方 |
+|---|---|---|---|---|---|
+| `UnitPromotions` | `OutsideFriendlyLandsInflictDamageBonusFromPromotion` | text references `UnitPromotions(Type)` | null | 被加成的境外固定伤害来源晋升 | A3 / C++ |
+| `UnitPromotions` | `OutsideFriendlyLandsInflictDamageBonusPercent` | integer | 0 | 上述固伤增加百分比（50 = +50%） | A3 / C++ |
+| `UnitPromotions` | `FortifyTurnsInflictDamageChange` | integer | 0 | 每固守回合增加的固定伤害 | A5 / C++ |
+| `UnitPromotions` | `FortifyTurnsInflictDamageChangeMax` | integer | 0 | 上述上限（0 = 不封顶） | A5 / C++ |
+
+原方案中的 `UnitPromotions.MeritPointsRequired / MeritPurchaseCost / MeritEraPointsRequired` **未采用**，改用通用 `UnitPromotions_Rank` 表。
+原方案的 `Policies.ChroniclePointsRequired`、`Buildings.Subject*Formula` 尚未实现，仍属 C3 / E 组待办。
+
+### 4.2 新增挂靠表（已落地）
+
+```sql
+-- 某晋升的持有者，每拥有 1 座指定建筑就获得 N 点固定伤害（上林苑）
+CREATE TABLE UnitPromotions_BuildingInflictDamage (
+    PromotionType    text not null references UnitPromotions(Type),
+    BuildingType     text not null references Buildings(Type),
+    DamagePerBuilding integer default 1,
+    MaxDamage         integer default 0,   -- 0 = 不封顶
+    PRIMARY KEY (PromotionType, BuildingType)
+);
+```
+
+另外已落地：
+
+- `UnitPromotions_Rank(PromotionType, RankType, RankOrder, PointsRequired, PurchaseCost, GatePointsRequired)`
+- `Policy_CityAuraRange(PolicyType, AuraType, RangeChange)`
+
+命名、外键写法与 `Building_YieldFromPillage`、`UnitPromotions_UnitCombats`、`Policy_CityNumberCityYieldModifier` 一致。
+
+### 4.3 现有表 / 独立表的行
+
+| 表 | 行 | 内容 |
+|---|---|---|
+| `UnitPromotions`（UPDATE） | `PROMOTION_SP_HAN_TRAIT_LAND` 的 `OutsideFriendlyLandsInflictDamageChange = 5` | A2 |
+| `UnitPromotions`（UPDATE） | 骠骑/期门两个晋升的 `OutsideFriendlyLandsInflictDamageBonusFromPromotion` / `...Percent` | A3 |
+| `UnitPromotions_BuildingInflictDamage` | 四个骑/装甲晋升 × `BUILDING_HAN_GARDEN`，每座 1，上限 10 | A4（`SQL/Han_TraitOptions.sql`） |
+| `UnitPromotions`（UPDATE） | `PROMOTION_HAN_CROSSBOWMAN` 的 `FortifyTurnsInflictDamageChange=1`、`...Max=5` | A5 |
+| `PromotionRankLadders` | `HAN_MERIT_MIL` / `HAN_MERIT_WU`，均 `ExclusiveGroup=HAN_MERIT`；WU 的门槛计数器为 `HAN_CHRONICLE` | B 组（`SQL/Han_MeritRanks.sql`） |
+| `PromotionRankConversions` | `HAN_MERIT_WU` 7 级 → `HAN_MERIT_MIL` 8 级 | B 组 |
+| `PromotionRankCaps` | `HAN_MERIT_WU` 11 级按编年点数 0/24/42/60/80/102/120/140/160/180/208 配额 1..11 | B 组 |
+| `PromotionRankBirths` | `ProjectPrereq` 指向唯一项目的单位 → MIL 5；`UNIT_HAN_CROSSBOWMAN` / `UNIT_HAN_VASSAL_MOUNTEDXBOW` → MIL 2 | B4 |
+| `PromotionRankRules` | 战斗伤害、斩首、破城、首功 4 条规则 | B1/B5/B7 |
+| `LuaFormula` | `FORMULA_HAN_MERIT_KILL_POINTS`（普通 3 / 精英 8） | B 组唯一公式 |
+| `CityAuraRanges` | `HAN_DUHU` 基础 10 | C1 |
+| `Policy_CityAuraRange` | `POLICY_PATRONAGE` / `POLICY_PATRONAGE_FINISHER` 各 +1 | C1 |
+| `CityStateRelationTiers` | `HAN_DUHU` 档：`HOSTILE` / `NEUTRAL` / `FRIEND` | C2 |
+
+出生授爵未使用 `Unit_FreePromotions`：精英集合包含 SP 各文明的限量单位，按单位类型生效会发给非汉文明；
+改由 `PromotionRankBirths` 在 C++ `OnUnitCreated` 按阶梯 `CivType` 过滤。
+
+### 4.4 独立表：已落地通用表 + 事件系统规划
+
+已落地的通用独立表（由 MPDLL 建表、模组填行）：
+
+- B 组：`PromotionRankLadders`、`PromotionRankConversions`、`PromotionRankCaps`、`PromotionRankBirths`、`PromotionRankRules`
+- C1/C2：`CityAuraRanges`、`CityStateRelationTiers`
+
+以下 `ModEvent_*` 仍是事件系统（D 组）的未实现规划。事件在引擎里**没有宿主表**，命名用 `ModEvent_*`，前缀相同即同族：
+
+```sql
+CREATE TABLE ModEvent_Def (
+    ModId      text not null,            -- 允许别的文明模组共用同一批表
+    Id         integer not null,         -- 1..100
+    Category   text default '',          -- 'MILITARY' / 'RELIC' / 'DUHU' / ...
+    TitleKey   text default '',
+    BodyKey    text default '',
+    Weight     integer default 100,
+    MinTurn    integer default 0,
+    MaxTurn    integer default -1,       -- -1 = 不限
+    Cooldown   integer default 0,
+    CondFormula text default null references LuaFormula(Type),
+    PRIMARY KEY (ModId, Id)
+);
+CREATE TABLE ModEvent_Option (
+    ModId    text not null,
+    EventId  integer not null,
+    OptIndex integer not null,
+    TextKey  text default '',
+    PRIMARY KEY (ModId, EventId, OptIndex)
+);
+CREATE TABLE ModEvent_Cond (
+    ModId    text not null,
+    EventId  integer not null,
+    CondType text not null,              -- 'TURN' / 'YIELD' / 'TECH' / 'POLICY'
+    Key      text default '',
+    Value    integer default 0,
+    PRIMARY KEY (ModId, EventId, CondType, Key)
+);
+CREATE TABLE ModEvent_Effect (
+    ModId      text not null,
+    EventId    integer not null,
+    OptIndex   integer not null,
+    EffectType text not null,
+    Key        text default '',
+    Value      integer default 0,
+    PRIMARY KEY (ModId, EventId, OptIndex, EffectType, Key)
+);
+```
+
+`ModId` 只在事件表上出现（要给别的文明模组共用，所以 ID 必须按模组分区）；其余表都挂在引擎实体上，靠 `Type` 天然隔离，不需要它。
+
+### 4.5 读表代码（已落地）
+
+- B 组：`CvGameCoreDLL_Expansion2/CvPromotionRank.h/.cpp`，首次访问时一次性 `SELECT *` 读入
+  `std::vector` / `map`，`CvDllDatabaseUtility::PerformDatabasePostProcessing()` 负责清缓存。
+- C1/C2：`CvGameCoreDLL_Expansion2/CvCityAura.h/.cpp`，同样的惰性缓存方式，提供
+  `CityAura::GetRange(player, type)` 与 `CityAura::GetRelationTier(major, minor, tierSet)`。
+- 伤害/晋升列（4.1）跟随 `CvPromotionEntry::CacheResults` 加载，与现有 `OutsideFriendlyLandsInflictDamageChange` 同构。
+- 未来事件表可用独立 `ModContent` 缓存模块；目前没有创建 `ModContent` 目录。
+
+---
+
+## 5. 开关清单
+
+当前只有统一总开关 `HAN_MOD_OPTIONS`：
+
+| 开关 | Class | 默认 | 已加 | 管什么 |
+|---|---|---|---|---|
+| `HAN_MOD_OPTIONS` | 2 API | 1 | ✅ | 汉全部数据行与 DLL 扩展 |
+
+- 位置：MPDLL `CustomModOptions.xml` 一行；`MOD_OPT_DECL` / `MOD_OPT_CACHE` 各一处。
+- 汉的数据行统一带两个保险丝：
+  `CustomModOptions('HAN_MOD_OPTIONS')=1` 且 `CustomModDbUpdates('HAN_MOD_OPTIONS')=1`。
+- **不按 A/B/C 子领域拆子开关**。早期计划里的 `HAN_CORE / HAN_TRAITS / HAN_MERIT / HAN_DUHU` 等均未落地；`HAN_DUHU` 曾短暂加入后撤销。
+- `SQL/Han_Content_Compat.sql` 目前只承载 C1/C2 的通用表数据行（CityAura/关系档位）。
+
+---
+
+## 6. 分批与验收
+
+### P1 · 特性数值收尾（已实现，`HAN_MOD_OPTIONS`）
+
+- A2：`UPDATE UnitPromotions SET OutsideFriendlyLandsInflictDamageChange = 5 WHERE Type='PROMOTION_SP_HAN_TRAIT_LAND' AND EXISTS(SELECT 1 FROM CustomModOptions WHERE Name='HAN_MOD_OPTIONS' AND Value=1)`
+- A3：新增 2 列 + 骑/期门两行
+- A4：挂靠表 1 张 + 汉的数据行 + C++ 读取
+- A5：新增 2 列 + `PROMOTION_HAN_CROSSBOWMAN` 行
+- 删掉 `Lua/Han Script.lua` 里对应的 4 段
+
+验收：境外打兵 +7（5 + 5×50%）、境外攻城、防守反击、上林苑 3 座 = +3、佽飞固守 3 回合 = +3；开关置 0 后全部归零。
+
+### P2 · B 组：军功爵 / 武功爵 / 首功（已实现）
+
+- MPDLL：`DB/PROMOTIONS/PromotionRank.sql` 建 6 张表（`PromotionRankLadders`、`UnitPromotions_Rank`、`PromotionRankConversions`、`PromotionRankCaps`、`PromotionRankBirths`、`PromotionRankRules`）
+- MPDLL：`CvPromotionRank.h/.cpp` 实现点数结算、出生、升级、购买、折算、破城、事件与 Lua 绑定
+- 状态：`CvUnit::m_strPromotionRankState`（追加到 sync archive）、`CvPlayer::m_strPromotionRankState`（`CvPlayer` 存档版本 16→17）
+- 汉：`SQL/Han_MeritRanks.sql` 填入数据；`HanMeritData` / `HanMerit` / `HanMeritCard` / `HanChronicleData` 改读 C++ 绑定
+- 设计文档见 `docs/MERIT_DLL_DESIGN.md`
+
+验收（无头通过）：
+
+- 武功爵 1→7 购买、金币扣除、24 编年点门槛、军卫名额 1..11
+- WU7→MIL8 折算、折算后点数继续增长至 MIL9
+- MIL 5/11/12 特殊授予；精英出生 MIL5（16 点）、次级 MIL2（4 点）
+- 玩家计数器、`PromotionRankChanged` 事件、存读档状态保留
+- 出生 200 回合 AI 对局：汉军 50 个单位，MIL 分布 `0:43, 1:1, 2:1, 4:1, 5:1, 6:3`；其他文明全 0
+
+### P3 · 都护府（C1/C2 已实现，C3–C5 待办）
+
+- C1/C2：通用表 `CityAuraRanges` + `Policy_CityAuraRange` + `CityStateRelationTiers`，C++ `CvCityAura`，
+  Lua 绑定 `CvPlayer:GetCityAuraRange` / `CvPlayer:GetCityStateRelationTier`。
+- 汉：数据行来自 `SQL/Han_Content_Compat.sql`；`Han Script.lua`、`HanDuhuData.lua`、`HanDuhuPanel.lua`
+  改用通用绑定，旧逻辑仅作接口缺失时回退。
+- 无头：基础 10、赞助开门 11、赞助完成 12、移除政策回 10；关系档位因测试局没有城邦只验证了非城邦回退。
+- C3 领护藩属产出公式、C4 傀儡城产出/维护费/上限、C5 守备城仍待办。
+
+### P4 · 事件（`HAN_EVENTS`，未开始）
+### P5 · 编年 / 侯 / 遗物
+
+---
+
+## 7. 存档迁移策略
+
+B 组已实现（旧 `ScriptData` 键只读，不写回）：
+
+| 键 | 内容 | 迁移后的位置 |
+|---|---|---|
+| 单位 `PTS` / `MIL` | 军功点 / 军功爵等级 | `CvUnit::m_strPromotionRankState` 的 `HAN_MERIT_MIL`；等级由晋升推导 |
+| 单位 `WU` | 武功爵等级 | 由阶梯晋升推导（`HAN_MERIT_WU`） |
+| 单位 `CONV` | 折算标记 | 不迁移；由 `WU7 + MIL8` 推导 |
+| 玩家 `HAN_CHRONICLE` | 编年点数 | `CvPlayer::m_strPromotionRankState`（由 Lua 同步写入，E3 搬入 C++） |
+| 玩家 `HAN_FIRST_MERIT` | 首功 | `CvPlayer::m_strPromotionRankState`（C++ 战斗规则累加） |
+
+做法（`CvPromotionRank.cpp`）：
+
+1. `CvUnit` 的状态串追加在 `m_syncArchive` 末尾；旧档读取后为空串。
+2. 首次访问该单位时惰性迁移：解析旧 `ScriptData`，写入点数并按 `PromotionRankLadders.LegacyPointsKey/LegacyRankKey` 补发晋升；
+   旧档没有任何记录时按 `PromotionRankBirths` 补发（替代旧 `EnsureElite`）。
+3. `CvPlayer` 的状态串在 `Read/Write` 末尾显式读写，`g_CurrentCvPlayerVersion` 16→17。
+4. 迁移不修改旧 `ScriptData`；B 组不再有任何 Lua 写入 `PTS/MIL/WU/CONV`。
+
+尚未迁移（仍为规划）：
+
+| 键 | 内容 | 未来位置 |
+|---|---|---|
+| `HANCHRON=` / `_ERA=` / `_ALLIES=` / `_HOUMASK=` | 编年进度 | C++ 成员 |
+| `HANCHRON_LOG=` | 编年日志正文 | C++ 成员或独立表 |
+| `HANCHRON_POL=` / `_POLBASE=` / `_POL_INIT=` | 政策基线 | C++ 成员 |
+| `HANEVT=` / `HANEVTQ=` / `HANVAR=` | 事件状态 | C++ 成员 |
+| `HANHOU=` / `HANBOX=` | 侯 / 遗物 | C++ 成员 |
+
+---
+
+## 8. 兼容与发布纪律
+
+1. **列只增不改**：加列必须带默认值；改名/改语义/改类型禁止，只能新列 + 新版本号
+2. 本批不升 `MOD_DLL_VERSION_NUMBER` / 模组 `ModVersion`（保持 DLL 170、MPDLL v70、SP v11）；
+   仅因 `CvPlayer` 新增持久化计数器字段，把引擎自带存档版本 `g_CurrentCvPlayerVersion` 16→17，用于旧档读取兼容
+3. `MOD_DLL_GUID` 永远不动
+4. 汉模组对 MPDLL 的依赖保持 `minversion="69"`，不改
+5. 发布物不带 `.pdb`
+
+---
+
+## 9. 还没定的事
+
+1. **C3** 用 `LuaFormula` 列（改动不重编）还是通用表参数 + C++ 公式（更简单）
+2. **C3–C5** 哪些走通用表、哪些直接进 C++（如都护府维护费/守备城刷新）
+3. 事件效果是全部走 `LuaFormula`，还是只给枚举覆盖不到的开 `FORMULA` 后门
+4. 通用表独立命名是否统一改成复数形式（见第 10 节）
+
+---
+
+## 10. 新表命名对照（2026-12-21）
+
+仓库既有习惯：
+
+- 挂靠表：`父表_子概念`，如 `Building_YieldFromPillage`、`UnitPromotions_Terrains`、`Policy_CityNumberCityYieldModifier`
+- 独立表：PascalCase 概念名；多数为复数（`CityScales`、`CorruptionLevels`、`NuclearWinterLevels`、`CityStateUAs`、`AidPointActions`、`PromotionCollections`），`LuaFormula` 是单数例外
+- 自定义行用 `Type` 区分归属，如 `HAN_DUHU`、`HAN_MERIT_MIL`；MPDLL 通用表本身不带 `HAN_` 前缀
+
+本次新表：
+
+| 表名 | 类型 | 评价 |
+|---|---|---|
+| `UnitPromotions_Rank` | 挂靠表 | 符合 `父表_子概念`；单数写法，`UnitPromotions_Terrains` 为复数，属轻微不一致；已由你拍板命名 |
+| `Policy_CityAuraRange` | 挂靠表 | 符合 `Policy_*` 挂靠表写法 |
+| `PromotionRankLadders` / `PromotionRankConversions` / `PromotionRankCaps` / `PromotionRankBirths` / `PromotionRankRules` | 独立表 | PascalCase 与 `PromotionRank*` 家族一致，已统一为复数 |
+| `CityAuraRanges` / `CityStateRelationTiers` | 独立表 | PascalCase，已统一为复数 |
+
+结论：**硬规范（挂靠表父表_子概念、独立表 PascalCase、列 camelCase、外键写法、通用表不带 HAN_ 前缀）都符合**。
+本次已把独立表统一为复数：
+
+- `UnitPromotions_Rank` 保持（你已指定）；
+- `PromotionRank*` 5 张独立表改为复数；
+- `CityAuraRanges` / `CityStateRelationTiers` 改为复数；
+- 同步更新了 SQL、C++ `SelectAll` 表名、`GameInfo` 读取、文档、部署与测试库。
