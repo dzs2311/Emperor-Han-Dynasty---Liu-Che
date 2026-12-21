@@ -54,11 +54,67 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_THEME_FULL_FMT">
-			<Text>Complete [ICON_CULTURE]Culture +{1_Num}</Text>
+			<Text>Complete {1_String}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_THEME_NEED_FMT">
 			<Text>{1_Num}/{2_Num}, {3_Num} more</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_CULTURE">
+			<Text>[ICON_CULTURE]Culture +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_FAITH">
+			<Text>[ICON_PEACE]Faith +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SCIENCE">
+			<Text>[ICON_SCIENCE]Science +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_GOLD">
+			<Text>[ICON_GOLD]Gold +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_GOLDEN_AGE">
+			<Text>[ICON_GOLDEN_AGE]Golden Age progress +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_HAPPINESS">
+			<Text>[ICON_HAPPINESS_1]Happiness +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_GREAT_PERSON">
+			<Text>[ICON_GREAT_PEOPLE]Great Person rate +{1_Num}%</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_CULTURE">
+			<Text>[ICON_CULTURE]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_FAITH">
+			<Text>[ICON_PEACE]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_SCIENCE">
+			<Text>[ICON_SCIENCE]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_GOLD">
+			<Text>[ICON_GOLD]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_GOLDEN_AGE">
+			<Text>[ICON_GOLDEN_AGE]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_HAPPINESS">
+			<Text>[ICON_HAPPINESS_1]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_GREAT_PERSON">
+			<Text>[ICON_GREAT_PEOPLE]+{1_Num}%</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_THEME_SANBAO_NAME">

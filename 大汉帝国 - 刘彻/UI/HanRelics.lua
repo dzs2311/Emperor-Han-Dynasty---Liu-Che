@@ -10,7 +10,7 @@
 --     旅游     = 秘府 GreatWorksTourismModifier(+50%)
 --   Lua 直加 ChangeJONSCulture 是绕过全部乘算的，所以不再用于基础产出。
 --
---   存档：HANBOX= 位掩码（T01=bit0 … T10=bit9），只记录"拥有哪几件"。
+--   存档：CvPlayer::m_strPlayerRelicState（旧 HANBOX= 位掩码只在首次访问时惰性迁移）。
 --         杰作实例本身由城市建筑槽持久化，读档不丢。
 --
 --   整理（Tidy）：玩家可能在原版建筑界面把杰作挪走。
@@ -18,19 +18,17 @@
 --     收回散落各处的汉家宝物，按收藏顺序重排。
 --
 --   套装：
---     · 主题组合（本文件发，Lua 直加，不吃乘算）
---         汉室三宝  斩蛇剑 + 王莽头 + 传国玺      → 文化 +4/回合
---         武帝开边  苏武节 + 铜虎符 + 金人 + 泗水鼎 → 文化 +3/回合
---         器用之美  素纱衣 + 长信灯 + 玉匣金缕      → 文化 +2/回合
+--     · 主题组合（规则来自 PlayerRelic_Themes，由 C++ 每回合结算）
+--         汉室三宝  斩蛇剑 + 王莽头 + 传国玺      → 文化 +4/回合（EngineTheming=0）
+--         武帝开边  苏武节 + 铜虎符 + 金人 + 泗水鼎 → 原版主题表结算
+--         器用之美  素纱衣 + 长信灯 + 玉匣金缕      → 原版主题表结算
 --     · 10 件齐 → 纪年政策槽 +1（由 HanChroniclePolicies.GetSlotCapacity 判定）
 --==========================================================================================================================
 
 HanRelics = HanRelics or {}
 local R = HanRelics
 
-local BOX_PREFIX = "HANBOX="
 local MIFU_BUILDING = "BUILDING_HAN_MIFU"      -- 洛阳武库（沿用旧名，兼容已有存档）
-local MIFU_CLASS    = "BUILDINGCLASS_HAN_MIFU"
 local GW_PREFIX     = "GREAT_WORK_HAN_T"
 
 -- 三馆：每馆 <=4 槽（SP 的 CityView 只定义 4 个槽控件，超过会崩）
@@ -48,34 +46,69 @@ local HOUSES = {
 local HOUSE_ORDER = { "A", "B", "C" }
 R.HOUSES = HOUSES
 
--- id / 总览文本键序号 / 来源事件 / 插画
---   名字不写在这里：与总览页共用 XML 的 TXT_KEY_HAN_OVW_RELIC_<n>
--- house = 所属馆；pos = 该馆内的 0 基槽位
--- art  = 杰作弹窗用的大图（448×575，SetTextureAndResize 按原生尺寸显示）
--- icon = 秘府界面格子用的小图（340×240，SetTexture 不改变控件尺寸）
---        格子里只有 170×120，用大图靠 SetTextureAndResize 会把图撑出格子。
-local DEFS = {
-	{ id = "T01", n = 1,  src = "JY1", house = "A", pos = 0,
+-- UI 元数据：名字、插画、来源事件仍属于表现层。
+-- 玩法字段（所属馆、槽位、主题、杰作类型）从 MPDLL 的 PlayerRelic_* 表读取。
+local UI_META = {
+	{ id = "T01", n = 1,  src = "JY1", house = "A",
 	  art = "Han_Treasure_Sword.dds",   icon = "Han_TreasureIcon_Sword.dds" },
-	{ id = "T03", n = 3,  src = "HY5", house = "A", pos = 1,
+	{ id = "T03", n = 3,  src = "HY5", house = "A",
 	  art = "Han_Treasure_Shou.dds",    icon = "Han_TreasureIcon_Shou.dds" },
-	{ id = "T04", n = 4,  src = "YF1", house = "A", pos = 2,
+	{ id = "T04", n = 4,  src = "YF1", house = "A",
 	  art = "Han_Treasure_Xishu.dds",   icon = "Han_TreasureIcon_Xishu.dds" },
-	{ id = "T05", n = 5,  src = "TH1", house = "B", pos = 0,
+	{ id = "T05", n = 5,  src = "TH1", house = "B",
 	  art = "Han_Treasure_Jie.dds",     icon = "Han_TreasureIcon_Jie.dds" },
-	{ id = "T06", n = 6,  src = "YS1", house = "B", pos = 1,
+	{ id = "T06", n = 6,  src = "YS1", house = "B",
 	  art = "Han_Treasure_Hufu.dds",    icon = "Han_TreasureIcon_Hufu.dds" },
-	{ id = "T08", n = 8,  src = "YX4", house = "B", pos = 2,
+	{ id = "T08", n = 8,  src = "YX4", house = "B",
 	  art = "Han_Treasure_Jinren.dds",  icon = "Han_TreasureIcon_Jinren.dds" },
-	{ id = "T09", n = 9,  src = "TC2", house = "B", pos = 3,
+	{ id = "T09", n = 9,  src = "TC2", house = "B",
 	  art = "Han_Treasure_Ding.dds",    icon = "Han_TreasureIcon_Ding.dds" },
-	{ id = "T02", n = 2,  src = "YF2", house = "C", pos = 0,
+	{ id = "T02", n = 2,  src = "YF2", house = "C",
 	  art = "Han_Treasure_Shachan.dds", icon = "Han_TreasureIcon_Shachan.dds" },
-	{ id = "T07", n = 7,  src = "TS2", house = "C", pos = 1,
+	{ id = "T07", n = 7,  src = "TS2", house = "C",
 	  art = "Han_Treasure_Deng.dds",    icon = "Han_TreasureIcon_Deng.dds" },
-	{ id = "T10", n = 10, src = "TH4", house = "C", pos = 2,
+	{ id = "T10", n = 10, src = "TH4", house = "C",
 	  art = "Han_Treasure_Yuyi.dds",    icon = "Han_TreasureIcon_Yuyi.dds" },
 }
+local META_BY_ID = {}
+for _, m in ipairs(UI_META) do META_BY_ID[m.id] = m end
+
+local function HouseOfBuilding(buildingType)
+	for hk, h in pairs(HOUSES) do
+		if h.building == buildingType then return hk end
+	end
+	return nil
+end
+
+local DEFS = {}
+local function BuildDefsFromDB()
+	local rows = {}
+	local ok = pcall(function()
+		for row in GameInfo.PlayerRelic_Items() do
+			if row.RelicType == "HAN_RELICS" then rows[#rows + 1] = row end
+		end
+	end)
+	if ok then
+		table.sort(rows, function(a, b) return (a.SortOrder or 0) < (b.SortOrder or 0) end)
+	end
+	for _, row in ipairs(rows) do
+		local meta = META_BY_ID[row.ItemType] or {}
+		local house = HouseOfBuilding(row.BuildingType) or meta.house
+		DEFS[#DEFS + 1] = {
+			id = row.ItemType,
+			n = meta.n or 0,
+			src = meta.src or "",
+			house = house or "",
+			pos = row.SlotIndex or 0,
+			building = row.BuildingType,
+			theme = row.ThemeType or "",
+			greatWorkType = row.GreatWorkType,
+			art = meta.art,
+			icon = meta.icon,
+		}
+	end
+end
+BuildDefsFromDB()
 
 R.DEFS = DEFS
 R.COUNT_ALL = #DEFS
@@ -103,52 +136,20 @@ local function Player()
 	return Players[Game.GetActivePlayer()]
 end
 
-local function FindValue(data, prefix)
-	local from = 1
-	while true do
-		local a, b = string.find(data, prefix, from, true)
-		if not a then return nil end
-		if a == 1 or string.sub(data, a - 1, a - 1) == ";" then
-			local vs = b + 1
-			local e = string.find(data, ";", vs, true) or (#data + 1)
-			return string.sub(data, vs, e - 1)
-		end
-		from = b + 1
-	end
-end
-
-local function ReplaceValue(data, prefix, value)
-	local from = 1
-	while true do
-		local a, b = string.find(data, prefix, from, true)
-		if not a then break end
-		if a == 1 or string.sub(data, a - 1, a - 1) == ";" then
-			local vs = b + 1
-			local e = string.find(data, ";", vs, true) or (#data + 1)
-			return string.sub(data, 1, a - 1) .. prefix .. value
-				.. ";" .. string.sub(data, e + 1)
-		end
-		from = b + 1
-	end
-	if data ~= "" and string.sub(data, -1) ~= ";" then data = data .. ";" end
-	return data .. prefix .. value .. ";"
-end
-
 function R.GetMask()
 	local p = Player()
-	if not p then return 0 end
-	local raw = FindValue(p:GetScriptData() or "", BOX_PREFIX)
-	return math.max(0, math.floor(tonumber(raw) or 0))
+	if not p or not p.GetRelicMask then return 0 end
+	local ok, v = pcall(function() return p:GetRelicMask("HAN_RELICS") end)
+	return ok and math.max(0, math.floor(tonumber(v) or 0)) or 0
 end
 
 function R.SetMask(mask)
 	local p = Player()
-	if not p then return false end
-	local ok = pcall(function()
-		p:SetScriptData(ReplaceValue(p:GetScriptData() or "",
-			BOX_PREFIX, tostring(math.floor(mask))))
+	if not p or not p.SetRelicMask then return false end
+	local ok, res = pcall(function()
+		return p:SetRelicMask("HAN_RELICS", math.floor(tonumber(mask) or 0))
 	end)
-	return ok
+	return ok and res == true
 end
 
 --==========================================================================================================================
@@ -161,48 +162,48 @@ end
 function R.Has(id)
 	local i = INDEX[id]
 	if not i then return false end
+	local p = Player()
+	if p and p.HasRelic then
+		local ok, res = pcall(function() return p:HasRelic("HAN_RELICS", id) end)
+		if ok then return res == true end
+	end
 	return BitSet(R.GetMask(), i)
 end
 
 function R.Count()
+	local p = Player()
+	if p and p.GetRelicCount then
+		local ok, n = pcall(function() return p:GetRelicCount("HAN_RELICS") end)
+		if ok and type(n) == "number" then return n end
+	end
 	local m = R.GetMask()
 	local n = 0
 	for i = 1, #DEFS do
 		if BitSet(m, i) then n = n + 1 end
 	end
-	-- 编年政策槽位通过通用状态计数器判断宝物数量。
-	local p = Player()
-	if p and p.SetChronicleCounter then
-		local ok, cur = pcall(function() return p:GetChronicleCounter("HAN_CHRONICLE", "HAN_RELICS") end)
-		if ok and cur ~= n then
-			pcall(function() p:SetChronicleCounter("HAN_CHRONICLE", "HAN_RELICS", n) end)
-		end
-	end
 	return n
 end
 
 function R.List()
-	local m = R.GetMask()
 	local out = {}
 	for i, d in ipairs(DEFS) do
-		out[i] = { id = d.id, n = d.n, src = d.src, got = BitSet(m, i) }
+		out[i] = { id = d.id, n = d.n, src = d.src, got = R.Has(d.id) }
 	end
 	return out
 end
 
 function R.ResetAll()
 	R.SetMask(0)
+	local p = Player()
+	if p and p.EnsureRelicBuildings then
+		pcall(function() p:EnsureRelicBuildings("HAN_RELICS") end)
+	end
 	pcall(function() LuaEvents.HanRelics_Changed() end)
 end
 
 --==========================================================================================================================
 -- 秘府与杰作
 --==========================================================================================================================
-local function MifuClassID()
-	local ok, v = pcall(function() return GameInfoTypes[MIFU_CLASS] end)
-	return ok and v or nil
-end
-
 -- 某馆的建筑类 ID / 建筑 ID
 local function HouseCls(house)
 	local h = HOUSES[house]
@@ -236,41 +237,51 @@ local function GWTypeNum(num)
 end
 
 local function GWTypeIDById(id)
+	local i = INDEX[id]
+	local d = i and DEFS[i]
+	if d and d.greatWorkType then
+		local ok, v = pcall(function() return GameInfoTypes[d.greatWorkType] end)
+		if ok and v then return v end
+	end
 	local num = tonumber(string.match(tostring(id), "T(%d+)"))
 	if not num then return nil end
 	return GWTypeNum(num)
 end
 
--- 确保首都有三馆；缺哪座建哪座
-function R.EnsureMifu(p)
-	p = p or Player()
-	if not p then return nil end
-	local ok, city = pcall(function() return p:GetCapitalCity() end)
-	if not ok or not city then return nil end
-
-	for _, house in ipairs(HOUSE_ORDER) do
-		local bid = HouseBid(house)
-		if bid then
-			local ok2, cnt = pcall(function() return city:GetNumBuilding(bid) end)
-			if ok2 and (cnt or 0) == 0 then
-				local ok3 = pcall(function() city:SetNumRealBuilding(bid, 1) end)
-				if ok3 then
-					print("[Han] Relics: " .. HOUSES[house].building .. " 立于首都")
-					-- 新馆落成 → 请求显示该馆插画。
-					-- 但「因获得宝物而建馆」时不弹：紧接着就要弹宝物窗，
-					-- 馆插画会被当场顶掉，玩家只看到一闪。
-					if not R._granting then
-						pcall(function() LuaEvents.HanRelics_ShowHouse(house) end)
-					end
-				else
-					print("[Han] Relics: " .. HOUSES[house].building .. " 建立失败")
-				end
-			end
-		else
-			print("[Han] Relics: DB 里没有 " .. tostring(HOUSES[house].building))
+-- 只确保该宝物对应的馆存在；不再一次建三馆。
+local function EnsureHouseCity(p, id)
+	local i = INDEX[id]
+	local d = i and DEFS[i]
+	if not d then return nil end
+	if p and p.EnsureRelicBuilding then
+		local ok, cityID = pcall(function() return p:EnsureRelicBuilding("HAN_RELICS", id) end)
+		if ok and cityID and cityID >= 0 then
+			local ok2, city = pcall(function() return p:GetCityByID(cityID) end)
+			if ok2 and city then return city end
 		end
 	end
-	return city
+	return nil
+end
+
+local function FindRelicCity(p, d)
+	if not p or not d or not d.building then return nil end
+	local bid = GameInfoTypes[d.building]
+	if not bid then return nil end
+	for city in p:Cities() do
+		if city:GetNumBuilding(bid) > 0 then return city end
+	end
+	return nil
+end
+
+local function FindHouseCity(p, house)
+	local h = HOUSES[house]
+	if not p or not h then return nil end
+	local bid = GameInfoTypes[h.building]
+	if not bid then return nil end
+	for city in p:Cities() do
+		if city:GetNumBuilding(bid) > 0 then return city end
+	end
+	return nil
 end
 
 -- 把某件宝物的杰作放进秘府对应槽位（i-1）
@@ -279,9 +290,13 @@ function R.PlaceGreatWork(p, id)
 	local i = INDEX[id]
 	if not i then return false end
 	p = p or Player()
+	local d = DEFS[i]
 
-	local city = R.EnsureMifu(p)
-	if not city then return false end
+	local city = EnsureHouseCity(p, id)
+	if not city then
+		print("[Han] Relics: 建筑未建立 " .. tostring(id))
+		return false
+	end
 
 	local house, cls, slot = TargetOf(id)
 	local gwType = GWTypeIDById(id)
@@ -290,13 +305,35 @@ function R.PlaceGreatWork(p, id)
 		return false
 	end
 
-	-- 槽里已是同类型杰作 → 无需处理
-	local okCur, cur = pcall(function() return city:GetBuildingGreatWork(cls, slot) end)
-	if okCur and cur and cur >= 0 then
-		local okT, ct = pcall(function() return Game.GetGreatWorkType(cur) end)
-		if okT and ct == gwType then
-			return true
+	local n = (HOUSES[d.house] and HOUSES[d.house].n) or 0
+	-- 该馆任意槽里已有同类型杰作 → 无需处理
+	for s = 0, n - 1 do
+		local okCur, cur = pcall(function() return city:GetBuildingGreatWork(cls, s) end)
+		if okCur and cur and cur >= 0 then
+			local okT, ct = pcall(function() return Game.GetGreatWorkType(cur) end)
+			if okT and ct == gwType then
+				return true
+			end
 		end
+	end
+
+	-- 优先用默认槽位，被占用则找本馆空槽，绝不覆盖其他杰作
+	local freeSlot = nil
+	local okPref, pref = pcall(function() return city:GetBuildingGreatWork(cls, slot) end)
+	if okPref and (pref == nil or pref < 0) then
+		freeSlot = slot
+	else
+		for s = 0, n - 1 do
+			local okCur, cur = pcall(function() return city:GetBuildingGreatWork(cls, s) end)
+			if okCur and (cur == nil or cur < 0) then
+				freeSlot = s
+				break
+			end
+		end
+	end
+	if not freeSlot then
+		print("[Han] Relics: 建筑槽位已满 " .. tostring(id))
+		return false
 	end
 
 	-- 创建杰作实例
@@ -310,8 +347,11 @@ function R.PlaceGreatWork(p, id)
 		return false
 	end
 
-	local okSet = pcall(function() city:SetBuildingGreatWork(cls, slot, idx) end)
-	if not okSet then
+	local okSet, setRes = pcall(function()
+		city:SetBuildingGreatWork(cls, freeSlot, idx)
+		return city:GetBuildingGreatWork(cls, freeSlot)
+	end)
+	if not okSet or setRes ~= idx then
 		print("[Han] Relics: 杰作入槽失败 " .. tostring(id))
 		return false
 	end
@@ -323,12 +363,20 @@ function R.GreatWorkIndexOf(id)
 	local i = INDEX[id]
 	if not i then return -1 end
 	local p = Player()
-	local ok, city = pcall(function() return p and p:GetCapitalCity() end)
-	if not ok or not city then return -1 end
+	local d = DEFS[i]
+	local city = FindRelicCity(p, d)
+	if not city then return -1 end
 	local _, cls, slot = TargetOf(id)
 	if not cls then return -1 end
-	local ok2, idx = pcall(function() return city:GetBuildingGreatWork(cls, slot) end)
-	if ok2 and idx and idx >= 0 then return idx end
+	local n = (HOUSES[d.house] and HOUSES[d.house].n) or 0
+	local gwType = GWTypeIDById(id)
+	for s = 0, n - 1 do
+		local ok2, idx = pcall(function() return city:GetBuildingGreatWork(cls, s) end)
+		if ok2 and idx and idx >= 0 then
+			local okT, gt = pcall(function() return Game.GetGreatWorkType(idx) end)
+			if okT and gt == gwType then return idx end
+		end
+	end
 	return -1
 end
 
@@ -363,8 +411,9 @@ function R.Tidy()
 	if not p then return 0, false end
 	if R.Count() == 0 then return 0, false end
 
-	local city = R.EnsureMifu(p)
-	if not city then return 0, false end
+	if p.EnsureRelicBuildings then
+		pcall(function() p:EnsureRelicBuildings("HAN_RELICS") end)
+	end
 
 	-- 我方杰作类型 → 宝物序号
 	local ours = {}
@@ -401,8 +450,9 @@ function R.Tidy()
 	-- 2) 清空三馆所有槽位，准备按序重排
 	pcall(function()
 		for _, house in ipairs(HOUSE_ORDER) do
+			local city = FindHouseCity(p, house)
 			local c = HouseCls(house)
-			if c then
+			if city and c then
 				for slot = 0, HOUSES[house].n - 1 do
 					city:SetBuildingGreatWork(c, slot, -1)
 				end
@@ -416,7 +466,8 @@ function R.Tidy()
 		if R.Has(d.id) then
 			local gw = found[i]
 			local _, cls, slot = TargetOf(d.id)
-			if gw and cls then
+			local city = FindRelicCity(p, d)
+			if gw and cls and city then
 				pcall(function() city:SetBuildingGreatWork(cls, slot, gw) end)
 			else
 				R.PlaceGreatWork(p, d.id)
@@ -438,23 +489,34 @@ function R.Grant(id)
 		print("[Han] Relics: 未知宝物 " .. tostring(id))
 		return false
 	end
-	local m = R.GetMask()
-	local bit = 2 ^ (i - 1)
-	if BitSet(m, i) then
+	if R.Has(id) then
 		return true                     -- 已拥有，幂等
+	end
+	local p = Player()
+	if not p then return false end
+
+	-- 先只开该宝物对应的馆，再落杰作，最后记账。
+	if not EnsureHouseCity(p, id) then
+		print("[Han] Relics: 对应建筑未建立 " .. tostring(id))
+		return false
 	end
 
 	-- 先落杰作，再记账：这样即使杰作失败也能看出问题。
-	-- _granting 期间抑制馆落成插画，避免与宝物窗抢占。
-	R._granting = true
-	local okPlace, placed = pcall(R.PlaceGreatWork, Player(), id)
-	R._granting = false
+	local okPlace, placed = pcall(R.PlaceGreatWork, p, id)
 	if not okPlace or not placed then
 		print("[Han] Relics: 杰作入库失败，不记为已拥有 " .. tostring(id))
 		return false
 	end
 
-	R.SetMask(m + bit)
+	local okGrant = false
+	if p.GrantRelic then
+		local ok, res = pcall(function() return p:GrantRelic("HAN_RELICS", id) end)
+		okGrant = ok and res == true
+	end
+	if not okGrant then
+		print("[Han] Relics: 状态写入失败 " .. tostring(id))
+		return false
+	end
 	print(string.format("[Han] Relics: 获得 %s（%s），共 %d 件",
 		id, R.Name(id), R.Count()))
 	-- 珍宝入库给「奇观完成」那一档的音效：
@@ -484,27 +546,109 @@ end
 -- key    长描述（用于旧的主题横幅，含宝物清单）
 -- name   短名（用于套装行标题，避免文字堆叠）
 -- culture 必须与 SQL 里 Building_ThemingBonuses.Bonus 一致（engine=true 的两组）
-local THEMES = {
-	{ key = "TXT_KEY_HAN_THEME_SANBAO", name = "TXT_KEY_HAN_THEME_SANBAO_NAME",
-	  culture = 4, house = "A", engine = false,
-	  ids = { "T01", "T03", "T04" } },
-	{ key = "TXT_KEY_HAN_THEME_KAIBIAN", name = "TXT_KEY_HAN_THEME_KAIBIAN_NAME",
-	  culture = 3, house = "B", engine = true,
-	  ids = { "T05", "T06", "T08", "T09" } },
-	{ key = "TXT_KEY_HAN_THEME_QYONG",  name = "TXT_KEY_HAN_THEME_QYONG_NAME",
-	  culture = 3, house = "C", engine = true,   -- 原为 2，与 SQL 的 Bonus=3 不符
-	  ids = { "T02", "T07", "T10" } },
+local YIELD_FIELDS = {
+	YIELD_CULTURE = "culture",
+	YIELD_FAITH = "faith",
+	YIELD_SCIENCE = "science",
+	YIELD_GOLD = "gold",
+	YIELD_GOLDEN_AGE_POINTS = "goldenAge",
 }
+
+local EFFECT_FIELDS = {
+	HAPPINESS = "happiness",
+	GREAT_PERSON_RATE = "greatPersonRate",
+	BUILDING_TOURISM = "buildingTourism",
+}
+
+local YIELD_ROWS = {}
+local EFFECT_ROWS = {}
+local function BuildEffectRowsFromDB()
+	pcall(function()
+		for row in GameInfo.PlayerRelic_Yields() do
+			if row.RelicType == "HAN_RELICS" then
+				YIELD_ROWS[#YIELD_ROWS + 1] = row
+			end
+		end
+	end)
+	pcall(function()
+		for row in GameInfo.PlayerRelic_Effects() do
+			if row.RelicType == "HAN_RELICS" then
+				EFFECT_ROWS[#EFFECT_ROWS + 1] = row
+			end
+		end
+	end)
+end
+BuildEffectRowsFromDB()
+R.YIELDS = YIELD_ROWS
+R.EFFECTS = EFFECT_ROWS
+
+local function AddEffectFields(target, scope)
+	for _, yr in ipairs(YIELD_ROWS) do
+		if yr.Scope == scope then
+			local field = YIELD_FIELDS[yr.YieldType]
+			if field then
+				local key = field
+				if yr.ApplyTo == "BUILDING" then
+					key = "building" .. string.upper(string.sub(field, 1, 1)) .. string.sub(field, 2)
+				end
+				target[key] = (target[key] or 0) + (yr.Value or 0)
+			end
+		end
+	end
+	for _, er in ipairs(EFFECT_ROWS) do
+		if er.Scope == scope then
+			local field = EFFECT_FIELDS[er.EffectType]
+			if field then
+				target[field] = (target[field] or 0) + (er.Value or 0)
+			end
+		end
+	end
+end
+
+local THEMES = {}
+local function BuildThemesFromDB()
+	local rows = {}
+	local ok = pcall(function()
+		for row in GameInfo.PlayerRelic_Themes() do
+			if row.RelicType == "HAN_RELICS" then rows[#rows + 1] = row end
+		end
+	end)
+	if ok then
+		table.sort(rows, function(a, b) return (a.SortOrder or 0) < (b.SortOrder or 0) end)
+	end
+	for _, row in ipairs(rows) do
+		local ids = {}
+		local house = nil
+		for _, d in ipairs(DEFS) do
+			if d.theme == row.ThemeType then
+				ids[#ids + 1] = d.id
+				if not house then house = d.house end
+			end
+		end
+		local theme = {
+			key = row.DescriptionKey or row.NameKey or "",
+			name = row.NameKey or row.DescriptionKey or "",
+			culture = row.Culture or 0,
+			house = house or "",
+			engine = (row.EngineTheming or 0) ~= 0,
+			ids = ids,
+		}
+		AddEffectFields(theme, row.ThemeType)
+		THEMES[#THEMES + 1] = theme
+	end
+end
+BuildThemesFromDB()
 R.THEMES = THEMES
+
+R.COMPLETE = {}
+AddEffectFields(R.COMPLETE, "COMPLETE")
 
 function R.ActiveThemes()
 	local out = {}
-	local m = R.GetMask()
 	for _, t in ipairs(THEMES) do
 		local all = true
 		for _, id in ipairs(t.ids) do
-			local i = INDEX[id]
-			if not i or not BitSet(m, i) then all = false break end
+			if not R.Has(id) then all = false break end
 		end
 		if all then out[#out + 1] = t end
 	end
@@ -512,22 +656,17 @@ function R.ActiveThemes()
 end
 
 function R.ThemeCulture()
-	-- 只累加原版主题表做不出来的组合（洛阳武库），其余交给引擎
+	local p = Player()
+	if p and p.GetRelicThemeCulture then
+		local ok, c = pcall(function() return p:GetRelicThemeCulture("HAN_RELICS") end)
+		if ok and type(c) == "number" then return c end
+	end
+	-- 回退：只累加原版主题表做不出来的组合（洛阳武库），其余交给引擎
 	local c = 0
 	for _, t in ipairs(R.ActiveThemes()) do
 		if not t.engine then c = c + t.culture end
 	end
 	return c
-end
-
--- 每回合只发主题组合的固定文化（基础产出已由真杰作承担）
-function R.ApplySetBonuses()
-	local p = Player()
-	if not p then return end
-	local c = R.ThemeCulture()
-	if c > 0 then
-		pcall(function() p:ChangeJONSCulture(c) end)
-	end
 end
 
 -- 当前套装档位（0 / 3 / 6 / 10），供总览高亮
@@ -543,6 +682,6 @@ end
 -- 事件挂接
 --==========================================================================================================================
 -- 注意：本文件会被多个 InGameUIAddin Context 分别 include，
--- 而每回合的套装文化只能结算一次。因此这里不再注册事件；
--- 统一由 Lua/Han Script.lua 的 PlayerDoTurn 钩子调用 ApplySetBonuses。
+-- 而每回合的套装文化由 C++ 的 PlayerRelic::OnPlayerTurn 结算一次；
+-- 这里只负责界面查询与显示。
 print("[Han] Relics loaded: " .. tostring(R.COUNT_ALL) .. " items")

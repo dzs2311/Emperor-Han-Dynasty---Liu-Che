@@ -2,7 +2,7 @@
 
 > 写于 2026-12-15。配合 `HANDOVER.md` 阅读。
 > 定位：把现在"Lua 字面量 + ScriptData 字符串"的功能，逐项落到「DB 内容 + DLL 状态 + 开关」。
-> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5、E1/E3a/E3b、F1、单位晋升效果首批、城邦首次见面/任务、都护府剩余规则、编年事件规则已落地；D、F2 仍为规划。
+> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5、E1/E3a/E3b、F1、F2、单位晋升效果首批、城邦首次见面/任务、都护府剩余规则、编年事件规则已落地；D 仍为规划。
 > 统一开关：`HAN_MOD_OPTIONS`（不设子开关）。
 >
 > **v2 修订**：上一版把功能都塞进一套平行的 `Mod*` 表，是过度设计。本版改成——
@@ -32,9 +32,10 @@
   - E1/E3a：`PlayerChronicles` 表族 + `CvPlayerChronicle`；编年点数/层级/盟友/封侯掩码/年表日志进入 C++ 状态，`HAN_CHRONICLE` 与爵位计数器联动
   - E3b：`PolicySlotSets` 表族 + `CvPolicySlots`；编年政策槽位、基线、解锁、马邑之谋晋升同步和每回合政策效果进入 C++
   - F1：`PlayerFiefs` 表族 + `CvPlayerFief`；封侯名单进入 C++ 状态，列侯晋升改走 `PromotionRank`
+  - F2：`PlayerRelics` 表族 + `CvPlayerRelic`；遗物状态进入 `CvPlayer`，宝物↔建筑绑定由 C++ 强制校验，建筑按宝物解锁
   - 单位晋升效果首批：`UnitPromotions` 触发列 + `UnitPromotions_ImprovementTurnEffects` / `UnitPromotions_BattleEffects` + `CvUnitPromotionEffects`；`Han Script.lua` 中佽飞射士、乌孙弓骑兵、霍去病骑、九天玄女、期门禁军相关玩法逻辑迁入 C++
   - 城邦/都护府/编年事件：`Traits` 首次见面与任务奖励列 + `CvTraitEffects`；`Building_CityAuraSource` 建造/清理规则列 + `CvBuildingCityAura`；`PlayerChronicle_EventRules` + `CvPlayerChronicle` 事件处理
-- MPDLL/SP 的模组版本保持 v70 / SP v11；`CvPlayer` 自身存档版本因玩家计数器、编年、政策槽位与封侯状态字段由 16 升到 20（仅存档格式，不是模组版本）。
+- MPDLL/SP 的模组版本保持 v70 / SP v11；`CvPlayer` 自身存档版本因玩家计数器、编年、政策槽位、封侯与遗物状态字段由 16 升到 21（仅存档格式，不是模组版本）。
 
 ---
 
@@ -95,17 +96,18 @@
 | E3a | 编年点数 / 层级 / 盟友 / 封侯掩码 / 年表日志 | `HAN_CHRONICLE` | `PlayerChronicles` 表族 + `CvPlayerChronicle`（`CvPlayer` 状态串） | `HanChronicleData` | 已实现 |
 | E3b | 编年政策槽位 / 基线 / 马邑之谋同步 / 每回合政策效果 | `HAN_CHRONICLE` | `PolicySlotSets` 表族 + `CvPolicySlots` | `HanChroniclePolicies` | 已实现 |
 | F1 | 封侯名单 | `HAN_HOU` | `PlayerFiefs` 表族 + `CvPlayerFief`（`CvPlayer` 状态串） | `HanHou` | 已实现 |
-| F2 | 遗物 / 宝箱 | `HAN_RELICS` | 独立成员 `CvPlayer` | `HANBOX=` | P5 |
+| F2 | 遗物 / 宝箱 | `HAN_RELICS` | `PlayerRelics` 表族 + `CvPlayerRelic`（`CvPlayer` 状态串） | `HANBOX=` | 已实现 |
 | F3 | 全部面板 / HUD / 弹窗 | — | 留在 Lua（22 个 `.lua` + 20 个 `.xml`） | — | 不动 |
 
 **当前实际：** 已落地挂靠表/子表 3 张（`UnitPromotions_BuildingInflictDamage`、`UnitPromotions_Rank`、`Policy_BuildingCityAuraRange`）、
-通用独立表 28 张：B 组 `PromotionRank*` 5 张；C 组 `Building_CityAuras`、`Building_CityAuraSource`、
+通用独立表 31 张：B 组 `PromotionRank*` 5 张；C 组 `Building_CityAuras`、`Building_CityAuraSource`、
 `BuildingCityAura_ClaimRules`、`BuildingCityAura_ClaimCaps`、`BuildingCityAura_Yields`、
 `BuildingCityAura_SourceModifiers`、`BuildingCityAura_TargetModifiers`、`CityStateRelationTiers` 共 8 张；
 E 组 `PlayerChronicles`、`PlayerChronicle_Counters`、`PlayerChronicle_Tiers`、`PlayerChronicle_TierValues`、
 `PlayerChronicle_TierPolicies`、`PlayerChronicle_LegacyKeys` 6 张；E3b 的 `PolicySlotSets`、`PolicySlotSet_Options`、
 `PolicySlotSet_Unlocks`、`PolicySlotSet_Baseline`、`PolicySlotSet_TurnEffects`、`PolicySlotSet_PromotionSync`、
-`PolicySlotSet_LegacyKeys` 共 7 张；F1 的 `PlayerFiefs`、`PlayerFief_LegacyKeys` 共 2 张。
+`PolicySlotSet_LegacyKeys` 共 7 张；F1 的 `PlayerFiefs`、`PlayerFief_LegacyKeys` 共 2 张；
+F2 的 `PlayerRelics`、`PlayerRelic_Items`、`PlayerRelic_Themes`、`PlayerRelic_Yields`、`PlayerRelic_Effects` 共 5 张。
 事件 `ModEvent_*` 4 张仍为规划。
 
 ### 3.1 军功点的来源（已改由 `PromotionRankRules` 执行）
@@ -378,12 +380,12 @@ CREATE TABLE ModEvent_Effect (
      `PlayerChronicle_Counters.Scoring=0` 的 `HAN_RELICS` 只用于政策槽位解锁，不计入编年点数与进度列表。
   - 无头验证：点数/层级/溢出/封侯上限/军卫上限、`HAN_CHRONICLE` 联动、旧档 `HANCHRON_*` 与
     `HANCHRON_POL*` 迁移、槽位替换/清空/基线、新旧的马邑之谋晋升、信仰回合效果、存读档保留。
-  - 尚待：事件状态、F2 遗物的 C++ 状态迁移。
+  - 尚待：事件状态。
 
 - F1 已实现并提交：
   - MPDLL：`DB/API/PlayerFief.sql` 建 `PlayerFiefs` 与 `PlayerFief_LegacyKeys`；
     `CvPlayerFief.h/.cpp` 提供封侯记录增删改查和 `HANHOU=` 惰性迁移；`CvPlayer` 新增
-    `m_strPlayerFiefState`（当前存档版本 20）。`CvPromotionRank` 新增 `RevokeRank` 及 Lua 绑定
+    `m_strPlayerFiefState`（当前存档版本 21）。`CvPromotionRank` 新增 `RevokeRank` 及 Lua 绑定
     `RevokePromotionRank`，用于撤销列侯阶位。
   - 汉：`SQL/Han_Content_Compat.sql` 写入 `HAN_HOU` 定义和旧键映射；`HanHou.lua` 改为薄封装，读写
     `Player:GetFief* / SetFiefSlot / ClearFiefSlot`，列侯授予/撤销改走 `PromotionRank`，
@@ -408,6 +410,40 @@ CREATE TABLE ModEvent_Effect (
     射击、战斗、转场、命名处理，并内联原 `UI/HanEffectBridge.lua` 的弹字桥。
   - 无头验证：单位创建强化、城邦见面强化、佽飞射士驿站产金、乌孙弓骑兵可射击己方单位并产生信仰、
     原有编年/政策槽位/封侯回归、20 回合与 90 回合回归。
+
+- F2 遗物 / 宝箱已实现（未提交）：
+  - MPDLL：`DB/API/PlayerRelic.sql` 建 `PlayerRelics`、`PlayerRelic_Items`、`PlayerRelic_Themes`、`PlayerRelic_Yields`、`PlayerRelic_Effects`；
+    `CvPlayerRelic.h/.cpp` 提供 `GetMask`/`SetMask`/`Grant`/`Has`/`Clear`/`GetCount`/
+    `GetThemeCulture`/`EnsureBuilding`/`EnsureBuildings`/`CanStore`；状态存入
+    `CvPlayer::m_strPlayerRelicState`（当前存档版本 21），旧 `HANBOX=` 首次访问时惰性迁移。
+    `CvCityBuildings::SetBuildingGreatWork` 强制校验宝物↔建筑双向绑定；
+    `CvGameCulture::MoveGreatWorks`、`SwapGreatWorks` 与 `CvPlayerCulture::MoveWorkIntoSlot`
+    在交换前预检；`CvCity::CreateBuilding` 的免费杰作路径同样预检。
+    `PlayerRelic::EnsureBuilding` 只授予该宝物对应的建筑，不再一次开三馆；
+    `EnsureBuildings`/`OnPlayerTurn` 会清理没有对应宝物且没有杰作的空馆；
+    `CvPlayer::doTurn` 调用 `PlayerRelic::OnPlayerTurn` 结算主题文化、多产出和计数器。
+    多产出不走假政策：`PlayerRelic_Yields` 按 `Scope`（主题或 `COMPLETE`）/`ApplyTo`（`PLAYER` 或 `BUILDING`）/
+    `YieldType`（引用 `Yields`）配置产出，`PlayerRelic_Effects` 配置快乐/伟人点/建筑旅游修正。
+    文化/信仰/科研/金币/黄金时代进度每回合直发，快乐/伟人点/旅游/建筑类产出由
+    `CvPlayer::DoUpdateTotalHappiness`、`CvPlayer::recomputeGreatPeopleModifiers`、
+    `CvCityCulture::CalculateBaseTourism`、`CvCity::GetBaseYieldRateFromRelic` 动态读取。
+    城市产出面板新增「来自遗物」一行（`TXT_KEY_CITYVIEW_BASE_YIELD_TT_FROM_RELIC`）；
+    `Trait_BuildingClassYieldChanges` 的产出也从「来自建筑」拆到「来自领袖特质」显示。
+  - 汉：`SQL/Han_Relics.sql` 写入 `HAN_RELICS` 定义、10 件宝物、3 个主题和多产出效果行；
+    `HanRelics.lua` 改为薄封装，`DEFS`/`THEMES` 从 DB 读取，删除 `HANBOX=` 读写、
+    `EnsureMifu` 与每回合 `ApplySetBonuses`；`Han Script.lua` 删除遗物/封侯的 `PlayerDoTurn`
+    钩子，改为监听 `PlayerRelicChanged` / `PlayerFiefChanged`。
+  - 无头验证：首件宝物只开对应馆、T01/T05/T02 分别开洛阳武库/麒麟阁/尚方、
+    T01 进麒麟阁被拒、普通杰作进洛阳武库被拒、T01 进普通建筑被拒、
+    `Tidy` 修复、`HANBOX=` 迁移、主题文化计算、多产出（快乐/伟人点/旅游/建筑类产出）验证。
+
+- F1 校验收尾已实现（未提交）：
+  - MPDLL：`PlayerFiefs` 直接增加 `ValidateImprovementType`、`RankLadder`、`MaintainRank`；
+    `CvPlayerFief::ValidateAll`/`Validate` 在 `CvPlayer::doTurn` 中校验地块归属、改良和掠夺状态，
+    维护 `HAN_MERIT_MIL` 12 级；状态变化触发 `PlayerFiefChanged`。
+  - 汉：`HanHou.lua` 删除 `EnsureLiehou`/`DemoteLiehou`/状态判定，`HanHou.Validate` 改为
+    `p:ValidateFiefs("HAN_HOU")` 薄封装；`Han Script.lua` 删除 `PlayerDoTurn` 中的校验调用。
+  - 无头验证：`han_hou_test` 全流程、每回合自动校验 LOST 并撤销列侯 12 级。
 
 - 城邦首次见面 / 任务、都护府剩余规则、编年事件规则已实现（未提交）：
   - 第 1 块：`DB/TRAITS/DDL_Traits.sql` 给 `Traits` 增加 `MinorFirstMeetInfluence`、
@@ -488,7 +524,12 @@ F1 已实现（旧封侯名单由 `CvPlayerFief` 首次访问时惰性迁移，�
 | 键 | 内容 | 未来位置 |
 |---|---|---|
 | `HANEVT=` / `HANEVTQ=` / `HANVAR=` | 事件状态 | C++ 成员 |
-| `HANBOX=` | 遗物掩码 | C++ 成员 |
+
+F2 已实现（旧遗物掩码由 `CvPlayerRelic` 首次访问时惰性迁移，旧键只读）：
+
+| 键 | 内容 | 迁移后的位置 |
+|---|---|---|
+| `HANBOX=` | 遗物掩码 | `CvPlayer::m_strPlayerRelicState` |
 
 ---
 
@@ -496,7 +537,7 @@ F1 已实现（旧封侯名单由 `CvPlayerFief` 首次访问时惰性迁移，�
 
 1. **列只增不改**：加列必须带默认值；改名/改语义/改类型禁止，只能新列 + 新版本号
 2. 本批不升 `MOD_DLL_VERSION_NUMBER` / 模组 `ModVersion`（保持 DLL 170、MPDLL v70、SP v11）；
-   仅因 `CvPlayer` 新增持久化计数器/编年/政策槽位/封侯状态字段，把引擎自带存档版本 `g_CurrentCvPlayerVersion` 16→20，用于旧档读取兼容
+   仅因 `CvPlayer` 新增持久化计数器/编年/政策槽位/封侯/遗物状态字段，把引擎自带存档版本 `g_CurrentCvPlayerVersion` 16→21，用于旧档读取兼容
 3. `MOD_DLL_GUID` 永远不动
 4. 汉模组对 MPDLL 的依赖保持 `minversion="69"`，不改
 5. 发布物不带 `.pdb`
@@ -537,6 +578,11 @@ F1 已实现（旧封侯名单由 `CvPlayerFief` 首次访问时惰性迁移，�
 | `PolicySlotSet_Options` / `Unlocks` / `Baseline` / `TurnEffects` / `PromotionSync` / `LegacyKeys` | 子表 | 挂在 `PolicySlotSets` 上的选项、解锁、基线、回合效果、晋升同步和旧档键规则 |
 | `PlayerFiefs` | 主表 | 通用玩家封地/封侯定义，明确属于封侯系统 |
 | `PlayerFief_LegacyKeys` | 子表 | 挂在 `PlayerFiefs` 上的旧 ScriptData 键映射 |
+| `PlayerRelics` | 主表 | 通用玩家遗物收集定义，明确属于遗物系统 |
+| `PlayerRelic_Items` | 子表 | 挂在 `PlayerRelics` 上的宝物、建筑、槽位和杰作映射 |
+| `PlayerRelic_Themes` | 子表 | 挂在 `PlayerRelics` 上的主题文化规则 |
+| `PlayerRelic_Yields` | 子表 | 挂在 `PlayerRelics` 上的产出规则，`YieldType` 引用 `Yields`，`ApplyTo` 为 `PLAYER` 或 `BUILDING` |
+| `PlayerRelic_Effects` | 子表 | 挂在 `PlayerRelics` 上的非产出效果规则（快乐、伟人点、建筑旅游修正） |
 | `UnitPromotions_ImprovementTurnEffects` | 挂靠子表 | 挂在 `UnitPromotions` 上的改良回合效果规则 |
 | `UnitPromotions_BattleEffects` | 挂靠子表 | 挂在 `UnitPromotions` 上的战斗触发效果规则 |
 

@@ -338,7 +338,7 @@ GameEvents.PlayerDoTurn.Add(HanDuhuDoTurn)
 
 --==========================================================================================================================
 -- 大汉编年：事件计数由 DLL 的 PlayerChronicle_EventRules 处理；
--- 这里只负责 UI 刷新和剩余每回合校验。
+-- 这里只负责 UI 刷新。
 --==========================================================================================================================
 local function HanChronicleTarget(iPlayer)
 	local p = Players[iPlayer]
@@ -355,13 +355,21 @@ if GameEvents and GameEvents.PlayerChronicleChanged then
 	end)
 end
 
-GameEvents.PlayerDoTurn.Add(function(iPlayer)
-	if HanChronicleTarget(iPlayer) then
-		-- 秘府主题套装文化（汉室三宝）与侯国失地/掠夺校验：只在主回合钩子里各跑一次
-		pcall(function() HanRelics.ApplySetBonuses() end)
-		pcall(function() HanHou.Validate() end)
-	end
-end)
+if GameEvents and GameEvents.PlayerRelicChanged then
+	GameEvents.PlayerRelicChanged.Add(function(iPlayer, sType)
+		if iPlayer == Game.GetActivePlayer() and sType == "HAN_RELICS" then
+			if LuaEvents and LuaEvents.HanRelics_Changed then LuaEvents.HanRelics_Changed() end
+		end
+	end)
+end
+
+if GameEvents and GameEvents.PlayerFiefChanged then
+	GameEvents.PlayerFiefChanged.Add(function(iPlayer, sType)
+		if iPlayer == Game.GetActivePlayer() and sType == "HAN_HOU" then
+			if HanHou and HanHou.NotifyChanged then HanHou.NotifyChanged() end
+		end
+	end)
+end
 
 print("[Han] Chronicle hooks loaded")
 Events.LoadScreenClose.Add(function()

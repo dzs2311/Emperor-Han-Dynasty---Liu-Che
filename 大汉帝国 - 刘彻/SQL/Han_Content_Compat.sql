@@ -98,8 +98,10 @@ SELECT 'HAN_DUHU', 'FRIEND', 30, 2147483647, 30;
 --==========================================================================================================================
 -- 封侯定义（原 SQL/Han_Fiefs.sql）
 --==========================================================================================================================
-INSERT OR REPLACE INTO PlayerFiefs (Type, CivType, MaxSlots)
-SELECT 'HAN_HOU', 'CIVILIZATION_SP_HAN', 7;
+INSERT OR REPLACE INTO PlayerFiefs
+    (Type, CivType, MaxSlots, ValidateImprovementType, RankLadder, MaintainRank)
+SELECT 'HAN_HOU', 'CIVILIZATION_SP_HAN', 7,
+       'IMPROVEMENT_HAN_HOUGUO', 'HAN_MERIT_MIL', 12;
 
 INSERT OR REPLACE INTO PlayerFief_LegacyKeys (FiefType, Kind, ScriptPrefix)
 SELECT 'HAN_HOU', 'SLOTS', 'HANHOU=';

@@ -104,3 +104,51 @@ VALUES		('BUILDING_HAN_QILIN', 		'TXT_KEY_HAN_QILIN_THEME_1', 	3, 		1, 		 0,
 --==========================================================================================================================
 UPDATE Buildings SET GreatWorksTourismModifier = 50
 WHERE Type IN ('BUILDING_HAN_MIFU', 'BUILDING_HAN_QILIN', 'BUILDING_HAN_SHANGFANG');
+
+--==========================================================================================================================
+-- 五、宝物收集规则：宝物 ↔ 建筑绑定、主题文化、旧 HANBOX= 迁移
+--==========================================================================================================================
+INSERT OR REPLACE INTO PlayerRelics
+    (Type, CivType, ChronicleType, CounterType, LegacyMaskPrefix)
+SELECT 'HAN_RELICS', 'CIVILIZATION_SP_HAN', 'HAN_CHRONICLE', 'HAN_RELICS', 'HANBOX=';
+
+INSERT OR REPLACE INTO PlayerRelic_Items
+    (RelicType, ItemType, SortOrder, ThemeType, BuildingType, SlotIndex, GreatWorkType)
+VALUES
+    ('HAN_RELICS', 'T01', 0, 'SANBAO',  'BUILDING_HAN_MIFU',      0, 'GREAT_WORK_HAN_T01'),
+    ('HAN_RELICS', 'T03', 1, 'SANBAO',  'BUILDING_HAN_MIFU',      1, 'GREAT_WORK_HAN_T03'),
+    ('HAN_RELICS', 'T04', 2, 'SANBAO',  'BUILDING_HAN_MIFU',      2, 'GREAT_WORK_HAN_T04'),
+    ('HAN_RELICS', 'T05', 3, 'KAIBIAN', 'BUILDING_HAN_QILIN',     0, 'GREAT_WORK_HAN_T05'),
+    ('HAN_RELICS', 'T06', 4, 'KAIBIAN', 'BUILDING_HAN_QILIN',     1, 'GREAT_WORK_HAN_T06'),
+    ('HAN_RELICS', 'T08', 5, 'KAIBIAN', 'BUILDING_HAN_QILIN',     2, 'GREAT_WORK_HAN_T08'),
+    ('HAN_RELICS', 'T09', 6, 'KAIBIAN', 'BUILDING_HAN_QILIN',     3, 'GREAT_WORK_HAN_T09'),
+    ('HAN_RELICS', 'T02', 7, 'QYONG',   'BUILDING_HAN_SHANGFANG', 0, 'GREAT_WORK_HAN_T02'),
+    ('HAN_RELICS', 'T07', 8, 'QYONG',   'BUILDING_HAN_SHANGFANG', 1, 'GREAT_WORK_HAN_T07'),
+    ('HAN_RELICS', 'T10', 9, 'QYONG',   'BUILDING_HAN_SHANGFANG', 2, 'GREAT_WORK_HAN_T10');
+
+INSERT OR REPLACE INTO PlayerRelic_Themes
+    (RelicType, ThemeType, SortOrder, NameKey, DescriptionKey, Culture, EngineTheming)
+VALUES
+    ('HAN_RELICS', 'SANBAO',  0, 'TXT_KEY_HAN_THEME_SANBAO_NAME',  'TXT_KEY_HAN_THEME_SANBAO',  4, 0),
+    ('HAN_RELICS', 'KAIBIAN', 1, 'TXT_KEY_HAN_THEME_KAIBIAN_NAME', 'TXT_KEY_HAN_THEME_KAIBIAN', 3, 1),
+    ('HAN_RELICS', 'QYONG',   2, 'TXT_KEY_HAN_THEME_QYONG_NAME',   'TXT_KEY_HAN_THEME_QYONG',   3, 1);
+
+INSERT OR REPLACE INTO PlayerRelic_Yields
+    (RelicType, Scope, ApplyTo, YieldType, Value)
+VALUES
+    ('HAN_RELICS', 'SANBAO',   'PLAYER',   'YIELD_FAITH',              2),
+    ('HAN_RELICS', 'KAIBIAN',  'PLAYER',   'YIELD_SCIENCE',            2),
+    ('HAN_RELICS', 'KAIBIAN',  'PLAYER',   'YIELD_GOLDEN_AGE_POINTS',  2),
+    ('HAN_RELICS', 'QYONG',    'PLAYER',   'YIELD_SCIENCE',            2),
+    ('HAN_RELICS', 'QYONG',    'PLAYER',   'YIELD_GOLD',               3),
+    ('HAN_RELICS', 'COMPLETE', 'BUILDING', 'YIELD_CULTURE',            1),
+    ('HAN_RELICS', 'COMPLETE', 'BUILDING', 'YIELD_SCIENCE',            1);
+
+INSERT OR REPLACE INTO PlayerRelic_Effects
+    (RelicType, Scope, EffectType, Value)
+VALUES
+    ('HAN_RELICS', 'SANBAO',   'HAPPINESS',         1),
+    ('HAN_RELICS', 'SANBAO',   'GREAT_PERSON_RATE', 10),
+    ('HAN_RELICS', 'COMPLETE', 'HAPPINESS',         2),
+    ('HAN_RELICS', 'COMPLETE', 'GREAT_PERSON_RATE', 15),
+    ('HAN_RELICS', 'COMPLETE', 'BUILDING_TOURISM',  50);

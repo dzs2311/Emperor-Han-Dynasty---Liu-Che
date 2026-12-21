@@ -108,11 +108,67 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_THEME_FULL_FMT">
-			<Text>已齐　[ICON_CULTURE]文化 +{1_Num}</Text>
+			<Text>已齐　{1_String}</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_OVW_THEME_NEED_FMT">
 			<Text>{1_Num}/{2_Num}　还差 {3_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_CULTURE">
+			<Text>[ICON_CULTURE]文化 +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_FAITH">
+			<Text>[ICON_PEACE]信仰 +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SCIENCE">
+			<Text>[ICON_SCIENCE]科研 +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_GOLD">
+			<Text>[ICON_GOLD]金钱 +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_GOLDEN_AGE">
+			<Text>[ICON_GOLDEN_AGE]黄金时代进度 +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_HAPPINESS">
+			<Text>[ICON_HAPPINESS_1]快乐 +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_GREAT_PERSON">
+			<Text>[ICON_GREAT_PEOPLE]伟人点 +{1_Num}%</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_CULTURE">
+			<Text>[ICON_CULTURE]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_FAITH">
+			<Text>[ICON_PEACE]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_SCIENCE">
+			<Text>[ICON_SCIENCE]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_GOLD">
+			<Text>[ICON_GOLD]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_GOLDEN_AGE">
+			<Text>[ICON_GOLDEN_AGE]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_HAPPINESS">
+			<Text>[ICON_HAPPINESS_1]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_GREAT_PERSON">
+			<Text>[ICON_GREAT_PEOPLE]+{1_Num}%</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_THEME_SANBAO_NAME">

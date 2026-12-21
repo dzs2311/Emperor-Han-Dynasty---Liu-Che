@@ -329,31 +329,6 @@ local LAST_TOTAL  = 0      -- 上次 Candidates 找到的候选总数
 local HOUGUO_ID   = GameInfoTypes.IMPROVEMENT_HAN_HOUGUO
 local REPAIR_COST = 50     -- 界面修复费用（设计文档 §8）
 local RING        = 3      -- 郡治 3 环内（设计文档 §2.2）
-local LIEHOU_LV   = 12     -- 第 12 阶「列侯」：只能靠册封获得（PROMOTION_HAN_MIL_12）
-
--- 把某个侯位的开国单位补到「列侯」阶（幂等）
---   返回 true 表示这次真的改了
-local function EnsureLiehou(p, r)
-	if not r or (r.founder or -1) < 0 then return false end
-	local u = p:GetUnitByID(r.founder)
-	if not u then return false end
-	-- 单位 ID 可能被复用：类型对不上就不动
-	if (r.founderType or -1) > 0 and u:GetUnitType() ~= r.founderType then
-		return false
-	end
-	local mil = UnitRanks(u)
-	if mil >= LIEHOU_LV then return false end
-	if not u.GrantPromotionRank then return false end
-	local ok, granted = pcall(function()
-		return u:GrantPromotionRank("HAN_MERIT_MIL", LIEHOU_LV)
-	end)
-	if not ok or not granted then return false end
-	-- 封侯是爵位体系的顶点：补一记奇观完成音，与「只升一级爵位」区分开
-	pcall(function() Events.AudioPlay2DSound("AS2D_INTERFACE_WONDER_COMPLETED") end)
-	print("[Han] liehou granted  unit=" .. tostring(r.founder)
-		.. " slot founderType=" .. tostring(r.founderType))
-	return true
-end
 
 -- 封号：禁军专属位用固定封号，其余 = 县名 + 侯
 function HanHou.TitleOf(rec, slot)
@@ -723,31 +698,11 @@ function HanHou.Enfeoff(unit, slot, cand)
 
 	-- 编年计数成功后才铺改良/授列侯，失败回滚不会留下半成品
 	plot:SetImprovementType(HOUGUO_ID)
-	EnsureLiehou(p, t[slot])
+	if p.ValidateFiefs then
+		pcall(function() p:ValidateFiefs(FIEF_TYPE) end)
+	end
 	HanHou.NotifyChanged()
 	return true, "OK"
-end
-
--- 失地掉爵：列侯 12 → 11，并撤掉 MIL_12 晋升
-local function DemoteLiehou(p, r)
-	if not r or (r.founder or -1) < 0 then return end
-	local u = p:GetUnitByID(r.founder)
-	if not u then return end
-	if (r.founderType or -1) > 0 and u:GetUnitType() ~= r.founderType then return end
-	local mil = UnitRanks(u)
-	if mil < LIEHOU_LV then return end
-	local revoked = false
-	if u.RevokePromotionRank then
-		local ok, res = pcall(function()
-			return u:RevokePromotionRank("HAN_MERIT_MIL", LIEHOU_LV)
-		end)
-		revoked = ok and res == true
-	end
-	if not revoked then
-		local pid = GameInfoTypes["PROMOTION_HAN_MIL_" .. LIEHOU_LV]
-		if pid then u:SetHasPromotion(pid, false) end
-	end
-	print("[Han] fief lost, liehou revoked unit=" .. tostring(r.founder))
 end
 
 function HanHou.Repair(slot)
@@ -762,6 +717,9 @@ function HanHou.Repair(slot)
 	r.state = "NORMAL"
 	if not SetPD(p, t) then return false, "FIEF_WRITE_FAILED" end
 	plot:SetImprovementPillaged(false)
+	if p.ValidateFiefs then
+		pcall(function() p:ValidateFiefs(FIEF_TYPE) end)
+	end
 	p:ChangeGold(-REPAIR_COST)
 	HanHou.NotifyChanged()
 	return true, "OK"
@@ -810,42 +768,8 @@ end
 function HanHou.Validate()
 	local p = HanHou.Player()
 	if not p then return end
-	local t = GetPD(p)
-	local changed, turn = false, Game.GetGameTurn()
-	local me = p:GetID()
-	for slot, r in pairs(t) do
-		local plot = HanHou.PlotOf(r)
-		local st
-		if not plot or plot:GetOwner() ~= me then
-			st = "LOST"
-		elseif plot:GetImprovementType() ~= HOUGUO_ID then
-			st = "LOST"
-		elseif plot:IsImprovementPillaged() then
-			st = "PILLAGED"
-		else
-			st = "NORMAL"
-		end
-		local old = r.state or "NORMAL"
-		if st ~= old then
-			r.state = st
-			r.lostTurn = (st == "LOST") and turn or 0
-			changed = true
-			if st == "LOST" then
-				DemoteLiehou(p, r)
-				print("[Han] fief lost slot=" .. tostring(slot))
-			elseif st == "NORMAL" and old == "LOST" then
-				print("[Han] fief restored slot=" .. tostring(slot))
-			end
-		end
-	end
-	if changed and not SetPD(p, t) then
-		print("[Han] fief state write failed during validate")
-	end
-	-- 有效侯位的开国单位保持列侯（含读档/老档补齐）
-	for _, r in pairs(t) do
-		if (r.state or "NORMAL") == "NORMAL" then
-			EnsureLiehou(p, r)
-		end
+	if p.ValidateFiefs then
+		pcall(function() p:ValidateFiefs(FIEF_TYPE) end)
 	end
 end
 

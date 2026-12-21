@@ -6,7 +6,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_HELP">
-			<Text>Holds three Han treasures: the Serpent-Slaying Sword, the head of Wang Mang, and the Seal of the Mandate of Heaven.[NEWLINE][ICON_BULLET]Each treasure grants base [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism.[NEWLINE][ICON_BULLET]Completing all three grants bonus [ICON_CULTURE]Culture.[NEWLINE][ICON_BULLET]+50% [ICON_TOURISM]Tourism from Great Works.[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied City-State.</Text>
+			<Text>Holds three Han treasures: the Serpent-Slaying Sword, the head of Wang Mang, and the Seal of the Mandate of Heaven.[NEWLINE][ICON_BULLET]Each treasure grants base [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism.[NEWLINE][ICON_BULLET]Completing all three grants +4 [ICON_CULTURE]Culture, +2 [ICON_PEACE]Faith, +1 [ICON_HAPPINESS_1]Happiness, and +10% [ICON_GREAT_PEOPLE]Great Person rate.[NEWLINE][ICON_BULLET]+50% [ICON_TOURISM]Tourism from Great Works.[NEWLINE][ICON_BULLET]With all ten treasures, this hall grants +1 [ICON_CULTURE]Culture and +1 [ICON_SCIENCE]Science.[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied City-State.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_PEDIA">
@@ -22,7 +22,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_HELP">
-			<Text>Holds four tokens of Emperor Wu's frontier campaigns: Su Wu's staff, the bronze tiger tally, the gilded heaven-offering statue, and the cauldron recovered from the Si River.[NEWLINE][ICON_BULLET]Each grants base [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism.[NEWLINE][ICON_BULLET]All four share an era: +3 [ICON_CULTURE]Culture theme bonus.[NEWLINE][ICON_BULLET]+50% [ICON_TOURISM]Tourism from Great Works.[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied City-State.</Text>
+			<Text>Holds four tokens of Emperor Wu's frontier campaigns: Su Wu's staff, the bronze tiger tally, the gilded heaven-offering statue, and the cauldron recovered from the Si River.[NEWLINE][ICON_BULLET]Each grants base [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism.[NEWLINE][ICON_BULLET]All four share an era: +3 [ICON_CULTURE]Culture, +2 [ICON_SCIENCE]Science, and +2 [ICON_GOLDEN_AGE]Golden Age progress.[NEWLINE][ICON_BULLET]+50% [ICON_TOURISM]Tourism from Great Works.[NEWLINE][ICON_BULLET]With all ten treasures, this hall grants +1 [ICON_CULTURE]Culture and +1 [ICON_SCIENCE]Science.[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied City-State.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_PEDIA">
@@ -38,7 +38,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_HELP">
-			<Text>Holds three imperial artifacts: the plain silk gauze robe, the Changxin Palace lamp, and the jade shroud sewn with gold thread.[NEWLINE][ICON_BULLET]Each grants base [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism.[NEWLINE][ICON_BULLET]The three span three eras: +3 [ICON_CULTURE]Culture theme bonus.[NEWLINE][ICON_BULLET]+50% [ICON_TOURISM]Tourism from Great Works.[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied City-State.</Text>
+			<Text>Holds three imperial artifacts: the plain silk gauze robe, the Changxin Palace lamp, and the jade shroud sewn with gold thread.[NEWLINE][ICON_BULLET]Each grants base [ICON_CULTURE]Culture and [ICON_TOURISM]Tourism.[NEWLINE][ICON_BULLET]The three span three eras: +3 [ICON_CULTURE]Culture, +2 [ICON_SCIENCE]Science, and +3 [ICON_GOLD]Gold.[NEWLINE][ICON_BULLET]+50% [ICON_TOURISM]Tourism from Great Works.[NEWLINE][ICON_BULLET]With all ten treasures, this hall grants +1 [ICON_CULTURE]Culture and +1 [ICON_SCIENCE]Science.[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] +1 Prestige: sustain one more allied City-State.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_PEDIA">
@@ -110,15 +110,15 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_THEME_SANBAO">
-			<Text>Three Han Treasures: the Crimson Emperor's snake-slaying sword · Wang Mang's head · Mandate of Heaven [ICON_CULTURE] +4/turn</Text>
+			<Text>Three Han Treasures: the Crimson Emperor's snake-slaying sword · Wang Mang's head · Mandate of Heaven [ICON_CULTURE] +4/turn [ICON_PEACE]Faith +2/turn [ICON_HAPPINESS_1]Happiness +1 [ICON_GREAT_PEOPLE]Great Person rate +10%</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_THEME_KAIBIAN">
-			<Text>Emperor Wu's Frontier: Su Wu's staff · bronze tiger tally · golden statue of Heaven · tripod dredged from the Si [ICON_CULTURE] +3/turn</Text>
+			<Text>Emperor Wu's Frontier: Su Wu's staff · bronze tiger tally · golden statue of Heaven · tripod dredged from the Si [ICON_CULTURE] +3/turn [ICON_SCIENCE]Science +2/turn [ICON_GOLDEN_AGE]Golden Age progress +2/turn</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_THEME_QYONG">
-			<Text>Beauty of Craft: plain silk gauze robe · Changxin Palace lamp · jade-wrapped gold shroud [ICON_CULTURE] +3/turn</Text>
+			<Text>Beauty of Craft: plain silk gauze robe · Changxin Palace lamp · jade-wrapped gold shroud [ICON_CULTURE] +3/turn [ICON_SCIENCE]Science +2/turn [ICON_GOLD]Gold +3/turn</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_GW_CREATOR">

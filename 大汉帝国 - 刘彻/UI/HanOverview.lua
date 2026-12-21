@@ -415,9 +415,34 @@ pcall(function()
 		SET_ITEMS[#SET_ITEMS + 1] = {
 			ids = th.ids, culture = th.culture, house = th.house,
 			nameKey = th.name or th.key,   -- 短名，避免长描述把标签撑爆
+			fullKey = th.key,
+			faith = th.faith, science = th.science, gold = th.gold,
+			goldenAge = th.goldenAge, happiness = th.happiness,
+			greatPersonRate = th.greatPersonRate,
 		}
 	end
 end)
+
+local YIELD_FIELDS = {
+	{ field = "culture",         full = "TXT_KEY_HAN_OVW_YIELD_CULTURE",        short = "TXT_KEY_HAN_OVW_YIELD_SHORT_CULTURE" },
+	{ field = "faith",           full = "TXT_KEY_HAN_OVW_YIELD_FAITH",          short = "TXT_KEY_HAN_OVW_YIELD_SHORT_FAITH" },
+	{ field = "science",         full = "TXT_KEY_HAN_OVW_YIELD_SCIENCE",        short = "TXT_KEY_HAN_OVW_YIELD_SHORT_SCIENCE" },
+	{ field = "gold",            full = "TXT_KEY_HAN_OVW_YIELD_GOLD",           short = "TXT_KEY_HAN_OVW_YIELD_SHORT_GOLD" },
+	{ field = "goldenAge",       full = "TXT_KEY_HAN_OVW_YIELD_GOLDEN_AGE",     short = "TXT_KEY_HAN_OVW_YIELD_SHORT_GOLDEN_AGE" },
+	{ field = "happiness",       full = "TXT_KEY_HAN_OVW_YIELD_HAPPINESS",      short = "TXT_KEY_HAN_OVW_YIELD_SHORT_HAPPINESS" },
+	{ field = "greatPersonRate", full = "TXT_KEY_HAN_OVW_YIELD_GREAT_PERSON",   short = "TXT_KEY_HAN_OVW_YIELD_SHORT_GREAT_PERSON" },
+}
+
+local function ThemeRewardText(s, useShort)
+	local parts = {}
+	for _, y in ipairs(YIELD_FIELDS) do
+		local v = s[y.field]
+		if v and v ~= 0 then
+			parts[#parts + 1] = T(useShort and y.short or y.full, v)
+		end
+	end
+	return table.concat(parts, " ")
+end
 
 local HOUSE_TEXT_KEY = {
 	A = "TXT_KEY_BUILDING_HAN_MIFU",
@@ -432,6 +457,12 @@ local function RenderTreasurePage()
 	local got = 0
 	pcall(function() got = HanChroniclePolicies.GetTreasureCount() end)
 	Controls.TreasureCount:SetText(T("TXT_KEY_HAN_OVW_TREASURE_SUM", got))
+	pcall(function()
+		local c = HanRelics.COMPLETE or {}
+		Controls.TreasureCount:SetToolTipString(T("TXT_KEY_HAN_OVW_TREASURE_COMPLETE_TIP",
+			c.buildingCulture or 0, c.buildingScience or 0,
+			c.happiness or 0, c.greatPersonRate or 0, c.buildingTourism or 0))
+	end)
 
 	-- 按 HanRelics 的真实拥有列表渲染，而不是「前 N 格点亮」。
 	-- 宝物可以任意顺序获得（不同事件给不同件），只看数量会显示错格子。
@@ -559,8 +590,11 @@ local function RenderTreasurePage()
 		local houseName = hk and T(hk) or ""
 		row.SetName:SetText(houseName .. " · " .. T(s.nameKey))
 		row.SetDesc:SetText(done
-			and T("TXT_KEY_HAN_OVW_THEME_FULL_FMT", s.culture)
+			and T("TXT_KEY_HAN_OVW_THEME_FULL_FMT", ThemeRewardText(s, true))
 			or T("TXT_KEY_HAN_OVW_THEME_NEED_FMT", have, need, need - have))
+		pcall(function()
+			row.SetDesc:SetToolTipString(T(s.fullKey or s.nameKey))
+		end)
 		row.SetName:SetColor(done and Vector4(0.62, 0.80, 0.48, 1)
 			or Vector4(0.65, 0.62, 0.50, 1), 0)
 		row.SetDesc:SetColor(done and Vector4(0.62, 0.80, 0.48, 1)

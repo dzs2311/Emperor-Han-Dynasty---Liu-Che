@@ -24,7 +24,7 @@ function P.GetTreasureCount()
 	return 0
 end
 
--- 让 C++ 的 HAN_RELICS 状态计数器与 HanRelics 的 HANBOX 位图一致。
+-- 让 C++ 的 HAN_RELICS 状态计数器与 C++ 的遗物状态一致。
 local function SyncRelics()
 	if HanRelics and HanRelics.Count then pcall(HanRelics.Count) end
 end
