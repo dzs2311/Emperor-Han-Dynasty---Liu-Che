@@ -5,12 +5,12 @@
 --==========================================================================================================================
 
 -- 阶梯
-INSERT OR IGNORE INTO PromotionRankLadder
+INSERT OR IGNORE INTO PromotionRankLadders
 	(Type, CivType, ExclusiveGroup, GatePointsType, LegacyPointsKey, LegacyRankKey, BlockPointsUntilRanked, BlockPurchaseIfOtherRank, CombatOnly)
 SELECT 'HAN_MERIT_MIL', 'CIVILIZATION_SP_HAN', 'HAN_MERIT', NULL, 'PTS', 'MIL', 1, 0, 1
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
-UPDATE PromotionRankLadder
+UPDATE PromotionRankLadders
 SET CivType = 'CIVILIZATION_SP_HAN', ExclusiveGroup = 'HAN_MERIT', GatePointsType = NULL,
 	LegacyPointsKey = 'PTS', LegacyRankKey = 'MIL',
 	BlockPointsUntilRanked = 1, BlockPurchaseIfOtherRank = 0, CombatOnly = 1
@@ -18,12 +18,12 @@ WHERE Type = 'HAN_MERIT_MIL'
   AND EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
 
-INSERT OR IGNORE INTO PromotionRankLadder
+INSERT OR IGNORE INTO PromotionRankLadders
 	(Type, CivType, ExclusiveGroup, GatePointsType, LegacyPointsKey, LegacyRankKey, BlockPointsUntilRanked, BlockPurchaseIfOtherRank, CombatOnly)
 SELECT 'HAN_MERIT_WU', 'CIVILIZATION_SP_HAN', 'HAN_MERIT', 'HAN_CHRONICLE', NULL, 'WU', 0, 1, 1
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
-UPDATE PromotionRankLadder
+UPDATE PromotionRankLadders
 SET CivType = 'CIVILIZATION_SP_HAN', ExclusiveGroup = 'HAN_MERIT', GatePointsType = 'HAN_CHRONICLE',
 	LegacyPointsKey = NULL, LegacyRankKey = 'WU',
 	BlockPointsUntilRanked = 0, BlockPurchaseIfOtherRank = 1, CombatOnly = 1
@@ -172,60 +172,60 @@ WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND 
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
 
 -- 折算：千夫（WU 7）→ 大夫（MIL 8）
-INSERT OR REPLACE INTO PromotionRankConversion
+INSERT OR REPLACE INTO PromotionRankConversions
 	(SourceLadderType, SourceRankOrder, TargetLadderType, TargetRankOrder)
 SELECT 'HAN_MERIT_WU', 7, 'HAN_MERIT_MIL', 8
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
 
 -- 军卫名额：WU 11 按编年点数 1..11
-INSERT OR REPLACE INTO PromotionRankCap (LadderType, RankOrder, GatePointsMin, MaxCount)
+INSERT OR REPLACE INTO PromotionRankCaps (LadderType, RankOrder, GatePointsMin, MaxCount)
 SELECT 'HAN_MERIT_WU', 11, 0, 1
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
-INSERT OR REPLACE INTO PromotionRankCap (LadderType, RankOrder, GatePointsMin, MaxCount)
+INSERT OR REPLACE INTO PromotionRankCaps (LadderType, RankOrder, GatePointsMin, MaxCount)
 SELECT 'HAN_MERIT_WU', 11, 24, 2
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
-INSERT OR REPLACE INTO PromotionRankCap (LadderType, RankOrder, GatePointsMin, MaxCount)
+INSERT OR REPLACE INTO PromotionRankCaps (LadderType, RankOrder, GatePointsMin, MaxCount)
 SELECT 'HAN_MERIT_WU', 11, 42, 3
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
-INSERT OR REPLACE INTO PromotionRankCap (LadderType, RankOrder, GatePointsMin, MaxCount)
+INSERT OR REPLACE INTO PromotionRankCaps (LadderType, RankOrder, GatePointsMin, MaxCount)
 SELECT 'HAN_MERIT_WU', 11, 60, 4
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
-INSERT OR REPLACE INTO PromotionRankCap (LadderType, RankOrder, GatePointsMin, MaxCount)
+INSERT OR REPLACE INTO PromotionRankCaps (LadderType, RankOrder, GatePointsMin, MaxCount)
 SELECT 'HAN_MERIT_WU', 11, 80, 5
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
-INSERT OR REPLACE INTO PromotionRankCap (LadderType, RankOrder, GatePointsMin, MaxCount)
+INSERT OR REPLACE INTO PromotionRankCaps (LadderType, RankOrder, GatePointsMin, MaxCount)
 SELECT 'HAN_MERIT_WU', 11, 102, 6
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
-INSERT OR REPLACE INTO PromotionRankCap (LadderType, RankOrder, GatePointsMin, MaxCount)
+INSERT OR REPLACE INTO PromotionRankCaps (LadderType, RankOrder, GatePointsMin, MaxCount)
 SELECT 'HAN_MERIT_WU', 11, 120, 7
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
-INSERT OR REPLACE INTO PromotionRankCap (LadderType, RankOrder, GatePointsMin, MaxCount)
+INSERT OR REPLACE INTO PromotionRankCaps (LadderType, RankOrder, GatePointsMin, MaxCount)
 SELECT 'HAN_MERIT_WU', 11, 140, 8
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
-INSERT OR REPLACE INTO PromotionRankCap (LadderType, RankOrder, GatePointsMin, MaxCount)
+INSERT OR REPLACE INTO PromotionRankCaps (LadderType, RankOrder, GatePointsMin, MaxCount)
 SELECT 'HAN_MERIT_WU', 11, 160, 9
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
-INSERT OR REPLACE INTO PromotionRankCap (LadderType, RankOrder, GatePointsMin, MaxCount)
+INSERT OR REPLACE INTO PromotionRankCaps (LadderType, RankOrder, GatePointsMin, MaxCount)
 SELECT 'HAN_MERIT_WU', 11, 180, 10
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
-INSERT OR REPLACE INTO PromotionRankCap (LadderType, RankOrder, GatePointsMin, MaxCount)
+INSERT OR REPLACE INTO PromotionRankCaps (LadderType, RankOrder, GatePointsMin, MaxCount)
 SELECT 'HAN_MERIT_WU', 11, 208, 11
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
 
 -- 出生等级：精英（唯一项目）MIL 5，次级 MIL 2
-INSERT OR REPLACE INTO PromotionRankBirth (UnitType, LadderType, RankOrder)
+INSERT OR REPLACE INTO PromotionRankBirths (UnitType, LadderType, RankOrder)
 SELECT DISTINCT u.Type, 'HAN_MERIT_MIL', 5
 FROM Units u
 JOIN Projects p ON p.Type = u.ProjectPrereq
@@ -233,12 +233,12 @@ WHERE p.MaxGlobalInstances = 1
   AND EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
 
-INSERT OR REPLACE INTO PromotionRankBirth (UnitType, LadderType, RankOrder)
+INSERT OR REPLACE INTO PromotionRankBirths (UnitType, LadderType, RankOrder)
 SELECT 'UNIT_HAN_CROSSBOWMAN', 'HAN_MERIT_MIL', 2
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
 
-INSERT OR REPLACE INTO PromotionRankBirth (UnitType, LadderType, RankOrder)
+INSERT OR REPLACE INTO PromotionRankBirths (UnitType, LadderType, RankOrder)
 SELECT 'UNIT_HAN_VASSAL_MOUNTEDXBOW', 'HAN_MERIT_MIL', 2
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
@@ -251,25 +251,25 @@ WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND 
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
 
 -- 获取规则
-INSERT OR REPLACE INTO PromotionRankRule
+INSERT OR REPLACE INTO PromotionRankRules
 	(Type, LadderType, CivType, EventType, Role, Target, CounterType, BasePoints, Divisor, InputCap, CapPerEvent, Formula, Enabled)
 SELECT 'HAN_MERIT_BATTLE_DAMAGE', 'HAN_MERIT_MIL', 'CIVILIZATION_SP_HAN', 'BATTLE_DAMAGE', 'BOTH', 'UNIT', NULL, 0, 25, 200, 6, NULL, 1
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
 
-INSERT OR REPLACE INTO PromotionRankRule
+INSERT OR REPLACE INTO PromotionRankRules
 	(Type, LadderType, CivType, EventType, Role, Target, CounterType, BasePoints, Divisor, InputCap, CapPerEvent, Formula, Enabled)
 SELECT 'HAN_MERIT_BATTLE_KILL', 'HAN_MERIT_MIL', 'CIVILIZATION_SP_HAN', 'BATTLE_KILL', 'KILLER', 'UNIT', NULL, 0, 0, 0, 0, 'FORMULA_HAN_MERIT_KILL_POINTS', 1
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
 
-INSERT OR REPLACE INTO PromotionRankRule
+INSERT OR REPLACE INTO PromotionRankRules
 	(Type, LadderType, CivType, EventType, Role, Target, CounterType, BasePoints, Divisor, InputCap, CapPerEvent, Formula, Enabled)
 SELECT 'HAN_MERIT_CITY_CAPTURE', 'HAN_MERIT_MIL', 'CIVILIZATION_SP_HAN', 'CITY_CAPTURE', 'CAPTOR', 'UNIT', NULL, 15, 4, 0, 0, NULL, 1
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)
   AND EXISTS (SELECT 1 FROM CustomModDbUpdates WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1);
 
-INSERT OR REPLACE INTO PromotionRankRule
+INSERT OR REPLACE INTO PromotionRankRules
 	(Type, LadderType, CivType, EventType, Role, Target, CounterType, BasePoints, Divisor, InputCap, CapPerEvent, Formula, Enabled)
 SELECT 'HAN_MERIT_FIRST_MERIT', NULL, 'CIVILIZATION_SP_HAN', 'BATTLE_KILL', 'KILLER', 'PLAYER', 'HAN_FIRST_MERIT', 1, 0, 0, 0, NULL, 1
 WHERE EXISTS (SELECT 1 FROM CustomModOptions WHERE Name = 'HAN_MOD_OPTIONS' AND Value = 1)

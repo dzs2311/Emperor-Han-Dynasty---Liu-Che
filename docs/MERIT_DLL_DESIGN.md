@@ -31,10 +31,10 @@
 
 文件建议：`(1) CIV5MPDLL/DB/PROMOTIONS/PromotionRank.sql`，全部 `CREATE TABLE IF NOT EXISTS`。
 
-### 2.1 阶梯元数据 `PromotionRankLadder`
+### 2.1 阶梯元数据 `PromotionRankLadders`
 
 ```sql
-CREATE TABLE IF NOT EXISTS PromotionRankLadder (
+CREATE TABLE IF NOT EXISTS PromotionRankLadders (
     ID                       integer primary key autoincrement,
     Type                     text not null unique,  -- HAN_MERIT_MIL
     CivType                  text default null,     -- CIVILIZATION_SP_HAN；null = 所有文明
@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS PromotionRankLadder (
 ```sql
 CREATE TABLE IF NOT EXISTS UnitPromotions_Rank (
     PromotionType      text not null references UnitPromotions(Type),
-    RankType           text not null references PromotionRankLadder(Type),
+    RankType           text not null references PromotionRankLadders(Type),
     RankOrder          integer not null,
     PointsRequired     integer default 0,  -- 累计点数门槛；0 = 不走点数晋升
     PurchaseCost       integer default 0,  -- 金币价格；0 = 不可购买
@@ -80,10 +80,10 @@ CREATE TABLE IF NOT EXISTS UnitPromotions_Rank (
 - `HAN_MERIT_MIL`：`MIL_1..MIL_11` 门槛 `2,4,7,11,16,23,31,40,46,52,66`；`MIL_12` 门槛 0。
 - `HAN_MERIT_WU`：`WU_1..WU_11` 点数门槛 0；价格 `100,150,200,300,450,650,900,1000,1200,1500,2000`；`WU_8..WU_11` 的 `GatePointsRequired` 为 `24,42,60,80`。
 
-### 2.3 折算 `PromotionRankConversion`
+### 2.3 折算 `PromotionRankConversions`
 
 ```sql
-CREATE TABLE IF NOT EXISTS PromotionRankConversion (
+CREATE TABLE IF NOT EXISTS PromotionRankConversions (
     SourceLadderType text not null,
     SourceRankOrder  integer not null,
     TargetLadderType text not null,
@@ -97,10 +97,10 @@ CREATE TABLE IF NOT EXISTS PromotionRankConversion (
 - 不需要 `CONV` 标志：折算后单位持有 `WU_7` 与 `MIL_8`，目标级已存在即视为已折算；
 - 折算时把目标阶梯点数设为 `max(当前点数, 目标级 PointsRequired)`，并授予目标级及以下晋升。
 
-### 2.4 名额上限 `PromotionRankCap`
+### 2.4 名额上限 `PromotionRankCaps`
 
 ```sql
-CREATE TABLE IF NOT EXISTS PromotionRankCap (
+CREATE TABLE IF NOT EXISTS PromotionRankCaps (
     LadderType    text not null,
     RankOrder     integer not null,
     GatePointsMin integer default 0,  -- 阶梯 GatePointsType 的当前值 >= 此值
@@ -117,10 +117,10 @@ CREATE TABLE IF NOT EXISTS PromotionRankCap (
 
 即原来的 `WeiMax = era.wei`，但由数据定义，不再写死在 Lua。
 
-### 2.5 出生等级 `PromotionRankBirth`
+### 2.5 出生等级 `PromotionRankBirths`
 
 ```sql
-CREATE TABLE IF NOT EXISTS PromotionRankBirth (
+CREATE TABLE IF NOT EXISTS PromotionRankBirths (
     UnitType   text not null references Units(Type),
     LadderType text not null,
     RankOrder  integer not null,
@@ -132,26 +132,26 @@ CREATE TABLE IF NOT EXISTS PromotionRankBirth (
 
 ```sql
 -- 精英：ProjectPrereq 指向 MaxGlobalInstances = 1 的项目 → MIL 5
-INSERT OR REPLACE INTO PromotionRankBirth (UnitType, LadderType, RankOrder)
+INSERT OR REPLACE INTO PromotionRankBirths (UnitType, LadderType, RankOrder)
 SELECT DISTINCT u.Type, 'HAN_MERIT_MIL', 5
 FROM Units u JOIN Projects p ON p.Type = u.ProjectPrereq
 WHERE p.MaxGlobalInstances = 1;
 
 -- 次级：两个特供单位 → MIL 2
-INSERT OR REPLACE INTO PromotionRankBirth (UnitType, LadderType, RankOrder) VALUES
+INSERT OR REPLACE INTO PromotionRankBirths (UnitType, LadderType, RankOrder) VALUES
 ('UNIT_HAN_CROSSBOWMAN', 'HAN_MERIT_MIL', 2),
 ('UNIT_HAN_VASSAL_MOUNTEDXBOW', 'HAN_MERIT_MIL', 2);
 ```
 
 > **相对原计划的修正**：B4 不再用 `Unit_FreePromotions`。
 > 原因：精英集合里包含 SP 各文明的限量单位，`Unit_FreePromotions` 按单位类型生效、不能按文明过滤，
-> 会把汉的 `PROMOTION_HAN_MIL_*` 发给别的文明。改为 `PromotionRankBirth` + C++ 出生钩子，
+> 会把汉的 `PROMOTION_HAN_MIL_*` 发给别的文明。改为 `PromotionRankBirths` + C++ 出生钩子，
 > 由阶梯的 `CivType` 过滤，只给汉玩家。同时覆盖 AI 汉（旧 Lua 只处理当前人类玩家）。
 
-### 2.6 获取规则 `PromotionRankRule`
+### 2.6 获取规则 `PromotionRankRules`
 
 ```sql
-CREATE TABLE IF NOT EXISTS PromotionRankRule (
+CREATE TABLE IF NOT EXISTS PromotionRankRules (
     Type        text primary key,             -- HAN_MERIT_BATTLE_DAMAGE
     LadderType  text default null,            -- Target=UNIT 时必填
     CivType     text default null,            -- 为空时沿用阶梯的 CivType
@@ -217,13 +217,13 @@ return 3
 
 | 原常量 | 新位置 |
 |---|---|
-| `DMG_DIVISOR = 25` | `PromotionRankRule.Divisor` |
-| `DMG_BATTLE_CAP = 6` | `PromotionRankRule.CapPerEvent` |
-| `DMG_CLAMP = 200` | `PromotionRankRule.InputCap` |
-| `CITY_CAPTURE_BASE = 15` | `PromotionRankRule.BasePoints` |
-| `CITY_CAPTURE_POP_DIVISOR = 4` | `PromotionRankRule.Divisor` |
+| `DMG_DIVISOR = 25` | `PromotionRankRules.Divisor` |
+| `DMG_BATTLE_CAP = 6` | `PromotionRankRules.CapPerEvent` |
+| `DMG_CLAMP = 200` | `PromotionRankRules.InputCap` |
+| `CITY_CAPTURE_BASE = 15` | `PromotionRankRules.BasePoints` |
+| `CITY_CAPTURE_POP_DIVISOR = 4` | `PromotionRankRules.Divisor` |
 | `KILL_POINTS = 3 / ELITE = 8` | `LuaFormula` 公式字符串 |
-| `WEI_MAX = 11` | `PromotionRankCap` 最后一行 |
+| `WEI_MAX = 11` | `PromotionRankCaps` 最后一行 |
 
 ---
 
@@ -248,16 +248,16 @@ return 3
 
 - 编年点数（`HAN_CHRONICLE`）：在 E3 把编年搬进 C++ 之前，由汉 Lua 在点数变化时调用
   `player:SetPromotionRankCounter("HAN_CHRONICLE", points)` 同步；购买前再同步一次保证门槛判断最新。
-- 首功（`HAN_FIRST_MERIT`）：由 `PromotionRankRule` 在 C++ 内累加，不再需要 Lua 统计。
+- 首功（`HAN_FIRST_MERIT`）：由 `PromotionRankRules` 在 C++ 内累加，不再需要 Lua 统计。
 
 ### 3.3 旧档迁移
 
-旧 `ScriptData` 键由 `PromotionRankLadder.LegacyPointsKey` / `LegacyRankKey` 声明
+旧 `ScriptData` 键由 `PromotionRankLadders.LegacyPointsKey` / `LegacyRankKey` 声明
 （汉：MIL 为 `PTS` / `MIL`，WU 为 `WU`）；`CONV` 不迁移（由晋升推导）。
 
 - 状态串不是 `v1` 开头时，第一次访问该单位触发惰性迁移：
   - 解析旧键，设置点数并补发缺失的阶梯晋升；
-  - 若旧单位在所有阶梯都没有等级、也没有点数，但单位类型在 `PromotionRankBirth` 中，按出生等级补发（替代旧 `EnsureElite`）。
+  - 若旧单位在所有阶梯都没有等级、也没有点数，但单位类型在 `PromotionRankBirths` 中，按出生等级补发（替代旧 `EnsureElite`）。
 - 旧串解析只读，不修改 `ScriptData`，也不写回旧键。
 - 新单位在 `CvUnit::initWithNameOffset` 末尾由 `OnUnitCreated` 初始化为 `v1` 并直接发等级/点数。
 - 升级：`OnUnitUpgraded` 在 `convert` 前合并点数并清理互斥冲突，`convert` 后调用
@@ -280,7 +280,7 @@ return 3
 
 | 时机 | 位置 | 动作 |
 |---|---|---|
-| 单位创建 | `CvUnit::initWithNameOffset` 应用免费晋升之后 | `OnUnitCreated`：按 `PromotionRankBirth` 给该玩家文明发等级/点数；标记已迁移 |
+| 单位创建 | `CvUnit::initWithNameOffset` 应用免费晋升之后 | `OnUnitCreated`：按 `PromotionRankBirths` 给该玩家文明发等级/点数；标记已迁移 |
 | 单位升级 | `CvUnit::DoUpgradeTo` 中 `pNewUnit->convert(this, true)` 前 | 复制旧单位点数；`convert` 后确保晋升（合并规则沿用旧 `MergeMerit`：旧单位为权威，双轨互斥保持） |
 | 战斗结算 | `ResolveMeleeCombat` / `ResolveRangedUnitVsCombat` / `ResolveAirUnitVsCombat` / `ResolveAirSweep` 末尾（以单位为攻方的路径） | `OnBattleResolved`：`BATTLE_DAMAGE`、`BATTLE_KILL` 规则 |
 | 破城 | `CvUnit::setXY` 的 `acquireCity(pNewCity, true, false)` 返回后 | `OnCityCaptured`：`CITY_CAPTURE` 规则（用新城市人口） |
@@ -314,7 +314,7 @@ return 3
 
 `ConvertRank(unit, sourceLadder, targetLadder)`：
 
-- 匹配 `PromotionRankConversion` 且 `当前源阶梯等级 == SourceRankOrder`、目标级尚未持有；
+- 匹配 `PromotionRankConversions` 且 `当前源阶梯等级 == SourceRankOrder`、目标级尚未持有；
 - 目标点数 = `max(当前, 目标级 PointsRequired)`；补发目标级及以下晋升；发事件（CONVERSION）。
 
 `GrantRank(unit, ladder, rankOrder, reason)`：
@@ -330,7 +330,7 @@ return 3
 GameEvents.PromotionRankChanged(iPlayer, iUnit, iLadderID, iOldRank, iNewRank, iPromotion, iReason)
 ```
 
-- `iLadderID` = `PromotionRankLadder.ID`，Lua 可用 `GameInfo.PromotionRankLadder[iLadderID].Type` 取回 `RankType`；
+- `iLadderID` = `PromotionRankLadders.ID`，Lua 可用 `GameInfo.PromotionRankLadders[iLadderID].Type` 取回 `RankType`；
 - `iReason`：`0 = POINTS, 1 = PURCHASE, 2 = CONVERSION, 3 = GRANT, 4 = BIRTH, 5 = MIGRATION`；
 - 只在等级变化时触发；迁移（MIGRATION）和出生（BIRTH）也触发，Lua 可按 reason 忽略记功/音效。
 
@@ -371,7 +371,7 @@ GameEvents.PromotionRankChanged(iPlayer, iUnit, iLadderID, iOldRank, iNewRank, i
 
 ```lua
 for row in GameInfo.UnitPromotions_Rank() do ... end
-local ladder = GameInfo.PromotionRankLadder["HAN_MERIT_MIL"]
+local ladder = GameInfo.PromotionRankLadders["HAN_MERIT_MIL"]
 ```
 
 ---
@@ -381,8 +381,8 @@ local ladder = GameInfo.PromotionRankLadder["HAN_MERIT_MIL"]
 ### 6.1 数据文件
 
 新增 `SQL/Han_MeritRanks.sql`（或拆成 `Han_MeritRanks.sql` + `Han_MeritRules.sql`），
-插 `PromotionRankLadder`、`UnitPromotions_Rank`、`PromotionRankConversion`、
-`PromotionRankCap`、`PromotionRankBirth`、`PromotionRankRule`、`LuaFormula`。
+插 `PromotionRankLadders`、`UnitPromotions_Rank`、`PromotionRankConversions`、
+`PromotionRankCaps`、`PromotionRankBirths`、`PromotionRankRules`、`LuaFormula`。
 - 必须排在 `Han_Merit.sql` 之后（晋升行先存在）；
 - 全部数据行用 `HAN_MOD_OPTIONS` 保险丝（`EXISTS (SELECT 1 FROM CustomModOptions WHERE Name='HAN_MOD_OPTIONS' AND Value=1)`），
   与 A2–A5 一致；`HAN_MERIT` 子开关等后续拆分再加；
@@ -462,7 +462,7 @@ local ladder = GameInfo.PromotionRankLadder["HAN_MERIT_MIL"]
 1. **战斗钩子**：必须只在“以单位为攻方”的结算入口调用，避免与城市攻击路径重复/漏算；攻守死亡状态用结算函数的局部变量（`bDefenderDead` 等）而不是事后查单位。
 2. **序列化**：新增 map 字段必须随 DLL 版本号递增；旧档读取走 `uiDllSaveVersion` 判断；多人同步下所有玩家一致。
 3. **LuaFormula**：精英斩首公式在 C++ 战斗上下文中求值，需确认 `GC.GetLuaEvaluatorManager()` 在战斗线程可用（现有 `GetCaptureCityResistanceTurnsChange` 已是同类用法）。
-4. **`GameInfo` 索引**：`PromotionRankLadder` 有 `ID` 主键，事件传 `iLadderID`；若自定义表按 ID 索引不可用，则改用 `GetPromotionRankLadderType(iLadderID)` 绑定兜底。
+4. **`GameInfo` 索引**：`PromotionRankLadders` 有 `ID` 主键，事件传 `iLadderID`；若自定义表按 ID 索引不可用，则改用 `GetPromotionRankLadderType(iLadderID)` 绑定兜底。
 5. **SQL 加载顺序**：MPDLL 建表必须先于汉插行；汉的等级行必须先于 `Han_Merit.sql` 中的晋升行之后。
 6. **AI 汉**：C++ 钩子覆盖所有玩家；旧 Lua 只处理当前人类玩家，AI 汉会首次获得出生爵位和战斗计功，属于有意修正，需进游戏确认平衡。
 7. **旧档兼容**：`EnsureElite` 的“选中时补爵”迁移到读档/首回合扫描；迁移期间不发 UI 音效/编年日志。

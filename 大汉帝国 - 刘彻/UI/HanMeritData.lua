@@ -87,7 +87,7 @@ HanMeritData.WU_MAX = wuMax
 local function ReadWeiMax()
 	local best = nil
 	local ok = pcall(function()
-		for row in GameInfo.PromotionRankCap() do
+		for row in GameInfo.PromotionRankCaps() do
 			if row.LadderType == HanMeritData.LADDER_WU and row.RankOrder == 11 then
 				local n = row.MaxCount or 0
 				if n > 0 and (best == nil or n > best) then best = n end
