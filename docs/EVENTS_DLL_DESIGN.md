@@ -343,6 +343,7 @@ CREATE TABLE IF NOT EXISTS ModEvent_LegacyKeys (
   - `ChooseModCityEventChoice`
   - `PreviewModCityEventChoice`
   - `IsModCityEventChoiceValid`
+  - `CheckModCityEvents`
 
 ---
 
@@ -523,12 +524,19 @@ D-1 / D-2 / D-3 已实现；D-4（城级事件 UI）未做。实现位置：
   `HURRY_PCT`）用浮点计算后四舍五入（`floor(x + 0.5)`），科技兜底读取
   `UNIT_SCIENTIST.BaseBeakersTurnsToCount`；`building` / `unit` 已有或生成失败时按旧逻辑
   补偿 `300 + 100 × 时代` 金币；`grantPolicy` 已拥有时跳过；黄金时代按速度缩放并四舍五入。
-- 城级事件状态在 `OnCityCaptured` 中清理旧主分区并给新主计数；城市销毁（`CvCity::kill`）
-  的清理尚未接入。
+- 城级事件状态在 `OnCityCaptured` 中清理旧主分区并给新主计数；城市销毁时由
+  `CvCity::kill` 调用 `ModEvents::OnCityDestroyed` 清理该城分区。
+- 每次玩家/城市回合结束以及手动 `CheckModEvents` / `CheckModCityEvents` 后都会保存状态，
+  保证冷却递减、随机累计（`INCREMENT`）、持续时间到期等未触发事件的改动不会丢失。
+- City 绑定在草案之外增加 `CheckModCityEvents`，用于手动检查并弹出该城事件。
 
 验证结果：`han_mod_events_test`、`han_mod_events_legacy_test`、`han_mod_events_data_test`、
 `han_mod_events_mechanics_test`、`han_mod_events_duration_setup/check`、
 `han_mod_events_city_setup/check`、`han_mod_events_hook_canactivate_test`、
 `han_mod_events_hook_cantake_test`、`han_mod_events_hook_override_setup/check`、
-`han_mod_events_turn_setup/check`、5 个存读档检查（含事件）、20/90 回合回归与既有回归测试均通过。
-尚未做的验证：城市销毁清理（对应逻辑尚未接入）。
+`han_mod_events_turn_setup/check`、`han_mod_events_city_destroy_check`、
+`han_mod_events_cost_test`、`han_mod_events_delta_test`、`han_mod_events_ai_setup/check`、
+`han_mod_events_tie_check`、`han_mod_events_bldg_setup/check`、
+`han_mod_events_city_binding_test`、`han_mod_events_city_canactivate_test`、
+`han_mod_events_city_cantake_test`、`han_mod_events_city_override_setup/check`、
+5 个存读档检查（含事件）、20/90 回合回归与既有回归测试均通过。

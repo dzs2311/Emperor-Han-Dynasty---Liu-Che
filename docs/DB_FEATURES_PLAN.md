@@ -232,7 +232,7 @@ C 组的维护费与城防不再挂 `BUILDING_HAN_DUHU_UPKEEP` / `BUILDING_HAN_D
 > [`EVENTS_DLL_DESIGN.md`](<EVENTS_DLL_DESIGN.md>) 落地（D-1/D-2/D-3），表族为
 > `ModEvents` / `ModEvent_Choices` / `ModEventChoice_*` 等；下面旧草案仅保留作历史记录。
 
-以下 `ModEvent_*` 仍是事件系统（D 组）的未实现规划。事件在引擎里**没有宿主表**，命名用 `ModEvent_*`，前缀相同即同族：
+以下 `ModEvent_*` 是事件系统（D 组）的旧草案（未采用），保留作历史记录；实际落地表族见本节上方与 `EVENTS_DLL_DESIGN.md`：
 
 ```sql
 CREATE TABLE ModEvent_Def (
@@ -417,7 +417,7 @@ CREATE TABLE ModEvent_Effect (
   - 无头验证：封侯 CRUD、`HANHOU=` 迁移、存读档、册封/失地/修复/褫夺/重封、列侯 `MIL_12`
     授予与撤销、不写 ScriptData、编年 `WAR_HOU`/`houMask` 联动、20/90 回合回归。
 
-- 单位晋升效果首批已实现（未提交）：
+- 单位晋升效果首批已实现（已提交）：
   列与子表的详细说明见 [`UNIT_PROMOTION_EFFECTS.md`](UNIT_PROMOTION_EFFECTS.md)。
   - MPDLL：`DB/PROMOTIONS/UnitPromotionEffects.sql` 给 `UnitPromotions` 增加单位创建、城邦见面、
     射击、转场、命名等单值列，并新增 `UnitPromotions_ImprovementTurnEffects`、
@@ -432,7 +432,7 @@ CREATE TABLE ModEvent_Effect (
   - 无头验证：单位创建强化、城邦见面强化、佽飞射士驿站产金、乌孙弓骑兵可射击己方单位并产生信仰、
     原有编年/政策槽位/封侯回归、20 回合与 90 回合回归。
 
-- F2 遗物 / 宝箱已实现（未提交）：
+- F2 遗物 / 宝箱已实现（已提交）：
   - MPDLL：`DB/API/PlayerRelic.sql` 建 `PlayerRelics`、`PlayerRelic_Items`、`PlayerRelic_Themes`、`PlayerRelic_Yields`、`PlayerRelic_Effects`；
     `CvPlayerRelic.h/.cpp` 提供 `GetMask`/`SetMask`/`Grant`/`Has`/`Clear`/`GetCount`/
     `GetThemeCulture`/`EnsureBuilding`/`EnsureBuildings`/`CanStore`；状态存入
@@ -459,7 +459,7 @@ CREATE TABLE ModEvent_Effect (
     T01 进麒麟阁被拒、普通杰作进洛阳武库被拒、T01 进普通建筑被拒、
     `Tidy` 修复、`HANBOX=` 迁移、主题文化计算、多产出（快乐/伟人点/旅游/建筑类产出）验证。
 
-- F1 校验收尾已实现（未提交）：
+- F1 校验收尾已实现（已提交）：
   - MPDLL：`PlayerFiefs` 直接增加 `ValidateImprovementType`、`RankLadder`、`MaintainRank`；
     `CvPlayerFief::ValidateAll`/`Validate` 在 `CvPlayer::doTurn` 中校验地块归属、改良和掠夺状态，
     维护 `HAN_MERIT_MIL` 12 级；状态变化触发 `PlayerFiefChanged`。
@@ -467,7 +467,7 @@ CREATE TABLE ModEvent_Effect (
     `p:ValidateFiefs("HAN_HOU")` 薄封装；`Han Script.lua` 删除 `PlayerDoTurn` 中的校验调用。
   - 无头验证：`han_hou_test` 全流程、每回合自动校验 LOST 并撤销列侯 12 级。
 
-- 城邦首次见面 / 任务、都护府剩余规则、编年事件规则已实现（未提交）：
+- 城邦首次见面 / 任务、都护府剩余规则、编年事件规则已实现（已提交）：
   - 第 1 块：`DB/TRAITS/DDL_Traits.sql` 给 `Traits` 增加 `MinorFirstMeetInfluence`、
     `MinorFirstMeetInfluencePerEra`（默认 0）、`MinorFirstMeetRequireUnmetMajor`、
     `MinorQuestRewardUnit`、`MinorQuestRewardUnitCount`、`MinorQuestRewardUnitAI`、
@@ -541,11 +541,13 @@ F1 已实现（旧封侯名单由 `CvPlayerFief` 首次访问时惰性迁移，�
 |---|---|---|
 | `HANHOU=` | 当前封侯名单（槽位、县/郡键、坐标、开国单位、状态、失地回合） | `CvPlayer::m_strPlayerFiefState` |
 
-尚未迁移（仍为规划）：
+事件状态已迁移（D 组，2026-12-22）：
 
-| 键 | 内容 | 未来位置 |
+| 键 | 内容 | 迁移后的位置 |
 |---|---|---|
-| `HANEVT=` / `HANEVTQ=` / `HANVAR=` | 事件状态 | C++ 成员 |
+| `HANEVT=` / `HANEVTQ=` / `HANVAR=` | 事件状态 | `CvPlayer::m_strPlayerEventState` |
+
+旧键由 `CvModEvents` 首次访问时惰性迁移，只读不写回。
 
 F2 已实现（旧遗物掩码由 `CvPlayerRelic` 首次访问时惰性迁移，旧键只读）：
 
@@ -559,7 +561,7 @@ F2 已实现（旧遗物掩码由 `CvPlayerRelic` 首次访问时惰性迁移，
 
 1. **列只增不改**：加列必须带默认值；改名/改语义/改类型禁止，只能新列 + 新版本号
 2. 本批不升 `MOD_DLL_VERSION_NUMBER` / 模组 `ModVersion`（保持 DLL 170、MPDLL v70、SP v11）；
-   仅因 `CvPlayer` 新增持久化计数器/编年/政策槽位/封侯/遗物状态字段，把引擎自带存档版本 `g_CurrentCvPlayerVersion` 16→21，用于旧档读取兼容
+   仅因 `CvPlayer` 新增持久化计数器/编年/政策槽位/封侯/遗物/事件状态字段，把引擎自带存档版本 `g_CurrentCvPlayerVersion` 16→22，用于旧档读取兼容
 3. `MOD_DLL_GUID` 永远不动
 4. 汉模组对 MPDLL 的依赖保持 `minversion="69"`，不改
 5. 发布物不带 `.pdb`
@@ -568,7 +570,7 @@ F2 已实现（旧遗物掩码由 `CvPlayerRelic` 首次访问时惰性迁移，
 
 ## 9. 还没定的事
 
-1. 事件效果是全部走 `LuaFormula`，还是只给枚举覆盖不到的开 `FORMULA` 后门
+1. 事件效果采用 `ModEvent_*` 显式列 + 有限 `ScaleType`，不走 `LuaFormula`（已定）
 2. 旧的两个效果载体建筑定义何时从数据库彻底删除（目前保留原定义以兼容旧存档并扣回旧实例；新游戏不再挂载）
 3. 通用表独立命名是否统一改成复数形式（见第 10 节）
 
