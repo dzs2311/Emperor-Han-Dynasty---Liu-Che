@@ -7,7 +7,7 @@
 
 include("HanChronicleData")
 
-local HOU_MAX = 7
+local HOU_MAX = 0
 pcall(function()
 	if GameInfo and GameInfo.PlayerFiefs and GameInfo.PlayerFiefs["HAN_HOU"] then
 		local n = GameInfo.PlayerFiefs["HAN_HOU"].MaxSlots or 0
@@ -18,15 +18,26 @@ local FIEF_TYPE = "HAN_HOU"
 
 -- 封号等显示数据从 DB 读取；玩法规则/状态在 C++ PlayerFief。
 local SLOT_TITLES = {}
+local SLOT_TITLE_LIST = {}
 pcall(function()
 	if GameInfo and GameInfo.PlayerFief_SlotTitles then
 		for row in GameInfo.PlayerFief_SlotTitles() do
 			if row.FiefType == FIEF_TYPE then
-				SLOT_TITLES[tostring(row.Slot) .. "|" .. tostring(row.CountyKey)] = row.TitleKey
+				local slotKey = tostring(row.Slot)
+				SLOT_TITLES[slotKey .. "|" .. tostring(row.CountyKey)] = row.TitleKey
+				SLOT_TITLE_LIST[slotKey] = SLOT_TITLE_LIST[slotKey] or {}
+				SLOT_TITLE_LIST[slotKey][#SLOT_TITLE_LIST[slotKey] + 1] = {
+					titleIndex = row.TitleIndex or 0,
+					countyKey = row.CountyKey,
+					titleKey = row.TitleKey,
+				}
 			end
 		end
 	end
 end)
+for _, list in pairs(SLOT_TITLE_LIST) do
+	table.sort(list, function(a, b) return (a.titleIndex or 0) < (b.titleIndex or 0) end)
+end
 
 HanHou = {}
 
@@ -45,7 +56,7 @@ function HanHou.GetUnlockedMax()
 		local ok, n = pcall(function() return p:GetFiefUnlockedMax(FIEF_TYPE) end)
 		if ok and type(n) == "number" then return n end
 	end
-	return 1
+	return 0
 end
 
 function HanHou.IsSlotUnlocked(slot)
@@ -54,7 +65,12 @@ function HanHou.IsSlotUnlocked(slot)
 		local ok, v = pcall(function() return p:IsFiefSlotUnlocked(FIEF_TYPE, slot) end)
 		if ok then return v == true end
 	end
-	return slot == 1
+	return false
+end
+
+-- 该侯位是否有固定封号选项（DB 的 PlayerFief_SlotTitles；如禁军位的长平/冠军）
+function HanHou.SlotTitles(slot)
+	return SLOT_TITLE_LIST[tostring(slot)] or {}
 end
 
 --==================== 存档 ====================
@@ -85,14 +101,10 @@ end
 -- 封号：禁军专属位用固定封号，其余 = 县名 + 侯
 function HanHou.TitleOf(rec, slot)
 	if not rec then return "" end
-	if slot == 1 then
-		local ck = rec.countyKey
-		local tk = ck and SLOT_TITLES[tostring(slot) .. "|" .. tostring(ck)] or nil
-		if tk and tk ~= "" then
-			return Locale.ConvertTextKey(tk)
-		end
-		return Locale.ConvertTextKey("TXT_KEY_HAN_HOU_CHANGPING")
-	end
+	local tk = rec.countyKey and SLOT_TITLES[tostring(slot) .. "|" .. tostring(rec.countyKey)] or nil
+	if tk and tk ~= "" then return Locale.ConvertTextKey(tk) end
+	local list = SLOT_TITLE_LIST[tostring(slot)]
+	if list and list[1] then return Locale.ConvertTextKey(list[1].titleKey) end
 	if not rec.countyKey then return "" end
 	return Locale.ConvertTextKey("TXT_KEY_HAN_HOU_TITLE_FMT",
 		Locale.ConvertTextKey(rec.countyKey))
@@ -270,9 +282,10 @@ function HanHou.Candidates(slot, maxGroup, maxPerGroup)
 		local plot = Map.GetPlot(c.x, c.y)
 		local countyName = Locale.ConvertTextKey(c.countyKey)
 		local title = Locale.ConvertTextKey("TXT_KEY_HAN_HOU_TITLE_FMT", countyName)
-		if slot == 1 then
-			local tk = SLOT_TITLES[tostring(slot) .. "|" .. tostring(c.countyKey)]
-			title = Locale.ConvertTextKey(tk or "TXT_KEY_HAN_HOU_CHANGPING")
+		local titleList = SLOT_TITLE_LIST[tostring(slot)]
+		if titleList and #titleList > 0 then
+			local tk = SLOT_TITLES[tostring(slot) .. "|" .. tostring(c.countyKey)] or titleList[1].titleKey
+			title = Locale.ConvertTextKey(tk)
 		end
 		g.items[#g.items + 1] = {
 			plot = plot, x = c.x, y = c.y,
@@ -301,7 +314,7 @@ end
 function HanHou.Enfeoff(unit, slot, cand)
 	local p = HanHou.Player()
 	if not p or not unit or not cand then return false, "NOUNIT" end
-	local countyKey = (slot == 1 and cand.jinjunCountyKey) or cand.countyKey
+	local countyKey = cand.titleCountyKey or cand.countyKey
 	local ok, res, why = pcall(function()
 		return p:EnfeoffFief(FIEF_TYPE, unit:GetID(), slot, cand.x, cand.y,
 			countyKey or "", cand.junKey or "")

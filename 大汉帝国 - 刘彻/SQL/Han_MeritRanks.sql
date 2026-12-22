@@ -10,7 +10,8 @@ INSERT OR IGNORE INTO PromotionRankLadders
 SELECT 'HAN_MERIT_MIL', 'CIVILIZATION_SP_HAN', 'HAN_MERIT', NULL, 1, 0, 1;
 UPDATE PromotionRankLadders
 SET CivType = 'CIVILIZATION_SP_HAN', ExclusiveGroup = 'HAN_MERIT', GatePointsType = NULL,
-	BlockPointsUntilRanked = 1, BlockPurchaseIfOtherRank = 0, CombatOnly = 1
+	BlockPointsUntilRanked = 1, BlockPurchaseIfOtherRank = 0, CombatOnly = 1,
+	ChronicleType = 'HAN_CHRONICLE', ChronicleLogKind = 'MIL'
 WHERE Type = 'HAN_MERIT_MIL';
 
 INSERT OR IGNORE INTO PromotionRankLadders
@@ -18,7 +19,8 @@ INSERT OR IGNORE INTO PromotionRankLadders
 SELECT 'HAN_MERIT_WU', 'CIVILIZATION_SP_HAN', 'HAN_MERIT', 'HAN_CHRONICLE', 0, 1, 1;
 UPDATE PromotionRankLadders
 SET CivType = 'CIVILIZATION_SP_HAN', ExclusiveGroup = 'HAN_MERIT', GatePointsType = 'HAN_CHRONICLE',
-	BlockPointsUntilRanked = 0, BlockPurchaseIfOtherRank = 1, CombatOnly = 1
+	BlockPointsUntilRanked = 0, BlockPurchaseIfOtherRank = 1, CombatOnly = 1,
+	ChronicleType = 'HAN_CHRONICLE', ChronicleLogKind = 'WU'
 WHERE Type = 'HAN_MERIT_WU';
 
 -- 军功爵：累计点数门槛（MIL_12 只能册封，PointsRequired = 0）

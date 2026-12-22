@@ -12,10 +12,6 @@ local function P()
 	return Players[Game.GetActivePlayer()]
 end
 
-function F.TreasureImplemented()
-	return true
-end
-
 function F.IsSelectable(eff)
 	if type(eff) ~= "table" then return false end
 	local p = P()

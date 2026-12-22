@@ -42,16 +42,22 @@ CREATE TABLE IF NOT EXISTS PromotionRankLadders (
     GatePointsType           text default null,     -- HAN_CHRONICLE；该阶梯的额外门槛计数器
     BlockPointsUntilRanked   integer default 0,     -- 1: 同组已有他阶梯爵位而本阶梯尚无时，冻结本阶梯点数
     BlockPurchaseIfOtherRank integer default 0,     -- 1: 同组已有他阶梯爵位时不能购买本阶梯
-    CombatOnly               integer default 0      -- 1: 仅战斗单位参与
+    CombatOnly               integer default 0,     -- 1: 仅战斗单位参与
+    ChronicleType            text not null default '', -- 编年流水目标（空 = 不记录）
+    ChronicleLogKind         text not null default ''  -- 编年流水 a 字段（MIL / WU）
 );
 ```
 
 汉数据：
 
-| Type | CivType | ExclusiveGroup | GatePointsType | BlockPointsUntilRanked | BlockPurchaseIfOtherRank | CombatOnly |
-|---|---|---|---|---|---|---|
-| `HAN_MERIT_MIL` | `CIVILIZATION_SP_HAN` | `HAN_MERIT` | null | 1 | 0 | 1 |
-| `HAN_MERIT_WU` | `CIVILIZATION_SP_HAN` | `HAN_MERIT` | `HAN_CHRONICLE` | 0 | 1 | 1 |
+| Type | CivType | ExclusiveGroup | GatePointsType | BlockPointsUntilRanked | BlockPurchaseIfOtherRank | CombatOnly | ChronicleType | ChronicleLogKind |
+|---|---|---|---|---|---|---|---|---|
+| `HAN_MERIT_MIL` | `CIVILIZATION_SP_HAN` | `HAN_MERIT` | null | 1 | 0 | 1 | `HAN_CHRONICLE` | `MIL` |
+| `HAN_MERIT_WU` | `CIVILIZATION_SP_HAN` | `HAN_MERIT` | `HAN_CHRONICLE` | 0 | 1 | 1 | `HAN_CHRONICLE` | `WU` |
+
+> 编年流水 M 条目（升爵记录）由 C++ `PlayerChronicle::OnPromotionRankChanged` 写入：
+> 仅点数晋升/购爵/折算（reason 0/1/2）且新等级大于旧等级时记录，格式 `M:turn:tier:MIL|WU:等级~@UNIT~id~type`；
+> 出生、直接授予、升级不写 M 流水。
 
 ### 2.2 等级行 `UnitPromotions_Rank`（已拍板）
 

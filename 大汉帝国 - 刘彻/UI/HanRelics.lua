@@ -35,39 +35,40 @@ local GW_PREFIX     = "GREAT_WORK_HAN_T"
 --   B 麒麟阁    武帝开边
 --   C 尚方      器用之美
 local HOUSES = {
-	A = { building = "BUILDING_HAN_MIFU",       clsName = "BUILDINGCLASS_HAN_MIFU",       n = 3,
+	A = { building = "BUILDING_HAN_MIFU",
 	      splash = "Han_MifuSplash.dds",      nameKey = "TXT_KEY_BUILDING_HAN_MIFU" },
-	B = { building = "BUILDING_HAN_QILIN",      clsName = "BUILDINGCLASS_HAN_QILIN",      n = 4,
+	B = { building = "BUILDING_HAN_QILIN",
 	      splash = "Han_QilinSplash.dds",     nameKey = "TXT_KEY_BUILDING_HAN_QILIN" },
-	C = { building = "BUILDING_HAN_SHANGFANG",  clsName = "BUILDINGCLASS_HAN_SHANGFANG",  n = 3,
+	C = { building = "BUILDING_HAN_SHANGFANG",
 	      splash = "Han_ShangfangSplash.dds", nameKey = "TXT_KEY_BUILDING_HAN_SHANGFANG" },
 }
+-- 建筑类与杰作槽位数从 DB 的 Buildings 读取
+for _, h in pairs(HOUSES) do
+	pcall(function()
+		local b = GameInfo.Buildings[h.building]
+		if b then
+			h.clsName = b.BuildingClass
+			h.n = b.GreatWorkCount or 0
+		end
+	end)
+	if not h.clsName then h.clsName = "" end
+	if not h.n then h.n = 0 end
+end
 local HOUSE_ORDER = { "A", "B", "C" }
 R.HOUSES = HOUSES
 
--- UI 元数据：名字、插画、来源事件仍属于表现层。
--- 玩法字段（所属馆、槽位、主题、杰作类型）从 MPDLL 的 PlayerRelic_* 表读取。
+-- UI 美术资源（插画/图标）。编号、所属馆、来源事件、槽位、主题、杰作类型均从 DB 读取。
 local UI_META = {
-	{ id = "T01", n = 1,  src = "JY1", house = "A",
-	  art = "Han_Treasure_Sword.dds",   icon = "Han_TreasureIcon_Sword.dds" },
-	{ id = "T03", n = 3,  src = "HY5", house = "A",
-	  art = "Han_Treasure_Shou.dds",    icon = "Han_TreasureIcon_Shou.dds" },
-	{ id = "T04", n = 4,  src = "YF1", house = "A",
-	  art = "Han_Treasure_Xishu.dds",   icon = "Han_TreasureIcon_Xishu.dds" },
-	{ id = "T05", n = 5,  src = "TH1", house = "B",
-	  art = "Han_Treasure_Jie.dds",     icon = "Han_TreasureIcon_Jie.dds" },
-	{ id = "T06", n = 6,  src = "YS1", house = "B",
-	  art = "Han_Treasure_Hufu.dds",    icon = "Han_TreasureIcon_Hufu.dds" },
-	{ id = "T08", n = 8,  src = "YX4", house = "B",
-	  art = "Han_Treasure_Jinren.dds",  icon = "Han_TreasureIcon_Jinren.dds" },
-	{ id = "T09", n = 9,  src = "TC2", house = "B",
-	  art = "Han_Treasure_Ding.dds",    icon = "Han_TreasureIcon_Ding.dds" },
-	{ id = "T02", n = 2,  src = "YF2", house = "C",
-	  art = "Han_Treasure_Shachan.dds", icon = "Han_TreasureIcon_Shachan.dds" },
-	{ id = "T07", n = 7,  src = "TS2", house = "C",
-	  art = "Han_Treasure_Deng.dds",    icon = "Han_TreasureIcon_Deng.dds" },
-	{ id = "T10", n = 10, src = "TH4", house = "C",
-	  art = "Han_Treasure_Yuyi.dds",    icon = "Han_TreasureIcon_Yuyi.dds" },
+	{ id = "T01", art = "Han_Treasure_Sword.dds",   icon = "Han_TreasureIcon_Sword.dds" },
+	{ id = "T03", art = "Han_Treasure_Shou.dds",    icon = "Han_TreasureIcon_Shou.dds" },
+	{ id = "T04", art = "Han_Treasure_Xishu.dds",   icon = "Han_TreasureIcon_Xishu.dds" },
+	{ id = "T05", art = "Han_Treasure_Jie.dds",     icon = "Han_TreasureIcon_Jie.dds" },
+	{ id = "T06", art = "Han_Treasure_Hufu.dds",    icon = "Han_TreasureIcon_Hufu.dds" },
+	{ id = "T08", art = "Han_Treasure_Jinren.dds",  icon = "Han_TreasureIcon_Jinren.dds" },
+	{ id = "T09", art = "Han_Treasure_Ding.dds",    icon = "Han_TreasureIcon_Ding.dds" },
+	{ id = "T02", art = "Han_Treasure_Shachan.dds", icon = "Han_TreasureIcon_Shachan.dds" },
+	{ id = "T07", art = "Han_Treasure_Deng.dds",    icon = "Han_TreasureIcon_Deng.dds" },
+	{ id = "T10", art = "Han_Treasure_Yuyi.dds",    icon = "Han_TreasureIcon_Yuyi.dds" },
 }
 local META_BY_ID = {}
 for _, m in ipairs(UI_META) do META_BY_ID[m.id] = m end
@@ -78,6 +79,16 @@ local function HouseOfBuilding(buildingType)
 	end
 	return nil
 end
+
+-- 宝物来源事件：ModEvent_Choices.TreasureItemType 指向该宝物
+local SOURCE_EVENT = {}
+pcall(function()
+	for row in GameInfo.ModEvent_Choices() do
+		if row.TreasureItemType and row.TreasureItemType ~= "" then
+			SOURCE_EVENT[row.TreasureItemType] = row.EventType
+		end
+	end
+end)
 
 local DEFS = {}
 local function BuildDefsFromDB()
@@ -92,11 +103,12 @@ local function BuildDefsFromDB()
 	end
 	for _, row in ipairs(rows) do
 		local meta = META_BY_ID[row.ItemType] or {}
-		local house = HouseOfBuilding(row.BuildingType) or meta.house
+		local house = HouseOfBuilding(row.BuildingType)
+		local num = tonumber(string.match(row.ItemType or "", "T(%d+)")) or 0
 		DEFS[#DEFS + 1] = {
 			id = row.ItemType,
-			n = meta.n or 0,
-			src = meta.src or "",
+			n = num,
+			src = SOURCE_EVENT[row.ItemType] or "",
 			house = house or "",
 			pos = row.SlotIndex or 0,
 			building = row.BuildingType,
@@ -430,15 +442,6 @@ function R.ThemeCulture()
 		if not t.engine then c = c + t.culture end
 	end
 	return c
-end
-
--- 当前套装档位（0 / 3 / 6 / 10），供总览高亮
-function R.Tier()
-	local n = R.Count()
-	if n >= 10 then return 10 end
-	if n >= 6 then return 6 end
-	if n >= 3 then return 3 end
-	return 0
 end
 
 --==========================================================================================================================

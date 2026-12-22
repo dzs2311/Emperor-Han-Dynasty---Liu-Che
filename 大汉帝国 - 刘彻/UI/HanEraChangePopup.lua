@@ -61,11 +61,9 @@ local function Show(tierIndex)
 		tier.threshold))
 	Controls.DescriptionLabel:SetText(T(tier.historyKey or ""))
 
-	-- 分段拼接：离线检查器会把以 _ 结尾的完整前缀当成「未定义的键」
-	local polKey = "TXT_KEY" .. "_HAN_CHRON_POLICY_" .. tierIndex
-	local effKey = "TXT_KEY" .. "_HAN_CHRON_EFF_" .. tierIndex
+	-- 政策名/效果来自 DB 的 Policies（经 PlayerChronicle_Tiers.policyType 解析）
 	Controls.PolicyLabel:SetText(T("TXT_KEY_HAN_CHRON_ERA_CHANGE_POLICY",
-		T(polKey), T(effKey)))
+		T(tier.policyKey or ""), T(tier.policyHelpKey or "")))
 
 	ContextPtr:SetHide(false)
 	UIManager:QueuePopup(ContextPtr, PopupPriority.InGameUtmost)

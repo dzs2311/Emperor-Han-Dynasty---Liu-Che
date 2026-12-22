@@ -21,14 +21,6 @@ function TR.CheckAll()
 	TR.ShowQueued()
 end
 
-function TR.ForceCheck()
-	TR.CheckAll()
-end
-
-function TR.ReloadVars()
-	-- 状态在 C++，读档后无需额外重载。
-end
-
 function TR.ShowQueued()
 	local q = HanEventsData.GetQueue()
 	if not q or #q == 0 then return nil end
@@ -36,16 +28,6 @@ function TR.ShowQueued()
 	local id = q[1]
 	pcall(function() LuaEvents.HanEvents_Show(id) end)
 	return id
-end
-
-function TR.ShowFirstUnfinished()
-	for _, ev in ipairs(HanEventsData.LIST) do
-		if not HanEventsData.IsDone(ev.id) then
-			pcall(function() LuaEvents.HanEvents_Show(ev.id) end)
-			return ev.id
-		end
-	end
-	return nil
 end
 
 print("[Han] EventsTrigger loaded")

@@ -89,24 +89,6 @@ function E.GetQueue()
 	return (ok and type(q) == "table") and q or {}
 end
 
-function E.SaveDone(tbl)
-	-- 仅调试入口会调用：空表表示清空全部事件状态。
-	if type(tbl) == "table" and next(tbl) == nil then
-		local p = P()
-		if p and p.ResetModEventState then
-			pcall(function() p:ResetModEventState() end)
-		end
-	end
-	return true
-end
-
-function E.ResetAll()
-	local p = P()
-	if p and p.ResetModEventState then
-		pcall(function() p:ResetModEventState() end)
-	end
-end
-
 function E.CurrentEra()
 	local ok, v = pcall(function() return HanChronicleData.GetChronicleTierIndex() end)
 	if ok and type(v) == "number" then return v end

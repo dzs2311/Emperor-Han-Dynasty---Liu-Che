@@ -365,7 +365,7 @@ local function RenderRows()
 		local idx = i - 1
 		local row = g_RowIM:GetInstance()
 		local activeSlot = HanChroniclePolicies.SlotIndexOf(idx)
-		local passive = (idx == 0)
+		local passive = HanChroniclePolicies.IsPassive(idx)
 		local isPending = (pending == idx)
 		local dimF = (hasPending and not isPending) and COLOR.PENDING_DIM or 1
 
@@ -608,12 +608,12 @@ local function RenderProgressPage()
 
 	Controls.WarValue:SetText(Fmt(war))
 	Controls.ServiceValue:SetText(Fmt(svc))
-	local maxWar = HanChronicleData.GetMaxWarPoints and HanChronicleData.GetMaxWarPoints() or 138
-	local maxSvc = HanChronicleData.GetMaxServicePoints and HanChronicleData.GetMaxServicePoints() or 124
-	if maxWar <= 0 then maxWar = 138 end
-	if maxSvc <= 0 then maxSvc = 124 end
-	Controls.WarFill:SetSizeVal(math.floor(BAR_W * math.min(1, war / maxWar)), 6)
-	Controls.ServiceFill:SetSizeVal(math.floor(BAR_W * math.min(1, svc / maxSvc)), 6)
+	local maxWar = (HanChronicleData.GetMaxWarPoints and HanChronicleData.GetMaxWarPoints()) or 0
+	local maxSvc = (HanChronicleData.GetMaxServicePoints and HanChronicleData.GetMaxServicePoints()) or 0
+	local warPct = (maxWar > 0) and math.min(1, war / maxWar) or 0
+	local svcPct = (maxSvc > 0) and math.min(1, svc / maxSvc) or 0
+	Controls.WarFill:SetSizeVal(math.floor(BAR_W * warPct), 6)
+	Controls.ServiceFill:SetSizeVal(math.floor(BAR_W * svcPct), 6)
 
 	RenderBreakdown()
 	Controls.FloorText:SetText(T("TXT_KEY_HAN_CHRON_FLOOR_FMT", Fmt(war), Fmt(svc)))

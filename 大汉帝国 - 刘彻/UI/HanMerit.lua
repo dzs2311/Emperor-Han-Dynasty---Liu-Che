@@ -10,7 +10,6 @@ include("InstanceManager")
 include("IconSupport")
 include("HanCivGate")
 include("HanMeritData")
-include("HanChronicleData")
 
 print("[Han] MeritUI loading")
 local g_ScreenX, g_ScreenY = UIManager:GetScreenSizeVal()
@@ -94,7 +93,7 @@ local function PlaySound(name)
 end
 
 --==========================================================================================================================
--- 引擎等级变化事件：音效 / 编年记录 / 刷新
+-- 引擎等级变化事件：音效 / 刷新（编年流水 M 条目由 C++ 的 PromotionRankLadders 记录）
 --==========================================================================================================================
 local function OnRankChanged(iPlayer, iUnit, iLadderID, iOldRank, iNewRank, iPromotion, iReason)
 	if iPlayer ~= Game.GetActivePlayer() then return end
@@ -104,31 +103,23 @@ local function OnRankChanged(iPlayer, iUnit, iLadderID, iOldRank, iNewRank, iPro
 	if not u then return end
 
 	local ladderType = u:GetPromotionRankLadderType(iLadderID)
-	local unitContext = ""
-	pcall(function()
-		local unitInfo = GameInfo.Units[u:GetUnitType()]
-		unitContext = "@UNIT~" .. u:GetID() .. "~" .. ((unitInfo and unitInfo.Type) or "")
-	end)
 
 	if iReason == REASON_POINTS then
 		if ladderType == LADDER_MIL and iNewRank > iOldRank then
 			PlaySound("AS2D_INTERFACE_UNIT_PROMOTION")
 			LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", iNewRank)
-			pcall(function() HanChronicleData.AddMeritLog("MIL", iNewRank, unitContext) end)
 		end
 	elseif iReason == REASON_PURCHASE then
 		if ladderType == LADDER_WU then
 			PlaySound("AS2D_INTERFACE_CITY_SCREEN_PURCHASE")
-			if iNewRank >= 11 then
+			if iNewRank >= HanMeritData.WU_MAX then
 				PlaySound("AS2D_INTERFACE_WONDER_COMPLETED")
 			end
 			LuaEvents.HanMerit_LevelUp(u:GetID(), "WU", iNewRank)
-			pcall(function() HanChronicleData.AddMeritLog("WU", iNewRank, unitContext) end)
 		end
 	elseif iReason == REASON_CONVERSION then
 		if ladderType == LADDER_MIL and iNewRank > iOldRank then
 			LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", iNewRank)
-			pcall(function() HanChronicleData.AddMeritLog("MIL", iNewRank, unitContext) end)
 		end
 	end
 

@@ -247,10 +247,10 @@ local function ShowPromosInner(route, lv)
 
 	PaintStageBar(route, lv)
 
-	if lv >= 1 and lv <= 12 then
+	if lv >= 1 and lv <= HanMeritData.MIL_MAX then
 		-- 当前爵名跟随对应格子的横向中心（卡片中心 260）
 		Controls.CurName:SetOffsetVal(X0 + (lv - 1) * STEP + 16 - 260, 386)
-		Controls.CurName:SetText((route == "MIL" or lv == 12) and MilName(lv) or WuName(lv))
+		Controls.CurName:SetText((route == "MIL" or lv == HanMeritData.MIL_MAX) and MilName(lv) or WuName(lv))
 		Controls.CurName:SetHide(false)
 		-- 淡色圆点的位置保持默认（不显示）
 	else
@@ -794,6 +794,7 @@ local g_JinjunIdx = 1   -- 禁军位封号：1=长平侯 2=冠军侯
 --   这里在进入择地界面时按晋升同步默认值；玩家仍可手动改（保留自由）。
 local function SyncJinjunIdx(unit)
 	if not unit then return end
+	if #HanHou.SlotTitles(g_HouSlot) < 2 then return end
 	local id1 = GameInfoTypes["PROMOTION_HAN_ELITE_RIDER1"]
 	local id2 = GameInfoTypes["PROMOTION_HAN_ELITE_RIDER2"]
 	if id1 and unit:IsHasPromotion(id1) then
@@ -854,7 +855,10 @@ local g_GrpIM = nil
 local function CkMark(ok) return ok and "✓" or "×" end
 
 local function RenderPick()
-	local isJj = (g_HouSlot == 1)    -- 禁军专属位：封号二选一 + 新建县
+	-- 有固定封号选项的侯位（DB 的 PlayerFief_SlotTitles）：封号二选一 + 新建县
+	local titleList = HanHou.SlotTitles(g_HouSlot)
+	local isJj = #titleList > 0
+	if isJj and (g_JinjunIdx < 1 or g_JinjunIdx > #titleList) then g_JinjunIdx = 1 end
 	-- 候选上限由 PlayerFiefs.EnfeoffMaxGroups / EnfeoffMaxPerGroup 配置（0 = 不限）
 	local groups = HanHou.Candidates(g_HouSlot)
 
@@ -891,8 +895,8 @@ local function RenderPick()
 			local inst = g_PickIM:GetInstance()
 			-- 禁军位：封号随「长平/冠军」切换，不是「长平县侯」
 			if isJj then
-				it.title = Locale.ConvertTextKey(g_JinjunIdx == 2
-					and "TXT_KEY_HAN_HOU_CHAMPION" or "TXT_KEY_HAN_HOU_CHANGPING")
+				local t = titleList[g_JinjunIdx] or titleList[1]
+				it.title = Locale.ConvertTextKey(t and t.titleKey or "")
 			end
 			inst.RowName:SetText(it.countyName or "")
 			inst.RowName:SetHide(isJj)   -- 禁军位不显示「从郡县表挑的县名」
@@ -940,9 +944,15 @@ local function RenderPick()
 	if Controls.HouPickJjLabel then
 		Controls.HouPickJjLabel:SetHide(not isJj)
 		Controls.HouPickJjOpt1:SetHide(not isJj)
-		Controls.HouPickJjOpt2:SetHide(not isJj)
+		Controls.HouPickJjOpt2:SetHide(not isJj or #titleList < 2)
+		if isJj then
+			Controls.HouPickJjOpt1Text:SetText(Locale.ConvertTextKey(titleList[1] and titleList[1].titleKey or ""))
+			if titleList[2] then
+				Controls.HouPickJjOpt2Text:SetText(Locale.ConvertTextKey(titleList[2].titleKey or ""))
+			end
+		end
 		-- 选中态：亮的金字 + 不透明；未选：暗灰 + 半透明
-		local sel1 = (g_JinjunIdx ~= 2)
+		local sel1 = (g_JinjunIdx == 1)
 		Controls.HouPickJjOpt1:SetAlpha(sel1 and 1 or 0.45)
 		Controls.HouPickJjOpt2:SetAlpha(sel1 and 0.45 or 1)
 		Controls.HouPickJjOpt1Text:SetColor(sel1
@@ -1264,7 +1274,7 @@ end
 		end
 		g_PickSel=0
 		-- 禁军位：按单位已选的晋升同步封号默认值（长平烈烈→长平侯 / 骠骑冠军→冠军侯）
-		if i == 1 then SyncJinjunIdx(g_Unit) end
+		if #HanHou.SlotTitles(i) > 0 then SyncJinjunIdx(g_Unit) end
 		SetMode("pick")
 	end)
 end
@@ -1288,10 +1298,10 @@ Controls.HouPickConfirm:RegisterCallback(Mouse.eLClick,function()
 	local it = g_PickList[g_PickSel]
 	if not it then return end
 	-- 禁军位：把玩家选的封号对应「新建县键」带进册封
-	if g_HouSlot == 1 then
-		it.jinjunCountyKey = (g_JinjunIdx == 2)
-			and "TXT_KEY_HAN_HOU_CHAMPION_COUNTY"
-			or "TXT_KEY_HAN_HOU_CHANGPING_COUNTY"
+	local titleList = HanHou.SlotTitles(g_HouSlot)
+	if #titleList > 0 then
+		local t = titleList[g_JinjunIdx] or titleList[1]
+		it.titleCountyKey = t and t.countyKey or nil
 	end
 	local ok, why = HanHou.Enfeoff(g_Unit, g_HouSlot, it)
 	if ok then

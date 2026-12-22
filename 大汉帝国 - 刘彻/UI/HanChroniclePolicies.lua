@@ -9,8 +9,6 @@ local P = HanChroniclePolicies
 local SET_TYPE = "HAN_CHRONICLE"
 
 P.SET_TYPE = SET_TYPE
-P.TYPES = {}
-for i = 0, 10 do P.TYPES[i] = "POLICY_HAN_CHRON_" .. i end
 
 local function ActivePlayer()
 	return Players[Game.GetActivePlayer()]
@@ -69,7 +67,7 @@ end
 function P.IsPassive(idx)
 	local p = ActivePlayer()
 	if not p or not p.IsPolicySlotOptionPassive then
-		return idx == 0
+		return false
 	end
 	local ok, v = pcall(function() return p:IsPolicySlotOptionPassive(SET_TYPE, idx) end)
 	return ok and v == true
@@ -121,38 +119,6 @@ function P.GetUnlockedList()
 		if P.IsUnlocked(i) then out[#out + 1] = i end
 	end
 	return out
-end
-
--- 兼容旧调用：实际同步由 MPDLL 的 PolicySlotSet_PromotionSync + C++ 完成。
-function P.SyncMayiPromotions()
-	local p = ActivePlayer()
-	if p and p.SyncPolicySlotPromotions then
-		pcall(function() p:SyncPolicySlotPromotions(SET_TYPE) end)
-	end
-end
-
--- 手工调试入口；正常回合由 CvPlayer::doTurn 内的 C++ 钩子执行。
-function P.ApplyTurnEffects()
-	local p = ActivePlayer()
-	if p and p.ApplyPolicySlotTurnEffects then
-		pcall(function() p:ApplyPolicySlotTurnEffects() end)
-	end
-end
-
-function P.ResetForDebug()
-	local p = ActivePlayer()
-	if p and p.ResetPolicySlotSet then
-		pcall(function() p:ResetPolicySlotSet(SET_TYPE) end)
-	end
-end
-
--- 新单位晋升由 CvUnit::create 内的 C++ 钩子执行；保留兼容入口。
-function P.OnUnitCreated(iPlayer, iUnit)
-	if iPlayer ~= Game.GetActivePlayer() then return end
-	local p = ActivePlayer()
-	if p and p.SyncPolicySlotPromotions then
-		pcall(function() p:SyncPolicySlotPromotions(SET_TYPE) end)
-	end
 end
 
 print("[Han] ChroniclePolicies loaded")

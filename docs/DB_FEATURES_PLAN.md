@@ -559,6 +559,13 @@ CREATE TABLE ModEvent_Effect (
 `HanOverview` 删除 `MERIT_ART` / `MERIT_GLYPH_KEY`（爵位晋升记录 MIL/WU 非计数器，保留两条 UI 映射）。
 - 发布版删除调试入口：删除 `HanDebug.lua` / `HanEventsDebug.lua` / `HanEvtBtn.lua` / `HanEvtBtn.xml`，
 移除爵位卡与编年面板的调试按钮及 `HanEvents` 的调试入口，并清理对应文本键。
+- 编年流水 M 条目（升爵记录）改由 C++ `OnPromotionRankChanged` 写入，
+`PromotionRankLadders.ChronicleType` / `ChronicleLogKind` 配置目标与种类；Lua 不再写 M 流水。
+- 爵位/封侯/编年的硬编码等级数字改为从 DB 派生：`MIL_MAX` / `WU_MAX`、`GreatWorkCount`、
+`PlayerFief_SlotTitles`（长平/冠军封号）、`ModEvent_Choices.TreasureItemType`（宝物来源事件）；
+删除已无调用方的调试/兼容包装（`ResetForDebug`、`SyncMayiPromotions`、`ApplyTurnEffects`、
+`OnUnitCreated`、`P.TYPES`、`SaveDone`、`ResetAll`、`TreasureImplemented`、`ForceCheck`、
+`ReloadVars`、`ShowFirstUnfinished`、`AddMeritLog`、`AddEventLog`、`R.Tier`）。
 - 待做：
 - D-4 城级事件 UI（规划见 [`CITY_EVENTS_PLAN.md`](<CITY_EVENTS_PLAN.md>)）。
 

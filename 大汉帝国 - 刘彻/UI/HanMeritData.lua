@@ -112,7 +112,7 @@ local function ReadWeiMax()
 	local best = nil
 	local ok = pcall(function()
 		for row in GameInfo.PromotionRankCaps() do
-			if row.LadderType == HanMeritData.LADDER_WU and row.RankOrder == 11 then
+			if row.LadderType == HanMeritData.LADDER_WU and row.RankOrder == HanMeritData.WU_MAX then
 				local n = row.MaxCount or 0
 				if n > 0 and (best == nil or n > best) then best = n end
 			end
@@ -121,7 +121,7 @@ local function ReadWeiMax()
 	if ok then return best end
 	return nil
 end
-HanMeritData.WEI_MAX = ReadWeiMax() or 11
+HanMeritData.WEI_MAX = ReadWeiMax() or 0
 
 --============================================================================================================
 -- 三、精英单位（出生带爵，以 DB 的 PromotionRankBirths 为准）
@@ -201,11 +201,11 @@ function HanMeritData.IsEliteType(ut)
 	return HanMeritData.Elite[ut] == true
 end
 
--- 已占用的军卫名额：由 C++ 按存活单位中 WU 11 的数量统计。
+-- 已占用的军卫名额：由 C++ 按存活单位中 WU 最高阶的数量统计。
 function HanMeritData.GetWeiUsed()
 	local p = Players[Game.GetActivePlayer()]
 	if not p then return 0 end
-	return p:CountPromotionRankUnits(HanMeritData.LADDER_WU, 11)
+	return p:CountPromotionRankUnits(HanMeritData.LADDER_WU, HanMeritData.WU_MAX)
 end
 
 -- 编年：当前纪年序号与点数；数据层未载入时保留安全回退。
@@ -227,7 +227,7 @@ function HanMeritData.GetWeiMax()
 		if p.GetChroniclePoints then
 			pcall(function() p:GetChroniclePoints("HAN_CHRONICLE") end)
 		end
-		local cap = p:GetPromotionRankMaxCount(HanMeritData.LADDER_WU, 11)
+		local cap = p:GetPromotionRankMaxCount(HanMeritData.LADDER_WU, HanMeritData.WU_MAX)
 		if cap and cap > 0 then
 			return cap
 		end

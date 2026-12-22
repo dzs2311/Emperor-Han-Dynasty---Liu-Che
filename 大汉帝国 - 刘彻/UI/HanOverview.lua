@@ -217,14 +217,15 @@ local function RenderRankPage()
 	g_RankIM:ResetInstances()
 
 	-- 爵位图标：字体图标 ICON_PROMOTION_HAN_MERIT_01..23
-	--   军功爵 1-12 → 01-12；武功爵 1-11 → 13-23
+	--   军功爵 1..MIL_MAX → 01..；武功爵 1..WU_MAX 紧接其后
 	--   字体图标不依赖图集档位，不会像 Image + IconHookup 那样被裁成色块。
 	local function RankIcon(ctl, route, lv)
 		if ctl == nil then return end
 		lv = tonumber(lv) or 0
 		if lv <= 0 then ctl:SetText("") return end
-		local n = (route == "MIL") and lv or (12 + lv)
-		if n < 1 or n > 23 then ctl:SetText("") return end
+		local n = (route == "MIL") and lv or (HanMeritData.MIL_MAX + lv)
+		local maxIcon = HanMeritData.MIL_MAX + HanMeritData.WU_MAX
+		if n < 1 or n > maxIcon then ctl:SetText("") return end
 		pcall(function()
 			ctl:SetText("[ICON_PROMOTION_HAN_MERIT_" .. string.format("%02d", n) .. "]")
 		end)
@@ -268,13 +269,13 @@ local function RenderRankPage()
 			row.RankKind:SetText(it.kind)
 			row.RankTitle:SetText(HanMeritData.MilName(it.mil) .. " " .. it.mil)
 			row.RankProg:SetText(string.format("%d / %d", it.mil, HanMeritData.MIL_MAX))
-			-- 三态：有侯位 → 列侯；武功爵满级(11) → 军卫；其余 → 所在地
+			-- 三态：有侯位 → 列侯；武功爵满级 → 军卫；其余 → 所在地
 			--   原来只有「侯 / 军卫」两支且都含「军卫」，
-			--   于是整列全显示军卫（而军卫其实只指武功爵 11 级）。
+			--   于是整列全显示军卫（而军卫其实只指武功爵最高级）。
 			local tag
 			if it.hou then
 				tag = T("TXT_KEY_HAN_OVW_TAG_HOU")
-			elseif it.wu >= 11 then
+			elseif it.wu >= HanMeritData.WU_MAX then
 				tag = T("TXT_KEY_HAN_OVW_TAG_WEI")
 			else
 				tag = it.loc or T("TXT_KEY_HAN_OVW_TAG_FIELD")

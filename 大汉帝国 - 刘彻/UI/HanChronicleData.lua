@@ -55,11 +55,14 @@ function D.EnsureLoaded()
 	local iPrevHouCap = 0
 	for i = 1, #tiers do
 		local t = tiers[i]
-		local policyKey = nil
+		local policyKey, policyHelpKey = nil, nil
 		if t.policyType and GameInfo and GameInfo.Policies then
 			pcall(function()
 				local pInfo = GameInfo.Policies[t.policyType]
-				if pInfo then policyKey = pInfo.Description end
+				if pInfo then
+					policyKey = pInfo.Description
+					policyHelpKey = pInfo.Help
+				end
 			end)
 		end
 		local iHouCap = t.houCap or 0
@@ -72,6 +75,7 @@ function D.EnsureLoaded()
 			eraType = nil,
 			historyKey = t.historyKey,
 			policyKey = policyKey,
+			policyHelpKey = policyHelpKey,
 			wei = t.weiMax or 0,
 			wu = nil,
 			hou = bHou,
@@ -251,7 +255,8 @@ function D.GetWeiMax()
 		if ok and v and v > 0 then return v end
 	end
 	local tier = D.GetChronicleTier()
-	return tier and tier.wei or 1
+	if not tier then return 0 end
+	return (tier.values and tier.values.WEI_MAX) or tier.wei or 0
 end
 
 function D.GetTotalHouCap()
@@ -260,11 +265,9 @@ function D.GetTotalHouCap()
 		local ok, v = pcall(function() return p:GetChronicleTierValue(CHRONICLE_TYPE, "HOU_CAP") end)
 		if ok and v and v > 0 then return v end
 	end
-	local n = 0
-	for i = 1, D.GetChronicleTierIndex() + 1 do
-		if TIERS[i] and TIERS[i].hou then n = n + 1 end
-	end
-	return n + 1
+	local tier = D.GetChronicleTier()
+	if not tier then return 0 end
+	return (tier.values and tier.values.HOU_CAP) or 0
 end
 
 function D.GetNormalHouCount()
@@ -300,17 +303,6 @@ function D.AddLog(kind, a, b)
 		return p:AddChronicleLog(CHRONICLE_TYPE, tostring(kind or "S"), tostring(a or ""), tostring(b or ""))
 	end)
 	return ok and res == true
-end
-
-function D.AddEventLog(id, pts)
-	return D.AddLog("E", id, tostring(tonumber(pts) or 0))
-end
-
-function D.AddMeritLog(kind, lv, ctx)
-	local name = (type(ctx) == "string") and ctx or ""
-	local b = tostring(lv)
-	if name ~= "" then b = b .. "~" .. name end
-	return D.AddLog("M", kind, b)
 end
 
 function D.NoteMerit(key, ctx)
