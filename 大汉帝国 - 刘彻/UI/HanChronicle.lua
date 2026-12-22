@@ -254,30 +254,33 @@ end
 --==========================================================================================================================
 -- 左侧：纪年政策清单
 --==========================================================================================================================
-local POLICY_OF_TIER = {
-	"TXT_KEY_HAN_CHRON_POLICY_0", "TXT_KEY_HAN_CHRON_POLICY_1",
-	"TXT_KEY_HAN_CHRON_POLICY_2", "TXT_KEY_HAN_CHRON_POLICY_3",
-	"TXT_KEY_HAN_CHRON_POLICY_4", "TXT_KEY_HAN_CHRON_POLICY_5",
-	"TXT_KEY_HAN_CHRON_POLICY_6", "TXT_KEY_HAN_CHRON_POLICY_7",
-	"TXT_KEY_HAN_CHRON_POLICY_8", "TXT_KEY_HAN_CHRON_POLICY_9",
-	"TXT_KEY_HAN_CHRON_POLICY_10",
-}
-
-local POLICY_EFFECT = {
-	"TXT_KEY_HAN_CHRON_EFF_0", "TXT_KEY_HAN_CHRON_EFF_1",
-	"TXT_KEY_HAN_CHRON_EFF_2", "TXT_KEY_HAN_CHRON_EFF_3",
-	"TXT_KEY_HAN_CHRON_EFF_4", "TXT_KEY_HAN_CHRON_EFF_5",
-	"TXT_KEY_HAN_CHRON_EFF_6", "TXT_KEY_HAN_CHRON_EFF_7",
-	"TXT_KEY_HAN_CHRON_EFF_8", "TXT_KEY_HAN_CHRON_EFF_9",
-	"TXT_KEY_HAN_CHRON_EFF_10",
-}
+-- 政策清单从 DB 的 PolicySlotSet_Options + Policies 生成（UnlockTier 即纪年序号）
+local POLICY_OF_TIER = {}
+local POLICY_EFFECT = {}
+pcall(function()
+	if GameInfo and GameInfo.PolicySlotSet_Options and GameInfo.Policies then
+		for row in GameInfo.PolicySlotSet_Options() do
+			if row.SetType == "HAN_CHRONICLE" then
+				local pi = GameInfo.Policies[row.PolicyType]
+				local idx = (row.UnlockTier or 0) + 1
+				if pi then
+					POLICY_OF_TIER[idx] = pi.Description or ""
+					POLICY_EFFECT[idx] = pi.Help or ""
+				end
+			end
+		end
+	end
+end)
 
 local function BadgeText(idx)
 	local parts = {}
-	parts[#parts + 1] = T("TXT_KEY_HAN_CHRON_BADGE_WEI", idx + 1)
-	if idx >= 2 and idx <= 7 then
+	local t = HanChronicleData.TIERS and HanChronicleData.TIERS[idx + 1]
+	local wei = (t and t.wei) or (idx + 1)
+	parts[#parts + 1] = T("TXT_KEY_HAN_CHRON_BADGE_WEI", wei)
+	if t and t.hou then
 		parts[#parts + 1] = T("TXT_KEY_HAN_CHRON_BADGE_HOU")
 	end
+	-- 军功爵门槛与纪年档位的对应关系（UI 展示用）
 	local lv = ({ [1] = 8, [2] = 9, [3] = 10, [4] = 11 })[idx]
 	if lv then parts[#parts + 1] = T("TXT_KEY_HAN_CHRON_BADGE_MIL", lv) end
 	return table.concat(parts, T("TXT_KEY_HAN_CHRON_BADGE_JOIN"))

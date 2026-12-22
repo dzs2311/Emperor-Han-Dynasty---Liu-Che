@@ -100,31 +100,29 @@ end
 HanMeritData.WEI_MAX = ReadWeiMax() or 11
 
 --============================================================================================================
--- 三、精英单位（出生带爵）
+-- 三、精英单位（出生带爵，以 DB 的 PromotionRankBirths 为准）
 --============================================================================================================
-HanMeritData.Elite = {}
-
--- 精英判定改为数据驱动，不再硬编码名单：
---   单位的 ProjectPrereq 指向一个「全局只能完成一次」的项目（MaxGlobalInstances == 1）
---   → 该单位是唯一精英。
---   这样自动覆盖我们自己的（期门禁军/承影机甲/玄女战机）与 SP 的全部限量单位，
---   同时排除核弹（曼哈顿计划 MaxGlobal=-1）、海军探索（卡拉维尔/护卫舰）等
---   「需项目但不限量」的普通单位。
-for info in GameInfo.Units() do
-	local pj = info.ProjectPrereq
-	if pj and pj ~= "" and pj ~= "NULL" then
-		local proj = GameInfo.Projects[pj]
-		if proj and proj.MaxGlobalInstances == 1 then
-			HanMeritData.Elite[info.ID] = true
+-- 与 C++ 的精英判定一致：同一阶梯上出生等级最高的那批单位（当前汉为 5 级；次级为 2 级）
+local g_BirthRankByType = {}
+local g_MaxBirthRank = {}
+pcall(function()
+	if GameInfo and GameInfo.PromotionRankBirths then
+		for row in GameInfo.PromotionRankBirths() do
+			if row.LadderType == HanMeritData.LADDER_MIL then
+				local t = row.UnitType
+				local r = row.RankOrder or 0
+				if r > (g_BirthRankByType[t] or 0) then g_BirthRankByType[t] = r end
+				if r > (g_MaxBirthRank[row.LadderType] or 0) then g_MaxBirthRank[row.LadderType] = r end
+			end
 		end
 	end
-end
-
--- 次级：可重复获得的特供单位，出生给 2 级
-HanMeritData.Junior = {}
-for _, t in ipairs({ "UNIT_HAN_CROSSBOWMAN", "UNIT_HAN_VASSAL_MOUNTEDXBOW" }) do
-	local id = GameInfoTypes[t]
-	if id then HanMeritData.Junior[id] = true end
+end)
+HanMeritData.Elite = {}
+for unitType, r in pairs(g_BirthRankByType) do
+	local id = GameInfoTypes[unitType]
+	if id and g_MaxBirthRank[HanMeritData.LADDER_MIL] and r >= g_MaxBirthRank[HanMeritData.LADDER_MIL] then
+		HanMeritData.Elite[id] = true
+	end
 end
 
 --============================================================================================================
@@ -134,11 +132,26 @@ function HanMeritData.Get(unit)
 	local pts = unit:GetPromotionRankPoints(HanMeritData.LADDER_MIL)
 	local mil = unit:GetPromotionRank(HanMeritData.LADDER_MIL)
 	local wu = unit:GetPromotionRank(HanMeritData.LADDER_WU)
+	-- 折算状态来自 DB 的 PromotionRankConversions（当前为 WU 7 -> MIL 8）
+	local convSource, convTarget = nil, nil
+	pcall(function()
+		for row in GameInfo.PromotionRankConversions() do
+			if row.SourceLadderType == HanMeritData.LADDER_WU
+				and row.TargetLadderType == HanMeritData.LADDER_MIL then
+				convSource = row.SourceRankOrder
+				convTarget = row.TargetRankOrder
+				break
+			end
+		end
+	end)
+	local convDone = (convSource ~= nil and wu == convSource and mil >= convTarget) and 1 or 0
+	local canConv = (convSource ~= nil and wu == convSource and mil < convTarget) and 1 or 0
 	return {
 		MIL = mil,
 		PTS = pts,
 		WU = wu,
-		CONV = (wu == 7 and mil >= 8) and 1 or 0,
+		CONV = convDone,
+		CAN_CONV = canConv,
 	}
 end
 
@@ -161,11 +174,7 @@ end
 -- 七、派生查询
 --============================================================================================================
 function HanMeritData.IsEliteType(ut)
-	if HanMeritData.Elite[ut] then return true end
-	local info = GameInfo.Units[ut]
-	if info and info.ProjectPrereq and info.ProjectPrereq ~= "" then return true end
-	if info and info.Type and info.Type:find("ELITE", 1, true) then return true end
-	return false
+	return HanMeritData.Elite[ut] == true
 end
 
 -- 已占用的军卫名额：由 C++ 按存活单位中 WU 11 的数量统计。

@@ -219,9 +219,9 @@ LuaEvents.HanMerit_CardAction.Add(function(unitID)
 	g_PlayerID = Game.GetActivePlayer()
 	local d = GetD(u)
 	LuaEvents.HanMerit_Refresh()
-	if d.WU == 7 and d.CONV == 0 then
+	if d.CAN_CONV == 1 then
 		Convert()
-	elseif d.WU < 11 then
+	elseif d.WU < HanMeritData.WU_MAX then
 		LuaEvents.HanMerit_OpenTab(unitID, "WU")
 	end
 end)

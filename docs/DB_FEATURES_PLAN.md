@@ -538,6 +538,17 @@ CREATE TABLE ModEvent_Effect (
     `PromotionRankLadders.LegacyPointsKey/LegacyRankKey`、`BuildingCityAura_LegacyBuildings`、
     `MIGRATE`/`MIGRATE2` 同步规则与 C++ 惰性迁移代码；旧都护府载体建筑定义、文本与清理规则删除。
   - 文档：`DUHU_PLAN.md`、`HANDOVER.md` 更新；英文文本已确认完成英化（0 个中文字符）。
+  - 数据对齐（2026-12-22）：
+    - 封侯候选上限 `EnfeoffMaxGroups` / `EnfeoffMaxPerGroup` 改为 0 = 不限，UI 不再传 `12, 99` 覆盖 DB。
+    - 都护府面板城名→郡名改从 `PlayerFief_Counties` 治所行生成；城防摘要从
+      `BuildingCityAura_TargetModifiers(DEFENSE)` 计算；`HanDuhuData` 的领护城邦/都护府列表
+      改读 C++ `GetBuildingCityAuraClaims`；`GetRange` 回退到 DB 表。
+    - 爵位折算状态改读 `PromotionRankConversions`；精英判定改读 `PromotionRankBirths`；
+      爵位上限使用 `MIL_MAX` / `WU_MAX`；编年政策名/效果从 `PolicySlotSet_Options` + `Policies` 生成，
+      事件/长卷时代数从 `PlayerChronicle_Tiers` 生成。
+    - 两处 `LuaFormula` 改为显式列：`PromotionRankRules.FormulaType='ELITE_KILL'` + `ElitePoints`；
+      `UnitPromotions.RangeAttackYieldScale` / `UnitPromotions_BattleEffects.OverflowResearchScale`
+      = `LOG_DAMAGE_ERA`。
 - 待做：
   - D-4 城级事件 UI（规划见 [`CITY_EVENTS_PLAN.md`](<CITY_EVENTS_PLAN.md>)）。
   - 调试按钮（`HanDebug.ENABLE=false`，发布版隐藏）保留。

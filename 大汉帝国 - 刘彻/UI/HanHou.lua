@@ -8,6 +8,12 @@
 include("HanChronicleData")
 
 local HOU_MAX = 7
+pcall(function()
+	if GameInfo and GameInfo.PlayerFiefs and GameInfo.PlayerFiefs["HAN_HOU"] then
+		local n = GameInfo.PlayerFiefs["HAN_HOU"].MaxSlots or 0
+		if n > 0 then HOU_MAX = n end
+	end
+end)
 local FIEF_TYPE = "HAN_HOU"
 
 -- 封号等显示数据从 DB 读取；玩法规则/状态在 C++ PlayerFief。
@@ -239,6 +245,7 @@ end
 -- 规则（设计文档 §2.2 / §2.3）：
 --   属玩家领土 · 距郡治 3 环内 · 非城址 · 无其它改良 · 未被其它侯国占用
 --   县名从该郡未使用者里按顺序分配，同郡禁重复
+--   maxGroup / maxPerGroup 为 0 时使用 PlayerFiefs 的 EnfeoffMaxGroups / EnfeoffMaxPerGroup（0 = 不限）
 function HanHou.Candidates(slot, maxGroup, maxPerGroup)
 	local p = HanHou.Player()
 	if not p or not p.GetFiefCandidates then return {} end

@@ -43,6 +43,7 @@
 | `RangeAttackExperiencePerHit` | integer | 0 | 每次命中非交战方单位获得的经验 |
 | `RangeAttackYieldType` | text → `Yields.Type` | NULL | 非交战方射击产出的产出类型 |
 | `RangeAttackYieldFormula` | text → `LuaFormula.Type` | NULL | 非交战方射击产出的计算公式 |
+| `RangeAttackYieldScale` | text | `''` | 内置产出缩放：`LOG_DAMAGE_ERA` = `ceil(log(2×伤害+1)) × (1+时代)` |
 | `CanRebaseAnyOwnedCity` | boolean | 0 | 声明该晋升允许转场至己方城市 |
 | `RestoreMovesOnRebase` | boolean | 0 | 转场后回满移动力 |
 | `UnitNameKey` | text | `''` | 单位创建时使用的特殊名称文本键 |
@@ -163,7 +164,7 @@ WHERE Type = 'PROMOTION_HAN_VASSAL_MOUNTEDXBOW';
 3. 对每个实际受伤的目标：
    - 造成伤害；
    - 攻击者获得 `RangeAttackExperiencePerHit` 点经验；
-   - 如果 `RangeAttackYieldFormula` 不为空，按公式计算产出并累加。
+   - 如果 `RangeAttackYieldScale` 非空，按内置缩放计算产出并累加；否则如果 `RangeAttackYieldFormula` 不为空，按公式计算产出并累加。
 4. 所有目标结算完后，按 `RangeAttackYieldType` 发放产出。
 5. 如果是人类玩家，触发 `UnitPromotionRangeAttackEffect` 事件给 UI 弹字。
 
@@ -176,6 +177,7 @@ WHERE Type = 'PROMOTION_HAN_VASSAL_MOUNTEDXBOW';
 | `RangeAttackExperiencePerHit` | 每个实际受伤的目标给攻击者多少经验；0 表示不给 |
 | `RangeAttackYieldType` | 产出类型，目前支持 `YIELD_FAITH`、`YIELD_GOLD`、`YIELD_CULTURE` |
 | `RangeAttackYieldFormula` | 产出公式，参数为 `(伤害, 当前时代索引)`；结果按目标累加 |
+| `RangeAttackYieldScale` | 内置缩放；`LOG_DAMAGE_ERA` 等价于 `ceil(log(2×伤害+1)) × (1+时代)`，优先于 Formula |
 
 ### 5.4 汉模组配置
 
@@ -185,23 +187,19 @@ SET RangeAttackNonEnemyTargets = 1,
     RangeAttackNonLethal = 1,
     RangeAttackExperiencePerHit = 3,
     RangeAttackYieldType = 'YIELD_FAITH',
-    RangeAttackYieldFormula = 'FORMULA_HAN_SAKA_DAMAGE_SCALE'
+    RangeAttackYieldFormula = NULL,
+    RangeAttackYieldScale = 'LOG_DAMAGE_ERA'
 WHERE Type = 'PROMOTION_HAN_VASSAL_MOUNTEDXBOW';
 ```
 
-公式：
-
-```lua
-local iDamage, iEra = ...
-return math.ceil(math.log(2 * iDamage + 1)) * (1 + iEra)
-```
+`LOG_DAMAGE_ERA` 的计算与旧公式一致：`math.ceil(math.log(2 * iDamage + 1)) * (1 + iEra)`。
 
 ### 5.5 注意
 
 - 目标格上有多个单位时，每个单位都会单独结算伤害和经验。
 - 该流程不会对城市生效。
 - 射击非交战方不会触发普通战斗结算，所以 `UnitPromotions_BattleEffects` 里的 `OverflowResearchFormula` 等规则**不会**在非交战方射击里重复触发；非交战方射击的科研/信仰由 `RangeAttackYield*` 自己处理。
-- 没有 `RangeAttackYieldFormula` 时不会产出任何东西，即使填了 `RangeAttackYieldType`。
+- 没有 `RangeAttackYieldScale` 和 `RangeAttackYieldFormula` 时不会产出任何东西，即使填了 `RangeAttackYieldType`。
 
 ---
 
@@ -366,6 +364,7 @@ VALUES ('PROMOTION_HAN_CROSSBOWMAN', 'IMPROVEMENT_SP_HAN_POST',
 | `HealSelf` | 自己恢复该值点生命；`-1` 表示不启用 |
 | `AddMoves` | 自己增加该值 × `MOVE_DENOMINATOR` 点移动力；`-1` 表示不启用 |
 | `OverflowResearchFormula` | 攻击者所在玩家获得科研溢出，公式参数为 `(造成的伤害, 当前时代索引)`；NULL 表示不启用 |
+| `OverflowResearchScale` | 内置科研溢出缩放；`LOG_DAMAGE_ERA` 同上，优先于 Formula |
 
 ### 9.3 效果列
 
@@ -375,6 +374,7 @@ VALUES ('PROMOTION_HAN_CROSSBOWMAN', 'IMPROVEMENT_SP_HAN_POST',
 | `HealSelf` | 自己恢复该值点生命 |
 | `AddMoves` | 自己增加该值 × `MOVE_DENOMINATOR` 点移动力 |
 | `OverflowResearchFormula` | 攻击者所在玩家获得科研溢出；公式参数为 `(造成的伤害, 当前时代索引)` |
+| `OverflowResearchScale` | 攻击者所在玩家获得科研溢出；`LOG_DAMAGE_ERA` 按内置公式计算，优先于 Formula |
 
 ### 9.4 例子
 
@@ -390,7 +390,7 @@ VALUES ('PROMOTION_HAN_CROSSBOWMAN', 'IMPROVEMENT_SP_HAN_POST',
 ```sql
 -- 任意非城市战斗后，按伤害给攻击者玩家科研溢出
 ('PROMOTION_HAN_VASSAL_MOUNTEDXBOW', 'ATTACKER', NULL, 1,
- OverflowResearchFormula = 'FORMULA_HAN_SAKA_DAMAGE_SCALE')
+ OverflowResearchScale = 'LOG_DAMAGE_ERA')
 
 -- 近战战斗后自己回 10 点血
 ('PROMOTION_HAN_VASSAL_MOUNTEDXBOW', 'ATTACKER', 'BATTLETYPE_MELEE',

@@ -1,14 +1,15 @@
 --[[ ==========================================================================
   都护府：地图城市标记 + 单城管理面板
   - 标记：己方拥有口BUILDING_DUHU 的城市，在其格子上方显示「都护」按钮（世界坐标锚定）
-  - 面板：该城覆盖的城邦（距离 ≤10）、同盟状态、人口/兵力与单城邦文化加成
-  - 公式与 Han Script.lua 的 HanCityDoInstantYieldFromCityState 一致
+  - 面板：该城领护的城邦、同盟状态、人口/兵力与单城邦文化加成
+  - 领护/产出/维护费/城防数值全部来自 MPDLL 的 BuildingCityAura 规则
 ========================================================================== ]]
 
 include("InstanceManager")
 include("FLuaVector.lua")
 include("IconSupport")
 include("HanCivGate")
+include("HanDuhuData")
 
 print("[Han] DuhuPanel loading")
 
@@ -32,51 +33,18 @@ local g_MarkGap = 12
 -- CityBannerManager.lua 里 WorldPositionOffset = { x = 0, y = 0, z = 35 }
 local g_WorldOffset = { x = 0, y = 0, z = 35 }
 
--- 城市库 TXT_KEY → 郡国 TXT_KEY（数据来源 MERIT_MIL12.html 第六表；郡国名在 Text XML 里）
-local g_JunByCity = {
-	["TXT_KEY_HAN_HOU_S00"] = "TXT_KEY_HAN_HOU_J00",  ["TXT_KEY_HAN_HOU_S05"] = "TXT_KEY_HAN_HOU_J05",
-	["TXT_KEY_HAN_HOU_S11"] = "TXT_KEY_HAN_HOU_J11",  ["TXT_KEY_HAN_HOU_S56"] = "TXT_KEY_HAN_HOU_J56",
-	["TXT_KEY_HAN_HOU_S39"] = "TXT_KEY_HAN_HOU_J39",  ["TXT_KEY_HAN_HOU_S33"] = "TXT_KEY_HAN_HOU_J33",
-	["TXT_KEY_HAN_HOU_S46"] = "TXT_KEY_HAN_HOU_J46",  ["TXT_KEY_HAN_HOU_S48"] = "TXT_KEY_HAN_HOU_J48",
-	["TXT_KEY_HAN_HOU_S70"] = "TXT_KEY_HAN_HOU_J70",  ["TXT_KEY_HAN_HOU_S52"] = "TXT_KEY_HAN_HOU_J52",
-	["TXT_KEY_HAN_HOU_S20"] = "TXT_KEY_HAN_HOU_J20",  ["TXT_KEY_HAN_HOU_S40"] = "TXT_KEY_HAN_HOU_J40",
-	["TXT_KEY_HAN_HOU_S01"] = "TXT_KEY_HAN_HOU_J07",  ["TXT_KEY_HAN_HOU_S02"] = "TXT_KEY_HAN_HOU_J62",
-	["TXT_KEY_HAN_HOU_S03"] = "TXT_KEY_HAN_HOU_J63",  ["TXT_KEY_HAN_HOU_S06"] = "TXT_KEY_HAN_HOU_J68",
-	["TXT_KEY_HAN_HOU_S04"] = "TXT_KEY_HAN_HOU_J69",  ["TXT_KEY_HAN_HOU_S68"] = "TXT_KEY_HAN_HOU_J71",
-	["TXT_KEY_HAN_HOU_S69"] = "TXT_KEY_HAN_HOU_J65",  ["TXT_KEY_HAN_HOU_S71"] = "TXT_KEY_HAN_HOU_J64",
-	["TXT_KEY_HAN_HOU_S53"] = "TXT_KEY_HAN_HOU_J57",  ["TXT_KEY_HAN_HOU_S07"] = "TXT_KEY_HAN_HOU_J51",
-	["TXT_KEY_HAN_HOU_S08"] = "TXT_KEY_HAN_HOU_J55",  ["TXT_KEY_HAN_HOU_S09"] = "TXT_KEY_HAN_HOU_J50",
-	["TXT_KEY_HAN_HOU_S10"] = "TXT_KEY_HAN_HOU_J49",  ["TXT_KEY_HAN_HOU_S12"] = "TXT_KEY_HAN_HOU_J43",
-	["TXT_KEY_HAN_HOU_S13"] = "TXT_KEY_HAN_HOU_J42",  ["TXT_KEY_HAN_HOU_S94"] = "TXT_KEY_HAN_HOU_J75",
-	["TXT_KEY_HAN_HOU_S95"] = "TXT_KEY_HAN_HOU_J76",  ["TXT_KEY_HAN_HOU_S96"] = "TXT_KEY_HAN_HOU_J19",
-	["TXT_KEY_HAN_HOU_S62"] = "TXT_KEY_HAN_HOU_J15",  ["TXT_KEY_HAN_HOU_S63"] = "TXT_KEY_HAN_HOU_J16",
-	["TXT_KEY_HAN_HOU_S64"] = "TXT_KEY_HAN_HOU_J22",  ["TXT_KEY_HAN_HOU_S65"] = "TXT_KEY_HAN_HOU_J23",
-	["TXT_KEY_HAN_HOU_S66"] = "TXT_KEY_HAN_HOU_J80",  ["TXT_KEY_HAN_HOU_S99"] = "TXT_KEY_HAN_HOU_J81",
-	["TXT_KEY_HAN_HOU_S61"] = "TXT_KEY_HAN_HOU_J27",  ["TXT_KEY_HAN_HOU_S67"] = "TXT_KEY_HAN_HOU_J30",
-	["TXT_KEY_HAN_HOU_S100"] = "TXT_KEY_HAN_HOU_J25",  ["TXT_KEY_HAN_HOU_S54"] = "TXT_KEY_HAN_HOU_J01",
-	["TXT_KEY_HAN_HOU_S51"] = "TXT_KEY_HAN_HOU_J02",  ["TXT_KEY_HAN_HOU_S86"] = "TXT_KEY_HAN_HOU_J03",
-	["TXT_KEY_HAN_HOU_S101"] = "TXT_KEY_HAN_HOU_J04",  ["TXT_KEY_HAN_HOU_S55"] = "TXT_KEY_HAN_HOU_J06",
-	["TXT_KEY_HAN_HOU_S84"] = "TXT_KEY_HAN_HOU_J08",  ["TXT_KEY_HAN_HOU_S85"] = "TXT_KEY_HAN_HOU_J09",
-	["TXT_KEY_HAN_HOU_S57"] = "TXT_KEY_HAN_HOU_J10",  ["TXT_KEY_HAN_HOU_S58"] = "TXT_KEY_HAN_HOU_J12",
-	["TXT_KEY_HAN_HOU_S59"] = "TXT_KEY_HAN_HOU_J09",  ["TXT_KEY_HAN_HOU_S60"] = "TXT_KEY_HAN_HOU_J14",
-	["TXT_KEY_HAN_HOU_S98"] = "TXT_KEY_HAN_HOU_J17",  ["TXT_KEY_HAN_HOU_S41"] = "TXT_KEY_HAN_HOU_J18",
-	["TXT_KEY_HAN_HOU_S43"] = "TXT_KEY_HAN_HOU_J21",  ["TXT_KEY_HAN_HOU_S44"] = "TXT_KEY_HAN_HOU_J24",
-	["TXT_KEY_HAN_HOU_S45"] = "TXT_KEY_HAN_HOU_J26",  ["TXT_KEY_HAN_HOU_S42"] = "TXT_KEY_HAN_HOU_J28",
-	["TXT_KEY_HAN_HOU_S47"] = "TXT_KEY_HAN_HOU_J29",  ["TXT_KEY_HAN_HOU_S49"] = "TXT_KEY_HAN_HOU_J31",
-	["TXT_KEY_HAN_HOU_S50"] = "TXT_KEY_HAN_HOU_J32",  ["TXT_KEY_HAN_HOU_S102"] = "TXT_KEY_HAN_HOU_J34",
-	["TXT_KEY_HAN_HOU_S35"] = "TXT_KEY_HAN_HOU_J35",  ["TXT_KEY_HAN_HOU_S87"] = "TXT_KEY_HAN_HOU_J36",
-	["TXT_KEY_HAN_HOU_S36"] = "TXT_KEY_HAN_HOU_J37",  ["TXT_KEY_HAN_HOU_S37"] = "TXT_KEY_HAN_HOU_J38",
-	["TXT_KEY_HAN_HOU_S88"] = "TXT_KEY_HAN_HOU_J41",  ["TXT_KEY_HAN_HOU_S38"] = "TXT_KEY_HAN_HOU_J44",
-	["TXT_KEY_HAN_HOU_S34"] = "TXT_KEY_HAN_HOU_J45",  ["TXT_KEY_HAN_HOU_S89"] = "TXT_KEY_HAN_HOU_J47",
-	["TXT_KEY_HAN_HOU_S25"] = "TXT_KEY_HAN_HOU_J53",  ["TXT_KEY_HAN_HOU_S82"] = "TXT_KEY_HAN_HOU_J54",
-	["TXT_KEY_HAN_HOU_S26"] = "TXT_KEY_HAN_HOU_J58",  ["TXT_KEY_HAN_HOU_S27"] = "TXT_KEY_HAN_HOU_J56",
-	["TXT_KEY_HAN_HOU_S28"] = "TXT_KEY_HAN_HOU_J58",  ["TXT_KEY_HAN_HOU_S29"] = "TXT_KEY_HAN_HOU_J61",
-	["TXT_KEY_HAN_HOU_S30"] = "TXT_KEY_HAN_HOU_J66",  ["TXT_KEY_HAN_HOU_S31"] = "TXT_KEY_HAN_HOU_J67",
-	["TXT_KEY_HAN_HOU_S32"] = "TXT_KEY_HAN_HOU_J72",  ["TXT_KEY_HAN_HOU_S21"] = "TXT_KEY_HAN_HOU_J73",
-	["TXT_KEY_HAN_HOU_S81"] = "TXT_KEY_HAN_HOU_J74",  ["TXT_KEY_HAN_HOU_S24"] = "TXT_KEY_HAN_HOU_J77",
-	["TXT_KEY_HAN_HOU_S79"] = "TXT_KEY_HAN_HOU_J78",  ["TXT_KEY_HAN_HOU_S80"] = "TXT_KEY_HAN_HOU_J79",
-	["TXT_KEY_HAN_HOU_S23"] = "TXT_KEY_HAN_HOU_J82",
-}
+-- 城市库 TXT_KEY → 郡国 TXT_KEY：从 PlayerFief_Counties 的治所行（IsSeat=1）生成
+local g_JunByCity = {}
+pcall(function()
+	if GameInfo and GameInfo.PlayerFief_Counties then
+		for row in GameInfo.PlayerFief_Counties() do
+			if row.FiefType == "HAN_HOU" and (row.IsSeat or 0) == 1
+				and row.SeatKey and row.SeatKey ~= "" and row.JunKey and row.JunKey ~= "" then
+				g_JunByCity[row.SeatKey] = row.JunKey
+			end
+		end
+	end
+end)
 -- 有些版本 GetName() 直接返回显示名而不是 TXT_KEY：两种键都建索引
 local tJunAdd = {}
 for k, v in pairs(g_JunByCity) do
@@ -100,17 +68,7 @@ local g_SubjIM = nil
 --       本面板看不到 Lua/Han Script.lua 里的全局函数，所以这里自带一份（与引擎同算法）。
 --==========================================================================================================================
 local function LocalDuhuRange(iPlayer, iCity)
-	local player = Players[iPlayer]
-	if player and player.GetBuildingCityAuraRange then
-		local ok, range = pcall(function() return player:GetBuildingCityAuraRange("HAN_DUHU") end)
-		if ok and range and range > 0 then return range end
-	end
-	local iRange = 10
-	if player == nil then return iRange end
-	if player:HasPolicy(GameInfoTypes.POLICY_PATRONAGE) then iRange = iRange + 1 end
-	if player:HasPolicy(GameInfoTypes.POLICY_PATRONAGE_FINISHER) then iRange = iRange + 1 end
-	-- TODO 玉门关 +1、公元前 60 年 +1：等奇观与编年系统
-	return iRange
+	return HanDuhuData.GetRange(iPlayer)
 end
 
 local function LocalDuhuSliceNames(tPick, n)
@@ -779,19 +737,13 @@ local function rebuild()
 		Controls.DuhuRange:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_RANGE", iRange))
 	end
 
-	-- 城防：每领护一处 +25；层数 = 领护家数 + 时代，我方驻军再按 (1 + 时代) 叠加
+	-- 城防摘要：数值来自 DB 的 BuildingCityAura_TargetModifiers(DEFENSE)
 	if Controls.DuhuGuard then
 		if not g_bDuhuGuardEnabled then
 			Controls.DuhuGuard:SetText("")
 		else
-			local iEra = 0
-			local pOwner = Players[iPlayer]
-			if pOwner ~= nil then
-				local okE, e = pcall(function() return pOwner:GetCurrentEra() end)
-				if okE and e then iEra = e end
-			end
-			local iBase = 25 * (1 + iEra)
-			Controls.DuhuGuard:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_GUARD", iBase, iBase * 2))
+			local iBase, iExtra = HanDuhuData.GetGuardFormula(iPlayer)
+			Controls.DuhuGuard:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_GUARD", iBase, iExtra))
 		end
 	end
 

@@ -44,7 +44,7 @@ local function BuildList()
 		end)
 	end
 	E.COUNT = #E.LIST
-	E.ERA_COUNT = 11
+	E.ERA_COUNT = (HanChronicleData and HanChronicleData.TIERS and #HanChronicleData.TIERS) or 0
 end
 BuildList()
 
@@ -98,26 +98,6 @@ function E.SaveDone(tbl)
 		end
 	end
 	return true
-end
-
-function E.SaveQueue(q)
-	return true
-end
-
-function E.GetVars()
-	return {}
-end
-
-function E.SaveVars(tbl)
-	return true
-end
-
-function E.Enqueue(id)
-	return false
-end
-
-function E.Dequeue(id)
-	return false
 end
 
 function E.ResetAll()

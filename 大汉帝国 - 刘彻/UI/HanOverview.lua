@@ -662,17 +662,8 @@ local function RenderDuhuPage()
 	local p = Player()
 	local uid = p and p:GetID() or Game.GetActivePlayer()
 
-	-- 都护府 = 已建都护府建筑的城市（与 HUD 计数同一口径）
-	local allDuhuCities = HanDuhuData.GetDuhuCities(uid)
-	local cities = {}
-	do
-		local bid = GameInfoTypes.BUILDING_DUHU
-		for _, it in ipairs(allDuhuCities) do
-			local has = false
-			pcall(function() has = bid ~= nil and it.city:IsHasBuilding(bid) end)
-			if has then cities[#cities + 1] = it end
-		end
-	end
+	-- 都护府 = 已建都护府建筑的城市（与 HUD 计数同一口径；由 HanDuhuData 统一过滤）
+	local cities = HanDuhuData.GetDuhuCities(uid)
 	Controls.DuhuCount:SetText(T("TXT_KEY_HAN_OVW_DUHU_SUM", #cities,
 		HanDuhuData.GetRange(uid)))
 
@@ -800,8 +791,6 @@ end
 --     11 段纪年 × 事件卡（440×176，一行两张）＋ 段末功勋条与来源卡
 --     未发生：整卡压暗，只显示触发条件，不显示功勋值
 --======================================================================================================
-local SCROLL_ERA_COUNT = 11
-
 -- 功勋计数器的显示名（与进度页同源）
 local MERIT_NAME = {
 	WAR_HOU     = "TXT_KEY_HAN_CHRON_SRC_HOU",
@@ -954,6 +943,7 @@ local function RenderScrollPage()
 	local logById, logByEra = ScrollLogIndex()
 
 	local TIERS = HanChronicleData.TIERS or {}
+	local SCROLL_ERA_COUNT = #TIERS
 	local curTier = 0
 	pcall(function() curTier = HanChronicleData.GetChronicleTierIndex() or 0 end)
 

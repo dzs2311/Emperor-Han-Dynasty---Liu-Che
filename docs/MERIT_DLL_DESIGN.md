@@ -22,7 +22,7 @@
 1. **MPDLL 不硬编码汉**：表里没有 `HAN_` 逻辑；引擎只认 `RankType`、`CivType`、规则行。
 2. **MPDLL 不带 Lua**：不新增 `Lua/` 文件；接口是 DB 表 + `CvUnit`/`CvPlayer` 的 Lua 方法。
 3. **DB 管规则，DLL 管状态**：`PTS` 等每局变化的状态不进 DB。
-4. **参数行优先，极少数 Formula**：只有“精英斩首 3/8”这种分档用一条 `LuaFormula`。
+4. **参数行优先，Formula 仅作扩展**：精英斩首 3/8 已改为显式列 `FormulaType='ELITE_KILL'` + `ElitePoints`，不再使用 LuaFormula。
 5. **旧接口不变**：不破坏现有 A1–A5 的列和 Lua 方法；B 组新增独立表和绑定。
 
 ---
@@ -163,6 +163,8 @@ CREATE TABLE IF NOT EXISTS PromotionRankRules (
     Divisor     integer default 0,            -- 输入值除数；0 = 不除
     InputCap    integer default 0,            -- 输入值上限；0 = 不封顶
     CapPerEvent integer default 0,            -- 单次事件得分上限；0 = 不封顶
+    FormulaType text not null default '',     -- 内置公式：'' / ELITE_KILL
+    ElitePoints integer not null default 0,   -- ELITE_KILL：精英目标得分（普通目标用 BasePoints）
     Formula     text default null references LuaFormula(Type),
     Enabled     integer default 1
 );
@@ -177,42 +179,27 @@ CREATE TABLE IF NOT EXISTS PromotionRankRules (
 | `CITY_CAPTURE` | 破城后城市人口 | `BasePoints + Input / Divisor` | `CAPTOR`（入城单位） |
 
 - 最终得分先按 `InputCap` 截断输入，再除、加 `BasePoints`，最后按 `CapPerEvent` 截断。
-- `Formula` 非空时覆盖 `BasePoints/Divisor`，返回整数点数（0 = 不得分）。
+- `FormulaType='ELITE_KILL'` 时：目标单位是该阶梯上出生等级最高的单位（`PromotionRankBirths`
+  中达到该阶梯最大出生等级）得 `ElitePoints`，否则得 `BasePoints`。
+- `Formula` 非空时覆盖 `BasePoints/Divisor`，返回整数点数（0 = 不得分）；优先级低于 `FormulaType`。
 - `Target=UNIT` 时把得分加到 `LadderType` 的点数上；`Target=PLAYER` 时加到玩家计数器 `CounterType`。
 - 城市作为攻击方（城打单位）的路径**不结算**，与现有 Lua 一致（当前 Lua 也没有给城市攻击计功）。
 - `BATTLE_KILL` 只给攻击方（击毁/俘获守方）；守方击毁攻方不给斩首分，与现有 Lua 一致。
 
 汉数据：
 
-| Type | LadderType | EventType | Role | Target | BasePoints | Divisor | InputCap | CapPerEvent | Formula |
-|---|---|---|---|---|---|---|---|---|---|
-| `HAN_MERIT_BATTLE_DAMAGE` | `HAN_MERIT_MIL` | `BATTLE_DAMAGE` | `BOTH` | UNIT | 0 | 25 | 200 | 6 | null |
-| `HAN_MERIT_BATTLE_KILL` | `HAN_MERIT_MIL` | `BATTLE_KILL` | `KILLER` | UNIT | 0 | 0 | 0 | 0 | `FORMULA_HAN_MERIT_KILL_POINTS` |
-| `HAN_MERIT_CITY_CAPTURE` | `HAN_MERIT_MIL` | `CITY_CAPTURE` | `CAPTOR` | UNIT | 15 | 4 | 0 | 0 | null |
-| `HAN_MERIT_FIRST_MERIT` | null | `BATTLE_KILL` | `KILLER` | PLAYER | 1 | 0 | 0 | 0 | null |
+| Type | LadderType | EventType | Role | Target | BasePoints | Divisor | InputCap | CapPerEvent | FormulaType | ElitePoints | Formula |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `HAN_MERIT_BATTLE_DAMAGE` | `HAN_MERIT_MIL` | `BATTLE_DAMAGE` | `BOTH` | UNIT | 0 | 25 | 200 | 6 | '' | 0 | null |
+| `HAN_MERIT_BATTLE_KILL` | `HAN_MERIT_MIL` | `BATTLE_KILL` | `KILLER` | UNIT | 3 | 0 | 0 | 0 | `ELITE_KILL` | 8 | null |
+| `HAN_MERIT_CITY_CAPTURE` | `HAN_MERIT_MIL` | `CITY_CAPTURE` | `CAPTOR` | UNIT | 15 | 4 | 0 | 0 | '' | 0 | null |
+| `HAN_MERIT_FIRST_MERIT` | null | `BATTLE_KILL` | `KILLER` | PLAYER | 1 | 0 | 0 | 0 | '' | 0 | null |
 
 `HAN_MERIT_FIRST_MERIT` 的 `CivType = CIVILIZATION_SP_HAN`，`CounterType = HAN_FIRST_MERIT`。
 
-精英斩首公式（`LuaFormula`，取代原 `KILL_POINTS=3/8` 常量）：
-
-```lua
--- FORMULA_HAN_MERIT_KILL_POINTS
--- 参数：(iAttPlayer, iAttUnit, iDefPlayer, iDefUnit, iDefUnitType, iAttDamage, iDefDamage)
-local _, _, _, _, iDefUnitType = ...
-local info = GameInfo.Units[iDefUnitType]
-if info then
-    if info.Type and info.Type:find("ELITE", 1, true) then return 8 end
-    local pj = info.ProjectPrereq
-    if pj and pj ~= "" and pj ~= "NULL" then return 8 end
-end
-return 3
-```
-
-> 注意：出生等级只认“唯一项目”（`MaxGlobalInstances = 1`），与现有 `BirthRank` 一致；
-> 斩首分沿用现有 `IsEliteType` 的更宽判定（有任意 `ProjectPrereq` 或 Type 含 `ELITE`），两者保持各自语义。
->
-> 2026-12-21：MPDLL 的独立 `LuaFormula` 求值器现在会注入 `GameInfo.Units`（`Type` / `ProjectPrereq`），
-> 这条公式才能在求值器内正常读到单位信息；此前 `GameInfo` 不在求值器环境内，公式会 `pcall` 失败。
+精英斩首：`FormulaType='ELITE_KILL'`，普通目标 `BasePoints=3`，精英目标 `ElitePoints=8`；
+精英判定与出生等级共用 `PromotionRankBirths`（该阶梯最大出生等级）。原 `FORMULA_HAN_MERIT_KILL_POINTS`
+已删除。
 
 ### 2.7 B5 常量去哪了
 
@@ -225,7 +212,7 @@ return 3
 | `DMG_CLAMP = 200` | `PromotionRankRules.InputCap` |
 | `CITY_CAPTURE_BASE = 15` | `PromotionRankRules.BasePoints` |
 | `CITY_CAPTURE_POP_DIVISOR = 4` | `PromotionRankRules.Divisor` |
-| `KILL_POINTS = 3 / ELITE = 8` | `LuaFormula` 公式字符串 |
+| `KILL_POINTS = 3 / ELITE = 8` | `PromotionRankRules.BasePoints / ElitePoints`（`FormulaType='ELITE_KILL'`） |
 | `WEI_MAX = 11` | `PromotionRankCaps` 最后一行 |
 
 ---
@@ -462,7 +449,7 @@ local ladder = GameInfo.PromotionRankLadders["HAN_MERIT_MIL"]
 
 1. **战斗钩子**：必须只在“以单位为攻方”的结算入口调用，避免与城市攻击路径重复/漏算；攻守死亡状态用结算函数的局部变量（`bDefenderDead` 等）而不是事后查单位。
 2. **序列化**：新增 map 字段必须随 DLL 版本号递增；旧档读取走 `uiDllSaveVersion` 判断；多人同步下所有玩家一致。
-3. **LuaFormula**：精英斩首公式在 C++ 战斗上下文中求值，需确认 `GC.GetLuaEvaluatorManager()` 在战斗线程可用（现有 `GetCaptureCityResistanceTurnsChange` 已是同类用法）。
+3. **公式**：精英斩首已改为 C++ 内联判定（`PromotionRankBirths`），不依赖 `LuaFormula`；其余自定义 `Formula` 仍按原机制求值。
 4. **`GameInfo` 索引**：`PromotionRankLadders` 有 `ID` 主键，事件传 `iLadderID`；若自定义表按 ID 索引不可用，则改用 `GetPromotionRankLadderType(iLadderID)` 绑定兜底。
 5. **SQL 加载顺序**：MPDLL 建表必须先于汉插行；汉的等级行必须先于 `Han_Merit.sql` 中的晋升行之后。
 6. **AI 汉**：C++ 钩子覆盖所有玩家；旧 Lua 只处理当前人类玩家，AI 汉会首次获得出生爵位和战斗计功，属于有意修正，需进游戏确认平衡。

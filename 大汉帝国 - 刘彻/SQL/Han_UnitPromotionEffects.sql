@@ -24,7 +24,8 @@ SET RangeAttackNonEnemyTargets = 1,
     RangeAttackNonLethal = 1,
     RangeAttackExperiencePerHit = 3,
     RangeAttackYieldType = 'YIELD_FAITH',
-    RangeAttackYieldFormula = 'FORMULA_HAN_SAKA_DAMAGE_SCALE'
+    RangeAttackYieldFormula = NULL,
+    RangeAttackYieldScale = 'LOG_DAMAGE_ERA'
 WHERE Type = 'PROMOTION_HAN_VASSAL_MOUNTEDXBOW';
 
 -- 九天玄女：可转场到任意己方城市，转场后回满移动力
@@ -52,13 +53,10 @@ SET UnitNameKey = 'TXT_KEY_UNIT_HAN_ELITE_RIDER',
     UnitNamePriority = 1
 WHERE Type = 'PROMOTION_HAN_ELITE_RIDER';
 
--- 乌孙弓骑兵信仰/科研换算公式
-INSERT OR REPLACE INTO LuaFormula (Type, Formula)
-SELECT 'FORMULA_HAN_SAKA_DAMAGE_SCALE',
-    'local iDamage, iEra = ...; return math.ceil(math.log(2 * iDamage + 1)) * (1 + iEra)';
-
 DELETE FROM UnitPromotions_ImprovementTurnEffects
 WHERE PromotionType IN ('PROMOTION_HAN_CROSSBOWMAN', 'PROMOTION_HAN_VASSAL_MOUNTEDXBOW');
+
+DELETE FROM LuaFormula WHERE Type = 'FORMULA_HAN_SAKA_DAMAGE_SCALE';
 
 -- 佽飞射士：丝路驿站产金；汉塞回血并产文化
 INSERT INTO UnitPromotions_ImprovementTurnEffects
@@ -88,8 +86,8 @@ SELECT 'PROMOTION_HAN_CROSSBOWMAN', 'ATTACKER', NULL, 1, 0;
 
 -- 乌孙弓骑兵：按伤害转科研、近战回血、远程加移动力
 INSERT INTO UnitPromotions_BattleEffects
-    (PromotionType, Trigger, BattleType, RequireNotCity, OverflowResearchFormula)
-SELECT 'PROMOTION_HAN_VASSAL_MOUNTEDXBOW', 'ATTACKER', NULL, 1, 'FORMULA_HAN_SAKA_DAMAGE_SCALE';
+    (PromotionType, Trigger, BattleType, RequireNotCity, OverflowResearchScale)
+SELECT 'PROMOTION_HAN_VASSAL_MOUNTEDXBOW', 'ATTACKER', NULL, 1, 'LOG_DAMAGE_ERA';
 
 INSERT INTO UnitPromotions_BattleEffects
     (PromotionType, Trigger, BattleType, RequireNotCity, HealSelf)

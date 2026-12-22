@@ -157,19 +157,16 @@ SELECT 'UNIT_HAN_CROSSBOWMAN', 'HAN_MERIT_MIL', 2;
 INSERT OR REPLACE INTO PromotionRankBirths (UnitType, LadderType, RankOrder)
 SELECT 'UNIT_HAN_VASSAL_MOUNTEDXBOW', 'HAN_MERIT_MIL', 2;
 
--- 精英斩首分：普通 3 / 精英 8（与旧 HanMeritData.IsEliteType 判定一致）
-INSERT OR REPLACE INTO LuaFormula (Type, Formula)
-SELECT 'FORMULA_HAN_MERIT_KILL_POINTS',
-	'local iAttPlayer, iAttUnit, iDefPlayer, iDefUnit, iDefUnitType = ...; local info = GameInfo.Units[iDefUnitType]; if info then if info.ProjectPrereq and info.ProjectPrereq ~= "" then return 8 end; if info.Type and info.Type:find("ELITE", 1, true) then return 8 end end; return 3';
-
 -- 获取规则
+DELETE FROM LuaFormula WHERE Type = 'FORMULA_HAN_MERIT_KILL_POINTS';
+
 INSERT OR REPLACE INTO PromotionRankRules
 	(Type, LadderType, CivType, EventType, Role, Target, CounterType, BasePoints, Divisor, InputCap, CapPerEvent, Formula, Enabled)
 SELECT 'HAN_MERIT_BATTLE_DAMAGE', 'HAN_MERIT_MIL', 'CIVILIZATION_SP_HAN', 'BATTLE_DAMAGE', 'BOTH', 'UNIT', NULL, 0, 25, 200, 6, NULL, 1;
 
 INSERT OR REPLACE INTO PromotionRankRules
-	(Type, LadderType, CivType, EventType, Role, Target, CounterType, BasePoints, Divisor, InputCap, CapPerEvent, Formula, Enabled)
-SELECT 'HAN_MERIT_BATTLE_KILL', 'HAN_MERIT_MIL', 'CIVILIZATION_SP_HAN', 'BATTLE_KILL', 'KILLER', 'UNIT', NULL, 0, 0, 0, 0, 'FORMULA_HAN_MERIT_KILL_POINTS', 1;
+	(Type, LadderType, CivType, EventType, Role, Target, CounterType, BasePoints, Divisor, InputCap, CapPerEvent, FormulaType, ElitePoints, Formula, Enabled)
+SELECT 'HAN_MERIT_BATTLE_KILL', 'HAN_MERIT_MIL', 'CIVILIZATION_SP_HAN', 'BATTLE_KILL', 'KILLER', 'UNIT', NULL, 3, 0, 0, 0, 'ELITE_KILL', 8, NULL, 1;
 
 INSERT OR REPLACE INTO PromotionRankRules
 	(Type, LadderType, CivType, EventType, Role, Target, CounterType, BasePoints, Divisor, InputCap, CapPerEvent, Formula, Enabled)

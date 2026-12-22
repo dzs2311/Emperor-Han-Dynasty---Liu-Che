@@ -201,16 +201,17 @@ local function ShowPromosInner(route, lv)
 	end
 	g_PromoIM:ResetInstances()
 
-	for i = 1, 12 do
+	local nSlots = HanMeritData.MIL_MAX
+	for i = 1, nSlots do
 		local inst = g_PromoIM:GetInstance()
-		local pid = (route == "MIL" or i == 12) and ("PROMOTION_HAN_MIL_" .. i)
+		local pid = (route == "MIL" or i == nSlots) and ("PROMOTION_HAN_MIL_" .. i)
 		                                         or ("PROMOTION_HAN_WU_" .. i)
 		local info = GameInfo.UnitPromotions[pid]
 		if info then
 			IconHookup(info.PortraitIndex, 32, info.IconAtlas, inst.PromoIcon)
 		end
 		-- 第 12 格「列侯」是两条线共用的同一个晋升
-		local tipKey = (i == 12) and ("TXT_KEY_PROMOTION_HAN_MIL_" .. i)
+		local tipKey = (i == nSlots) and ("TXT_KEY_PROMOTION_HAN_MIL_" .. i)
 		                                or ((route == "MIL" and "TXT_KEY_PROMOTION_HAN_MIL_" or "TXT_KEY_PROMOTION_HAN_WU_") .. i)
 		local tipName = Locale.ConvertTextKey(tipKey)
 		local tipHelp = Locale.ConvertTextKey(tipKey .. "_HELP")
@@ -349,7 +350,7 @@ local function Render(u)
 		else
 			Controls.PrimEffect:SetHide(true)
 		end
-		Controls.PrimProg:SetText(d.WU.." / 11")
+		Controls.PrimProg:SetText(d.WU.." / "..HanMeritData.WU_MAX)
 		local nxt=WU_PRICE[d.WU+1]
 		Controls.PrimNext:SetText(nxt and (WuName(d.WU+1).." · [ICON_GOLD] "..nxt) or "MAX")
 		local wuPrice = WU_PRICE[d.WU+1] or 0
@@ -371,13 +372,13 @@ local function Render(u)
 		Controls.SecState:SetText("")
 		Controls.SecWarn:SetText("")
 		Controls.ActionBtn:SetOffsetVal(352,228)
-		Controls.ActionBtn:SetHide(not (d.WU<11))
+		Controls.ActionBtn:SetHide(not (d.WU < HanMeritData.WU_MAX))
 		Controls.ActionLabel:SetText(T("TXT_KEY_HAN_MERIT_BUY"))
 		-- 千夫（7 级）且未折算：折算单独占一个按钮，不再和购爵抢同一个
 		--   —— 原来折算优先，导致 8~11 级根本买不了。
 		if Controls.ActionBtn2 then
 			Controls.ActionBtn2:SetOffsetVal(246,228)
-			Controls.ActionBtn2:SetHide(not (d.WU==7 and d.CONV==0))
+			Controls.ActionBtn2:SetHide(not (d.CAN_CONV == 1))
 			Controls.ActionBtn2:SetToolTipString(T("TXT_KEY_HAN_MERIT_CONVERT_TIP"))
 			if Controls.ActionLabel2 then Controls.ActionLabel2:SetText(T("TXT_KEY_HAN_MERIT_CONVERT")) end
 		end
@@ -401,9 +402,9 @@ local function Render(u)
 		end
 		local nxt=MIL_CUM[d.MIL+1]
 		Controls.PrimProg:SetText(d.PTS.." / "..(nxt or "—"))
-		if d.MIL>=12 then
+		if d.MIL >= HanMeritData.MIL_MAX then
 			Controls.PrimNext:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_HOU_TITLE"))
-		elseif d.MIL>=11 then
+		elseif d.MIL >= HanMeritData.MIL_MAX - 1 then
 			Controls.PrimNext:SetText(T("TXT_KEY_HAN_MERIT_NEXT_LIEHOU"))
 		else
 			Controls.PrimNext:SetText(nxt and (T("TXT_KEY_HAN_MERIT_NEXT").." "..MilName(d.MIL+1)) or "MAX")
@@ -434,7 +435,7 @@ local function Render(u)
 		local show=false; local label=""; local tip=""
 		if d.MIL>0 then
 			tip=T("TXT_KEY_HAN_MERIT_TIP_MIL_LOCKED")
-		elseif d.WU<11 then
+		elseif d.WU < HanMeritData.WU_MAX then
 			tip=T("TXT_KEY_HAN_MERIT_TIP_FREEZE")
 			show=true; label=T("TXT_KEY_HAN_MERIT_BUY")
 		else
@@ -450,7 +451,7 @@ local function Render(u)
 		-- 折算按钮（千夫未折算、且未走军功路线）：与购爵分列两个按钮
 		if Controls.ActionBtn2 then
 			Controls.ActionBtn2:SetOffsetVal(246,446)
-			Controls.ActionBtn2:SetHide(not (d.MIL==0 and d.WU==7 and d.CONV==0))
+			Controls.ActionBtn2:SetHide(not (d.MIL==0 and d.CAN_CONV == 1))
 		Controls.ActionBtn2:SetToolTipString(T("TXT_KEY_HAN_MERIT_CONVERT_TIP"))
 			if Controls.ActionLabel2 then Controls.ActionLabel2:SetText(T("TXT_KEY_HAN_MERIT_CONVERT")) end
 		end
@@ -532,7 +533,7 @@ Controls.ActionBtn:RegisterCallback(Mouse.eLClick,function()
 	local d=GetD(g_Unit)
 	if d.MIL>0 then return end
 	-- 只负责「购爵」；折算改由 ActionBtn2 处理
-	if d.WU<11 then
+	if d.WU < HanMeritData.WU_MAX then
 		LuaEvents.HanMerit_Buy(g_UnitID,d.WU+1)
 	end
 end)
@@ -544,7 +545,7 @@ if Controls.ActionBtn2 then
 		if not g_Unit then return end
 		local d=GetD(g_Unit)
 		if d.MIL>0 then return end
-		if d.WU==7 and d.CONV==0 then
+		if d.CAN_CONV == 1 then
 			LuaEvents.HanMerit_CardAction(g_UnitID)
 		end
 	end)
@@ -854,7 +855,8 @@ local function CkMark(ok) return ok and "✓" or "×" end
 
 local function RenderPick()
 	local isJj = (g_HouSlot == 1)    -- 禁军专属位：封号二选一 + 新建县
-	local groups = HanHou.Candidates(g_HouSlot, 12, 99)
+	-- 候选上限由 PlayerFiefs.EnfeoffMaxGroups / EnfeoffMaxPerGroup 配置（0 = 不限）
+	local groups = HanHou.Candidates(g_HouSlot)
 
 	if not g_PickIM then
 		g_PickIM = InstanceManager:new("HouPickRow", "RowRoot",
@@ -1361,7 +1363,7 @@ end)
 Controls.DbgMilPlus:RegisterCallback(Mouse.eLClick,function()
 	if g_Unit then
 		local d=GetD(g_Unit)
-		g_Unit:GrantPromotionRank(HanMeritData.LADDER_MIL, math.min(12, (d.MIL or 0)+1))
+	g_Unit:GrantPromotionRank(HanMeritData.LADDER_MIL, math.min(HanMeritData.MIL_MAX, (d.MIL or 0)+1))
 	end
 	DbgApply()
 end)
@@ -1371,7 +1373,7 @@ end)
 Controls.DbgWuPlus:RegisterCallback(Mouse.eLClick,function()
 	if g_Unit then
 		local d=GetD(g_Unit)
-		g_Unit:GrantPromotionRank(HanMeritData.LADDER_WU, math.min(11, (d.WU or 0)+1))
+	g_Unit:GrantPromotionRank(HanMeritData.LADDER_WU, math.min(HanMeritData.WU_MAX, (d.WU or 0)+1))
 	end
 	DbgApply()
 end)
