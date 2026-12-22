@@ -29,10 +29,12 @@ local function BuildList()
 				b = { eventType = id, choiceIndex = 2 },
 				scope = row.Scope or "PLAYER",
 			}
-			E.LIST[#E.LIST + 1] = ev
 			E.BY_ID[id] = ev
-			E.BY_ERA[era] = E.BY_ERA[era] or {}
-			table.insert(E.BY_ERA[era], ev)
+			if ev.scope == "PLAYER" then
+				E.LIST[#E.LIST + 1] = ev
+				E.BY_ERA[era] = E.BY_ERA[era] or {}
+				table.insert(E.BY_ERA[era], ev)
+			end
 		end
 	end)
 	if ok then

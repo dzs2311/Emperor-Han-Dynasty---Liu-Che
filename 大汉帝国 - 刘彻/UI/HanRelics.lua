@@ -248,21 +248,6 @@ local function GWTypeIDById(id)
 	return GWTypeNum(num)
 end
 
--- 只确保该宝物对应的馆存在；不再一次建三馆。
-local function EnsureHouseCity(p, id)
-	local i = INDEX[id]
-	local d = i and DEFS[i]
-	if not d then return nil end
-	if p and p.EnsureRelicBuilding then
-		local ok, cityID = pcall(function() return p:EnsureRelicBuilding("HAN_RELICS", id) end)
-		if ok and cityID and cityID >= 0 then
-			local ok2, city = pcall(function() return p:GetCityByID(cityID) end)
-			if ok2 and city then return city end
-		end
-	end
-	return nil
-end
-
 local function FindRelicCity(p, d)
 	if not p or not d or not d.building then return nil end
 	local bid = GameInfoTypes[d.building]
@@ -271,91 +256,6 @@ local function FindRelicCity(p, d)
 		if city:GetNumBuilding(bid) > 0 then return city end
 	end
 	return nil
-end
-
-local function FindHouseCity(p, house)
-	local h = HOUSES[house]
-	if not p or not h then return nil end
-	local bid = GameInfoTypes[h.building]
-	if not bid then return nil end
-	for city in p:Cities() do
-		if city:GetNumBuilding(bid) > 0 then return city end
-	end
-	return nil
-end
-
--- 把某件宝物的杰作放进秘府对应槽位（i-1）
--- 已有同类型杰作则跳过，避免重复创建
-function R.PlaceGreatWork(p, id)
-	local i = INDEX[id]
-	if not i then return false end
-	p = p or Player()
-	local d = DEFS[i]
-
-	local city = EnsureHouseCity(p, id)
-	if not city then
-		print("[Han] Relics: 建筑未建立 " .. tostring(id))
-		return false
-	end
-
-	local house, cls, slot = TargetOf(id)
-	local gwType = GWTypeIDById(id)
-	if not cls or not gwType then
-		print("[Han] Relics: 缺杰作定义 " .. tostring(id))
-		return false
-	end
-
-	local n = (HOUSES[d.house] and HOUSES[d.house].n) or 0
-	-- 该馆任意槽里已有同类型杰作 → 无需处理
-	for s = 0, n - 1 do
-		local okCur, cur = pcall(function() return city:GetBuildingGreatWork(cls, s) end)
-		if okCur and cur and cur >= 0 then
-			local okT, ct = pcall(function() return Game.GetGreatWorkType(cur) end)
-			if okT and ct == gwType then
-				return true
-			end
-		end
-	end
-
-	-- 优先用默认槽位，被占用则找本馆空槽，绝不覆盖其他杰作
-	local freeSlot = nil
-	local okPref, pref = pcall(function() return city:GetBuildingGreatWork(cls, slot) end)
-	if okPref and (pref == nil or pref < 0) then
-		freeSlot = slot
-	else
-		for s = 0, n - 1 do
-			local okCur, cur = pcall(function() return city:GetBuildingGreatWork(cls, s) end)
-			if okCur and (cur == nil or cur < 0) then
-				freeSlot = s
-				break
-			end
-		end
-	end
-	if not freeSlot then
-		print("[Han] Relics: 建筑槽位已满 " .. tostring(id))
-		return false
-	end
-
-	-- 创建杰作实例
-	local okNew, idx = pcall(function()
-		-- 必须点号：Method 的 C++ 实现从参数 1 开始读，冒号会多传 self
-		return Game.CreateGreatWork(gwType, p:GetID(), p:GetCurrentEra(),
-			Locale.ConvertTextKey("TXT_KEY_HAN_GW_CREATOR"))
-	end)
-	if not okNew or not idx or idx < 0 then
-		print("[Han] Relics: 杰作创建失败 " .. tostring(id))
-		return false
-	end
-
-	local okSet, setRes = pcall(function()
-		city:SetBuildingGreatWork(cls, freeSlot, idx)
-		return city:GetBuildingGreatWork(cls, freeSlot)
-	end)
-	if not okSet or setRes ~= idx then
-		print("[Han] Relics: 杰作入槽失败 " .. tostring(id))
-		return false
-	end
-	return true
 end
 
 -- 按宝物 id 查杰作实例索引（弹窗显示用）；没有则返回 -1
@@ -380,108 +280,19 @@ function R.GreatWorkIndexOf(id)
 	return -1
 end
 
--- 有 GreatWorkCount 的建筑类列表（整理时只扫这些，避免遍历上百个建筑类）
-local g_GWClasses = nil
-local function GWClassList()
-	if g_GWClasses then return g_GWClasses end
-	g_GWClasses = {}
-	local ok = pcall(function()
-		for row in GameInfo.Buildings() do
-			local n = row.GreatWorkCount
-			if n and n > 0 then
-				local cid = GameInfoTypes[row.BuildingClass]
-				if cid then
-					local isOurs = (row.Type == MIFU_BUILDING)
-						or (row.Type == "BUILDING_HAN_QILIN")
-						or (row.Type == "BUILDING_HAN_SHANGFANG")
-					g_GWClasses[#g_GWClasses + 1] = { cls = cid, n = n,
-					                                  isMifu = isOurs }
-				end
-			end
-		end
-	end)
-	if not ok then g_GWClasses = {} end
-	return g_GWClasses
-end
-
--- 整理：收回散落各处的汉家宝物，按收藏顺序重排秘府
--- 返回收回的件数
+-- 整理：由 C++ 收回散落各处的汉家宝物并按收藏顺序重排秘府
 function R.Tidy()
 	local p = Player()
-	if not p then return 0, false end
-	if R.Count() == 0 then return 0, false end
-
-	if p.EnsureRelicBuildings then
-		pcall(function() p:EnsureRelicBuildings("HAN_RELICS") end)
-	end
-
-	-- 我方杰作类型 → 宝物序号
-	local ours = {}
-	for i = 1, #DEFS do
-		local t = GWTypeIDById(DEFS[i].id)
-		if t then ours[t] = i end
-	end
-
-	-- 1) 扫描所有城市的杰作槽，收集我方杰作，清掉非秘府里的
-	local found = {}         -- [宝物序号] = 杰作 index
-	local moved = 0
-	local okScan = pcall(function()
-		for c in p:Cities() do
-			for _, ent in ipairs(GWClassList()) do
-				for slot = 0, ent.n - 1 do
-					local idx = c:GetBuildingGreatWork(ent.cls, slot)
-					if idx and idx >= 0 then
-						local gt = Game.GetGreatWorkType(idx)
-						local i = gt and ours[gt]
-						if i then
-							found[i] = idx
-							if not ent.isMifu then
-								c:SetBuildingGreatWork(ent.cls, slot, -1)
-								moved = moved + 1
-							end
-						end
-					end
-				end
-			end
-		end
-	end)
-	if not okScan then return 0, false end
-
-	-- 2) 清空三馆所有槽位，准备按序重排
-	pcall(function()
-		for _, house in ipairs(HOUSE_ORDER) do
-			local city = FindHouseCity(p, house)
-			local c = HouseCls(house)
-			if city and c then
-				for slot = 0, HOUSES[house].n - 1 do
-					city:SetBuildingGreatWork(c, slot, -1)
-				end
-			end
-		end
-	end)
-
-	-- 3) 按收藏顺序填回各馆本槽；缺实例的补建
-	for i = 1, #DEFS do
-		local d = DEFS[i]
-		if R.Has(d.id) then
-			local gw = found[i]
-			local _, cls, slot = TargetOf(d.id)
-			local city = FindRelicCity(p, d)
-			if gw and cls and city then
-				pcall(function() city:SetBuildingGreatWork(cls, slot, gw) end)
-			else
-				R.PlaceGreatWork(p, d.id)
-			end
-		end
-	end
-
+	if not p or not p.TidyRelics then return 0, false end
+	local ok, moved = pcall(function() return p:TidyRelics("HAN_RELICS") end)
+	if not ok or type(moved) ~= "number" then return 0, false end
 	print(string.format("[Han] Relics: 整理秘府，收回 %d 件", moved))
 	pcall(function() LuaEvents.HanRelics_Changed() end)
 	return moved, true
 end
 
 --==========================================================================================================================
--- 获得
+-- 获得（杰作创建与入槽由 C++ PlayerRelic 处理）
 --==========================================================================================================================
 function R.Grant(id)
 	local i = INDEX[id]
@@ -489,45 +300,17 @@ function R.Grant(id)
 		print("[Han] Relics: 未知宝物 " .. tostring(id))
 		return false
 	end
-	if R.Has(id) then
-		return true                     -- 已拥有，幂等
-	end
 	local p = Player()
-	if not p then return false end
-
-	-- 先只开该宝物对应的馆，再落杰作，最后记账。
-	if not EnsureHouseCity(p, id) then
-		print("[Han] Relics: 对应建筑未建立 " .. tostring(id))
-		return false
-	end
-
-	-- 先落杰作，再记账：这样即使杰作失败也能看出问题。
-	local okPlace, placed = pcall(R.PlaceGreatWork, p, id)
-	if not okPlace or not placed then
-		print("[Han] Relics: 杰作入库失败，不记为已拥有 " .. tostring(id))
-		return false
-	end
-
-	local okGrant = false
-	if p.GrantRelic then
-		local ok, res = pcall(function() return p:GrantRelic("HAN_RELICS", id) end)
-		okGrant = ok and res == true
-	end
-	if not okGrant then
+	if not p or not p.GrantRelic then return false end
+	local ok, res = pcall(function() return p:GrantRelic("HAN_RELICS", id) end)
+	if not ok or res ~= true then
 		print("[Han] Relics: 状态写入失败 " .. tostring(id))
 		return false
 	end
 	print(string.format("[Han] Relics: 获得 %s（%s），共 %d 件",
 		id, R.Name(id), R.Count()))
-	-- 珍宝入库给「奇观完成」那一档的音效：
-	-- 库存里没有「获得宝物」专用键，奇观完成是最贴近「珍贵藏品到手」的一个。
-	-- 本文件会被 HanRelicPopup 之类没 include HanChronicleData 的 Context 复用，
-	-- 所以这里只调引擎接口，不依赖任何我们自己的模块。
 	pcall(function() Events.AudioPlay2DSound("AS2D_INTERFACE_WONDER_COMPLETED") end)
 	pcall(function() LuaEvents.HanRelics_Changed() end)
-
-	-- 弹原版杰作窗（HanRelicPopup）。Events are Context 间唯一的通信方式。
-	-- 弹窗只需要宝物 id；实例索引仅用于取「创作者」，取不到也不影响显示
 	local gwIdx = R.GreatWorkIndexOf(id)
 	print(string.format("[Han] Relics: 弹窗 %s (index=%s)", tostring(id), tostring(gwIdx)))
 	pcall(function() LuaEvents.HanRelics_ShowGreatWork(id, gwIdx) end)

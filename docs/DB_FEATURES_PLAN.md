@@ -2,7 +2,7 @@
 
 > 写于 2026-12-15。配合 `HANDOVER.md` 阅读。
 > 定位：把现在"Lua 字面量 + ScriptData 字符串"的功能，逐项落到「DB 内容 + DLL 状态 + 开关」。
-> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5、D（D-1/D-2/D-3；D-4 城级事件 UI 未做）、E1/E3a/E3b、F1、F2、单位晋升效果首批、城邦首次见面/任务、都护府剩余规则、编年事件规则已落地。
+> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5、D（D-1/D-2/D-3；D-4 城级事件 UI 未做）、E1/E3a/E3b、F1、F2、单位晋升效果首批、城邦首次见面/任务、都护府剩余规则、编年事件规则已落地；G 组「遗物杰作/整理」「单位动作（天子剑轨道空投）」已迁入 DB/DLL，其余 Lua 玩法收尾见 P6。
 > 统一开关：`HAN_MOD_OPTIONS`（不设子开关）。
 >
 > **v2 修订**：上一版把功能都塞进一套平行的 `Mod*` 表，是过度设计。本版改成——
@@ -101,14 +101,15 @@
 | F3 | 全部面板 / HUD / 弹窗 | — | 留在 Lua（22 个 `.lua` + 20 个 `.xml`） | — | 不动 |
 
 **当前实际：** 已落地挂靠表/子表 3 张（`UnitPromotions_BuildingInflictDamage`、`UnitPromotions_Rank`、`Policy_BuildingCityAuraRange`）、
-通用独立表 33 张：B 组 `PromotionRank*` 5 张；C 组 `Building_CityAuras`、`Building_CityAuraSource`、
+通用独立表 34 张：B 组 `PromotionRank*` 5 张；C 组 `Building_CityAuras`、`Building_CityAuraSource`、
 `BuildingCityAura_ClaimRules`、`BuildingCityAura_ClaimCaps`、`BuildingCityAura_Yields`、
 `BuildingCityAura_SourceModifiers`、`BuildingCityAura_TargetModifiers`、`CityStateRelationTiers` 共 8 张；
 E 组 `PlayerChronicles`、`PlayerChronicle_Counters`、`PlayerChronicle_Tiers`、`PlayerChronicle_TierValues`、
 `PlayerChronicle_TierPolicies`、`PlayerChronicle_LegacyKeys` 6 张；E3b 的 `PolicySlotSets`、`PolicySlotSet_Options`、
 `PolicySlotSet_Unlocks`、`PolicySlotSet_Baseline`、`PolicySlotSet_TurnEffects`、`PolicySlotSet_PromotionSync`、
 `PolicySlotSet_LegacyKeys` 共 7 张；F1 的 `PlayerFiefs`、`PlayerFief_LegacyKeys` 共 2 张；
-F2 的 `PlayerRelics`、`PlayerRelic_Items`、`PlayerRelic_Themes`、`PlayerRelic_Yields`、`PlayerRelic_Effects` 共 5 张。
+F2 的 `PlayerRelics`、`PlayerRelic_Items`、`PlayerRelic_Themes`、`PlayerRelic_Yields`、`PlayerRelic_Effects` 共 5 张；
+G 组 `UnitActions` 1 张。
 另事件 D 组 `ModEvents`、`ModEvent_Choices`、`ModEventChoice_Yields`、`ModEventChoice_CostYields`、
 `ModEventChoice_Flavors`、`ModEvent_BuildingClasses`、`ModEvent_RequiredResources`、`ModEvent_LegacyKeys`
 共 8 张已落地。
@@ -227,6 +228,7 @@ C 组的维护费与城防不再挂 `BUILDING_HAN_DUHU_UPKEEP` / `BUILDING_HAN_D
 - 单位晋升效果首批：`UnitPromotions_ImprovementTurnEffects`、`UnitPromotions_BattleEffects`
 - D：`ModEvents`、`ModEvent_Choices`、`ModEventChoice_Yields`、`ModEventChoice_CostYields`、
   `ModEventChoice_Flavors`、`ModEvent_BuildingClasses`、`ModEvent_RequiredResources`、`ModEvent_LegacyKeys`
+- G：`UnitActions`
 
 > **2026-12-22 更新**：D 组事件系统已按
 > [`EVENTS_DLL_DESIGN.md`](<EVENTS_DLL_DESIGN.md>) 落地（D-1/D-2/D-3），表族为
@@ -458,6 +460,10 @@ CREATE TABLE ModEvent_Effect (
   - 无头验证：首件宝物只开对应馆、T01/T05/T02 分别开洛阳武库/麒麟阁/尚方、
     T01 进麒麟阁被拒、普通杰作进洛阳武库被拒、T01 进普通建筑被拒、
     `Tidy` 修复、`HANBOX=` 迁移、主题文化计算、多产出（快乐/伟人点/旅游/建筑类产出）验证。
+  - 2026-12-22 收尾：`PlayerRelic::Grant` / `GrantItem` 现在直接从 `PlayerRelic_Items`
+    读取 `BuildingType` / `SlotIndex` / `GreatWorkType` / `CreatorKey`，创建并放入真杰作；
+    `PlayerRelic::Tidy` 迁入 C++，Lua `HanRelics.Grant` / `Tidy` 改为薄封装；
+    修复事件宝物选项只写状态不建杰作的问题。
 
 - F1 校验收尾已实现（已提交）：
   - MPDLL：`PlayerFiefs` 直接增加 `ValidateImprovementType`、`RankLadder`、`MaintainRank`；
@@ -493,6 +499,21 @@ CREATE TABLE ModEvent_Effect (
     都护府首都/傀儡/范围限制与傀儡/占领清理、训练/建造/买地产出触发、
     自建城/伟人/盟友/世界奇观/国家奇观/精英项目编年计数、城市征服计 `WAR_CITY` 且赠予不计、
     原有编年/政策槽位/封侯/单位晋升回归、20 回合与 90 回合回归。
+
+### P6 · 剩余 Lua 玩法收尾（进行中）
+
+- 已完成：
+  - 遗物杰作创建/整理迁入 C++ `PlayerRelic::Grant` / `Tidy`；`PlayerRelic_Items.CreatorKey` 提供杰作创作者文本键。
+  - 单位动作 DB/DLL：`DB/API/UnitAction.sql` 建 `UnitActions`，`CvUnitActions` 提供
+    `IsAvailable` / `CanDo` / `IsTargetValid` / `GetTargets` / `Do` / AI 回合入口；
+    `Lua/Han Unit Buttons.lua` 改为从 `GameInfo.UnitActions` 生成按钮并调用 C++；
+    汉数据 `SQL/Han_UnitActions.sql` 配置 `HAN_ORBITAL_DROP`（承影机甲轨道空投）。
+    诸葛元戎弩转化不再需要，未配置。
+- 待做：
+  - 封侯/侯国：`Candidates` / `CanEnfeoff` / `Enfeoff` / `Repair` / `Strip` 及 `JUN` 郡县表迁入 DB/DLL。
+  - 编年：`WAR_LEVEL` / `WAR_HOU` 计数、`MigrateLegacy` / `SyncWonders` / `SyncCities` 迁入 C++。
+  - 都护府：傀儡/非汉/旧载体建筑清理与城防缓存刷新迁入 C++。
+  - 删除死 Lua 与旧回退；D-4 城级事件 UI；`Policies.ChroniclePointsRequired` / `Buildings.Subject*Formula`。
 
 ---
 

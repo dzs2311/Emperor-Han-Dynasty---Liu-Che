@@ -529,6 +529,9 @@ D-1 / D-2 / D-3 已实现；D-4（城级事件 UI）未做。实现位置：
 - 每次玩家/城市回合结束以及手动 `CheckModEvents` / `CheckModCityEvents` 后都会保存状态，
   保证冷却递减、随机累计（`INCREMENT`）、持续时间到期等未触发事件的改动不会丢失。
 - City 绑定在草案之外增加 `CheckModCityEvents`，用于手动检查并弹出该城事件。
+- 事件宝物选项经 `PlayerRelic::GrantItem` 结算；`PlayerRelic::Grant` 现在按
+  `PlayerRelic_Items` 的 `BuildingType` / `SlotIndex` / `GreatWorkType` / `CreatorKey`
+  创建并放入杰作，`PlayerRelic::Tidy` 提供 C++ 整理入口，Lua `HanRelics` 只保留薄封装。
 
 验证结果：`han_mod_events_test`、`han_mod_events_legacy_test`、`han_mod_events_data_test`、
 `han_mod_events_mechanics_test`、`han_mod_events_duration_setup/check`、
