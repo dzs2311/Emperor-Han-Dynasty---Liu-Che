@@ -209,6 +209,11 @@
 			<Text>[ICON_HAN_DUHU]都护府</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_HAN_OVW_DUHU_UPKEEP_TOTAL">
+			<Text>[ICON_GOLD] 都护府维护费合计 −{1_Num} [ICON_GOLD]/回合</Text>
+		</Row>
+
+
 		<Row Tag="TXT_KEY_HAN_OVW_DUHU_SUM">
 			<Text>[ICON_HAN_DUHU]都护府 {1_Num} 座　辖区半径 {2_Num} 格</Text>
 		</Row>

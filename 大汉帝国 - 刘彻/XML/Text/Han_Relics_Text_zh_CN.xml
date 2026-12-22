@@ -2,12 +2,21 @@
 <GameData>
 	<Language_zh_CN>
 		<!-- 秘府建筑 -->
+		<Row Tag="TXT_KEY_POLICY_SP_HAN_RELIC_COMPLETE">
+			<Text>十件齐聚</Text>
+		</Row>
+
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU">
 			<Text>洛阳武库</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_QUOTE">
+			<Text>收藏汉家三件国宝：赤帝子斩蛇剑、王莽头、受命于天玺。</Text>
+		</Row>
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_HELP">
-			<Text>收藏汉家三件国宝：赤帝子斩蛇剑、王莽头、受命于天玺。[NEWLINE][ICON_BULLET]每件宝物提供基础[ICON_CULTURE]文化与[ICON_TOURISM]旅游。[NEWLINE][ICON_BULLET]三宝齐聚时额外获得[ICON_CULTURE]文化 +4、[ICON_PEACE]信仰 +2、[ICON_HAPPINESS_1]快乐 +1、[ICON_GREAT_PEOPLE]伟人点 +10%。[NEWLINE][ICON_BULLET]武库内杰作[ICON_TOURISM]旅游 +50%。[NEWLINE][ICON_BULLET]十件齐藏时，此馆额外 +1 [ICON_CULTURE]文化、+1 [ICON_SCIENCE]科研。[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。</Text>
+			<Text>每件提供基础[ICON_CULTURE]文化与[ICON_TOURISM]旅游；三宝齐聚额外 +4[ICON_CULTURE]文化、+2[ICON_PEACE]信仰、+1[ICON_HAPPINESS_1]快乐、+10%[ICON_GREAT_PEOPLE]伟人点；馆内杰作[ICON_TOURISM]旅游 +50%；十件齐藏时此馆额外 +1[ICON_CULTURE]文化、+1[ICON_SCIENCE]科研；[ICON_DIPLOMATIC_PRESTIGE]威望 +1，可多维持 1 个同盟城邦。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_PEDIA">
@@ -15,7 +24,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_STRATEGY">
-			<Text>洛阳武库由[ICON_HAN_CHRON]编年事件中获得宝物时自动设立，不可建造。三件国宝皆为杰作，宜早集。</Text>
+			<Text>洛阳武库由[ICON_HAN_CHRON]编年事件中获得宝物时自动设立，不可建造。收藏赤帝子斩蛇剑、王莽头、传国玉玺三件国宝，皆为杰作，宜早集。</Text>
 		</Row>
 
 		<!-- 十件杰作名（与原版杰作列表对应） -->
@@ -90,8 +99,12 @@
 			<Text>麒麟阁</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_QUOTE">
+			<Text>收藏武帝开边四件信物：苏武持节、铜虎符、祭天金人、泗水捞鼎。</Text>
+		</Row>
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_HELP">
-			<Text>收藏武帝开边四件信物：苏武持节、铜虎符、祭天金人、泗水捞鼎。[NEWLINE][ICON_BULLET]每件宝物提供基础[ICON_CULTURE]文化与[ICON_TOURISM]旅游。[NEWLINE][ICON_BULLET]四件同代，主题加成 +3 [ICON_CULTURE]文化、+2 [ICON_SCIENCE]科研、+2 [ICON_GOLDEN_AGE]黄金时代进度。[NEWLINE][ICON_BULLET]阁内杰作[ICON_TOURISM]旅游 +50%。[NEWLINE][ICON_BULLET]十件齐藏时，此馆额外 +1 [ICON_CULTURE]文化、+1 [ICON_SCIENCE]科研。[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。</Text>
+			<Text>每件提供基础[ICON_CULTURE]文化与[ICON_TOURISM]旅游；四件同代额外 +3[ICON_CULTURE]文化、+2[ICON_SCIENCE]科研、+2[ICON_GOLDEN_AGE]黄金时代进度；阁内杰作[ICON_TOURISM]旅游 +50%；十件齐藏时此馆额外 +1[ICON_CULTURE]文化、+1[ICON_SCIENCE]科研；[ICON_DIPLOMATIC_PRESTIGE]威望 +1，可多维持 1 个同盟城邦。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_PEDIA">
@@ -99,15 +112,19 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_STRATEGY">
-			<Text>麒麟阁由[ICON_HAN_CHRON]编年事件中获得宝物时自动设立，不可建造。四件信物同属武帝一朝，集齐可触发同代主题。</Text>
+			<Text>麒麟阁由[ICON_HAN_CHRON]编年事件中获得宝物时自动设立，不可建造。收藏苏武持节、铜虎符、祭天金人、泗水捞鼎四件信物，同属武帝一朝，集齐可触发同代主题。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG">
 			<Text>尚方</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_QUOTE">
+			<Text>收藏汉家三件御用器物：素纱襌衣、长信宫灯、玉匣金缕。</Text>
+		</Row>
+
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_HELP">
-			<Text>收藏汉家三件御用器物：素纱襌衣、长信宫灯、玉匣金缕。[NEWLINE][ICON_BULLET]每件宝物提供基础[ICON_CULTURE]文化与[ICON_TOURISM]旅游。[NEWLINE][ICON_BULLET]三件跨越三代，主题加成 +3 [ICON_CULTURE]文化、+2 [ICON_SCIENCE]科研、+3 [ICON_GOLD]金钱。[NEWLINE][ICON_BULLET]尚方内杰作[ICON_TOURISM]旅游 +50%。[NEWLINE][ICON_BULLET]十件齐藏时，此馆额外 +1 [ICON_CULTURE]文化、+1 [ICON_SCIENCE]科研。[NEWLINE][ICON_DIPLOMATIC_PRESTIGE] 威望 +1：可多维持 1 个同盟城邦。</Text>
+			<Text>每件提供基础[ICON_CULTURE]文化与[ICON_TOURISM]旅游；三件跨三代额外 +3[ICON_CULTURE]文化、+2[ICON_SCIENCE]科研、+3[ICON_GOLD]金钱；尚方内杰作[ICON_TOURISM]旅游 +50%；十件齐藏时此馆额外 +1[ICON_CULTURE]文化、+1[ICON_SCIENCE]科研；[ICON_DIPLOMATIC_PRESTIGE]威望 +1，可多维持 1 个同盟城邦。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_PEDIA">
@@ -115,7 +132,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_STRATEGY">
-			<Text>尚方由[ICON_HAN_CHRON]编年事件中获得宝物时自动设立，不可建造。三件器物分属三代，集齐可触发异代主题。</Text>
+			<Text>尚方由[ICON_HAN_CHRON]编年事件中获得宝物时自动设立，不可建造。收藏素纱襌衣、长信宫灯、玉匣金缕三件御用器物，分属三代，集齐可触发异代主题。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_QILIN_THEME_1">

@@ -668,6 +668,21 @@ local function RenderDuhuPage()
 	Controls.DuhuClip:CalculateInternalSize()
 	Controls.DuhuClip:SetScrollValue(0)
 
+	-- 都护府维护费合计（每城 GetBuildingCityAuraUpkeep 之和）
+	local iTotalUpkeep = 0
+	local pUpkeep = Players[uid]
+	if pUpkeep and pUpkeep.GetBuildingCityAuraUpkeep then
+		for _, it in ipairs(cities) do
+			local ok, v = pcall(function()
+				return pUpkeep:GetBuildingCityAuraUpkeep("HAN_DUHU", it.city:GetID())
+			end)
+			if ok and type(v) == "number" then iTotalUpkeep = iTotalUpkeep + v end
+		end
+	end
+	if Controls.DuhuUpkeepTotal then
+		Controls.DuhuUpkeepTotal:SetText(T("TXT_KEY_HAN_OVW_DUHU_UPKEEP_TOTAL", iTotalUpkeep))
+	end
+
 	local stats = HanDuhuData.GetRelationStats(uid)
 	Controls.RelAlly:SetText(T("TXT_KEY_HAN_OVW_REL_ALLY", stats.ally))
 	Controls.RelFriend:SetText(T("TXT_KEY_HAN_OVW_REL_FRIEND", stats.friend))

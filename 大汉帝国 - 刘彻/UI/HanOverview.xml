@@ -184,7 +184,8 @@
 			<Label ID="RelAlly" Anchor="L,T" Offset="540,140" Size="200,18" ColorSet="Beige_Black_Alpha"/>
 			<Label ID="RelFriend" Anchor="L,T" Offset="540,164" Size="200,18" ColorSet="Beige_Black_Alpha"/>
 			<Label ID="RelNeutral" Anchor="L,T" Offset="540,188" Size="200,18" ColorSet="Beige_Black_Alpha"/>
-			<Label ID="RelHostile" Anchor="L,T" Offset="540,212" Size="200,18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="RelHostile" Anchor="L,T" Offset="540,212" Size="200,18" ColorSet="Beige_Black_Alpha"/>
+			<Label ID="DuhuUpkeepTotal" Anchor="L,T" Offset="540,236" Size="400,18" ColorSet="Beige_Black_Alpha"/>
 		</Container>
 
 		<!-- ==================== 页五：侯国 ==================== -->

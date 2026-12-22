@@ -650,3 +650,11 @@ CREATE TABLE ModEvent_Effect (
 - `PromotionRank*` 5 张独立表改为复数；
 - `Building_CityAuras` / `CityStateRelationTiers` 改为复数；
 - 同步更新了 SQL、C++ `SelectAll` 表名、`GameInfo` 读取、文档、部署与测试库。
+- 三馆主题/十件齐藏加成新增显示用假政策（`POLICY_SP_HAN_RELIC_SANBAO/KAIBIAN/QYONG/COMPLETE`），
+  镜像到 `Policy_BuildingClassYieldChanges` / `Policy_BuildingClassHappiness` / `Policy_BuildingClassTourismModifiers`，
+  供 SP 建筑 tooltip 提示（不实际授予）；玩家级快乐/伟人点等无法用建筑类政策表达，仍留在说明与总览提示中。
+- `TXT_KEY_BUILDING_DUHU_HELP` 补维护费公式（领护名次 + 5 × 当前时代）；总览「都护」页新增维护费合计行。
+- MPDLL 新增通用接口 `CvPlayer:GetBuildingExtraHelp(buildingType, cityID)`（数据表 `BuildingCityAura_TooltipLines`），
+  SP 的 `GetHelpTextForBuilding` 末尾追加其返回行；同时修正 SP `policyFilter` 在玩家采用意识形态后会隐藏无分支政策的问题。
+- 秘府落成弹窗（原版 `WonderPopup`）：三馆 `Help` 文本精简（避免 120px 底部面板溢出），宝物名清单移入
+  `Buildings.Quote`；三馆插画换 1024×512 并设 `WonderSplashAnchor='C,T'`，避免动画缩回 768×384 后显得偏小。

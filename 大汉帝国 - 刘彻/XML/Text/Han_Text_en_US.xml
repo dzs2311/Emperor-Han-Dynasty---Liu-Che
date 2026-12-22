@@ -225,8 +225,17 @@
 			<Text>[ICON_HAN_DUHU]Protectorate</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_HAN_DUHU_TOOLTIP_UPKEEP">
+			<Text>[ICON_GOLD] This city's upkeep: -{1_Num} [ICON_GOLD]/turn</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_TOOLTIP_CLAIMS">
+			<Text>[ICON_BULLET] This city protects {1_Num} targets</Text>
+		</Row>
+
+
 		<Row Tag="TXT_KEY_BUILDING_DUHU_HELP">
-			<Text>[ICON_HAN_DUHU]The Protectorate can only be built in a non-capital city within 10 tiles of an [ICON_CITY_STATE]City-State capital.[NEWLINE][ICON_BULLET]+1 City Level for this city.[NEWLINE][ICON_BULLET]Allied City-States in range become [COLOR_POSITIVE_TEXT][ICON_HAN_VASSAL]vassals[ENDCOLOR].[NEWLINE][ICON_BULLET]Whenever this city completes a building, trains a unit or buys a tile, each vassal pays out once:[NEWLINE][ICON_CULTURE]Culture +4, [ICON_FOOD]Food +4, [ICON_PRODUCTION]Production +4, rising with era; Food and Production scale further with the City-State's population and unit count.[NEWLINE][ICON_BULLET]At most 5 [COLOR_POSITIVE_TEXT][ICON_HAN_SUBJECT]client cities[ENDCOLOR] (puppets) may be held; each pays [ICON_RESEARCH]Science +3 and [ICON_GOLD]Gold +3, also rising with era and population.[NEWLINE][ICON_BULLET]Protected City-States and client cities gain +25 [ICON_STRENGTH]City Defense per protected city (multiple claims stack).[NEWLINE][ICON_BULLET]Each vassal and each client city costs [ICON_GOLD]gold upkeep; higher rank and later era cost more.[NEWLINE][ICON_BULLET]Grants 1 [COLOR_POSITIVE_TEXT]Cifei Archer[ENDCOLOR] when completed.</Text>
+			<Text>[ICON_HAN_DUHU]The Protectorate can only be built in a non-capital city within 10 tiles of an [ICON_CITY_STATE]City-State capital.[NEWLINE][ICON_BULLET]+1 City Level for this city.[NEWLINE][ICON_BULLET]Allied City-States in range become [COLOR_POSITIVE_TEXT][ICON_HAN_VASSAL]vassals[ENDCOLOR].[NEWLINE][ICON_BULLET]Whenever this city completes a building, trains a unit or buys a tile, each vassal pays out once:[NEWLINE][ICON_CULTURE]Culture +4, [ICON_FOOD]Food +4, [ICON_PRODUCTION]Production +4, rising with era; Food and Production scale further with the City-State's population and unit count.[NEWLINE][ICON_BULLET]At most 5 [COLOR_POSITIVE_TEXT][ICON_HAN_SUBJECT]client cities[ENDCOLOR] (puppets) may be held; each pays [ICON_RESEARCH]Science +3 and [ICON_GOLD]Gold +3, also rising with era and population.[NEWLINE][ICON_BULLET]Protected City-States and client cities gain +25 [ICON_STRENGTH]City Defense per protected city (multiple claims stack).[NEWLINE][ICON_BULLET]Each vassal and each client city costs [ICON_GOLD]gold upkeep (claim rank + 5 × current era); higher rank and later era cost more.[NEWLINE][ICON_BULLET]Grants 1 [COLOR_POSITIVE_TEXT]Cifei Archer[ENDCOLOR] when completed.</Text>
 		</Row>
 
 		<!--[NEWLINE][ICON_BULLET]When an allied City-State grows in population or trains a military unit, Cultural/Maritime/Militaristic/Mercantile/Religious City-States grant this city [ICON_CULTURE]Culture/[ICON_FOOD]Food/[ICON_PRODUCTION]Production/[ICON_GOLD]Gold/[ICON_PEACE]Faith respectively. -->

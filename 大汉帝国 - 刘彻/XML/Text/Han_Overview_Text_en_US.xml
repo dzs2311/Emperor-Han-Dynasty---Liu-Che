@@ -209,6 +209,11 @@
 			<Text>[ICON_HAN_DUHU]Protectorates</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_HAN_OVW_DUHU_UPKEEP_TOTAL">
+			<Text>[ICON_GOLD] Total Protectorate upkeep: -{1_Num} [ICON_GOLD]/turn</Text>
+		</Row>
+
+
 		<Row Tag="TXT_KEY_HAN_OVW_DUHU_SUM">
 			<Text>[ICON_HAN_DUHU]Protectorates {1_Num} range {2_Num} tiles</Text>
 		</Row>

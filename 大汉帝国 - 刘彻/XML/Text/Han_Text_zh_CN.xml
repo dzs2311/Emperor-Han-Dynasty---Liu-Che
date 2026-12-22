@@ -225,8 +225,17 @@
 			<Text>[ICON_HAN_DUHU]都护府</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_HAN_DUHU_TOOLTIP_UPKEEP">
+			<Text>[ICON_GOLD] 本城维护费 −{1_Num} [ICON_GOLD]/回合</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_TOOLTIP_CLAIMS">
+			<Text>[ICON_BULLET] 本城领护 {1_Num} 处</Text>
+		</Row>
+
+
 		<Row Tag="TXT_KEY_BUILDING_DUHU_HELP">
-			<Text>[ICON_HAN_DUHU]都护府只能建在[ICON_CITY_STATE]城邦首都 10 格内的非首都城市。[NEWLINE][ICON_BULLET]本城城市等级 +1。[NEWLINE][ICON_BULLET]范围内的同盟城邦成为[COLOR_POSITIVE_TEXT][ICON_HAN_VASSAL]藩属[ENDCOLOR]。[NEWLINE][ICON_BULLET]本城建成建筑、训练单位或购地时，每领护一处藩属便结算一次：[NEWLINE][ICON_CULTURE]文化 +4、[ICON_FOOD]食物 +4、[ICON_PRODUCTION]产能 +4，随时代增长；食物与产能再按城邦的人口、单位规模加成。[NEWLINE][ICON_BULLET]最多领护 5 座[COLOR_POSITIVE_TEXT][ICON_HAN_SUBJECT]属国[ENDCOLOR]（内属傀儡城），结算时每处提供 [ICON_RESEARCH]科研 +3、[ICON_GOLD]金钱 +3，同样随时代与人口增长。[NEWLINE][ICON_BULLET]受护的城邦与属国每处 +25 [ICON_STRENGTH]城防（多处领护叠加）。[NEWLINE][ICON_BULLET]每领护一处藩属或属国各计 [ICON_GOLD]维护费，名次越前、时代越晚越贵。[NEWLINE][ICON_BULLET]建成时附赠 1 队[COLOR_POSITIVE_TEXT]佽飞射士[ENDCOLOR]。</Text>
+			<Text>[ICON_HAN_DUHU]都护府只能建在[ICON_CITY_STATE]城邦首都 10 格内的非首都城市。[NEWLINE][ICON_BULLET]本城城市等级 +1。[NEWLINE][ICON_BULLET]范围内的同盟城邦成为[COLOR_POSITIVE_TEXT][ICON_HAN_VASSAL]藩属[ENDCOLOR]。[NEWLINE][ICON_BULLET]本城建成建筑、训练单位或购地时，每领护一处藩属便结算一次：[NEWLINE][ICON_CULTURE]文化 +4、[ICON_FOOD]食物 +4、[ICON_PRODUCTION]产能 +4，随时代增长；食物与产能再按城邦的人口、单位规模加成。[NEWLINE][ICON_BULLET]最多领护 5 座[COLOR_POSITIVE_TEXT][ICON_HAN_SUBJECT]属国[ENDCOLOR]（内属傀儡城），结算时每处提供 [ICON_RESEARCH]科研 +3、[ICON_GOLD]金钱 +3，同样随时代与人口增长。[NEWLINE][ICON_BULLET]受护的城邦与属国每处 +25 [ICON_STRENGTH]城防（多处领护叠加）。[NEWLINE][ICON_BULLET]每领护一处藩属或属国各计 [ICON_GOLD]维护费（领护名次 + 5 × 当前时代），名次越前、时代越晚越贵。[NEWLINE][ICON_BULLET]建成时附赠 1 队[COLOR_POSITIVE_TEXT]佽飞射士[ENDCOLOR]。</Text>
 		</Row>
 
 		<!--[NEWLINE][ICON_BULLET]盟友城邦人口增长、诞生军事单位时，文化/航海/军事/商业/宗教城邦分别为本城提供[ICON_CULTURE]文化/[ICON_FOOD]粮食/[ICON_PRODUCTION]工业/[ICON_GOLD]金钱/[ICON_PEACE]信仰产出。 -->
@@ -666,7 +675,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_UPKEEP">
-			<Text>[ICON_GOLD] 本城维护费 −{1_Num} 金/回合</Text>
+			<Text>[ICON_GOLD] 本城维护费 −{1_Num} [ICON_GOLD]/回合</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_CS_MARK_TIP">

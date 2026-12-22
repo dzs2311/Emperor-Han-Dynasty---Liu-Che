@@ -108,3 +108,10 @@ WHERE p.Type IN (
 	'PROMOTION_HELI_ATTACK',
 	'PROMOTION_HITANDRUN'
 );
+
+-- 都护府建筑 tooltip 的动态行（由 MPDLL GetBuildingExtraHelp 读取）
+INSERT OR REPLACE INTO BuildingCityAura_TooltipLines (AuraType, Kind, TextKey, SortOrder)
+SELECT 'HAN_DUHU', 'UPKEEP', 'TXT_KEY_HAN_DUHU_TOOLTIP_UPKEEP', 10;
+
+INSERT OR REPLACE INTO BuildingCityAura_TooltipLines (AuraType, Kind, TextKey, SortOrder)
+SELECT 'HAN_DUHU', 'CLAIMS', 'TXT_KEY_HAN_DUHU_TOOLTIP_CLAIMS', 20;
