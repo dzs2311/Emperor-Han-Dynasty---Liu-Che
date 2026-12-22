@@ -522,9 +522,10 @@ CREATE TABLE ModEvent_Effect (
   - 编年 `WAR_LEVEL`：新增 `PlayerChronicle_EventRules` 规则
     `PROMOTION_RANK_CHANGED / LADDER=HAN_MERIT_MIL -> WAR_LEVEL`，`CvPromotionRank` 触发，
     AI 与人类都生效；`HanMerit.lua` 删除直接加 `WAR_LEVEL` 的 Lua 逻辑（保留 UI 日志）。
-  - 编年迁移/同步：新增 `PlayerChronicle_SyncRules`；`CvPlayerChronicle::RunSyncPhase` /
-    `RunAutoSync` 在 C++ 执行 `MIGRATE` / `MIGRATE2` / `SYNC_WONDERS` / `SYNC_CITIES`；
-    `HanChronicleData.lua` 的旧档扫描/奇观/城市同步改为 C++ 薄封装；人类回合开始时自动迁移与同步。
+  - 编年同步：新增 `PlayerChronicle_SyncRules`；`CvPlayerChronicle::RunSyncPhase` /
+    `RunAutoSync` 在 C++ 执行 `SYNC_WONDERS` / `SYNC_CITIES`；人类与 AI 主要文明都自动同步。
+  - 编年 AI 完整计数：`PlayerChronicle_EventRules` 的 7 条人类限定规则改为 AI 可计；
+    `PolicySlots::ReconcileAll` 在回合内为 AI 自动补齐编年基线/可选政策槽位。
   - 都护府：`Building_CityAuraSource` 新增 `CivType`（非汉城市清理都护府），
     新增 `BuildingCityAura_LegacyBuildings`（旧维护费/守备载体清理；后续已随旧档兼容移除而删除）；
     `CvBuildingCityAura::OnPlayerTurn` / `RefreshAllDefense` 接管傀儡/非汉/旧建筑清理与城防刷新，

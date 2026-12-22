@@ -174,37 +174,37 @@ SELECT 'HAN_CHRONICLE', 10, 'POLICY_HAN_CHRON_10';
 INSERT OR REPLACE INTO PlayerChronicle_EventRules
     (ChronicleType, EventType, CounterType, Points, FilterType, FilterValue, ContextType,
      RequireHuman, RequireActivePlayer, LogEntry)
-SELECT 'HAN_CHRONICLE', 'CITY_CAPTURED', 'WAR_CITY', 1, 'CONQUEST', '1', 'CITY_NAME', 1, 1, 1;
+SELECT 'HAN_CHRONICLE', 'CITY_CAPTURED', 'WAR_CITY', 1, 'CONQUEST', '1', 'CITY_NAME', 0, 0, 1;
 
 INSERT OR REPLACE INTO PlayerChronicle_EventRules
     (ChronicleType, EventType, CounterType, Points, FilterType, FilterValue, ContextType,
      RequireHuman, RequireActivePlayer, LogEntry)
-SELECT 'HAN_CHRONICLE', 'BUILDING_CONSTRUCTED', 'SVC_WONDER', 1, 'BUILDING_CLASS_KIND', 'WORLD_WONDER', 'BUILDING_NAME', 1, 1, 1;
+SELECT 'HAN_CHRONICLE', 'BUILDING_CONSTRUCTED', 'SVC_WONDER', 1, 'BUILDING_CLASS_KIND', 'WORLD_WONDER', 'BUILDING_NAME', 0, 0, 1;
 
 INSERT OR REPLACE INTO PlayerChronicle_EventRules
     (ChronicleType, EventType, CounterType, Points, FilterType, FilterValue, ContextType,
      RequireHuman, RequireActivePlayer, LogEntry)
-SELECT 'HAN_CHRONICLE', 'BUILDING_CONSTRUCTED', 'SVC_NWONDER', 1, 'BUILDING_CLASS_KIND', 'NATIONAL_WONDER', 'BUILDING_NAME', 1, 1, 1;
+SELECT 'HAN_CHRONICLE', 'BUILDING_CONSTRUCTED', 'SVC_NWONDER', 1, 'BUILDING_CLASS_KIND', 'NATIONAL_WONDER', 'BUILDING_NAME', 0, 0, 1;
 
 INSERT OR REPLACE INTO PlayerChronicle_EventRules
     (ChronicleType, EventType, CounterType, Points, FilterType, FilterValue, ContextType,
      RequireHuman, RequireActivePlayer, LogEntry)
-SELECT 'HAN_CHRONICLE', 'CITY_FOUNDED', 'SVC_CITY', 1, 'SELF_FOUNDED', '1', 'CITY_NAME', 1, 1, 1;
+SELECT 'HAN_CHRONICLE', 'CITY_FOUNDED', 'SVC_CITY', 1, 'SELF_FOUNDED', '1', 'CITY_NAME', 0, 0, 1;
 
 INSERT OR REPLACE INTO PlayerChronicle_EventRules
     (ChronicleType, EventType, CounterType, Points, FilterType, FilterValue, ContextType,
      RequireHuman, RequireActivePlayer, LogEntry)
-SELECT 'HAN_CHRONICLE', 'ALLIANCE_CHANGED', 'SVC_ALLY', 1, 'ALLY_CHANGED', '1', 'MINOR_NAME', 1, 1, 1;
+SELECT 'HAN_CHRONICLE', 'ALLIANCE_CHANGED', 'SVC_ALLY', 1, 'ALLY_CHANGED', '1', 'MINOR_NAME', 0, 0, 1;
 
 INSERT OR REPLACE INTO PlayerChronicle_EventRules
     (ChronicleType, EventType, CounterType, Points, FilterType, FilterValue, ContextType,
      RequireHuman, RequireActivePlayer, LogEntry)
-SELECT 'HAN_CHRONICLE', 'UNIT_CREATED', 'SVC_GP', 1, 'UNIT_IS_GREAT_PERSON', '1', 'UNIT_NAME', 1, 1, 1;
+SELECT 'HAN_CHRONICLE', 'UNIT_CREATED', 'SVC_GP', 1, 'UNIT_IS_GREAT_PERSON', '1', 'UNIT_NAME', 0, 0, 1;
 
 INSERT OR REPLACE INTO PlayerChronicle_EventRules
 (ChronicleType, EventType, CounterType, Points, FilterType, FilterValue, ContextType,
 RequireHuman, RequireActivePlayer, LogEntry)
-SELECT 'HAN_CHRONICLE', 'PROJECT_COMPLETED', 'WAR_ELITE', 1, 'PROJECT_MAX_GLOBAL', '1', 'PROJECT_NAME', 1, 1, 1;
+SELECT 'HAN_CHRONICLE', 'PROJECT_COMPLETED', 'WAR_ELITE', 1, 'PROJECT_MAX_GLOBAL', '1', 'PROJECT_NAME', 0, 0, 1;
 
 INSERT OR REPLACE INTO PlayerChronicle_EventRules
 (ChronicleType, EventType, CounterType, Points, FilterType, FilterValue, ContextType,
