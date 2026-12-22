@@ -162,6 +162,11 @@
         <Type>UpdateDatabase</Type>
         <FileName>SQL/Han_Relics.sql</FileName>
       </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>SQL/Han_Events.sql</FileName>
+      </Action>
     <Action>
       <Set>OnModActivated</Set>
       <Type>UpdateDatabase</Type>
@@ -1311,6 +1316,10 @@
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
     <Content Include="SQL\Han_Relics.sql">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="SQL\Han_Events.sql">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>

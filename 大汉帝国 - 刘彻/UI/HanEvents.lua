@@ -270,31 +270,11 @@ local function Chosen(opt)
 		return
 	end
 
-	local okApply, errApply = pcall(HanEventsEffects.Apply, eff)
-	if not (okApply and errApply) then
-		-- 只记日志，不阻断：玩家已经做了选择，卡在弹窗上比少发一次收益更糟
-		print("[Han] Events: 效果执行未成功（仍记录并关闭） "
-			.. tostring(eff) .. " / " .. tostring(errApply))
+	local okApply, applied = pcall(HanEventsEffects.Apply, eff)
+	if not (okApply and applied) then
+		print("[Han] Events: 选项结算失败 " .. tostring(id) .. " / " .. tostring(opt))
+		return
 	end
-
-	-- 记录
-	local done = HanEventsData.GetDone()
-	done[id] = { opt = opt, turn = Game.GetGameTurn() }
-	HanEventsData.SaveDone(done)
-	HanEventsData.Dequeue(id)
-
-	-- 事功：完成一次历史事件 +1；提前达成（当前纪年低于该事件所属纪年）再 +1。
-	-- 旧版只有提前达成才给，导致 SVC_EVENT 上限 20 几乎永远摸不到，
-	-- 界面「历史事件」一行恒为 0。现在先判定再记录，年表存的是真实值。
-	local early = (HanEventsData.CurrentEra() < ev.era)
-	local pts = 0
-	if HanChronicleData.AddCounter("SVC_EVENT", 1) then pts = pts + 1 end
-	if early then
-		if HanChronicleData.AddCounter("SVC_EVENT", 1) then pts = pts + 1 end
-	end
-
-	-- 年表：记下这次事件（含回合、纪年与实际功勋），供纪事长卷按序展示
-	pcall(function() HanChronicleData.AddEventLog(id, pts) end)
 
 	print(string.format("[Han] Event %s 选 %s", id, opt == 1 and "甲" or "乙"))
 	LuaEvents.HanEvents_Chosen(id, opt)
@@ -442,6 +422,14 @@ ContextPtr:SetInputHandler(InputHandler)
 LuaEvents.HanEvents_Show.Add(function(id) Show(id) end)
 print("[Han] EventPopup listener registered")
 
+if GameEvents and GameEvents.PlayerModEventQueued then
+	GameEvents.PlayerModEventQueued.Add(function(iPlayer, sType)
+		if iPlayer == Game.GetActivePlayer() then
+			Show(sType)
+		end
+	end)
+end
+
 -- 调试：外部可 FireLuaEvent("HanEvents_DebugShow", "JY1") 直接调出任意一条
 LuaEvents.HanEvents_DebugShow.Add(function(id)
 	if id and id ~= "" then Show(id) end
@@ -523,10 +511,7 @@ end
 
 function DebugResetEvents()
 	if g_Open then HideEventPopup() end
-	HanEventsData.SaveDone({})
-	HanEventsData.SaveQueue({})
-	HanEventsData.SaveVars({})
-	pcall(function() HanEventsTrigger.ReloadVars() end)
+	HanEventsData.ResetAll()
 	g_DebugIdx = 0
 	print("[Han] DEBUG 事件记录已清空")
 end

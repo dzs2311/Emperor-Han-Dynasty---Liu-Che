@@ -2,7 +2,7 @@
 
 > 写于 2026-12-15。配合 `HANDOVER.md` 阅读。
 > 定位：把现在"Lua 字面量 + ScriptData 字符串"的功能，逐项落到「DB 内容 + DLL 状态 + 开关」。
-> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5、E1/E3a/E3b、F1、F2、单位晋升效果首批、城邦首次见面/任务、都护府剩余规则、编年事件规则已落地；D 仍为规划。
+> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5、D（D-1/D-2/D-3；D-4 城级事件 UI 未做）、E1/E3a/E3b、F1、F2、单位晋升效果首批、城邦首次见面/任务、都护府剩余规则、编年事件规则已落地。
 > 统一开关：`HAN_MOD_OPTIONS`（不设子开关）。
 >
 > **v2 修订**：上一版把功能都塞进一套平行的 `Mod*` 表，是过度设计。本版改成——
@@ -33,9 +33,10 @@
   - E3b：`PolicySlotSets` 表族 + `CvPolicySlots`；编年政策槽位、基线、解锁、马邑之谋晋升同步和每回合政策效果进入 C++
   - F1：`PlayerFiefs` 表族 + `CvPlayerFief`；封侯名单进入 C++ 状态，列侯晋升改走 `PromotionRank`
   - F2：`PlayerRelics` 表族 + `CvPlayerRelic`；遗物状态进入 `CvPlayer`，宝物↔建筑绑定由 C++ 强制校验，建筑按宝物解锁
+  - D：`ModEvents` 表族 + `CvModEvents`；53 条汉事件的条件、选项、效果、AI 选择、随机/冷却/持续时间与旧档迁移进入 DB/C++，Lua 事件模块改为薄封装
   - 单位晋升效果首批：`UnitPromotions` 触发列 + `UnitPromotions_ImprovementTurnEffects` / `UnitPromotions_BattleEffects` + `CvUnitPromotionEffects`；`Han Script.lua` 中佽飞射士、乌孙弓骑兵、霍去病骑、九天玄女、期门禁军相关玩法逻辑迁入 C++
   - 城邦/都护府/编年事件：`Traits` 首次见面与任务奖励列 + `CvTraitEffects`；`Building_CityAuraSource` 建造/清理规则列 + `CvBuildingCityAura`；`PlayerChronicle_EventRules` + `CvPlayerChronicle` 事件处理
-- MPDLL/SP 的模组版本保持 v70 / SP v11；`CvPlayer` 自身存档版本因玩家计数器、编年、政策槽位、封侯与遗物状态字段由 16 升到 21（仅存档格式，不是模组版本）。
+- MPDLL/SP 的模组版本保持 v70 / SP v11；`CvPlayer` 自身存档版本因玩家计数器、编年、政策槽位、封侯、遗物与事件状态字段由 16 升到 22（仅存档格式，不是模组版本）。
 
 ---
 
@@ -100,7 +101,7 @@
 | F3 | 全部面板 / HUD / 弹窗 | — | 留在 Lua（22 个 `.lua` + 20 个 `.xml`） | — | 不动 |
 
 **当前实际：** 已落地挂靠表/子表 3 张（`UnitPromotions_BuildingInflictDamage`、`UnitPromotions_Rank`、`Policy_BuildingCityAuraRange`）、
-通用独立表 31 张：B 组 `PromotionRank*` 5 张；C 组 `Building_CityAuras`、`Building_CityAuraSource`、
+通用独立表 33 张：B 组 `PromotionRank*` 5 张；C 组 `Building_CityAuras`、`Building_CityAuraSource`、
 `BuildingCityAura_ClaimRules`、`BuildingCityAura_ClaimCaps`、`BuildingCityAura_Yields`、
 `BuildingCityAura_SourceModifiers`、`BuildingCityAura_TargetModifiers`、`CityStateRelationTiers` 共 8 张；
 E 组 `PlayerChronicles`、`PlayerChronicle_Counters`、`PlayerChronicle_Tiers`、`PlayerChronicle_TierValues`、
@@ -108,7 +109,9 @@ E 组 `PlayerChronicles`、`PlayerChronicle_Counters`、`PlayerChronicle_Tiers`�
 `PolicySlotSet_Unlocks`、`PolicySlotSet_Baseline`、`PolicySlotSet_TurnEffects`、`PolicySlotSet_PromotionSync`、
 `PolicySlotSet_LegacyKeys` 共 7 张；F1 的 `PlayerFiefs`、`PlayerFief_LegacyKeys` 共 2 张；
 F2 的 `PlayerRelics`、`PlayerRelic_Items`、`PlayerRelic_Themes`、`PlayerRelic_Yields`、`PlayerRelic_Effects` 共 5 张。
-事件 `ModEvent_*` 4 张仍为规划。
+另事件 D 组 `ModEvents`、`ModEvent_Choices`、`ModEventChoice_Yields`、`ModEventChoice_CostYields`、
+`ModEventChoice_Flavors`、`ModEvent_BuildingClasses`、`ModEvent_RequiredResources`、`ModEvent_LegacyKeys`
+共 8 张已落地。
 
 ### 3.1 军功点的来源（已改由 `PromotionRankRules` 执行）
 
@@ -208,7 +211,7 @@ C 组的维护费与城防不再挂 `BUILDING_HAN_DUHU_UPKEEP` / `BUILDING_HAN_D
 `CvCityBuildings::GetBuildingDefense`；两条旧建筑定义保留原效果值以供旧存档清理时扣回，
 新游戏不再挂载，旧实例由清理逻辑移除。
 
-### 4.4 独立表：已落地通用表 + 事件系统规划
+### 4.4 独立表：已落地通用表
 
 已落地的通用独立表（由 MPDLL 建表、模组填行）：
 
@@ -222,6 +225,12 @@ C 组的维护费与城防不再挂 `BUILDING_HAN_DUHU_UPKEEP` / `BUILDING_HAN_D
   `PolicySlotSet_TurnEffects`、`PolicySlotSet_PromotionSync`、`PolicySlotSet_LegacyKeys`
 - F1：`PlayerFiefs`、`PlayerFief_LegacyKeys`
 - 单位晋升效果首批：`UnitPromotions_ImprovementTurnEffects`、`UnitPromotions_BattleEffects`
+- D：`ModEvents`、`ModEvent_Choices`、`ModEventChoice_Yields`、`ModEventChoice_CostYields`、
+  `ModEventChoice_Flavors`、`ModEvent_BuildingClasses`、`ModEvent_RequiredResources`、`ModEvent_LegacyKeys`
+
+> **2026-12-22 更新**：D 组事件系统已按
+> [`EVENTS_DLL_DESIGN.md`](<EVENTS_DLL_DESIGN.md>) 落地（D-1/D-2/D-3），表族为
+> `ModEvents` / `ModEvent_Choices` / `ModEventChoice_*` 等；下面旧草案仅保留作历史记录。
 
 以下 `ModEvent_*` 仍是事件系统（D 组）的未实现规划。事件在引擎里**没有宿主表**，命名用 `ModEvent_*`，前缀相同即同族：
 
@@ -363,7 +372,19 @@ CREATE TABLE ModEvent_Effect (
 - 极大图完整 AI 对局（128×80、12 主要文明、22 城邦）跑到第 91 回合触发胜利，
   0 Lua 错误、无崩溃；单回合耗时约 0.47 秒。
 
-### P4 · 事件（`HAN_EVENTS`，未开始）
+### P4 · 事件（D 组，已实现）
+
+设计稿与实现记录见 [`EVENTS_DLL_DESIGN.md`](<EVENTS_DLL_DESIGN.md>)。D-1/D-2/D-3 已落地：
+玩家事件 + 旧档迁移、随机/冷却/持续时间/AI 选择接口、城级事件接口；53 条汉事件全部对 AI 开放。
+- MPDLL：`DB/API/ModEvent.sql` 建 8 张表；`CvModEvents.h/.cpp` 提供缓存、状态、旧档迁移、
+  条件判定、随机/冷却/持续时间、人类与 AI 选择结算、城级事件和 Lua 绑定；`CvPlayer` 新增
+  `m_strPlayerEventState`（存档版本 22）。
+- 汉：`SQL/Han_Events.sql` 写入 53 条事件、106 个选项、53 条产出、106 条 flavor、5 条建筑类、
+  1 条资源条件和 3 条旧键映射；`HanEventsData` / `HanEventsEffects` / `HanEventsTrigger` /
+  `HanEvents.lua` 改为读表与 C++ 绑定的薄封装，UI 渲染不变。
+- 无头验证：事件数据与包装器、旧档迁移、确定性触发/队列/`SVC_EVENT`、存读档、
+  冷却/持续时间/禁用/随机、城级事件和既有回归测试。
+- 未做：D-4 城级事件 UI。
 ### P5 · 编年 / 侯 / 遗物
 
 - E1/E3a/E3b 已实现并提交：
@@ -380,7 +401,7 @@ CREATE TABLE ModEvent_Effect (
      `PlayerChronicle_Counters.Scoring=0` 的 `HAN_RELICS` 只用于政策槽位解锁，不计入编年点数与进度列表。
   - 无头验证：点数/层级/溢出/封侯上限/军卫上限、`HAN_CHRONICLE` 联动、旧档 `HANCHRON_*` 与
     `HANCHRON_POL*` 迁移、槽位替换/清空/基线、新旧的马邑之谋晋升、信仰回合效果、存读档保留。
-  - 尚待：事件状态。
+  - 事件状态：D 组已落地（见 P4）。
 
 - F1 已实现并提交：
   - MPDLL：`DB/API/PlayerFief.sql` 建 `PlayerFiefs` 与 `PlayerFief_LegacyKeys`；
