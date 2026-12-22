@@ -549,6 +549,10 @@ CREATE TABLE ModEvent_Effect (
     - 两处 `LuaFormula` 改为显式列：`PromotionRankRules.FormulaType='ELITE_KILL'` + `ElitePoints`；
       `UnitPromotions.RangeAttackYieldScale` / `UnitPromotions_BattleEffects.OverflowResearchScale`
       = `LOG_DAMAGE_ERA`。
+    - 城旗徽章统一走 SP CityBanner ExtMark，删除 `HanDuhuPanel.lua` 旧 WorldAnchor 降级路径；
+      `PlayerChronicle_Tiers` 绑定新增 `values` 表，纪年徽章爵位里程碑改读 `BADGE_RANK`；
+      `HanEventsTrigger` 队列保持 C++ 入队顺序，不再在 UI 侧重排。
+    - 爵位卡晋升带分段改由 `UnitPromotions_Rank.Band` 推导，删除 `BAND_OF` / `STAGE_MIL` / `STAGE_WU` 硬编码。
 - 待做：
   - D-4 城级事件 UI（规划见 [`CITY_EVENTS_PLAN.md`](<CITY_EVENTS_PLAN.md>)）。
   - 调试按钮（`HanDebug.ENABLE=false`，发布版隐藏）保留。

@@ -63,6 +63,7 @@ CREATE TABLE IF NOT EXISTS UnitPromotions_Rank (
     PointsRequired     integer default 0,  -- 累计点数门槛；0 = 不走点数晋升
     PurchaseCost       integer default 0,  -- 金币价格；0 = 不可购买
     GatePointsRequired integer default 0,  -- 该阶梯 GatePointsType 的额外门槛；0 = 无
+    Band               integer not null default 0,  -- UI 晋升带分段（1 士 / 2 大夫 / 3 卿 / 4 侯）；不参与结算
     PRIMARY KEY (PromotionType, RankType),
     UNIQUE (RankType, RankOrder)
 );
@@ -74,6 +75,7 @@ CREATE TABLE IF NOT EXISTS UnitPromotions_Rank (
 - `PointsRequired > 0` 的行按 `RankOrder` 严格递增；
 - `PointsRequired = 0` 的行**不参与点数扫描**（如 `MIL_12` 只能册封）；
 - 授予某一级时，引擎同时授予该阶梯 `RankOrder <= 目标级` 的所有晋升（累计式，符合汉的 `GrantMil/GrantWu`）。
+- `Band` 仅用于爵位卡横向晋升带的分段与配色；`HanMeritData` 据此生成 `BandMil/BandWu` 与 `StageMil/StageWu`，武功第 12 格与军功共用「列侯」。
 
 汉数据：
 

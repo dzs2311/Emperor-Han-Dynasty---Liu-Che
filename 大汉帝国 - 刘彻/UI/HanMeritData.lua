@@ -39,50 +39,74 @@ end
 local function BuildMilData()
 	local rows = ReadRankRows(HanMeritData.LADDER_MIL)
 	if not rows or #rows == 0 then return nil end
-	local prom, cum, maxRank = {}, {}, 0
+	local prom, cum, maxRank, band = {}, {}, 0, {}
 	for _, row in ipairs(rows) do
 		local r = row.RankOrder
 		if r > maxRank then maxRank = r end
 		prom[r] = GameInfoTypes[row.PromotionType]
+		band[r] = row.Band or 0
 		local pts = row.PointsRequired or 0
 		-- 0 = 不走点数晋升（如列侯），保持 MIL_CUM[12] 为 nil 的现有 UI 语义
 		cum[r] = (pts > 0) and pts or nil
 	end
-	return prom, cum, maxRank
+	return prom, cum, maxRank, band
 end
 
 local function BuildWuData()
 	local rows = ReadRankRows(HanMeritData.LADDER_WU)
 	if not rows or #rows == 0 then return nil end
-	local prom, price, gate, maxRank = {}, {}, {}, 0
+	local prom, price, gate, maxRank, band = {}, {}, {}, 0, {}
 	for _, row in ipairs(rows) do
 		local r = row.RankOrder
 		if r > maxRank then maxRank = r end
 		prom[r] = GameInfoTypes[row.PromotionType]
 		price[r] = row.PurchaseCost or 0
 		gate[r] = row.GatePointsRequired or 0
+		band[r] = row.Band or 0
 	end
-	return prom, price, gate, maxRank
+	return prom, price, gate, maxRank, band
 end
 
-local milProm, milCum, milMax = BuildMilData()
+local milProm, milCum, milMax, milBand = BuildMilData()
 if not milProm then
 	print("[Han] MeritData: PromotionRank tables missing; MIL ladder unavailable")
-	milProm, milCum, milMax = {}, {}, 0
+	milProm, milCum, milMax, milBand = {}, {}, 0, {}
 end
 HanMeritData.PromMil = milProm
 HanMeritData.MIL_CUM = milCum
 HanMeritData.MIL_MAX = milMax
+HanMeritData.BandMil = milBand
 
-local wuProm, wuPrice, wuGate, wuMax = BuildWuData()
+local wuProm, wuPrice, wuGate, wuMax, wuBand = BuildWuData()
 if not wuProm then
 	print("[Han] MeritData: PromotionRank tables missing; WU ladder unavailable")
-	wuProm, wuPrice, wuGate, wuMax = {}, {}, {}, 0
+	wuProm, wuPrice, wuGate, wuMax, wuBand = {}, {}, {}, 0, {}
 end
 HanMeritData.PromWu = wuProm
 HanMeritData.WU_PRICE = wuPrice
 HanMeritData.ERA_NEED = wuGate
 HanMeritData.WU_MAX = wuMax
+HanMeritData.BandWu = wuBand
+
+-- 晋升带分段：按 DB 的 Band 统计每段格数；武功最后一格与军功共用「列侯」
+local function BuildStageCounts(bandMap, maxRank, extraBand)
+	local counts = {}
+	for r = 1, maxRank do
+		local b = bandMap[r]
+		if not b or b <= 0 then b = 1 end
+		counts[b] = (counts[b] or 0) + 1
+	end
+	if extraBand then
+		counts[extraBand] = (counts[extraBand] or 0) + 1
+	end
+	return counts
+end
+local milBandLast = (milBand[milMax] and milBand[milMax] > 0) and milBand[milMax] or 4
+if not wuBand[milMax] and milMax > 0 then
+	wuBand[milMax] = milBandLast
+end
+HanMeritData.StageMil = BuildStageCounts(milBand, milMax, nil)
+HanMeritData.StageWu = BuildStageCounts(wuBand, wuMax, milBandLast)
 
 local function ReadWeiMax()
 	local best = nil

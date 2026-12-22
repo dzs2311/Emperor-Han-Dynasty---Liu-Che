@@ -170,6 +170,19 @@ SELECT 'HAN_CHRONICLE', 10, 'HOU_CAP', 7;
 INSERT OR REPLACE INTO PlayerChronicle_TierPolicies (ChronicleType, TierOrder, PolicyType)
 SELECT 'HAN_CHRONICLE', 10, 'POLICY_HAN_CHRON_10';
 
+-- 纪年徽章展示的爵位里程碑（UI 用，不参与结算）
+INSERT OR REPLACE INTO PlayerChronicle_TierValues (ChronicleType, TierOrder, Key, Value)
+SELECT 'HAN_CHRONICLE', 1, 'BADGE_RANK', 8;
+
+INSERT OR REPLACE INTO PlayerChronicle_TierValues (ChronicleType, TierOrder, Key, Value)
+SELECT 'HAN_CHRONICLE', 2, 'BADGE_RANK', 9;
+
+INSERT OR REPLACE INTO PlayerChronicle_TierValues (ChronicleType, TierOrder, Key, Value)
+SELECT 'HAN_CHRONICLE', 3, 'BADGE_RANK', 10;
+
+INSERT OR REPLACE INTO PlayerChronicle_TierValues (ChronicleType, TierOrder, Key, Value)
+SELECT 'HAN_CHRONICLE', 4, 'BADGE_RANK', 11;
+
 -- 编年事件计数规则：由 DLL 在引擎事件触发时按表匹配并累加
 INSERT OR REPLACE INTO PlayerChronicle_EventRules
     (ChronicleType, EventType, CounterType, Points, FilterType, FilterValue, ContextType,

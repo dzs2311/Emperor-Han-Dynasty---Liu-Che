@@ -60,13 +60,10 @@ local BAND_RGB = {
 	{226 / 255, 197 / 255, 129 / 255},   -- 卿 · 金
 	{217 / 255, 138 / 255, 106 / 255},   -- 侯 · 朱
 }
-local BAND_OF = {1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4}
 local BAR_MIL = {206 / 255, 158 / 255, 74 / 255}     -- 主条：军功=金
 local BAR_WU = {176 / 255, 120 / 255, 64 / 255}      -- 主条：武功=铜
 local GREEN = {127 / 255, 191 / 255, 95 / 255}       -- 阶段条：亮绿
 local GREEN_HI = {150 / 255, 209 / 255, 110 / 255}   -- 当前段更亮
-local STAGE_MIL = {4, 4, 3, 1}
-local STAGE_WU = {4, 3, 4, 1}   -- 军卫属卿；第 4 段为共用顶点「列侯」
 local GOLD = {196 / 255, 158 / 255, 92 / 255}      -- 压暗的金，不再发白
 local SILVER = {132 / 255, 146 / 255, 160 / 255}    -- 压暗的银
 local STEP = 32            -- 32 格，不重叠
@@ -74,8 +71,16 @@ local X0 = 30
 
 local g_PromoIM = nil
 
+-- 晋升带视觉分段由 DB 的 UnitPromotions_Rank.Band 推导
+local function BandOf(route, i)
+	local map = (route == "MIL") and HanMeritData.BandMil or HanMeritData.BandWu
+	local b = map and map[i]
+	if not b or b <= 0 then return 1 end
+	return b
+end
+
 local function PaintStageBar(route, lv)
-	local segs = (route == "MIL") and STAGE_MIL or STAGE_WU
+	local segs = (route == "MIL") and (HanMeritData.StageMil or {}) or (HanMeritData.StageWu or {})
 	local cum = {}
 	local acc = 0
 	for i = 1, #segs do cum[i] = acc; acc = acc + segs[i] end
@@ -112,7 +117,7 @@ local function PaintStageBar(route, lv)
 
 	local dm = Controls.StageDiamond
 	if dm then
-		if lv >= 1 and lv <= 12 then
+		if lv >= 1 and lv <= HanMeritData.MIL_MAX then
 			dm:SetHide(false)
 			dm:SetOffsetVal(X0 + (lv - 1) * STEP + 9, 333)
 			-- 注意：cum 存的是「本段之前」的累计（MIL = {0,4,8,11}），
@@ -218,7 +223,7 @@ local function ShowPromosInner(route, lv)
 		inst.PromoIcon:SetToolTipString(tipName .. "[NEWLINE]" .. tipHelp)
 
 		local gained = (i <= lv)
-		local rgb = BAND_RGB[BAND_OF[i]]
+		local rgb = BAND_RGB[BandOf(route, i)] or GOLD
 
 		-- 不再给格子加底色（图标自带盘面）；只区分已得/未得
 		if gained then

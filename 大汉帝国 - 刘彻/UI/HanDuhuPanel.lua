@@ -18,7 +18,6 @@ local g_iMaxMajor = GameDefines.MAX_MAJOR_CIVS
 local g_iMaxPlayers = GameDefines.MAX_PLAYERS
 local g_bOpen = false
 local g_iCityID = -1
-local g_Marks = {}          -- { {anchor=control, x=gridX, y=gridY}, ... }
 
 local function ActiveHumanHan()
 	local p = Players[Game.GetActivePlayer()]
@@ -28,10 +27,6 @@ end
 -- 徽记：45 档（格 45 / 内容 30 = 2/3），可见宽约 30
 local g_MarkSize = 30
 local g_MarkGap = 12
-
--- 城旗锚点比地面格点高 35 世界单位：
--- CityBannerManager.lua 里 WorldPositionOffset = { x = 0, y = 0, z = 35 }
-local g_WorldOffset = { x = 0, y = 0, z = 35 }
 
 -- 城市库 TXT_KEY → 郡国 TXT_KEY：从 PlayerFief_Counties 的治所行（IsSeat=1）生成
 local g_JunByCity = {}
@@ -55,8 +50,6 @@ for k, v in pairs(tJunAdd) do g_JunByCity[k] = v end
 
 
 
-local g_MarkIM = InstanceManager:new("DuhuMark", "Anchor", Controls.DuhuMarkers)
-local g_SubjMarkIM = InstanceManager:new("DuhuSubjMark", "Anchor", Controls.DuhuSubjMarks)
 -- 列表内三个实例管理器在每次 rebuild 重建（见 rebuild），不能在建时固定：
 -- rebuild 会 DestroyAllChildren，旧管理器会继续复用已被销毁的控件。
 local g_RowIM = nil
@@ -825,309 +818,6 @@ end
 
 
 --==========================================================================================================================
--- 城邦管辖徽章（每个被管辖城邦一枚，挂在城邦旗上方）
---==========================================================================================================================
-local g_CsIM = InstanceManager:new("DuhuCsMark", "Anchor", Controls.DuhuCsMarks)
-
---======================================================================================================
--- 徽章实例池：按实体 ID 复用，不再销毁重建
---
---   以前三个 Refresh*Marks 一进来就 ResetInstances()，然后重新 GetInstance()。
---   而 Events.SerialEventCityInfoDirty 在过回合时会连着触发几十次
---   （每个城市的城防/人口/产出变化都发一次），于是所有 WorldAnchor
---   被反复销毁再创建 —— 玩家看到的就是徽章在过回合时闪烁。
---
---   改成按 ID 取用固定实例：位置、提示、回调都在原控件上更新，控件本身不重建。
---   不再需要的实例用 SetHide(true) 藏起来，下次用到再显示。
---   这样即使一帧里刷十次，画面上也不会有任何一帧缺徽章。
---======================================================================================================
-local g_MarkPool = {}       -- 都护府城市徽章：cityID -> instance
-local g_CsPool   = {}       -- 城邦管辖徽章：minorPlayerID -> instance
-local g_SubjPool = {}       -- 属国徽章：cityID -> instance
-
--- 取（或首次创建）实例，并确保可见
-local function PoolGet(pool, im, key)
-	local m = pool[key]
-	if m == nil then
-		m = im:GetInstance()
-		pool[key] = m
-	end
-	if m.Anchor and m.Anchor.SetHide then m.Anchor:SetHide(false) end
-	return m
-end
-
--- 把本轮没用到的实例藏起来（不销毁）
-local function PoolHideUnused(pool, used)
-	for key, m in pairs(pool) do
-		if not used[key] and m.Anchor and m.Anchor.SetHide then
-			m.Anchor:SetHide(true)
-		end
-	end
-end
-
--- 把整个池都藏起来（例如进了城市界面）
-local function PoolHideAll(pool)
-	for _, m in pairs(pool) do
-		if m.Anchor and m.Anchor.SetHide then m.Anchor:SetHide(true) end
-	end
-end
-
-function RefreshCsMarks()
-	if not g_CsIM then return end
-	if UI.IsCityScreenUp() then PoolHideAll(g_CsPool); return end
-	local iPlayer = Game.GetActivePlayer()
-	local player = Players[iPlayer]
-	if player == nil or not player:IsHuman() or not HanCiv.IsHan(player) then
-		PoolHideAll(g_CsPool)
-		return
-	end
-	local iTeam = player:GetTeam()
-	if type(LocalDuhuClaims) ~= "function" then return end
-	local ok, claims = pcall(LocalDuhuClaims, iPlayer)
-	if not ok or not claims or not claims.byCity then
-		PoolHideAll(g_CsPool)
-		return
-	end
-
-	local used = {}
-
-	-- 城邦 -> { {city=, slice=}, ... }
-	local tByMinor = {}
-	local tOrder = {}
-	for iCityID, tMine in pairs(claims.byCity) do
-		for k = 1, #tMine do
-			local iMinor = tMine[k].minor
-			if tByMinor[iMinor] == nil then
-				tByMinor[iMinor] = {}
-				tOrder[#tOrder + 1] = iMinor
-			end
-			tByMinor[iMinor][#tByMinor[iMinor] + 1] = {
-				city = iCityID, slice = tMine[k].slice,
-				sliceCount = tMine[k].sliceCount,
-			}
-		end
-	end
-
-	for k = 1, #tOrder do
-		local iMinor = tOrder[k]
-		local pMinor = Players[iMinor]
-		if pMinor ~= nil and pMinor:IsAlive() then
-			local pCapCity = pMinor:GetCapitalCity()
-			if pCapCity ~= nil then
-				local pPlot = Map.GetPlot(pCapCity:GetX(), pCapCity:GetY())
-				if pPlot ~= nil and pPlot:IsVisible(iTeam) then
-					local m = PoolGet(g_CsPool, g_CsIM, iMinor)
-					used[iMinor] = true
-					local hex = ToHexFromGrid(Vector2(pPlot:GetX(), pPlot:GetY()))
-					m.Anchor:SetWorldPosition(VecAdd(HexToWorld(hex), g_WorldOffset))
-
-					-- 按 SP 城邦旗结构算：NameStack = MinorIndicator(32) + Padding(2) + 城名 [+ 宗教图标(32)]
-					-- 旗宽 iWidth = NameStack + 10（非本方城旗），按钮居中于格心
-					-- 徽章贴按钮右缘：iWidth/2 + 间隙(8) + 徽章半宽(22.5)
-					local iNameW = 86        -- 兜底：32 + 2 + 约 52 的名字宽
-					if Controls.DuhuMeasure and Controls.DuhuMeasureText then
-						local okM, mw = pcall(function()
-							-- 量旗面显示的名字（城市名），不是城邦玩家名：
-							-- 真实世界图里城名 =「拉萨(布鲁塞尔)」，两者宽度差 60+px
-							Controls.DuhuMeasureText:SetText(bannerTextForCity(pCapCity))
-							Controls.DuhuMeasure:CalculateSize()
-							return Controls.DuhuMeasure:GetSizeX()
-						end)
-						if okM and mw and mw > 0 then iNameW = mw + 34 end   -- + MinorIndicator 与 Padding
-					end
-					-- 宗教图标判据同 bannerWidthForCity：>= 0（含神系索引 0）
-					if hasReligiousIcon(pCapCity) then iNameW = iNameW + 32 end
-					-- 右圆片（城邦类型/关系）与间隙合计用一个常量，方便一行调准
-					local iOffX = math.floor((iNameW + 10) / 2 + g_CsExtra)
-					if m.CsButton and m.CsButton.SetOffsetVal then
-						m.CsButton:SetOffsetVal(iOffX, 0)
-					end
-
-					-- tooltip：列出管辖方
-					local tLines = { Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_CS_MARK_TIP") }
-					local tFirst = tByMinor[iMinor]
-					for j = 1, #tFirst do
-						local pOwner = player:GetCityByID(tFirst[j].city)
-						if pOwner ~= nil then
-							local sCity = Locale.ConvertTextKey(pOwner:GetName())
-							if tFirst[j].slice and (tFirst[j].sliceCount or 1) > 1 then
-								tLines[#tLines + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_CS_PROTECTED_SLICE",
-									Locale.ConvertTextKey(tFirst[j].slice), sCity)
-							else
-								tLines[#tLines + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_CS_PROTECTED_BY", sCity)
-							end
-						end
-					end
-					if m.CsButton and m.CsButton.SetToolTipString then
-						if g_bDuhuGuardEnabled then
-							local iGTotal, iGBase, iGExtra = LocalDuhuGuardParts(iPlayer, pCapCity:GetX(), pCapCity:GetY(), iMinor)
-							tLines[#tLines + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_MARK_GUARD_SPLIT",
-								iGTotal, iGBase, iGExtra)
-						end
-						m.CsButton:SetToolTipString(table.concat(tLines, "[NEWLINE]"))
-					end
-					-- 点击打开「第一个管辖它的都护府」。管辖方会变（换城、分治），
-					-- 所以把当前目标存在实例上、回调里现读，避免闭包捕获过期值。
-					m.__openCity = tFirst[1] and tFirst[1].city or -1
-					if m.CsButton and not m.__wired then
-						m.__wired = true
-						m.CsButton:RegisterCallback(Mouse.eLClick, function()
-							local iOpen = m.__openCity
-							if iOpen and iOpen >= 0 then show(iOpen) end
-						end)
-					end
-				end
-			end
-		end
-	end
-
-	PoolHideUnused(g_CsPool, used)
-end
-
--- 属国徽章：本方被领护的傀儡城，挂铜印黄绶
-function RefreshSubjMarks()
-	if not g_SubjMarkIM then return end
-	if UI.IsCityScreenUp() then PoolHideAll(g_SubjPool); return end
-
-	local iPlayer = Game.GetActivePlayer()
-	local player = Players[iPlayer]
-	if player == nil or not player:IsHuman() or not HanCiv.IsHan(player) then
-		PoolHideAll(g_SubjPool)
-		return
-	end
-	local iTeam = player:GetTeam()
-	local tAll = LocalDuhuPuppetClaims(iPlayer)
-	local used = {}
-
-	-- 反向表：城 -> 领护它的各都护府（分治时有多条），避免同城出多个徽章
-	local tByCity = {}
-	for iDuhuCity, t in pairs(tAll) do
-		for k = 1, #t do
-			local cid = t[k].city
-			tByCity[cid] = tByCity[cid] or {}
-			tByCity[cid][#tByCity[cid] + 1] = { duhu = iDuhuCity, slice = t[k].slice }
-		end
-	end
-
-	for cid, tLeads in pairs(tByCity) do
-		local pSubj = player:GetCityByID(cid)
-		local pPlot = pSubj and Map.GetPlot(pSubj:GetX(), pSubj:GetY()) or nil
-		if pSubj ~= nil and pPlot ~= nil and pPlot:IsVisible(iTeam) then
-			local m = PoolGet(g_SubjPool, g_SubjMarkIM, cid)
-			used[cid] = true
-			m.Anchor:SetWorldPosition(VecAdd(
-				HexToWorld(ToHexFromGrid(Vector2(pSubj:GetX(), pSubj:GetY()))), g_WorldOffset))
-			if m.SubjButton and m.SubjButton.SetOffsetVal then
-				m.SubjButton:SetOffsetVal(markOffsetX(pSubj), 0)
-			end
-			-- tooltip：领护都护府（可分多家）+ 城防值
-			if m.SubjButton and m.SubjButton.SetToolTipString then
-				local tST = { Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUBJ_TIP2") }
-				for j = 1, #tLeads do
-					local pLead = player:GetCityByID(tLeads[j].duhu)
-					if pLead ~= nil then
-						local sLead = Locale.ConvertTextKey(pLead:GetName())
-						if tLeads[j].slice and #tLeads > 1 then
-							tST[#tST + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUBJ_PROTECTED_SLICE",
-								Locale.ConvertTextKey(tLeads[j].slice), sLead)
-						else
-							tST[#tST + 1] = Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_SUBJ_PROTECTED_BY", sLead)
-						end
-					end
-				end
-				tST[#tST + 1] = g_bDuhuGuardEnabled and Locale.ConvertTextKey("TXT_KEY_HAN_DUHU_MARK_GUARD_SPLIT",
-					LocalDuhuGuardParts(iPlayer, pSubj:GetX(), pSubj:GetY(), nil, pSubj:GetID())) or ""
-				m.SubjButton:SetToolTipString(table.concat(tST, "[NEWLINE]"))
-			end
-			-- 点击属国徽章：打开第一个领护它的都护府面板
-			-- 领护方会变（分治重分配），所以目标存在实例上、回调里现读。
-			m.__openCity = tLeads[1] and tLeads[1].duhu or -1
-			if m.SubjButton and m.SubjButton.RegisterCallback and not m.__wired then
-				m.__wired = true
-				m.SubjButton:RegisterCallback(Mouse.eLClick, function()
-					local iOpenCity = m.__openCity
-					if iOpenCity ~= nil and iOpenCity >= 0 then
-						if g_bOpen and g_iCityID == iOpenCity then hide() else show(iOpenCity) end
-					end
-				end)
-			end
-		end
-	end
-
-	PoolHideUnused(g_SubjPool, used)
-end
-
--- 刷新函数每回合/每帧都会被调用，一次异常会刷满整个日志。
--- 这里整体 pcall：任何一处（城被摧毁、城邦灭亡、读档瞬态）出错时只丢徽章，
--- 不打断调用方，也不重复抛错。
-local function RefreshMarksInner()
-	g_Marks = {}
-	local used = {}
-
-	local iPlayer = Game.GetActivePlayer()
-	-- 与 RefreshCsMarks 保持一致的取法：先把 player / team 取出来判空。
-	-- 原先在循环里内联 Players[iPlayer]:GetTeam()，一旦 active player 无效
-	-- （观战、读档瞬态、被消灭）就会在 Players[iPlayer] 上索引 nil 抛错，
-	-- 日志表现为「HanDuhuPanel.lua:1084: attempt to index field '?'」。
-	local player = Players[iPlayer]
-	if player == nil or not player:IsHuman() or not HanCiv.IsHan(player) then
-		PoolHideAll(g_MarkPool)
-		PoolHideAll(g_CsPool)
-		PoolHideAll(g_SubjPool)
-		if g_bOpen and hide then hide() end
-		return
-	end
-	local iTeam = player:GetTeam()
-	if iTeam == nil then PoolHideAll(g_MarkPool); return end
-	-- 同一玩家的 claim 结果对所有城相同，整轮只算一次
-	local tAllClaims = nil
-	if type(LocalDuhuClaims) == "function" then
-		local ok0, t = pcall(LocalDuhuClaims, iPlayer)
-		if ok0 then tAllClaims = t end
-	end
-
-	for pCity in player:Cities() do
-		if pCity:IsHasBuilding(g_DuhuID) and not pCity:IsPuppet() then
-			local pPlotMk = Map.GetPlot(pCity:GetX(), pCity:GetY())
-			if pPlotMk ~= nil and pPlotMk:IsVisible(iTeam) then
-			local iCid = pCity:GetID()
-			local m = PoolGet(g_MarkPool, g_MarkIM, iCid)
-			used[iCid] = true
-			local sName = Locale.ConvertTextKey(pCity:GetName())
-			-- 按该城旗的真实宽度贴到右侧（宽旗不会压旗）
-			if m.MarkButton and m.MarkButton.SetOffsetVal then
-				m.MarkButton:SetOffsetVal(markOffsetX(pCity), 0)
-			end
-			if m.MarkButton.SetToolTipString then
-				m.MarkButton:SetToolTipString(markTooltip(pCity, tAllClaims))
-			end
-			-- 回调只在首次创建时注册一次；iCid 与实例一一对应，捕获它是安全的
-			if m.MarkButton and not m.__wired then
-				m.__wired = true
-				-- 两个悬停回调都包 pcall：高亮只是装饰，
-				-- 任何异常都不该影响点击，也不该污染日志。
-				m.MarkButton:RegisterCallback(Mouse.eMouseEnter, function()
-					pcall(UpdateClaimHighlight, iCid)
-				end)
-				m.MarkButton:RegisterCallback(Mouse.eMouseExit, function()
-					if not g_bOpen then pcall(ClearClaimHighlight) end
-				end)
-				m.MarkButton:RegisterCallback(Mouse.eLClick, function()
-					if g_bOpen then hide() else show(iCid) end
-				end)
-			end
-			table.insert(g_Marks, { anchor = m.Anchor, x = pCity:GetX(), y = pCity:GetY() })
-			end
-		end
-	end
-
-	PoolHideUnused(g_MarkPool, used)
-	UpdateMarkPositions()
-	RefreshCsMarks()
-	RefreshSubjMarks()
-end
-
---==========================================================================================================================
 -- SP CityBanner ExtMark 接口（SP v11.1dev 起）
 --
 --   把三个徽章交给城旗渲染，而不是各自摆 WorldAnchor：
@@ -1146,13 +836,11 @@ end
 --                  fn(cityID, playerID) -> 图标表；字段 texture / tooltip / onClick / onEnter / onExit
 --                  贴图是 22×88 的四态竖条（常态/悬停/按下/禁用），尺寸与底部图标行一致。
 --
---   旧的世界锚点实现保留在上方作降级：SP 没有这个接口时（v11.0 及更早）自动回退。
---   TODO: 下一版删掉旧路径（RefreshCsMarks / RefreshSubjMarks / RefreshMarksInner）
+--   SP v11.1dev+ 提供该接口；旧 WorldAnchor 降级路径已删除。
 --==========================================================================================================================
 -- 注意：Civ5 的 LuaEvents 对任意名字都返回一个事件对象（取了就有），
 -- 所以「LuaEvents.X ~= nil」不能用来判断 SP 有没有这个接口。
 -- 这里改用「回话探测」：乐观注册，provider 真被城旗调用过才认为接口存在；
--- 在那之前继续走旧的 WorldAnchor 路径 —— 老 SP 上纯降级，新 SP 上第一面旗刷新就切过来。
 local g_bExtSeen = false        -- provider 被城旗调用过 = SP 支持接口
 local g_ExtMarks = {}           -- ["playerID:cityID"] = mark 表
 local g_bExtRegistered = false
@@ -1175,20 +863,11 @@ local function ExtFire(sName, ...)
 	pcall(ev, ...)
 end
 
--- 确认走新接口后，把旧路径留下的世界锚点收掉
-local function ExtHideLegacy()
-	PoolHideAll(g_MarkPool)
-	PoolHideAll(g_CsPool)
-	PoolHideAll(g_SubjPool)
-	pcall(ClearClaimHighlight)
-end
-
 -- provider：城旗每刷一次就问一次，只做哈希查找
 local function ExtProvider(iCityID, iPlayerID)
 	if g_bIconSeen then return nil end   -- 新接口可用时不再显示右侧徽章
 	if not g_bExtSeen then
 		g_bExtSeen = true               -- 城旗真的问过来了 → SP v11.1dev+
-		ExtHideLegacy()
 	end
 	local mk = g_ExtMarks[ExtKey(iPlayerID, iCityID)]
 	if mk == nil then return nil end
@@ -1199,7 +878,6 @@ end
 local function ExtIconProvider(iCityID, iPlayerID)
 	if not g_bIconSeen then
 		g_bIconSeen = true
-		ExtHideLegacy()
 	end
 	local ic = g_ExtIcons[ExtKey(iPlayerID, iCityID)]
 	if ic == nil then return nil end
@@ -1378,16 +1056,13 @@ ExtRegister()
 ExtRegisterIcons()
 
 -- 脏标记：RefreshMarks 挂在 SerialEventCityInfoDirty 上，过回合时每座城
--- 信息变化都会触发一次。每次都要跑 markTooltip（遍历全部城邦）、
--- RefreshCsMarks、RefreshSubjMarks、UpdateMarkPositions。
+-- 信息变化都会触发一次；每次都要跑 markTooltip（遍历全部城邦）与城旗徽章重建。
 -- 改成「事件只置位、每帧合并一次」，同一帧内不管触发多少次都只刷一遍。
 local g_MarksDirty = true
 
 function RefreshMarks()
-	-- 有城旗接口就走城旗渲染（底部图标行优先，其次右侧），否则回退旧的 WorldAnchor 路径
-	local fn = RefreshMarksInner
-	if g_bIconSeen or g_bExtSeen then fn = RefreshExtMarks end
-	local ok, err = pcall(fn)
+	-- SP v11.1dev+ 城旗接口：底部图标行优先，其次右侧徽章
+	local ok, err = pcall(RefreshExtMarks)
 	if not ok then
 		print("[Han] DuhuPanel RefreshMarks 异常: " .. tostring(err))
 	end
@@ -1399,16 +1074,6 @@ local function MarkMarksDirty() g_MarksDirty = true end
 -- 这里只定义函数，真正的合并发生在下面 UpdateRingPulse 那一处的 SetUpdate。
 
 
-
--- 教程 6 的写法：世界坐标只设一次，WorldAnchor 自己跟随镜头
--- 注意：要和城旗同高，必须带上 z=35（否则标记掉在城砖上，不会贴着旗）
-function UpdateMarkPositions()
-	for _, mk in ipairs(g_Marks) do
-		if mk.anchor and mk.anchor.SetWorldPosition then
-			mk.anchor:SetWorldPosition(VecAdd(HexToWorld(ToHexFromGrid({ x = mk.x, y = mk.y })), g_WorldOffset))
-		end
-	end
-end
 
 -- 金环呼吸：每帧按正弦改 alpha（AlphaAnim 在动态实例上不生效，改 Lua 驱动）
 local function UpdateRingPulse()
@@ -1453,18 +1118,7 @@ end)
 
 Controls.DuhuClose:RegisterCallback(Mouse.eLClick, hide)
 
--- 不再每帧刷新：WorldAnchor 自带跟随
-
--- 教程 6：进城市界面时隐藏世界层控件
-Events.SerialEventEnterCityScreen.Add(function()
-	Controls.DuhuMarkers:SetHide(true)
-	Controls.DuhuCsMarks:SetHide(true)
-	Controls.DuhuSubjMarks:SetHide(true)
-end)
 Events.SerialEventExitCityScreen.Add(function()
-	Controls.DuhuMarkers:SetHide(false)
-	Controls.DuhuCsMarks:SetHide(false)
-	Controls.DuhuSubjMarks:SetHide(false)
 	RefreshMarks()
 end)
 Events.LoadScreenClose.Add(MarkMarksDirty)

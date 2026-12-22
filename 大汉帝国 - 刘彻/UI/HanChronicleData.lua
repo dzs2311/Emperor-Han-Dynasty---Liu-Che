@@ -75,6 +75,7 @@ function D.EnsureLoaded()
 			wei = t.weiMax or 0,
 			wu = nil,
 			hou = bHou,
+			values = t.values or {},
 		}
 	end
 

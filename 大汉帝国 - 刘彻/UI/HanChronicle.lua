@@ -280,8 +280,8 @@ local function BadgeText(idx)
 	if t and t.hou then
 		parts[#parts + 1] = T("TXT_KEY_HAN_CHRON_BADGE_HOU")
 	end
-	-- 军功爵门槛与纪年档位的对应关系（UI 展示用）
-	local lv = ({ [1] = 8, [2] = 9, [3] = 10, [4] = 11 })[idx]
+	-- 爵位里程碑来自 PlayerChronicle_TierValues.BADGE_RANK（UI 展示用）
+	local lv = t and t.values and t.values.BADGE_RANK or nil
 	if lv then parts[#parts + 1] = T("TXT_KEY_HAN_CHRON_BADGE_MIL", lv) end
 	return table.concat(parts, T("TXT_KEY_HAN_CHRON_BADGE_JOIN"))
 end

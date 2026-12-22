@@ -14,15 +14,6 @@ local function P()
 	return Players[Game.GetActivePlayer()]
 end
 
-local function SortQueue(q)
-	table.sort(q, function(a, b)
-		local ea, eb = HanEventsData.Get(a), HanEventsData.Get(b)
-		if not ea or not eb then return tostring(a) < tostring(b) end
-		if ea.era ~= eb.era then return ea.era < eb.era end
-		return a < b
-	end)
-end
-
 function TR.CheckAll()
 	local p = P()
 	if not p or not p.CheckModEvents then return end
@@ -41,7 +32,7 @@ end
 function TR.ShowQueued()
 	local q = HanEventsData.GetQueue()
 	if not q or #q == 0 then return nil end
-	SortQueue(q)
+	-- 保持 C++ 队列的入队顺序，不再在 UI 侧重排
 	local id = q[1]
 	pcall(function() LuaEvents.HanEvents_Show(id) end)
 	return id

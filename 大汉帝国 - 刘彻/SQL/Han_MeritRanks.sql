@@ -115,6 +115,15 @@ INSERT OR REPLACE INTO UnitPromotions_Rank
 	(PromotionType, RankType, RankOrder, PointsRequired, PurchaseCost, GatePointsRequired)
 SELECT 'PROMOTION_HAN_WU_11', 'HAN_MERIT_WU', 11, 0, 2000, 80;
 
+-- 晋升带视觉分段（1 士 / 2 大夫 / 3 卿 / 4 侯；UI 用，不参与结算）
+UPDATE UnitPromotions_Rank SET Band = 1 WHERE RankType = 'HAN_MERIT_MIL' AND RankOrder BETWEEN 1 AND 4;
+UPDATE UnitPromotions_Rank SET Band = 2 WHERE RankType = 'HAN_MERIT_MIL' AND RankOrder BETWEEN 5 AND 8;
+UPDATE UnitPromotions_Rank SET Band = 3 WHERE RankType = 'HAN_MERIT_MIL' AND RankOrder BETWEEN 9 AND 11;
+UPDATE UnitPromotions_Rank SET Band = 4 WHERE RankType = 'HAN_MERIT_MIL' AND RankOrder = 12;
+UPDATE UnitPromotions_Rank SET Band = 1 WHERE RankType = 'HAN_MERIT_WU' AND RankOrder BETWEEN 1 AND 4;
+UPDATE UnitPromotions_Rank SET Band = 2 WHERE RankType = 'HAN_MERIT_WU' AND RankOrder BETWEEN 5 AND 7;
+UPDATE UnitPromotions_Rank SET Band = 3 WHERE RankType = 'HAN_MERIT_WU' AND RankOrder BETWEEN 8 AND 11;
+
 -- 折算：千夫（WU 7）→ 大夫（MIL 8）
 INSERT OR REPLACE INTO PromotionRankConversions
 	(SourceLadderType, SourceRankOrder, TargetLadderType, TargetRankOrder)
