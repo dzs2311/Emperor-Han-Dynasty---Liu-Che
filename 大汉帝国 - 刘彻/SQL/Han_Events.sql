@@ -348,10 +348,3 @@ INSERT OR REPLACE INTO ModEvent_RequiredResources
     (EventType, ResourceType, Quantity)
 VALUES
 ('TC1', 'RESOURCE_HORSE', 3);
-
-INSERT OR REPLACE INTO ModEvent_LegacyKeys
-    (CivType, Kind, ScriptPrefix)
-VALUES
-    ('CIVILIZATION_SP_HAN', 'DONE', 'HANEVT='),
-    ('CIVILIZATION_SP_HAN', 'QUEUE', 'HANEVTQ='),
-    ('CIVILIZATION_SP_HAN', 'VARS', 'HANVAR=');

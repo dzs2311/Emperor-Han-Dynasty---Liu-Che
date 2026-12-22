@@ -10,8 +10,7 @@
 --     旅游     = 秘府 GreatWorksTourismModifier(+50%)
 --   Lua 直加 ChangeJONSCulture 是绕过全部乘算的，所以不再用于基础产出。
 --
---   存档：CvPlayer::m_strPlayerRelicState（旧 HANBOX= 位掩码只在首次访问时惰性迁移）。
---         杰作实例本身由城市建筑槽持久化，读档不丢。
+--   存档：CvPlayer::m_strPlayerRelicState；杰作实例本身由城市建筑槽持久化，读档不丢。
 --
 --   整理（Tidy）：玩家可能在原版建筑界面把杰作挪走。
 --     不每回合强制纠正（那样很别扭），改为宝库界面一个「整理秘府」按钮：
@@ -143,15 +142,6 @@ function R.GetMask()
 	return ok and math.max(0, math.floor(tonumber(v) or 0)) or 0
 end
 
-function R.SetMask(mask)
-	local p = Player()
-	if not p or not p.SetRelicMask then return false end
-	local ok, res = pcall(function()
-		return p:SetRelicMask("HAN_RELICS", math.floor(tonumber(mask) or 0))
-	end)
-	return ok and res == true
-end
-
 --==========================================================================================================================
 -- 查询
 --==========================================================================================================================
@@ -190,15 +180,6 @@ function R.List()
 		out[i] = { id = d.id, n = d.n, src = d.src, got = R.Has(d.id) }
 	end
 	return out
-end
-
-function R.ResetAll()
-	R.SetMask(0)
-	local p = Player()
-	if p and p.EnsureRelicBuildings then
-		pcall(function() p:EnsureRelicBuildings("HAN_RELICS") end)
-	end
-	pcall(function() LuaEvents.HanRelics_Changed() end)
 end
 
 --==========================================================================================================================

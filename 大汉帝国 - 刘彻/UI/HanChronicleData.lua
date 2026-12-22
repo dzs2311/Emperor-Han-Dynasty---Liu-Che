@@ -328,24 +328,8 @@ function D.NotifyChanged()
 end
 
 --==========================================================================================================================
--- 旧档迁移与状态同步（规则在 PlayerChronicle_SyncRules，由 C++ PlayerChronicle::RunSyncPhase 执行）
+-- 状态同步（规则在 PlayerChronicle_SyncRules，由 C++ PlayerChronicle::RunSyncPhase 执行）
 --==========================================================================================================================
-function D.MigrateLegacy()
-	local p = ActivePlayer()
-	if not p or not p.RunChronicleSyncPhase then return false end
-	local ok, ran = pcall(function() return p:RunChronicleSyncPhase(CHRONICLE_TYPE, "MIGRATE") end)
-	if not ok or not ran then return false end
-	D.NotifyChanged()
-	return true
-end
-
-function D.MigrateLegacyV2()
-	local p = ActivePlayer()
-	if not p or not p.RunChronicleSyncPhase then return false end
-	local ok, ran = pcall(function() return p:RunChronicleSyncPhase(CHRONICLE_TYPE, "MIGRATE2") end)
-	return ok and ran == true
-end
-
 function D.SyncWonders()
 	local p = ActivePlayer()
 	if not p or not p.RunChronicleSyncPhase then return false end

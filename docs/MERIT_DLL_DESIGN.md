@@ -253,16 +253,13 @@ return 3
   `player:SetPromotionRankCounter("HAN_CHRONICLE", points)` 同步；购买前再同步一次保证门槛判断最新。
 - 首功（`HAN_FIRST_MERIT`）：由 `PromotionRankRules` 在 C++ 内累加，不再需要 Lua 统计。
 
-### 3.3 旧档迁移
+### 3.3 旧存档兼容
 
-旧 `ScriptData` 键由 `PromotionRankLadders.LegacyPointsKey` / `LegacyRankKey` 声明
-（汉：MIL 为 `PTS` / `MIL`，WU 为 `WU`）；`CONV` 不迁移（由晋升推导）。
+旧存档兼容已移除（2026-12-22）：`PromotionRankLadders.LegacyPointsKey` / `LegacyRankKey` 列与旧
+`ScriptData`（`PTS` / `MIL` / `WU`）惰性迁移代码已删除。
 
-- 状态串不是 `v1` 开头时，第一次访问该单位触发惰性迁移：
-  - 解析旧键，设置点数并补发缺失的阶梯晋升；
-  - 若旧单位在所有阶梯都没有等级、也没有点数，但单位类型在 `PromotionRankBirths` 中，按出生等级补发（替代旧 `EnsureElite`）。
-- 旧串解析只读，不修改 `ScriptData`，也不写回旧键。
 - 新单位在 `CvUnit::initWithNameOffset` 末尾由 `OnUnitCreated` 初始化为 `v1` 并直接发等级/点数。
+- 没有状态串的单位仍按 `PromotionRankBirths` 补一次出生等级。
 - 升级：`OnUnitUpgraded` 在 `convert` 前合并点数并清理互斥冲突，`convert` 后调用
   `RefreshRankPromotions` 按点数重新补回被 `convert` 清掉的出生晋升。
 
@@ -287,7 +284,7 @@ return 3
 | 单位升级 | `CvUnit::DoUpgradeTo` 中 `pNewUnit->convert(this, true)` 前 | 复制旧单位点数；`convert` 后确保晋升（合并规则沿用旧 `MergeMerit`：旧单位为权威，双轨互斥保持） |
 | 战斗结算 | `ResolveMeleeCombat` / `ResolveRangedUnitVsCombat` / `ResolveAirUnitVsCombat` / `ResolveAirSweep` 末尾（以单位为攻方的路径） | `OnBattleResolved`：`BATTLE_DAMAGE`、`BATTLE_KILL` 规则 |
 | 破城 | `CvUnit::setXY` 的 `acquireCity(pNewCity, true, false)` 返回后 | `OnCityCaptured`：`CITY_CAPTURE` 规则（用新城市人口） |
-| 读档/首回合 | `doTurn` 一次 | 扫描未迁移单位/玩家做迁移 |
+| 读档/首回合 | `doTurn` 一次 | 按需初始化缺少状态串的单位 |
 
 - 每个结算入口只调用一次（旧 Lua 的 `BattleCustomDamage` 每场触发两次，C++ 直接走结算函数，天然只算一次）。
 - 攻方阵亡不给攻方点数；守方阵亡/被俘不给守方点数；`BATTLE_KILL` 仅在守方单位被击毁/俘获时给攻方。

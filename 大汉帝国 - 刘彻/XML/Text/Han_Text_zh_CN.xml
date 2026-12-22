@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_zh_CN>
 		<!--*********************************** 文明 ***********************************-->
@@ -669,18 +669,6 @@
 			<Text>[ICON_GOLD] 本城维护费 −{1_Num} 金/回合</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_DESC">
-			<Text>[ICON_HAN_DUHU]都护府维护费</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_HELP">
-			<Text>[ICON_HAN_DUHU]都护府的日常开支。每一座代表每回合 1 金；领护处数越多、时代越晚，开支越大。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_PEDIA">
-			<Text>都护府统辖城外诸城邦，须置驿、遣吏、通使，皆需度支。此条目计列其日常开支，随所辖城邦与时代递增。</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_DUHU_CS_MARK_TIP">
 			<Text>[ICON_HAN_DUHU]管辖之城邦</Text>
 		</Row>
@@ -711,18 +699,6 @@
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY4">
 			<Text>{1_Name}　[ICON_CITIZEN] 人口 {2_Num}　[ICON_HAN_VASSAL] 藩属 {3_Num}（分治 {4_Num}）　[ICON_HAN_SUBJECT] 属国 {5_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_DESC">
-			<Text>都护城防</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_PEDIA">
-			<Text>都护府遣卒戍守属城，烽燧相望，城防得固。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_HELP">
-			<Text>受[ICON_HAN_DUHU]都护府保护的同盟城邦与[ICON_HAN_SUBJECT]属国城获得城防加成（每处 +25，随时代与驻军递增；多处领护叠加）。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_GUARD">

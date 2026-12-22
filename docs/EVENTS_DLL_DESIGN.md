@@ -21,7 +21,6 @@
 - 人类选择与 AI 自动选择
 - 城级事件的判定与按城市状态
 - 计数器、标志、锁定、队列
-- 旧 `HANEVT=` / `HANEVTQ=` / `HANVAR=` 的状态迁移
 - 效果结算与预览、`SVC_EVENT`、提前达成加分、年表日志
 
 留在 Lua/XML（UI）：
@@ -42,7 +41,7 @@
 ## 2. 数据库设计
 
 新增 MPDLL `DB/API/ModEvent.sql`。事件 ID 继续使用现有字符串（`JY1`…`HY5`），
-这样旧文本、旧图片、旧存档中的 `HANEVT=JY1:1:12` 都不用改。
+这样文本、图片沿用既有命名约定。
 
 ### 2.1 `ModEvents`
 
@@ -188,13 +187,6 @@ CREATE TABLE IF NOT EXISTS ModEvent_RequiredResources (
     PRIMARY KEY (EventType, ResourceType)
 );
 
--- 旧 HANEVT / HANEVTQ / HANVAR 迁移
-CREATE TABLE IF NOT EXISTS ModEvent_LegacyKeys (
-    CivType      text not null references Civilizations(Type),
-    Kind         text not null,
-    ScriptPrefix text not null,
-    PRIMARY KEY (CivType, Kind)
-);
 ```
 
 ### 2.4 全局参数（`Defines`）
@@ -407,25 +399,11 @@ CREATE TABLE IF NOT EXISTS ModEvent_LegacyKeys (
 
 ---
 
-## 5. 旧档迁移
+## 5. 旧存档兼容
 
-`ModEvent_LegacyKeys` 写入：
+旧存档兼容已移除（2026-12-22）：`ModEvent_LegacyKeys` 表与 `HANEVT=` / `HANEVTQ=` / `HANVAR=` 的
+惰性迁移代码已删除；当前只使用 `CvPlayer::m_strPlayerEventState` 状态串。
 
-| CivType | Kind | ScriptPrefix |
-|---|---|---|
-| `CIVILIZATION_SP_HAN` | `DONE` | `HANEVT=` |
-| `CIVILIZATION_SP_HAN` | `QUEUE` | `HANEVTQ=` |
-| `CIVILIZATION_SP_HAN` | `VARS` | `HANVAR=` |
-
-首次访问玩家事件状态时，从 `Player:GetScriptData()` 解析旧键（保留 `#` 终止符和旧格式兜底），
-只读不写回：
-
-- `HANEVT` → `DONE`
-- `HANEVTQ` → `QUEUE`
-- `HANVAR` 的 `c_*` / `f_*` / `lk_*` → 计数器 / 标志 / 锁定
-- `fe_*`（标志达成纪年）是旧死代码，不迁移
-
-AI 玩家旧档没有事件状态，从空状态开始；人类旧档按上面迁移。
 `atWarWith` 写入新状态串持久化，避免读档后漏算停战。
 
 ---
@@ -448,7 +426,7 @@ AI 玩家旧档没有事件状态，从空状态开始；人类旧档按上面�
 ## 7. 实施阶段
 
 1. **D-1：核心数据 + 状态迁移 + 玩家事件**
-   - `ModEvent_*` 表、`CvModEvents` 缓存/状态/旧档迁移
+   - `ModEvent_*` 表、`CvModEvents` 缓存/状态
    - `Han_Events.sql` 53 条事件 + 条件/效果/自动生成 AI 权重和 flavors
    - 确定性触发、锁定、队列、人类与 AI 选择结算、`SVC_EVENT`/日志
    - Lua `HanEventsData` 读表，其他模块薄封装
@@ -470,7 +448,6 @@ AI 玩家旧档没有事件状态，从空状态开始；人类旧档按上面�
 
 - 数据一致性：旧 Lua 53 条事件（ID/era/条件/选项/效果）与 SQL 逐条对比；
   106 个选项、53 条产出、AI 权重/flavors 行数检查
-- 旧档迁移：`HANEVT` / `HANEVTQ` / `HANVAR`（`c_*`、`f_*`、`lk_*`）迁移，旧键不写回
 - 确定性路径：条件锁定、每回合 1 条、队列排序、选择后 `SVC_EVENT` / 提前加分 / 年表日志
 - AI：AI 汉同样触发；AIWeight + flavor 选最高；无偏好时确定性随机；
   AI 结果与人类记录一致；Lua 覆盖钩子生效
@@ -505,8 +482,7 @@ D-1 / D-2 / D-3 已实现；D-4（城级事件 UI）未做。实现位置：
 
 与设计稿的差异：
 
-- `ModEvents` 实际增加 `ChronicleType` 列（`MinimumChronicleTier` 需要）；
-  新增 `ModEvent_LegacyKeys` 旧档迁移表。
+- `ModEvents` 实际增加 `ChronicleType` 列（`MinimumChronicleTier` 需要）。
 - 状态串为 `v1` 头加 `P`/`C` 前缀行，例如 `PDONE|type|choice|turn|success`、
   `PQUEUE|type`、`CITY|<cityID>` + `CDONE|...`；语义与设计稿的分节一致。
 - 建筑/奇观/神庙/贸易路线/骑乘单位标志在每回合的 `UpdateFlags` 中扫描，
@@ -522,7 +498,6 @@ D-1 / D-2 / D-3 已实现；D-4（城级事件 UI）未做。实现位置：
   `PlayerModEventCanTake` / `PlayerModEventCanActivate` 同时用于玩家级和城级事件。
 - Player 绑定在草案之外增加 `ResetModEventState`、`GetModEventFlag`、
   `GetModEventState`、`ClearModEventState`（后两个用于调试与测试）。
-- 旧档迁移中 `c_*` / `f_*` 的键统一转大写（如 `c_kills` → `KILLS`），旧键只读不写回。
 - 产出公式与原 Lua 对齐：百分比类（`POLICY_COST_PCT` / `TECH_COST_PCT` / `MERCHANT_PCT` /
   `HURRY_PCT`）用浮点计算后四舍五入（`floor(x + 0.5)`），科技兜底读取
   `UNIT_SCIENTIST.BaseBeakersTurnsToCount`；`building` / `unit` 已有或生成失败时按旧逻辑

@@ -6,9 +6,6 @@ INSERT OR REPLACE INTO PlayerFiefs
 SELECT 'HAN_HOU', 'CIVILIZATION_SP_HAN', 7,
        'IMPROVEMENT_HAN_HOUGUO', 'HAN_MERIT_MIL', 12;
 
-INSERT OR REPLACE INTO PlayerFief_LegacyKeys (FiefType, Kind, ScriptPrefix)
-SELECT 'HAN_HOU', 'SLOTS', 'HANHOU=';
-
 UPDATE PlayerFiefs SET
     ChronicleType = 'HAN_CHRONICLE',
     SecondaryRankLadder = 'HAN_MERIT_WU',

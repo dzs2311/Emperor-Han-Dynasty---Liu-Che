@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<Language_en_US>
 		<!--*********************************** Civilization ***********************************-->
@@ -669,18 +669,6 @@
 			<Text>[ICON_GOLD] City upkeep −{1_Num} per turn</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_DESC">
-			<Text>[ICON_HAN_DUHU]Protectorate Upkeep</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_HELP">
-			<Text>[ICON_HAN_DUHU]Running cost of the Protectorate. Each entry represents 1 Gold per turn; more administered City-States and later eras raise the cost.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_UPKEEP_PEDIA">
-			<Text>Administering client City-States requires roads, envoys and garrisons. This entry tracks the resulting expenditure, which grows with the number of administered City-States and with the era.</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_DUHU_CS_MARK_TIP">
 			<Text>[ICON_HAN_DUHU]Administered City-State</Text>
 		</Row>
@@ -711,18 +699,6 @@
 
 		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY4">
 			<Text>{1_Name} [ICON_CITIZEN] Pop {2_Num} [ICON_HAN_VASSAL] Vassals {3_Num} (shared {4_Num}) [ICON_HAN_SUBJECT] Clients {5_Num}</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_DESC">
-			<Text>Protectorate City Defense</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_PEDIA">
-			<Text>The Protectorate keeps garrisons in its client cities, watching the beacons and strengthening their walls.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_BUILDING_HAN_DUHU_GUARD_HELP">
-			<Text>Allied City-States and [ICON_HAN_SUBJECT]client cities protected by the [ICON_HAN_DUHU]Protectorate gain city defense (+25 per protected city, rising with era and garrison; multiple claims stack).</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_HAN_DUHU_GUARD">

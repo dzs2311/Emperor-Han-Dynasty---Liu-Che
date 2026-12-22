@@ -52,7 +52,7 @@ function HanHou.IsSlotUnlocked(slot)
 end
 
 --==================== 存档 ====================
--- 状态由 MPDLL 的 PlayerFief C++ 状态保存；旧档 HANHOU= 由 C++ 惰性迁移。
+-- 状态由 MPDLL 的 PlayerFief C++ 状态保存。
 -- 不存城市名、不存城市 ID：改城名、地块在两城之间划转都不影响侯国（设计文档 §3.2）
 local function GetPD(p)
 	if not p or not p.GetFiefSlots then return {} end

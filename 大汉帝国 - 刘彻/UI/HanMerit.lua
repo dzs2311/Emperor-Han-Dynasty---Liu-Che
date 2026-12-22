@@ -236,12 +236,6 @@ LuaEvents.HanMerit_Buy.Add(function(unitID, lv)
 	BuyLevel(lv)
 end)
 
-LuaEvents.HanMerit_Enfeoff.Add(function(unitID)
-	print("[Han] enfeoff stub", unitID)
-	-- TODO: 侯位/侯国册封；先只留接口
-	LuaEvents.HanMerit_Refresh()
-end)
-
 Events.UnitSelectionChanged.Add(OnSelectionChanged)
 if GameEvents and GameEvents.PromotionRankChanged then
 	GameEvents.PromotionRankChanged.Add(OnRankChanged)

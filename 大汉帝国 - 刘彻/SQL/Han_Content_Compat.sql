@@ -14,12 +14,6 @@ INSERT OR REPLACE INTO Building_CityAuraSource
      RequireCityStateCapitalInRange, RemoveOnCapture, CivType)
 SELECT 'BUILDING_DUHU', 'HAN_DUHU', 1, 1, 1, 1, 1, 'CIVILIZATION_SP_HAN';
 
-INSERT OR REPLACE INTO BuildingCityAura_LegacyBuildings (AuraType, BuildingType)
-SELECT 'HAN_DUHU', 'BUILDING_HAN_DUHU_UPKEEP';
-
-INSERT OR REPLACE INTO BuildingCityAura_LegacyBuildings (AuraType, BuildingType)
-SELECT 'HAN_DUHU', 'BUILDING_HAN_DUHU_GUARD';
-
 INSERT OR REPLACE INTO Policy_BuildingCityAuraRange (PolicyType, AuraType, RangeChange)
 SELECT 'POLICY_PATRONAGE', 'HAN_DUHU', 1;
 

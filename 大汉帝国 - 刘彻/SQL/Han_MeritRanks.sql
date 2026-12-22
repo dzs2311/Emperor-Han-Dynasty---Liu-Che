@@ -6,20 +6,18 @@
 
 -- 阶梯
 INSERT OR IGNORE INTO PromotionRankLadders
-	(Type, CivType, ExclusiveGroup, GatePointsType, LegacyPointsKey, LegacyRankKey, BlockPointsUntilRanked, BlockPurchaseIfOtherRank, CombatOnly)
-SELECT 'HAN_MERIT_MIL', 'CIVILIZATION_SP_HAN', 'HAN_MERIT', NULL, 'PTS', 'MIL', 1, 0, 1;
+	(Type, CivType, ExclusiveGroup, GatePointsType, BlockPointsUntilRanked, BlockPurchaseIfOtherRank, CombatOnly)
+SELECT 'HAN_MERIT_MIL', 'CIVILIZATION_SP_HAN', 'HAN_MERIT', NULL, 1, 0, 1;
 UPDATE PromotionRankLadders
 SET CivType = 'CIVILIZATION_SP_HAN', ExclusiveGroup = 'HAN_MERIT', GatePointsType = NULL,
-	LegacyPointsKey = 'PTS', LegacyRankKey = 'MIL',
 	BlockPointsUntilRanked = 1, BlockPurchaseIfOtherRank = 0, CombatOnly = 1
 WHERE Type = 'HAN_MERIT_MIL';
 
 INSERT OR IGNORE INTO PromotionRankLadders
-	(Type, CivType, ExclusiveGroup, GatePointsType, LegacyPointsKey, LegacyRankKey, BlockPointsUntilRanked, BlockPurchaseIfOtherRank, CombatOnly)
-SELECT 'HAN_MERIT_WU', 'CIVILIZATION_SP_HAN', 'HAN_MERIT', 'HAN_CHRONICLE', NULL, 'WU', 0, 1, 1;
+	(Type, CivType, ExclusiveGroup, GatePointsType, BlockPointsUntilRanked, BlockPurchaseIfOtherRank, CombatOnly)
+SELECT 'HAN_MERIT_WU', 'CIVILIZATION_SP_HAN', 'HAN_MERIT', 'HAN_CHRONICLE', 0, 1, 1;
 UPDATE PromotionRankLadders
 SET CivType = 'CIVILIZATION_SP_HAN', ExclusiveGroup = 'HAN_MERIT', GatePointsType = 'HAN_CHRONICLE',
-	LegacyPointsKey = NULL, LegacyRankKey = 'WU',
 	BlockPointsUntilRanked = 0, BlockPurchaseIfOtherRank = 1, CombatOnly = 1
 WHERE Type = 'HAN_MERIT_WU';
 

@@ -2,6 +2,9 @@
 
 > 写于 2026-11-24。给下一个接手 agent 的完整上下文与待办。
 > 前置技能：`civ5-mpdll-sp`（SP/MPDLL 规范）、`civ5-icon`、`civ5-ui`、`civ5-locale`、`civ5-leader-map-dom`。
+>
+> 2026-12-22 注：本文多数内容为 11 月的历史记录，部分已被后续 DB/DLL 迁移取代；
+> 当前实现状态与待办以 [`DB_FEATURES_PLAN.md`](<DB_FEATURES_PLAN.md>) 为准。
 
 ## 一、工程与环境
 
@@ -29,7 +32,7 @@
 
 - **SafeName 必须显式传中文**，否则包名变 `" (v 9)"`、目录变 `MODS\ (v 9)`
 - **部署前先关游戏**：游戏占用 MODS 目录会导致 `RemoveEmptyDirectories` 失败，并把工程里的 DDS 删掉
-- 当前版本号 **9.0**（`ModVersion=9`，Teaser 与更新记录已同步）
+- 当前版本号 **11 alpha1**（`ModVersion=11`，Teaser 与更新记录已同步）
 
 ## 二、已完成（P0，提交 `43323e8`）
 
@@ -103,12 +106,12 @@ MELEE · MOUNTED · ARMOR · HELICOPTER · SIEGE · BOMBER · RECON
 
 ### 4. 部署与元数据
 
-- `.civ5proj` 版本号已统一为 `ModVersion=9` / Teaser `(9.0)`，与 `更新记录.txt` 顶部 9.0 条目一致
+- `.civ5proj` 版本号已统一为 `ModVersion=11` / Teaser `(V11 alpha1)`，与 `更新记录.txt` 的 v11 alpha1 条目一致
 - `MODS` 目录下曾同时存在 `大汉帝国 - 刘彻 (v 8)` 与 `(v 9)` 两份，且 v9 为 revert 前的旧代码，**必须删除后重新部署**
 
 ### 5. 其它
 
-- 英文文本 `Han_Text_en_US.xml` 是中文逐字复制，未做英化
+- 英文文本 `Han_Text_en_US.xml` 已完成英化（2026-12-22 核对：无中文字符）
 - 斥候（图集槽 6）有图无单位定义
 
 ## 四、单位战斗类型（已按 SP v7 源码核实）

@@ -170,36 +170,6 @@ SELECT 'HAN_CHRONICLE', 10, 'HOU_CAP', 7;
 INSERT OR REPLACE INTO PlayerChronicle_TierPolicies (ChronicleType, TierOrder, PolicyType)
 SELECT 'HAN_CHRONICLE', 10, 'POLICY_HAN_CHRON_10';
 
-INSERT OR REPLACE INTO PlayerChronicle_LegacyKeys (ChronicleType, Kind, ScriptPrefix)
-SELECT 'HAN_CHRONICLE', 'COUNTERS', 'HANCHRON=';
-
-INSERT OR REPLACE INTO PlayerChronicle_LegacyKeys (ChronicleType, Kind, ScriptPrefix)
-SELECT 'HAN_CHRONICLE', 'TIER', 'HANCHRON_ERA=';
-
-INSERT OR REPLACE INTO PlayerChronicle_LegacyKeys (ChronicleType, Kind, ScriptPrefix)
-SELECT 'HAN_CHRONICLE', 'ALLIES', 'HANCHRON_ALLIES=';
-
-INSERT OR REPLACE INTO PlayerChronicle_LegacyKeys (ChronicleType, Kind, ScriptPrefix)
-SELECT 'HAN_CHRONICLE', 'HOUMASK', 'HANCHRON_HOUMASK=';
-
-INSERT OR REPLACE INTO PlayerChronicle_LegacyKeys (ChronicleType, Kind, ScriptPrefix)
-SELECT 'HAN_CHRONICLE', 'LOG', 'HANCHRON_LOG=';
-
-INSERT OR REPLACE INTO PlayerChronicle_LegacyKeys (ChronicleType, Kind, ScriptPrefix)
-SELECT 'HAN_CHRONICLE', 'MIGRATED', 'HANCHRON_MIGRATED=';
-
-INSERT OR REPLACE INTO PlayerChronicle_LegacyKeys (ChronicleType, Kind, ScriptPrefix)
-SELECT 'HAN_CHRONICLE', 'MIGRATED2', 'HANCHRON_MIGRATED2=';
-
-INSERT OR REPLACE INTO PlayerChronicle_LegacyKeys (ChronicleType, Kind, ScriptPrefix)
-SELECT 'HAN_CHRONICLE', 'POLICY_SLOTS', 'HANCHRON_POL=';
-
-INSERT OR REPLACE INTO PlayerChronicle_LegacyKeys (ChronicleType, Kind, ScriptPrefix)
-SELECT 'HAN_CHRONICLE', 'POLICY_BASE', 'HANCHRON_POLBASE=';
-
-INSERT OR REPLACE INTO PlayerChronicle_LegacyKeys (ChronicleType, Kind, ScriptPrefix)
-SELECT 'HAN_CHRONICLE', 'POLICY_INIT', 'HANCHRON_POL_INIT=';
-
 -- 编年事件计数规则：由 DLL 在引擎事件触发时按表匹配并累加
 INSERT OR REPLACE INTO PlayerChronicle_EventRules
     (ChronicleType, EventType, CounterType, Points, FilterType, FilterValue, ContextType,
@@ -242,51 +212,19 @@ RequireHuman, RequireActivePlayer, LogEntry)
 SELECT 'HAN_CHRONICLE', 'PROMOTION_RANK_CHANGED', 'WAR_LEVEL', 1, 'LADDER', 'HAN_MERIT_MIL', 'UNIT_NAME', 0, 0, 0;
 
 --==========================================================================================================================
--- 编年旧档迁移 / 同步规则（C++ PlayerChronicle::RunSyncPhase 执行）
+-- 编年状态同步规则（C++ PlayerChronicle::RunSyncPhase 执行）
 --==========================================================================================================================
 INSERT OR REPLACE INTO PlayerChronicle_SyncRules
-(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
-SELECT 'HAN_CHRONICLE', 'MIGRATE', 'FIEF_SLOTS', 'WAR_HOU', 'HAN_HOU', NULL, 0, 1, 0, 0, 0, 'MIGRATED', 10;
+(ChronicleType, Phase, RuleType, CounterType, LogEntry, SortOrder)
+SELECT 'HAN_CHRONICLE', 'SYNC_WONDERS', 'WORLD_WONDERS', 'SVC_WONDER', 1, 200;
 
 INSERT OR REPLACE INTO PlayerChronicle_SyncRules
-(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
-SELECT 'HAN_CHRONICLE', 'MIGRATE', 'ALLIES', 'SVC_ALLY', NULL, NULL, 0, 0, 1, 0, 0, 'MIGRATED', 20;
+(ChronicleType, Phase, RuleType, CounterType, LogEntry, SortOrder)
+SELECT 'HAN_CHRONICLE', 'SYNC_WONDERS', 'NATIONAL_WONDERS', 'SVC_NWONDER', 1, 210;
 
 INSERT OR REPLACE INTO PlayerChronicle_SyncRules
-(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
-SELECT 'HAN_CHRONICLE', 'MIGRATE', 'UNIT_RANK', 'WAR_LEVEL', NULL, 'HAN_MERIT_MIL', 11, 0, 0, 1, 0, 'MIGRATED', 30;
-
-INSERT OR REPLACE INTO PlayerChronicle_SyncRules
-(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
-SELECT 'HAN_CHRONICLE', 'MIGRATE', 'SELF_FOUNDED_CITIES', 'SVC_CITY', NULL, NULL, 0, 0, 0, 1, 0, 'MIGRATED', 40;
-
-INSERT OR REPLACE INTO PlayerChronicle_SyncRules
-(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
-SELECT 'HAN_CHRONICLE', 'MIGRATE', 'WORLD_WONDERS', 'SVC_WONDER', NULL, NULL, 0, 0, 0, 0, 0, 'MIGRATED', 50;
-
-INSERT OR REPLACE INTO PlayerChronicle_SyncRules
-(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
-SELECT 'HAN_CHRONICLE', 'MIGRATE', 'NATIONAL_WONDERS', 'SVC_NWONDER', NULL, NULL, 0, 0, 0, 0, 0, 'MIGRATED', 60;
-
-INSERT OR REPLACE INTO PlayerChronicle_SyncRules
-(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
-SELECT 'HAN_CHRONICLE', 'MIGRATE2', 'FIEF_SLOTS', '', 'HAN_HOU', NULL, 0, 1, 0, 0, 0, 'MIGRATED2', 100;
-
-INSERT OR REPLACE INTO PlayerChronicle_SyncRules
-(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
-SELECT 'HAN_CHRONICLE', 'MIGRATE2', 'ALLIES', '', NULL, NULL, 0, 0, 1, 0, 0, 'MIGRATED2', 110;
-
-INSERT OR REPLACE INTO PlayerChronicle_SyncRules
-(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
-SELECT 'HAN_CHRONICLE', 'SYNC_WONDERS', 'WORLD_WONDERS', 'SVC_WONDER', NULL, NULL, 0, 0, 0, 0, 1, '', 200;
-
-INSERT OR REPLACE INTO PlayerChronicle_SyncRules
-(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
-SELECT 'HAN_CHRONICLE', 'SYNC_WONDERS', 'NATIONAL_WONDERS', 'SVC_NWONDER', NULL, NULL, 0, 0, 0, 0, 1, '', 210;
-
-INSERT OR REPLACE INTO PlayerChronicle_SyncRules
-(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
-SELECT 'HAN_CHRONICLE', 'SYNC_CITIES', 'SELF_FOUNDED_CITIES', 'SVC_CITY', NULL, NULL, 0, 0, 0, 0, 1, '', 300;
+(ChronicleType, Phase, RuleType, CounterType, LogEntry, SortOrder)
+SELECT 'HAN_CHRONICLE', 'SYNC_CITIES', 'SELF_FOUNDED_CITIES', 'SVC_CITY', 1, 300;
 
 --==========================================================================================================================
 -- 编年政策槽位（原 SQL/Han_PolicySlots.sql）
@@ -347,12 +285,3 @@ SELECT 'HAN_CHRONICLE', 'POLICY_HAN_CHRON_7', 'MINOR_ALLY_INFLUENCE', '', 2;
 
 INSERT OR REPLACE INTO PolicySlotSet_PromotionSync (SetType, PolicyType, PromotionType, UnitCombatType)
 SELECT 'HAN_CHRONICLE', 'POLICY_HAN_CHRON_1', 'PROMOTION_HAN_CHRON_MAYI', 'UNITCOMBAT_MOUNTED';
-
-INSERT OR REPLACE INTO PolicySlotSet_LegacyKeys (SetType, Kind, ScriptPrefix)
-SELECT 'HAN_CHRONICLE', 'POLICY_SLOTS', 'HANCHRON_POL=';
-
-INSERT OR REPLACE INTO PolicySlotSet_LegacyKeys (SetType, Kind, ScriptPrefix)
-SELECT 'HAN_CHRONICLE', 'POLICY_BASE', 'HANCHRON_POLBASE=';
-
-INSERT OR REPLACE INTO PolicySlotSet_LegacyKeys (SetType, Kind, ScriptPrefix)
-SELECT 'HAN_CHRONICLE', 'POLICY_INIT', 'HANCHRON_POL_INIT=';

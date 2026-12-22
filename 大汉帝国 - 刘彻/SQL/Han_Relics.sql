@@ -106,11 +106,11 @@ UPDATE Buildings SET GreatWorksTourismModifier = 50
 WHERE Type IN ('BUILDING_HAN_MIFU', 'BUILDING_HAN_QILIN', 'BUILDING_HAN_SHANGFANG');
 
 --==========================================================================================================================
--- 五、宝物收集规则：宝物 ↔ 建筑绑定、主题文化、旧 HANBOX= 迁移
+-- 五、宝物收集规则：宝物 ↔ 建筑绑定、主题文化
 --==========================================================================================================================
 INSERT OR REPLACE INTO PlayerRelics
-    (Type, CivType, ChronicleType, CounterType, LegacyMaskPrefix)
-SELECT 'HAN_RELICS', 'CIVILIZATION_SP_HAN', 'HAN_CHRONICLE', 'HAN_RELICS', 'HANBOX=';
+    (Type, CivType, ChronicleType, CounterType)
+SELECT 'HAN_RELICS', 'CIVILIZATION_SP_HAN', 'HAN_CHRONICLE', 'HAN_RELICS';
 
 INSERT OR REPLACE INTO PlayerRelic_Items
     (RelicType, ItemType, SortOrder, ThemeType, BuildingType, SlotIndex, GreatWorkType)

@@ -176,8 +176,6 @@ end
 print("[Han] Chronicle hooks loaded")
 Events.LoadScreenClose.Add(function()
 	if HanChronicleTarget(Game.GetActivePlayer()) then
-		pcall(HanChronicleData.MigrateLegacy)
-		pcall(HanChronicleData.MigrateLegacyV2)
 		pcall(HanChronicleData.SyncWonders)
 		pcall(HanChronicleData.SyncCities)
 		pcall(HanChroniclePolicies.Reconcile)
