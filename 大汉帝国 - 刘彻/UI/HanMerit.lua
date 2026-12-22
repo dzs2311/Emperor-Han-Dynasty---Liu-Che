@@ -112,8 +112,6 @@ local function OnRankChanged(iPlayer, iUnit, iLadderID, iOldRank, iNewRank, iPro
 
 	if iReason == REASON_POINTS then
 		if ladderType == LADDER_MIL and iNewRank > iOldRank then
-			local delta = iNewRank - iOldRank
-			pcall(function() HanChronicleData.AddCounter("WAR_LEVEL", delta) end)
 			PlaySound("AS2D_INTERFACE_UNIT_PROMOTION")
 			LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", iNewRank)
 			pcall(function() HanChronicleData.AddMeritLog("MIL", iNewRank, unitContext) end)

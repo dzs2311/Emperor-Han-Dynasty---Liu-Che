@@ -1,247 +1,26 @@
 --[[ ==========================================================================
-  HanHou.lua — 侯位 / 册封数据层
-  数据：XML/Text/Han_Division.xml（103 郡 / 治所 / 可封县名，行政区划通用数据）
-  · 本文件只有 ASCII 键名，中文全部在文本 XML 里
-  · 郡治不可封；表内县名可封；表外城市按可封处理
-  · 7 个侯位，第 1 位为「期门禁军」专属（固定长安，长平侯 / 冠军侯 二选一）
+  HanHou.lua — 侯位 / 册封 UI 封装
+  规则/状态：MPDLL 的 PlayerFief* 表族与 CvPlayerFief（候选、册封、修复、褫夺、AI）
+  本文件只做显示文本与 C++ 绑定调用；郡县/封号数据来自 SQL/Han_FiefRules.sql。
+  · 7 个侯位，第 1 位为「期门禁军」专属（长平侯 / 冠军侯 二选一）
 ========================================================================== ]]
 
 include("HanChronicleData")
 
 local HOU_MAX = 7
 local FIEF_TYPE = "HAN_HOU"
-local JINJUN_UNIT = "UNIT_HAN_ELITE_RIDER"
-local JINJUN_CITY_KEY = "TXT_KEY_HAN_HOU_S00"
-local JINJUN_TITLES = { "TXT_KEY_HAN_HOU_CHANGPING", "TXT_KEY_HAN_HOU_CHAMPION" }
--- 禁军侯位是「新建县」，不占郡县表：长平县 / 冠军县
-local JINJUN_COUNTIES = { "TXT_KEY_HAN_HOU_CHANGPING_COUNTY",
-                          "TXT_KEY_HAN_HOU_CHAMPION_COUNTY" }
-local MIL_REQ = 11
 
-local JUN = {
-	{ jun = "TXT_KEY_HAN_HOU_J00", seat = "TXT_KEY_HAN_HOU_S00",
-	  counties = { "TXT_KEY_HAN_HOU_J00_C00", "TXT_KEY_HAN_HOU_J00_C01", "TXT_KEY_HAN_HOU_J00_C02", "TXT_KEY_HAN_HOU_J00_C03", "TXT_KEY_HAN_HOU_J00_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J01", seat = "TXT_KEY_HAN_HOU_S01",
-	  counties = { "TXT_KEY_HAN_HOU_J01_C00", "TXT_KEY_HAN_HOU_J01_C01", "TXT_KEY_HAN_HOU_J01_C02", "TXT_KEY_HAN_HOU_J01_C03", "TXT_KEY_HAN_HOU_J01_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J02", seat = "TXT_KEY_HAN_HOU_S02",
-	  counties = { "TXT_KEY_HAN_HOU_J02_C00", "TXT_KEY_HAN_HOU_J02_C01", "TXT_KEY_HAN_HOU_J02_C02", "TXT_KEY_HAN_HOU_J02_C03", "TXT_KEY_HAN_HOU_J02_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J03", seat = "TXT_KEY_HAN_HOU_S03",
-	  counties = { "TXT_KEY_HAN_HOU_J03_C00", "TXT_KEY_HAN_HOU_J03_C01", "TXT_KEY_HAN_HOU_J03_C02", "TXT_KEY_HAN_HOU_J03_C03", "TXT_KEY_HAN_HOU_J03_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J04", seat = "TXT_KEY_HAN_HOU_S04",
-	  counties = { "TXT_KEY_HAN_HOU_J04_C00", "TXT_KEY_HAN_HOU_J04_C01", "TXT_KEY_HAN_HOU_J04_C02", "TXT_KEY_HAN_HOU_J04_C03", "TXT_KEY_HAN_HOU_J04_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J05", seat = "TXT_KEY_HAN_HOU_S05",
-	  counties = { "TXT_KEY_HAN_HOU_J05_C00", "TXT_KEY_HAN_HOU_J05_C01", "TXT_KEY_HAN_HOU_J05_C02", "TXT_KEY_HAN_HOU_J05_C03", "TXT_KEY_HAN_HOU_J05_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J06", seat = "TXT_KEY_HAN_HOU_S06",
-	  counties = { "TXT_KEY_HAN_HOU_J06_C00", "TXT_KEY_HAN_HOU_J06_C01", "TXT_KEY_HAN_HOU_J06_C02", "TXT_KEY_HAN_HOU_J06_C03", "TXT_KEY_HAN_HOU_J06_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J07", seat = "TXT_KEY_HAN_HOU_S07",
-	  counties = { "TXT_KEY_HAN_HOU_J07_C00", "TXT_KEY_HAN_HOU_J07_C01", "TXT_KEY_HAN_HOU_J07_C02", "TXT_KEY_HAN_HOU_J07_C03", "TXT_KEY_HAN_HOU_J07_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J08", seat = "TXT_KEY_HAN_HOU_S08",
-	  counties = { "TXT_KEY_HAN_HOU_J08_C00", "TXT_KEY_HAN_HOU_J08_C01", "TXT_KEY_HAN_HOU_J08_C02", "TXT_KEY_HAN_HOU_J08_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J09", seat = "TXT_KEY_HAN_HOU_S09",
-	  counties = { "TXT_KEY_HAN_HOU_J09_C00", "TXT_KEY_HAN_HOU_J09_C01", "TXT_KEY_HAN_HOU_J09_C02", "TXT_KEY_HAN_HOU_J09_C03", "TXT_KEY_HAN_HOU_J09_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J10", seat = "TXT_KEY_HAN_HOU_S10",
-	  counties = { "TXT_KEY_HAN_HOU_J10_C00", "TXT_KEY_HAN_HOU_J10_C01", "TXT_KEY_HAN_HOU_J10_C02", "TXT_KEY_HAN_HOU_J10_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J11", seat = "TXT_KEY_HAN_HOU_S11",
-	  counties = { "TXT_KEY_HAN_HOU_J11_C00", "TXT_KEY_HAN_HOU_J11_C01", "TXT_KEY_HAN_HOU_J11_C02", "TXT_KEY_HAN_HOU_J11_C03", "TXT_KEY_HAN_HOU_J11_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J12", seat = "TXT_KEY_HAN_HOU_S12",
-	  counties = { "TXT_KEY_HAN_HOU_J12_C00", "TXT_KEY_HAN_HOU_J12_C01", "TXT_KEY_HAN_HOU_J12_C02", "TXT_KEY_HAN_HOU_J12_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J13", seat = "TXT_KEY_HAN_HOU_S13",
-	  counties = { "TXT_KEY_HAN_HOU_J13_C00", "TXT_KEY_HAN_HOU_J13_C01", "TXT_KEY_HAN_HOU_J13_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J14", seat = "TXT_KEY_HAN_HOU_S14",
-	  counties = { "TXT_KEY_HAN_HOU_J14_C00", "TXT_KEY_HAN_HOU_J14_C01", "TXT_KEY_HAN_HOU_J14_C02", "TXT_KEY_HAN_HOU_J14_C03", "TXT_KEY_HAN_HOU_J14_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J15", seat = "TXT_KEY_HAN_HOU_S15",
-	  counties = { "TXT_KEY_HAN_HOU_J15_C00", "TXT_KEY_HAN_HOU_J15_C01", "TXT_KEY_HAN_HOU_J15_C02", "TXT_KEY_HAN_HOU_J15_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J16", seat = "TXT_KEY_HAN_HOU_S16",
-	  counties = { "TXT_KEY_HAN_HOU_J16_C00", "TXT_KEY_HAN_HOU_J16_C01", "TXT_KEY_HAN_HOU_J16_C02", "TXT_KEY_HAN_HOU_J16_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J17", seat = "TXT_KEY_HAN_HOU_S17",
-	  counties = { "TXT_KEY_HAN_HOU_J17_C00", "TXT_KEY_HAN_HOU_J17_C01", "TXT_KEY_HAN_HOU_J17_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J18", seat = "TXT_KEY_HAN_HOU_S18",
-	  counties = { "TXT_KEY_HAN_HOU_J18_C00", "TXT_KEY_HAN_HOU_J18_C01", "TXT_KEY_HAN_HOU_J18_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J19", seat = "TXT_KEY_HAN_HOU_S19",
-	  counties = { "TXT_KEY_HAN_HOU_J19_C00", "TXT_KEY_HAN_HOU_J19_C01", "TXT_KEY_HAN_HOU_J19_C02", "TXT_KEY_HAN_HOU_J19_C03", "TXT_KEY_HAN_HOU_J19_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J20", seat = "TXT_KEY_HAN_HOU_S20",
-	  counties = { "TXT_KEY_HAN_HOU_J20_C00", "TXT_KEY_HAN_HOU_J20_C01", "TXT_KEY_HAN_HOU_J20_C02", "TXT_KEY_HAN_HOU_J20_C03", "TXT_KEY_HAN_HOU_J20_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J21", seat = "TXT_KEY_HAN_HOU_S21",
-	  counties = { "TXT_KEY_HAN_HOU_J21_C00", "TXT_KEY_HAN_HOU_J21_C01", "TXT_KEY_HAN_HOU_J21_C02", "TXT_KEY_HAN_HOU_J21_C03", "TXT_KEY_HAN_HOU_J21_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J22", seat = "TXT_KEY_HAN_HOU_S22",
-	  counties = { "TXT_KEY_HAN_HOU_J22_C00", "TXT_KEY_HAN_HOU_J22_C01", "TXT_KEY_HAN_HOU_J22_C02", "TXT_KEY_HAN_HOU_J22_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J23", seat = "TXT_KEY_HAN_HOU_S23",
-	  counties = { "TXT_KEY_HAN_HOU_J23_C00", "TXT_KEY_HAN_HOU_J23_C01", "TXT_KEY_HAN_HOU_J23_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J24", seat = "TXT_KEY_HAN_HOU_S24",
-	  counties = { "TXT_KEY_HAN_HOU_J24_C00", "TXT_KEY_HAN_HOU_J24_C01", "TXT_KEY_HAN_HOU_J24_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J25", seat = "TXT_KEY_HAN_HOU_S25",
-	  counties = { "TXT_KEY_HAN_HOU_J25_C00", "TXT_KEY_HAN_HOU_J25_C01", "TXT_KEY_HAN_HOU_J25_C02", "TXT_KEY_HAN_HOU_J25_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J26", seat = "TXT_KEY_HAN_HOU_S26",
-	  counties = { "TXT_KEY_HAN_HOU_J26_C00", "TXT_KEY_HAN_HOU_J26_C01", "TXT_KEY_HAN_HOU_J26_C02", "TXT_KEY_HAN_HOU_J26_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J27", seat = "TXT_KEY_HAN_HOU_S27",
-	  counties = { "TXT_KEY_HAN_HOU_J27_C00", "TXT_KEY_HAN_HOU_J27_C01", "TXT_KEY_HAN_HOU_J27_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J28", seat = "TXT_KEY_HAN_HOU_S28",
-	  counties = { "TXT_KEY_HAN_HOU_J28_C00", "TXT_KEY_HAN_HOU_J28_C01", "TXT_KEY_HAN_HOU_J28_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J29", seat = "TXT_KEY_HAN_HOU_S29",
-	  counties = { "TXT_KEY_HAN_HOU_J29_C00", "TXT_KEY_HAN_HOU_J29_C01", "TXT_KEY_HAN_HOU_J29_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J30", seat = "TXT_KEY_HAN_HOU_S30",
-	  counties = { "TXT_KEY_HAN_HOU_J30_C00", "TXT_KEY_HAN_HOU_J30_C01", "TXT_KEY_HAN_HOU_J30_C02", "TXT_KEY_HAN_HOU_J30_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J31", seat = "TXT_KEY_HAN_HOU_S31",
-	  counties = { "TXT_KEY_HAN_HOU_J31_C00", "TXT_KEY_HAN_HOU_J31_C01", "TXT_KEY_HAN_HOU_J31_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J32", seat = "TXT_KEY_HAN_HOU_S32",
-	  counties = { "TXT_KEY_HAN_HOU_J32_C00", "TXT_KEY_HAN_HOU_J32_C01", "TXT_KEY_HAN_HOU_J32_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J33", seat = "TXT_KEY_HAN_HOU_S33",
-	  counties = { "TXT_KEY_HAN_HOU_J33_C00", "TXT_KEY_HAN_HOU_J33_C01", "TXT_KEY_HAN_HOU_J33_C02", "TXT_KEY_HAN_HOU_J33_C03", "TXT_KEY_HAN_HOU_J33_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J34", seat = "TXT_KEY_HAN_HOU_S34",
-	  counties = { "TXT_KEY_HAN_HOU_J34_C00", "TXT_KEY_HAN_HOU_J34_C01", "TXT_KEY_HAN_HOU_J34_C02", "TXT_KEY_HAN_HOU_J34_C03", "TXT_KEY_HAN_HOU_J34_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J35", seat = "TXT_KEY_HAN_HOU_S35",
-	  counties = { "TXT_KEY_HAN_HOU_J35_C00", "TXT_KEY_HAN_HOU_J35_C01", "TXT_KEY_HAN_HOU_J35_C02", "TXT_KEY_HAN_HOU_J35_C03", "TXT_KEY_HAN_HOU_J35_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J36", seat = "TXT_KEY_HAN_HOU_S36",
-	  counties = { "TXT_KEY_HAN_HOU_J36_C00", "TXT_KEY_HAN_HOU_J36_C01", "TXT_KEY_HAN_HOU_J36_C02", "TXT_KEY_HAN_HOU_J36_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J37", seat = "TXT_KEY_HAN_HOU_S37",
-	  counties = { "TXT_KEY_HAN_HOU_J37_C00", "TXT_KEY_HAN_HOU_J37_C01", "TXT_KEY_HAN_HOU_J37_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J38", seat = "TXT_KEY_HAN_HOU_S38",
-	  counties = { "TXT_KEY_HAN_HOU_J38_C00", "TXT_KEY_HAN_HOU_J38_C01", "TXT_KEY_HAN_HOU_J38_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J39", seat = "TXT_KEY_HAN_HOU_S39",
-	  counties = { "TXT_KEY_HAN_HOU_J39_C00", "TXT_KEY_HAN_HOU_J39_C01", "TXT_KEY_HAN_HOU_J39_C02", "TXT_KEY_HAN_HOU_J39_C03", "TXT_KEY_HAN_HOU_J39_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J40", seat = "TXT_KEY_HAN_HOU_S40",
-	  counties = { "TXT_KEY_HAN_HOU_J40_C00", "TXT_KEY_HAN_HOU_J40_C01", "TXT_KEY_HAN_HOU_J40_C02", "TXT_KEY_HAN_HOU_J40_C03", "TXT_KEY_HAN_HOU_J40_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J41", seat = "TXT_KEY_HAN_HOU_S41",
-	  counties = { "TXT_KEY_HAN_HOU_J41_C00", "TXT_KEY_HAN_HOU_J41_C01", "TXT_KEY_HAN_HOU_J41_C02", "TXT_KEY_HAN_HOU_J41_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J42", seat = "TXT_KEY_HAN_HOU_S42",
-	  counties = { "TXT_KEY_HAN_HOU_J42_C00", "TXT_KEY_HAN_HOU_J42_C01", "TXT_KEY_HAN_HOU_J42_C02", "TXT_KEY_HAN_HOU_J42_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J43", seat = "TXT_KEY_HAN_HOU_S43",
-	  counties = { "TXT_KEY_HAN_HOU_J43_C00", "TXT_KEY_HAN_HOU_J43_C01", "TXT_KEY_HAN_HOU_J43_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J44", seat = "TXT_KEY_HAN_HOU_S44",
-	  counties = { "TXT_KEY_HAN_HOU_J44_C00", "TXT_KEY_HAN_HOU_J44_C01", "TXT_KEY_HAN_HOU_J44_C02", "TXT_KEY_HAN_HOU_J44_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J45", seat = "TXT_KEY_HAN_HOU_S45",
-	  counties = { "TXT_KEY_HAN_HOU_J45_C00", "TXT_KEY_HAN_HOU_J45_C01", "TXT_KEY_HAN_HOU_J45_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J46", seat = "TXT_KEY_HAN_HOU_S46",
-	  counties = { "TXT_KEY_HAN_HOU_J46_C00", "TXT_KEY_HAN_HOU_J46_C01", "TXT_KEY_HAN_HOU_J46_C02", "TXT_KEY_HAN_HOU_J46_C03", "TXT_KEY_HAN_HOU_J46_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J47", seat = "TXT_KEY_HAN_HOU_S47",
-	  counties = { "TXT_KEY_HAN_HOU_J47_C00", "TXT_KEY_HAN_HOU_J47_C01", "TXT_KEY_HAN_HOU_J47_C02", "TXT_KEY_HAN_HOU_J47_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J48", seat = "TXT_KEY_HAN_HOU_S48",
-	  counties = { "TXT_KEY_HAN_HOU_J48_C00", "TXT_KEY_HAN_HOU_J48_C01", "TXT_KEY_HAN_HOU_J48_C02", "TXT_KEY_HAN_HOU_J48_C03", "TXT_KEY_HAN_HOU_J48_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J49", seat = "TXT_KEY_HAN_HOU_S49",
-	  counties = { "TXT_KEY_HAN_HOU_J49_C00", "TXT_KEY_HAN_HOU_J49_C01", "TXT_KEY_HAN_HOU_J49_C02", "TXT_KEY_HAN_HOU_J49_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J50", seat = "TXT_KEY_HAN_HOU_S50",
-	  counties = { "TXT_KEY_HAN_HOU_J50_C00", "TXT_KEY_HAN_HOU_J50_C01", "TXT_KEY_HAN_HOU_J50_C02", "TXT_KEY_HAN_HOU_J50_C03", "TXT_KEY_HAN_HOU_J50_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J51", seat = "TXT_KEY_HAN_HOU_S51",
-	  counties = { "TXT_KEY_HAN_HOU_J51_C00", "TXT_KEY_HAN_HOU_J51_C01", "TXT_KEY_HAN_HOU_J51_C02", "TXT_KEY_HAN_HOU_J51_C03", "TXT_KEY_HAN_HOU_J51_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J52", seat = "TXT_KEY_HAN_HOU_S52",
-	  counties = { "TXT_KEY_HAN_HOU_J52_C00", "TXT_KEY_HAN_HOU_J52_C01", "TXT_KEY_HAN_HOU_J52_C02", "TXT_KEY_HAN_HOU_J52_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J53", seat = "TXT_KEY_HAN_HOU_S53",
-	  counties = { "TXT_KEY_HAN_HOU_J53_C00", "TXT_KEY_HAN_HOU_J53_C01", "TXT_KEY_HAN_HOU_J53_C02", "TXT_KEY_HAN_HOU_J53_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J54", seat = "TXT_KEY_HAN_HOU_S54",
-	  counties = { "TXT_KEY_HAN_HOU_J54_C00", "TXT_KEY_HAN_HOU_J54_C01", "TXT_KEY_HAN_HOU_J54_C02", "TXT_KEY_HAN_HOU_J54_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J55", seat = "TXT_KEY_HAN_HOU_S55",
-	  counties = { "TXT_KEY_HAN_HOU_J55_C00", "TXT_KEY_HAN_HOU_J55_C01", "TXT_KEY_HAN_HOU_J55_C02", "TXT_KEY_HAN_HOU_J55_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J56", seat = "TXT_KEY_HAN_HOU_S56",
-	  counties = { "TXT_KEY_HAN_HOU_J56_C00", "TXT_KEY_HAN_HOU_J56_C01", "TXT_KEY_HAN_HOU_J56_C02", "TXT_KEY_HAN_HOU_J56_C03", "TXT_KEY_HAN_HOU_J56_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J57", seat = "TXT_KEY_HAN_HOU_S57",
-	  counties = { "TXT_KEY_HAN_HOU_J57_C00", "TXT_KEY_HAN_HOU_J57_C01", "TXT_KEY_HAN_HOU_J57_C02", "TXT_KEY_HAN_HOU_J57_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J58", seat = "TXT_KEY_HAN_HOU_S58",
-	  counties = { "TXT_KEY_HAN_HOU_J58_C00", "TXT_KEY_HAN_HOU_J58_C01", "TXT_KEY_HAN_HOU_J58_C02", "TXT_KEY_HAN_HOU_J58_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J59", seat = "TXT_KEY_HAN_HOU_S59",
-	  counties = { "TXT_KEY_HAN_HOU_J59_C00", "TXT_KEY_HAN_HOU_J59_C01", "TXT_KEY_HAN_HOU_J59_C02", "TXT_KEY_HAN_HOU_J59_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J60", seat = "TXT_KEY_HAN_HOU_S60",
-	  counties = { "TXT_KEY_HAN_HOU_J60_C00", "TXT_KEY_HAN_HOU_J60_C01", "TXT_KEY_HAN_HOU_J60_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J61", seat = "TXT_KEY_HAN_HOU_S61",
-	  counties = { "TXT_KEY_HAN_HOU_J61_C00", "TXT_KEY_HAN_HOU_J61_C01", "TXT_KEY_HAN_HOU_J61_C02", "TXT_KEY_HAN_HOU_J61_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J62", seat = "TXT_KEY_HAN_HOU_S62",
-	  counties = { "TXT_KEY_HAN_HOU_J62_C00", "TXT_KEY_HAN_HOU_J62_C01", "TXT_KEY_HAN_HOU_J62_C02", "TXT_KEY_HAN_HOU_J62_C03", "TXT_KEY_HAN_HOU_J62_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J63", seat = "TXT_KEY_HAN_HOU_S63",
-	  counties = { "TXT_KEY_HAN_HOU_J63_C00", "TXT_KEY_HAN_HOU_J63_C01", "TXT_KEY_HAN_HOU_J63_C02", "TXT_KEY_HAN_HOU_J63_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J64", seat = "TXT_KEY_HAN_HOU_S64",
-	  counties = { "TXT_KEY_HAN_HOU_J64_C00", "TXT_KEY_HAN_HOU_J64_C01", "TXT_KEY_HAN_HOU_J64_C02", "TXT_KEY_HAN_HOU_J64_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J65", seat = "TXT_KEY_HAN_HOU_S65",
-	  counties = { "TXT_KEY_HAN_HOU_J65_C00", "TXT_KEY_HAN_HOU_J65_C01", "TXT_KEY_HAN_HOU_J65_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J66", seat = "TXT_KEY_HAN_HOU_S66",
-	  counties = { "TXT_KEY_HAN_HOU_J66_C00", "TXT_KEY_HAN_HOU_J66_C01", "TXT_KEY_HAN_HOU_J66_C02", "TXT_KEY_HAN_HOU_J66_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J67", seat = "TXT_KEY_HAN_HOU_S67",
-	  counties = { "TXT_KEY_HAN_HOU_J67_C00", "TXT_KEY_HAN_HOU_J67_C01", "TXT_KEY_HAN_HOU_J67_C02", "TXT_KEY_HAN_HOU_J67_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J68", seat = "TXT_KEY_HAN_HOU_S68",
-	  counties = { "TXT_KEY_HAN_HOU_J68_C00", "TXT_KEY_HAN_HOU_J68_C01", "TXT_KEY_HAN_HOU_J68_C02", "TXT_KEY_HAN_HOU_J68_C03", "TXT_KEY_HAN_HOU_J68_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J69", seat = "TXT_KEY_HAN_HOU_S69",
-	  counties = { "TXT_KEY_HAN_HOU_J69_C00", "TXT_KEY_HAN_HOU_J69_C01", "TXT_KEY_HAN_HOU_J69_C02", "TXT_KEY_HAN_HOU_J69_C03", "TXT_KEY_HAN_HOU_J69_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J70", seat = "TXT_KEY_HAN_HOU_S70",
-	  counties = { "TXT_KEY_HAN_HOU_J70_C00", "TXT_KEY_HAN_HOU_J70_C01", "TXT_KEY_HAN_HOU_J70_C02", "TXT_KEY_HAN_HOU_J70_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J71", seat = "TXT_KEY_HAN_HOU_S71",
-	  counties = { "TXT_KEY_HAN_HOU_J71_C00", "TXT_KEY_HAN_HOU_J71_C01", "TXT_KEY_HAN_HOU_J71_C02", "TXT_KEY_HAN_HOU_J71_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J72", seat = "TXT_KEY_HAN_HOU_S72",
-	  counties = { "TXT_KEY_HAN_HOU_J72_C00", "TXT_KEY_HAN_HOU_J72_C01", "TXT_KEY_HAN_HOU_J72_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J73", seat = "TXT_KEY_HAN_HOU_S73",
-	  counties = { "TXT_KEY_HAN_HOU_J73_C00", "TXT_KEY_HAN_HOU_J73_C01", "TXT_KEY_HAN_HOU_J73_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J74", seat = "TXT_KEY_HAN_HOU_S74",
-	  counties = { "TXT_KEY_HAN_HOU_J74_C00", "TXT_KEY_HAN_HOU_J74_C01", "TXT_KEY_HAN_HOU_J74_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J75", seat = "TXT_KEY_HAN_HOU_S75",
-	  counties = { "TXT_KEY_HAN_HOU_J75_C00", "TXT_KEY_HAN_HOU_J75_C01", "TXT_KEY_HAN_HOU_J75_C02", "TXT_KEY_HAN_HOU_J75_C03", "TXT_KEY_HAN_HOU_J75_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J76", seat = "TXT_KEY_HAN_HOU_S76",
-	  counties = { "TXT_KEY_HAN_HOU_J76_C00", "TXT_KEY_HAN_HOU_J76_C01", "TXT_KEY_HAN_HOU_J76_C02", "TXT_KEY_HAN_HOU_J76_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J77", seat = "TXT_KEY_HAN_HOU_S77",
-	  counties = { "TXT_KEY_HAN_HOU_J77_C00", "TXT_KEY_HAN_HOU_J77_C01", "TXT_KEY_HAN_HOU_J77_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J78", seat = "TXT_KEY_HAN_HOU_S78",
-	  counties = { "TXT_KEY_HAN_HOU_J78_C00", "TXT_KEY_HAN_HOU_J78_C01", "TXT_KEY_HAN_HOU_J78_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J79", seat = "TXT_KEY_HAN_HOU_S79",
-	  counties = { "TXT_KEY_HAN_HOU_J79_C00", "TXT_KEY_HAN_HOU_J79_C01", "TXT_KEY_HAN_HOU_J79_C02", "TXT_KEY_HAN_HOU_J79_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J80", seat = "TXT_KEY_HAN_HOU_S80",
-	  counties = { "TXT_KEY_HAN_HOU_J80_C00", "TXT_KEY_HAN_HOU_J80_C01", "TXT_KEY_HAN_HOU_J80_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J81", seat = "TXT_KEY_HAN_HOU_S81",
-	  counties = { "TXT_KEY_HAN_HOU_J81_C00", "TXT_KEY_HAN_HOU_J81_C01", "TXT_KEY_HAN_HOU_J81_C02", "TXT_KEY_HAN_HOU_J81_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J82", seat = "TXT_KEY_HAN_HOU_S82",
-	  counties = { "TXT_KEY_HAN_HOU_J82_C00", "TXT_KEY_HAN_HOU_J82_C01", "TXT_KEY_HAN_HOU_J82_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J83", seat = "TXT_KEY_HAN_HOU_S83",
-	  counties = { "TXT_KEY_HAN_HOU_J83_C00", "TXT_KEY_HAN_HOU_J83_C01", "TXT_KEY_HAN_HOU_J83_C02", "TXT_KEY_HAN_HOU_J83_C03", "TXT_KEY_HAN_HOU_J83_C04", "TXT_KEY_HAN_HOU_J83_C05" } },
-	{ jun = "TXT_KEY_HAN_HOU_J84", seat = "TXT_KEY_HAN_HOU_S84",
-	  counties = { "TXT_KEY_HAN_HOU_J84_C00", "TXT_KEY_HAN_HOU_J84_C01", "TXT_KEY_HAN_HOU_J84_C02", "TXT_KEY_HAN_HOU_J84_C03", "TXT_KEY_HAN_HOU_J84_C04", "TXT_KEY_HAN_HOU_J84_C05" } },
-	{ jun = "TXT_KEY_HAN_HOU_J85", seat = "TXT_KEY_HAN_HOU_S85",
-	  counties = { "TXT_KEY_HAN_HOU_J85_C00", "TXT_KEY_HAN_HOU_J85_C01", "TXT_KEY_HAN_HOU_J85_C02", "TXT_KEY_HAN_HOU_J85_C03", "TXT_KEY_HAN_HOU_J85_C04", "TXT_KEY_HAN_HOU_J85_C05" } },
-	{ jun = "TXT_KEY_HAN_HOU_J86", seat = "TXT_KEY_HAN_HOU_S86",
-	  counties = { "TXT_KEY_HAN_HOU_J86_C00", "TXT_KEY_HAN_HOU_J86_C01", "TXT_KEY_HAN_HOU_J86_C02", "TXT_KEY_HAN_HOU_J86_C03", "TXT_KEY_HAN_HOU_J86_C04", "TXT_KEY_HAN_HOU_J86_C05" } },
-	{ jun = "TXT_KEY_HAN_HOU_J87", seat = "TXT_KEY_HAN_HOU_S87",
-	  counties = { "TXT_KEY_HAN_HOU_J87_C00", "TXT_KEY_HAN_HOU_J87_C01", "TXT_KEY_HAN_HOU_J87_C02", "TXT_KEY_HAN_HOU_J87_C03", "TXT_KEY_HAN_HOU_J87_C04", "TXT_KEY_HAN_HOU_J87_C05" } },
-	{ jun = "TXT_KEY_HAN_HOU_J88", seat = "TXT_KEY_HAN_HOU_S88",
-	  counties = { "TXT_KEY_HAN_HOU_J88_C00", "TXT_KEY_HAN_HOU_J88_C01", "TXT_KEY_HAN_HOU_J88_C02", "TXT_KEY_HAN_HOU_J88_C03", "TXT_KEY_HAN_HOU_J88_C04", "TXT_KEY_HAN_HOU_J88_C05" } },
-	{ jun = "TXT_KEY_HAN_HOU_J89", seat = "TXT_KEY_HAN_HOU_S89",
-	  counties = { "TXT_KEY_HAN_HOU_J89_C00", "TXT_KEY_HAN_HOU_J89_C01", "TXT_KEY_HAN_HOU_J89_C02", "TXT_KEY_HAN_HOU_J89_C03", "TXT_KEY_HAN_HOU_J89_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J90", seat = "TXT_KEY_HAN_HOU_S90",
-	  counties = { "TXT_KEY_HAN_HOU_J90_C00", "TXT_KEY_HAN_HOU_J90_C01", "TXT_KEY_HAN_HOU_J90_C02", "TXT_KEY_HAN_HOU_J90_C03", "TXT_KEY_HAN_HOU_J90_C04", "TXT_KEY_HAN_HOU_J90_C05" } },
-	{ jun = "TXT_KEY_HAN_HOU_J91", seat = "TXT_KEY_HAN_HOU_S91",
-	  counties = { "TXT_KEY_HAN_HOU_J91_C00", "TXT_KEY_HAN_HOU_J91_C01", "TXT_KEY_HAN_HOU_J91_C02", "TXT_KEY_HAN_HOU_J91_C03", "TXT_KEY_HAN_HOU_J91_C04", "TXT_KEY_HAN_HOU_J91_C05", "TXT_KEY_HAN_HOU_J91_C06" } },
-	{ jun = "TXT_KEY_HAN_HOU_J92", seat = "TXT_KEY_HAN_HOU_S92",
-	  counties = { "TXT_KEY_HAN_HOU_J92_C00", "TXT_KEY_HAN_HOU_J92_C01", "TXT_KEY_HAN_HOU_J92_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J93", seat = "TXT_KEY_HAN_HOU_S93",
-	  counties = { "TXT_KEY_HAN_HOU_J93_C00", "TXT_KEY_HAN_HOU_J93_C01", "TXT_KEY_HAN_HOU_J93_C02", "TXT_KEY_HAN_HOU_J93_C03", "TXT_KEY_HAN_HOU_J93_C04", "TXT_KEY_HAN_HOU_J93_C05" } },
-	{ jun = "TXT_KEY_HAN_HOU_J94", seat = "TXT_KEY_HAN_HOU_S94",
-	  counties = { "TXT_KEY_HAN_HOU_J94_C00", "TXT_KEY_HAN_HOU_J94_C01", "TXT_KEY_HAN_HOU_J94_C02", "TXT_KEY_HAN_HOU_J94_C03", "TXT_KEY_HAN_HOU_J94_C04", "TXT_KEY_HAN_HOU_J94_C05", "TXT_KEY_HAN_HOU_J94_C06" } },
-	{ jun = "TXT_KEY_HAN_HOU_J95", seat = "TXT_KEY_HAN_HOU_S95",
-	  counties = { "TXT_KEY_HAN_HOU_J95_C00", "TXT_KEY_HAN_HOU_J95_C01", "TXT_KEY_HAN_HOU_J95_C02", "TXT_KEY_HAN_HOU_J95_C03", "TXT_KEY_HAN_HOU_J95_C04", "TXT_KEY_HAN_HOU_J95_C05", "TXT_KEY_HAN_HOU_J95_C06" } },
-	{ jun = "TXT_KEY_HAN_HOU_J96", seat = "TXT_KEY_HAN_HOU_S96",
-	  counties = { "TXT_KEY_HAN_HOU_J96_C00", "TXT_KEY_HAN_HOU_J96_C01", "TXT_KEY_HAN_HOU_J96_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J97", seat = "TXT_KEY_HAN_HOU_S97",
-	  counties = { "TXT_KEY_HAN_HOU_J97_C00", "TXT_KEY_HAN_HOU_J97_C01", "TXT_KEY_HAN_HOU_J97_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J98", seat = "TXT_KEY_HAN_HOU_S98",
-	  counties = { "TXT_KEY_HAN_HOU_J98_C00", "TXT_KEY_HAN_HOU_J98_C01", "TXT_KEY_HAN_HOU_J98_C02", "TXT_KEY_HAN_HOU_J98_C03", "TXT_KEY_HAN_HOU_J98_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J99", seat = "TXT_KEY_HAN_HOU_S99",
-	  counties = { "TXT_KEY_HAN_HOU_J99_C00", "TXT_KEY_HAN_HOU_J99_C01", "TXT_KEY_HAN_HOU_J99_C02", "TXT_KEY_HAN_HOU_J99_C03" } },
-	{ jun = "TXT_KEY_HAN_HOU_J100", seat = "TXT_KEY_HAN_HOU_S100",
-	  counties = { "TXT_KEY_HAN_HOU_J100_C00", "TXT_KEY_HAN_HOU_J100_C01", "TXT_KEY_HAN_HOU_J100_C02", "TXT_KEY_HAN_HOU_J100_C03", "TXT_KEY_HAN_HOU_J100_C04" } },
-	{ jun = "TXT_KEY_HAN_HOU_J101", seat = "TXT_KEY_HAN_HOU_S101",
-	  counties = { "TXT_KEY_HAN_HOU_J101_C00", "TXT_KEY_HAN_HOU_J101_C01", "TXT_KEY_HAN_HOU_J101_C02" } },
-	{ jun = "TXT_KEY_HAN_HOU_J102", seat = "TXT_KEY_HAN_HOU_S102",
-	  counties = { "TXT_KEY_HAN_HOU_J102_C00", "TXT_KEY_HAN_HOU_J102_C01", "TXT_KEY_HAN_HOU_J102_C02", "TXT_KEY_HAN_HOU_J102_C03", "TXT_KEY_HAN_HOU_J102_C04" } }
-}
-
--- 运行时索引（首次使用时构建）
-local SEAT_OF, COUNTY_OF
-
-local function Build()
-	if SEAT_OF then return end
-	SEAT_OF, COUNTY_OF = {}, {}
-	for _, j in ipairs(JUN) do
-		local seatName = Locale.ConvertTextKey(j.seat)
-		SEAT_OF[seatName] = j
-		for _, key in ipairs(j.counties) do
-			local nm = Locale.ConvertTextKey(key)
-			if nm ~= seatName then COUNTY_OF[nm] = j end
+-- 封号等显示数据从 DB 读取；玩法规则/状态在 C++ PlayerFief。
+local SLOT_TITLES = {}
+pcall(function()
+	if GameInfo and GameInfo.PlayerFief_SlotTitles then
+		for row in GameInfo.PlayerFief_SlotTitles() do
+			if row.FiefType == FIEF_TYPE then
+				SLOT_TITLES[tostring(row.Slot) .. "|" .. tostring(row.CountyKey)] = row.TitleKey
+			end
 		end
 	end
-end
+end)
 
 HanHou = {}
 
@@ -253,22 +32,23 @@ function HanHou.GetMax()
 	end
 	return HOU_MAX
 end
-function HanHou.GetUnlockedMax() return HanChronicleData.GetTotalHouCap() end
-function HanHou.IsSlotUnlocked(slot)
-	if slot == 1 then return true end   -- 期门特例
-	return slot >= 2 and slot - 1 <= HanChronicleData.GetNormalHouCount()
-end
-local function CityName(city)
-	local nm = city:GetName()
-	if nm and nm:sub(1, 8) == "TXT_KEY_" then
-		nm = Locale.ConvertTextKey(nm)
+
+function HanHou.GetUnlockedMax()
+	local p = HanHou.Player()
+	if p and p.GetFiefUnlockedMax then
+		local ok, n = pcall(function() return p:GetFiefUnlockedMax(FIEF_TYPE) end)
+		if ok and type(n) == "number" then return n end
 	end
-	return nm
+	return 1
 end
 
-function HanHou.IsSeat(city)
-	Build()
-	return SEAT_OF[CityName(city)] ~= nil
+function HanHou.IsSlotUnlocked(slot)
+	local p = HanHou.Player()
+	if p and p.IsFiefSlotUnlocked then
+		local ok, v = pcall(function() return p:IsFiefSlotUnlocked(FIEF_TYPE, slot) end)
+		if ok then return v == true end
+	end
+	return slot == 1
 end
 
 --==================== 存档 ====================
@@ -281,65 +61,31 @@ local function GetPD(p)
 	return t
 end
 
-local function SetPD(p, t)
-	if not p or not p.SetFiefSlot or not p.ClearFiefSlot then return false end
-	local old = GetPD(p)
-	for slot, r in pairs(t) do
-		local ok, res = pcall(function()
-			return p:SetFiefSlot(FIEF_TYPE, slot,
-				r.countyKey or "", r.junKey or "",
-				r.plotX or -1, r.plotY or -1,
-				r.founder or -1, r.founderType or -1,
-				r.state or "NORMAL", r.lostTurn or 0)
-		end)
-		if not ok or not res then return false end
-	end
-	for slot in pairs(old) do
-		if not t[slot] then
-			local ok = pcall(function() return p:ClearFiefSlot(FIEF_TYPE, slot) end)
-			if not ok then return false end
-		end
-	end
-	return true
-end
-
 function HanHou.Player() return Players[Game.GetActivePlayer()] end
 function HanHou.Slots() return GetPD(HanHou.Player()) end
 
 function HanHou.UsedCount()
 	-- 失地（LOST）也占名额；必须褫夺才释放
-	local n = 0
-	for _ in pairs(HanHou.Slots()) do n = n + 1 end
-	return n
-end
-
-local function UnitRanks(u)
-	local mil, wu = 0, 0
-	if u and u.GetPromotionRank then
-		local ok, v = pcall(function() return u:GetPromotionRank("HAN_MERIT_MIL") end)
-		if ok and type(v) == "number" then mil = v end
-		local ok2, v2 = pcall(function() return u:GetPromotionRank("HAN_MERIT_WU") end)
-		if ok2 and type(v2) == "number" then wu = v2 end
+	local p = HanHou.Player()
+	if p and p.GetFiefCount then
+		local ok, n = pcall(function() return p:GetFiefCount(FIEF_TYPE) end)
+		if ok and type(n) == "number" then return n end
 	end
-	return mil, wu
+	return 0
 end
 
 --==================== 侯国改良 ====================
-local LAST_TOTAL  = 0      -- 上次 Candidates 找到的候选总数
-local HOUGUO_ID   = GameInfoTypes.IMPROVEMENT_HAN_HOUGUO
-local REPAIR_COST = 50     -- 界面修复费用（设计文档 §8）
-local RING        = 3      -- 郡治 3 环内（设计文档 §2.2）
 
 -- 封号：禁军专属位用固定封号，其余 = 县名 + 侯
 function HanHou.TitleOf(rec, slot)
 	if not rec then return "" end
 	if slot == 1 then
-		-- 由存档里的「新建县键」反推封号：长平县 → 长平侯
 		local ck = rec.countyKey
-		if ck == JINJUN_COUNTIES[2] then
-			return Locale.ConvertTextKey(JINJUN_TITLES[2])
+		local tk = ck and SLOT_TITLES[tostring(slot) .. "|" .. tostring(ck)] or nil
+		if tk and tk ~= "" then
+			return Locale.ConvertTextKey(tk)
 		end
-		return Locale.ConvertTextKey(JINJUN_TITLES[1])
+		return Locale.ConvertTextKey("TXT_KEY_HAN_HOU_CHANGPING")
 	end
 	if not rec.countyKey then return "" end
 	return Locale.ConvertTextKey("TXT_KEY_HAN_HOU_TITLE_FMT",
@@ -494,255 +240,90 @@ end
 --   属玩家领土 · 距郡治 3 环内 · 非城址 · 无其它改良 · 未被其它侯国占用
 --   县名从该郡未使用者里按顺序分配，同郡禁重复
 function HanHou.Candidates(slot, maxGroup, maxPerGroup)
-	maxGroup   = maxGroup   or 2
-	maxPerGroup = maxPerGroup or 3
-	Build()
 	local p = HanHou.Player()
-	if not p then return {} end
-	local saved = GetPD(p)
-
-	-- 已用县名 / 已占坐标
-	local usedCounty, usedPlot = {}, {}
-	for _, r in pairs(saved) do
-		if r.countyKey then usedCounty[r.countyKey] = true end
-		if (r.plotX or -1) >= 0 then
-			usedPlot[r.plotX * 10000 + r.plotY] = true
+	if not p or not p.GetFiefCandidates then return {} end
+	local ok, list = pcall(function()
+		return p:GetFiefCandidates(FIEF_TYPE, slot, maxGroup or 0, maxPerGroup or 0)
+	end)
+	if not ok or type(list) ~= "table" then return {} end
+	local groups, byJun = {}, {}
+	for _, c in ipairs(list) do
+		local g = byJun[c.junKey]
+		if not g then
+			g = {
+				junKey = c.junKey,
+				junName = Locale.ConvertTextKey(c.junKey),
+				seatKey = c.seatKey,
+				seatName = Locale.ConvertTextKey(c.seatKey),
+				items = {},
+			}
+			byJun[c.junKey] = g
+			groups[#groups + 1] = g
 		end
-	end
-
-	-- 侯国不能相邻：先把已封侯国及其相邻格标记为不可用
-	local nearHouguo = {}
-	local houguoPlots = {}
-	for _, r in pairs(saved) do
-		if (r.plotX or -1) >= 0 then
-			houguoPlots[#houguoPlots + 1] = r
-		end
-	end
-	local function AdjacentToHouguo(plot)
-		for _, r in ipairs(houguoPlots) do
-			if Map.PlotDistance(plot:GetX(), plot:GetY(),
-				r.plotX, r.plotY) <= 1 then
-				return true
-			end
-		end
-		return false
-	end
-
-	-- 自己领土内、非城址、无改良、未被占、且不与已有侯国相邻的地块
-	local freePlots = {}
-	for i = 0, Map.GetNumPlots() - 1 do
-		local plot = Map.GetPlotByIndex(i)
-		if plot and plot:GetOwner() == p:GetID()
-			and not plot:IsCity()
-			-- 海洋与山脉不能封侯（侯国是陆地改良）
-			and not plot:IsWater()
-			and not plot:IsMountain()
-			and plot:GetImprovementType() == -1
-			and not usedPlot[plot:GetX() * 10000 + plot:GetY()] then
-			if not AdjacentToHouguo(plot) then
-				freePlots[#freePlots + 1] = plot
-			end
-		end
-	end
-	if #freePlots == 0 then return {} end
-
-	-- 自己拥有的「治所城市」→ 郡
-	-- 禁军位封地不再固定长安：everywhere 可选，故 onlySeatName 恒为 nil
-	local onlySeatName = nil
-
-	local seats = {}
-	for city in p:Cities() do
-		local nm = CityName(city)
-		-- 禁军位也全国可选（封地不再固定长安），onlySeatName 保持 nil
-		if SEAT_OF[nm] and (not onlySeatName or nm == onlySeatName) then
-			seats[#seats + 1] = { jun = SEAT_OF[nm], city = city,
-				x = city:GetX(), y = city:GetY() }
-		end
-	end
-	table.sort(seats, function(a, b) return a.jun.jun < b.jun.jun end)
-
-	local groups, nGroup, claimed = {}, 0, {}
-	local total = 0
-	for _, s in ipairs(seats) do
-		if nGroup >= maxGroup then break end
-		-- 该郡未用县名（counties[1] 是治所 C00，跳过）
-		-- 禁军位例外：用「新建县」（长平县/冠军县），不占郡县表，也不受已用限制
-		local pool = {}
+		local plot = Map.GetPlot(c.x, c.y)
+		local countyName = Locale.ConvertTextKey(c.countyKey)
+		local title = Locale.ConvertTextKey("TXT_KEY_HAN_HOU_TITLE_FMT", countyName)
 		if slot == 1 then
-			pool = { JINJUN_COUNTIES[1], JINJUN_COUNTIES[2] }
-		else
-			for k = 2, #s.jun.counties do
-				local key = s.jun.counties[k]
-				if not usedCounty[key] then pool[#pool + 1] = key end
-			end
+			local tk = SLOT_TITLES[tostring(slot) .. "|" .. tostring(c.countyKey)]
+			title = Locale.ConvertTextKey(tk or "TXT_KEY_HAN_HOU_CHANGPING")
 		end
-		if #pool > 0 then
-			local hits = {}
-			for _, plot in ipairs(freePlots) do
-				if not claimed[plot:GetPlotIndex()] then
-					local d = Map.PlotDistance(s.x, s.y, plot:GetX(), plot:GetY())
-					if d <= RING then hits[#hits + 1] = { plot = plot, d = d } end
-				end
-			end
-			table.sort(hits, function(a, b) return a.d < b.d end)
-
-			local items = {}
-			for k, h in ipairs(hits) do
-				if #items >= maxPerGroup then break end
-				local ck = pool[k]
-				-- 禁军位：县名与地块无关（新建县由封号决定），取第一项占位
-				if slot == 1 then ck = JINJUN_COUNTIES[1] end
-				if not ck then break end
-				claimed[h.plot:GetPlotIndex()] = true
-				total = total + 1
-				items[#items + 1] = {
-					plot = h.plot, x = h.plot:GetX(), y = h.plot:GetY(),
-					junKey = s.jun.jun,
-					junName = Locale.ConvertTextKey(s.jun.jun),
-					seatKey = s.jun.seat,
-					seatName = Locale.ConvertTextKey(s.jun.seat),
-					countyKey = ck,
-					countyName = Locale.ConvertTextKey(ck),
-					title = Locale.ConvertTextKey("TXT_KEY_HAN_HOU_TITLE_FMT",
-						Locale.ConvertTextKey(ck)),
-					terrain = TerrainName(h.plot),
-					yield = YieldText(h.plot),
-					dist = h.d,
-				}
-			end
-			if #items > 0 then
-				nGroup = nGroup + 1
-				groups[#groups + 1] = {
-					junKey = s.jun.jun,
-					junName = Locale.ConvertTextKey(s.jun.jun),
-					seatKey = s.jun.seat,
-					seatName = Locale.ConvertTextKey(s.jun.seat),
-					items = items,
-				}
-			end
-		end
+		g.items[#g.items + 1] = {
+			plot = plot, x = c.x, y = c.y,
+			junKey = c.junKey, junName = g.junName,
+			seatKey = c.seatKey, seatName = g.seatName,
+			countyKey = c.countyKey, countyName = countyName,
+			title = title,
+			terrain = TerrainName(plot), yield = YieldText(plot),
+			dist = c.dist,
+		}
 	end
-	LAST_TOTAL = total
 	return groups
 end
 
 --==================== 操作 ====================
 function HanHou.CanEnfeoff(unit, slot)
-	if not unit then return false, "NOUNIT" end
-	local slots = HanHou.Slots()
-	-- 该席位有任何记录（含失地）都不能再封，必须先褫夺
-	if slots[slot] then return false, "OCCUPIED" end
-	-- 同一单位不能持两个侯位（含失地记录），转封也要先褫夺
-	local uid = unit:GetID()
-	for _, rr in pairs(slots) do
-		if (rr.founder or -1) == uid then return false, "ALREADY" end
-	end
-	if not HanHou.IsSlotUnlocked(slot) then return false, "CHRONICLE" end
-	if HanHou.UsedCount() >= HanHou.GetUnlockedMax() then return false, "FULL" end
-	local mil, wu = UnitRanks(unit)
-	if slot == 1 then
-		if unit:GetUnitType() ~= GameInfoTypes[JINJUN_UNIT] then return false, "NOTJINJUN" end
-		if mil < MIL_REQ then return false, "LOWRANK" end
-		return true, "OK"
-	end
-	if unit:GetUnitType() == GameInfoTypes[JINJUN_UNIT] then
-		return false, "JINJUNONLY"   -- 期门禁军只能受封禁军专属侯位
-	end
-	if mil < MIL_REQ and wu < MIL_REQ then return false, "LOWRANK" end
-	return true, "OK"
+	local p = HanHou.Player()
+	if not p or not unit or not p.CanEnfeoffFief then return false, "NOUNIT" end
+	local ok, res, why = pcall(function()
+		return p:CanEnfeoffFief(FIEF_TYPE, unit:GetID(), slot)
+	end)
+	if not ok then return false, "ERROR" end
+	return res == true, why or "OK"
 end
 
--- 落地：写档 → 记编年 → 铺改良 + 授列侯（县名与郡名在册封瞬间写入，之后永不重算）
 function HanHou.Enfeoff(unit, slot, cand)
-	local ok, why = HanHou.CanEnfeoff(unit, slot)
-	if not ok then return false, why end
-	if not cand or not cand.plot then return false, "NOPLOT" end
 	local p = HanHou.Player()
-	local plot = cand.plot
-	if plot:GetOwner() ~= p:GetID() then return false, "NOTMINE" end
-	if plot:IsCity() then return false, "CITY" end
-	if plot:GetImprovementType() ~= -1 then return false, "IMPROVED" end
-
-	local utype = unit:GetUnitType()
-	local t = GetPD(p)
-	t[slot] = {
-		-- 禁军位：由调用方传入 titleIdx 决定新建县（长平县/冠军县）
-		countyKey = (slot == 1 and cand.jinjunCountyKey) or cand.countyKey,
-		junKey    = cand.junKey,
-		plotX = cand.x, plotY = cand.y,
-		founder = unit:GetID(),
-		founderType = utype,
-		state = "NORMAL",
-		lostTurn = 0,
-	}
-	if not SetPD(p, t) then return false, "FIEF_WRITE_FAILED" end
-
-	-- 传侯国名（县名），让长卷能记录「封了哪个侯国」
-	local houName = ""
-	pcall(function() houName = HanHou.CountyNameOf(t[slot]) end)
-	local mask = 0
-	if p.GetChronicleHouMask then
-		local okMask, m = pcall(function() return p:GetChronicleHouMask("HAN_CHRONICLE") end)
-		if okMask and type(m) == "number" then mask = m end
-	end
-	local alreadyCounted = math.floor(mask / (2 ^ slot)) % 2 == 1
-	if not alreadyCounted then
-		local counted = HanChronicleData.RecordEnfeoffment(slot, houName)
-		if not counted then
-			-- 编年写入失败：此时还没动地块与单位，只需回滚侯国数据
-			t[slot] = nil
-			SetPD(p, t)
-			return false, "CHRON_WRITE_FAILED"
-		end
-	end
-
-	-- 编年计数成功后才铺改良/授列侯，失败回滚不会留下半成品
-	plot:SetImprovementType(HOUGUO_ID)
-	if p.ValidateFiefs then
-		pcall(function() p:ValidateFiefs(FIEF_TYPE) end)
-	end
-	HanHou.NotifyChanged()
-	return true, "OK"
+	if not p or not unit or not cand then return false, "NOUNIT" end
+	local countyKey = (slot == 1 and cand.jinjunCountyKey) or cand.countyKey
+	local ok, res, why = pcall(function()
+		return p:EnfeoffFief(FIEF_TYPE, unit:GetID(), slot, cand.x, cand.y,
+			countyKey or "", cand.junKey or "")
+	end)
+	if not ok then return false, "ERROR" end
+	return res == true, why or "OK"
 end
 
 function HanHou.Repair(slot)
 	local p = HanHou.Player()
-	local t = GetPD(p)
-	local r = t[slot]
-	if not r then return false, "EMPTY" end
-	if r.state ~= "PILLAGED" then return false, "STATE" end
-	local plot = HanHou.PlotOf(r)
-	if not plot or plot:GetOwner() ~= p:GetID() then return false, "PLOT" end
-	if p:GetGold() < REPAIR_COST then return false, "GOLD" end
-	r.state = "NORMAL"
-	if not SetPD(p, t) then return false, "FIEF_WRITE_FAILED" end
-	plot:SetImprovementPillaged(false)
-	if p.ValidateFiefs then
-		pcall(function() p:ValidateFiefs(FIEF_TYPE) end)
-	end
-	p:ChangeGold(-REPAIR_COST)
-	HanHou.NotifyChanged()
-	return true, "OK"
+	if not p or not p.RepairFief then return false, "NOFIEF" end
+	local ok, res, why = pcall(function() return p:RepairFief(FIEF_TYPE, slot) end)
+	if not ok then return false, "ERROR" end
+	return res == true, why or "OK"
 end
 
 function HanHou.Strip(slot)
 	local p = HanHou.Player()
-	local t = GetPD(p)
-	local r = t[slot]
-	if not r then return false, "EMPTY" end
-	if r.state ~= "LOST" then return false, "STATE" end
-	t[slot] = nil
-	if not SetPD(p, t) then return false, "FIEF_WRITE_FAILED" end
-	HanHou.NotifyChanged()
-	return true, "OK"
+	if not p or not p.StripFief then return false, "NOFIEF" end
+	local ok, res, why = pcall(function() return p:StripFief(FIEF_TYPE, slot) end)
+	if not ok then return false, "ERROR" end
+	return res == true, why or "OK"
 end
 
--- 褫夺是否已可执行（供界面判断按钮显隐）
--- 褫夺 = 立即清掉失地记录（不再等 20 回合）
 function HanHou.CanStrip(slot)
-	local r = HanHou.Slots()[slot]
-	if not r or r.state ~= "LOST" then return false, 0 end
-	return true, 0
+	local p = HanHou.Player()
+	if not p or not p.CanStripFief then return false, 0 end
+	local ok, res = pcall(function() return p:CanStripFief(FIEF_TYPE, slot) end)
+	return ok and res == true, 0
 end
 
 -- 按开国单位反查侯位：返回 slot, rec

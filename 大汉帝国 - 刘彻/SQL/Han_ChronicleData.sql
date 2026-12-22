@@ -232,9 +232,14 @@ INSERT OR REPLACE INTO PlayerChronicle_EventRules
 SELECT 'HAN_CHRONICLE', 'UNIT_CREATED', 'SVC_GP', 1, 'UNIT_IS_GREAT_PERSON', '1', 'UNIT_NAME', 1, 1, 1;
 
 INSERT OR REPLACE INTO PlayerChronicle_EventRules
-    (ChronicleType, EventType, CounterType, Points, FilterType, FilterValue, ContextType,
-     RequireHuman, RequireActivePlayer, LogEntry)
+(ChronicleType, EventType, CounterType, Points, FilterType, FilterValue, ContextType,
+RequireHuman, RequireActivePlayer, LogEntry)
 SELECT 'HAN_CHRONICLE', 'PROJECT_COMPLETED', 'WAR_ELITE', 1, 'PROJECT_MAX_GLOBAL', '1', 'PROJECT_NAME', 1, 1, 1;
+
+INSERT OR REPLACE INTO PlayerChronicle_EventRules
+(ChronicleType, EventType, CounterType, Points, FilterType, FilterValue, ContextType,
+RequireHuman, RequireActivePlayer, LogEntry)
+SELECT 'HAN_CHRONICLE', 'PROMOTION_RANK_CHANGED', 'WAR_LEVEL', 1, 'LADDER', 'HAN_MERIT_MIL', 'UNIT_NAME', 0, 0, 0;
 
 --==========================================================================================================================
 -- 编年政策槽位（原 SQL/Han_PolicySlots.sql）

@@ -2,7 +2,7 @@
 
 > 写于 2026-12-15。配合 `HANDOVER.md` 阅读。
 > 定位：把现在"Lua 字面量 + ScriptData 字符串"的功能，逐项落到「DB 内容 + DLL 状态 + 开关」。
-> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5、D（D-1/D-2/D-3；D-4 城级事件 UI 未做）、E1/E3a/E3b、F1、F2、单位晋升效果首批、城邦首次见面/任务、都护府剩余规则、编年事件规则已落地；G 组「遗物杰作/整理」「单位动作（天子剑轨道空投）」已迁入 DB/DLL，其余 Lua 玩法收尾见 P6。
+> 状态：方案稿 + 实现记录。A1–A5、B1–B7、C1–C5、D（D-1/D-2/D-3；D-4 城级事件 UI 未做）、E1/E3a/E3b、F1、F2、单位晋升效果首批、城邦首次见面/任务、都护府剩余规则、编年事件规则已落地；G 组「遗物杰作/整理」「单位动作（天子剑轨道空投）」「封侯/侯国操作」已迁入 DB/DLL，其余 Lua 玩法收尾见 P6。
 > 统一开关：`HAN_MOD_OPTIONS`（不设子开关）。
 >
 > **v2 修订**：上一版把功能都塞进一套平行的 `Mod*` 表，是过度设计。本版改成——
@@ -101,13 +101,14 @@
 | F3 | 全部面板 / HUD / 弹窗 | — | 留在 Lua（22 个 `.lua` + 20 个 `.xml`） | — | 不动 |
 
 **当前实际：** 已落地挂靠表/子表 3 张（`UnitPromotions_BuildingInflictDamage`、`UnitPromotions_Rank`、`Policy_BuildingCityAuraRange`）、
-通用独立表 34 张：B 组 `PromotionRank*` 5 张；C 组 `Building_CityAuras`、`Building_CityAuraSource`、
+通用独立表 37 张：B 组 `PromotionRank*` 5 张；C 组 `Building_CityAuras`、`Building_CityAuraSource`、
 `BuildingCityAura_ClaimRules`、`BuildingCityAura_ClaimCaps`、`BuildingCityAura_Yields`、
 `BuildingCityAura_SourceModifiers`、`BuildingCityAura_TargetModifiers`、`CityStateRelationTiers` 共 8 张；
 E 组 `PlayerChronicles`、`PlayerChronicle_Counters`、`PlayerChronicle_Tiers`、`PlayerChronicle_TierValues`、
 `PlayerChronicle_TierPolicies`、`PlayerChronicle_LegacyKeys` 6 张；E3b 的 `PolicySlotSets`、`PolicySlotSet_Options`、
 `PolicySlotSet_Unlocks`、`PolicySlotSet_Baseline`、`PolicySlotSet_TurnEffects`、`PolicySlotSet_PromotionSync`、
-`PolicySlotSet_LegacyKeys` 共 7 张；F1 的 `PlayerFiefs`、`PlayerFief_LegacyKeys` 共 2 张；
+`PolicySlotSet_LegacyKeys` 共 7 张；F1 的 `PlayerFiefs`、`PlayerFief_LegacyKeys`、`PlayerFief_Slots`、
+`PlayerFief_Counties`、`PlayerFief_SlotTitles` 共 5 张；
 F2 的 `PlayerRelics`、`PlayerRelic_Items`、`PlayerRelic_Themes`、`PlayerRelic_Yields`、`PlayerRelic_Effects` 共 5 张；
 G 组 `UnitActions` 1 张。
 另事件 D 组 `ModEvents`、`ModEvent_Choices`、`ModEventChoice_Yields`、`ModEventChoice_CostYields`、
@@ -224,7 +225,7 @@ C 组的维护费与城防不再挂 `BUILDING_HAN_DUHU_UPKEEP` / `BUILDING_HAN_D
   `PlayerChronicle_TierValues`、`PlayerChronicle_TierPolicies`、`PlayerChronicle_LegacyKeys`
 - E3b：`PolicySlotSets`、`PolicySlotSet_Options`、`PolicySlotSet_Unlocks`、`PolicySlotSet_Baseline`、
   `PolicySlotSet_TurnEffects`、`PolicySlotSet_PromotionSync`、`PolicySlotSet_LegacyKeys`
-- F1：`PlayerFiefs`、`PlayerFief_LegacyKeys`
+- F1：`PlayerFiefs`、`PlayerFief_LegacyKeys`、`PlayerFief_Slots`、`PlayerFief_Counties`、`PlayerFief_SlotTitles`
 - 单位晋升效果首批：`UnitPromotions_ImprovementTurnEffects`、`UnitPromotions_BattleEffects`
 - D：`ModEvents`、`ModEvent_Choices`、`ModEventChoice_Yields`、`ModEventChoice_CostYields`、
   `ModEventChoice_Flavors`、`ModEvent_BuildingClasses`、`ModEvent_RequiredResources`、`ModEvent_LegacyKeys`
@@ -472,6 +473,12 @@ CREATE TABLE ModEvent_Effect (
   - 汉：`HanHou.lua` 删除 `EnsureLiehou`/`DemoteLiehou`/状态判定，`HanHou.Validate` 改为
     `p:ValidateFiefs("HAN_HOU")` 薄封装；`Han Script.lua` 删除 `PlayerDoTurn` 中的校验调用。
   - 无头验证：`han_hou_test` 全流程、每回合自动校验 LOST 并撤销列侯 12 级。
+  - 2026-12-22 收尾：`PlayerFiefs` 追加 `ChronicleType`、`SecondaryRankLadder`、`EnfeoffRing` /
+    `EnfeoffMaxGroups` / `EnfeoffMaxPerGroup` / `EnfeoffNoAdjacent`、`RepairCost` / `RepairState` /
+    `StripState`、`AIEnfeoff` / `AIRepair` / `AIStrip`；新增 `PlayerFief_Slots`、
+    `PlayerFief_Counties`、`PlayerFief_SlotTitles`。`HanHou.lua` 的 103 郡/442 县名表由
+    `SQL/Han_FiefRules.sql` 迁入 DB；候选生成、册封、修复、褫夺与 AI 册封/修复/褫夺迁入
+    `CvPlayerFief`，Lua 只保留 UI 显示与 C++ 绑定调用。
 
 - 城邦首次见面 / 任务、都护府剩余规则、编年事件规则已实现（已提交）：
   - 第 1 块：`DB/TRAITS/DDL_Traits.sql` 给 `Traits` 增加 `MinorFirstMeetInfluence`、
@@ -509,9 +516,14 @@ CREATE TABLE ModEvent_Effect (
     `Lua/Han Unit Buttons.lua` 改为从 `GameInfo.UnitActions` 生成按钮并调用 C++；
     汉数据 `SQL/Han_UnitActions.sql` 配置 `HAN_ORBITAL_DROP`（承影机甲轨道空投）。
     诸葛元戎弩转化不再需要，未配置。
+  - 封侯/侯国：`PlayerFiefs` 扩展 + `PlayerFief_Slots` / `PlayerFief_Counties` /
+    `PlayerFief_SlotTitles`；`HanHou.lua` 的郡县表迁入 `SQL/Han_FiefRules.sql`；
+    `CvPlayerFief` 提供候选、册封、修复、褫夺与 AI 操作；`HanHou.lua` 改为薄封装。
+  - 编年 `WAR_LEVEL`：新增 `PlayerChronicle_EventRules` 规则
+    `PROMOTION_RANK_CHANGED / LADDER=HAN_MERIT_MIL -> WAR_LEVEL`，`CvPromotionRank` 触发，
+    AI 与人类都生效；`HanMerit.lua` 删除直接加 `WAR_LEVEL` 的 Lua 逻辑（保留 UI 日志）。
 - 待做：
-  - 封侯/侯国：`Candidates` / `CanEnfeoff` / `Enfeoff` / `Repair` / `Strip` 及 `JUN` 郡县表迁入 DB/DLL。
-  - 编年：`WAR_LEVEL` / `WAR_HOU` 计数、`MigrateLegacy` / `SyncWonders` / `SyncCities` 迁入 C++。
+  - 编年：`MigrateLegacy` / `MigrateLegacyV2` / `SyncWonders` / `SyncCities` 迁入 C++（`WAR_LEVEL`/`WAR_HOU` 已迁入 C++）。
   - 都护府：傀儡/非汉/旧载体建筑清理与城防缓存刷新迁入 C++。
   - 删除死 Lua 与旧回退；D-4 城级事件 UI；`Policies.ChroniclePointsRequired` / `Buildings.Subject*Formula`。
 
