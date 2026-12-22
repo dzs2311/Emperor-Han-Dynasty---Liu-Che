@@ -289,12 +289,6 @@
       </Content>
       <Content>
         <Type>InGameUIAddin</Type>
-        <Name>HanEvtBtn</Name>
-        <Description>HanEvtBtn</Description>
-        <FileName>UI/HanEvtBtn.xml</FileName>
-      </Content>
-      <Content>
-        <Type>InGameUIAddin</Type>
         <Name>HanEvents</Name>
         <Description>HanEvents</Description>
         <FileName>UI/HanEvents.xml</FileName>
@@ -1615,22 +1609,6 @@
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
     <Content Include="UI\HanEventsEffects.lua">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="UI\HanEvtBtn.xml">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="UI\HanEvtBtn.lua">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="UI\HanDebug.lua">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="UI\HanEventsDebug.lua">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>

@@ -221,22 +221,6 @@
 			<Text>Reached {1_Num} [ICON_HAN_CHRON]eras · final era</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_CHRON_DBG_WAR">
-			<Text>[ICON_HAN_WAR]War +5</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_DBG_ERA">
-			<Text>Next [ICON_HAN_CHRON]era</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_DBG_RESET">
-			<Text>Reset</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_DBG_SYNC">
-			<Text>Sync wonders</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_HOU">
 			<Text>[ICON_HAN_HOU]Enfeoffments</Text>
 		</Row>

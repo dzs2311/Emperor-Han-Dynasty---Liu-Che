@@ -221,22 +221,6 @@
 			<Text>已达 {1_Num} 个[ICON_HAN_CHRON]纪年　·　编年已至最后</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_CHRON_DBG_WAR">
-			<Text>[ICON_HAN_WAR]战功+5</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_DBG_ERA">
-			<Text>推进一[ICON_HAN_CHRON]纪年</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_DBG_RESET">
-			<Text>清零</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_CHRON_DBG_SYNC">
-			<Text>同步奇观</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_HOU">
 			<Text>[ICON_HAN_HOU]封侯</Text>
 		</Row>

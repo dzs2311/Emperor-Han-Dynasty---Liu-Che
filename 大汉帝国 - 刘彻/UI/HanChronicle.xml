@@ -236,18 +236,6 @@
 			<Box ID="BottomLine" Anchor="L,T" Offset="24,548" Size="1352,1" Color="120,100,72,110"/>
 			<Label ID="FootText" Anchor="L,T" Offset="32,556" Size="760,18"
 			       ColorSet="Beige_Black_Alpha"/>
-			<GridButton ID="DbgWar" Anchor="L,T" Offset="900,552" Size="76,22" Style="BaseButton" ConsumeMouse="1">
-				<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_HAN_CHRON_DBG_WAR"/>
-			</GridButton>
-			<GridButton ID="DbgReset" Anchor="L,T" Offset="982,552" Size="76,22" Style="BaseButton" ConsumeMouse="1">
-				<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_HAN_CHRON_DBG_RESET"/>
-			</GridButton>
-			<GridButton ID="DbgEra" Anchor="L,T" Offset="1064,552" Size="90,22" Style="BaseButton" ConsumeMouse="1">
-				<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_HAN_CHRON_DBG_ERA"/>
-			</GridButton>
-			<GridButton ID="DbgSync" Anchor="L,T" Offset="1160,552" Size="90,22" Style="BaseButton" ConsumeMouse="1">
-				<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_HAN_CHRON_DBG_SYNC"/>
-			</GridButton>
 			<GridButton ID="CloseBtn" Anchor="R,T" Offset="28,552" Size="64,24" Style="BaseButton" ConsumeMouse="1">
 				<Label Anchor="C,C" Offset="0,-1" ColorSet="Beige_Black" String="TXT_KEY_CLOSE"/>
 			</GridButton>

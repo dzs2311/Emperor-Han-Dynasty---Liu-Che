@@ -13,7 +13,6 @@ include("HanMeritData")
 include("HanHou")
 include("HanCivGate")
 include("HanChroniclePolicies")
-include("HanDebug")
 
 local g_Open = false
 local g_Expanded = false
@@ -142,12 +141,6 @@ local function ApplyExtraHeight(extra, quiet)
 	if Controls.BottomLine then Controls.BottomLine:SetOffsetVal(24, BASE_BAR_Y + extra) end
 	if Controls.FootText   then Controls.FootText:SetOffsetVal(32, BASE_FOOT_Y + extra) end
 	if Controls.CloseBtn   then Controls.CloseBtn:SetOffsetVal(28, BASE_CLOSE_Y + extra) end
-
-	local dbgX = { DbgWar = 900, DbgReset = 982, DbgEra = 1064, DbgSync = 1160 }
-	for id, x in pairs(dbgX) do
-		local c = Controls[id]
-		if c then c:SetOffsetVal(x, BASE_CLOSE_Y + extra) end
-	end
 
 	EXPANDED_H = BASE_DETAIL_H + COLLAPSED_H + extra
 	if quiet then return end
@@ -576,37 +569,11 @@ end
 --==========================================================================================================================
 -- 进度页
 --==========================================================================================================================
-local WAR_NAMES = {
-	WAR_HOU = "TXT_KEY_HAN_CHRON_SRC_HOU",
-	WAR_CITY = "TXT_KEY_HAN_CHRON_SRC_CITY",
-	WAR_ELITE = "TXT_KEY_HAN_CHRON_SRC_ELITE",
-	WAR_LEVEL = "TXT_KEY_HAN_CHRON_SRC_LEVEL",
-}
-local SVC_NAMES = {
-	SVC_WONDER = "TXT_KEY_HAN_CHRON_SRC_WONDER",
-	SVC_NWONDER = "TXT_KEY_HAN_CHRON_SRC_NWONDER",
-	SVC_ALLY = "TXT_KEY_HAN_CHRON_SRC_ALLY",
-	SVC_GP = "TXT_KEY_HAN_CHRON_SRC_GP",
-	SVC_CITY = "TXT_KEY_HAN_CHRON_SRC_CITYF",
-	SVC_EVENT = "TXT_KEY_HAN_CHRON_SRC_EVENT",
-}
-
-local UNIT_OF = {
-	WAR_HOU = "TXT_KEY_HAN_OVW_U_CI",
-	WAR_CITY = "TXT_KEY_HAN_OVW_U_ZUO",
-	WAR_ELITE = "TXT_KEY_HAN_OVW_U_XIANG",
-	WAR_LEVEL = "TXT_KEY_HAN_OVW_U_JI",
-	SVC_WONDER = "TXT_KEY_HAN_OVW_U_ZUO",
-	SVC_NWONDER = "TXT_KEY_HAN_OVW_U_ZUO",
-	SVC_ALLY = "TXT_KEY_HAN_OVW_U_GE",
-	SVC_GP = "TXT_KEY_HAN_OVW_U_WEI",
-	SVC_CITY = "TXT_KEY_HAN_OVW_U_ZUO",
-	SVC_EVENT = "TXT_KEY_HAN_OVW_U_CI",
-}
-
 local function SourceLine(it)
-	return T("TXT_KEY_HAN_OVW_COUNT_FMT", Fmt(it.count),
-		T(UNIT_OF[it.key] or "TXT_KEY_HAN_OVW_U_CI"))
+	local d = HanChronicleData.COUNTER_DEFS and HanChronicleData.COUNTER_DEFS[it.key]
+	local unitKey = d and d.unitKey or ""
+	local unit = (unitKey ~= "" and T(unitKey)) or ""
+	return T("TXT_KEY_HAN_OVW_COUNT_FMT", Fmt(it.count), unit)
 end
 
 local function RenderBreakdown()
@@ -615,13 +582,14 @@ local function RenderBreakdown()
 	end
 	g_ProgressIM:ResetInstances()
 	local groups = {
-		{ items = HanChronicleData.GetWarBreakdown(), names = WAR_NAMES },
-		{ items = HanChronicleData.GetServiceBreakdown(), names = SVC_NAMES },
+		{ items = HanChronicleData.GetWarBreakdown() },
+		{ items = HanChronicleData.GetServiceBreakdown() },
 	}
 	for _, group in ipairs(groups) do
 		for _, it in ipairs(group.items or {}) do
 			local row = g_ProgressIM:GetInstance()
-			row.ProgName:SetText(T(group.names[it.key] or it.key))
+			local d = HanChronicleData.COUNTER_DEFS and HanChronicleData.COUNTER_DEFS[it.key]
+			row.ProgName:SetText(T((d and d.nameKey and d.nameKey ~= "") and d.nameKey or it.key))
 			row.ProgCalc:SetText(SourceLine(it))
 			row.ProgPoints:SetText("+" .. Fmt(it.points))
 			row.ProgBg:SetColor(it.count > 0 and Vector4(0.10, 0.14, 0.09, 0.40)
@@ -807,55 +775,6 @@ for s = 1, 4 do
 end
 Controls.TabPolicy:RegisterCallback(Mouse.eLClick, function() SetTab("POLICY") end)
 Controls.TabProgress:RegisterCallback(Mouse.eLClick, function() SetTab("PROGRESS") end)
-
---==========================================================================================================================
--- 调试按钮：只在 HanDebug.ENABLE 打开时存在
---==========================================================================================================================
-local g_DbgOn = HanDebug.On("CHRONICLE_BTNS")
-if not g_DbgOn then
-	for _, id in ipairs({ "DbgWar", "DbgReset", "DbgEra", "DbgSync" }) do
-		local c = Controls[id]
-		if c then c:SetHide(true) end
-	end
-	print("[Han] Chronicle debug buttons hidden (HanDebug.ENABLE=false)")
-end
-
-if g_DbgOn then
-Controls.DbgWar:RegisterCallback(Mouse.eLClick, function()
-	HanChronicleData.AddCounter("WAR_CITY", 5, "", true)
-	Refresh()
-end)
-Controls.DbgReset:RegisterCallback(Mouse.eLClick, function()
-	HanChronicleData.ResetCounters()
-	HanChronicleData.ResetChronicleTierNotice()
-	HanChroniclePolicies.ResetForDebug()
-	Refresh()
-end)
-Controls.DbgEra:RegisterCallback(Mouse.eLClick, function()
-	local nxt = HanChronicleData.GetNextChronicleTier()
-	if not nxt then return end
-	local need = math.max(1, nxt.threshold - HanChronicleData.GetPoints())
-	local counters = HanChronicleData.GetCounters()
-	for _, key in ipairs({ "WAR_LEVEL", "WAR_CITY", "SVC_EVENT", "SVC_GP",
-		"SVC_CITY", "SVC_ALLY", "SVC_NWONDER" }) do
-		if need <= 0 then break end
-		local def = HanChronicleData.COUNTER_DEFS[key]
-		local room = math.max(0, def.cap - (counters[key] or 0))
-		local pointsPer = def.points
-		local count = math.min(room, math.ceil(need / pointsPer))
-		if count > 0 then
-			HanChronicleData.AddCounter(key, count)
-			need = need - count * pointsPer
-		end
-	end
-	Refresh()
-end)
-Controls.DbgSync:RegisterCallback(Mouse.eLClick, function()
-	HanChronicleData.SyncWonders()
-	HanChronicleData.SyncCities()
-	Refresh()
-end)
-end
 
 LuaEvents.HanChronicle_Open.Add(Show)
 

@@ -1,34 +1,16 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- 都护府：城旗旁徽记按钮 + 两栏管理面板（720×520）
      设计约束：
      1) 标记用 Button + Texture（原版 BuildCityButton 写法），不要 GridButton + 子 Image
      2) 面板只用一层 Grid9DetailFive140，内容靠绝对偏移摆，不再嵌第二个九宫格（内框会把内容压住）
 -->
 <Context>
-	<Box ID="DuhuMarkers"/>
-	<Box ID="DuhuCsMarks"/>
-	<Box ID="DuhuSubjMarks"/>
-
-	<!-- 属国徽章：铜印黄绶 -->
-	<Instance Name="DuhuSubjMark">
-		<WorldAnchor ID="Anchor">
-			<Button ID="SubjButton" Size="45,45" Anchor="C,C" Offset="0,0"
-			        Texture="Han_DuhuSubjMark.dds" ConsumeMouse="1" ToolTip="TXT_KEY_HAN_DUHU_SUBJ_TIP2"/>
-		</WorldAnchor>
-	</Instance>
 	<Box ID="DuhuRings"/>
 
 	<!-- 高亮环：悬停都护府徽章 / 打开面板时，套在被管辖城邦首都上 -->
 	<Instance Name="DuhuHlRing">
 		<WorldAnchor ID="Anchor">
 			<Image ID="Ring" Anchor="C,C" Offset="0,0" Size="96,96" Texture="Han_DuhuHlRing.dds"/>
-		</WorldAnchor>
-	</Instance>
-
-	<!-- 城邦管辖徽章：白底座双阙，挂在城邦旗上方 -->
-	<Instance Name="DuhuCsMark">
-		<WorldAnchor ID="Anchor">
-			<Button ID="CsButton" Size="45,45" Anchor="C,C" Offset="0,0" Texture="Han_DuhuCsMark.dds" ToolTip="TXT_KEY_HAN_DUHU_CS_MARK_TIP"/>
 		</WorldAnchor>
 	</Instance>
 
@@ -67,14 +49,6 @@
 			<Label ID="Pop" Anchor="R,T" Offset="12,6" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
 			<Label ID="State" Anchor="R,T" Offset="12,29" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
 		</Box>
-	</Instance>
-
-	<!-- 城旗旁徽记：Button + Texture（原版 BuildCityButton 写法：只画贴图，不带底板） -->
-	<Instance Name="DuhuMark">
-		<WorldAnchor ID="Anchor">
-			<Button ID="MarkButton" Size="45,45" Anchor="C,C" Offset="0,0"
-			        Texture="Han_DuhuMark.dds" ConsumeMouse="1" ToolTip="TXT_KEY_HAN_DUHU_BUTTON"/>
-		</WorldAnchor>
 	</Instance>
 
 	<!-- 管理面板：DuhuFrame 必须显式透明，Box 默认会铺满一屏白底 -->

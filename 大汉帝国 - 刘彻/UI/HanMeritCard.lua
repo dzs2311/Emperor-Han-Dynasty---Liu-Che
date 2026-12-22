@@ -5,7 +5,6 @@ include("HanHou")
 include("HanMeritData")
 include("HanCivGate")
 include("HanChronicleData")
-include("HanDebug")
 print("[Han] MeritCard loading")
 
 -- 界面文案统一走文本键（英文环境不再出现硬编码中文）
@@ -39,9 +38,6 @@ local MIL_CUM=HanMeritData.MIL_CUM
 local WU_PRICE=HanMeritData.WU_PRICE
 local SMALL=OptionsManager.GetSmallUIAssets() and not UI.IsTouchScreenEnabled()
 local g_Unit=nil; local g_UnitID=-1; local g_Open=false
--- 这两个 local 在文件后半段才真正赋值；先声明避免 Open() 里解析成全局 nil。
-local g_Dbg=false
-local RefreshDbg
 
 local GetD=HanMeritData.Get
 local MilName=HanMeritData.MilName
@@ -512,7 +508,6 @@ local function Open(unitID)
 	if not g_Open then
 		g_Open=true
 		ContextPtr:SetHide(false); Controls.BGBlock:SetHide(false); Controls.Card:SetHide(false)
-	if g_Dbg and Controls.DbgPanel then Controls.DbgPanel:SetHide(false); RefreshDbg() end
 	HouToggle(false)
 		UIManager:QueuePopup(ContextPtr,PopupPriority.InGameUtmost)
 		if UI.incTurnTimerSemaphore then UI.incTurnTimerSemaphore() end
@@ -1326,74 +1321,5 @@ Controls.HouDetStrip:RegisterCallback(Mouse.eLClick,function()
 	if ok then SetMode("roster") else print("[Han] strip failed: "..tostring(why)) end
 end)
 
-
---==========================================================================================================================
--- 临时调试：军功 / 武功 / 战功
---   受总开关 HanDebug.ENABLE 控制：关闭时 DbgTopBtn 隐藏、所有调试回调不注册。
---   发布版必须关闭，否则玩家可以直接把爵位点到最高。
---==========================================================================================================================
-local g_DbgOn = HanDebug.On("MERIT_CARD_BTNS")
-if not g_DbgOn then
-	if Controls.DbgTopBtn then Controls.DbgTopBtn:SetHide(true) end
-	if Controls.DbgPanel then Controls.DbgPanel:SetHide(true) end
-	print("[Han] MeritCard debug bar hidden (HanDebug.ENABLE=false)")
-end
-
-function RefreshDbg()
-	if not g_Unit then return end
-	local d=GetD(g_Unit)
-	Controls.DbgInfo:SetText(string.format("M%d  W%d  P%d", d.MIL, d.WU, d.PTS))
-end
-
-local g_DbgBusy=false
-local function DbgApply()
-	if not g_Unit or g_DbgBusy then return end
-	g_DbgBusy=true
-	pcall(function() Render(g_Unit) end)
-	pcall(function() RefreshDbg() end)
-	g_DbgBusy=false
-end
-
-local function DbgToggle()
-	if not g_DbgOn then return end
-	g_Dbg=not g_Dbg
-	Controls.DbgPanel:SetHide(not g_Dbg)
-	if g_Dbg then RefreshDbg() end
-end
-
-if g_DbgOn then
-Controls.DbgTopBtn:RegisterCallback(Mouse.eLClick,function()
-	DbgToggle()
-end)
-Controls.DbgMilPlus:RegisterCallback(Mouse.eLClick,function()
-	if g_Unit then
-		local d=GetD(g_Unit)
-	g_Unit:GrantPromotionRank(HanMeritData.LADDER_MIL, math.min(HanMeritData.MIL_MAX, (d.MIL or 0)+1))
-	end
-	DbgApply()
-end)
-Controls.DbgMilMinus:RegisterCallback(Mouse.eLClick,function()
-	print("[Han] DbgMilMinus disabled in DLL mode")
-end)
-Controls.DbgWuPlus:RegisterCallback(Mouse.eLClick,function()
-	if g_Unit then
-		local d=GetD(g_Unit)
-	g_Unit:GrantPromotionRank(HanMeritData.LADDER_WU, math.min(HanMeritData.WU_MAX, (d.WU or 0)+1))
-	end
-	DbgApply()
-end)
-Controls.DbgWuMinus:RegisterCallback(Mouse.eLClick,function()
-	print("[Han] DbgWuMinus disabled in DLL mode")
-end)
-Controls.DbgPtsPlus:RegisterCallback(Mouse.eLClick,function()
-	if g_Unit then
-		g_Unit:AddPromotionRankPoints(HanMeritData.LADDER_MIL, 10)
-	end
-	DbgApply()
-end)
-Controls.DbgReset:RegisterCallback(Mouse.eLClick,function()
-	print("[Han] DbgReset disabled in DLL mode")
-end)
-end
 
 print("[Han] MeritCard loaded")

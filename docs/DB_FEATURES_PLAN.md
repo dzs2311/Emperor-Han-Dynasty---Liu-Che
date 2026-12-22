@@ -553,9 +553,14 @@ CREATE TABLE ModEvent_Effect (
       `PlayerChronicle_Tiers` 绑定新增 `values` 表，纪年徽章爵位里程碑改读 `BADGE_RANK`；
       `HanEventsTrigger` 队列保持 C++ 入队顺序，不再在 UI 侧重排。
     - 爵位卡晋升带分段改由 `UnitPromotions_Rank.Band` 推导，删除 `BAND_OF` / `STAGE_MIL` / `STAGE_WU` 硬编码。
+- 编年计数器显示名/量词改由 `PlayerChronicle_Counters.NameKey` / `UnitKey` 提供；
+`HanChronicle` / `HanOverview` 删除 `WAR_NAMES` / `SVC_NAMES` / `UNIT_OF` 硬编码映射。
+- 编年计数器插图/来源前缀改由 `PlayerChronicle_Counters.ArtKey` / `GlyphKey` 提供；
+`HanOverview` 删除 `MERIT_ART` / `MERIT_GLYPH_KEY`（爵位晋升记录 MIL/WU 非计数器，保留两条 UI 映射）。
+- 发布版删除调试入口：删除 `HanDebug.lua` / `HanEventsDebug.lua` / `HanEvtBtn.lua` / `HanEvtBtn.xml`，
+移除爵位卡与编年面板的调试按钮及 `HanEvents` 的调试入口，并清理对应文本键。
 - 待做：
-  - D-4 城级事件 UI（规划见 [`CITY_EVENTS_PLAN.md`](<CITY_EVENTS_PLAN.md>)）。
-  - 调试按钮（`HanDebug.ENABLE=false`，发布版隐藏）保留。
+- D-4 城级事件 UI（规划见 [`CITY_EVENTS_PLAN.md`](<CITY_EVENTS_PLAN.md>)）。
 
 ---
 

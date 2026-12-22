@@ -328,44 +328,19 @@ end
 --==========================================================================================================================
 -- 功勋：次数 + 量词 + 贡献
 --==========================================================================================================================
-local WAR_NAMES = {
-	WAR_HOU = "TXT_KEY_HAN_CHRON_SRC_HOU",
-	WAR_CITY = "TXT_KEY_HAN_CHRON_SRC_CITY",
-	WAR_ELITE = "TXT_KEY_HAN_CHRON_SRC_ELITE",
-	WAR_LEVEL = "TXT_KEY_HAN_CHRON_SRC_LEVEL",
-}
-local SVC_NAMES = {
-	SVC_WONDER = "TXT_KEY_HAN_CHRON_SRC_WONDER",
-	SVC_NWONDER = "TXT_KEY_HAN_CHRON_SRC_NWONDER",
-	SVC_ALLY = "TXT_KEY_HAN_CHRON_SRC_ALLY",
-	SVC_GP = "TXT_KEY_HAN_CHRON_SRC_GP",
-	SVC_CITY = "TXT_KEY_HAN_CHRON_SRC_CITYF",
-	SVC_EVENT = "TXT_KEY_HAN_CHRON_SRC_EVENT",
-}
--- 每项专属量词
-local UNIT_OF = {
-	WAR_HOU = "TXT_KEY_HAN_OVW_U_CI",
-	WAR_CITY = "TXT_KEY_HAN_OVW_U_ZUO",
-	WAR_ELITE = "TXT_KEY_HAN_OVW_U_XIANG",
-	WAR_LEVEL = "TXT_KEY_HAN_OVW_U_JI",
-	SVC_WONDER = "TXT_KEY_HAN_OVW_U_ZUO",
-	SVC_NWONDER = "TXT_KEY_HAN_OVW_U_ZUO",
-	SVC_ALLY = "TXT_KEY_HAN_OVW_U_GE",
-	SVC_GP = "TXT_KEY_HAN_OVW_U_WEI",
-	SVC_CITY = "TXT_KEY_HAN_OVW_U_ZUO",
-	SVC_EVENT = "TXT_KEY_HAN_OVW_U_CI",
-}
-
-local function FillMeritStack(stack, im, list, names)
+local function FillMeritStack(stack, im, list)
 	if not im then
 		im = InstanceManager:new("OvMeritRow", "MeritRoot", stack)
 	end
 	im:ResetInstances()
 	for _, it in ipairs(list or {}) do
 		local row = im:GetInstance()
-		row.MeritName:SetText(T(names[it.key] or it.key))
+		local d = HanChronicleData.COUNTER_DEFS and HanChronicleData.COUNTER_DEFS[it.key]
+		local nameKey = (d and d.nameKey and d.nameKey ~= "") and d.nameKey or it.key
+		local unitKey = (d and d.unitKey and d.unitKey ~= "") and d.unitKey or ""
+		row.MeritName:SetText(T(nameKey))
 		row.MeritCountTxt:SetText(T("TXT_KEY_HAN_OVW_COUNT_FMT",
-			Fmt(it.count), T(UNIT_OF[it.key] or "TXT_KEY_HAN_OVW_U_CI")))
+			Fmt(it.count), (unitKey ~= "" and T(unitKey)) or ""))
 		row.MeritValue:SetText("+" .. Fmt(it.points))
 		local dim = (it.count <= 0)
 		row.MeritName:SetColor(dim and Vector4(0.42, 0.40, 0.33, 1)
@@ -387,9 +362,9 @@ local function RenderMeritPage()
 		or T("TXT_KEY_HAN_OVW_ERA_LAST"))
 
 	g_MeritIM = FillMeritStack(Controls.WarStack, g_MeritIM,
-		HanChronicleData.GetWarBreakdown(), WAR_NAMES)
+		HanChronicleData.GetWarBreakdown())
 	g_SvcIM = FillMeritStack(Controls.SvcStack, g_SvcIM,
-		HanChronicleData.GetServiceBreakdown(), SVC_NAMES)
+		HanChronicleData.GetServiceBreakdown())
 
 	Controls.WarSum:SetText(T("TXT_KEY_HAN_OVW_SUM_FMT",
 		T("TXT_KEY_HAN_OVW_WAR"), Fmt(war)))
@@ -791,54 +766,33 @@ end
 --     11 段纪年 × 事件卡（440×176，一行两张）＋ 段末功勋条与来源卡
 --     未发生：整卡压暗，只显示触发条件，不显示功勋值
 --======================================================================================================
--- 功勋计数器的显示名（与进度页同源）
-local MERIT_NAME = {
-	WAR_HOU     = "TXT_KEY_HAN_CHRON_SRC_HOU",
-	WAR_CITY    = "TXT_KEY_HAN_CHRON_SRC_CITY",
-	WAR_ELITE   = "TXT_KEY_HAN_CHRON_SRC_ELITE",
-	WAR_LEVEL   = "TXT_KEY_HAN_CHRON_SRC_LEVEL",
-	SVC_WONDER  = "TXT_KEY_HAN_CHRON_SRC_WONDER",
-	SVC_NWONDER = "TXT_KEY_HAN_CHRON_SRC_NWONDER",
-	SVC_ALLY    = "TXT_KEY_HAN_CHRON_SRC_ALLY",
-	SVC_GP      = "TXT_KEY_HAN_CHRON_SRC_GP",
-	SVC_CITY    = "TXT_KEY_HAN_CHRON_SRC_CITYF",
-	SVC_EVENT   = "TXT_KEY_HAN_CHRON_SRC_EVENT",
-	-- 爵位晋升（M 类型记录，e.a 传的是 MIL / WU，不是计数器 key）
-	MIL         = "TXT_KEY_HAN_CHRON_SRC_LEVEL",
-	WU          = "TXT_KEY_HAN_CHRON_SRC_WU",
+-- 计数器显示名/量词/插图/来源前缀统一从 HanChronicleData.COUNTER_DEFS 读取
+-- （PlayerChronicle_Counters.NameKey / UnitKey / ArtKey / GlyphKey）。
+-- 爵位晋升记录（M 类型，e.a 传的是 MIL / WU，不是计数器 key）不是计数器，
+-- 只有这两条在 UI 侧映射。
+local RANK_EXTRA = {
+	MIL = {
+		nameKey = "TXT_KEY_HAN_CHRON_SRC_LEVEL",
+		artKey = "Han_Mer_WAR_LEVEL.dds",
+		glyphKey = "TXT_KEY_HAN_SCROLL_GLYPH_MIL",
+	},
+	WU = {
+		nameKey = "TXT_KEY_HAN_CHRON_SRC_WU",
+		artKey = "Han_Mer_WAR_LEVEL.dds",
+		glyphKey = "TXT_KEY_HAN_SCROLL_GLYPH_WU",
+	},
 }
 
--- 功勋来源插图（10 个计数器各一张，场景风）
-local MERIT_ART = {
-	WAR_HOU = "Han_Mer_WAR_HOU.dds", WAR_CITY = "Han_Mer_WAR_CITY.dds",
-	WAR_ELITE = "Han_Mer_WAR_ELITE.dds", WAR_LEVEL = "Han_Mer_WAR_LEVEL.dds",
-	SVC_WONDER = "Han_Mer_SVC_WONDER.dds", SVC_NWONDER = "Han_Mer_SVC_NWONDER.dds",
-	SVC_ALLY = "Han_Mer_SVC_ALLY.dds", SVC_GP = "Han_Mer_SVC_GP.dds",
-	SVC_CITY = "Han_Mer_SVC_CITY.dds", SVC_EVENT = "Han_Mer_SVC_EVENT.dds",
-	-- 爵位晋升复用「单位升爵」来源图
-	MIL = "Han_Mer_WAR_LEVEL.dds", WU = "Han_Mer_WAR_LEVEL.dds",
-}
-
--- 功勋卡副行的来源前缀（词语，不是单字）
---   zh_CN 给两字词；en_US 文本留空 → 英文环境自动省略，避免用汉字做速记。
-local MERIT_GLYPH_KEY = {
-	WAR_HOU = "TXT_KEY_HAN_SCROLL_GLYPH_WAR_HOU",
-	WAR_CITY = "TXT_KEY_HAN_SCROLL_GLYPH_WAR_CITY",
-	WAR_ELITE = "TXT_KEY_HAN_SCROLL_GLYPH_WAR_ELITE",
-	WAR_LEVEL = "TXT_KEY_HAN_SCROLL_GLYPH_WAR_LEVEL",
-	SVC_WONDER = "TXT_KEY_HAN_SCROLL_GLYPH_SVC_WONDER",
-	SVC_NWONDER = "TXT_KEY_HAN_SCROLL_GLYPH_SVC_NWONDER",
-	SVC_ALLY = "TXT_KEY_HAN_SCROLL_GLYPH_SVC_ALLY",
-	SVC_GP = "TXT_KEY_HAN_SCROLL_GLYPH_SVC_GP",
-	SVC_CITY = "TXT_KEY_HAN_SCROLL_GLYPH_SVC_CITY",
-	SVC_EVENT = "TXT_KEY_HAN_SCROLL_GLYPH_SVC_EVENT",
-	MIL = "TXT_KEY_HAN_SCROLL_GLYPH_MIL",
-	WU = "TXT_KEY_HAN_SCROLL_GLYPH_WU",
-}
+local function MeritDef(a)
+	local cd = a and HanChronicleData.COUNTER_DEFS and HanChronicleData.COUNTER_DEFS[a]
+	if cd then return cd end
+	return a and RANK_EXTRA[a]
+end
 
 local function GlyphOf(a)
-	local k = a and MERIT_GLYPH_KEY[a]
-	if not k then return "" end
+	local def = MeritDef(a)
+	local k = def and def.glyphKey
+	if not k or k == "" then return "" end
 	local ok, v = pcall(T, k)
 	if not ok or type(v) ~= "string" or v == "" or v == k then return "" end
 	return v
@@ -1002,7 +956,9 @@ local function RenderScrollPage()
 
 		for _, e in ipairs(logByEra[era] or {}) do
 			if e.kind == "W" or e.kind == "S" or e.kind == "M" then
-				local nm = MERIT_NAME[e.a] and T(MERIT_NAME[e.a]) or tostring(e.a)
+				local cd = MeritDef(e.a)
+				local nameKey = (cd and cd.nameKey and cd.nameKey ~= "") and cd.nameKey or nil
+				local nm = nameKey and T(nameKey) or tostring(e.a)
 				-- M 记录的 b 是 lv~单位名；W/S 的 b 直接是对象名
 				--   来源前缀（两字词）与后面的对象名用全角空格分隔；
 				--   英文环境前缀为空，直接不出现，不会留下前导空格。
@@ -1027,7 +983,7 @@ local function RenderScrollPage()
 				recs[#recs + 1] = {
 					turn = e.turn or 0,
 					seq  = #recs + 1,
-					texture = MERIT_ART[e.a],
+					texture = (cd and cd.artKey and cd.artKey ~= "") and cd.artKey or nil,
 					title = nm,
 					poem  = sub,
 					pts   = 1,

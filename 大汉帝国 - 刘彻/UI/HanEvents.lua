@@ -15,7 +15,6 @@ include("HanChronicleData")
 include("HanRelics")
 include("HanEventsData")
 include("HanEventsEffects")
-include("HanEventsDebug")
 -- 触发器放在弹窗同一 Context 里：它推事件时用的 LuaEvents.HanEvents_Show
 -- 由本文件的监听器接收，两者必须活在同一个 Lua state。
 include("HanEventsTrigger")
@@ -280,17 +279,6 @@ local function Chosen(opt)
 	LuaEvents.HanEvents_Chosen(id, opt)
 
 	Hide(true)      -- 接力：队列里还有就直接弹下一条
-
-	-- 调试：连点浏览下一条未完成事件
-	if HanEventsDebug and HanEventsDebug.ENABLE and HanEventsDebug.CHAIN then
-		pcall(function()
-			local nextId = HanEventsTrigger.ShowFirstUnfinished()
-			if nextId then
-				print("[Han] DEBUG chain -> " .. nextId)
-				Show(nextId)
-			end
-		end)
-	end
 end
 
 --==========================================================================================================================
@@ -430,94 +418,12 @@ if GameEvents and GameEvents.PlayerModEventQueued then
 	end)
 end
 
--- 调试：外部可 FireLuaEvent("HanEvents_DebugShow", "JY1") 直接调出任意一条
-LuaEvents.HanEvents_DebugShow.Add(function(id)
-	if id and id ~= "" then Show(id) end
-end)
-
 -- 编年数据变化时若正打开则重绘
 LuaEvents.HanChronicle_Updated.Add(function()
 	if g_Open and g_EventId then Render(g_EventId) end
 end)
 
 Events.SerialEventEnterCityScreen.Add(Hide)
-
---==========================================================================================================================
--- 调试入口
---==========================================================================================================================
--- 进游戏后按配置弹事件，不必等触发条件，便于验证弹窗与配图。
--- 挂三个入口是因为读档、进城、换回合都可能绕过其中之一。
--- 三个开关都关闭时这里完全不动作，也不打日志——默认行为就该是「什么都不发生」，
--- 由玩家点「测」按钮或真实条件触发来决定何时弹。
-local g_DebugTried = false
-
-local function DebugKick(reason)
-	local D = HanEventsDebug
-	if not (D and D.ENABLE) then return end
-
-	local wantForce = (D.FORCE_ID and D.FORCE_ID ~= "")
-	local wantAll = D.SHOW_ALL
-	if not (wantForce or wantAll) then return end     -- 未配置：静默返回
-	if g_DebugTried then return end
-
-	g_DebugTried = true
-	print("[Han] DEBUG kick (" .. tostring(reason) .. ")")
-
-	if wantForce then
-		print("[Han] DEBUG force show " .. D.FORCE_ID)
-		Show(D.FORCE_ID)
-	elseif wantAll then
-		local id = HanEventsTrigger.ShowFirstUnfinished()
-		print("[Han] DEBUG show all -> " .. tostring(id))
-	end
-end
-
-Events.LoadScreenClose.Add(function() pcall(DebugKick, "loadscreen") end)
-Events.ActivePlayerTurnStart.Add(function() pcall(DebugKick, "turnstart") end)
-Events.GameplaySetActivePlayer.Add(function() pcall(DebugKick, "setplayer") end)
-
---==========================================================================================================================
--- 调试：常驻按钮的两个动作
---==========================================================================================================================
-local g_DebugIdx = 0
-
--- 调出下一条未完成事件；全部完成则从头再走一遍（调试用，不影响正常触发）
-function DebugNextEvent()
-	if g_Open then HideEventPopup() end
-
-	local list = HanEventsData.LIST
-	local n = #list
-	if n == 0 then return nil end
-
-	for _ = 1, n do
-		g_DebugIdx = g_DebugIdx % n + 1
-		local ev = list[g_DebugIdx]
-		if not HanEventsData.IsDone(ev.id) then
-			print("[Han] DEBUG next -> " .. ev.id)
-			Show(ev.id)
-			return ev.id
-		end
-	end
-
-	-- 全部完成了：从头重放，方便反复看版式
-	g_DebugIdx = 0
-	HanEventsData.SaveDone({})
-	print("[Han] DEBUG 全部已完成，已清空记录从头开始")
-	g_DebugIdx = 1
-	local ev = list[1]
-	Show(ev.id)
-	return ev.id
-end
-
-function DebugResetEvents()
-	if g_Open then HideEventPopup() end
-	HanEventsData.ResetAll()
-	g_DebugIdx = 0
-	print("[Han] DEBUG 事件记录已清空")
-end
-
-LuaEvents.HanEvents_DebugNext.Add(function() pcall(DebugNextEvent) end)
-LuaEvents.HanEvents_DebugReset.Add(function() pcall(DebugResetEvents) end)
 
 ContextPtr:SetHide(true)
 print("[Han] EventPopup loaded")

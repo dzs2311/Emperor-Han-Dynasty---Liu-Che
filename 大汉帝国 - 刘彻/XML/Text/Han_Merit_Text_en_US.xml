@@ -361,34 +361,6 @@
 			<Text>Within 3 tiles of the seat</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_DBG_TITLE">
-			<Text>DBG</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DBG_MIL_UP">
-			<Text>Mil +1</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DBG_MIL_DN">
-			<Text>Mil -1</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DBG_WU_UP">
-			<Text>Wu +1</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DBG_WU_DN">
-			<Text>Wu -1</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DBG_PTS">
-			<Text>[ICON_HAN_WAR]Pts +10</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DBG_RESET">
-			<Text>Reset</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO">
 			<Text>[ICON_HAN_HOU]Marquisate</Text>
 		</Row>

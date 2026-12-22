@@ -375,32 +375,6 @@
 			</GridButton>
 		</Container>
 	</Grid>
-	<!-- ============ 临时调试条（F2） ============ -->
-	<Container ID="DbgPanel" Anchor="C,C" Offset="0,392" Size="330,64" Hidden="True">
-		<Label ID="DbgInfo" Anchor="C,T" Offset="0,4" Font="TwCenMT14" ColorSet="Beige_Black"/>
-		<GridButton ID="DbgMilMinus" Anchor="C,C" Offset="-108,-6" Size="96,22" Style="BaseButton" ConsumeMouse="1">
-			<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_DBG_MIL_DN" Font="TwCenMT14" ColorSet="Beige_Black"/>
-		</GridButton>
-		<GridButton ID="DbgMilPlus" Anchor="C,C" Offset="0,-6" Size="96,22" Style="BaseButton" ConsumeMouse="1">
-			<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_DBG_MIL_UP" Font="TwCenMT14" ColorSet="Beige_Black"/>
-		</GridButton>
-		<GridButton ID="DbgPtsPlus" Anchor="C,C" Offset="108,-6" Size="96,22" Style="BaseButton" ConsumeMouse="1">
-			<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_DBG_PTS" Font="TwCenMT14" ColorSet="Beige_Black"/>
-		</GridButton>
-		<GridButton ID="DbgWuMinus" Anchor="C,C" Offset="-108,22" Size="96,22" Style="BaseButton" ConsumeMouse="1">
-			<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_DBG_WU_DN" Font="TwCenMT14" ColorSet="Beige_Black"/>
-		</GridButton>
-		<GridButton ID="DbgWuPlus" Anchor="C,C" Offset="0,22" Size="96,22" Style="BaseButton" ConsumeMouse="1">
-			<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_DBG_WU_UP" Font="TwCenMT14" ColorSet="Beige_Black"/>
-		</GridButton>
-		<GridButton ID="DbgReset" Anchor="C,C" Offset="108,22" Size="96,22" Style="BaseButton" ConsumeMouse="1">
-			<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_DBG_RESET" Font="TwCenMT14" ColorSet="Beige_Black"/>
-		</GridButton>
-	</Container>
-	<GridButton ID="DbgTopBtn" Anchor="C,C" Offset="-238,314" Size="24,24" Style="BaseButton" ConsumeMouse="1">
-		<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_HAN_DBG_TITLE" Font="TwCenMT14" ColorSet="Beige_Black"/>
-	</GridButton>
-
 	<!-- 候选行模板：Container 根 + 按钮 + 五列文字 -->
 	<Instance Name="HouPickRow">
 		<Container ID="RowRoot" Anchor="L,T" Size="520,32">

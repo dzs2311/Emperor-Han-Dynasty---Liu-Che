@@ -87,6 +87,10 @@ function D.EnsureLoaded()
 				points = (d.pointsTimes100 or 0) / 100,
 				cap = d.cap or 0,
 				overflowPoints = (d.overflowPointsTimes100 or 0) / 100,
+				nameKey = d.nameKey or "",
+				unitKey = d.unitKey or "",
+				artKey = d.artKey or "",
+				glyphKey = d.glyphKey or "",
 			}
 		end
 	end

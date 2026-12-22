@@ -361,34 +361,6 @@
 			<Text>郡治 3 环内</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_HAN_DBG_TITLE">
-			<Text>调</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DBG_MIL_UP">
-			<Text>军功 +1</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DBG_MIL_DN">
-			<Text>军功 -1</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DBG_WU_UP">
-			<Text>武功 +1</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DBG_WU_DN">
-			<Text>武功 -1</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DBG_PTS">
-			<Text>[ICON_HAN_WAR]战功 +10</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_HAN_DBG_RESET">
-			<Text>重置</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO">
 			<Text>[ICON_HAN_HOU]侯国</Text>
 		</Row>

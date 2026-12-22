@@ -4,39 +4,50 @@
 INSERT OR REPLACE INTO PlayerChronicles (Type, CivType, LinkedPromotionRankCounter)
 SELECT 'HAN_CHRONICLE', 'CIVILIZATION_SP_HAN', 'HAN_CHRONICLE';
 
-INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder)
-SELECT 'HAN_CHRONICLE', 'WAR_HOU', 400, 7, 0, 1;
+INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder, NameKey, UnitKey, ArtKey, GlyphKey)
+SELECT 'HAN_CHRONICLE', 'WAR_HOU', 400, 7, 0, 1, 'TXT_KEY_HAN_CHRON_SRC_HOU', 'TXT_KEY_HAN_OVW_U_CI', 'Han_Mer_WAR_HOU.dds', 'TXT_KEY_HAN_SCROLL_GLYPH_WAR_HOU';
 
-INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder)
-SELECT 'HAN_CHRONICLE', 'WAR_CITY', 100, 30, 0, 2;
 
-INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder)
-SELECT 'HAN_CHRONICLE', 'WAR_ELITE', 200, 20, 0, 3;
+INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder, NameKey, UnitKey, ArtKey, GlyphKey)
+SELECT 'HAN_CHRONICLE', 'WAR_CITY', 100, 30, 0, 2, 'TXT_KEY_HAN_CHRON_SRC_CITY', 'TXT_KEY_HAN_OVW_U_ZUO', 'Han_Mer_WAR_CITY.dds', 'TXT_KEY_HAN_SCROLL_GLYPH_WAR_CITY';
 
-INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder)
-SELECT 'HAN_CHRONICLE', 'WAR_LEVEL', 100, 40, 0, 4;
 
-INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder)
-SELECT 'HAN_CHRONICLE', 'SVC_WONDER', 100, 45, 30, 5;
+INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder, NameKey, UnitKey, ArtKey, GlyphKey)
+SELECT 'HAN_CHRONICLE', 'WAR_ELITE', 200, 20, 0, 3, 'TXT_KEY_HAN_CHRON_SRC_ELITE', 'TXT_KEY_HAN_OVW_U_XIANG', 'Han_Mer_WAR_ELITE.dds', 'TXT_KEY_HAN_SCROLL_GLYPH_WAR_ELITE';
 
-INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder)
-SELECT 'HAN_CHRONICLE', 'SVC_NWONDER', 50, 12, 0, 6;
 
-INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder)
-SELECT 'HAN_CHRONICLE', 'SVC_ALLY', 100, 16, 0, 7;
+INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder, NameKey, UnitKey, ArtKey, GlyphKey)
+SELECT 'HAN_CHRONICLE', 'WAR_LEVEL', 100, 40, 0, 4, 'TXT_KEY_HAN_CHRON_SRC_LEVEL', 'TXT_KEY_HAN_OVW_U_JI', 'Han_Mer_WAR_LEVEL.dds', 'TXT_KEY_HAN_SCROLL_GLYPH_WAR_LEVEL';
 
-INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder)
-SELECT 'HAN_CHRONICLE', 'SVC_GP', 100, 25, 0, 8;
 
-INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder)
-SELECT 'HAN_CHRONICLE', 'SVC_CITY', 100, 12, 0, 9;
+INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder, NameKey, UnitKey, ArtKey, GlyphKey)
+SELECT 'HAN_CHRONICLE', 'SVC_WONDER', 100, 45, 30, 5, 'TXT_KEY_HAN_CHRON_SRC_WONDER', 'TXT_KEY_HAN_OVW_U_ZUO', 'Han_Mer_SVC_WONDER.dds', 'TXT_KEY_HAN_SCROLL_GLYPH_SVC_WONDER';
 
-INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder)
-SELECT 'HAN_CHRONICLE', 'SVC_EVENT', 50, 53, 0, 10;
+
+INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder, NameKey, UnitKey, ArtKey, GlyphKey)
+SELECT 'HAN_CHRONICLE', 'SVC_NWONDER', 50, 12, 0, 6, 'TXT_KEY_HAN_CHRON_SRC_NWONDER', 'TXT_KEY_HAN_OVW_U_ZUO', 'Han_Mer_SVC_NWONDER.dds', 'TXT_KEY_HAN_SCROLL_GLYPH_SVC_NWONDER';
+
+
+INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder, NameKey, UnitKey, ArtKey, GlyphKey)
+SELECT 'HAN_CHRONICLE', 'SVC_ALLY', 100, 16, 0, 7, 'TXT_KEY_HAN_CHRON_SRC_ALLY', 'TXT_KEY_HAN_OVW_U_GE', 'Han_Mer_SVC_ALLY.dds', 'TXT_KEY_HAN_SCROLL_GLYPH_SVC_ALLY';
+
+
+INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder, NameKey, UnitKey, ArtKey, GlyphKey)
+SELECT 'HAN_CHRONICLE', 'SVC_GP', 100, 25, 0, 8, 'TXT_KEY_HAN_CHRON_SRC_GP', 'TXT_KEY_HAN_OVW_U_WEI', 'Han_Mer_SVC_GP.dds', 'TXT_KEY_HAN_SCROLL_GLYPH_SVC_GP';
+
+
+INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder, NameKey, UnitKey, ArtKey, GlyphKey)
+SELECT 'HAN_CHRONICLE', 'SVC_CITY', 100, 12, 0, 9, 'TXT_KEY_HAN_CHRON_SRC_CITYF', 'TXT_KEY_HAN_OVW_U_ZUO', 'Han_Mer_SVC_CITY.dds', 'TXT_KEY_HAN_SCROLL_GLYPH_SVC_CITY';
+
+
+INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder, NameKey, UnitKey, ArtKey, GlyphKey)
+SELECT 'HAN_CHRONICLE', 'SVC_EVENT', 50, 53, 0, 10, 'TXT_KEY_HAN_CHRON_SRC_EVENT', 'TXT_KEY_HAN_OVW_U_CI', 'Han_Mer_SVC_EVENT.dds', 'TXT_KEY_HAN_SCROLL_GLYPH_SVC_EVENT';
+
 
 -- 非计分状态计数器：宝物件数，用于编年政策槽位解锁（0 分）。
-INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder, Scoring)
-SELECT 'HAN_CHRONICLE', 'HAN_RELICS', 0, 10, 0, 11, 0;
+INSERT OR REPLACE INTO PlayerChronicle_Counters (ChronicleType, CounterType, PointsTimes100, Cap, OverflowPointsTimes100, SortOrder, Scoring, NameKey, UnitKey, ArtKey, GlyphKey)
+SELECT 'HAN_CHRONICLE', 'HAN_RELICS', 0, 10, 0, 11, 0, '', '', '', '';
+
 
 INSERT OR REPLACE INTO PlayerChronicle_Tiers (ChronicleType, TierOrder, PointsRequired, NameKey, HistoryKey)
 SELECT 'HAN_CHRONICLE', 0, 0, 'TXT_KEY_HAN_CHRON_ERA_0', 'TXT_KEY_HAN_CHRON_HIST_0';
