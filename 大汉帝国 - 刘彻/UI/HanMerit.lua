@@ -104,8 +104,11 @@ local function OnRankChanged(iPlayer, iUnit, iLadderID, iOldRank, iNewRank, iPro
 	if not u then return end
 
 	local ladderType = u:GetPromotionRankLadderType(iLadderID)
-	local unitName = ""
-	pcall(function() unitName = u:GetName() end)
+	local unitContext = ""
+	pcall(function()
+		local unitInfo = GameInfo.Units[u:GetUnitType()]
+		unitContext = "@UNIT~" .. u:GetID() .. "~" .. ((unitInfo and unitInfo.Type) or "")
+	end)
 
 	if iReason == REASON_POINTS then
 		if ladderType == LADDER_MIL and iNewRank > iOldRank then
@@ -113,7 +116,7 @@ local function OnRankChanged(iPlayer, iUnit, iLadderID, iOldRank, iNewRank, iPro
 			pcall(function() HanChronicleData.AddCounter("WAR_LEVEL", delta) end)
 			PlaySound("AS2D_INTERFACE_UNIT_PROMOTION")
 			LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", iNewRank)
-			pcall(function() HanChronicleData.AddMeritLog("MIL", iNewRank, unitName) end)
+			pcall(function() HanChronicleData.AddMeritLog("MIL", iNewRank, unitContext) end)
 		end
 	elseif iReason == REASON_PURCHASE then
 		if ladderType == LADDER_WU then
@@ -122,12 +125,12 @@ local function OnRankChanged(iPlayer, iUnit, iLadderID, iOldRank, iNewRank, iPro
 				PlaySound("AS2D_INTERFACE_WONDER_COMPLETED")
 			end
 			LuaEvents.HanMerit_LevelUp(u:GetID(), "WU", iNewRank)
-			pcall(function() HanChronicleData.AddMeritLog("WU", iNewRank, unitName) end)
+			pcall(function() HanChronicleData.AddMeritLog("WU", iNewRank, unitContext) end)
 		end
 	elseif iReason == REASON_CONVERSION then
 		if ladderType == LADDER_MIL and iNewRank > iOldRank then
 			LuaEvents.HanMerit_LevelUp(u:GetID(), "MIL", iNewRank)
-			pcall(function() HanChronicleData.AddMeritLog("MIL", iNewRank, unitName) end)
+			pcall(function() HanChronicleData.AddMeritLog("MIL", iNewRank, unitContext) end)
 		end
 	end
 

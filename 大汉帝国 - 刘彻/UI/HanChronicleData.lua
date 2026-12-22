@@ -467,7 +467,8 @@ end
 
 ScanOwnedWonders = function(p)
 	local nWonder, nNWonder = 0, 0
-	local namesW, namesN = {}, {}
+	-- Stable context tokens; MPDLL resolves them to the local language when the log is read.
+	local tokensW, tokensN = {}, {}
 	local ok = pcall(function()
 		local ids = WonderIds()
 		for c in p:Cities() do
@@ -475,25 +476,27 @@ ScanOwnedWonders = function(p)
 				if c:IsHasBuilding(id)
 					and (not c.GetBuildingOriginalOwner or c:GetBuildingOriginalOwner(id) == p:GetID()) then
 					nWonder = nWonder + 1
-					namesW[#namesW + 1] = Locale.Lookup(GameInfo.Buildings[id].Description)
+					local row = GameInfo.Buildings[id]
+					tokensW[#tokensW + 1] = "@BUILDING~" .. ((row and row.Type) or "")
 				end
 			end
 			for _, id in ipairs(ids.gn) do
 				if c:IsHasBuilding(id)
 					and (not c.GetBuildingOriginalOwner or c:GetBuildingOriginalOwner(id) == p:GetID()) then
 					nNWonder = nNWonder + 1
-					namesN[#namesN + 1] = Locale.Lookup(GameInfo.Buildings[id].Description)
+					local row = GameInfo.Buildings[id]
+					tokensN[#tokensN + 1] = "@BUILDING~" .. ((row and row.Type) or "")
 				end
 			end
 		end
 	end)
-	return ok, nWonder, nNWonder, namesW, namesN
+	return ok, nWonder, nNWonder, tokensW, tokensN
 end
 
 function D.SyncWonders()
 	local p = ActivePlayer()
 	if not p then return false end
-	local ok, nWonder, nNWonder, namesW, namesN = ScanOwnedWonders(p)
+	local ok, nWonder, nNWonder, tokensW, tokensN = ScanOwnedWonders(p)
 	if not ok then return false end
 	local counters = D.GetCounters()
 	local dW = nWonder - (counters.SVC_WONDER or 0)
@@ -501,15 +504,15 @@ function D.SyncWonders()
 	if dW <= 0 and dN <= 0 then return true end
 	p:SetChronicleCounter(CHRONICLE_TYPE, "SVC_WONDER", nWonder)
 	p:SetChronicleCounter(CHRONICLE_TYPE, "SVC_NWONDER", nNWonder)
-	local nW = #namesW
+	local nW = #tokensW
 	for i = 1, dW do
-		local nm = namesW[nW - dW + i] or ""
-		pcall(function() D.NoteMerit("SVC_WONDER", nm) end)
+		local ctx = tokensW[nW - dW + i] or ""
+		pcall(function() D.NoteMerit("SVC_WONDER", ctx) end)
 	end
-	local nN = #namesN
+	local nN = #tokensN
 	for i = 1, dN do
-		local nm = namesN[nN - dN + i] or ""
-		pcall(function() D.NoteMerit("SVC_NWONDER", nm) end)
+		local ctx = tokensN[nN - dN + i] or ""
+		pcall(function() D.NoteMerit("SVC_NWONDER", ctx) end)
 	end
 	D.NotifyChanged()
 	return true
@@ -519,12 +522,12 @@ function D.SyncCities()
 	local p = ActivePlayer()
 	if not p then return false end
 	local n = 0
-	local cityNames = {}
+	local cityTokens = {}
 	local ok = pcall(function()
 		for c in p:Cities() do
 			if not c:IsOriginalCapital() and c:GetOriginalOwner() == p:GetID() then
 				n = n + 1
-				cityNames[#cityNames + 1] = c:GetName()
+				cityTokens[#cityTokens + 1] = "@CITY~" .. c:GetID()
 			end
 		end
 	end)
@@ -533,10 +536,10 @@ function D.SyncCities()
 	if n <= (counters.SVC_CITY or 0) then return true end
 	local dC = n - (counters.SVC_CITY or 0)
 	p:SetChronicleCounter(CHRONICLE_TYPE, "SVC_CITY", n)
-	local nc = #cityNames
+	local nc = #cityTokens
 	for i = 1, dC do
-		local nm = cityNames[nc - dC + i] or ""
-		pcall(function() D.NoteMerit("SVC_CITY", nm) end)
+		local ctx = cityTokens[nc - dC + i] or ""
+		pcall(function() D.NoteMerit("SVC_CITY", ctx) end)
 	end
 	D.NotifyChanged()
 	return true
