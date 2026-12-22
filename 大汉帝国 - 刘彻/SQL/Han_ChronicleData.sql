@@ -242,6 +242,53 @@ RequireHuman, RequireActivePlayer, LogEntry)
 SELECT 'HAN_CHRONICLE', 'PROMOTION_RANK_CHANGED', 'WAR_LEVEL', 1, 'LADDER', 'HAN_MERIT_MIL', 'UNIT_NAME', 0, 0, 0;
 
 --==========================================================================================================================
+-- 编年旧档迁移 / 同步规则（C++ PlayerChronicle::RunSyncPhase 执行）
+--==========================================================================================================================
+INSERT OR REPLACE INTO PlayerChronicle_SyncRules
+(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
+SELECT 'HAN_CHRONICLE', 'MIGRATE', 'FIEF_SLOTS', 'WAR_HOU', 'HAN_HOU', NULL, 0, 1, 0, 0, 0, 'MIGRATED', 10;
+
+INSERT OR REPLACE INTO PlayerChronicle_SyncRules
+(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
+SELECT 'HAN_CHRONICLE', 'MIGRATE', 'ALLIES', 'SVC_ALLY', NULL, NULL, 0, 0, 1, 0, 0, 'MIGRATED', 20;
+
+INSERT OR REPLACE INTO PlayerChronicle_SyncRules
+(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
+SELECT 'HAN_CHRONICLE', 'MIGRATE', 'UNIT_RANK', 'WAR_LEVEL', NULL, 'HAN_MERIT_MIL', 11, 0, 0, 1, 0, 'MIGRATED', 30;
+
+INSERT OR REPLACE INTO PlayerChronicle_SyncRules
+(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
+SELECT 'HAN_CHRONICLE', 'MIGRATE', 'SELF_FOUNDED_CITIES', 'SVC_CITY', NULL, NULL, 0, 0, 0, 1, 0, 'MIGRATED', 40;
+
+INSERT OR REPLACE INTO PlayerChronicle_SyncRules
+(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
+SELECT 'HAN_CHRONICLE', 'MIGRATE', 'WORLD_WONDERS', 'SVC_WONDER', NULL, NULL, 0, 0, 0, 0, 0, 'MIGRATED', 50;
+
+INSERT OR REPLACE INTO PlayerChronicle_SyncRules
+(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
+SELECT 'HAN_CHRONICLE', 'MIGRATE', 'NATIONAL_WONDERS', 'SVC_NWONDER', NULL, NULL, 0, 0, 0, 0, 0, 'MIGRATED', 60;
+
+INSERT OR REPLACE INTO PlayerChronicle_SyncRules
+(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
+SELECT 'HAN_CHRONICLE', 'MIGRATE2', 'FIEF_SLOTS', '', 'HAN_HOU', NULL, 0, 1, 0, 0, 0, 'MIGRATED2', 100;
+
+INSERT OR REPLACE INTO PlayerChronicle_SyncRules
+(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
+SELECT 'HAN_CHRONICLE', 'MIGRATE2', 'ALLIES', '', NULL, NULL, 0, 0, 1, 0, 0, 'MIGRATED2', 110;
+
+INSERT OR REPLACE INTO PlayerChronicle_SyncRules
+(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
+SELECT 'HAN_CHRONICLE', 'SYNC_WONDERS', 'WORLD_WONDERS', 'SVC_WONDER', NULL, NULL, 0, 0, 0, 0, 1, '', 200;
+
+INSERT OR REPLACE INTO PlayerChronicle_SyncRules
+(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
+SELECT 'HAN_CHRONICLE', 'SYNC_WONDERS', 'NATIONAL_WONDERS', 'SVC_NWONDER', NULL, NULL, 0, 0, 0, 0, 1, '', 210;
+
+INSERT OR REPLACE INTO PlayerChronicle_SyncRules
+(ChronicleType, Phase, RuleType, CounterType, FiefType, RankLadder, RankCap, SetMask, SetList, AddToCounter, LogEntry, GuardFlag, SortOrder)
+SELECT 'HAN_CHRONICLE', 'SYNC_CITIES', 'SELF_FOUNDED_CITIES', 'SVC_CITY', NULL, NULL, 0, 0, 0, 0, 1, '', 300;
+
+--==========================================================================================================================
 -- 编年政策槽位（原 SQL/Han_PolicySlots.sql）
 --==========================================================================================================================
 INSERT OR REPLACE INTO PolicySlotSets (Type, ChronicleType, BaseCapacity, MaxSlots)

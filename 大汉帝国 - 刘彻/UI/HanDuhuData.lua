@@ -20,14 +20,7 @@ function D.GetRange(iPlayer)
 		local ok, range = pcall(function() return p:GetBuildingCityAuraRange("HAN_DUHU") end)
 		if ok and range and range > 0 then return range end
 	end
-	local range = 10
-	if p then
-		pcall(function()
-			if p:HasPolicy(GameInfoTypes.POLICY_PATRONAGE) then range = range + 1 end
-			if p:HasPolicy(GameInfoTypes.POLICY_PATRONAGE_FINISHER) then range = range + 1 end
-		end)
-	end
-	return range
+	return 0
 end
 
 -- 该城辖区内的城邦（半径内、存活的城邦首都）

@@ -90,6 +90,11 @@
       <Action>
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
+        <FileName>SQL/Han_FiefRules.sql</FileName>
+      </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
         <FileName>XML/Buildings/Han_Buildings.xml</FileName>
       </Action>
       <Action>
@@ -171,11 +176,6 @@
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
         <FileName>SQL/Han_UnitActions.sql</FileName>
-      </Action>
-      <Action>
-        <Set>OnModActivated</Set>
-        <Type>UpdateDatabase</Type>
-        <FileName>SQL/Han_FiefRules.sql</FileName>
       </Action>
     <Action>
       <Set>OnModActivated</Set>

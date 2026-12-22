@@ -11,8 +11,14 @@ SELECT 'HAN_DUHU', 10;
 
 INSERT OR REPLACE INTO Building_CityAuraSource
     (BuildingType, AuraType, ExcludePuppetSource, DisallowCapital, DisallowPuppet,
-     RequireCityStateCapitalInRange, RemoveOnCapture)
-SELECT 'BUILDING_DUHU', 'HAN_DUHU', 1, 1, 1, 1, 1;
+     RequireCityStateCapitalInRange, RemoveOnCapture, CivType)
+SELECT 'BUILDING_DUHU', 'HAN_DUHU', 1, 1, 1, 1, 1, 'CIVILIZATION_SP_HAN';
+
+INSERT OR REPLACE INTO BuildingCityAura_LegacyBuildings (AuraType, BuildingType)
+SELECT 'HAN_DUHU', 'BUILDING_HAN_DUHU_UPKEEP';
+
+INSERT OR REPLACE INTO BuildingCityAura_LegacyBuildings (AuraType, BuildingType)
+SELECT 'HAN_DUHU', 'BUILDING_HAN_DUHU_GUARD';
 
 INSERT OR REPLACE INTO Policy_BuildingCityAuraRange (PolicyType, AuraType, RangeChange)
 SELECT 'POLICY_PATRONAGE', 'HAN_DUHU', 1;
@@ -94,17 +100,6 @@ INSERT OR REPLACE INTO CityStateRelationTiers (TierSet, Tier, MinInfluence, MaxI
 SELECT 'HAN_DUHU', 'FRIEND', 30, 2147483647, 30;
 
 -- 编年通用表数据见 SQL/Han_ChronicleData.sql（在 Han_ChroniclePolicies 之后执行，依赖 MPDLL 的 HAN_MOD_OPTIONS 定义）
-
---==========================================================================================================================
--- 封侯定义（原 SQL/Han_Fiefs.sql）
---==========================================================================================================================
-INSERT OR REPLACE INTO PlayerFiefs
-    (Type, CivType, MaxSlots, ValidateImprovementType, RankLadder, MaintainRank)
-SELECT 'HAN_HOU', 'CIVILIZATION_SP_HAN', 7,
-       'IMPROVEMENT_HAN_HOUGUO', 'HAN_MERIT_MIL', 12;
-
-INSERT OR REPLACE INTO PlayerFief_LegacyKeys (FiefType, Kind, ScriptPrefix)
-SELECT 'HAN_HOU', 'SLOTS', 'HANHOU=';
 
 --==========================================================================================================================
 -- 汉文明特性：按建筑数量提供固定伤害（上林苑，原 SQL/Han_TraitOptions.sql）

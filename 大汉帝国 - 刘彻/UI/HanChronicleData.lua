@@ -268,31 +268,6 @@ function D.GetNormalHouCount()
 	return 0
 end
 
--- 每个侯位终身只计一次封侯战功，褫夺后重封不重复计。
-function D.RecordEnfeoffment(slot, houName)
-	if type(slot) ~= "number" or slot < 1 or slot > 7 then return false end
-	local p = ActivePlayer()
-	if not p or not p.RecordChronicleEnfeoffment then return false end
-	local ok, added = pcall(function() return p:RecordChronicleEnfeoffment(CHRONICLE_TYPE, slot) end)
-	if not ok or not added then return false end
-	D.AddCounter("WAR_HOU", 1, houName or "")
-	return true
-end
-
-function D.RecordAlliance(iMinor)
-	if type(iMinor) ~= "number" then return false end
-	local p = ActivePlayer()
-	if not p or not p.RecordChronicleAlliance then return false end
-	local ok, added = pcall(function() return p:RecordChronicleAlliance(CHRONICLE_TYPE, iMinor) end)
-	if not ok or not added then return false end
-	local minorName = ""
-	pcall(function()
-		if Players[iMinor] then minorName = Players[iMinor]:GetName() end
-	end)
-	D.AddCounter("SVC_ALLY", 1, minorName)
-	return true
-end
-
 function D.GetLog()
 	local out = {}
 	local p = ActivePlayer()
@@ -353,194 +328,38 @@ function D.NotifyChanged()
 end
 
 --==========================================================================================================================
--- 旧档迁移与状态同步
+-- 旧档迁移与状态同步（规则在 PlayerChronicle_SyncRules，由 C++ PlayerChronicle::RunSyncPhase 执行）
 --==========================================================================================================================
-local ScanOwnedWonders
-
--- 封侯当前名单优先读 C++ PlayerFief；旧 DLL 没有该接口时才回退 HANHOU=。
-local function GetHouRecords(p)
-	if p and p.GetFiefSlots then
-		local ok, t = pcall(function() return p:GetFiefSlots("HAN_HOU") end)
-		if ok and type(t) == "table" then return t end
-	end
-	local t = {}
-	local seg = (p and p:GetScriptData() or ""):match("HANHOU=([^;]*)") or ""
-	for part in seg:gmatch("([^|]+)") do
-		local slot = tonumber(part:match("^(%d+),"))
-		if slot and slot >= 1 and slot <= 7 then
-			t[slot] = true
-		end
-	end
-	return t
-end
-
 function D.MigrateLegacy()
 	local p = ActivePlayer()
-	if not p then return false end
-	local okFlag, done = pcall(function() return p:GetChronicleFlag(CHRONICLE_TYPE, "MIGRATED") end)
-	if okFlag and done then return false end
-
-	local counters = D.GetCounters()
-	local houCount, mask = 0, 0
-	for slot in pairs(GetHouRecords(p)) do
-		if slot and slot >= 1 and slot <= 7 then
-			houCount = houCount + 1
-			mask = mask + 2 ^ slot
-		end
-	end
-	local allies = {}
-	for i = 0, GameDefines.MAX_CIV_PLAYERS - 1 do
-		local minor = Players[i]
-		if minor and minor:IsMinorCiv() and minor:IsAlive()
-			and minor:GetAlly() == p:GetID() then
-			allies[#allies + 1] = i
-		end
-	end
-	for u in p:Units() do
-		if not u:IsDead() and HanMeritData and HanMeritData.Get then
-			local d = HanMeritData.Get(u)
-			if d then counters.WAR_LEVEL = (counters.WAR_LEVEL or 0) + math.min(d.MIL or 0, 11) end
-		end
-	end
-	for c in p:Cities() do
-		if not c:IsOriginalCapital() and c:GetOriginalOwner() == p:GetID() then
-			counters.SVC_CITY = (counters.SVC_CITY or 0) + 1
-		end
-	end
-	local okW, nWonder, nNWonder = ScanOwnedWonders(p)
-	if not okW then return false end
-
-	p:SetChronicleCounter(CHRONICLE_TYPE, "WAR_HOU", houCount)
-	p:SetChronicleCounter(CHRONICLE_TYPE, "SVC_ALLY", #allies)
-	p:SetChronicleCounter(CHRONICLE_TYPE, "WAR_LEVEL", counters.WAR_LEVEL or 0)
-	p:SetChronicleCounter(CHRONICLE_TYPE, "SVC_CITY", counters.SVC_CITY or 0)
-	p:SetChronicleCounter(CHRONICLE_TYPE, "SVC_WONDER", nWonder or 0)
-	p:SetChronicleCounter(CHRONICLE_TYPE, "SVC_NWONDER", nNWonder or 0)
-	p:SetChronicleHouMask(CHRONICLE_TYPE, mask)
-	p:SetChronicleAllies(CHRONICLE_TYPE, allies)
-	p:SetChronicleFlag(CHRONICLE_TYPE, "MIGRATED", true)
+	if not p or not p.RunChronicleSyncPhase then return false end
+	local ok, ran = pcall(function() return p:RunChronicleSyncPhase(CHRONICLE_TYPE, "MIGRATE") end)
+	if not ok or not ran then return false end
 	D.NotifyChanged()
 	return true
 end
 
 function D.MigrateLegacyV2()
 	local p = ActivePlayer()
-	if not p then return false end
-	local okFlag, done = pcall(function() return p:GetChronicleFlag(CHRONICLE_TYPE, "MIGRATED2") end)
-	if okFlag and done then return false end
-
-	local houMask = 0
-	for slot in pairs(GetHouRecords(p)) do
-		if slot and slot >= 1 and slot <= 7 then houMask = houMask + 2 ^ slot end
-	end
-	local allies = {}
-	for i = 0, GameDefines.MAX_CIV_PLAYERS - 1 do
-		local minor = Players[i]
-		if minor and minor:IsMinorCiv() and minor:IsAlive()
-			and minor:GetAlly() == p:GetID() then
-			allies[#allies + 1] = i
-		end
-	end
-	p:SetChronicleHouMask(CHRONICLE_TYPE, houMask)
-	p:SetChronicleAllies(CHRONICLE_TYPE, allies)
-	p:SetChronicleFlag(CHRONICLE_TYPE, "MIGRATED2", true)
-	return true
-end
-
-local g_WonderIds = nil
-local function WonderIds()
-	if g_WonderIds then return g_WonderIds end
-	local gw, gn = {}, {}
-	for row in GameInfo.Buildings() do
-		local cls = GameInfo.BuildingClasses[row.BuildingClass]
-		if cls and row.BuildingClass ~= "BUILDINGCLASS_PALACE" then
-			if (cls.MaxGlobalInstances or 0) == 1 then
-				gw[#gw + 1] = row.ID
-			elseif (cls.MaxPlayerInstances or 0) == 1 then
-				gn[#gn + 1] = row.ID
-			end
-		end
-	end
-	g_WonderIds = { gw = gw, gn = gn }
-	return g_WonderIds
-end
-
-ScanOwnedWonders = function(p)
-	local nWonder, nNWonder = 0, 0
-	-- Stable context tokens; MPDLL resolves them to the local language when the log is read.
-	local tokensW, tokensN = {}, {}
-	local ok = pcall(function()
-		local ids = WonderIds()
-		for c in p:Cities() do
-			for _, id in ipairs(ids.gw) do
-				if c:IsHasBuilding(id)
-					and (not c.GetBuildingOriginalOwner or c:GetBuildingOriginalOwner(id) == p:GetID()) then
-					nWonder = nWonder + 1
-					local row = GameInfo.Buildings[id]
-					tokensW[#tokensW + 1] = "@BUILDING~" .. ((row and row.Type) or "")
-				end
-			end
-			for _, id in ipairs(ids.gn) do
-				if c:IsHasBuilding(id)
-					and (not c.GetBuildingOriginalOwner or c:GetBuildingOriginalOwner(id) == p:GetID()) then
-					nNWonder = nNWonder + 1
-					local row = GameInfo.Buildings[id]
-					tokensN[#tokensN + 1] = "@BUILDING~" .. ((row and row.Type) or "")
-				end
-			end
-		end
-	end)
-	return ok, nWonder, nNWonder, tokensW, tokensN
+	if not p or not p.RunChronicleSyncPhase then return false end
+	local ok, ran = pcall(function() return p:RunChronicleSyncPhase(CHRONICLE_TYPE, "MIGRATE2") end)
+	return ok and ran == true
 end
 
 function D.SyncWonders()
 	local p = ActivePlayer()
-	if not p then return false end
-	local ok, nWonder, nNWonder, tokensW, tokensN = ScanOwnedWonders(p)
-	if not ok then return false end
-	local counters = D.GetCounters()
-	local dW = nWonder - (counters.SVC_WONDER or 0)
-	local dN = nNWonder - (counters.SVC_NWONDER or 0)
-	if dW <= 0 and dN <= 0 then return true end
-	p:SetChronicleCounter(CHRONICLE_TYPE, "SVC_WONDER", nWonder)
-	p:SetChronicleCounter(CHRONICLE_TYPE, "SVC_NWONDER", nNWonder)
-	local nW = #tokensW
-	for i = 1, dW do
-		local ctx = tokensW[nW - dW + i] or ""
-		pcall(function() D.NoteMerit("SVC_WONDER", ctx) end)
-	end
-	local nN = #tokensN
-	for i = 1, dN do
-		local ctx = tokensN[nN - dN + i] or ""
-		pcall(function() D.NoteMerit("SVC_NWONDER", ctx) end)
-	end
+	if not p or not p.RunChronicleSyncPhase then return false end
+	local ok, ran = pcall(function() return p:RunChronicleSyncPhase(CHRONICLE_TYPE, "SYNC_WONDERS") end)
+	if not ok or not ran then return false end
 	D.NotifyChanged()
 	return true
 end
 
 function D.SyncCities()
 	local p = ActivePlayer()
-	if not p then return false end
-	local n = 0
-	local cityTokens = {}
-	local ok = pcall(function()
-		for c in p:Cities() do
-			if not c:IsOriginalCapital() and c:GetOriginalOwner() == p:GetID() then
-				n = n + 1
-				cityTokens[#cityTokens + 1] = "@CITY~" .. c:GetID()
-			end
-		end
-	end)
-	if not ok then return false end
-	local counters = D.GetCounters()
-	if n <= (counters.SVC_CITY or 0) then return true end
-	local dC = n - (counters.SVC_CITY or 0)
-	p:SetChronicleCounter(CHRONICLE_TYPE, "SVC_CITY", n)
-	local nc = #cityTokens
-	for i = 1, dC do
-		local ctx = cityTokens[nc - dC + i] or ""
-		pcall(function() D.NoteMerit("SVC_CITY", ctx) end)
-	end
+	if not p or not p.RunChronicleSyncPhase then return false end
+	local ok, ran = pcall(function() return p:RunChronicleSyncPhase(CHRONICLE_TYPE, "SYNC_CITIES") end)
+	if not ok or not ran then return false end
 	D.NotifyChanged()
 	return true
 end

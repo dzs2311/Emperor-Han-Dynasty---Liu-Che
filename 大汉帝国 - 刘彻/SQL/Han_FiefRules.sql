@@ -1,6 +1,14 @@
 -- 大汉封侯规则（由 UI/HanHou.lua 的 JUN 郡县表生成）
 -- 玩法规则在 MPDLL 的 PlayerFiefs / PlayerFief_Slots / PlayerFief_Counties / PlayerFief_SlotTitles
 
+INSERT OR REPLACE INTO PlayerFiefs
+    (Type, CivType, MaxSlots, ValidateImprovementType, RankLadder, MaintainRank)
+SELECT 'HAN_HOU', 'CIVILIZATION_SP_HAN', 7,
+       'IMPROVEMENT_HAN_HOUGUO', 'HAN_MERIT_MIL', 12;
+
+INSERT OR REPLACE INTO PlayerFief_LegacyKeys (FiefType, Kind, ScriptPrefix)
+SELECT 'HAN_HOU', 'SLOTS', 'HANHOU=';
+
 UPDATE PlayerFiefs SET
     ChronicleType = 'HAN_CHRONICLE',
     SecondaryRankLadder = 'HAN_MERIT_WU',

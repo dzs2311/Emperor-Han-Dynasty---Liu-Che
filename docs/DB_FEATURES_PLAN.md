@@ -101,11 +101,13 @@
 | F3 | 全部面板 / HUD / 弹窗 | — | 留在 Lua（22 个 `.lua` + 20 个 `.xml`） | — | 不动 |
 
 **当前实际：** 已落地挂靠表/子表 3 张（`UnitPromotions_BuildingInflictDamage`、`UnitPromotions_Rank`、`Policy_BuildingCityAuraRange`）、
-通用独立表 37 张：B 组 `PromotionRank*` 5 张；C 组 `Building_CityAuras`、`Building_CityAuraSource`、
+通用独立表 40 张：B 组 `PromotionRank*` 5 张；C 组 `Building_CityAuras`、`Building_CityAuraSource`、
 `BuildingCityAura_ClaimRules`、`BuildingCityAura_ClaimCaps`、`BuildingCityAura_Yields`、
-`BuildingCityAura_SourceModifiers`、`BuildingCityAura_TargetModifiers`、`CityStateRelationTiers` 共 8 张；
+`BuildingCityAura_SourceModifiers`、`BuildingCityAura_TargetModifiers`、`BuildingCityAura_LegacyBuildings`、
+`CityStateRelationTiers` 共 9 张；
 E 组 `PlayerChronicles`、`PlayerChronicle_Counters`、`PlayerChronicle_Tiers`、`PlayerChronicle_TierValues`、
-`PlayerChronicle_TierPolicies`、`PlayerChronicle_LegacyKeys` 6 张；E3b 的 `PolicySlotSets`、`PolicySlotSet_Options`、
+`PlayerChronicle_TierPolicies`、`PlayerChronicle_LegacyKeys`、`PlayerChronicle_EventRules`、
+`PlayerChronicle_SyncRules` 共 8 张；E3b 的 `PolicySlotSets`、`PolicySlotSet_Options`、
 `PolicySlotSet_Unlocks`、`PolicySlotSet_Baseline`、`PolicySlotSet_TurnEffects`、`PolicySlotSet_PromotionSync`、
 `PolicySlotSet_LegacyKeys` 共 7 张；F1 的 `PlayerFiefs`、`PlayerFief_LegacyKeys`、`PlayerFief_Slots`、
 `PlayerFief_Counties`、`PlayerFief_SlotTitles` 共 5 张；
@@ -220,9 +222,10 @@ C 组的维护费与城防不再挂 `BUILDING_HAN_DUHU_UPKEEP` / `BUILDING_HAN_D
 - B 组：`PromotionRankLadders`、`PromotionRankConversions`、`PromotionRankCaps`、`PromotionRankBirths`、`PromotionRankRules`
 - C1–C5：`Building_CityAuras`、`Building_CityAuraSource`、`BuildingCityAura_ClaimRules`、
   `BuildingCityAura_ClaimCaps`、`BuildingCityAura_Yields`、`BuildingCityAura_SourceModifiers`、
-  `BuildingCityAura_TargetModifiers`、`CityStateRelationTiers`
+  `BuildingCityAura_TargetModifiers`、`BuildingCityAura_LegacyBuildings`、`CityStateRelationTiers`
 - E1/E3a：`PlayerChronicles`、`PlayerChronicle_Counters`、`PlayerChronicle_Tiers`、
-  `PlayerChronicle_TierValues`、`PlayerChronicle_TierPolicies`、`PlayerChronicle_LegacyKeys`
+  `PlayerChronicle_TierValues`、`PlayerChronicle_TierPolicies`、`PlayerChronicle_LegacyKeys`、
+  `PlayerChronicle_EventRules`、`PlayerChronicle_SyncRules`
 - E3b：`PolicySlotSets`、`PolicySlotSet_Options`、`PolicySlotSet_Unlocks`、`PolicySlotSet_Baseline`、
   `PolicySlotSet_TurnEffects`、`PolicySlotSet_PromotionSync`、`PolicySlotSet_LegacyKeys`
 - F1：`PlayerFiefs`、`PlayerFief_LegacyKeys`、`PlayerFief_Slots`、`PlayerFief_Counties`、`PlayerFief_SlotTitles`
@@ -387,7 +390,7 @@ CREATE TABLE ModEvent_Effect (
   `HanEvents.lua` 改为读表与 C++ 绑定的薄封装，UI 渲染不变。
 - 无头验证：事件数据与包装器、旧档迁移、确定性触发/队列/`SVC_EVENT`、存读档、
   冷却/持续时间/禁用/随机、城级事件和既有回归测试。
-- 未做：D-4 城级事件 UI。
+- 未做：D-4 城级事件 UI（大汉后续城级事件与城市风格 UI 规划见 [`CITY_EVENTS_PLAN.md`](<CITY_EVENTS_PLAN.md>)）。
 ### P5 · 编年 / 侯 / 遗物
 
 - E1/E3a/E3b 已实现并提交：
@@ -522,10 +525,20 @@ CREATE TABLE ModEvent_Effect (
   - 编年 `WAR_LEVEL`：新增 `PlayerChronicle_EventRules` 规则
     `PROMOTION_RANK_CHANGED / LADDER=HAN_MERIT_MIL -> WAR_LEVEL`，`CvPromotionRank` 触发，
     AI 与人类都生效；`HanMerit.lua` 删除直接加 `WAR_LEVEL` 的 Lua 逻辑（保留 UI 日志）。
+  - 编年迁移/同步：新增 `PlayerChronicle_SyncRules`；`CvPlayerChronicle::RunSyncPhase` /
+    `RunAutoSync` 在 C++ 执行 `MIGRATE` / `MIGRATE2` / `SYNC_WONDERS` / `SYNC_CITIES`；
+    `HanChronicleData.lua` 的旧档扫描/奇观/城市同步改为 C++ 薄封装；人类回合开始时自动迁移与同步。
+  - 都护府：`Building_CityAuraSource` 新增 `CivType`（非汉城市清理都护府），
+    新增 `BuildingCityAura_LegacyBuildings`（旧维护费/守备载体清理）；
+    `CvBuildingCityAura::OnPlayerTurn` / `RefreshAllDefense` 接管傀儡/非汉/旧建筑清理与城防刷新，
+    并在政策、见面、单位移动、城市完成/易主/变傀儡等钩子刷新；`Han Script.lua` 删除对应 Lua 逻辑。
+  - 死 Lua 清理：删除 `HanDuhuRange` / `g_DuhuCfg` / `Han_AllyCityStateData` /
+    `HanDuhuClean*` / `HanDuhuRefreshGuard` / `HanDuhuDoTurn`、`HanChronicleData.RecordEnfeoffment` /
+    `RecordAlliance`、`HanDuhuData.GetRange` 的政策回退。
 - 待做：
-  - 编年：`MigrateLegacy` / `MigrateLegacyV2` / `SyncWonders` / `SyncCities` 迁入 C++（`WAR_LEVEL`/`WAR_HOU` 已迁入 C++）。
-  - 都护府：傀儡/非汉/旧载体建筑清理与城防缓存刷新迁入 C++。
-  - 删除死 Lua 与旧回退；D-4 城级事件 UI；`Policies.ChroniclePointsRequired` / `Buildings.Subject*Formula`。
+  - 剩余死 Lua（`HanRelics.SetMask/ResetAll`、`HanMerit_Enfeoff` 存根、调试按钮）；
+    D-4 城级事件 UI（规划见 [`CITY_EVENTS_PLAN.md`](<CITY_EVENTS_PLAN.md>)）；
+    `Policies.ChroniclePointsRequired` / `Buildings.Subject*Formula`；旧都护府载体建筑定义删除。
 
 ---
 
