@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_zh_Hant_HK>
+		<!-- 秘府建築 -->
+		<Row Tag="TXT_KEY_POLICY_SP_HAN_RELIC_COMPLETE">
+			<Text>十件齊聚</Text>
+		</Row>
+
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU">
+			<Text>洛陽武庫</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_QUOTE">
+			<Text>收藏漢家三件國寶：赤帝子斬蛇劍、王莽頭、受命於天璽。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_HELP">
+			<Text>每件提供基礎[ICON_CULTURE]文化與[ICON_TOURISM]旅遊；三寶齊聚額外 +4[ICON_CULTURE]文化、+2[ICON_PEACE]信仰、+1[ICON_HAPPINESS_1]快樂、+10%[ICON_GREAT_PEOPLE]偉人點；館內傑作[ICON_TOURISM]旅遊 +50%；十件齊藏時此館額外 +1[ICON_CULTURE]文化、+1[ICON_SCIENCE]科研；[ICON_DIPLOMATIC_PRESTIGE]威望 +1，可多維持 1 個同盟城邦。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_PEDIA">
+			<Text>洛陽武庫者，漢家藏兵納寶之所。《漢書·高帝紀》載高祖醉斬白蛇，自以為赤帝子；及定天下，藏其劍於武庫，與傳國璽、王莽首同列，為漢室受命之徵。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_STRATEGY">
+			<Text>洛陽武庫由[ICON_HAN_CHRON]編年事件中獲得寶物時自動設立，不可建造。收藏赤帝子斬蛇劍、王莽頭、傳國玉璽三件國寶，皆為傑作，宜早集。</Text>
+		</Row>
+
+		<!-- 十件傑作名（與原版傑作列表對應） -->
+		<Row Tag="TXT_KEY_HAN_GW_T01">
+			<Text>赤帝子斬蛇劍</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_GW_T02">
+			<Text>素紗襌衣</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_GW_T03">
+			<Text>王莽頭</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_GW_T04">
+			<Text>受命於天</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_GW_T05">
+			<Text>蘇武持節</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_GW_T06">
+			<Text>銅虎符</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_GW_T07">
+			<Text>長信宮燈</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_GW_T08">
+			<Text>祭天金人</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_GW_T09">
+			<Text>泗水撈鼎</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_GW_T10">
+			<Text>玉匣金縷</Text>
+		</Row>
+
+		<!-- 主題加成 -->
+		<!-- 寶庫界面：整理按鈕 -->
+		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY">
+			<Text>整理秘府</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_OK">
+			<Text>整理完畢：收回 {1_Num} 件</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_RELIC_TIDY_NONE">
+			<Text>秘府井然，無需整理</Text>
+		</Row>
+
+		<!-- 主題組合（Lua 判定） -->
+		<Row Tag="TXT_KEY_HAN_THEME_SANBAO">
+			<Text>漢室三寶：赤帝子斬蛇劍 · 王莽頭 · 受命於天　[ICON_CULTURE] +4/回合　[ICON_PEACE]信仰 +2/回合　[ICON_HAPPINESS_1]快樂 +1　[ICON_GREAT_PEOPLE]偉人點 +10%</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_THEME_KAIBIAN">
+			<Text>武帝開邊：蘇武持節 · 銅虎符 · 祭天金人 · 泗水撈鼎　[ICON_CULTURE] +3/回合　[ICON_SCIENCE]科研 +2/回合　[ICON_GOLDEN_AGE]黃金時代進度 +2/回合</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_THEME_QYONG">
+			<Text>器用之美：素紗襌衣 · 長信宮燈 · 玉匣金縷　[ICON_CULTURE] +3/回合　[ICON_SCIENCE]科研 +2/回合　[ICON_GOLD]金錢 +3/回合</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN">
+			<Text>麒麟閣</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_QUOTE">
+			<Text>收藏武帝開邊四件信物：蘇武持節、銅虎符、祭天金人、泗水撈鼎。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_HELP">
+			<Text>每件提供基礎[ICON_CULTURE]文化與[ICON_TOURISM]旅遊；四件同代額外 +3[ICON_CULTURE]文化、+2[ICON_SCIENCE]科研、+2[ICON_GOLDEN_AGE]黃金時代進度；閣內傑作[ICON_TOURISM]旅遊 +50%；十件齊藏時此館額外 +1[ICON_CULTURE]文化、+1[ICON_SCIENCE]科研；[ICON_DIPLOMATIC_PRESTIGE]威望 +1，可多維持 1 個同盟城邦。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_PEDIA">
+			<Text>麒麟閣在未央宮中，漢宣帝甘露三年圖畫霍光、蘇武等十一功臣於閣上，以彰中興之業。後世以「功在麒麟」喻勳名不朽。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_STRATEGY">
+			<Text>麒麟閣由[ICON_HAN_CHRON]編年事件中獲得寶物時自動設立，不可建造。收藏蘇武持節、銅虎符、祭天金人、泗水撈鼎四件信物，同屬武帝一朝，集齊可觸發同代主題。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG">
+			<Text>尚方</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_QUOTE">
+			<Text>收藏漢家三件御用器物：素紗襌衣、長信宮燈、玉匣金縷。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_HELP">
+			<Text>每件提供基礎[ICON_CULTURE]文化與[ICON_TOURISM]旅遊；三件跨三代額外 +3[ICON_CULTURE]文化、+2[ICON_SCIENCE]科研、+3[ICON_GOLD]金錢；尚方內傑作[ICON_TOURISM]旅遊 +50%；十件齊藏時此館額外 +1[ICON_CULTURE]文化、+1[ICON_SCIENCE]科研；[ICON_DIPLOMATIC_PRESTIGE]威望 +1，可多維持 1 個同盟城邦。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_PEDIA">
+			<Text>尚方者，少府屬官，掌御用刀劍器物之造作。《漢書·百官公卿表》載尚方令丞，凡乘輿服御、金玉珍玩，皆出其手。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_STRATEGY">
+			<Text>尚方由[ICON_HAN_CHRON]編年事件中獲得寶物時自動設立，不可建造。收藏素紗襌衣、長信宮燈、玉匣金縷三件御用器物，分屬三代，集齊可觸發異代主題。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_QILIN_THEME_1">
+			<Text>麒麟閣 · 同代</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SHANGFANG_THEME_1">
+			<Text>尚方 · 異代</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_GW_CREATOR">
+			<Text>漢家</Text>
+		</Row>
+	</Language_zh_Hant_HK>
+</GameData>

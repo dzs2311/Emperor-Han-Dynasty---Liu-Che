@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_zh_Hant_HK>
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!-- 爵位 · 累計效果（自動生成，勿手改）                                         -->
+		<!--   數據源：SQL/Han_Merit.sql 的 UPDATE UnitPromotions                        -->
+		<!--   生成器：.tmp/overview_work/gen_merit_sum_text.py                          -->
+		<!--   改數值請改 SQL，然後重跑生成器（sync_balance.py 會帶上）                   -->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!-- 編年 · 紀年徽記與爵位標記                                                        -->
+		<!--==================================================================================-->
+		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_MIL">
+			<Text>爵位{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_JOIN">
+			<Text>·</Text>
+		</Row>
+
+		<!--==================================================================================-->
+		<!-- 編年 · 年表頁                                                                    -->
+		<!--==================================================================================-->
+		<!--==================================================================================-->
+		<!-- 紀事長卷                                                                        -->
+		<!--==================================================================================-->
+		<Row Tag="TXT_KEY_HAN_SCROLL_SUB_FMT">
+			<Text>已歷 {1_Num} [ICON_HAN_CHRON]紀年　·　已發生 {2_Num} 事　·　功勳 {3_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_TH_FMT">
+			<Text>門檻 {1_Num} 點</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_CNT_FMT">
+			<Text>已發生 {1_Num} / {2_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_DONE">
+			<Text>已發生</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_UNDONE">
+			<Text>未發生</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_COND_FMT">
+			<Text>觸發：{1_Str}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_MERIT">
+			<Text>本段功勳</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HUD_BTN_SCROLL">
+			<Text>[ICON_HAN_CHRON]卷</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_TURN_FMT">
+			<Text>第 {1_Num} 回合</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_WU">
+			<Text>[ICON_HAN_WU]武功爵</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_MIL_LV_FMT">
+			<Text>晉爵至 {1_Num} 級</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_THEME_FULL_FMT">
+			<Text>已齊　{1_String}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_THEME_NEED_FMT">
+			<Text>{1_Num}/{2_Num}　還差 {3_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_CULTURE">
+			<Text>[ICON_CULTURE]文化 +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_FAITH">
+			<Text>[ICON_PEACE]信仰 +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SCIENCE">
+			<Text>[ICON_SCIENCE]科研 +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_GOLD">
+			<Text>[ICON_GOLD]金錢 +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_GOLDEN_AGE">
+			<Text>[ICON_GOLDEN_AGE]黃金時代進度 +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_HAPPINESS">
+			<Text>[ICON_HAPPINESS_1]快樂 +{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_GREAT_PERSON">
+			<Text>[ICON_GREAT_PEOPLE]偉人點 +{1_Num}%</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_CULTURE">
+			<Text>[ICON_CULTURE]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_FAITH">
+			<Text>[ICON_PEACE]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_SCIENCE">
+			<Text>[ICON_SCIENCE]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_GOLD">
+			<Text>[ICON_GOLD]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_GOLDEN_AGE">
+			<Text>[ICON_GOLDEN_AGE]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_HAPPINESS">
+			<Text>[ICON_HAPPINESS_1]+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_OVW_YIELD_SHORT_GREAT_PERSON">
+			<Text>[ICON_GREAT_PEOPLE]+{1_Num}%</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_THEME_SANBAO_NAME">
+			<Text>漢室三寶</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_THEME_KAIBIAN_NAME">
+			<Text>武帝開邊</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_THEME_QYONG_NAME">
+			<Text>器用之美</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_PRESTIGE_SHORT">
+			<Text>[ICON_DIPLOMATIC_PRESTIGE]威望</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_ELITE">
+			<Text>精英</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_KIND_RANGED">
+			<Text>遠程單位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_KIND_MELEE">
+			<Text>近戰單位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_LEVEL_FMT">
+			<Text>{1_Num} 級</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_STAT_STR">
+			<Text>戰力</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_STAT_MOVE">
+			<Text>移動</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_STAT_RANGE">
+			<Text>射程</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_FROZEN_TAG">
+			<Text>戰功凍結</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_NEXT_LIEHOU">
+			<Text>下一階：列侯（需冊封）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_ACC_PTS">
+			<Text>累計戰功</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_WU_START_FMT">
+			<Text>{1_Str} [ICON_GOLD] {2_Num} 起</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_TIP_MIL_LOCKED">
+			<Text>已走軍功路線：軍功與購爵互斥，不可再買爵</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_TIP_FREEZE">
+			<Text>購爵後戰功凍結，不再累積；可與軍功二選一</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_TIP_WU_MAX">
+			<Text>武功爵已滿級（軍衞）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_CONVERT_TIP">
+			<Text>千夫可折算為軍功爵五大夫，僅一次（折算後軍功恢復累積）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_TOAST_MIL">
+			<Text>軍功爵晉升 · {1_Str}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_TOAST_WU">
+			<Text>武功爵晉升 · {1_Str}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_PICK_GROUP">
+			<Text>{1_Str} · {2_Str}　{3_Num} 可封</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WAR_HOU">
+			<Text>冊封</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WAR_CITY">
+			<Text>拔城</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WAR_ELITE">
+			<Text>精鋭</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WAR_LEVEL">
+			<Text>晉爵</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_WONDER">
+			<Text>落成</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_NWONDER">
+			<Text>落成</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_ALLY">
+			<Text>會盟</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_GP">
+			<Text>誕生</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_CITY">
+			<Text>建城</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_SVC_EVENT">
+			<Text>紀事</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_MIL">
+			<Text>軍功</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_GLYPH_WU">
+			<Text>武功</Text>
+		</Row>
+	</Language_zh_Hant_HK>
+</GameData>

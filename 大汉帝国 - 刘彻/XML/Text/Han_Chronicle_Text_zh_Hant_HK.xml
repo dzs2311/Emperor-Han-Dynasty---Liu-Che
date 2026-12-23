@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_zh_Hant_HK>
+		<Row Tag="TXT_KEY_HAN_CHRON_TIMELINE">
+			<Text>[ICON_HAN_CHRON]紀年時間軸</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_WAR">
+			<Text>[ICON_HAN_WAR]戰功</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SERVICE">
+			<Text>[ICON_HAN_SVC]事功</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_FLOOR_FMT">
+			<Text>[ICON_HAN_WAR]戰功 {1_Num} + [ICON_HAN_SVC]事功 {2_Num} · 無時代保底</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_REACHED">
+			<Text>已達</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_CURRENT">
+			<Text>當前</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_LOCKED">
+			<Text>未達</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_REMAIN_FMT">
+			<Text>還差 {1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_HOU">
+			<Text>[ICON_HAN_HOU]侯國+1</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_BADGE_WEI">
+			<Text>[ICON_HAN_GUARD]軍衞{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK">
+			<Text>[ICON_HAN_RANKED]受爵 {1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT">
+			<Text>[ICON_HAN_WAR]功勳 {1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE">
+			<Text>[ICON_HAN_RELIC]寶物 {1_Num}/10</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_DUHU">
+			<Text>[ICON_HAN_DUHU]都護 {1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_HOU">
+			<Text>[ICON_HAN_HOU]封侯 {1_Num}/7</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_RANK_TIP">
+			<Text>爵位總覽；當前[ICON_HAN_GUARD]軍衞名額 {1_Num}。[NEWLINE]選擇戰鬥單位後點擊查看。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_MERIT_TIP">
+			<Text>[ICON_HAN_WAR]戰功 {1_Num} + [ICON_HAN_SVC]事功 {2_Num}。[NEWLINE]點擊查看[ICON_HAN_CHRON]編年詳情。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_TREASURE_TIP">
+			<Text>漢家秘府。[ICON_HAN_RELIC]寶物系統保留，陳列界面後續接入。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_DUHU_TIP">
+			<Text>[ICON_HAN_DUHU]都護府管理。選擇擁有都護府的城市後點擊。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_STRIP_HOU_TIP">
+			<Text>[ICON_HAN_HOU]列侯名冊。選擇符合冊封條件的單位後點擊。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_0">
+			<Text>建元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_0">
+			<Text>察舉制推行</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_0">
+			<Text>獨尊儒術</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_1">
+			<Text>元光</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_1">
+			<Text>馬邑之謀</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_1">
+			<Text>馬邑之謀</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_2">
+			<Text>元朔</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_2">
+			<Text>衞青收河南地</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_2">
+			<Text>推恩令</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_3">
+			<Text>元狩</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_3">
+			<Text>霍去病封冠軍侯</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_3">
+			<Text>鹽鐵官營</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_4">
+			<Text>元鼎</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_4">
+			<Text>南越歸漢</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_4">
+			<Text>察舉制</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_5">
+			<Text>元封</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_5">
+			<Text>封禪泰山</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_5">
+			<Text>封禪</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_6">
+			<Text>太初</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_6">
+			<Text>大宛之戰</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_6">
+			<Text>天馬</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_7">
+			<Text>天漢</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_7">
+			<Text>李陵降匈、蘇武牧羊</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_7">
+			<Text>蘇武持節</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_8">
+			<Text>太始</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_8">
+			<Text>西域都護成形</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_8">
+			<Text>[ICON_HAN_DUHU]都護府</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_9">
+			<Text>徵和</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_9">
+			<Text>巫蠱之禍</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_9">
+			<Text>巫蠱</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_10">
+			<Text>後元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HIST_10">
+			<Text>輪台詔</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_10">
+			<Text>輪台詔</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_FOOT_FMT">
+			<Text>已達 {1_Num} 個[ICON_HAN_CHRON]紀年　·　距{2_Str}還差 {3_Num} 點</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_FOOT_LAST_FMT">
+			<Text>已達 {1_Num} 個[ICON_HAN_CHRON]紀年　·　編年已至最後</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_HOU">
+			<Text>[ICON_HAN_HOU]封侯</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_CITY">
+			<Text>攻陷城市</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_ELITE">
+			<Text>精英計劃</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_LEVEL">
+			<Text>單位升爵</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_WONDER">
+			<Text>世界奇觀</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_NWONDER">
+			<Text>國家奇觀</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_ALLY">
+			<Text>首次結盟</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_GP">
+			<Text>偉人誕生</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_CITYF">
+			<Text>自建城</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SRC_EVENT">
+			<Text>歷史事件</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_EXPAND">
+			<Text>展開</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_COLLAPSE">
+			<Text>收起</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_POOL">
+			<Text>[ICON_HAN_CHRON]紀年政策</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_BREAKDOWN">
+			<Text>進度構成</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_REACHED_N">
+			<Text>已達 {1_Num}/11</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HOU_SHORT">
+			<Text>[ICON_HAN_HOU]侯國</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_WEI_SHORT">
+			<Text>[ICON_HAN_GUARD]軍衞</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_LAST_ERA">
+			<Text>[ICON_HAN_CHRON]編年已至最後</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_0">
+			<Text>[COLOR_POSITIVE_TEXT]圖書館[ENDCOLOR]、[COLOR_POSITIVE_TEXT]學院[ENDCOLOR]、[COLOR_POSITIVE_TEXT]太學[ENDCOLOR]各 +1 [ICON_CULTURE]文化 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_1">
+			<Text>[COLOR_POSITIVE_TEXT]騎乘單位[ENDCOLOR] [ICON_STRENGTH]戰力 +25% · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_2">
+			<Text>每城 [ICON_HAPPINESS_1]快樂 +1、[ICON_CULTURE]文化 +1 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_3">
+			<Text>全局 [ICON_GOLD]金錢 +20% · [COLOR_POSITIVE_TEXT]礦場[ENDCOLOR] [ICON_GOLD]金錢 +2 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_4">
+			<Text>[ICON_GREAT_PEOPLE]偉人點 +25% · 每城 [ICON_GREAT_SCIENTIST]大科學家點 +2 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_5">
+			<Text>每回合 [ICON_PEACE]信仰 +3 · 每座[COLOR_POSITIVE_TEXT]神廟[ENDCOLOR] [ICON_PEACE]信仰 +1 · [ICON_HAPPINESS_1]快樂 +2 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_6">
+			<Text>[COLOR_POSITIVE_TEXT]騎乘單位[ENDCOLOR]經驗 +15、[ICON_MOVES]移動 +1 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_7">
+			<Text>同盟城邦每回合 [ICON_INFLUENCE]影響力 +2 · 同盟城邦提供 [ICON_RESEARCH]科研 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_8">
+			<Text>[ICON_CULTURE]文化購地成本 −40% · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_9">
+			<Text>反間諜強度 +100% · 全局 [ICON_RESEARCH]科研 +10% · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_EFF_10">
+			<Text>全局 [ICON_FOOD]食物 +20% · [ICON_HAPPINESS_1]快樂 +2 · [ICON_DIPLOMATIC_PRESTIGE]威望 +1</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_TITLE">
+			<Text>改　　元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_THRESHOLD">
+			<Text>[ICON_HAN_CHRON]編年門檻 {1_Num} 點</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_ERA_CHANGE_POLICY">
+			<Text>[ICON_HAN_CHRON]紀年政策　{1_Str}　·　{2_Str}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_POLICY_TAB">
+			<Text>[ICON_HAN_CHRON]紀年政策</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SHORT_REMAIN">
+			<Text>差{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_PASSIVE_TAG">
+			<Text>常駐</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT1">
+			<Text>①</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT2">
+			<Text>②</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HINT_FULL">
+			<Text>滿槽 · 點左側新政策，再點卡槽替換</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_HINT_EMPTY">
+			<Text>點左側政策啓用</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT3">
+			<Text>③</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT4">
+			<Text>④</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_EMPTY">
+			<Text>空</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_LOCKED">
+			<Text>未解鎖</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOTS">
+			<Text>政策槽</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_CHRON_SLOT_SUMMARY">
+			<Text>已啓用 {1_Num}/{2_Num} · 已解鎖 {3_Num}/11</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_ACTIVE">
+			<Text>當前啓用</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_LEFT_HINT">
+			<Text>點擊政策行啓用或撤銷</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_LEFT_READONLY">
+			<Text>切回「政策槽」後可修改政策</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_LEFT_SELECTED">
+			<Text>已選「{1_Str}」· 點右側卡槽替換</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_REPLACE_ASK">
+			<Text>用「{1_Str}」替換哪一格？</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_PENDING_TIP">
+			<Text>點右側卡槽完成替換 · 再點該政策取消</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_SELECTED_TAG">
+			<Text>已選</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_PASSIVE_NOTE">
+			<Text>獨尊儒術為常駐政策，不佔槽位。</Text>
+		</Row>
+
+			<Row Tag="TXT_KEY_HAN_CHRON_SLOT_LOCK_NOTE">
+			<Text>達到紀年 / 寶物條件後開放</Text>
+		</Row>
+
+	</Language_zh_Hant_HK>
+</GameData>

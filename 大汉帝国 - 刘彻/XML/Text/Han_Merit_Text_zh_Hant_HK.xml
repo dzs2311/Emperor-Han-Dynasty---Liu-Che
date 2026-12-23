@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_zh_Hant_HK>
+		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_GOLD">
+			<Text>[ICON_GOLD]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_SHOP_WEI">
+			<Text>[ICON_HAN_GUARD]軍衞名額</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_BUY">
+			<Text>購 爵</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_CLOSE">
+			<Text>關 閉</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_BUY">
+			<Text>購買[ICON_HAN_WU]武功爵</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_BUY_BODY">
+			<Text>將以 %d 金購買「%s」。購爵後停止累積[ICON_HAN_WAR]戰功，直到千夫折算或棄爵。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_CONV">
+			<Text>千夫折算</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_CONFIRM_CONV_BODY">
+			<Text>千夫（[ICON_HAN_WU]武功爵 7 級）折算為[ICON_HAN_MIL]軍功爵五大夫（8 級），僅一次。折算後軍功爵恢復累積，武功爵保留。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_CONVERT">
+			<Text>折 算</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_MAX">
+			<Text>已至頂階</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_MIL">
+			<Text>[ICON_HAN_MIL]軍功爵</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_NEXT">
+			<Text>下一階</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_NO">
+			<Text>取消</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_NO_RANK">
+			<Text>士伍</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_UNBOUGHT">
+			<Text>未購</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_WU">
+			<Text>[ICON_HAN_WU]武功爵</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_YES">
+			<Text>確定</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_1">
+			<Text>公士</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_10">
+			<Text>大上造</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_10_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]相鄰[ENDCOLOR]友軍治療 [ICON_HP_SP]+20；可在[COLOR_POSITIVE_TEXT]境外[ENDCOLOR]治療；[ICON_HP_SP]生命 +80；擊殺回血 [ICON_HP_SP]30；[ICON_GOLD]額外維護費（約 1 個單位的開銷）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11">
+			<Text>大庶長</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_11_HELP">
+			<Text>每回合多一次攻擊；[ICON_STRENGTH]攻擊 +15%；[ICON_MOVES]移動 +3；免傷 15%；攻擊時[COLOR_POSITIVE_TEXT]濺射[ENDCOLOR] 30%；[ICON_GOLD]額外維護費（約 1 個單位的開銷）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12">
+			<Text>[ICON_HAN_HOU]列侯</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_12_HELP">
+			<Text>封地：建立[ICON_HAN_HOU]侯國；[ICON_HP_SP]生命上限 +150；造成傷害 +5；受到傷害 -5；[ICON_GOLD]額外維護費（約 1 個單位的開銷）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_1_HELP">
+			<Text>可穿越[COLOR_POSITIVE_TEXT]山地[ENDCOLOR]；複雜地形[ICON_STRENGTH]攻擊 +15%</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_2">
+			<Text>上造</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_2_HELP">
+			<Text>複雜地形[ICON_STRENGTH]防禦 +15%；地形移動消耗減免</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_3">
+			<Text>簪嫋</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_3_HELP">
+			<Text>渡河攻擊無懲罰；複雜地形[ICON_STRENGTH]攻擊 +15%</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_4">
+			<Text>不更</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_4_HELP">
+			<Text>[ICON_HP_SP]生命上限 +50；複雜地形[ICON_STRENGTH]攻擊 +15%</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_5">
+			<Text>大夫</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_5_HELP">
+			<Text>[ICON_STRENGTH]攻擊 +25%</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_6">
+			<Text>官大夫</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_6_HELP">
+			<Text>[ICON_STRENGTH]攻擊 +20%；滿血 [ICON_STRENGTH]+25%</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_7">
+			<Text>公乘</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_7_HELP">
+			<Text>半血以下 [ICON_STRENGTH]+30%；擊殺回血 [ICON_HP_SP]20；每回合自動回血</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_8">
+			<Text>五大夫</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_8_HELP">
+			<Text>攻擊時[COLOR_POSITIVE_TEXT]濺射[ENDCOLOR] 40%；[ICON_STRENGTH]攻擊 +15%</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9">
+			<Text>右庶長</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_MIL_9_HELP">
+			<Text>攻擊後可移動；[ICON_STRENGTH]攻擊 +15%；[ICON_MOVES]移動 +2；攻擊時[COLOR_POSITIVE_TEXT]濺射[ENDCOLOR] 30%；[ICON_GOLD]額外維護費（約 1 個單位的開銷）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_1">
+			<Text>造士</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_10">
+			<Text>政戾庶長</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_10_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]免疫[ENDCOLOR][COLOR_POSITIVE_TEXT]濺射[ENDCOLOR]；[COLOR_POSITIVE_TEXT]免疫[ENDCOLOR]附帶傷害；[ICON_HP_SP]生命上限 +60；[ICON_GOLD]額外維護費（約 1 個單位的開銷）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11">
+			<Text>[ICON_HAN_GUARD]軍衞</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_11_HELP">
+			<Text>受到的最終傷害 -5；[ICON_STRENGTH]防禦 +20%；[ICON_STRENGTH]攻擊 +10%；[ICON_GOLD]額外維護費（約 1 個單位的開銷）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_1_HELP">
+			<Text>[ICON_STRENGTH]防禦 +10%</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_2">
+			<Text>閒輿衞</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_2_HELP">
+			<Text>[ICON_MOVES]移動 +1；視野 +1</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_3">
+			<Text>良士</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_3_HELP">
+			<Text>[ICON_STRENGTH]防禦 +10%；[ICON_STRENGTH]遠程防禦 +15%</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_4">
+			<Text>元戎士</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_4_HELP">
+			<Text>[ICON_HP_SP]生命上限 +30</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_5">
+			<Text>官首</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_5_HELP">
+			<Text>擊殺敵軍得[ICON_CULTURE]文化 60；[COLOR_POSITIVE_TEXT]駐防[ENDCOLOR]時對周圍[COLOR_POSITIVE_TEXT]濺射[ENDCOLOR] 10</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_6">
+			<Text>秉鐸</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_6_HELP">
+			<Text>擊殺敵軍得[ICON_RESEARCH]科研 60；擊殺回血 [ICON_HP_SP]10</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_7">
+			<Text>千夫</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_7_HELP">
+			<Text>擊殺敵軍得[ICON_GOLD]金錢 100；[ICON_HP_SP]生命上限 +40</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_8">
+			<Text>樂卿</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_8_HELP">
+			<Text>概率免傷 10%</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_9">
+			<Text>執戎</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_WU_9_HELP">
+			<Text>概率免傷 +10%（累計 20%）；[ICON_GOLD]額外維護費（約 1 個單位的開銷）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_HOU_TITLE">
+			<Text>[ICON_HAN_HOU]列侯 · 侯位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_MERIT_EXPAND">
+			<Text>展開</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_ROSTER">
+			<Text>[ICON_HAN_HOU]列侯名冊</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_EMPTY">
+			<Text>空位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_PENDING">
+			<Text>待冊封</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_TAG">
+			<Text>專屬 · 禁軍</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_TITLE_FMT">
+			<Text>{1_Text}侯</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_CHANGPING">
+			<Text>長平侯</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_CHAMPION">
+			<Text>冠軍侯</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_PICK_TITLE">
+			<Text>擇地冊封</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_CONFIRM">
+			<Text>確認冊封</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_BACK">
+			<Text>返回</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_COND_RANK">
+			<Text>爵位 ≥ 11 級</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_COND_FULL">
+			<Text>名額未滿</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_DETAIL_TITLE">
+			<Text>[ICON_HAN_HOU]侯國</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_SUB">
+			<Text>冊封</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_KV_FIEF">
+			<Text>封域</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_KV_YIELD">
+			<Text>產出</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_KV_FIRST">
+			<Text>始封</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_KV_STATE">
+			<Text>狀態</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_ST_NORMAL">
+			<Text>正常</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_ST_PILLAGED">
+			<Text>被毀</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_ST_LOST">
+			<Text>失地</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_BTN_LOCATE">
+			<Text>定位地塊</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_BTN_REPAIR">
+			<Text>修復</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_BTN_STRIP">
+			<Text>褫奪</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_COND_RING">
+			<Text>郡治 3 環內</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO">
+			<Text>[ICON_HAN_HOU]侯國</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO_HELP">
+			<Text>[ICON_HAN_HOU]列侯封邑。由冊封產生，工人無法建造或拆除；可開發戰略資源。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_IMPROVEMENT_HAN_HOUGUO_PEDIA">
+			<Text>漢制列侯以縣為封邑，食其租税。侯國之中，國家不遣官吏，侯自置家臣。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILD_HAN_HOUGUO">
+			<Text>冊封[ICON_HAN_HOU]侯國</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILD_HAN_HOUGUO_REC">
+			<Text>冊封[ICON_HAN_HOU]列侯，建立侯國</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_PREVIEW_FMT">
+			<Text>封號預覽：{1_Text}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_NOCAND">
+			<Text>暫無可封地塊（需本國領土 · 郡治 3 環內 · 無其它改良）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_COL_NAME">
+			<Text>縣名</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_COL_TER">
+			<Text>地形</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_COL_YIELD">
+			<Text>產出</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_COL_DIST">
+			<Text>距治所</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_RING_FMT">
+			<Text>{1_Num} 環</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_CAND_FMT">
+			<Text>候選 {1_Num} 個 · 按郡國分組</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_FIEF_FMT">
+			<Text>封號：{1_Text}　{2_Text} · {3_Text}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_CANDENY">
+			<Text>條件不足</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_CAN">
+			<Text>可冊封</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_KV_POS">
+			<Text>位置</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_KV_BASE">
+			<Text>[ICON_HAN_HOU]侯國</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_SEC_HIST">
+			<Text>沿 革</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_KR_FIEF">
+			<Text>封域</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_KR_TER">
+			<Text>地形</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_KR_TILE">
+			<Text>地塊</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_NONE">
+			<Text>—</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_CHANGPING_COUNTY">
+			<Text>長平</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_CHAMPION_COUNTY">
+			<Text>冠軍</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_TITLE_LABEL">
+			<Text>封 號</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_SLOT">
+			<Text>長平侯 · 冠軍侯</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_SLOT_SUB">
+			<Text>期門禁軍專屬 · 封地自選</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_SUM_SEALED">
+			<Text>已封 {1_Num} / {2_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_SUM_CAN">
+			<Text>可冊封 {1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_SUM_LOST">
+			<Text>失地待處理 {1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_JINJUN_ONLY_TAG">
+			<Text>禁軍專屬</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_LOWRANK_TAG">
+			<Text>爵位不足</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_KV_TOTAL">
+			<Text>合計</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_JUN_LIST">
+			<Text>本郡[ICON_HAN_HOU]侯國　{1_Str}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_JUN_LIST_ONLY">
+			<Text>本郡[ICON_HAN_HOU]侯國　僅此一處</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_FLAG_HINT">
+			<Text>點擊跳轉受封單位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_FLAG_ALIVE">
+			<Text>在世</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_FLAG_DEAD">
+			<Text>已故</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_HOU_MINIMAP_TIP">
+			<Text>點擊格子切換封地風景</Text>
+		</Row>
+	</Language_zh_Hant_HK>
+</GameData>

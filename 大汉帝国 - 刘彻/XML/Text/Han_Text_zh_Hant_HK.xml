@@ -1,0 +1,745 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_zh_Hant_HK>
+		<!--*********************************** 文明 ***********************************-->
+		<Row Tag="TXT_KEY_CIV_SP_HAN_DESC">
+			<Text>大漢帝國</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIV_SP_HAN_SHORT_DESC">
+			<Text>大漢</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIV_SP_HAN_ADJECTIVE">
+			<Text>大漢帝國</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIV_SP_HAN_ADJECTIVE_WORD">
+			<Text>大漢帝國</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIV5_SP_HAN_HEADING_1">
+			<Text>歷史</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIV5_SP_HAN_TEXT_1">
+			<Text>漢朝（前202年-8年,25年-220年）是繼秦朝之後的大一統王朝，主要分為西漢、東漢時期，共歷29帝，享國四百零五年。秦末天下大亂，劉邦在推翻秦朝後被封為漢王。公元前202年，楚漢之爭獲勝後稱帝建立漢朝，史稱西漢；定都長安。漢文帝、漢景帝推行休養生息國策開創“文景之治”；漢武帝即位後開闢絲路、攘夷拓土成就“漢武盛世”；至漢宣帝時期國力達到極盛。公元8年，王莽廢西漢末帝，定都常安，史稱新朝，西漢滅亡。[NEWLINE][NEWLINE]漢高祖劉邦是沛豐邑中陽里人，平時不參加農業勞動。到青年時代，秦始皇已統一中國，他當上了秦朝的泗水亭長，並與郡縣小吏關係非常密切。劉邦在生活上有失檢點，但他為人仗義，胸懷大志，待人寬厚，能孚眾望。秦二世元年（前209年），秦末農民起義爆發。劉邦也在家鄉沛縣起兵，稱沛公。後加入項氏叔侄的反秦義軍。前207年，劉邦率部攻入關中，秦王子嬰降，秦亡。秦朝滅亡以後，公元前206年，項羽封劉邦為漢王，後來項羽和劉邦展開了長達四年的楚漢之爭。劉邦在手下蕭何、韓信、張良、彭越等人的輔助下，在垓下之戰打敗了項羽，於前202年在定陶正式稱皇帝，仍用“漢”號，定都長安（今陝西西安）。[NEWLINE][NEWLINE]漢高祖死後，又經歷了呂后專政以及文景之治。雖然內亂接連不斷、外敵肆意入侵，但是國家一直朝着良性的方向前進。到了漢武帝劉徹即位後，採取了一系列改革措施，鋭意進取，開疆拓土，奠定了漢朝強盛的局面。[NEWLINE][NEWLINE]漢武帝在政治上加強皇權，首創年號，採納主父偃的建議，施行推恩令，削弱了諸侯王的勢力，從此，諸侯王的勢力不再能夠對中央構成威脅；後又以諸侯獻上的黃金成色不純為由，取消了百餘位列侯的爵位，即史書上所稱的“酎金失侯”事件。經此二次事件後，中央集權得到了大大的加強。文化上，廢除了漢朝以“黃老學説、無為而治”治國的思想，積極治國；並採納董仲舒的建議，開始重用儒術。儘管劉徹時期兼用儒、法、道、陰陽、縱橫等各家人才，漢朝也一直採取集合霸道、王道的治國方針，但漢武帝對儒家的推崇，使儒家思想得到重視，並在以後逐漸成為中國曆經二千年的主流思想。軍事上，積極對付漢朝的最大外患—匈奴。漢武帝時期大幅提高軍人的待遇，在巡視北方時，一次犒賞邊防軍就達100萬匹絲綢和200萬錢。這期間漢朝先後出現了衞青、霍去病、李廣等優秀將領，終於擊潰匈奴，修建外長城之光祿塞、居延塞，收復河套並將河西納入版圖，促使“漠南無王庭”的局面，又先後吞併南越、閩越、夜郎、滇國、衞滿朝鮮等國，遠征大宛降服西域諸國，使中國成為當時世界上首屈一指的強國。漢武帝時期奠定了漢地範圍，也是漢朝走向強盛的重要時期。外交上，兩次派張騫出使西域，開闢了絲綢之路。並先後以兩位公主劉細君，劉解憂和親西域烏孫，而達到了離間西域和匈奴，進而控制西域的目的，並開通了長安到中亞的絲綢之路，絲綢之路成為東西方經濟文化交流的橋樑。[NEWLINE][NEWLINE]漢宣帝死後，漢元帝劉奭即位，西漢開始走向衰敗。漢元帝，柔仁好儒，導致皇權旁落，外戚與宦官勢力興起。漢元帝死後，漢成帝劉驁即位。漢成帝好女色，先後寵愛許皇后、班婕妤和趙氏姐妹（趙飛燕、趙合德），由於趙氏姐妹不能生育，漢成帝與其他妃嬪的子女均為趙飛燕姐妹殘害殺死，史稱“燕啄皇孫”。由於“酒色侵骨”，漢成帝最後竟死在温柔鄉中。漢成帝不理朝政，為外戚王氏集團的興起提供了條件，皇太后王政君權力急劇膨脹。漢成帝死後，劉欣即位，是為漢哀帝。漢哀帝有斷袖之癖，終日與寵男董賢廝混玩耍不理朝政。外戚王氏的權力進一步膨脹。國家已經呈現一片末世之象，民間“再受命”説法四起。公元前1年8月15日，漢哀帝去世。8月17日，太皇太后王政君派王莽接替董賢成為大司馬，並迎接劉衎。10月17日，劉衎即位，是為漢平帝。但是，漢平帝已經淪為王莽的傀儡。公元6年2月3日，年僅14歲的漢平帝病死，王莽立僅兩歲的劉嬰為太子，自任“攝皇帝”。公元8年十二月，王莽廢除孺子嬰的皇太子之位，建立新朝，西漢滅亡。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIV5_DOM_SP_HAN_TEXT">
+			<Text>您給了一個民族前所未有的尊嚴，您樹立了一個民族挺立千秋的自信；您的國號，成為一個民族永遠的稱呼。您被宵小羞辱、被宵小以一些不良手段竊國之後依然照耀於汗青中，而當您王者歸來之時，必將驚天動地。您能再次持劍振臂高呼，執敵酋之首懸於槀街蠻夷使館中嗎？您能再次率領漢家精兵掃清寰宇來向世界昭告“明犯強漢者，雖遠必誅！”的名言嗎？您能帶領着漢家子弟來完成後世推背圖中征服世界的預言嗎？</Text>
+		</Row>
+
+		<!--*********************************** 城市 ***********************************-->
+		<!--*********************************** 使者 ***********************************-->
+		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_0">
+			<Text>蘇武</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_1">
+			<Text>常惠</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_2">
+			<Text>解憂公主</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_3">
+			<Text>王昭君</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_4">
+			<Text>劉細君</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_5">
+			<Text>終軍</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_6">
+			<Text>曹夫人</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_7">
+			<Text>慎夫人</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_8">
+			<Text>戚夫人</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_9">
+			<Text>陳平</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_10">
+			<Text>酈食其</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_SPY_NAME_SP_HAN_11">
+			<Text>金日磾</Text>
+		</Row>
+
+		<!--*******************************領袖*******************************-->
+		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE">
+			<Text>劉徹</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_PEDIA_NAME">
+			<Text>劉徹</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_PEDIA_SUBTITLE">
+			<Text>漢武帝</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_PEDIA_TITLES_1">
+			<Text>漢世宗</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_PEDIA_LIVED">
+			<Text>前156年－前87年3月29日</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_PEDIA_HEADING_1">
+			<Text>人物生平</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_PEDIA_TEXT_1">
+			<Text>漢武帝劉徹（前156年－前87年3月29日），西漢第七位皇帝（前141—前87年在位），傑出的政治家、戰略家、文學家。漢景帝劉啓的兒子，母為王皇后。[NEWLINE]劉徹初封膠東王，七歲被立為皇太子，十六歲繼承皇位，在位五十四年，功業甚多：對內，為加強中央集權，頒行推恩令，又制訂左官律和附益法，嚴格禁止諸侯王參與政事；不拘一格錄用人才，提拔有才能的士人為侍從，以備顧問；裁抑丞相職權，依靠親信和近臣參與決策，從而形成內朝（中朝）和外朝的政治體制；設十三州刺史部，加強對郡國的控制；為解決財政困難，改革幣制，禁止郡國鑄錢，又實行鹽鐵官營、均輸平準等制度；頒佈算緡、告緡令，向商人徵收重税；建立正規的察舉制度，令郡國舉孝廉及秀才、賢良方正等；實行尊崇儒術的文化政策，設五經博士，在京師長安興建太學，又令郡國皆立學官。對外，派衞青、霍去病多次出擊匈奴，迫其遠徙漠北；命張騫出使西域，溝通漢與西域各族聯繫；又征服閩越、東甌、南越、衞氏朝鮮，經營西南夷，在其地設置郡縣。[NEWLINE]劉徹迷信神仙，熱衷於封禪和郊祀，曾多次巡遊各地，揮霍無度。在位晚年，社會矛盾日益尖鋭，關東流民達二百萬，農民起義頻繁。宮廷發生“巫蠱之禍”，導致太子劉據自殺。徵和四年（前89年）下輪台詔，拒絕桑弘羊募民屯田輪台的建議。後元二年（前87年），劉徹駕崩，享年七十歲。臨終前立幼子劉弗陵為太子。 諡號孝武皇帝，廟號世宗，葬於茂陵。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_FIRSTGREETING_1">
+			<Text>歡迎來到漢人的國度，我們是為了更加美好的未來努力拼搏的漢人。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_FIRSTGREETING_2">
+			<Text>你好，旅行者。看我騎兵是否威猛，軍勢是否雄壯！</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_DECLAREWAR_1">
+			<Text>宜懸汝頭槀街蠻夷邸間，以示萬里。明犯強漢者，雖遠必誅！</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_DECLAREWAR_2">
+			<Text>汝等窮寇可往，吾亦可往！</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_DEFEATED_1">
+			<Text>天意雖負天漢，但這也只是一個考驗。遲早一天我們會王者歸來。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_LEADER_SP_LIUCHE_DEFEATED_2">
+			<Text>我們被打敗了，但是我們不會氣餒，遲早一天我們會王者歸來。</Text>
+		</Row>
+
+		<!--*******************************特性*******************************-->
+		<Row Tag="TXT_KEY_TRAIT_SP_HAN_SHORT">
+			<Text>維天有漢/率土之濱</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_TRAIT_SP_HAN">
+			<Text>[ICON_BULLET]獨特的[COLOR_POSITIVE_TEXT]大漢[ICON_HAN_CHRON]編年[ENDCOLOR]系統；[ICON_PEACE]信仰與[ICON_CULTURE]文化建築產出對等加成；陸軍單位受到的傷害[COLOR_POSITIVE_TEXT]-5[ENDCOLOR]；在己方領土外作戰時，造成的傷害[COLOR_POSITIVE_TEXT]+5[ENDCOLOR]。[NEWLINE][ICON_BULLET]首個接觸城邦獲得[COLOR_POSITIVE_TEXT]200[ENDCOLOR][ICON_INFLUENCE]影響力；[ICON_GOLDEN_AGE]黃金時代使所有已發現城邦每回合[COLOR_POSITIVE_TEXT]+3[ENDCOLOR][ICON_INFLUENCE]影響力；完成城邦任務獲得[COLOR_POSITIVE_TEXT]烏孫弓騎兵[ENDCOLOR]。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_TRAIT_HAN_NOTI_1">
+			<Text>普天之下，莫非王土；率土之濱，莫非王臣。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_TRAIT_HAN_NOTI_2">
+			<Text>您是他們遇見的第一個偉大帝國，在大漢文明的赫赫威勢之下，他們向您表示了臣服。[NEWLINE][NEWLINE]您對[ICON_CITY_STATE]城邦的[ICON_INFLUENCE]影響力提高了[COLOR_POSITIVE_TEXT]200點[ENDCOLOR]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_POLICY_SP_HAN">
+			<Text>[COLOR_YIELD_GOLD]維天有漢[ENDCOLOR]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_SP_HAN_TRAIT_LAND">
+			<Text>維天有漢</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_SP_HAN_TRAIT_LAND_HELP">
+			<Text>減少[COLOR_POSITIVE_TEXT]5[ENDCOLOR]點所受傷害；在己方領土外作戰時，造成的傷害[COLOR_POSITIVE_TEXT]+5[ENDCOLOR]。</Text>
+		</Row>
+
+		<!--*******************************歷史加成系統1：歷史事件*******************************-->
+		<!-- 仕漢羽林郎：建造第一個羽林禁軍時觸發 -->
+		<!-- 天馬極西徠：攻佔城邦或希臘文明城市後觸發 -->
+		<!-- 歷史的天空：與季漢文明第一次宣佈友誼後觸發 -->
+		<!-- 失落的軍團：與羅馬/希臘文明相遇後隨機觸發，只能在中古時代之前觸發 -->
+		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY2_TITLE">
+			<Text>天馬極西徠</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_EVENTS_HAN_HISTORY3_TITLE">
+			<Text>六郡良家子</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_TITLE_UNIT_BUTTON_HAN_HISTORY3">
+			<Text>諸葛元戎</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COND_UNIT_BUTTON_HAN_HISTORY3">
+			<Text>將單位轉化為[COLOR_POSITIVE_TEXT]諸葛元戎弩[ENDCOLOR]。[NEWLINE]你只有在[COLOR_POSITIVE_TEXT]友方區域[ENDCOLOR]才能執行該命令。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY1">
+			<Text>六郡良家子</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY1_HELP">
+			<Text>[ICON_BULLET]文明每點額外的快樂度提供+2%[ICON_STRENGTH]戰鬥力，最高50%。[NEWLINE][ICON_BULLET]防禦時能夠使進攻的單位失去全部[ICON_MOVES]移動力。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY2">
+			<Text>西極天馬</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY2_HELP">
+			<Text>[ICON_BULLET]文明每點額外的馬匹資源提供+2%[ICON_STRENGTH]戰鬥力，最高50%。[NEWLINE][ICON_BULLET]+2[ICON_MOVES]移動力。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY4">
+			<Text>東方軍團</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_HISTORY4_HELP">
+			<Text>[ICON_BULLET]先手遠程打擊火力的傷害比例提升。[NEWLINE][ICON_BULLET]1格內的每個擁有[COLOR_POSITIVE_TEXT]佽飛射士彍強弩[ENDCOLOR]晉升的單位為[COLOR_POSITIVE_TEXT]東方軍團[ENDCOLOR]增加5%[ICON_STRENGTH]戰鬥力（上限50%）。</Text>
+		</Row>
+
+		<!--*******************************歷史加成系統2：漢室寶物*******************************-->
+		<!-- 漢高斬白蛇劍
+		孔子屐
+		王莽頭 -->
+		<!-- 有心情再做 -->
+		<!--*******************************建築*******************************-->
+		<Row Tag="TXT_KEY_BUILDING_DUHU_DUMMY_DESC">
+			<Text>郡國</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_DUHU_DUMMY_PEDIA">
+			<Text>所謂郡是指郡縣，國是指封國，而郡國制則為西漢初實行的一種政治制度。郡和封國同是漢初地方高級的行政區劃，郡直屬於中央，封國則由分封諸王統治。由是二者並行，使全國形成封國與郡國並存的郡國制度。但由於時間一久，封國勢力逐漸坐大，形成尾大不掉之勢，中央難於駕馭。故文帝時，賈誼曾建議削弱諸侯；至景帝，晁錯更進一步提議削減諸王封地，由是諸王為求保障自身利益，起兵反對漢室，史稱「七國之亂」。及後景帝派周亞夫平定叛亂，諸王被殺。自此，景帝將王國軍政大權、官吏任免權全歸中央，分封王國名存實亡。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_DUHU_DESC">
+			<Text>[ICON_HAN_DUHU]都護府</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_TOOLTIP_UPKEEP">
+			<Text>[ICON_GOLD] 本城維護費 −{1_Num} [ICON_GOLD]/回合</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_TOOLTIP_CLAIMS">
+			<Text>[ICON_BULLET] 本城領護 {1_Num} 處</Text>
+		</Row>
+
+
+		<Row Tag="TXT_KEY_BUILDING_DUHU_HELP">
+			<Text>[ICON_HAN_DUHU]都護府只能建在[ICON_CITY_STATE]城邦首都 10 格內的非首都城市。[NEWLINE][ICON_BULLET]本城城市等級 +1。[NEWLINE][ICON_BULLET]範圍內的同盟城邦成為[COLOR_POSITIVE_TEXT][ICON_HAN_VASSAL]藩屬[ENDCOLOR]。[NEWLINE][ICON_BULLET]本城建成建築、訓練單位或購地時，每領護一處藩屬便結算一次：[NEWLINE][ICON_CULTURE]文化 +4、[ICON_FOOD]食物 +4、[ICON_PRODUCTION]產能 +4，隨時代增長；食物與產能再按城邦的人口、單位規模加成。[NEWLINE][ICON_BULLET]最多領護 5 座[COLOR_POSITIVE_TEXT][ICON_HAN_SUBJECT]屬國[ENDCOLOR]（內屬傀儡城），結算時每處提供 [ICON_RESEARCH]科研 +3、[ICON_GOLD]金錢 +3，同樣隨時代與人口增長。[NEWLINE][ICON_BULLET]受護的城邦與屬國每處 +25 [ICON_STRENGTH]城防（多處領護疊加）。[NEWLINE][ICON_BULLET]每領護一處藩屬或屬國各計 [ICON_GOLD]維護費（領護名次 + 5 × 當前時代），名次越前、時代越晚越貴。[NEWLINE][ICON_BULLET]建成時附贈 1 隊[COLOR_POSITIVE_TEXT]佽飛射士[ENDCOLOR]。</Text>
+		</Row>
+
+		<!--[NEWLINE][ICON_BULLET]盟友城邦人口增長、誕生軍事單位時，文化/航海/軍事/商業/宗教城邦分別為本城提供[ICON_CULTURE]文化/[ICON_FOOD]糧食/[ICON_PRODUCTION]工業/[ICON_GOLD]金錢/[ICON_PEACE]信仰產出。 -->
+		<!--[NEWLINE][ICON_BULLET]盟友城邦+50[ICON_STRENGTH]城防，+5全產出。 -->
+		<Row Tag="TXT_KEY_BUILDING_DUHU_PEDIA">
+			<Text>西域都護府是漢朝時期在西域（今新疆）設置的管轄機構。西域都護是漢代西域官階最高的官職。[NEWLINE]“都護”是漢西域地方最高長官，“秩比二千石”，相當於漢地的“郡都尉”。“郡都尉”是一郡首腦太守的副職，掌管軍事。西域因地位特殊，故設“都護”，實際上與郡級區劃相等。[NEWLINE]其主要職責在於守境安土，協調西域各國間的矛盾和糾紛，制止外來勢力的侵擾，維護西域地方的社會秩序，確保絲綢之路的暢通。[NEWLINE]“都護”統管着大宛以東、烏孫以南的三十多個國家，各國“自譯長、域長、君、監、吏、大祿、百長、千長、都尉、且渠、當户、將、相至侯王，皆佩漢印綬”，確認是漢的官員。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_TAIXUE_DESC">
+			<Text>太學</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_TAIXUE_HELP">
+			<Text>太學是國內的最高學府，建成後獲得一項[COLOR_MAGENTA]免費政策[ENDCOLOR]。[NEWLINE][ICON_BULLET]本城+25%[ICON_CULTURE]文化產出，每位[ICON_GREAT_WRITER][COLOR_MAGENTA]文學家[ENDCOLOR]+1[ICON_CULTURE]文化、[ICON_PEACE]信仰產出。[NEWLINE][ICON_BULLET]建成後每座[COLOR_SELECTED_TEXT]城市[ENDCOLOR]獲得一名[ICON_GREAT_WRITER][COLOR_MAGENTA]文學家[ENDCOLOR]席位，完成[COLOR_MAGENTA]傳統政策[ENDCOLOR]使全國+10%[ICON_CULTURE]文化、[ICON_PEACE]信仰產出。[NEWLINE][ICON_BULLET]必須在文明的所有[COLOR_SELECTED_TEXT]城市[ENDCOLOR]中建造[ICON_RESEARCH]學院。[ICON_PRODUCTION]建造花費隨[COLOR_SELECTED_TEXT]城市[ENDCOLOR]數量增加。[NEWLINE][ICON_BULLET]無需開啓[COLOR_MAGENTA]美學政策[ENDCOLOR]樹。[NEWLINE][ICON_BULLET]學而優則仕，希望學子們能有好的表現，將來能給國家建言獻策。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_TAIXUE_PEDIA">
+			<Text>太學是中國古代的國立最高學府。太學之名始於西周。夏、商、周，大學的稱謂各有不同，五帝時期的大學名為成均，在夏為東序，在商為右學，周代的大學名為上庠，在洛邑王城西郊。漢武帝時，採納董仲舒“天人三策”，“願陛下興太學，置明師，以養天下之士”的建議，於京師長安設立太學。王莽時天下散亂“禮樂分崩，典文殘落”，“四方學士多懷協圖書，遁逃林藪”，太學零落。當東漢光武帝劉秀稱帝后，戎馬未歇，即先興文教。東漢太學始創於建武五年十月(公元29年)，漢光武帝起營太學，訪雅儒，採求經典闕文，四方學士雲會京師洛陽，於是立五經博士。建武二十七年，建造的太學講堂"長十（丈）丈，寬三丈"。永建六年(130)，漢順帝詔修：趕學，"凡所造構二百四十房，千八百五十室"。每年用工徒竟達11．2萬人，營建規模達到了空前的水平。至漢質帝時，太學生人數已有3萬餘人。[NEWLINE][NEWLINE]“太學”一詞西周時已經有了，《大戴記》中説：“帝入太學，承師問道。”西周太學又名大學，天子和諸侯均設之，“，大學在郊，天子曰辟雍，諸侯曰泮宮”。不過辟雍和泮宮不是純粹的大學，這地方亦如宮廷，貴族們常在這裏祭祀、舉行宴會、選拔武士、議定作戰計劃。打了勝仗，也到這裏“獻俘”“告功”。這是因為：“古人宮室無多，凡祭禮、軍禮、學禮，及望氣、治歷、養老、習射、遵賢之典，鹹行於明堂。而明堂、太廟、太學、靈台鹹為一地。”上古雖然有太學，但明堂、太學混而不分，佈政、祭祀、學習各種活動都攪和在一塊兒，不具備封建教育的專業性與系統性，這隻能説是太學的萌芽。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_SIXUE">
+			<Text>[ICON_CULTURE]私學</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_SIXUE_HELP">
+			<Text>提供一名[ICON_GREAT_WRITER][COLOR_MAGENTA]文學家[ENDCOLOR]席位，完成[COLOR_MAGENTA]傳統政策[ENDCOLOR]使本城+10%[ICON_CULTURE]文化、[ICON_PEACE]信仰產出。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_GARDEN">
+			<Text>[ICON_GREAT_PEOPLE]上林苑</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_GARDEN_TEXT">
+			<Text>上林苑，是漢代園林建築，漢武帝劉徹於建元三年（公元前138年）在秦代的一箇舊苑址上擴建而成的宮苑，規模宏偉，宮室眾多，有多種功能和遊樂內容，今已無存。[NEWLINE]上林苑地跨長安區、鄠邑區、咸陽、周至縣、藍田縣五區縣境，縱橫340平方公里，有渭、涇、灃、澇、潏、滈、滻、灞八水出入其中。[NEWLINE]上林苑既有優美的自然景物，又有華美的宮室組羣分佈其中，是包羅多種多樣生活內容的園林總體，可以説是我國最早的植物園動物園，更是秦漢時期建築宮苑的典型。[NEWLINE]上林苑亦是當時漢武帝尚武之地，在此處有皇帝的親兵羽林軍，並由後來的大將軍衞青統領。漢武帝從此走向一個嶄新的歷史舞台。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILDING_HAN_GARDEN_HELP">
+			<Text>只能在大型城市（26人口）建造。[NEWLINE][ICON_BULLET]本城市+25%[ICON_GREAT_PEOPLE]偉人點數積累。[NEWLINE][ICON_BULLET]+10[ICON_RES_HORSE]資源，全國所有的[ICON_RES_HORSE][ICON_RES_COW][ICON_RES_SHEEP][ICON_RES_DEER]地塊獲得對應的+1[ICON_PRODUCTION][ICON_RESEARCH][ICON_CULTURE][ICON_FOOD]產出。[NEWLINE][ICON_BULLET]+1[ICON_HAPPINESS_1]全局快樂。[NEWLINE][ICON_BULLET]全國[ICON_HAPPINESS_3]不滿-[COLOR_POSITIVE_TEXT]3%[ENDCOLOR]。[NEWLINE][ICON_BULLET]每座[ICON_GREAT_PEOPLE]上林苑為輕重騎兵和相應裝甲單位的攻擊與反擊提供1點額外傷害，最高疊加10點。[NEWLINE][ICON_BULLET][ICON_GREAT_PEOPLE]上林苑為1級城市提供額外1點[ICON_FOOD]食物和[ICON_RESEARCH]科研產出。</Text>
+		</Row>
+
+		<!--*******************************UU單位*******************************-->
+		<Row Tag="TXT_KEY_UNIT_HAN_CROSSBOWMAN">
+			<Text>佽飛射士</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_HAN_CROSSBOWMAN_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]佽飛射士[ENDCOLOR]是大漢的特有單位，只能通過驛傳贈送獲得，可以建造[COLOR_POSITIVE_TEXT]漢塞[ENDCOLOR]。[NEWLINE][ICON_BULLET]駐紮於[COLOR_POSITIVE_TEXT]絲路驛站[ENDCOLOR]時，每回合獲得相當於遠程最大[ICON_STRENGTH]攻擊力/4的[ICON_GOLD]金錢。[NEWLINE][ICON_BULLET]駐紮於[COLOR_POSITIVE_TEXT]漢塞[ENDCOLOR]時，每回合額外回覆5點血量，獲得相當於基礎遠程[ICON_STRENGTH]戰鬥力/10的[ICON_CULTURE]文化。[NEWLINE][ICON_BULLET]根據駐守回合數可造成額外傷害，最多額外增加[COLOR_POSITIVE_TEXT]5[ENDCOLOR]點。[NEWLINE][ICON_BULLET]所攻擊的敵人失去全部[ICON_MOVES]移動力。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIV5_HAN_CROSSBOWMAN_TEXT">
+			<Text>西漢兵士，屬佽飛令，屯上林苑中，射飛禽以供宗廟、太官。兼從征伐。宣帝、元帝時均曾徵發佽飛射士，會同諸軍擊西羌。[NEWLINE]大黃弩，又稱黃肩弩，是中國著名冷兵器，是漢代製作的弩。弩是古代兵車戰法中的重要組成部分。是步兵有效剋制騎兵的一種武器。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_CROSSBOWMAN">
+			<Text>佽飛射士彍強弩</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_CROSSBOWMAN_HELP">
+			<Text>[ICON_BULLET]駐紮於[COLOR_POSITIVE_TEXT]絲路驛站[ENDCOLOR]時，每回合獲得相當於遠程最大[ICON_STRENGTH]攻擊力的[ICON_GOLD]金錢。[NEWLINE][ICON_BULLET]駐紮於[COLOR_POSITIVE_TEXT]漢塞[ENDCOLOR]時，每回合額外回覆5點血量，獲得相當於基礎遠程[ICON_STRENGTH]戰鬥力的[ICON_CULTURE]文化。[NEWLINE][ICON_BULLET]根據固守回合數，攻擊與反擊造成的傷害額外增加，最多額外增加[COLOR_POSITIVE_TEXT]5[ENDCOLOR]點。[NEWLINE][ICON_BULLET]所攻擊的敵人失去全部[ICON_MOVES]移動力。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_XILIUYING">
+			<Text>細柳營</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_XILIUYING_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]細柳營[ENDCOLOR]是大漢的特色單位，代替[COLOR_POSITIVE_TEXT]長槍兵[ENDCOLOR]，解鎖科技提前至[COLOR_CYAN]工程學[ENDCOLOR]，可以建造[COLOR_POSITIVE_TEXT]漢塞[ENDCOLOR]。[NEWLINE][ICON_BULLET]列陣迎敵：防禦時造成的傷害+5，自帶+33%[ICON_STRENGTH]防禦力，每點未使用的[ICON_MOVES]移動力+15%[ICON_STRENGTH]防禦力，且每回合[COLOR_POSITIVE_TEXT]額外恢復[ENDCOLOR]20生命。在沒有時代優勢的情況下幾乎無法正面突破細柳營的防線。[NEWLINE][ICON_BULLET]堅壁營壘：對抗[ICON_PROMOTION_INFANTRY_COMBAT][COLOR_POSITIVE_TEXT]重裝步兵[ENDCOLOR]、[ICON_PROMOTION_ARCHERY_COMBAT][COLOR_POSITIVE_TEXT]陸軍遠程[ENDCOLOR]、[ICON_PROMOTION_HITANDRUN][COLOR_POSITIVE_TEXT]陸軍遊獵[ENDCOLOR]、[ICON_PROMOTION_GUNPOWDER_INFANTRY][COLOR_POSITIVE_TEXT]火藥步兵[ENDCOLOR]時+100%[ICON_STRENGTH]防禦力。[COLOR_POSITIVE_TEXT][ENDCOLOR]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIV5_XILIUYING_TEXT">
+			<Text>細柳營是指周亞夫當年駐紮在細柳的部隊。文帝后元四年（公元前160年），老上稽粥單于死，其子軍臣立為單于，仍以中行説為親信，積極準備攻漢。文帝后元六年（公元前158年），軍臣單于拒絕和親之約，對漢發動戰爭。他以6萬騎兵，分兩路，每路3萬騎，分別侵入上郡及雲中郡，殺略甚眾。劉恆急忙以中大夫令勉為車騎將軍，率軍進駐飛狐（今山西上黨）；以原楚相蘇意為將軍，將兵入代地，進駐句注（今山西雁門關附近）；又派將軍張武屯兵北地，同時，置三將軍，其中命河內守周亞夫駐屯細柳，祝茲侯徐悍駐棘門，宗正劉禮駐霸上，保衞長安。由於周亞夫治軍有方最後贏取了勝利，所以他的部隊稱為細柳營。[NEWLINE][NEWLINE]文帝之後六年，匈奴大入邊。乃以宗正劉禮為將軍，軍霸上；祝茲侯徐厲為將軍，軍棘門；以河內守亞夫為將軍，軍細柳，以備胡。[NEWLINE][NEWLINE]上自勞軍。至霸上及棘門軍，直馳入，將以下騎送迎。已而之細柳軍，軍士吏被甲，鋭兵刃，彀弓弩，持滿。天子先驅至，不得入。先驅曰：“天子且至！”軍門都尉曰：“將軍令曰：‘軍中聞將軍令，不聞天子之詔。’”居無何，上至，又不得入。於是上乃使使持節詔將軍：“吾欲入勞軍。”亞夫乃傳言開壁門。壁門士吏謂從屬車騎曰：“將軍約，軍中不得驅馳。”於是天子乃按轡徐行。至營，將軍亞夫持兵揖曰：“介冑之士不拜，請以軍禮見。”天子為動，改容式車，使人稱謝：“皇帝敬勞將軍。”成禮而去。[NEWLINE][NEWLINE]既出軍門，羣臣皆驚。文帝曰：“嗟呼，此真將軍矣！曩者霸上、棘門軍，若兒戲耳，其將固可襲而虜也。至於亞夫，可得而犯邪？”稱善者久之。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_XILIUYING">
+			<Text>細柳連營石塹牢</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_XILIUYING_HELP">
+			<Text>[ICON_BULLET]列陣迎敵：防禦時造成的傷害+5，自帶+33%[ICON_STRENGTH]防禦力，每點未使用的[ICON_MOVES]移動力+15%[ICON_STRENGTH]防禦力，且每回合[COLOR_POSITIVE_TEXT]額外恢復[ENDCOLOR]20生命。在沒有時代優勢的情況下幾乎無法正面突破細柳營的防線。[NEWLINE][ICON_BULLET]堅壁營壘：對抗[ICON_PROMOTION_INFANTRY_COMBAT][COLOR_POSITIVE_TEXT]重裝步兵[ENDCOLOR]、[ICON_PROMOTION_ARCHERY_COMBAT][COLOR_POSITIVE_TEXT]陸軍遠程[ENDCOLOR]、[ICON_PROMOTION_HITANDRUN][COLOR_POSITIVE_TEXT]陸軍遊獵[ENDCOLOR]、[ICON_PROMOTION_GUNPOWDER_INFANTRY][COLOR_POSITIVE_TEXT]火藥步兵[ENDCOLOR]時+100%[ICON_STRENGTH]防禦力。[COLOR_POSITIVE_TEXT][ENDCOLOR]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_HUOQUBING_RIDER">
+			<Text>冠軍驃騎</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_HUOQUBING_RIDER_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]冠軍驃騎[ENDCOLOR]是大漢的特色單位，代替[COLOR_POSITIVE_TEXT]騎手[ENDCOLOR]，且擁有更高的戰鬥力（32[ICON_STRENGTH]），可以建造[COLOR_POSITIVE_TEXT]漢塞[ENDCOLOR]。[NEWLINE][ICON_BULLET]封狼居胥：來自維天有漢的額外傷害+50%。[NEWLINE][ICON_BULLET]馬踏匈奴：自帶+1[ICON_MOVES]移動力，且[ICON_MOVES]移動不受地形影響，每點已使用的[ICON_MOVES]移動力增加10%[ICON_STRENGTH]攻擊力。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIV5_HUOQUBING_RIDER_TEXT">
+			<Text>《史記·衞將軍驃騎列傳》：“元狩二年春，以冠軍侯去病為驃騎將軍。”[NEWLINE][NEWLINE]作為農耕文明的中華大地，其實一直缺乏培養騎兵部隊的沃土，騎兵作為一種貴族部隊，除了戰馬培養貴以外，騎兵的人才培養也是一種需要長期投入的成本。而中國曆代上，能夠長期延續這種貴族傳統的時期本就不多。而且因為各種政治因素，出身邊疆的騎士很難成為朝中重臣，朝中無人不好辦事，這就導致歷代中華朝代在與草原民族的對攻戰鬥中往往處於劣勢。[NEWLINE][NEWLINE]霍去病，漢朝大將軍衞青的外甥，漢武帝皇后衞子夫的內侄，漢武帝親自調教的得意門生兼大弟子。自幼在皇宮裏長大，從上到下便流滿着貴族的血，有資料記載，霍去病吃飯可謂是割不正不食，在軍中行軍也必帶廚子。但是，正因為諸多元素成就了中華歷史上一名騎兵指揮大師。霍去病出生的時機剛好是漢朝最為鼎盛的時期，漢武帝正在大規模的組織騎兵部隊。[NEWLINE][NEWLINE]元朔六年（公元前123年），十七歲的霍去病被漢武帝任命為驃姚校尉（故霍去病又稱霍驃姚），隨衞青擊匈奴於漠南（今蒙古高原大沙漠以南），與輕勇騎八百直棄大軍數百里赴利，斬捕首虜過當，斬獲敵人2028人，其中包括相國、當户的官員，同時也斬殺了單于的祖父輩籍若侯產（籍若侯乃封號，名產），並且俘虜了單于的叔父羅姑比，勇冠全軍，以一千六百户受封冠軍侯。[NEWLINE][NEWLINE]霍去病的初展鋒芒讓漢武帝大喜過望，霍去病的成功成才讓漢武帝的雄才大略得到了展望，比如，在霍去病取得初戰勝利後，漢武帝便下令改年號由元朔變為元狩，實際上便是一次巨大的戰略轉折點。我們不妨來分析一下，漢武帝改年號都是有其特殊意義的，比如，建元年間，是漢武帝初登大位卻尚未掌權的期間，建元，着力於建的意思；元光年間，是漢武帝正式掌權的時間，元光，建元，元光，即發揚光大的意思；元朔，是紀念衞青摧毀匈奴龍城聖地的年號，元朔，意思便是期圖朔方的意思，即，意在收復河套草原；元狩，重在“狩”字，意思是漢庭對對匈奴的態度傾向於“狩”，即遊獵一般。從這些年號上便可以看出其中相應的戰略意義。[NEWLINE][NEWLINE]元狩二年（公元前121年），漢武帝任命十九歲的霍去病為驃騎將軍。於春、夏兩次率兵出擊佔據河西（今河西走廊及湟水流域）地區渾邪王、休屠王部，殲敵4萬餘人。俘虜匈奴王5人及王母、單于閼氏、王子、相國、將軍等120多人，同年秋，奉命迎接率眾降漢的匈奴渾邪王，在部分降眾變亂的緊急關頭，率部馳入匈奴軍中，斬殺變亂者，穩定了局勢，渾邪王得以率4萬餘眾歸漢。從此，漢朝控制了河西地區，為打通了西域道路奠定基礎。匈奴為此悲歌：“失我祁連山，使我六畜不蕃息；失我焉支山，使我嫁婦無顏色。”[NEWLINE][NEWLINE]霍去病的作戰方略可以説是對漢軍戰術觀念的革新。他的作戰可謂是迂迴縱深，穿插包圍，以最快的速度完成迂迴穿插，對匈奴實行合圍，從最薄弱的環節入手對其實行毀滅性打擊，從而調動敵軍，按着敵軍最不痛快的方式與敵軍打仗，在機動戰的支持下讓敵軍疲於奔命。關於霍去病徵西，僅率領一萬餘騎，這是一支從八萬騎兵中選拔出來的精鋭之師，霍去病仔細的計算了沿途的補給能力，恰好就夠供養一萬騎的兵馬，在霍去病西征中，全軍不帶糧草輜重，一律就地取食取水。河西戰役使得匈奴右賢西線諸王戰敗投降，匈奴失去了西邊對漢庭的進攻威脅。伊稚斜單于被迫後撤，將王庭以及大部分的民眾牛羊等北遷，在漠南僅留下作戰部隊，這是匈奴帝國的一次戰略後撤。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HUOQUBING_RIDER">
+			<Text>初隨驃騎戰漁陽</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HUOQUBING_RIDER_HELP">
+			<Text>[NEWLINE][ICON_BULLET]封狼居胥：來自維天有漢的額外傷害+50%。[NEWLINE][ICON_BULLET]馬踏匈奴：自帶+1[ICON_MOVES]移動力，且[ICON_MOVES]移動不受地形影響，每點已使用的[ICON_MOVES]移動力增加10%[ICON_STRENGTH]戰鬥力。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_HAN_VASSAL_MOUNTEDXBOW">
+			<Text>烏孫弓騎兵</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_HAN_VASSAL_MOUNTEDXBOW_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]烏孫弓騎兵[ENDCOLOR]是大漢特有的古典陸軍輕騎兵輔助單位，死亡時不會造成人口損失，只能在完成城邦任務時獲得，可以建造[COLOR_POSITIVE_TEXT]漢塞[ENDCOLOR]。[NEWLINE][ICON_BULLET]3格內的每個[COLOR_POSITIVE_TEXT]冠軍驃騎[ENDCOLOR]為[COLOR_POSITIVE_TEXT]烏孫弓騎兵[ENDCOLOR]增加15%[ICON_STRENGTH]戰鬥力。[NEWLINE][ICON_BULLET]每個新產生的[COLOR_POSITIVE_TEXT]冠軍驃騎[ENDCOLOR]或新發現的城邦增加1點基礎[ICON_STRENGTH]戰鬥力，升級後可保留。[NEWLINE][ICON_BULLET]可通過遠程攻擊中立或友方單位獲取相當於造成傷害的[ICON_PEACE]信仰，隨時代增加。[NEWLINE][ICON_BULLET]可通過遠程攻擊敵方單位獲取相當於造成傷害的[ICON_RESEARCH]科研，隨時代增加。[NEWLINE][ICON_BULLET]每次近戰攻擊回覆2[ICON_MOVES]移動力，每次遠程攻擊回覆10血量。[NEWLINE][ICON_BULLET]駐紮於[COLOR_POSITIVE_TEXT]絲路驛站[ENDCOLOR]時，回合開始時額外+2[ICON_MOVES]移動力。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIV5_HAN_VASSAL_MOUNTEDXBOW_TEXT">
+			<Text>烏孫，是漢代連接東西方草原交通的最重要國家之一，烏孫人的首領稱為“昆莫”或“昆彌”。公元前2世紀初葉，烏孫人與月氏人均在今甘肅境內敦煌祁連間遊牧，北鄰匈奴人。烏孫王難兜靡被月氏人攻殺（據《漢書·張騫傳》），他的兒子獵驕靡剛剛誕生，由匈奴冒頓單于收養成人，後來得以復興故國。公元前177～公元前176年間，冒頓單于進攻月氏。月氏戰敗西遷至伊犁河流域。後老上單于與烏孫昆莫獵驕靡合力進攻遷往伊犁河流域的月氏，月氏不敵，南遷大夏境內，但也有少數人仍然留居當地。在塞種人與月氏大部南下以後，烏孫人遷至伊犁河流域與留下來的塞種人、月氏人一道遊牧。從此烏孫日益強大，逐漸擺脱了匈奴的控制。根據考古學家發現的烏孫古墓羣和其他遺蹟表明，其政治中心在赤谷城。南北朝時，烏孫與北魏關係密切。遼代曾遣使入貢。烏孫人以遊牧的畜牧業為主，兼營狩獵，養馬業特別繁盛。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_VASSAL_MOUNTEDXBOW">
+			<Text>解憂</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_VASSAL_MOUNTEDXBOW_HELP">
+			<Text>[ICON_BULLET]3格內的每個擁有[COLOR_POSITIVE_TEXT]初隨驃騎戰漁陽[ENDCOLOR]晉升的單位為[COLOR_POSITIVE_TEXT]烏孫弓騎兵[ENDCOLOR]增加15%[ICON_STRENGTH]戰鬥力（上限100%）。[NEWLINE][ICON_BULLET]每個新產生的[COLOR_POSITIVE_TEXT]冠軍驃騎[ENDCOLOR]或新發現的城邦增加1點基礎[ICON_STRENGTH]戰鬥力，升級後可保留。[NEWLINE][ICON_BULLET]可通過遠程攻擊中立或友方單位根據造成的傷害獲取[ICON_PEACE]信仰，隨時代增加。[NEWLINE][ICON_BULLET]可通過遠程攻擊敵方單位根據造成的傷害獲取[ICON_RESEARCH]科研，隨時代增加。[NEWLINE][ICON_BULLET]每次近戰攻擊回覆2[ICON_MOVES]移動力，每次遠程攻擊回覆10血量。[NEWLINE][ICON_BULLET]駐紮於[COLOR_POSITIVE_TEXT]絲路驛站[ENDCOLOR]時，回合開始額外+2[ICON_MOVES]移動力。</Text>
+		</Row>
+
+		<!--*******************************UI*******************************-->
+		<Row Tag="TXT_KEY_IMPROVEMENT_SP_HAN_POST">
+			<Text>絲路驛站</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_IMPROVEMENT_SP_HAN_POST_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]絲路驛站[ENDCOLOR]是大漢的特色設施，不可相鄰建造，不可修建於資源之上，建成後不會移除地貌。[NEWLINE][NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]駐紮[ENDCOLOR]於此的單位[ICON_STRENGTH]戰鬥力+25%，且附近友軍每回合額外回覆5點血量。[NEWLINE][ICON_BULLET]每條經過[COLOR_POSITIVE_TEXT]絲路驛站[ENDCOLOR]的商路提供1點[ICON_GOLD]金錢和[ICON_CULTURE]文化。[NEWLINE][ICON_BULLET]若與[COLOR_POSITIVE_TEXT]河流[ENDCOLOR]相鄰，則額外+1[ICON_FOOD]食物、[ICON_GOLD]金錢。[NEWLINE][ICON_BULLET]若在[COLOR_POSITIVE_TEXT]道路[ENDCOLOR]/[COLOR_POSITIVE_TEXT]鐵路[ENDCOLOR]上，則額外+1/+2[ICON_CULTURE]文化。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILD_SP_HAN_POST">
+			<Text>修建一座[LINK=IMPROVEMENT_SP_HAN_POST]絲路驛站[\LINK]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILD_SP_HAN_POST_REC">
+			<Text>[COLOR_POSITIVE_TEXT]絲路驛站[ENDCOLOR]能夠提供額外的金錢和文化，並在一定程度上增強軍事單位的作戰能力。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_IMPROVEMENT_SP_HAN_FORT">
+			<Text>漢塞</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_IMPROVEMENT_SP_HAN_FORT_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]漢塞[ENDCOLOR]是大漢的獨有設施，只能由大漢的特色單位建造，可以修建在友方或相鄰領土，不可相鄰建造，不可修建於資源之上，建成後會移除地貌。[NEWLINE][NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]駐紮[ENDCOLOR]於此的單位[ICON_STRENGTH]戰鬥力+50%，並對相鄰的敵軍造成[COLOR_POSITIVE_TEXT]10[ENDCOLOR]傷害。[NEWLINE][ICON_BULLET]地塊作戰單位最大容量+1。[NEWLINE][ICON_BULLET]若在[COLOR_POSITIVE_TEXT]道路[ENDCOLOR]/[COLOR_POSITIVE_TEXT]鐵路[ENDCOLOR]上，則額外+1/+2[ICON_PRODUCTION]產能</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILD_SP_HAN_FORT">
+			<Text>修建一座[LINK=IMPROVEMENT_SP_HAN_FORT]漢塞[\LINK]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_BUILD_SP_HAN_FORT_REC">
+			<Text>[COLOR_POSITIVE_TEXT]漢塞[ENDCOLOR]是大漢的獨有設施，只能有大漢的特色單位建造。</Text>
+		</Row>
+
+		<!--*********************************** Projects ***********************************-->
+		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_RIDER_TRAINING">
+			<Text>郎衞軍制改革</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_RIDER_TRAINING_HELP">
+			<Text>只有[COLOR_POSITIVE_TEXT]首個[ENDCOLOR]完成此軍事項目的文明可以訓練或購買精英重騎禁衞軍單位：[COLOR_YIELD_GOLD]期門禁軍[ENDCOLOR]。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_RIDER_TRAINING_PEDIA">
+			<Text>期門、羽林皆為漢代宮廷禁軍。期門軍是漢武帝於建元三年(前138)建立的。有侍中、常侍、武騎及待詔隴西、北地等六郡的良家子能騎射者組成，共約有一千人，歸光祿勳掌管。因常為侍從武帝而期待於殿門，故有“期門”之名。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_MECH_TRAINING">
+			<Text>南天門計劃</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_MECH_TRAINING_HELP">
+			<Text>只有[COLOR_POSITIVE_TEXT]首個[ENDCOLOR]完成此軍事項目的文明可以訓練或購買精英空天戰機和精英戰術機甲：[COLOR_YIELD_GOLD]“玄女”空天戰機[ENDCOLOR]和[COLOR_YIELD_GOLD]“承影”戰術機甲[ENDCOLOR]。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROJECT_HAN_ELITE_MECH_TRAINING_PEDIA">
+			<Text>為了應對來自外星和硅基生命體的威脅，2043年，南天門計劃正式啓動，由大型戰略空天載機平台——“鸞鳥”、空天戰機——“玄女”、戰術機器人——”承影”等構成了全球性綜合戰略防衞體系。[NEWLINE]該計劃在羅布泊事件中發揮了重要作用，但隨着對“潘多拉”帶來的科技的研究，以及外星文明久久不至，以美國為首的西方國家開始了另外的謀劃，直到他們直面了遠征而來的裂隙飛船……</Text>
+		</Row>
+
+		<!--*******************************Elite Units*******************************-->
+		<Row Tag="TXT_KEY_UNIT_HAN_ELITE_RIDER">
+			<Text>[COLOR_YIELD_GOLD]期門禁軍[ENDCOLOR]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_HAN_ELITE_RIDER1_NAME">
+			<Text>[COLOR_YIELD_GOLD]長平烈侯[ENDCOLOR]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_HAN_ELITE_RIDER2_NAME">
+			<Text>[COLOR_YIELD_GOLD]冠軍景桓候[ENDCOLOR]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_HAN_ELITE_RIDER_HELP">
+			<Text>[COLOR_YIELD_GOLD]期門禁軍[ENDCOLOR]是精英皇家禁衞騎兵單位，你只能建造1隊。[NEWLINE][ICON_BULLET]可以在[COLOR_YIELD_GOLD]長平烈烈[ENDCOLOR]和[COLOR_YIELD_GOLD]驃騎冠軍[ENDCOLOR]兩個特殊晉升之間2選1。[NEWLINE][ICON_BULLET]馬踏匈奴：自帶+1[ICON_MOVES]移動力，且[ICON_MOVES]移動不受地形影響，每點已使用的[ICON_MOVES]移動力增加10%[ICON_STRENGTH]戰鬥力。[NEWLINE][ICON_BULLET]虎賁擁仗：來自維天有漢的額外傷害+50%，5點減傷。[NEWLINE][ICON_BULLET]幕府將軍：3格內的重騎兵單位和裝甲單位受到的剋制減少50%。[NEWLINE][ICON_BULLET]電擊雷震：對1/2/3格內的敵方單位分別造成60/40/20%的AOE傷害。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIV5_HAN_ELITE_RIDER_TEXT">
+			<Text>為了加強中央集權，網羅人才，對抗匈奴與舊貴族勢力，軍事改革尤其是對禁衞軍的改革是漢武帝改革中的重要環節。公元前138年，漢武帝即位的第三年，他決定在郎衞內部增設一個叫作“期門”的禁衞組織，拉開了軍事改革的序幕。“期門”的意思是殿門，也就是隨時等候在殿門外，聽候皇帝的調遣。期門主官稱為“僕射”。漢武帝喜歡微服出訪，身着便衣巡視長安郊縣。他在微服出訪時自稱“平陽侯”，只帶少數隨從，騎馬出行。期門的主要任務，就是在漢武帝微服出行時擔任他的便衣侍衞—至少在剛剛建立時是如此規定的。[NEWLINE]最早的期門衞士是在郎衞內部選拔的，但漢武帝很快就把期門作為一塊特殊的試驗田經營起來。他開始在關東、隴西、天水、安定、北地、上郡、兩河等六郡良家子中，選拔新的期門衞士。這六個郡都距離長安不遠，而且歷來以出優秀騎兵著稱，即所謂“六郡騎士”。漢武帝希望親自訓練期門，培育出一支精鋭騎兵。[NEWLINE]漢武帝如此行事自有其道理。西漢軍事制度繼承自戰國時期的普遍徵兵制，每個適齡青年都要在二十三歲開始服役兩年，之後轉入預備役。在諸侯王國之間以步兵為主的戰爭中，這樣的兵役制度無疑能夠提供龐大的補充兵力。但是，這樣的軍隊卻不適應與匈奴之間的戰爭。兵力強大、行動遲緩的步兵集團儘管無堅不摧，但是卻無法在北方的廣袤原野上抓住行動快捷、來去如風的遊牧騎兵。在人口稀少、糧食全靠長途運輸的北方草原作戰時，龐大兵力所帶來的巨大糧食消耗，則成為比敵軍更加難以對付的敵人。審視漢王朝前七十年與匈奴交戰的歷史，漢武帝認為，漢軍必須建立一支精鋭的騎兵部隊。這支騎兵部隊不僅能像傳統的漢族騎兵那樣執鋭衝堅，而且能夠像匈奴人一樣長途奔襲，大漠獵逐。而期門，就將是這支新型騎兵的孵化場與軍事學校。[NEWLINE]和只需要學習隊列、射弩和刺殺等一般性軍事技能的義務兵不同，這種新型騎兵不僅需要精通騎射與格鬥，還要學會野外生存、照顧馬匹、辨向導航、長途追蹤等等高級軍事技能和指揮技能。因此，期門沒有南、北軍中嚴格限定的服役期限。他們長期服役，反覆打磨自己的軍事技能，成為遠超普通士兵的職業戰士。為了訓練期門騎兵，武帝經常率領他們在野獸出沒的山林裏騎馬射獵，甚至親自示範與熊等猛獸搏鬥。據説，有一次，武帝率領期門騎兵到長安周邊打獵。他們曉伏夜行，在田野之間追逐野豬、狐狸，踩壞了很多莊稼。受害的農民不幹了，告到縣令那裏。縣令大怒，説哪兒來的“平陽侯”？八成是哪個京城惡少招搖撞騙來了。於是縣令點起手下，把武帝一行人圍住不放。騎士們好説歹説，最後不得不拿出皇帝的御物表明身份，縣令才把他們放走。從此以後，武帝也覺得老是這樣出去打獵實有擾民的問題。於是，他下令修建上林苑，專門作為期門軍騎馬射獵與軍事訓練用地。隨着上林苑的建立，期門軍的訓練走上正軌，很快擴充到一千五百人左右。[NEWLINE]“將軍”這種全新的指揮體系也在漢武帝時期得以成型。在武帝之前，漢軍的總指揮是太尉（大司馬），是代表直接對皇帝負責的最高權力機關的“三公”之一。除了朝廷有自己的太尉之外，各諸侯國也有自己的太尉，作為自身軍隊的最高指揮官。漢武帝時期，臨時任命的雜號將軍成為軍事體系中新的寵兒。漢武帝常常把“將軍”的稱號破格授予一些年輕軍官，並授予其率領大軍的權力。為了指揮作戰，將軍將會建立起自己的一套指揮、參謀團隊，稱為“幕府”。“幕府”主要由期門和郎衞中與將軍本人交好的年輕人組成。這樣，整個“幕府”就成為一個充滿朝氣的年輕團隊，為全軍注入了昂揚的活力。[NEWLINE]為了保護衞青，武帝宣佈將衞青招入宮中，加入剛剛成立的期門軍。由此開始了中國軍事史上的一段傳奇故事。元光五年（公元前130年），衞青首開記錄，長驅直入，攻破匈奴大會諸侯、祭祀先祖的聖地龍城。元光六年，匈奴南下入侵上谷郡，漢武帝起四路大軍，各帶一萬騎兵迎擊。由於戰場多在漢匈雙方互市的關市附近，因此史稱關市之戰。在這場戰爭中，已經在期門軍中經過十年訓練的衞青作為車騎將軍率軍出征。由於兵力分散，準備不足，四路漢軍中兩路戰敗，一路無功而返，只有衞青果敢冷靜，長驅直入，突襲河南地區，一舉擊潰了白羊王與樓煩王的武裝力量，殲敵數千，繳獲牛羊百餘萬，收復河南地，兵鋒直至匈奴王庭，攻佔並摧毀了匈奴聖地龍城，獲得漢匈戰爭中第一場戰略性勝利。漢武帝大喜過望，立即封衞青為關內侯。龍城被毀令匈奴軍臣單于大為震怒。第二年（公元前128年），軍臣單于發兵六萬騎，兵分三路攻打遼西、漁陽、雁門，並且一改往日避免與漢軍主力作戰的傳統，主動發起主力會戰。汲取了關市之戰兵力分散致敗的教訓，漢武帝令衞青率三萬騎兵出雁門，集中力量打擊匈奴右路部隊。衞青成功擊敗匈奴軍，“斬首虜數千”，挫敗了匈奴的攻勢。[NEWLINE]元朔三年，軍臣單于在憤怒與憂鬱中去世，其弟伊稚斜殺太子于丹，自立為單于。伊稚斜登基後，連年發動大軍，對漢朝進攻。漢匈戰爭的高潮來臨。元朔六年（公元前123年），漢匈雙方決定性的戰略會戰—漠南之戰爆發。衞青率領的十萬漢軍出定襄，向北長途跋涉數百里，在漠南地區與嚴陣以待的匈奴主力展開決戰。衞青沉着冷靜的指揮讓漢軍在初戰失利的情況下反敗為勝，最終大敗匈奴，斬首近兩萬。伊稚斜單于從此遠遁漠北。[NEWLINE]在這次戰役中，衞青的外甥，年僅十七歲，同樣出身期門軍的霍去病大放異彩。他僅率八百騎兵，長驅直入數百里，不僅殲敵數千，而且俘虜了大量匈奴貴族，甚至還有單于本人爺爺一輩的王，戰果勇冠全軍。勝利歸來，武帝立刻加封霍去病為冠軍侯。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER">
+			<Text>期門待詔</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_HELP">
+			<Text>[ICON_BULLET]馬踏匈奴：自帶+1[ICON_MOVES]移動力，且[ICON_MOVES]移動不受地形影響，每點已使用的[ICON_MOVES]移動力增加10%[ICON_STRENGTH]戰鬥力。[NEWLINE][ICON_BULLET]虎賁擁仗：來自維天有漢的額外傷害+50%，5點減傷。[NEWLINE][ICON_BULLET]幕府將軍：3格內的重騎兵單位和裝甲單位受到的剋制減少50%。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_EFFECT">
+			<Text>幕府將軍</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_EFFECT_HELP">
+			<Text>重騎兵單位和裝甲單位受到的剋制減少50%。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_THUNDER1">
+			<Text>電擊雷震（1）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_THUNDER1_HELP">
+			<Text>對1格內的敵方單位造成20%的AOE傷害。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_THUNDER2">
+			<Text>電擊雷震（2）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_THUNDER2_HELP">
+			<Text>對2格內的敵方單位造成20%的AOE傷害。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_THUNDER3">
+			<Text>電擊雷震（3）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER_THUNDER3_HELP">
+			<Text>對3格內的敵方單位造成20%的AOE傷害。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER1">
+			<Text>長平烈烈</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER1_HELP">
+			<Text>攻擊額外造成敵軍最大血量15%的傷害，每點已使用的移動力+10%[ICON_STRENGTH]攻擊力。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER2">
+			<Text>驃騎冠軍</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_RIDER2_HELP">
+			<Text>草原及荒漠地形[ICON_STRENGTH]戰鬥力+30%且移動力翻倍。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_HAN_XUANNV">
+			<Text>[COLOR_YIELD_GOLD]“玄女”空天戰機[ENDCOLOR]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_HAN_XUANNV_HELP">
+			<Text>[COLOR_YIELD_GOLD]“玄女”空天戰機[ENDCOLOR]是精英的無人空天戰機，僅能建造3隊。[NEWLINE][ICON_BULLET]進行空中游獵/空中攔截時+200/400%[ICON_STRENGTH]戰鬥力。[NEWLINE][ICON_BULLET]可以無視航程進行轉場，轉場後回覆全部移動力。[NEWLINE][ICON_BULLET]擁有50%不被攔截的概率。[NEWLINE][ICON_BULLET]每回合回覆100血量（無論是否行動）。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIV5_HAN_XUANNV_TEXT">
+			<Text>在“南天門計劃”中，“玄女”戰機是綜合研發中心牽頭開發的一款空天戰機，裝備一套由力場驅動裝置與變循環發動機相結合的動力裝置，可搭載脈衝粒子加速炮吊艙以及多種制導武器。在“南天門計劃”的戰術構想中，“玄女”戰機將主要依託“鸞鳥”大型戰略空天載機平台，承擔各類制空、突防、末端打擊任務。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_XUANNV">
+			<Text>九天玄女</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_XUANNV_HELP">
+			<Text>[ICON_BULLET]進行空中游獵/空中攔截時+200/400%[ICON_STRENGTH]戰鬥力。[NEWLINE][ICON_BULLET]可以無視航程進行轉場，轉場後回覆全部移動力。[NEWLINE][ICON_BULLET]擁有50%不被攔截的概率。[NEWLINE][ICON_BULLET]每回合回覆100血量（無論是否行動）。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_HAN_ELITE_MECH">
+			<Text>[COLOR_YIELD_GOLD]“承影”戰術機甲[ENDCOLOR]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_HAN_ELITE_MECH_HELP">
+			<Text>[COLOR_YIELD_GOLD]“承影”戰術機甲[ENDCOLOR]是精英的無人裝甲單位，僅能組建1隊。[NEWLINE][ICON_BULLET]移動不受地形限制，且以最大移動力在城市中駐紮時可以在40格內進行軌道空降。[NEWLINE][ICON_BULLET]不受單位剋制關係影響，每點額外的電力數量提供5%[ICON_STRENGTH]戰力加成，最大2000%。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CIV5_HAN_ELITE_MECH_TEXT">
+			<Text>在“南天門計劃”中，“承影”是基於軌道空降作戰開發的一種新型戰術機甲，其多項關鍵技術，如動力、武備、材料借鑑了大量同時期空天武器裝備的最新成果，可靈活使用低空飛行或步行兩種行進模式。在實際運用中通常以多機羣行動為主，可根據不同的任務類型、目標特性靈活地調整戰術。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_MECH">
+			<Text>天子劍</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_HAN_ELITE_MECH_HELP">
+			<Text>[ICON_BULLET]移動不受地形限制，且以最大移動力在城市中駐紮時可以在40格內進行軌道空降。[NEWLINE][ICON_BULLET]不受單位剋制關係影響，每點額外的電力提供5%[ICON_STRENGTH]戰力加成，最大2000%。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_TITLE_HAN_EMPEROR">
+			<Text>軌道空投</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COND_HAN_EMPEROR">
+			<Text>傳送到40格內的無城市無單位地塊，需要以最大移動力在城市中駐紮。</Text>
+		</Row>
+
+		<!--*********************************** 都護府 ***********************************-->
+		<Row Tag="TXT_KEY_HAN_DUHU_CLOSE">
+			<Text>關閉</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_REWARD">
+			<Text>每次結算：文化 +{1_Num}[ICON_CULTURE] · 食物 +{2_Num}[ICON_FOOD] · 產能 +{3_Num}[ICON_PRODUCTION]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_NO_ALLY">
+			<Text>無同盟城邦，[ICON_HAN_DUHU]都護府暫無產出。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_BUTTON">
+			<Text>[ICON_HAN_DUHU]都護府</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_ALLY">
+			<Text>[ICON_INFLUENCE] 同盟</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_NONE">
+			<Text>[ICON_INFLUENCE] 中立</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_NO_CS_NEAR">
+			<Text>管轄範圍內沒有城邦。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_REWARD_TITLE">
+			<Text>都護所得</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST">
+			<Text>[ICON_MOVES] 距 {1_Num} 格</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_POP">
+			<Text>[ICON_CITIZEN] 人口 {1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_HINT2">
+			<Text>建成建築、訓練單位或購買地塊時結算一次，僅計入管轄範圍內的同盟城邦與內屬之城；城邦被佔領或失去同盟時，該項收益失效。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_CITY_TITLE">
+			<Text>{1_Str} · [ICON_HAN_DUHU]都護府</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_CITY_SUMMARY">
+			<Text>{1_Name}　[ICON_CITIZEN] 人口 {2_Num}　[ICON_HAN_VASSAL] 覆蓋城邦 {3_Num}　同盟 {4_Num}</Text>
+		</Row>
+
+		<!-- 都護府：城市所屬郡國（標題用） -->
+		<Row Tag="TXT_KEY_HAN_DUHU_TT_HEAD">
+			<Text>[ICON_CAPITAL] {1_Name}　（{2_Name}）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_TT_CS">
+			<Text>[ICON_HAN_VASSAL] 管轄 {1_Num} 處　同盟 {2_Num} 家</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_TT_REWARD">
+			<Text>同盟收益：文化 +{1_Num}[ICON_CULTURE]　食物 +{2_Num}[ICON_FOOD]　生產 +{3_Num}[ICON_PRODUCTION]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_TT_HINT">
+			<Text>點擊查看[ICON_HAN_DUHU]都護府。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_LINE_CULTURE">
+			<Text>[ICON_CULTURE] 文化　+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_LINE_FOOD">
+			<Text>[ICON_FOOD] 食物　+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_LINE_PRODUCTION">
+			<Text>[ICON_PRODUCTION] 生產　+{1_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_RANGE">
+			<Text>[ICON_MOVES] 管轄範圍 {1_Num} 格</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_N">
+			<Text>北道</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_M">
+			<Text>中道</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_S">
+			<Text>南道</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_W">
+			<Text>西道</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_E">
+			<Text>東道</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_NEAR">
+			<Text>近道</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_FAR">
+			<Text>遠道</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SLICE_FMT">
+			<Text>{1_Str}·{2_Str}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_ADMIN">
+			<Text>[ICON_HAN_VASSAL] 已管轄</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_FRIEND">
+			<Text>[ICON_INFLUENCE] 朋友</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_HOSTILE">
+			<Text>[ICON_INFLUENCE] 敵對</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_ADMIN_BY">
+			<Text>[ICON_INFLUENCE] 已由{1_Str}管轄</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_UPKEEP">
+			<Text>[ICON_GOLD] 本城維護費 −{1_Num} [ICON_GOLD]/回合</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_MARK_TIP">
+			<Text>[ICON_HAN_DUHU]管轄之城邦</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SEC_CS">
+			<Text>[ICON_INFLUENCE] 藩　屬</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SEC_SUBJ">
+			<Text>[ICON_HAN_SUBJECT] 屬　國</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_STATE">
+			<Text>[ICON_PUPPET] 內屬</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_LINE">
+			<Text>[ICON_HAN_SUBJECT] 屬國 {1_Num}　+{2_Num}[ICON_RESEARCH]　+{3_Num}[ICON_GOLD]</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_NONE">
+			<Text>[ICON_HAN_SUBJECT] 屬國　無</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_TIP2">
+			<Text>[ICON_HAN_DUHU]都護府領護之屬國：納貢[ICON_RESEARCH]科研與[ICON_GOLD]金錢，並受都護府庇護。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SUMMARY4">
+			<Text>{1_Name}　[ICON_CITIZEN] 人口 {2_Num}　[ICON_HAN_VASSAL] 藩屬 {3_Num}（分治 {4_Num}）　[ICON_HAN_SUBJECT] 屬國 {5_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_GUARD">
+			<Text>[ICON_STRENGTH] 城防 +{1_Num}/城（駐軍 +{2_Num}；多處領護疊加）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_DIST_GUARD_ONLY">
+			<Text>[ICON_MOVES] 距 {1_Num} 格　[ICON_STRENGTH] 城防 {2_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_PROTECTED_BY">
+			<Text>領護：{1_Str}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_PROTECTED_BY">
+			<Text>都護：{1_Str}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_CS_PROTECTED_SLICE">
+			<Text>{1_Str}都護：{2_Str}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_SUBJ_PROTECTED_SLICE">
+			<Text>{1_Str}領護：{2_Str}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_MARK_GUARD_SPLIT">
+			<Text>[ICON_STRENGTH] 城防 +{1_Num}（[ICON_HAN_DUHU]都護府 +{2_Num} · 駐軍 +{3_Num}）</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_DUHU_ROW_GUARD_FULL">
+			<Text>[ICON_STRENGTH] 城防 {1_Num}　[ICON_RES_MANPOWER] 兵 {2_Num}</Text>
+		</Row>
+	</Language_zh_Hant_HK>
+</GameData>

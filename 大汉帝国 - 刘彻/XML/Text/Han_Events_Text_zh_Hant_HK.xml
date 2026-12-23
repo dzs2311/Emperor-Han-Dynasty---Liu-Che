@@ -1,0 +1,2132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_zh_Hant_HK>
+		<Row Tag="TXT_KEY_HAN_EVT_JY1_POEMNAME">
+			<Text>大風起兮日</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY1_TITLE">
+			<Text>高祖歌大風</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY1_ERA">
+			<Text>建元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY1_SRC">
+			<Text>漢·劉邦·大風歌</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY1_POEM">
+			<Text>大風起兮雲飛揚，威加海內兮歸故鄉。[NEWLINE]安得猛士兮守四方！</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY1_TRIG">
+			<Text>建成首座紀念碑</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY1_A_PHRASE">
+			<Text>置酒沛宮</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY1_B_PHRASE">
+			<Text>擊築自歌</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY1_A_TIP">
+			<Text>置酒沛宮[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY1_B_TIP">
+			<Text>擊築自歌[NEWLINE][ICON_HAN_RELIC]寶物「赤帝子斬蛇劍」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY2_POEMNAME">
+			<Text>大隱金門者</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY2_TITLE">
+			<Text>東方朔上書</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY2_ERA">
+			<Text>建元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY2_SRC">
+			<Text>唐·李白·玉壺吟</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY2_POEM">
+			<Text>世人不識東方朔，[NEWLINE]大隱金門是謫仙。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY2_TRIG">
+			<Text>首項政策</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY2_A_PHRASE">
+			<Text>長揖直諫</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY2_B_PHRASE">
+			<Text>舉賢對策</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY2_A_TIP">
+			<Text>長揖直諫[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY2_B_TIP">
+			<Text>舉賢對策[NEWLINE][ICON_RESEARCH] 科技 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY3_POEMNAME">
+			<Text>皚如山上雪</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY3_TITLE">
+			<Text>卓文君當壚</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY3_ERA">
+			<Text>建元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY3_SRC">
+			<Text>漢·卓文君·白頭吟</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY3_POEM">
+			<Text>皚如山上雪，皎若雲間月。[NEWLINE]聞君有兩意，故來相決絕。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY3_TRIG">
+			<Text>建立首條商路</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY3_A_PHRASE">
+			<Text>臨邛賣酒</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY3_B_PHRASE">
+			<Text>琴心相挑</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY3_A_TIP">
+			<Text>臨邛賣酒[NEWLINE][ICON_GOLD] 金錢 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY3_B_TIP">
+			<Text>琴心相挑[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY4_POEMNAME">
+			<Text>日出東南隅</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY4_TITLE">
+			<Text>羅敷採桑時</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY4_ERA">
+			<Text>建元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY4_SRC">
+			<Text>漢樂府·陌上桑</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY4_POEM">
+			<Text>日出東南隅，照我秦氏樓。[NEWLINE]秦氏有好女，自名為羅敷。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY4_TRIG">
+			<Text>擁有 3 座城市</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY4_A_PHRASE">
+			<Text>採桑城南</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY4_B_PHRASE">
+			<Text>陌上逢迎</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY4_A_TIP">
+			<Text>採桑城南[NEWLINE][ICON_FOOD] 首都人口 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY4_B_TIP">
+			<Text>陌上逢迎[NEWLINE][ICON_GOLDEN_AGE] 黃金時代 +6 回合</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY5_POEMNAME">
+			<Text>衞娘發薄時</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY5_TITLE">
+			<Text>衞子夫為後</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY5_ERA">
+			<Text>建元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY5_SRC">
+			<Text>唐·李賀·浩歌</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY5_POEM">
+			<Text>漏催水咽玉蟾蜍，[NEWLINE]衞娘發薄不勝梳。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY5_TRIG">
+			<Text>採納 3 項政策</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY5_A_PHRASE">
+			<Text>歌筵承寵</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY5_B_PHRASE">
+			<Text>椒房專寵</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY5_A_TIP">
+			<Text>歌筵承寵[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY5_B_TIP">
+			<Text>椒房專寵[NEWLINE][ICON_GOLD] 金錢 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY6_POEMNAME">
+			<Text>晝短苦夜長</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY6_TITLE">
+			<Text>淮南王求仙</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY6_ERA">
+			<Text>建元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY6_SRC">
+			<Text>古詩十九首·生年不滿百</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY6_POEM">
+			<Text>生年不滿百，常懷千歲憂。[NEWLINE]晝短苦夜長，何不秉燭遊。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY6_TRIG">
+			<Text>建成首座神廟</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY6_A_PHRASE">
+			<Text>招致方士</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY6_B_PHRASE">
+			<Text>著書立言</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY6_A_TIP">
+			<Text>招致方士[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_JY6_B_TIP">
+			<Text>著書立言[NEWLINE][ICON_GOLDEN_AGE] 黃金時代 +6 回合</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG1_POEMNAME">
+			<Text>龍城飛將在</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG1_TITLE">
+			<Text>李廣出雁門</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG1_ERA">
+			<Text>元光</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG1_SRC">
+			<Text>唐·王昌齡·出塞</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG1_POEM">
+			<Text>秦時明月漢時關，萬里長征人未還。[NEWLINE]但使龍城飛將在，不教胡馬度陰山。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG1_TRIG">
+			<Text>擊殺 10 個敵方單位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG1_A_PHRASE">
+			<Text>林暗引弓</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG1_B_PHRASE">
+			<Text>胡馬不度</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG1_A_TIP">
+			<Text>林暗引弓[NEWLINE][ICON_HAN_WAR]戰功 +3</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG1_B_TIP">
+			<Text>胡馬不度[NEWLINE][ICON_GOLDEN_AGE] 黃金時代 +6 回合</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG2_POEMNAME">
+			<Text>牙璋辭鳳闕</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG2_TITLE">
+			<Text>衞青出上谷</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG2_ERA">
+			<Text>元光</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG2_SRC">
+			<Text>唐·楊炯·從軍行</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG2_POEM">
+			<Text>牙璋辭鳳闕，[NEWLINE]鐵騎繞龍城。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG2_TRIG">
+			<Text>首建騎乘單位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG2_A_PHRASE">
+			<Text>簡選良家</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG2_B_PHRASE">
+			<Text>賞功酬勞</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG2_A_TIP">
+			<Text>簡選良家[NEWLINE]近戰、弓弩、騎乘與裝甲單位（現有與未來）獲得晉升：六郡良家子</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG2_B_TIP">
+			<Text>賞功酬勞[NEWLINE][ICON_HAN_WAR]戰功 +5</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG3_POEMNAME">
+			<Text>子虛賦初奏</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG3_TITLE">
+			<Text>相如奏子虛</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG3_ERA">
+			<Text>元光</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG3_SRC">
+			<Text>漢·司馬相如·子虛賦</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG3_POEM">
+			<Text>楚亦有平原廣澤遊獵之地，[NEWLINE]饒樂若此者乎。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG3_TRIG">
+			<Text>建成首座園林</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG3_A_PHRASE">
+			<Text>獻賦陳情</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG3_B_PHRASE">
+			<Text>擢為郎官</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG3_A_TIP">
+			<Text>獻賦陳情[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG3_B_TIP">
+			<Text>擢為郎官[NEWLINE][ICON_GOLD] 金錢 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG4_POEMNAME">
+			<Text>戰城南郭北</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG4_TITLE">
+			<Text>士卒死塞外</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG4_ERA">
+			<Text>元光</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG4_SRC">
+			<Text>漢樂府·戰城南</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG4_POEM">
+			<Text>戰城南，死郭北，[NEWLINE]野死不葬烏可食。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG4_TRIG">
+			<Text>累計損失 4 個單位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG4_A_PHRASE">
+			<Text>撫卹遺屬</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG4_B_PHRASE">
+			<Text>賻贈錢帛</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG4_A_TIP">
+			<Text>撫卹遺屬[NEWLINE][ICON_FOOD] 首都人口 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YG4_B_TIP">
+			<Text>賻贈錢帛[NEWLINE][ICON_GOLD] 金錢 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS1_POEMNAME">
+			<Text>直到夜郎西</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS1_TITLE">
+			<Text>唐蒙通夜郎</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS1_ERA">
+			<Text>元朔</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS1_SRC">
+			<Text>唐·李白·聞王昌齡左遷龍標</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS1_POEM">
+			<Text>我寄愁心與明月，[NEWLINE]隨君直到夜郎西。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS1_TRIG">
+			<Text>與任意文明宣戰</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS1_A_PHRASE">
+			<Text>遠通夜郎</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS1_B_PHRASE">
+			<Text>開道置吏</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS1_A_TIP">
+			<Text>遠通夜郎[NEWLINE][ICON_INFLUENCE] 各城邦影響力 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS1_B_TIP">
+			<Text>開道置吏[NEWLINE][ICON_HAN_RELIC]寶物「銅虎符」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS2_POEMNAME">
+			<Text>無處問張騫</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS2_TITLE">
+			<Text>張騫初鑿空</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS2_ERA">
+			<Text>元朔</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS2_SRC">
+			<Text>唐·杜甫·有感</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS2_POEM">
+			<Text>乘槎消息近，[NEWLINE]無處問張騫。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS2_TRIG">
+			<Text>與[ICON_CITY_STATE]城邦[ICON_INFLUENCE]結盟 1 個</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS2_A_PHRASE">
+			<Text>鑿空西域</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS2_B_PHRASE">
+			<Text>通商互市</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS2_A_TIP">
+			<Text>鑿空西域[NEWLINE][ICON_INFLUENCE] 各城邦影響力 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS2_B_TIP">
+			<Text>通商互市[NEWLINE]首都贈送「馬廄」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS3_POEMNAME">
+			<Text>夜半虛前席</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS3_TITLE">
+			<Text>宣室問鬼神</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS3_ERA">
+			<Text>元朔</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS3_SRC">
+			<Text>唐·李商隱·賈生</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS3_POEM">
+			<Text>可憐夜半虛前席，[NEWLINE]不問蒼生問鬼神。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS3_TRIG">
+			<Text>建成 2 座神廟</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS3_A_PHRASE">
+			<Text>設壇問神</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS3_B_PHRASE">
+			<Text>受釐宣室</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS3_A_TIP">
+			<Text>設壇問神[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS3_B_TIP">
+			<Text>受釐宣室[NEWLINE][ICON_RESEARCH] 科技 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS4_POEMNAME">
+			<Text>十五從軍徵</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS4_TITLE">
+			<Text>老兵還故鄉</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS4_ERA">
+			<Text>元朔</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS4_SRC">
+			<Text>漢樂府·十五從軍徵</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS4_POEM">
+			<Text>十五從軍徵，八十始得歸。[NEWLINE]道逢鄉里人，家中有阿誰。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS4_TRIG">
+			<Text>累計損失 8 個單位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS4_A_PHRASE">
+			<Text>錄其戰功</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS4_B_PHRASE">
+			<Text>免其賦役</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS4_A_TIP">
+			<Text>錄其戰功[NEWLINE][ICON_GOLD] 金錢 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS4_B_TIP">
+			<Text>免其賦役[NEWLINE][ICON_FOOD] 首都人口 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS5_POEMNAME">
+			<Text>會稽愚婦輕</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS5_TITLE">
+			<Text>朱買臣負薪</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS5_ERA">
+			<Text>元朔</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS5_SRC">
+			<Text>唐·李白·南陵別兒童入京</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS5_POEM">
+			<Text>會稽愚婦輕買臣，[NEWLINE]餘亦辭家西入秦。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS5_TRIG">
+			<Text>建成首座糧倉</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS5_A_PHRASE">
+			<Text>負薪讀書</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS5_B_PHRASE">
+			<Text>拜為太守</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS5_A_TIP">
+			<Text>負薪讀書[NEWLINE][ICON_GOLD] 金錢 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS5_B_TIP">
+			<Text>拜為太守[NEWLINE][ICON_RESEARCH] 科技 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS6_POEMNAME">
+			<Text>長安有狹斜</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS6_TITLE">
+			<Text>推恩令初下</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS6_ERA">
+			<Text>元朔</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS6_SRC">
+			<Text>漢樂府·長安有狹斜行</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS6_POEM">
+			<Text>長安有狹斜，[NEWLINE]狹斜不容車。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS6_TRIG">
+			<Text>擁有 4 座城市</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS6_A_PHRASE">
+			<Text>分封子弟</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS6_B_PHRASE">
+			<Text>削其國邑</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS6_A_TIP">
+			<Text>分封子弟[NEWLINE][ICON_GOLD] 金錢 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YS6_B_TIP">
+			<Text>削其國邑[NEWLINE][ICON_RESEARCH] 科技 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX1_POEMNAME">
+			<Text>封狼居胥處</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX1_TITLE">
+			<Text>霍去病出塞</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX1_ERA">
+			<Text>元狩</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX1_SRC">
+			<Text>宋·辛棄疾·永遇樂</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX1_POEM">
+			<Text>元嘉草草，封狼居胥，[NEWLINE]贏得倉皇北顧。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX1_TRIG">
+			<Text>擊殺 25 個敵方單位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX1_A_PHRASE">
+			<Text>封山勒石</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX1_B_PHRASE">
+			<Text>玄甲入藏</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX1_A_TIP">
+			<Text>封山勒石[NEWLINE][ICON_HAN_WAR]戰功 +5</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX1_B_TIP">
+			<Text>玄甲入藏[NEWLINE][ICON_GOLDEN_AGE] 黃金時代 +6 回合</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX2_POEMNAME">
+			<Text>長楊羽獵時</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX2_TITLE">
+			<Text>上林苑校獵</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX2_ERA">
+			<Text>元狩</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX2_SRC">
+			<Text>漢·揚雄·長楊賦</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX2_POEM">
+			<Text>振師五柞，習馬長楊；[NEWLINE]校獵之盛，甲於天下。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX2_TRIG">
+			<Text>建成 2 座園林</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX2_A_PHRASE">
+			<Text>講武習射</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX2_B_PHRASE">
+			<Text>騁遊長楊</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX2_A_TIP">
+			<Text>講武習射[NEWLINE]全國[ICON_GREAT_GENERAL]大軍點 +40</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX2_B_TIP">
+			<Text>騁遊長楊[NEWLINE][ICON_GREAT_ENGINEER] 大工程師點 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX3_POEMNAME">
+			<Text>出東門不顧</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX3_TITLE">
+			<Text>貧士迫飢寒</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX3_ERA">
+			<Text>元狩</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX3_SRC">
+			<Text>漢樂府·東門行</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX3_POEM">
+			<Text>出東門，不顧歸；[NEWLINE]來入門，悵欲悲。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX3_TRIG">
+			<Text>擁有 5 座城市</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX3_A_PHRASE">
+			<Text>開倉賑饑</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX3_B_PHRASE">
+			<Text>賜帛贍貧</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX3_A_TIP">
+			<Text>開倉賑饑[NEWLINE][ICON_FOOD] 首都人口 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX3_B_TIP">
+			<Text>賜帛贍貧[NEWLINE][ICON_GOLD] 金錢 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX4_POEMNAME">
+			<Text>驅車上東門</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX4_TITLE">
+			<Text>人生如朝露</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX4_ERA">
+			<Text>元狩</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX4_SRC">
+			<Text>古詩十九首·驅車上東門</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX4_POEM">
+			<Text>驅車上東門，遙望郭北墓。[NEWLINE]白楊何蕭蕭，松柏夾廣路。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX4_TRIG">
+			<Text>累計損失 12 個單位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX4_A_PHRASE">
+			<Text>厚葬其親</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX4_B_PHRASE">
+			<Text>立祠致祭</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX4_A_TIP">
+			<Text>厚葬其親[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YX4_B_TIP">
+			<Text>立祠致祭[NEWLINE][ICON_HAN_RELIC]寶物「祭天金人」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD1_POEMNAME">
+			<Text>昆明池水功</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD1_TITLE">
+			<Text>昆明池初成</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD1_ERA">
+			<Text>元鼎</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD1_SRC">
+			<Text>唐·杜甫·秋興八首</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD1_POEM">
+			<Text>昆明池水漢時功，[NEWLINE]武帝旌旗在眼中。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD1_TRIG">
+			<Text>擁有 7 座城市</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD1_A_PHRASE">
+			<Text>穿池習戰</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD1_B_PHRASE">
+			<Text>鑿地通渠</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD1_A_TIP">
+			<Text>穿池習戰[NEWLINE]首都贈送「糧倉」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD1_B_TIP">
+			<Text>鑿地通渠[NEWLINE][ICON_PRODUCTION] 首都產能 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD2_POEMNAME">
+			<Text>太液芙蓉開</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD2_TITLE">
+			<Text>太液池三山</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD2_ERA">
+			<Text>元鼎</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD2_SRC">
+			<Text>唐·白居易·長恨歌</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD2_POEM">
+			<Text>太液芙蓉未央柳，[NEWLINE]芙蓉如面柳如眉。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD2_TRIG">
+			<Text>擁有 2 座世界奇觀</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD2_A_PHRASE">
+			<Text>池象神山</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD2_B_PHRASE">
+			<Text>泛舟太液</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD2_A_TIP">
+			<Text>池象神山[NEWLINE][ICON_PRODUCTION] 首都產能 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD2_B_TIP">
+			<Text>泛舟太液[NEWLINE][ICON_GOLDEN_AGE] 黃金時代 +6 回合</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD3_POEMNAME">
+			<Text>江南可採蓮</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD3_TITLE">
+			<Text>江南採蓮時</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD3_ERA">
+			<Text>元鼎</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD3_SRC">
+			<Text>漢樂府·江南</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD3_POEM">
+			<Text>江南可採蓮，蓮葉何田田。[NEWLINE]魚戲蓮葉間。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD3_TRIG">
+			<Text>擁有 5 個[ICON_INFLUENCE]同盟[ICON_CITY_STATE]城邦</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD3_A_PHRASE">
+			<Text>採蓮南塘</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD3_B_PHRASE">
+			<Text>魚戲蓮葉</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD3_A_TIP">
+			<Text>採蓮南塘[NEWLINE][ICON_FOOD] 首都人口 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD3_B_TIP">
+			<Text>魚戲蓮葉[NEWLINE][ICON_GOLD] 金錢 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD4_POEMNAME">
+			<Text>秋風起兮時</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD4_TITLE">
+			<Text>武帝秋風辭</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD4_ERA">
+			<Text>元鼎</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD4_SRC">
+			<Text>漢·漢武帝·秋風辭</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD4_POEM">
+			<Text>秋風起兮白雲飛，[NEWLINE]草木黃落兮雁南歸。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD4_TRIG">
+			<Text>研究 5 項[ICON_RESEARCH]科技</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD4_A_PHRASE">
+			<Text>橫汾擊棹</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD4_B_PHRASE">
+			<Text>玉印傳家</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD4_A_TIP">
+			<Text>橫汾擊棹[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YD4_B_TIP">
+			<Text>玉印傳家[NEWLINE][ICON_RESEARCH] 科技 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF1_POEMNAME">
+			<Text>一覽眾山小</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF1_TITLE">
+			<Text>封禪泰山禮</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF1_ERA">
+			<Text>元封</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF1_SRC">
+			<Text>唐·杜甫·望嶽</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF1_POEM">
+			<Text>會當凌絕頂，[NEWLINE]一覽眾山小。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF1_TRIG">
+			<Text>進入元封紀年</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF1_A_PHRASE">
+			<Text>登封泰山</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF1_B_PHRASE">
+			<Text>奉璽受命</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF1_A_TIP">
+			<Text>登封泰山[NEWLINE][ICON_GOLDEN_AGE] 黃金時代 +6 回合</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF1_B_TIP">
+			<Text>奉璽受命[NEWLINE][ICON_HAN_RELIC]寶物「受命於天」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF2_POEMNAME">
+			<Text>北方有佳人</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF2_TITLE">
+			<Text>李延年新聲</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF2_ERA">
+			<Text>元封</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF2_SRC">
+			<Text>漢·李延年·北方有佳人</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF2_POEM">
+			<Text>北方有佳人，絕世而獨立。[NEWLINE]一顧傾人城，再顧傾人國。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF2_TRIG">
+			<Text>與 3 個[ICON_CITY_STATE]城邦[ICON_INFLUENCE]結盟</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF2_A_PHRASE">
+			<Text>新聲變曲</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF2_B_PHRASE">
+			<Text>歌舞傾城</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF2_A_TIP">
+			<Text>新聲變曲[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF2_B_TIP">
+			<Text>歌舞傾城[NEWLINE][ICON_HAN_RELIC]寶物「素紗襌衣」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF3_POEMNAME">
+			<Text>金屋無人時</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF3_TITLE">
+			<Text>金屋藏嬌事</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF3_ERA">
+			<Text>元封</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF3_SRC">
+			<Text>唐·李白·長門怨</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF3_POEM">
+			<Text>天回北斗掛西樓，[NEWLINE]金屋無人螢火流。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF3_TRIG">
+			<Text>首都[ICON_CITIZEN]人口 ≥ 15</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF3_A_PHRASE">
+			<Text>金屋貯嬌</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF3_B_PHRASE">
+			<Text>立為皇后</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF3_A_TIP">
+			<Text>金屋貯嬌[NEWLINE][ICON_GOLD] 金錢 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF3_B_TIP">
+			<Text>立為皇后[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF4_POEMNAME">
+			<Text>少壯不努力</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF4_TITLE">
+			<Text>勸學惜寸陰</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF4_ERA">
+			<Text>元封</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF4_SRC">
+			<Text>漢樂府·長歌行</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF4_POEM">
+			<Text>百川東到海，何時復西歸？[NEWLINE]少壯不努力，老大徒傷悲。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF4_TRIG">
+			<Text>研究 8 項[ICON_RESEARCH]科技</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF4_A_PHRASE">
+			<Text>勸學興教</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF4_B_PHRASE">
+			<Text>藏簡秘閣</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF4_A_TIP">
+			<Text>勸學興教[NEWLINE][ICON_RESEARCH] 科技 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF4_B_TIP">
+			<Text>藏簡秘閣[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF5_POEMNAME">
+			<Text>鹽商十五年</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF5_TITLE">
+			<Text>鹽鐵均輸法</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF5_ERA">
+			<Text>元封</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF5_SRC">
+			<Text>唐·白居易·鹽商婦</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF5_POEM">
+			<Text>婿作鹽商十五年，[NEWLINE]不屬州縣屬天子。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF5_TRIG">
+			<Text>[ICON_GOLD]金錢 ≥ 800</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF5_A_PHRASE">
+			<Text>盡榷鹽鐵</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF5_B_PHRASE">
+			<Text>均輸平準</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF5_A_TIP">
+			<Text>盡榷鹽鐵[NEWLINE]首都贈送「市場」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_YF5_B_TIP">
+			<Text>均輸平準[NEWLINE][ICON_PRODUCTION] 首都產能 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC1_POEMNAME">
+			<Text>天馬徠西極</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC1_TITLE">
+			<Text>汗血馬入漢</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC1_ERA">
+			<Text>太初</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC1_SRC">
+			<Text>漢·漢武帝·天馬歌</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC1_POEM">
+			<Text>天馬徠，從西極，[NEWLINE]涉流沙，九夷服。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC1_TRIG">
+			<Text>擁有馬資源 ≥ 3</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC1_A_PHRASE">
+			<Text>天馬西來</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC1_B_PHRASE">
+			<Text>懸弓紀功</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC1_A_TIP">
+			<Text>天馬西來[NEWLINE]騎乘與裝甲單位（現有與未來）獲得晉升：西極天馬</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC1_B_TIP">
+			<Text>懸弓紀功[NEWLINE]贈送「烏孫弓騎兵」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC2_POEMNAME">
+			<Text>寶鼎出兮時</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC2_TITLE">
+			<Text>汾陰得寶鼎</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC2_ERA">
+			<Text>太初</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC2_SRC">
+			<Text>漢·漢武帝·寶鼎歌</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC2_POEM">
+			<Text>寶鼎出兮白麟至，[NEWLINE]渥窪水兮出天馬。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC2_TRIG">
+			<Text>建成 3 座神廟</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC2_A_PHRASE">
+			<Text>迎鼎甘泉</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC2_B_PHRASE">
+			<Text>寶鼎鎮國</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC2_A_TIP">
+			<Text>迎鼎甘泉[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC2_B_TIP">
+			<Text>寶鼎鎮國[NEWLINE][ICON_HAN_RELIC]寶物「泗水撈鼎」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC3_POEMNAME">
+			<Text>孔雀東南飛</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC3_TITLE">
+			<Text>焦劉殉情事</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC3_ERA">
+			<Text>太初</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC3_SRC">
+			<Text>漢樂府·孔雀東南飛</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC3_POEM">
+			<Text>孔雀東南飛，五里一徘徊。[NEWLINE]十三能織素，十四學裁衣。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC3_TRIG">
+			<Text>達成停戰 2 次</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC3_A_PHRASE">
+			<Text>結髮同穴</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC3_B_PHRASE">
+			<Text>連理相守</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC3_A_TIP">
+			<Text>結髮同穴[NEWLINE][ICON_GREAT_WRITER] 大作家點 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC3_B_TIP">
+			<Text>連理相守[NEWLINE][ICON_GOLD] 金錢 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC4_POEMNAME">
+			<Text>山無陵乃敢</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC4_TITLE">
+			<Text>誓言不相負</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC4_ERA">
+			<Text>太初</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC4_SRC">
+			<Text>漢樂府·上邪</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC4_POEM">
+			<Text>山無陵，江水為竭，[NEWLINE]冬雷震震，夏雨雪，天地合，乃敢與君絕。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC4_TRIG">
+			<Text>與 8 個[ICON_CITY_STATE]城邦[ICON_INFLUENCE]結盟</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC4_A_PHRASE">
+			<Text>山盟海誓</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC4_B_PHRASE">
+			<Text>信義相孚</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC4_A_TIP">
+			<Text>山盟海誓[NEWLINE][ICON_INFLUENCE] 各城邦影響力 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC4_B_TIP">
+			<Text>信義相孚[NEWLINE][ICON_GOLD] 金錢 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC5_POEMNAME">
+			<Text>空見蒲桃入</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC5_TITLE">
+			<Text>貳師伐大宛</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC5_ERA">
+			<Text>太初</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC5_SRC">
+			<Text>唐·李頎·古從軍行</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC5_POEM">
+			<Text>年年戰骨埋荒外，[NEWLINE]空見蒲桃入漢家。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC5_TRIG">
+			<Text>擊殺 40 個敵方單位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC5_A_PHRASE">
+			<Text>遠征大宛</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC5_B_PHRASE">
+			<Text>取其天馬</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC5_A_TIP">
+			<Text>遠征大宛[NEWLINE][ICON_HAN_WAR]戰功 +5</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TC5_B_TIP">
+			<Text>取其天馬[NEWLINE]贈送「烏孫弓騎兵」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH1_POEMNAME">
+			<Text>隴上羊歸時</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH1_TITLE">
+			<Text>蘇武牧北海</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH1_ERA">
+			<Text>天漢</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH1_SRC">
+			<Text>唐·温庭筠·蘇武廟</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH1_POEM">
+			<Text>雲邊雁斷胡天月，[NEWLINE]隴上羊歸塞草煙。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH1_TRIG">
+			<Text>擁有 9 個[ICON_INFLUENCE]同盟[ICON_CITY_STATE]城邦</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH1_A_PHRASE">
+			<Text>持節不屈</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH1_B_PHRASE">
+			<Text>符節歸漢</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH1_A_TIP">
+			<Text>持節不屈[NEWLINE][ICON_INFLUENCE] 各城邦影響力 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH1_B_TIP">
+			<Text>符節歸漢[NEWLINE][ICON_HAN_RELIC]寶物「蘇武持節」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH2_POEMNAME">
+			<Text>徑萬里度沙</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH2_TITLE">
+			<Text>李陵降匈奴</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH2_ERA">
+			<Text>天漢</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH2_SRC">
+			<Text>漢·李陵·別歌</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH2_POEM">
+			<Text>徑萬里兮度沙漠，[NEWLINE]為君將兮奮匈奴。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH2_TRIG">
+			<Text>累計損失 16 個單位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH2_A_PHRASE">
+			<Text>力戰窮沙</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH2_B_PHRASE">
+			<Text>贖還離散</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH2_A_TIP">
+			<Text>力戰窮沙[NEWLINE][ICON_HAN_WAR]戰功 +3</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH2_B_TIP">
+			<Text>贖還離散[NEWLINE]贈送「佽飛射士」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH3_POEMNAME">
+			<Text>獨留青冢在</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH3_TITLE">
+			<Text>昭君出塞外</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH3_ERA">
+			<Text>天漢</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH3_SRC">
+			<Text>唐·杜甫·詠懷古蹟</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH3_POEM">
+			<Text>一去紫台連朔漠，[NEWLINE]獨留青冢向黃昏。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH3_TRIG">
+			<Text>達成停戰 1 次</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH3_A_PHRASE">
+			<Text>出塞和親</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH3_B_PHRASE">
+			<Text>保塞請盟</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH3_A_TIP">
+			<Text>出塞和親[NEWLINE][ICON_INFLUENCE] 各城邦影響力 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH3_B_TIP">
+			<Text>保塞請盟[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH4_POEMNAME">
+			<Text>薤上露易晞</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH4_TITLE">
+			<Text>王公輓歌起</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH4_ERA">
+			<Text>天漢</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH4_SRC">
+			<Text>漢樂府·薤露</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH4_POEM">
+			<Text>薤上露，何易晞！[NEWLINE]露晞明朝更復落，人死一去何時歸。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH4_TRIG">
+			<Text>累計損失 25 個單位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH4_A_PHRASE">
+			<Text>輓歌送葬</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH4_B_PHRASE">
+			<Text>歲時奉祀</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH4_A_TIP">
+			<Text>輓歌送葬[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TH4_B_TIP">
+			<Text>歲時奉祀[NEWLINE][ICON_HAN_RELIC]寶物「玉匣金縷」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS1_POEMNAME">
+			<Text>吾家嫁我兮</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS1_TITLE">
+			<Text>細君嫁烏孫</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS1_ERA">
+			<Text>太始</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS1_SRC">
+			<Text>漢·劉細君·悲愁歌</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS1_POEM">
+			<Text>吾家嫁我兮天一方，[NEWLINE]遠託異國兮烏孫王。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS1_TRIG">
+			<Text>達成停戰 3 次</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS1_A_PHRASE">
+			<Text>遠嫁烏孫</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS1_B_PHRASE">
+			<Text>設祠望鄉</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS1_A_TIP">
+			<Text>遠嫁烏孫[NEWLINE][ICON_INFLUENCE] 各城邦影響力 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS1_B_TIP">
+			<Text>設祠望鄉[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS2_POEMNAME">
+			<Text>新裂齊紈素</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS2_TITLE">
+			<Text>班婕妤退居</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS2_ERA">
+			<Text>太始</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS2_SRC">
+			<Text>漢·班婕妤·怨歌行</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS2_POEM">
+			<Text>新裂齊紈素，鮮潔如霜雪。[NEWLINE]裁為合歡扇，團團似明月。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS2_TRIG">
+			<Text>政策數 ≥ 8</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS2_A_PHRASE">
+			<Text>紈扇題詩</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS2_B_PHRASE">
+			<Text>照鏡懷人</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS2_A_TIP">
+			<Text>紈扇題詩[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS2_B_TIP">
+			<Text>照鏡懷人[NEWLINE][ICON_HAN_RELIC]寶物「長信宮燈」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS3_POEMNAME">
+			<Text>是邪非邪否</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS3_TITLE">
+			<Text>李夫人之殤</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS3_ERA">
+			<Text>太始</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS3_SRC">
+			<Text>漢·漢武帝·李夫人歌</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS3_POEM">
+			<Text>是邪非邪？立而望之，[NEWLINE]偏何姍姍其來遲。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS3_TRIG">
+			<Text>[ICON_GREAT_PEOPLE]偉人數 ≥ 6</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS3_A_PHRASE">
+			<Text>圖其形貌</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS3_B_PHRASE">
+			<Text>招魂致祭</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS3_A_TIP">
+			<Text>圖其形貌[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS3_B_TIP">
+			<Text>招魂致祭[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS4_POEMNAME">
+			<Text>有所思海南</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS4_TITLE">
+			<Text>相思隔山海</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS4_ERA">
+			<Text>太始</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS4_SRC">
+			<Text>漢樂府·有所思</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS4_POEM">
+			<Text>有所思，乃在大海南。[NEWLINE]何用問遺君，雙珠玳瑁簪。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS4_TRIG">
+			<Text>與 10 個[ICON_CITY_STATE]城邦[ICON_INFLUENCE]結盟</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS4_A_PHRASE">
+			<Text>投珠贈遠</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS4_B_PHRASE">
+			<Text>燒之揚灰</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS4_A_TIP">
+			<Text>投珠贈遠[NEWLINE][ICON_INFLUENCE] 各城邦影響力 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS4_B_TIP">
+			<Text>燒之揚灰[NEWLINE][ICON_GOLDEN_AGE] 黃金時代 +6 回合</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS5_POEMNAME">
+			<Text>飛燕倚新妝</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS5_TITLE">
+			<Text>趙飛燕入宮</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS5_ERA">
+			<Text>太始</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS5_SRC">
+			<Text>唐·李白·清平調</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS5_POEM">
+			<Text>借問漢宮誰得似，[NEWLINE]可憐飛燕倚新妝。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS5_TRIG">
+			<Text>[ICON_GREAT_PEOPLE]偉人數 ≥ 12</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS5_A_PHRASE">
+			<Text>掌上起舞</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS5_B_PHRASE">
+			<Text>寵冠六宮</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS5_A_TIP">
+			<Text>掌上起舞[NEWLINE][ICON_GOLD] 金錢 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_TS5_B_TIP">
+			<Text>寵冠六宮[NEWLINE][ICON_GREAT_ARTIST] 大藝術家點 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH1_POEMNAME">
+			<Text>瓠子決兮時</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH1_TITLE">
+			<Text>瓠子治黃河</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH1_ERA">
+			<Text>徵和</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH1_SRC">
+			<Text>漢·漢武帝·瓠子歌</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH1_POEM">
+			<Text>瓠子決兮將奈何，[NEWLINE]皓皓旰旰兮閭殫為河。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH1_TRIG">
+			<Text>擁有 9 座城市</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH1_A_PHRASE">
+			<Text>負薪塞河</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH1_B_PHRASE">
+			<Text>沉璧禱神</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH1_A_TIP">
+			<Text>負薪塞河[NEWLINE][ICON_FOOD] 首都人口 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH1_B_TIP">
+			<Text>沉璧禱神[NEWLINE]首都贈送「引水渠」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH2_POEMNAME">
+			<Text>日月星辰和</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH2_TITLE">
+			<Text>柏梁台聯句</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH2_ERA">
+			<Text>徵和</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH2_SRC">
+			<Text>漢·漢武帝·柏梁台詩</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH2_POEM">
+			<Text>日月星辰和四時，[NEWLINE]驂駕駟馬從梁來。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH2_TRIG">
+			<Text>政策數 ≥ 12</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH2_A_PHRASE">
+			<Text>君臣聯句</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH2_B_PHRASE">
+			<Text>登台賦詩</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH2_A_TIP">
+			<Text>君臣聯句[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH2_B_TIP">
+			<Text>登台賦詩[NEWLINE][ICON_GOLD] 金錢 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH3_POEMNAME">
+			<Text>涉江採芙蓉</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH3_TITLE">
+			<Text>採芳寄所思</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH3_ERA">
+			<Text>徵和</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH3_SRC">
+			<Text>古詩十九首·涉江採芙蓉</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH3_POEM">
+			<Text>涉江採芙蓉，蘭澤多芳草。[NEWLINE]採之慾遺誰，所思在遠道。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH3_TRIG">
+			<Text>擁有 12 座城市</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH3_A_PHRASE">
+			<Text>涉江採芳</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH3_B_PHRASE">
+			<Text>遺所思兮</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH3_A_TIP">
+			<Text>涉江採芳[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH3_B_TIP">
+			<Text>遺所思兮[NEWLINE][ICON_GOLD] 金錢 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH4_POEMNAME">
+			<Text>迢迢牽牛星</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH4_TITLE">
+			<Text>牛女隔銀河</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH4_ERA">
+			<Text>徵和</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH4_SRC">
+			<Text>古詩十九首·迢迢牽牛星</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH4_POEM">
+			<Text>迢迢牽牛星，皎皎河漢女。[NEWLINE]纖纖擢素手，札札弄機杼。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH4_TRIG">
+			<Text>[ICON_GREAT_PEOPLE]偉人數 ≥ 20</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH4_A_PHRASE">
+			<Text>河漢迢迢</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH4_B_PHRASE">
+			<Text>鵲橋相會</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH4_A_TIP">
+			<Text>河漢迢迢[NEWLINE][ICON_GREAT_WRITER] 大作家點 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH4_B_TIP">
+			<Text>鵲橋相會[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH5_POEMNAME">
+			<Text>史家之絕唱</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH5_TITLE">
+			<Text>司馬遷著書</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH5_ERA">
+			<Text>徵和</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH5_SRC">
+			<Text>魯迅·漢文學史綱要</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH5_POEM">
+			<Text>史家之絕唱，[NEWLINE]無韻之離騷。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH5_TRIG">
+			<Text>政策數 ≥ 16</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH5_A_PHRASE">
+			<Text>忍辱著書</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH5_B_PHRASE">
+			<Text>藏之名山</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH5_A_TIP">
+			<Text>忍辱著書[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_ZH5_B_TIP">
+			<Text>藏之名山[NEWLINE][ICON_RESEARCH] 科技 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY1_POEMNAME">
+			<Text>白圭之玷也</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY1_TITLE">
+			<Text>輪台罪己詔</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY1_ERA">
+			<Text>後元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY1_SRC">
+			<Text>詩經·大雅·抑</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY1_POEM">
+			<Text>白圭之玷，尚可磨也；[NEWLINE]斯言之玷，不可為也。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY1_TRIG">
+			<Text>進入後元紀年</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY1_A_PHRASE">
+			<Text>深陳既往</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY1_B_PHRASE">
+			<Text>藏詔秘府</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY1_A_TIP">
+			<Text>深陳既往[NEWLINE][ICON_GOLDEN_AGE] 黃金時代 +6 回合</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY1_B_TIP">
+			<Text>藏詔秘府[NEWLINE][ICON_FOOD] 首都人口 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY2_POEMNAME">
+			<Text>行行重行行</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY2_TITLE">
+			<Text>遊子遠別離</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY2_ERA">
+			<Text>後元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY2_SRC">
+			<Text>古詩十九首·行行重行行</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY2_POEM">
+			<Text>行行重行行，與君生別離。[NEWLINE]相去萬餘里，各在天一涯。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY2_TRIG">
+			<Text>累計損失 30 個單位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY2_A_PHRASE">
+			<Text>遠道相思</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY2_B_PHRASE">
+			<Text>資遣歸鄉</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY2_A_TIP">
+			<Text>遠道相思[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY2_B_TIP">
+			<Text>資遣歸鄉[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY3_POEMNAME">
+			<Text>青青河畔草</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY3_TITLE">
+			<Text>思婦望遠人</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY3_ERA">
+			<Text>後元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY3_SRC">
+			<Text>古詩十九首·青青河畔草</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY3_POEM">
+			<Text>青青河畔草，鬱郁園中柳。[NEWLINE]盈盈樓上女，皎皎當窗牖。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY3_TRIG">
+			<Text>首都[ICON_CITIZEN]人口 ≥ 20</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY3_A_PHRASE">
+			<Text>登樓遠望</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY3_B_PHRASE">
+			<Text>園柳鬱青</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY3_A_TIP">
+			<Text>登樓遠望[NEWLINE][ICON_FOOD] 首都人口 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY3_B_TIP">
+			<Text>園柳鬱青[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY4_POEMNAME">
+			<Text>西北有高樓</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY4_TITLE">
+			<Text>知音何處尋</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY4_ERA">
+			<Text>後元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY4_SRC">
+			<Text>古詩十九首·西北有高樓</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY4_POEM">
+			<Text>西北有高樓，上與浮雲齊。[NEWLINE]上有絃歌聲，音響一何悲。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY4_TRIG">
+			<Text>擁有 4 座世界奇觀</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY4_A_PHRASE">
+			<Text>絃歌感人</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY4_B_PHRASE">
+			<Text>知音難遇</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY4_A_TIP">
+			<Text>絃歌感人[NEWLINE][ICON_CULTURE] 文化 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY4_B_TIP">
+			<Text>知音難遇[NEWLINE][ICON_GREAT_MUSICIAN] 大音樂家點 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY5_POEMNAME">
+			<Text>淚下一何翩</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY5_TITLE">
+			<Text>鈎弋夫人死</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY5_ERA">
+			<Text>後元</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY5_SRC">
+			<Text>漢樂府·婦病行</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY5_POEM">
+			<Text>當言未及得言，[NEWLINE]不知淚下一何翩翩。</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY5_TRIG">
+			<Text>[ICON_GREAT_PEOPLE]偉人數 ≥ 24</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY5_A_PHRASE">
+			<Text>立其子嗣</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY5_B_PHRASE">
+			<Text>賜死雲陽</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY5_A_TIP">
+			<Text>立其子嗣[NEWLINE][ICON_PEACE] 信仰 +#N#</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_HY5_B_TIP">
+			<Text>賜死雲陽[NEWLINE][ICON_HAN_RELIC]寶物「王莽頭」</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_LOCKED">
+			<Text>尚不可用</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_EVT_EARLY">
+			<Text>提前達成 · 該[ICON_HAN_CHRON]紀年進度 +1</Text>
+		</Row>
+	</Language_zh_Hant_HK>
+</GameData>

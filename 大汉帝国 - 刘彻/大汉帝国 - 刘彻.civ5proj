@@ -110,7 +110,17 @@
       <Action>
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
+        <FileName>XML/Text/Han_Text_zh_Hant_HK.xml</FileName>
+      </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
         <FileName>XML/Text/Han_Division_zh_CN.xml</FileName>
+      </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>XML/Text/Han_Division_zh_Hant_HK.xml</FileName>
       </Action>
       <Action>
         <Set>OnModActivated</Set>
@@ -182,10 +192,20 @@
         <Type>UpdateDatabase</Type>
         <FileName>XML/Text/Han_Merit_Text_zh_CN.xml</FileName>
       </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>XML/Text/Han_Merit_Text_zh_Hant_HK.xml</FileName>
+      </Action>
     <Action>
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
         <FileName>XML/Text/Han_Merit_Labels_zh_CN.xml</FileName>
+      </Action>
+    <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>XML/Text/Han_Merit_Labels_zh_Hant_HK.xml</FileName>
       </Action>
     <Action>
       <Set>OnModActivated</Set>
@@ -205,6 +225,11 @@
       <Action>
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
+        <FileName>XML/Text/Han_Chronicle_Text_zh_Hant_HK.xml</FileName>
+      </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
         <FileName>XML/Text/Han_Chronicle_Text_en_US.xml</FileName>
       </Action>
       <Action>
@@ -217,10 +242,20 @@
         <Type>UpdateDatabase</Type>
         <FileName>XML/Text/Han_Overview_Text_zh_CN.xml</FileName>
       </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>XML/Text/Han_Overview_Text_zh_Hant_HK.xml</FileName>
+      </Action>
     <Action>
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
         <FileName>XML/Text/Han_Relics_Text_zh_CN.xml</FileName>
+      </Action>
+    <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>XML/Text/Han_Relics_Text_zh_Hant_HK.xml</FileName>
       </Action>
     <Action>
         <Set>OnModActivated</Set>
@@ -231,6 +266,11 @@
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
         <FileName>XML/Text/Han_Events_Text_zh_CN.xml</FileName>
+      </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>XML/Text/Han_Events_Text_zh_Hant_HK.xml</FileName>
       </Action>
       <Action>
         <Set>OnModActivated</Set>
@@ -1294,6 +1334,10 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
+    <Content Include="XML\Text\Han_Text_zh_Hant_HK.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
     <Content Include="XML\Units\Han_Projects.xml">
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
@@ -1342,7 +1386,15 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
+    <Content Include="XML\Text\Han_Merit_Labels_zh_Hant_HK.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
     <Content Include="XML\Text\Han_Merit_Text_zh_CN.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+    <Content Include="XML\Text\Han_Merit_Text_zh_Hant_HK.xml">
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
@@ -1350,6 +1402,9 @@
       <SubType>Xml</SubType>
     </Content>
     <Content Include="XML\Text\Han_Division_zh_CN.xml">
+      <SubType>Xml</SubType>
+    </Content>
+    <Content Include="XML\Text\Han_Division_zh_Hant_HK.xml">
       <SubType>Xml</SubType>
     </Content>
     <Content Include="XML\Text\Han_Merit_Text_en_US.xml">
@@ -1632,7 +1687,15 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
+    <Content Include="XML\Text\Han_Relics_Text_zh_Hant_HK.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
     <Content Include="XML\Text\Han_Overview_Text_zh_CN.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="XML\Text\Han_Overview_Text_zh_Hant_HK.xml">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
@@ -1645,6 +1708,10 @@
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
 <Content Include="XML\Text\Han_Events_Text_zh_CN.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+<Content Include="XML\Text\Han_Events_Text_zh_Hant_HK.xml">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
@@ -1673,6 +1740,10 @@
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
     <Content Include="XML\Text\Han_Chronicle_Text_zh_CN.xml">
+      <SubType>Xml</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+    <Content Include="XML\Text\Han_Chronicle_Text_zh_Hant_HK.xml">
       <SubType>Xml</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
