@@ -12,7 +12,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_QUOTE">
-			<Text>收藏汉家三件国宝：赤帝子斩蛇剑、王莽头、受命于天玺。</Text>
+			<Text>[NEWLINE][TAB][TAB]收藏汉家三件国宝：赤帝子斩蛇剑、王莽头、受命于天玺。[NEWLINE][TAB]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_HELP">
@@ -100,7 +100,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_QUOTE">
-			<Text>收藏武帝开边四件信物：苏武持节、铜虎符、祭天金人、泗水捞鼎。</Text>
+			<Text>[NEWLINE][TAB][TAB]收藏武帝开边四件信物：苏武持节、铜虎符、祭天金人、泗水捞鼎。[NEWLINE][TAB]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_HELP">
@@ -120,7 +120,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_QUOTE">
-			<Text>收藏汉家三件御用器物：素纱襌衣、长信宫灯、玉匣金缕。</Text>
+			<Text>[NEWLINE][TAB][TAB]收藏汉家三件御用器物：素纱襌衣、长信宫灯、玉匣金缕。[NEWLINE][TAB]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_HELP">

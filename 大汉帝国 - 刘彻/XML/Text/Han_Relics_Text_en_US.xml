@@ -11,7 +11,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_QUOTE">
-			<Text>Three Han treasures: the Serpent-Slaying Sword, the head of Wang Mang, and the Seal of the Mandate of Heaven.</Text>
+			<Text>[NEWLINE][TAB][TAB]Three Han treasures: the Serpent-Slaying Sword, the head of Wang Mang, and the Seal of the Mandate of Heaven.[NEWLINE][TAB]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_MIFU_HELP">
@@ -31,7 +31,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_QUOTE">
-			<Text>Four tokens of Emperor Wu's frontier campaigns: Su Wu's staff, the bronze tiger tally, the gilded heaven-offering statue, and the cauldron from the Si River.</Text>
+			<Text>[NEWLINE][TAB][TAB]Four tokens of Emperor Wu's frontier campaigns: Su Wu's staff, the bronze tiger tally, the gilded heaven-offering statue, and the cauldron from the Si River.[NEWLINE][TAB]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_QILIN_HELP">
@@ -51,7 +51,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_QUOTE">
-			<Text>Three imperial artifacts: the plain silk gauze robe, the Changxin Palace lamp, and the jade shroud sewn with gold thread.</Text>
+			<Text>[NEWLINE][TAB][TAB]Three imperial artifacts: the plain silk gauze robe, the Changxin Palace lamp, and the jade shroud sewn with gold thread.[NEWLINE][TAB]</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_HAN_SHANGFANG_HELP">
