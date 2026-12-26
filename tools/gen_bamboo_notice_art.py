@@ -2,8 +2,8 @@
 """Generate the bamboo-slip HUD event notice image set (pure images, no text).
 
 Assets (UI/Art/Notice):
-  HanEventNotice_BambooRolled.dds      44x44  rolled bamboo bundle (collapsed icon)
-  HanEventNotice_BambooRolledHot.dds   44x44  brighter hover variant
+  HanEventNotice_BambooRolled.dds      28x72  upright rolled bamboo cylinder (left end of the scroll)
+  HanEventNotice_BambooRolledHot.dds   28x72  brighter hover variant
   HanEventNotice_BambooSlat1..5.dds    20x64  five slices of the unrolled bamboo mat
   HanEventNotice_Arrow.dds             16x24  golden chevron (click hint)
 
@@ -80,7 +80,7 @@ def make_arrow(size=(16, 24)):
 
 
 def preview(rolled, hot, slats, arrow):
-    W, H = 640, 330
+    W, H = 660, 390
     bg = Image.new("RGBA", (W, H), (14, 18, 17, 255))
     d = ImageDraw.Draw(bg)
 
@@ -93,37 +93,26 @@ def preview(rolled, hot, slats, arrow):
             img = read_rgba(os.path.join(OUT, "HanEventNotice_Digit%s.dds" % ch))
             bg.alpha_composite(img, (x + i * 13, y))
 
-    # mock HUD
-    d.rounded_rectangle((40, 24, 330, 112), radius=6, fill=(24, 22, 19, 255), outline=(150, 122, 72, 255), width=1)
-    d.text((52, 42), "HAN CHRONICLE HUD (mock)", fill=(180, 160, 120, 255))
-    # collapsed tab attached right
-    x0 = 330
-    tab(x0, 24, 68, 88)
-    bg.alpha_composite(rolled, (x0 + 5, 24 + 22))
-    digits(x0 + 52, 24 + 34, "2")
+    def frame(y, label, n_slats, arrow_on):
+        # mock HUD
+        d.rounded_rectangle((40, y, 330, y + 88), radius=6, fill=(24, 22, 19, 255), outline=(150, 122, 72, 255), width=1)
+        d.text((52, y + 34), "HAN CHRONICLE HUD (mock)", fill=(180, 160, 120, 255))
+        d.text((40, y - 15), label, fill=(150, 150, 140, 255))
+        w = 56 + n_slats * 20 + (24 if arrow_on else 0)
+        x = 330
+        tab(x, y, w, 88)
+        bg.alpha_composite(rolled, (x + 4, y + 8))
+        sx = x + 36
+        for i in range(n_slats):
+            bg.alpha_composite(slats[i], (sx + i * 20, y + 12))
+        dx = sx + n_slats * 20 + 4
+        digits(dx, y + 34, "2")
+        if arrow_on:
+            bg.alpha_composite(arrow, (dx + 14 + 4, y + 32))
 
-    # expanded tab
-    y2 = 170
-    d.rounded_rectangle((40, y2, 330, y2 + 88), radius=6, fill=(24, 22, 19, 255), outline=(150, 122, 72, 255), width=1)
-    d.text((52, y2 + 18), "expanded on hover", fill=(180, 160, 120, 255))
-    x1 = 330
-    w_exp = 212
-    tab(x1, y2, w_exp, 88)
-    bg.alpha_composite(rolled, (x1 + 5, y2 + 22))
-    digits(x1 + 52, y2 + 34, "2")
-    sx = x1 + 74
-    for i, s in enumerate(slats):
-        bg.alpha_composite(s, (sx + i * 20, y2 + 12))
-    bg.alpha_composite(arrow, (sx + 100 + 12, y2 + 32))
-
-    # mid-unroll frame
-    y3 = 270
-    d.text((40, y3 - 8), "unrolling (mid-animation):", fill=(150, 150, 140, 255))
-    x2 = 250
-    tab(x2, y3, 110, 46)
-    bg.alpha_composite(rolled.resize((32, 32), Image.LANCZOS), (x2 + 5, y3 + 7))
-    for i in range(2):
-        bg.alpha_composite(slats[i], (x2 + 42 + i * 20, y3 - 9))
+    frame(34, "collapsed: only the rolled bamboo cylinder + count", 0, False)
+    frame(150, "hovering: bamboo slips unfurl to the right", 2, False)
+    frame(266, "expanded: full mat, count + arrow at the unrolled end", 5, True)
 
     out = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "Archive", "闪退", "_diag", "bamboo_notice_preview.png")
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -133,8 +122,8 @@ def preview(rolled, hot, slats, arrow):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    # rolled bundle: AI bbox 109..918 x 163..808
-    rolled = cutout(ROLLED_SRC, (108, 162, 919, 809), (44, 44))
+    # upright rolled cylinder: AI bbox 333..654 x 33..981; fit to 28x72
+    rolled = cutout(ROLLED_SRC, (332, 32, 655, 982), (28, 72))
     arr = np.array(rolled, dtype=np.float32)
     hot_arr = np.clip(arr[..., :3] * 1.13 + np.array([10, 7, 0], np.float32), 0, 255)
     hot = Image.fromarray(np.dstack([hot_arr, arr[..., 3]]).astype(np.uint8), "RGBA")
@@ -148,7 +137,7 @@ def main():
     for i, s in enumerate(slats, 1):
         write_dds_rgba(os.path.join(OUT, "HanEventNotice_BambooSlat%d.dds" % i), np.array(s))
     write_dds_rgba(os.path.join(OUT, "HanEventNotice_Arrow.dds"), np.array(arrow))
-    print("wrote BambooRolled/Hot 44x44, Slat1..5 20x64, Arrow 16x24")
+    print("wrote BambooRolled/Hot 28x72, Slat1..5 20x64, Arrow 16x24")
     preview(rolled, hot, slats, arrow)
 
 
