@@ -158,6 +158,9 @@ def validate_build(variant):
     notice_art = list((BUILD / "UI" / "Art" / "Notice").glob("*.dds")) if (BUILD / "UI" / "Art" / "Notice").exists() else []
     assert notice, "HUD event notice missing in build"
     assert len(notice_art) == 12, len(notice_art)
+    assert (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_BambooFrames.dds").is_file()
+    notice_lua = (BUILD / "UI" / "HanEventNotice.lua").read_text(encoding="utf-8", errors="ignore")
+    assert "SetTextureOffsetVal" in notice_lua and "Scroll:SetSizeVal" not in notice_lua
     if variant == "image":
         assert not probe, "image variant must not carry probe"
         assert len(imgs) == 957, len(imgs)

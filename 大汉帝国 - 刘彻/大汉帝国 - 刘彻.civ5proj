@@ -1901,7 +1901,7 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Art\Notice\HanEventNotice_BambooScroll.dds">
+    <Content Include="UI\Art\Notice\HanEventNotice_BambooFrames.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
