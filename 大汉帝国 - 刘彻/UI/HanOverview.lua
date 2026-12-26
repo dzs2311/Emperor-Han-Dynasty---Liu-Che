@@ -920,18 +920,31 @@ local function RenderScrollPage()
 	local totalAll, totalDone, totalPts = 0, 0, 0
 	local LIST = HanEventsData.LIST or {}
 
-	for era = 0, SCROLL_ERA_COUNT - 1 do
-		-- ---------- 该纪年的事件 ----------
-		local evs = {}
-		for _, ev in ipairs(LIST) do
-			if ev.era == era then evs[#evs + 1] = ev end
+	-- 已发生的事件按「实际达成纪年」（年表 tier）归段；未发生的仍按事件归属纪年（ev.era）展示。
+	-- 触发与纪年解耦后，事件可能提前或延后达成；若仍按 ev.era 硬分组，会出现
+	-- 「元光事件在回合 2 就已完成，却排在元光段」这种与纪年对不上的观感。
+	local doneByEra, undoneByEra = {}, {}
+	for _, ev in ipairs(LIST) do
+		if done[ev.id] then
+			local logE = logById[ev.id]
+			local actual = tonumber(logE and logE.tier)
+			if actual == nil then actual = ev.era end
+			actual = math.max(0, math.min(SCROLL_ERA_COUNT - 1, actual))
+			doneByEra[actual] = doneByEra[actual] or {}
+			doneByEra[actual][#doneByEra[actual] + 1] = { ev = ev, logE = logE }
+		else
+			undoneByEra[ev.era] = undoneByEra[ev.era] or {}
+			undoneByEra[ev.era][#undoneByEra[ev.era] + 1] = ev
 		end
+	end
 
-		local nDone = 0
-		for _, ev in ipairs(evs) do
-			if done[ev.id] then nDone = nDone + 1 end
-		end
-		totalAll = totalAll + #evs
+	for era = 0, SCROLL_ERA_COUNT - 1 do
+		-- ---------- 本纪年段：实际在此纪年达成的事件 + 归属此纪年但尚未发生的事件 ----------
+		local doneHere = doneByEra[era] or {}
+		local undoneHere = undoneByEra[era] or {}
+		local nDone = #doneHere
+		local nAll = nDone + #undoneHere
+		totalAll = totalAll + nAll
 		totalDone = totalDone + nDone
 
 		-- ---------- 纪年横幅 ----------
@@ -944,7 +957,7 @@ local function RenderScrollPage()
 			head.ScEraTh:SetText(T("TXT_KEY_HAN_SCROLL_TH_FMT", tierInfo.threshold or 0))
 		end)
 		pcall(function()
-			head.ScEraCnt:SetText(T("TXT_KEY_HAN_SCROLL_CNT_FMT", nDone, #evs))
+			head.ScEraCnt:SetText(T("TXT_KEY_HAN_SCROLL_CNT_FMT", nDone, nAll))
 		end)
 		pcall(function()
 			head.ScEraBar:SetColor(era == curTier and Vector4(0.94, 0.78, 0.42, 1)
@@ -953,21 +966,30 @@ local function RenderScrollPage()
 
 		-- ---------- 已发生的记录：事件 + 功勋，按回合升序 ----------
 		local recs = {}
-		for _, ev in ipairs(evs) do
-			if done[ev.id] then
-				local logE = logById[ev.id]
-				-- 真实功勋取自年表 b 字段（0 = 正常完成 / 1 = 提前达成）
-				local pts = tonumber(logE and logE.b) or 0
-				recs[#recs + 1] = {
-					turn = (logE and logE.turn) or 0,
-					seq  = #recs + 1,
-					texture = "Han_Evt_" .. ev.id .. ".dds",
-					title = T(EvtKey(ev.id, "POEMNAME")),
-					poem  = T(EvtKey(ev.id, "POEM")),
-					pts   = pts,
-					done  = true,
-				}
+		for _, item in ipairs(doneHere) do
+			local ev, logE = item.ev, item.logE
+			-- b = 本次获得的事功（正常完成 1 / 提前达成 2；不是 0/1 标志）
+			local pts = tonumber(logE and logE.b) or 0
+			local turn = (logE and logE.turn) or 0
+			local status = T("TXT_KEY_HAN_SCROLL_TURN_FMT", turn)
+			if ev.era ~= era then
+				local origEra = T(EvtKey(ev.id, "ERA"))
+				if era < ev.era then
+					status = T("TXT_KEY_HAN_SCROLL_EARLY_FMT", origEra, turn)
+				else
+					status = T("TXT_KEY_HAN_SCROLL_LATE_FMT", origEra, turn)
+				end
 			end
+			recs[#recs + 1] = {
+				turn = turn,
+				seq  = #recs + 1,
+				texture = "Han_Evt_" .. ev.id .. ".dds",
+				title = T(EvtKey(ev.id, "POEMNAME")),
+				poem  = T(EvtKey(ev.id, "POEM")),
+				pts   = pts,
+				done  = true,
+				status = status,
+			}
 		end
 
 		for _, e in ipairs(logByEra[era] or {}) do
@@ -1013,22 +1035,22 @@ local function RenderScrollPage()
 			return (x.seq or 0) < (y.seq or 0)
 		end)
 		for _, r in ipairs(recs) do
-			r.status = T("TXT_KEY_HAN_SCROLL_TURN_FMT", r.turn)
+			if r.status == nil then
+				r.status = T("TXT_KEY_HAN_SCROLL_TURN_FMT", r.turn)
+			end
 		end
 
 		-- ---------- 未发生的事件：排在后面，压暗 + 触发条件 ----------
 		local cards = {}
 		for _, r in ipairs(recs) do cards[#cards + 1] = r end
-		for _, ev in ipairs(evs) do
-			if not done[ev.id] then
-				cards[#cards + 1] = {
-					texture = "Han_Evt_" .. ev.id .. ".dds",
-					title = T(EvtKey(ev.id, "POEMNAME")),
-					trig  = T(EvtKey(ev.id, "TRIG")),
-					pts   = 0,
-					done  = false,
-				}
-			end
+		for _, ev in ipairs(undoneHere) do
+			cards[#cards + 1] = {
+				texture = "Han_Evt_" .. ev.id .. ".dds",
+				title = T(EvtKey(ev.id, "POEMNAME")),
+				trig  = T(EvtKey(ev.id, "TRIG")),
+				pts   = 0,
+				done  = false,
+			}
 		end
 
 		-- ---------- 一行两张 ----------

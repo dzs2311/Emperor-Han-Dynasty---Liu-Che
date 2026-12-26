@@ -20,18 +20,17 @@
        分隔线   344
        甲       356..390
        乙       402..436
-       提示行   442..460     （仅提前达成时显示）
-       底部留白 34px（面板下沿是厚框，留少了会贴着乙按钮）
+       提示行   450..468     （仅提前达成时显示；与乙按钮留 14px）
+       底部留白 26px（面板下沿是厚框，留少了会贴着乙按钮）
 
-     「提前达成」提示：Anchor="C,B" Offset 0,2 —— 贴在面板内侧底边，
-     与乙按钮底边（450）之间留 18px 里的一点点，默认隐藏不占视觉空间。
+     「提前达成」提示：Anchor="C,T"，紧跟乙按钮下方 14px，默认隐藏不占视觉空间。
 -->
 <Context>
 
 	<Box Style="BGBlock_ClearTopBar"/>
 
-	<!-- 面板高度由 HanEvents.lua 按诗句行数设置；默认按中文两行（480）布局 -->
-	<Grid ID="Panel" Size="560,480" Anchor="C,C" Offset="0,0" Style="Grid9DetailFive140" ConsumeMouse="1">
+	<!-- 面板高度由 HanEvents.lua 按诗句行数设置；默认按中文两行（494）布局 -->
+	<Grid ID="Panel" Size="560,494" Anchor="C,C" Offset="0,0" Style="Grid9DetailFive140" ConsumeMouse="1">
 
 		<!-- 顶部徽记座 -->
 		<Image Anchor="C,T" AnchorSide="I.O" Size="256,64" Offset="0,-14"
@@ -91,8 +90,8 @@
 			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Gray_Chat"/>
 		</GridButton>
 
-		<!-- 提前达成提示：紧跟乙按钮下方 6px，与按钮同宽居中，默认隐藏 -->
-		<Label ID="EarlyHint" Anchor="C,T" Offset="0,442" Size="440,18" Hidden="True"
+		<!-- 提前达成提示：紧跟乙按钮下方 14px，与按钮同宽居中，默认隐藏 -->
+		<Label ID="EarlyHint" Anchor="C,T" Offset="0,450" Size="440,18" Hidden="True"
 		       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
 
 	</Grid>

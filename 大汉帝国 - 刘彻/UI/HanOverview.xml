@@ -249,7 +249,7 @@
 				<Box ID="ScDimL" Anchor="L,T" Offset="0,0" Size="440,176" Color="0,0,0,150" Hidden="True"/>
 				<Box ID="ScVeilL" Anchor="L,T" Offset="0,98" Size="440,78" Color="0,0,0,185"/>
 				<Label ID="ScPtsL" Anchor="L,T" Offset="10,8" Size="90,18" ColorSet="Beige_Black"/>
-				<Label ID="ScStL" Anchor="R,T" Offset="10,8" Size="120,18" ColorSet="Beige_Black_Alpha"/>
+				<Label ID="ScStL" Anchor="R,T" Offset="10,8" Size="260,18" ColorSet="Beige_Black_Alpha"/>
 				<Label ID="ScNameL" Anchor="L,T" Offset="12,120" Size="416,20" Font="TwCenMT16"
 				       ColorSet="Beige_Black"/>
 				<Label ID="ScPoemL" Anchor="L,T" Offset="12,142" Size="416,30" WrapWidth="412"
@@ -262,7 +262,7 @@
 				<Box ID="ScDimR" Anchor="L,T" Offset="0,0" Size="440,176" Color="0,0,0,150" Hidden="True"/>
 				<Box ID="ScVeilR" Anchor="L,T" Offset="0,98" Size="440,78" Color="0,0,0,185"/>
 				<Label ID="ScPtsR" Anchor="L,T" Offset="10,8" Size="90,18" ColorSet="Beige_Black"/>
-				<Label ID="ScStR" Anchor="R,T" Offset="10,8" Size="120,18" ColorSet="Beige_Black_Alpha"/>
+				<Label ID="ScStR" Anchor="R,T" Offset="10,8" Size="260,18" ColorSet="Beige_Black_Alpha"/>
 				<Label ID="ScNameR" Anchor="L,T" Offset="12,120" Size="416,20" Font="TwCenMT16"
 				       ColorSet="Beige_Black"/>
 				<Label ID="ScPoemR" Anchor="L,T" Offset="12,142" Size="416,30" WrapWidth="412"

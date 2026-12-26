@@ -45,6 +45,14 @@
 			<Text>Turn {1_Num}</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_HAN_SCROLL_EARLY_FMT">
+			<Text>Early ({1_Str}) · turn {2_Num}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_LATE_FMT">
+			<Text>Orig. {1_Str} · turn {2_Num}</Text>
+		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_WU">
 			<Text>[ICON_HAN_WU]Martial rank</Text>
 		</Row>

@@ -99,6 +99,14 @@
 			<Text>第 {1_Num} 回合</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_HAN_SCROLL_EARLY_FMT">
+			<Text>提前达成 · 原属{1_Str} · 第 {2_Num} 回合</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_HAN_SCROLL_LATE_FMT">
+			<Text>原属{1_Str} · 第 {2_Num} 回合</Text>
+		</Row>
+
 		<Row Tag="TXT_KEY_HAN_CHRON_SRC_WU">
 			<Text>[ICON_HAN_WU]武功爵</Text>
 		</Row>
