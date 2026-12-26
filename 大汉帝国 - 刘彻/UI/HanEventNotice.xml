@@ -11,9 +11,9 @@
 		<!-- 竹简平铺区域（Scroll 纹理 x25..136 / y15..69）上居中显示事件标题 -->
 		<Container ID="TitleBox" Anchor="L,T" Offset="30,19" Size="108,54" Hidden="True">
 			<Label ID="Title" Anchor="C,C" Offset="0,0" WrapWidth="108" LeadingOffset="-2"
-			       Font="TwCenMT20" FontStyle="Shadow" Color0="48.24.8.255" Color1="0.0.0.140" Color2="48.24.8.255"/>
+			       Font="TwCenMT20" FontStyle="Shadow" Color0="128.20.12.255" Color1="28.10.6.150" Color2="128.20.12.255"/>
 			<Label ID="TitleEN" Anchor="C,C" Offset="0,0" WrapWidth="108" LeadingOffset="-3"
-			       Font="TwCenMT14" FontStyle="Shadow" Color0="48.24.8.255" Color1="0.0.0.140" Color2="48.24.8.255" Hidden="True"/>
+			       Font="TwCenMT14" FontStyle="Shadow" Color0="128.20.12.255" Color1="28.10.6.150" Color2="128.20.12.255" Hidden="True"/>
 		</Container>
 		<!-- 不透明 AI 书签插画（深红漆底 + 金边祥云 + 流苏），数量数字叠在书签中央 -->
 		<Image ID="Bookmark" Anchor="L,T" Offset="28,17" Size="44,54" Texture="HanEventNotice_Bookmark.dds"/>
