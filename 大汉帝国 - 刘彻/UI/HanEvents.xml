@@ -1,20 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 大汉编年 · 事件弹窗
 
-     视觉语言照抄工程内已能正常工作的两个弹窗（Han_HistEvents / HanEraChangePopup）。
-     文字全部是预烘焙的透明 DDS 贴图（HanEvtT_*.dds，见 tools/gen_han_popup_images.py）：
-     原版 Civ5 引擎不支持模组新增位图字体名，默认宋体环境的 GDI 动态字形又会在
-     0xD76D9 崩；所以弹窗正文不再经过任何 Font/Label 排版，只由 Image:SetTexture 切换。
+     视觉语言照抄工程内已能正常工作的两个弹窗
+     （Han_HistEvents.xml / HanEraChangePopup.xml）：
+       · <Context> 不带属性，颜色由各 Label 的 ColorSet 决定
+       · 外框 Grid9DetailFive140 + BGBlock_ClearTopBar + 左右侧饰
+       · 徽记座用 Top512IconTrim + CivIconBGSizes（CivIconBG 由 IconHookup 填）
+       · 标题 Style="MenuTitleCaption"，自动落进顶部绿条
+       · 按钮 GridButton + Style="BaseButton"
+       · 分隔线 bar340x2.dds（与旧弹窗同款）
+       · 不用 Label:SetColor(Vector4) 之类没有先例的方法；置灰用独立 Label 显隐
 
-     面板固定 560×494（中英文一致，诗句恒两行）。竖直节奏：
-       绿条 0..40，配图 56..232，正文图 240..336（标题/诗句/出处合成一张），
-       分隔线 344，甲 356..390，乙 402..436，底部留白到 494。
-     「提前达成」提示在面板外正下方 10px 居中，也是 Image，默认隐藏。
+     面板固定 560×494（中英文一致，诗句恒两行）。竖直节奏（自上而下）：
+       绿条     0..40
+       配图     56..232      440×176
+       事件名   240
+       诗句     268..312     （固定两行，每行 22）
+       出处     318
+       分隔线   344
+       甲       356..390
+       乙       402..436
+       底部留白 58px（面板下沿的 Grid9DetailFive140 底框会向内侵入，
+                      实测 34px 时乙按钮贴住/盖住底框；58px 是最初定稿的留白）
+
+     「提前达成」提示：放在面板外、面板底边下方 10px 居中（Anchor="C,C"，高 20）：
+       Label 顶边 = offset - 10；面板底边 = panelH/2
+       → offset = panelH/2 + 20 = 247 + 20 = 267（panelH=494）。
+     不要再把 offset 写成 panelH/2 + 10：那会让文字顶边正好贴住面板底边（0 间距）。
 -->
 <Context>
 
 	<Box Style="BGBlock_ClearTopBar"/>
 
+	<!-- 面板高度由 HanEvents.lua 按诗句行数设置；默认按中文两行（494）布局 -->
 	<Grid ID="Panel" Size="560,494" Anchor="C,C" Offset="0,0" Style="Grid9DetailFive140" ConsumeMouse="1">
 
 		<!-- 顶部徽记座 -->
@@ -28,36 +46,57 @@
 		<Box Style="MenuLeftSideTreatment"/>
 		<Box Style="MenuRightSideTreatment"/>
 
-		<!-- 诗名（顶部绿条内）：预烘焙文字贴图 500×24，居中于绿条 -->
-		<Image ID="PoemNameLabel" Anchor="C,T" Offset="0,8" Size="500,24"/>
+		<!-- 诗名 → 顶部绿条（MenuTitleCaption 自带定位，不写 Offset） -->
+		<Label ID="PoemNameLabel" Style="MenuTitleCaption"/>
 
 		<!-- 配图 440×176 -->
 		<Image ID="EventImage" Anchor="C,T" Offset="0,56" Size="440,176"/>
 
-		<!-- 正文：副标+纪名(0..22) / 诗句两行(28..72) / 出处(78..96)，全部烘进这一张 500×96 -->
-		<Image ID="BodyImage" Anchor="C,T" Offset="0,240" Size="500,96"/>
+		<!-- 事件（副标 + 纪名）-->
+		<Label ID="EventTitleLabel" Anchor="C,T" Offset="0,240" Size="500,22"
+		       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
+
+		<!-- 诗句：固定两行（中英文一致），**一行一个 Label**。
+		     多行 Label 会退化成「文本框内左对齐」，拆成单行 Label 才按锚点居中。
+		     面板高度也因此固定，不再随行数变。 -->
+		<Container ID="PoemBox" Anchor="C,T" Offset="0,268" Size="440,44">
+			<Label ID="PoemLine1" Anchor="C,T" Offset="0,0"  Size="440,22"
+			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
+			<Label ID="PoemLine2" Anchor="C,T" Offset="0,22" Size="440,22"
+			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
+		</Container>
+
+		<!-- 出处 -->
+		<Label ID="SourceLabel" Anchor="C,T" Offset="0,318" Size="440,18"
+		       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
 
 		<!-- 分隔线（正文与选项之间） -->
 		<Image ID="Divider" Anchor="C,T" Offset="0,344" Size="340,1"
 		       Texture="bar340x2.dds"/>
 
-		<!-- ============ 甲：正常/不可用各一张 440×34 透明文字图 ============ -->
+		<!-- ============ 甲：单行居中 ============ -->
 		<GridButton ID="OptionA" Anchor="C,T" Offset="0,356" Size="440,34"
 		            Style="BaseButton" ConsumeMouse="1">
-			<Image ID="OptionAPhrase" Anchor="C,C" Offset="0,0" Size="440,34"/>
-			<Image ID="OptionALock" Anchor="C,C" Offset="0,0" Size="440,34" Hidden="True"/>
+			<Label ID="OptionAPhrase" Anchor="C,C" Offset="0,-1" Size="410,24"
+			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
+			<!-- 不可用时盖同一位置的灰字，默认隐藏 -->
+			<Label ID="OptionALock" Anchor="C,C" Offset="0,-1" Size="410,24" Hidden="True"
+			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Gray_Chat"/>
 		</GridButton>
 
-		<!-- ============ 乙：正常/不可用 ============ -->
+		<!-- ============ 乙：单行居中 ============ -->
 		<GridButton ID="OptionB" Anchor="C,T" Offset="0,402" Size="440,34"
 		            Style="BaseButton" ConsumeMouse="1">
-			<Image ID="OptionBPhrase" Anchor="C,C" Offset="0,0" Size="440,34"/>
-			<Image ID="OptionBLock" Anchor="C,C" Offset="0,0" Size="440,34" Hidden="True"/>
+			<Label ID="OptionBPhrase" Anchor="C,C" Offset="0,-1" Size="410,24"
+			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black"/>
+			<Label ID="OptionBLock" Anchor="C,C" Offset="0,-1" Size="410,24" Hidden="True"
+			       Font="TwCenMT16" FontStyle="Shadow" ColorSet="Gray_Chat"/>
 		</GridButton>
 
 	</Grid>
 
-	<!-- 提前达成提示：面板外正下方 10px 居中；预烘焙文字图 560×20，默认隐藏 -->
-	<Image ID="EarlyHint" Anchor="C,C" Offset="0,267" Size="560,20" Hidden="True"/>
+	<!-- 提前达成提示：在面板外、底边下方 10px 居中，默认隐藏；不占面板内空间、不压底框 -->
+	<Label ID="EarlyHint" Anchor="C,C" Offset="0,267" Size="560,20" Hidden="True"
+	       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black"/>
 
 </Context>

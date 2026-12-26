@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
 """Build and package the two mutually-exclusive HanEvents font variants.
 
-  * 高清字体版 (font): original Label/TwCenMT popup, requires an installed baked
-    Chinese TwCenMT pack; a startup gate blocks rendering (no GDI fallback) if
-    the fonts do not cover the popup.  Does not carry the 957 text DDS files.
-  * 贴图兼容版 (image): the committed image-only popup with HanEvtT_*.dds;
-    works on default SimSun / no baked fonts.
+Default tracked source (大汉帝国 - 刘彻) = 高清字体版:
+  original Label/TwCenMT popup, startup glyph-coverage gate, no 957 text DDS.
+Backup variant (variants/events_image/UI) = 贴图兼容版:
+  image-only popup with UI/Art/Events/HanEvtT_*.dds, no baked-font requirement.
 
-The tracked source in 大汉帝国 - 刘彻 stays on the image variant.  The font
-variant overlay lives in variants/events_font/UI.  The script temporarily
-overlays each variant into the ModBuddy project, builds .civ5mod and a share
-zip, and always restores the source in a finally block.
+Both variants share the HUD event notice (UI/HanEventNotice.* + UI/Art/Notice/*)
+and all gameplay/DB/C++ logic.  This script builds the default font variant,
+temporarily overlays the image variant to build its package, then restores the
+default source in a finally block.
 
 Usage:
-  python tools/build_variants.py            # build both, deploy font variant to local MODS
-  python tools/build_variants.py --deploy none
+  python tools/build_variants.py            # build both, deploy font variant locally
+  python tools/build_variants.py --deploy image
 """
 from __future__ import annotations
 
@@ -34,7 +33,7 @@ PROJ = SRC / (MOD_NAME + ".civ5proj")
 UI = SRC / "UI"
 BUILD = ROOT / "Build" / MOD_NAME
 PACKAGES = ROOT / "Packages"
-FONT_OVERLAY = ROOT / "variants" / "events_font" / "UI"
+IMAGE_OVERLAY = ROOT / "variants" / "events_image" / "UI"
 DEFAULT_MSBUILD = r"C:\Windows\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe"
 DEFAULT_GAME = r"F:\SteamLibrary\steamapps\common\Sid Meier's Civilization V"
 DEFAULT_USER = r"E:\Documents\My Games\Sid Meier's Civilization 5"
@@ -42,8 +41,8 @@ DEFAULT_USER = r"E:\Documents\My Games\Sid Meier's Civilization 5"
 LABEL = {"image": "贴图兼容版", "font": "高清字体版"}
 README = {
     "image": (
-        "大汉帝国 - 刘彻 V11 alpha1 · 事件弹窗贴图兼容版\n"
-        "====================================================\n\n"
+        "大汉帝国 - 刘彻 V11 alpha1 · 事件弹窗贴图兼容版（备用变体）\n"
+        "============================================================\n\n"
         "本包事件弹窗的文字（诗名/标题/诗句/出处/选项/提前达成提示）使用预烘焙的透明 DDS 贴图，\n"
         "不依赖任何预烘焙中文字库，适合默认宋体、未安装 UIScale/CivVUIScale-CJK 的玩家。\n\n"
         "特点：\n"
@@ -53,8 +52,8 @@ README = {
         "与「高清字体版」互斥，只安装其中一个即可。\n"
     ),
     "font": (
-        "大汉帝国 - 刘彻 V11 alpha1 · 事件弹窗高清字体版\n"
-        "====================================================\n\n"
+        "大汉帝国 - 刘彻 V11 alpha1 · 事件弹窗高清字体版（默认）\n"
+        "========================================================\n\n"
         "本包事件弹窗使用原版 Label + TwCenMT14/16/20 渲染，高分辨率/UI 缩放由预烘焙 2x 中文字库提供清晰字形。\n\n"
         "【强制前置条件】\n"
         "  必须已安装覆盖完整的预烘焙中文 TwCenMT 字库，例如：\n"
@@ -113,18 +112,28 @@ def make_zip(variant):
     return out
 
 
-def overlay_font_project(proj_text):
-    # drop the 957 image Content blocks
-    s = re.sub(r'[ \t]*<Content Include="UI\\Art\\Events\\HanEvtT_[^"]+">.*?</Content>\r?\n', '', proj_text, flags=re.S)
-    # add HanEvtProbe.lua if absent
-    if 'UI\\HanEvtProbe.lua' not in s:
-        block = ('    <Content Include="UI\\HanEvtProbe.lua">\n'
-                 '      <SubType>Lua</SubType>\n'
-                 '      <ImportIntoVFS>True</ImportIntoVFS>\n'
-                 '    </Content>\n')
-        marker = '    <Content Include="UI\\HanEvents.xml">'
-        i = s.index(marker)
-        s = s[:i] + block + s[i:]
+def overlay_image_project(proj_text):
+    # remove the font variant's probe entry
+    s = re.sub(r'[ \t]*<Content Include="UI\\HanEvtProbe\.lua">.*?</Content>\r?\n', '', proj_text, flags=re.S)
+    # add all text textures for the image variant
+    images = sorted((UI / "Art" / "Events").glob("HanEvtT_*.dds"))
+    blocks = []
+    for p in images:
+        rel = "UI\\Art\\Events\\" + p.name
+        if ('Include="%s"' % rel) in s:
+            continue
+        blocks.append('    <Content Include="%s">\n      <SubType>Lua</SubType>\n      <ImportIntoVFS>True</ImportIntoVFS>\n    </Content>\n' % rel)
+    if blocks:
+        marker = '  </ItemGroup>\n  <Import Project='
+        if marker not in s:
+            marker = '  </ItemGroup>\r\n  <Import Project='
+        if marker in s:
+            s = s.replace(marker, "".join(blocks) + marker, 1)
+        else:
+            # fallback: wrap before Import
+            marker = '  <Import Project='
+            i = s.index(marker)
+            s = s[:i] + "  <ItemGroup>\n" + "".join(blocks) + "  </ItemGroup>\n" + s[i:]
     return s
 
 
@@ -142,8 +151,13 @@ def package_variant(variant, package_name):
 def validate_build(variant):
     lua = (BUILD / "UI" / "HanEvents.lua").read_text(encoding="utf-8", errors="ignore")
     xml = (BUILD / "UI" / "HanEvents.xml").read_text(encoding="utf-8", errors="ignore")
-    imgs = list((BUILD / "UI" / "Art" / "Events").glob("HanEvtT_*.dds")) if (BUILD / "UI" / "Art" / "Events").exists() else []
+    events_dir = BUILD / "UI" / "Art" / "Events"
+    imgs = list(events_dir.glob("HanEvtT_*.dds")) if events_dir.exists() else []
     probe = (BUILD / "UI" / "HanEvtProbe.lua").exists()
+    notice = (BUILD / "UI" / "HanEventNotice.xml").exists() and (BUILD / "UI" / "HanEventNotice.lua").exists()
+    notice_art = list((BUILD / "UI" / "Art" / "Notice").glob("*.dds")) if (BUILD / "UI" / "Art" / "Notice").exists() else []
+    assert notice, "HUD event notice missing in build"
+    assert len(notice_art) == 14, len(notice_art)
     if variant == "image":
         assert not probe, "image variant must not carry probe"
         assert len(imgs) == 957, len(imgs)
@@ -154,15 +168,12 @@ def validate_build(variant):
         assert probe, "font variant probe missing"
         assert "Label" in xml and "TwCenMT16" in xml
         assert "font-gate" in lua and "BLOCKED" in lua
-    print("validated", variant, "images", len(imgs), "probe", probe)
+    print("validated", variant, "images", len(imgs), "probe", probe, "notice", notice, "notice art", len(notice_art))
 
 
-def deploy(build_dir):
-    inst = Path(DEFAULT_USER) / "MODS" / (MOD_NAME + " (v 11)")
-    # don't touch a running game
+def deploy(build_dir, a):
+    inst = Path(a.user_dir) / "MODS" / (MOD_NAME + " (v 11)")
     try:
-        import ctypes
-        # cheap check via tasklist
         out = subprocess.check_output(["tasklist", "/FI", "IMAGENAME eq CivilizationV_DX11.exe"], text=True, errors="ignore")
         if "CivilizationV_DX11.exe" in out:
             raise SystemExit("Civ5 is running; not deploying. Close it and rerun, or use --deploy none.")
@@ -182,38 +193,31 @@ def main():
     probe_dst = UI / "HanEvtProbe.lua"
     saved_probe = probe_dst.read_bytes() if probe_dst.exists() else None
     try:
-        # ---- font variant first (overlay) ----
-        for name in ("HanEvents.lua", "HanEvents.xml", "HanEvtProbe.lua"):
-            shutil.copyfile(FONT_OVERLAY / name, UI / name)
-        proj_text = saved[PROJ].decode("utf-8-sig")
-        new_proj = overlay_font_project(proj_text)
-        with open(PROJ, "w", encoding="utf-8-sig", newline="") as f:
-            f.write(new_proj)
+        # ---- default: high-res font variant (tracked source already font) ----
+        assert saved_probe is not None, "default source must contain UI/HanEvtProbe.lua"
         run_build(a, "font.log")
         validate_build("font")
         font_zip = make_zip("font")
         font_pkg = package_variant("font", MOD_NAME + " (v 11) 高清字体版.civ5mod")
         if a.deploy == "font":
-            deploy(BUILD)
+            deploy(BUILD, a)
 
-        # ---- restore tracked source (image variant) ----
-        for p, data in saved.items():
-            p.write_bytes(data)
-        if saved_probe is None:
-            if probe_dst.exists():
-                probe_dst.unlink()
-        else:
-            probe_dst.write_bytes(saved_probe)
-
-        # ---- image variant from tracked source ----
+        # ---- backup: image variant overlay ----
+        for name in ("HanEvents.lua", "HanEvents.xml"):
+            shutil.copyfile(IMAGE_OVERLAY / name, UI / name)
+        if probe_dst.exists():
+            probe_dst.unlink()
+        proj_text = saved[PROJ].decode("utf-8-sig")
+        new_proj = overlay_image_project(proj_text)
+        with open(PROJ, "w", encoding="utf-8-sig", newline="") as f:
+            f.write(new_proj)
         run_build(a, "image.log")
         validate_build("image")
         image_zip = make_zip("image")
         image_pkg = package_variant("image", MOD_NAME + " (v 11) 贴图兼容版.civ5mod")
         if a.deploy == "image":
-            deploy(BUILD)
+            deploy(BUILD, a)
 
-        # drop stale unsuffixed share zip so only the two explicitly named variants remain
         old_zip = PACKAGES / (MOD_NAME + " (v 11-alpha1).zip")
         if old_zip.exists():
             old_zip.unlink()

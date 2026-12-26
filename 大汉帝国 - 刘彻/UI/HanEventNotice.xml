@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 大汉编年 · HUD 事件待处理提示（纯图片，无任何文字）
+     位置：HanChronicleHUD 正下方居中；有待选事件时显示，点击打开当前第一条事件。
+     图标/光晕/数量徽章与数字均为预烘焙 DDS（tools/gen_event_notice_art.py），
+     不使用 Label/Font/GDI；数量 1~99 用两张数字图拼出。 -->
+<Context>
+	<Container ID="NoticeRoot" Anchor="C,T" Offset="0,126" Size="84,80" Hidden="True">
+		<AlphaAnim ID="Glow" Anchor="L,T" Offset="-2,-2" Size="84,84"
+		           Texture="HanEventNotice_Glow.dds" Pause="0" Cycle="Bounce" Speed="2"
+		           AlphaStart="0.30" AlphaEnd="1.0"/>
+		<Image ID="Icon" Anchor="L,T" Offset="0,8" Size="64,64" Texture="HanEventNotice_Icon.dds"/>
+		<Image ID="Badge" Anchor="L,T" Offset="52,0" Size="30,30" Texture="HanEventNotice_Badge.dds"/>
+		<Image ID="CountTens" Anchor="L,T" Offset="54,5" Size="14,20" Hidden="True"/>
+		<Image ID="CountOnes" Anchor="L,T" Offset="60,5" Size="14,20"/>
+		<Button ID="NoticeButton" Anchor="L,T" Offset="0,0" Size="84,80"
+		        Texture="Han_Blank.dds" ConsumeMouse="1"/>
+	</Container>
+</Context>

@@ -18,16 +18,18 @@ function TR.CheckAll()
 	local p = P()
 	if not p or not p.CheckModEvents then return end
 	pcall(function() p:CheckModEvents() end)
-	TR.ShowQueued()
+	TR.RefreshNotice()
 end
 
+-- 只通知 HUD 刷新待处理提示，不自动弹窗。
+function TR.RefreshNotice()
+	pcall(function() LuaEvents.HanEvents_NoticeRefresh() end)
+end
+
+-- 兼容旧调用名：现在只刷新提示，不再自动 Show。
 function TR.ShowQueued()
-	local q = HanEventsData.GetQueue()
-	if not q or #q == 0 then return nil end
-	-- 保持 C++ 队列的入队顺序，不再在 UI 侧重排
-	local id = q[1]
-	pcall(function() LuaEvents.HanEvents_Show(id) end)
-	return id
+	TR.RefreshNotice()
+	return nil
 end
 
 print("[Han] EventsTrigger loaded")

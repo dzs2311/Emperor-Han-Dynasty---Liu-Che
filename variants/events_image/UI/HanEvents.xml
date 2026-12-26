@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 大汉编年 · 事件弹窗
+
+     视觉语言照抄工程内已能正常工作的两个弹窗（Han_HistEvents / HanEraChangePopup）。
+     文字全部是预烘焙的透明 DDS 贴图（HanEvtT_*.dds，见 tools/gen_han_popup_images.py）：
+     原版 Civ5 引擎不支持模组新增位图字体名，默认宋体环境的 GDI 动态字形又会在
+     0xD76D9 崩；所以弹窗正文不再经过任何 Font/Label 排版，只由 Image:SetTexture 切换。
+
+     面板固定 560×494（中英文一致，诗句恒两行）。竖直节奏：
+       绿条 0..40，配图 56..232，正文图 240..336（标题/诗句/出处合成一张），
+       分隔线 344，甲 356..390，乙 402..436，底部留白到 494。
+     「提前达成」提示在面板外正下方 10px 居中，也是 Image，默认隐藏。
+-->
+<Context>
+
+	<Box Style="BGBlock_ClearTopBar"/>
+
+	<Grid ID="Panel" Size="560,494" Anchor="C,C" Offset="0,0" Style="Grid9DetailFive140" ConsumeMouse="1">
+
+		<!-- 顶部徽记座 -->
+		<Image Anchor="C,T" AnchorSide="I.O" Size="256,64" Offset="0,-14"
+		       Texture="assets\UI\Art\Icons\Top512IconTrim.dds">
+			<Image ID="CivIconBG" Size="64.64" Anchor="C,C" Offset="-1,-1"
+			       TextureOffset="77,0" Texture="CivIconBGSizes.dds"/>
+		</Image>
+
+		<!-- 左右侧饰 -->
+		<Box Style="MenuLeftSideTreatment"/>
+		<Box Style="MenuRightSideTreatment"/>
+
+		<!-- 诗名（顶部绿条内）：预烘焙文字贴图 500×24，居中于绿条 -->
+		<Image ID="PoemNameLabel" Anchor="C,T" Offset="0,8" Size="500,24"/>
+
+		<!-- 配图 440×176 -->
+		<Image ID="EventImage" Anchor="C,T" Offset="0,56" Size="440,176"/>
+
+		<!-- 正文：副标+纪名(0..22) / 诗句两行(28..72) / 出处(78..96)，全部烘进这一张 500×96 -->
+		<Image ID="BodyImage" Anchor="C,T" Offset="0,240" Size="500,96"/>
+
+		<!-- 分隔线（正文与选项之间） -->
+		<Image ID="Divider" Anchor="C,T" Offset="0,344" Size="340,1"
+		       Texture="bar340x2.dds"/>
+
+		<!-- ============ 甲：正常/不可用各一张 440×34 透明文字图 ============ -->
+		<GridButton ID="OptionA" Anchor="C,T" Offset="0,356" Size="440,34"
+		            Style="BaseButton" ConsumeMouse="1">
+			<Image ID="OptionAPhrase" Anchor="C,C" Offset="0,0" Size="440,34"/>
+			<Image ID="OptionALock" Anchor="C,C" Offset="0,0" Size="440,34" Hidden="True"/>
+		</GridButton>
+
+		<!-- ============ 乙：正常/不可用 ============ -->
+		<GridButton ID="OptionB" Anchor="C,T" Offset="0,402" Size="440,34"
+		            Style="BaseButton" ConsumeMouse="1">
+			<Image ID="OptionBPhrase" Anchor="C,C" Offset="0,0" Size="440,34"/>
+			<Image ID="OptionBLock" Anchor="C,C" Offset="0,0" Size="440,34" Hidden="True"/>
+		</GridButton>
+
+	</Grid>
+
+	<!-- 提前达成提示：面板外正下方 10px 居中；预烘焙文字图 560×20，默认隐藏 -->
+	<Image ID="EarlyHint" Anchor="C,C" Offset="0,267" Size="560,20" Hidden="True"/>
+
+</Context>

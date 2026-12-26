@@ -18,119 +18,6 @@ include("HanEventsEffects")
 -- 触发器放在弹窗同一 Context 里：它推事件时用的 LuaEvents.HanEvents_Show
 -- 由本文件的监听器接收，两者必须活在同一个 Lua state。
 include("HanEventsTrigger")
--- 高清字体版准入探针（由 tools/gen_han_popup_images.py 生成）：弹窗 Text 轨可能
--- 用到的全部非 ASCII 码点。只有已安装的烘焙字体真的覆盖它们，才允许渲染原版 Label。
-include("HanEvtProbe")
-
-local g_FontGateOk = false
-local g_FontGateReason = "not checked"
-local g_FontGateWarned = nil
-
-local function GateReadText(path)
-	if not (io and io.open) then return nil end
-	local f = io.open(path, "rb")
-	if not f then return nil end
-	local ok, data = pcall(function() return f:read("*a") end)
-	f:close()
-	if ok and type(data) == "string" then return data end
-	return nil
-end
-
-local function GateFileExists(path)
-	if not (io and io.open) then return false end
-	local f = io.open(path, "rb")
-	if f then f:close(); return true end
-	return false
-end
-
-local function GateIsChineseLocale()
-	local ok, text = pcall(function()
-		return Locale.ConvertTextKey("TXT_KEY_HAN_EVT_JY2_TITLE")
-	end)
-	return ok and type(text) == "string" and text:find("[\128-\255]") ~= nil
-end
-
--- 字体文件必须同时有对应样式层，并且含全部弹窗非 ASCII 字形
-local function GateFontCovers(xml, styleName)
-	if type(xml) ~= "string" or #xml < 1024 then return false end
-	if not xml:find('name="' .. styleName .. '"', 1, true) then return false end
-	local have = {}
-	for n in xml:gmatch('ch="(%d+)"') do
-		have[tonumber(n)] = true
-	end
-	for n in HanEvtGlyphProbe:gmatch("%d+") do
-		if not have[tonumber(n)] then return false end
-	end
-	return true
-end
-
--- 一个候选字体目录必须让 14/16/20 三个实际绘制实例全部达标。
--- requireProxy=true 的 UIScale 目录只有在 msimg32.dll 代理实际存在时才算数；
--- 仅把字体文件解压出来但代理未启用，引擎仍会用原版字体，因此不能放行。
-local function GateCheckFontDir(dir, requireProxy)
-	if requireProxy then
-		if not (GateFileExists("msimg32.dll") or GateFileExists("../msimg32.dll")) then
-			return false, "UIScale files present but msimg32.dll proxy not found"
-		end
-	end
-	local need = {
-		{ "TwCenMT14.ggxml", "Shadow" },
-		{ "TwCenMT16.ggxml", "Shadow" },
-		{ "TwCenMT20.ggxml", "SoftShadow" },
-	}
-	for _, item in ipairs(need) do
-		local xml = GateReadText(dir .. item[1])
-		if not xml then return false, "missing " .. dir .. item[1] end
-		if not GateFontCovers(xml, item[2]) then
-			return false, dir .. item[1] .. " lacks complete Chinese glyphs or " .. item[2] .. " style"
-		end
-	end
-	return true, "complete baked CJK fonts in " .. dir
-end
-
-local function GateDecide()
-	if not GateIsChineseLocale() then
-		return true, "non-Chinese locale; original TwCenMT has baked Latin glyphs"
-	end
-	if type(HanEvtGlyphProbe) ~= "string" or #HanEvtGlyphProbe < 10 then
-		return false, "font probe missing"
-	end
-	if not (io and io.open) then
-		return false, "io unavailable"
-	end
-	local candidates = {
-		{ "UIScale/Fonts/x2/Assets/UI/Fonts/Tw Cent MT/", true },
-		{ "UIScale\\Fonts\\x2\\Assets\\UI\\Fonts\\Tw Cent MT\\", true },
-		{ "../UIScale/Fonts/x2/Assets/UI/Fonts/Tw Cent MT/", true },
-		{ "..\\UIScale\\Fonts\\x2\\Assets\\UI\\Fonts\\Tw Cent MT\\", true },
-		{ "Assets/UI/Fonts/Tw Cent MT/", false },
-		{ "Assets\\UI\\Fonts\\Tw Cent MT\\", false },
-	}
-	local last = "no baked CJK font directory readable"
-	local proxyReason = nil
-	for _, item in ipairs(candidates) do
-		local ok, reason = GateCheckFontDir(item[1], item[2])
-		if ok then return true, reason end
-		if item[2] and type(reason) == "string" and reason:find("msimg32", 1, true) then
-			proxyReason = reason
-		end
-		last = reason
-	end
-	return false, proxyReason or last
-end
-
-do
-	local ok, passed, reason = pcall(GateDecide)
-	if ok and passed then
-		g_FontGateOk = true
-		g_FontGateReason = tostring(reason)
-	else
-		g_FontGateOk = false
-		g_FontGateReason = ok and tostring(reason) or ("gate error: " .. tostring(passed))
-	end
-	print("[Han] EventPopup font-gate: " .. (g_FontGateOk and "OK" or "BLOCKED")
-		.. " (" .. g_FontGateReason .. ")")
-end
 
 local g_EventId = nil       -- 当前显示的事件 ID
 local g_Open = false
@@ -140,6 +27,7 @@ local g_FirstShown = false
 
 -- 前向声明：Chosen 会调用 Hide，而 Hide 在后面才赋值
 local Hide
+local g_EventLocale = "zh_CN"
 
 local function T(k, ...)
 	if Locale and Locale.ConvertTextKey then
@@ -158,6 +46,21 @@ local TXT_PREFIX = "TXT_KEY_" .. "HAN_EVT_"
 
 local function K(prefix, id)
 	return TXT_PREFIX .. id .. prefix
+end
+
+-- 文字贴图按当前语言选择（生成脚本 tools/gen_han_popup_images.py）。
+-- 不依赖 Locale.GetCurrentLanguage 的返回格式：用本模组自己的标题翻译判断。
+local function CurrentEventLocale()
+	local s = T("TXT_KEY_HAN_EVT_JY2_TITLE")
+	if type(s) == "string" then
+		if s:find("東方朔", 1, true) then return "zh_Hant_HK" end
+		if s:find("东方朔", 1, true) then return "zh_CN" end
+	end
+	return "en_US"
+end
+
+local function EventTexture(id, suffix)
+	return string.format("HanEvtT_%s_%s_%s.dds", g_EventLocale, id, suffix)
 end
 
 --==========================================================================================================================
@@ -195,7 +98,7 @@ local function FillAmount(text, eff)
 	return (text:gsub("#N#", tostring(n or "?")))
 end
 
-local function SetOption(slot, phraseKey, selectable, tipKey, eff)
+local function SetOption(slot, id, selectable, tipKey, eff)
 	local ph   = Controls["Option" .. slot .. "Phrase"]
 	local lock = Controls["Option" .. slot .. "Lock"]
 	local btn  = Controls["Option" .. slot]
@@ -205,23 +108,20 @@ local function SetOption(slot, phraseKey, selectable, tipKey, eff)
 		return
 	end
 
-	local phrase = FillAmount(T(phraseKey), eff)
-
-	Try("phrase" .. slot, function() ph:SetText(phrase) end)
-
+	-- 选项文字是预烘焙透明图，不再调用 Label:SetText / 任何 Font。
+	local key = string.lower(slot)
 	if selectable then
+		Try("phraseTex" .. slot, function() ph:SetTexture(EventTexture(id, key)) end)
 		Try("phraseShow" .. slot, function() ph:SetHide(false) end)
 		Try("lockHide" .. slot, function() lock:SetHide(true) end)
 	else
-		-- 不可用：灰字盖在同一位置
-		Try("lockText" .. slot, function()
-			lock:SetText(phrase .. "　" .. T("TXT_KEY_HAN_EVT_LOCKED"))
-		end)
+		-- 不可用：灰字图（短语 + 尚不可用）盖在同一位置
+		Try("lockTex" .. slot, function() lock:SetTexture(EventTexture(id, key .. "lock")) end)
 		Try("lockShow" .. slot, function() lock:SetHide(false) end)
 		Try("phraseHide" .. slot, function() ph:SetHide(true) end)
 	end
 
-	-- 效果只在 tooltip：短语 + 换行 + 效果（含 [ICON_x] 与数值）
+	-- 效果仍在原版 tooltip 里（引擎全局 ToolTip 字体，不属于弹窗正文贴图）。
 	Try("tip" .. slot, function()
 		if btn and btn.SetToolTipString then
 			btn:SetToolTipString(FillAmount(T(tipKey), eff))
@@ -229,48 +129,9 @@ local function SetOption(slot, phraseKey, selectable, tipKey, eff)
 	end)
 end
 
--- 诗句固定两行（中英文都是），一行一个 Label（见 XML 注释），行高 22。
-local POEM_LINE_H = 22
-local POEM_LINES = 2
-
--- 按 [NEWLINE] 拆行写入 PoemLine1/2。
---   文本一律按两行写；万一有多余断行，用空格并进第二行，避免溢出。
-local function FillPoem(tPoem)
-	local lines = {}
-	local s = tPoem or ""
-	while true do
-		local p = s:find("[NEWLINE]", 1, true)
-		if not p then
-			lines[#lines + 1] = s
-			break
-		end
-		lines[#lines + 1] = s:sub(1, p - 1)
-		s = s:sub(p + 9)
-	end
-	if #lines > POEM_LINES then
-		local extra = {}
-		for i = POEM_LINES + 1, #lines do extra[#extra + 1] = lines[i] end
-		lines[POEM_LINES] = lines[POEM_LINES] .. " " .. table.concat(extra, " ")
-	end
-	for i = 1, POEM_LINES do
-		local ctrl = Controls["PoemLine" .. i]
-		if ctrl ~= nil then
-			local v = lines[i]
-			if v ~= nil and v ~= "" then
-				ctrl:SetText(v)
-				ctrl:SetHide(false)
-			else
-				ctrl:SetText("")
-				ctrl:SetHide(true)
-			end
-		end
-	end
-end
-
--- 其余控件（出处/分隔线/甲乙/提前达成提示/面板）按固定两行诗句排布
+-- 其余控件（分隔线/甲乙/提前达成提示/面板）固定排布；正文图位置由 XML 固定
 local function ApplyLayout()
-	local poemH = POEM_LINES * POEM_LINE_H
-	local sourceTop = 268 + poemH + 6
+	local sourceTop = 318
 	local dividerTop = sourceTop + 18 + 8
 	local optionA = dividerTop + 12
 	local optionB = optionA + 34 + 12
@@ -284,14 +145,10 @@ local function ApplyLayout()
 	local function Move(ctrl, y)
 		if ctrl ~= nil then ctrl:SetOffsetVal(0, y) end
 	end
-	if Controls.PoemBox ~= nil then
-		Controls.PoemBox:SetSizeVal(440, poemH)
-	end
-	Move(Controls.SourceLabel, sourceTop)
 	Move(Controls.Divider, dividerTop)
 	Move(Controls.OptionA, optionA)
 	Move(Controls.OptionB, optionB)
-	-- EarlyHint 是 Context 下的独立 Label（Anchor C,C，高 20）：
+	-- EarlyHint 是 Context 下的独立 Image（Anchor C,C，高 20）：
 	-- 面板底边 = 屏幕中心 + panelH/2；提示行顶边 = 中心 + offset - 10。
 	-- 要求「顶边 - 面板底边 = 10px」→ offset = panelH/2 + 20。
 	if Controls.EarlyHint ~= nil then
@@ -310,42 +167,29 @@ local function Render(id)
 		return false
 	end
 	g_EventId = id
+	g_EventLocale = CurrentEventLocale()
 
 	local tPoemName = T(K("_POEMNAME", id))
 	local tTitle    = T(K("_TITLE", id))
-	local tPoem     = T(K("_POEM", id))
 	local tSrc      = T(K("_SRC", id))
-	-- 副标题：事件名 · 纪名
-	-- 纪名优先取 XML 的 TXT_KEY_HAN_EVT_<id>_ERA；取不到再退回数据层的纪年表，
-	-- 这样正常运行时文本全走 XML，Lua 里的中文只在异常时兜底。
-	local tEra = ""
-	local okEra, vEra = pcall(function() return T(K("_ERA", id)) end)
-	if okEra and vEra and vEra ~= "" and vEra ~= K("_ERA", id) then
-		tEra = vEra
-	else
-		tEra = HanEventsData.EraName(ev.era) or ""
-	end
 
 	Try("image", function() Controls.EventImage:SetTexture(ev.img) end)
-	Try("poemname", function() Controls.PoemNameLabel:SetText(tPoemName) end)
-	Try("title", function()
-		Controls.EventTitleLabel:SetText(tTitle .. "　·　" .. tEra)
+	-- 诗名 / 正文（副标+纪名、两行诗句、出处） / 提前提示：全部预烘焙透明贴图
+	Try("poemname", function()
+		Controls.PoemNameLabel:SetTexture(string.format("HanEvtT_%s_name_%s.dds", g_EventLocale, id))
 	end)
-	Try("poem", function() FillPoem(tPoem) end)
-	Try("source", function() Controls.SourceLabel:SetText("—— " .. tSrc .. " ——") end)
+	Try("body", function() Controls.BodyImage:SetTexture(EventTexture(id, "body")) end)
 	-- 弹窗不再显示触发条件（条件统一在总览的纪事长卷里查看）
 	Try("layout", function() ApplyLayout() end)
 
-	SetOption("A", K("_A_PHRASE", id),
-		HanEventsEffects.IsSelectable(ev.a), K("_A_TIP", id), ev.a)
-	SetOption("B", K("_B_PHRASE", id),
-		HanEventsEffects.IsSelectable(ev.b), K("_B_TIP", id), ev.b)
+	SetOption("A", id, HanEventsEffects.IsSelectable(ev.a), K("_A_TIP", id), ev.a)
+	SetOption("B", id, HanEventsEffects.IsSelectable(ev.b), K("_B_TIP", id), ev.b)
 
 	-- 提前达成提示：事件已达成触发条件但纪年未到
 	local early = HanEventsData.CurrentEra() < ev.era
 	Try("early", function()
 		if early then
-			Controls.EarlyHint:SetText(T("TXT_KEY_HAN_EVT_EARLY"))
+			Controls.EarlyHint:SetTexture(string.format("HanEvtT_%s_early.dds", g_EventLocale))
 			Controls.EarlyHint:SetHide(false)
 		else
 			Controls.EarlyHint:SetHide(true)
@@ -398,7 +242,7 @@ local function Chosen(opt)
 	print(string.format("[Han] Event %s 选 %s", id, opt == 1 and "甲" or "乙"))
 	LuaEvents.HanEvents_Chosen(id, opt)
 
-	Hide(true)      -- 接力：队列里还有就直接弹下一条
+	Hide(false)     -- 选完关闭；不自动连弹下一条，由 HUD 提示玩家手动点击
 end
 
 --==========================================================================================================================
@@ -406,9 +250,7 @@ end
 --==========================================================================================================================
 -- 对外暴露为全局：其他 Context 与离线测试需要能关掉弹窗。
 -- （Context 内的 local 函数在测试桩里不可见）
--- bChain = true 时，关闭后自动接上队列里的下一条。
---   只有「选项已确认」才传 true；按 Esc 关闭不接力（玩家主动中断），
---   队列保留，等下一次 CheckAll 再弹。
+-- bChain 仅为兼容旧调用保留；现在无论真假都不自动连弹，只刷新 HUD 提示。
 function HideEventPopup(bChain)
 	if not g_Open then return end
 	UIManager:DequeuePopup(ContextPtr)
@@ -421,10 +263,10 @@ function HideEventPopup(bChain)
 	ContextPtr:SetHide(true)
 	pcall(function() LuaEvents.HanOverlayVisibility("event", false) end)
 
-	-- 纪年跳级/多条同时达成时，CheckAll 会一次入队多条；
-	-- 若不在这里接上，要等下一个游戏事件（可能很久）才弹下一条。
-	if bChain and HanEventsTrigger and HanEventsTrigger.ShowQueued then
-		pcall(function() HanEventsTrigger.ShowQueued() end)
+	if HanEventsTrigger and HanEventsTrigger.RefreshNotice then
+		pcall(function() HanEventsTrigger.RefreshNotice() end)
+	else
+		pcall(function() LuaEvents.HanEvents_NoticeRefresh() end)
 	end
 end
 Hide = HideEventPopup
@@ -433,15 +275,6 @@ function Show(id)
 	-- 只有当前人类汉玩家才弹事件窗（避免 AI 汉或其它文明的玩家误弹）
 	local active = Players[Game.GetActivePlayer()]
 	if not active or not active:IsHuman() or not HanCiv.IsHan(active) then
-		return
-	end
-	if not g_FontGateOk then
-		-- 高清字体版没有兜底贴图：字体不满足时不渲染原版 Label，避免 GDI 字形缓存闪退。
-		if g_FontGateWarned ~= id then
-			g_FontGateWarned = id
-			print("[Han] EventPopup font-gate BLOCKED: " .. g_FontGateReason
-				.. "; event popup not shown: " .. tostring(id))
-		end
 		return
 	end
 	print("[Han] Event show-request: " .. tostring(id)
@@ -542,7 +375,7 @@ print("[Han] EventPopup listener registered")
 if GameEvents and GameEvents.PlayerModEventQueued then
 	GameEvents.PlayerModEventQueued.Add(function(iPlayer, sType)
 		if iPlayer == Game.GetActivePlayer() then
-			Show(sType)
+			pcall(function() LuaEvents.HanEvents_NoticeRefresh() end)
 		end
 	end)
 end
