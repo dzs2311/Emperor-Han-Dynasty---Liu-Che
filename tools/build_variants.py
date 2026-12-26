@@ -35,6 +35,8 @@ UI = SRC / "UI"
 BUILD = ROOT / "Build" / MOD_NAME
 PACKAGES = ROOT / "Packages"
 IMAGE_OVERLAY = ROOT / "variants" / "events_image" / "UI"
+IMAGE_ASSETS = ROOT / "variants" / "events_image" / "Assets"
+FONT_DIR_REL = Path("Assets") / "UI" / "Fonts" / "Tw Cent MT"
 DEFAULT_MSBUILD = r"C:\Windows\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe"
 DEFAULT_GAME = r"F:\SteamLibrary\steamapps\common\Sid Meier's Civilization V"
 DEFAULT_USER = r"E:\Documents\My Games\Sid Meier's Civilization 5"
@@ -47,6 +49,8 @@ README = {
         "安装器首选「高清字体版」；本包仅在未安装中文字库、或暂时无法安装字体包时作为备用。\n\n"
         "本包事件弹窗的文字（诗名/标题/诗句/出处/选项/提前达成提示）使用预烘焙的透明 DDS 贴图，\n"
         "不依赖任何预烘焙中文字库，适合默认宋体、未安装 UIScale/CivVUIScale-CJK 的玩家。\n\n"
+        "本备用变体同时内置一套 1x 预烘焙 TwCenMT14/16/18/20/22/24 字库（仅本变体携带，默认高清字体版不带），\n"
+        "供 HUD 事件标题等直接文字使用，避免默认宋体环境的 GDI 字形问题。\n\n"
         "特点：\n"
         "  * 不经过 GDI 动态字形，规避默认宋体环境下的事件弹窗字形缓存闪退；\n"
         "  * 字形取自 CivV2k4kMod 同款方正兰亭圆（x1 烘焙字形）；\n"
@@ -126,6 +130,14 @@ def overlay_image_project(proj_text):
         if ('Include="%s"' % rel) in s:
             continue
         blocks.append('    <Content Include="%s">\n      <SubType>Lua</SubType>\n      <ImportIntoVFS>True</ImportIntoVFS>\n    </Content>\n' % rel)
+    fonts_dir = IMAGE_ASSETS / "UI" / "Fonts" / "Tw Cent MT"
+    for p in (sorted(fonts_dir.iterdir()) if fonts_dir.is_dir() else []):
+        if not p.is_file():
+            continue
+        rel = "Assets\\UI\\Fonts\\Tw Cent MT\\" + p.name
+        if ('Include="%s"' % rel) in s:
+            continue
+        blocks.append('    <Content Include="%s">\n      <SubType>Lua</SubType>\n      <ImportIntoVFS>True</ImportIntoVFS>\n    </Content>\n' % rel)
     if blocks:
         marker = '  </ItemGroup>\n  <Import Project='
         if marker not in s:
@@ -174,11 +186,15 @@ def validate_build(variant):
         assert len(imgs) == 957, len(imgs)
         assert "<Label" not in xml, "image variant still has Label"
         assert "HanEvtT_" in lua and "SetTexture" in lua
+        fdir = BUILD / "Assets" / "UI" / "Fonts" / "Tw Cent MT"
+        assert (fdir / "TwCenMT14.ggxml").is_file() and (fdir / "TwCenMT20.ggxml").is_file(), "image variant must carry baked fonts"
+        assert (fdir / "cjk16.dds").is_file() and (fdir / "cjk21.dds").is_file()
     else:
         assert not imgs, "font variant must not carry text images"
         assert probe, "font variant probe missing"
         assert "Label" in xml and "TwCenMT16" in xml
         assert "g_FontGate" not in lua and "EventPopup font-gate" not in lua
+        assert not (BUILD / "Assets" / "UI" / "Fonts" / "Tw Cent MT" / "TwCenMT14.ggxml").exists(), "default font variant must not bundle baked fonts"
     print("validated", variant, "images", len(imgs), "probe", probe, "notice", notice, "notice art", len(notice_art))
 
 
@@ -203,6 +219,7 @@ def main():
     saved = {p: p.read_bytes() for p in (UI / "HanEvents.lua", UI / "HanEvents.xml", PROJ)}
     probe_dst = UI / "HanEvtProbe.lua"
     saved_probe = probe_dst.read_bytes() if probe_dst.exists() else None
+    fonts_overlaid = False
     try:
         # ---- default: high-res font variant (tracked source already font) ----
         assert saved_probe is not None, "default source must contain UI/HanEvtProbe.lua"
@@ -230,6 +247,14 @@ def main():
         img_dst.mkdir(parents=True, exist_ok=True)
         for p in sorted(img_src.glob("HanEvtT_*.dds")):
             shutil.copyfile(p, img_dst / p.name)
+        fonts_src = IMAGE_ASSETS / "UI" / "Fonts" / "Tw Cent MT"
+        fonts_dst = SRC / FONT_DIR_REL
+        if fonts_src.is_dir():
+            fonts_dst.mkdir(parents=True, exist_ok=True)
+            for p in sorted(fonts_src.iterdir()):
+                if p.is_file():
+                    shutil.copyfile(p, fonts_dst / p.name)
+            fonts_overlaid = True
         if probe_dst.exists():
             probe_dst.unlink()
         proj_text = saved[PROJ].decode("utf-8-sig")
@@ -261,6 +286,13 @@ def main():
         for p in (UI / "Art" / "Events").glob("HanEvtT_*.dds"):
             try:
                 p.unlink()
+            except OSError:
+                pass
+        if fonts_overlaid:
+            # remove the temporarily overlaid backup-variant fonts from default source
+            try:
+                if (SRC / "Assets").exists():
+                    shutil.rmtree(SRC / "Assets")
             except OSError:
                 pass
 
