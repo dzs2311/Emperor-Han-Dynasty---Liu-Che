@@ -756,16 +756,25 @@ def gui():
 
     _dpi_awareness()
 
-    BG = "#17110f"
+    # 深色红金 + 圆角卡片配色
+    BG = "#120e0c"
     CARD = "#241a15"
+    CARD_TOP = "#2b1f18"
+    CARD_BOTTOM = "#1f1510"
     CARD2 = "#2d2019"
     GOLD = "#e6b85c"
     BEIGE = "#f0e6d2"
     MUTED = "#b8a996"
-    RED = "#8f2c23"
-    RED_H = "#b33a2e"
+    RED = "#9b2f24"
+    RED_H = "#b84031"
     GREEN = "#7fd19a"
     AMBER = "#f0b45c"
+    OUTLINE = "#3f2c20"
+    BANNER_AMBER_OUTLINE = "#8a5a24"
+    BANNER_GREEN_OUTLINE = "#2f6b4a"
+    BTN_SECONDARY = "#3a2920"
+    BTN_SECONDARY_H = "#4a3526"
+    BTN_DISABLED = "#2a211b"
 
     root = tk.Tk()
     root.title(TITLE)
@@ -777,20 +786,148 @@ def gui():
     s = max(1.0, min(2.5, dpi / 96.0))
     root.tk.call("tk", "scaling", dpi / 72.0)
 
-    def px(v):
-        return max(1, int(round(v * s)))
-
     sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
-    w = min(px(900), sw - 40)
-    h = min(px(720), sh - 90)
-    root.geometry("%dx%d" % (w, h))
-    root.minsize(min(px(780), sw - 40), min(px(660), sh - 90))
+    base_w, base_h = 900, 720
+    # 屏幕装不下时整体等比缩小（布局与字体一起缩），正常环境 fit=1
+    fit = min(1.0, (sw - 40) / (base_w * s), (sh - 90) / (base_h * s))
+    fit = max(0.72, fit)
+    k = s * fit
 
+    def u(v):
+        return max(1, int(round(v * k)))
+
+    def font(pt, bold=False):
+        size = max(7, int(round(pt * fit)))
+        return ("Microsoft YaHei UI", size, "bold") if bold else ("Microsoft YaHei UI", size)
+
+    W_px, H_px = u(base_w), u(base_h)
+    root.geometry("%dx%d" % (W_px, H_px))
+    root.resizable(False, False)
+
+    from PIL import Image, ImageDraw, ImageTk
+
+    def _hex(c):
+        c = c.lstrip("#")
+        return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+
+    def make_round_image(w, h, r, top, bottom, outline, outline_w=1.4):
+        """Antialiased rounded rectangle as a transparent PhotoImage."""
+        scale = 3
+        W, H = max(1, w * scale), max(1, h * scale)
+        img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        c1, c2 = _hex(top), _hex(bottom)
+        grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(grad)
+        for yy in range(H):
+            t = yy / max(1, H - 1)
+            col = tuple(int(round(c1[i] + (c2[i] - c1[i]) * t)) for i in range(3)) + (255,)
+            gd.line((0, yy, W, yy), fill=col)
+        mask = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, W - 1, H - 1), radius=r * scale, fill=255)
+        img.paste(grad, (0, 0), mask)
+        if outline:
+            ow = max(1, int(round(outline_w * scale)))
+            inset = ow // 2
+            ImageDraw.Draw(img).rounded_rectangle(
+                (inset, inset, W - 1 - inset, H - 1 - inset), radius=r * scale,
+                outline=_hex(outline) + (255,), width=ow)
+        return ImageTk.PhotoImage(img.resize((w, h), Image.LANCZOS))
+
+    canvas = tk.Canvas(root, width=W_px, height=H_px, bg=BG, highlightthickness=0, bd=0)
+    canvas.pack(fill="both", expand=True)
+    _img_refs = []
+
+    def add_card(x, y, w, h, r=16, top=CARD_TOP, bottom=CARD_BOTTOM, outline=OUTLINE):
+        img = make_round_image(u(w), u(h), u(r), top, bottom, outline)
+        _img_refs.append(img)
+        return canvas.create_image(u(x), u(y), anchor="nw", image=img)
+
+    class RoundButtonItem(object):
+        """Rounded pill button drawn directly on the main canvas (no opaque widget box)."""
+
+        def __init__(self, x, y, w, h, text, command, fnt, fg, fill, fill_hover, outline, outline_hover):
+            self.x, self.y, self.w, self.h = x, y, w, h
+            self.text = text
+            self.command = command
+            self.fnt = fnt
+            self.fg = fg
+            self.fill = fill
+            self.fill_hover = fill_hover
+            self.outline = outline
+            self.outline_hover = outline_hover
+            self.state = "normal"
+            self.hover = False
+            self.tag = "roundbtn_%d" % id(self)
+            self.images = {}
+            self._make_images()
+            self.img_item = canvas.create_image(x, y, anchor="nw", image=self.images["normal"], tags=(self.tag,))
+            self.text_item = canvas.create_text(x + w / 2, y + h / 2 - 1, text=text, font=fnt, fill=fg,
+                                                anchor="center", justify="center", width=max(1, w - u(12)), tags=(self.tag,))
+            canvas.tag_bind(self.tag, "<Button-1>", self._on_click)
+            canvas.tag_bind(self.tag, "<Enter>", self._on_enter)
+            canvas.tag_bind(self.tag, "<Leave>", self._on_leave)
+
+        def _make_images(self):
+            r = self.h / 2.0
+            self.images["normal"] = make_round_image(self.w, self.h, r, self.fill, self.fill, self.outline, 1.3)
+            self.images["hover"] = make_round_image(self.w, self.h, r, self.fill_hover, self.fill_hover, self.outline_hover, 1.3)
+            self.images["disabled"] = make_round_image(self.w, self.h, r, BTN_DISABLED, BTN_DISABLED, "#3a2f28", 1.3)
+
+        def _redraw(self):
+            if self.state != "normal":
+                key, fg = "disabled", "#7d7166"
+            elif self.hover:
+                key, fg = "hover", self.fg
+            else:
+                key, fg = "normal", self.fg
+            canvas.itemconfig(self.img_item, image=self.images[key])
+            canvas.itemconfig(self.text_item, fill=fg)
+
+        def _on_click(self, _event):
+            if self.state == "normal" and self.command:
+                self.command()
+
+        def _on_enter(self, _event):
+            self.hover = True
+            self._redraw()
+
+        def _on_leave(self, _event):
+            self.hover = False
+            self._redraw()
+
+        def config(self, **kw):
+            changed = False
+            if "text" in kw:
+                self.text = kw["text"]
+                canvas.itemconfig(self.text_item, text=self.text)
+            if "command" in kw:
+                self.command = kw["command"]
+            if "state" in kw:
+                self.state = kw["state"]
+                self.hover = False
+            if "bg" in kw and kw["bg"] != self.fill:
+                self.fill = kw["bg"]
+                changed = True
+            if "activebackground" in kw and kw["activebackground"] != self.fill_hover:
+                self.fill_hover = kw["activebackground"]
+                changed = True
+            if "outline" in kw and kw["outline"] != self.outline:
+                self.outline = kw["outline"]
+                changed = True
+            if "activeoutline" in kw and kw["activeoutline"] != self.outline_hover:
+                self.outline_hover = kw["activeoutline"]
+                changed = True
+            if changed:
+                self._make_images()
+            self._redraw()
+
+        configure = config
+
+    # ---------------- header ----------------
     emblem_img = None
     try:
-        from PIL import Image, ImageTk
         im = Image.open(str(asset_path("han_setup.png"))).convert("RGBA")
-        target_px = px(72)
+        target_px = u(68)
         im = im.resize((target_px, target_px), Image.LANCZOS)
         emblem_img = ImageTk.PhotoImage(im)
     except Exception:
@@ -807,6 +944,14 @@ def gui():
         root.iconbitmap(default=str(asset_path("han_setup.ico")))
     except Exception:
         pass
+    if emblem_img is not None:
+        _img_refs.append(emblem_img)
+        canvas.create_image(u(28), u(18), anchor="nw", image=emblem_img)
+    canvas.create_text(u(112), u(16), anchor="nw", text="大汉帝国 · 刘彻", font=font(22, True), fill=GOLD)
+    canvas.create_text(u(112), u(54), anchor="nw", text="%s  ·  一键安装程序  ·  首选高清字体版  ·  贴图兼容版备用" % APP_VERSION,
+                       font=font(11), fill=BEIGE)
+    canvas.create_text(u(112), u(79), anchor="nw", text="安装到  Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+                       font=font(9), fill=MUTED)
 
     ctl = {"variant": "font", "font_ready": False, "reason": "", "font_pkgs": [], "auto_pkgs": [], "manual_pkg": None}
     scan_dir = str(installer_dir())
@@ -816,29 +961,18 @@ def gui():
         ctl["auto_pkgs"] = []
     ctl["font_pkgs"] = list(ctl["auto_pkgs"])
 
-    # ---------------- header ----------------
-    header = tk.Frame(root, bg=BG)
-    header.pack(fill="x", padx=px(26), pady=(px(18), px(8)))
-    if emblem_img is not None:
-        lbl_icon = tk.Label(header, image=emblem_img, bg=BG, bd=0)
-        lbl_icon.image = emblem_img
-        lbl_icon.pack(side="left", padx=(0, px(16)))
-    htext = tk.Frame(header, bg=BG)
-    htext.pack(side="left", fill="x", expand=True)
-    tk.Label(htext, text="大汉帝国 · 刘彻", font=("Microsoft YaHei UI", 22, "bold"),
-             fg=GOLD, bg=BG, anchor="w").pack(fill="x")
-    tk.Label(htext, text="%s  ·  一键安装程序  ·  首选高清字体版  ·  贴图兼容版备用" % APP_VERSION,
-             font=("Microsoft YaHei UI", 11), fg=BEIGE, bg=BG, anchor="w").pack(fill="x", pady=(px(4), 0))
-    tk.Label(htext, text="安装到  Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
-             font=("Microsoft YaHei UI", 9), fg=MUTED, bg=BG, anchor="w").pack(fill="x", pady=(px(4), 0))
+    # ---------------- layout metrics (logical 900x720) ----------------
+    M = 28
+    CW = base_w - 2 * M
+    Y_PATHS, H_PATHS = 110, 104
+    Y_BANNER, H_BANNER = 224, 136
+    Y_PKG, H_PKG = 370, 118
+    Y_STATUS = 496
+    Y_BTN, H_BTN = 522, 44
+    Y_LOG, H_LOG = 578, 122
 
-    body = tk.Frame(root, bg=BG)
-    body.pack(fill="both", expand=True, padx=px(26), pady=(px(4), px(14)))
-
-    # ---------------- paths ----------------
-    paths_card = tk.Frame(body, bg=CARD, highlightbackground="#3a2a20", highlightthickness=1)
-    paths_card.pack(fill="x")
-    paths_card.columnconfigure(1, weight=1)
+    # ---------------- paths card ----------------
+    add_card(M, Y_PATHS, CW, H_PATHS)
 
     def browse_dir(var, title):
         cur = var.get().strip().strip('"')
@@ -846,66 +980,67 @@ def gui():
         if d:
             var.set(os.path.normpath(d))
 
-    def add_path_row(row, label, initial, browse_title):
-        tk.Label(paths_card, text=label, font=("Microsoft YaHei UI", 10, "bold"), fg=GOLD, bg=CARD,
-                 width=10, anchor="w").grid(row=row, column=0, sticky="w", padx=(px(14), px(6)), pady=px(7))
+    def add_path_row(row_y, label, initial, browse_title):
+        canvas.create_text(u(M + 18), u(Y_PATHS + row_y + 8), anchor="nw", text=label, font=font(10, True), fill=GOLD)
         var = tk.StringVar(value=str(initial))
-        entry = tk.Entry(paths_card, textvariable=var, font=("Microsoft YaHei UI", 9), bg=CARD2, fg=BEIGE,
-                         insertbackground=BEIGE, relief="flat", highlightthickness=1, highlightbackground="#4a3526",
-                         highlightcolor=GOLD)
-        entry.grid(row=row, column=1, sticky="ew", padx=px(6), pady=px(7), ipady=px(5))
-        btn = tk.Button(paths_card, text="浏览…", font=("Microsoft YaHei UI", 9), fg=BEIGE, bg="#3a2920",
-                        activebackground="#4a3526", activeforeground=BEIGE, relief="flat", padx=px(12), pady=px(3),
-                        cursor="hand2", command=lambda: browse_dir(var, browse_title))
-        btn.grid(row=row, column=2, padx=(px(6), px(12)), pady=px(7))
+        entry = tk.Entry(root, textvariable=var, font=font(9), bg=CARD2, fg=BEIGE, insertbackground=BEIGE,
+                         relief="flat", highlightthickness=1, highlightbackground="#4a3526", highlightcolor=GOLD)
+        canvas.create_window(u(M + 18 + 92), u(Y_PATHS + row_y), anchor="nw",
+                             width=u(CW - 36 - 92 - 8 - 78 - 10), height=u(32), window=entry)
+        btn = RoundButtonItem(u(M + CW - 18 - 78), u(Y_PATHS + row_y + 1), u(78), u(30), "浏览…",
+                              lambda: browse_dir(var, browse_title), font(9), BEIGE,
+                              BTN_SECONDARY, BTN_SECONDARY_H, "#5a4030", GOLD)
         return var
 
-    game_var = add_path_row(0, "游戏目录", find_game_dir() or "", "选择包含 CivilizationV_DX11.exe 的游戏目录")
-    mods_var = add_path_row(1, "MODS 目录", default_mods_dir(), "选择 Documents\\My Games\\Sid Meier's Civilization 5\\MODS")
+    game_var = add_path_row(12, "游戏目录", find_game_dir() or "", "选择包含 CivilizationV_DX11.exe 的游戏目录")
+    mods_var = add_path_row(52, "MODS 目录", default_mods_dir(), "选择 Documents\\My Games\\Sid Meier's Civilization 5\\MODS")
 
     # ---------------- detection banner ----------------
-    banner = tk.Frame(body, bg=CARD, highlightbackground="#3a2a20", highlightthickness=1)
-    banner.pack(fill="x", pady=(px(12), 0))
-    lab_badge = tk.Label(banner, text="", font=("Microsoft YaHei UI", 13, "bold"), fg=GOLD,
-                         bg=CARD, anchor="w", justify="left")
-    lab_badge.pack(fill="x", padx=px(14), pady=(px(12), px(2)))
-    lab_reason = tk.Label(banner, text="", font=("Microsoft YaHei UI", 9), fg=BEIGE, bg=CARD,
-                          anchor="w", justify="left", wraplength=px(800))
-    lab_reason.pack(fill="x", padx=px(14), pady=(0, px(4)))
-    lab_prompt = tk.Label(banner, text="", font=("Microsoft YaHei UI", 9), fg=AMBER, bg=CARD,
-                          anchor="w", justify="left", wraplength=px(800))
-    lab_prompt.pack(fill="x", padx=px(14), pady=(0, px(12)))
+    banner_amber_img = make_round_image(u(CW), u(H_BANNER), u(16), CARD_TOP, CARD_BOTTOM, BANNER_AMBER_OUTLINE)
+    banner_green_img = make_round_image(u(CW), u(H_BANNER), u(16), CARD_TOP, CARD_BOTTOM, BANNER_GREEN_OUTLINE)
+    _img_refs.extend([banner_amber_img, banner_green_img])
+    banner_item = canvas.create_image(u(M), u(Y_BANNER), anchor="nw", image=banner_amber_img)
+    lab_badge = canvas.create_text(u(M + 18), u(Y_BANNER + 12), anchor="nw", text="", font=font(13, True), fill=GOLD,
+                                   width=u(CW - 36), justify="left")
+    lab_reason = canvas.create_text(u(M + 18), u(Y_BANNER + 42), anchor="nw", text="", font=font(9), fill=BEIGE,
+                                    width=u(CW - 36), justify="left")
+    lab_prompt = canvas.create_text(u(M + 18), u(Y_BANNER + 82), anchor="nw", text="", font=font(9), fill=AMBER,
+                                    width=u(CW - 36), justify="left")
 
     # ---------------- font package card ----------------
-    pkg_card = tk.Frame(body, bg=CARD, highlightbackground="#3a2a20", highlightthickness=1)
-    pkg_card.pack(fill="x", pady=(px(10), 0))
-    pkg_head = tk.Frame(pkg_card, bg=CARD)
-    pkg_head.pack(fill="x", padx=px(14), pady=(px(10), px(2)))
-    tk.Label(pkg_head, text="字体包（自动检测 / 手动选择）", font=("Microsoft YaHei UI", 10, "bold"), fg=GOLD, bg=CARD).pack(side="left")
-    lab_pkg = tk.Label(pkg_card, text="", font=("Microsoft YaHei UI", 9), fg=BEIGE, bg=CARD,
-                       anchor="w", justify="left", wraplength=px(800))
-    lab_pkg.pack(fill="x", padx=px(14), pady=(0, px(8)))
-    btn_choose_file = tk.Button(pkg_head, text="选择文件…", font=("Microsoft YaHei UI", 9), fg=BEIGE, bg="#3a2920",
-                                activebackground="#4a3526", activeforeground=BEIGE, relief="flat",
-                                padx=px(9), pady=px(3), cursor="hand2", command=lambda: None)
-    btn_choose_file.pack(side="left", padx=(px(12), 0))
-    btn_choose_dir = tk.Button(pkg_head, text="选择文件夹…", font=("Microsoft YaHei UI", 9), fg=BEIGE, bg="#3a2920",
-                               activebackground="#4a3526", activeforeground=BEIGE, relief="flat",
-                               padx=px(9), pady=px(3), cursor="hand2", command=lambda: None)
-    btn_choose_dir.pack(side="left", padx=(px(6), 0))
-    btn_font_pkg = tk.Button(pkg_head, text="安装字体包并启用高清字体版", font=("Microsoft YaHei UI", 9, "bold"),
-                             fg="#fff6e0", bg="#3d6b4a", activebackground="#4f8a5f", activeforeground="#fff6e0",
-                             relief="flat", padx=px(10), pady=px(3), cursor="hand2", command=lambda: None)
-    btn_font_pkg.pack(side="right")
+    add_card(M, Y_PKG, CW, H_PKG)
+    canvas.create_text(u(M + 18), u(Y_PKG + 15), anchor="nw", text="字体包（自动检测 / 手动选择）",
+                       font=font(10, True), fill=GOLD)
+    btn_choose_file = RoundButtonItem(u(M + 232), u(Y_PKG + 12), u(78), u(30), "选择文件…", lambda: None,
+                                      font(9), BEIGE, BTN_SECONDARY, BTN_SECONDARY_H, "#5a4030", GOLD)
+    btn_choose_dir = RoundButtonItem(u(M + 316), u(Y_PKG + 12), u(96), u(30), "选择文件夹…", lambda: None,
+                                     font(9), BEIGE, BTN_SECONDARY, BTN_SECONDARY_H, "#5a4030", GOLD)
+    btn_font_pkg = RoundButtonItem(u(M + CW - 18 - 232), u(Y_PKG + 12), u(232), u(30), "安装字体包并启用高清字体版",
+                                   lambda: None, font(9, True), "#fff6e0", "#3d6b4a", "#4f8a5f", "#6fa77f", "#9bd0a9")
+    lab_pkg = canvas.create_text(u(M + 18), u(Y_PKG + 52), anchor="nw", text="", font=font(9), fill=BEIGE,
+                                 width=u(CW - 36), justify="left")
 
     # ---------------- status / buttons ----------------
     status_var = tk.StringVar(value="")
-    status_lbl = tk.Label(body, textvariable=status_var, font=("Microsoft YaHei UI", 9), fg=MUTED, bg=BG, anchor="w")
-    status_lbl.pack(fill="x", pady=(px(10), 0))
-
-    btnrow = tk.Frame(body, bg=BG)
-    btnrow.pack(fill="x", pady=(px(10), px(8)))
+    status_lbl = canvas.create_text(u(M + 2), u(Y_STATUS), anchor="nw", text="", font=font(9), fill=MUTED)
     buttons = {}
+
+    btn_install = RoundButtonItem(u(M), u(Y_BTN), u(268), u(H_BTN), "安装 / 更新", lambda: None,
+                                  font(11, True), "#fff6e0", RED, RED_H, "#d6a85a", "#f0c878")
+    btn_backup = RoundButtonItem(u(M + 268 + 12), u(Y_BTN), u(190), u(H_BTN), "安装贴图兼容版（备用）", lambda: None,
+                                 font(10), BEIGE, BTN_SECONDARY, BTN_SECONDARY_H, "#5a4030", GOLD)
+    btn_open = RoundButtonItem(u(M + 268 + 12 + 190 + 12), u(Y_BTN), u(150), u(H_BTN), "打开 MODS 目录", lambda: None,
+                               font(10), BEIGE, BTN_SECONDARY, BTN_SECONDARY_H, "#5a4030", GOLD)
+    btn_close = RoundButtonItem(u(M + CW - 84), u(Y_BTN), u(84), u(H_BTN), "关闭", lambda: None,
+                                font(10), BEIGE, "#2a1f19", "#3a2920", "#4a3526", GOLD)
+    buttons.update({"install": btn_install, "backup": btn_backup, "open": btn_open, "close": btn_close,
+                    "font": btn_font_pkg, "choose_file": btn_choose_file, "choose_dir": btn_choose_dir})
+
+    # ---------------- log card ----------------
+    add_card(M, Y_LOG, CW, H_LOG)
+    logbox = tk.Text(root, height=1, wrap="word", state="disabled", font=font(9), bg="#120d0b", fg="#d8cdb8",
+                     insertbackground=BEIGE, relief="flat", padx=u(10), pady=u(8), highlightthickness=0, bd=0)
+    canvas.create_window(u(M + 10), u(Y_LOG + 10), anchor="nw", width=u(CW - 20), height=u(H_LOG - 20), window=logbox)
 
     def refresh_detection(*_):
         game = game_var.get().strip().strip('"')
@@ -915,14 +1050,15 @@ def gui():
         ctl["reason"] = reason
         before = installed_variant(mods_var.get().strip().strip('"'))
         if ready:
-            lab_badge.config(text="首选：高清字体版  ·  原版 Label + TwCenMT 高清渲染", fg=GREEN)
-            lab_prompt.config(text="已检测到可用的预烘焙中文字库，可直接安装首选的高清字体版；事件弹窗使用原生字体渲染，在高分辨率/UI 缩放下保持清晰。", fg=MUTED)
+            canvas.itemconfig(lab_badge, text="首选：高清字体版  ·  原版 Label + TwCenMT 高清渲染", fill=GREEN)
+            canvas.itemconfig(lab_prompt, text="已检测到可用的预烘焙中文字库，可直接安装首选的高清字体版；事件弹窗使用原生字体渲染，在高分辨率/UI 缩放下保持清晰。", fill=MUTED)
+            canvas.itemconfig(banner_item, image=banner_green_img)
         else:
-            lab_badge.config(text="首选：高清字体版  ·  当前未检测到完整预烘焙中文字库", fg=AMBER)
-            lab_prompt.config(text="遇到字库问题时：优先推荐先安装字体包（CivVUIScale-CJK / CivV5-Font1x），装好即可正常使用高清字体版；"
-                                    "如果暂时无法安装字体包，再使用「贴图兼容版」作为备用（事件弹窗文字改为预烘焙贴图）。",
-                               fg=AMBER)
-        lab_reason.config(text=reason)
+            canvas.itemconfig(lab_badge, text="首选：高清字体版  ·  当前未检测到完整预烘焙中文字库", fill=AMBER)
+            canvas.itemconfig(lab_prompt, text="遇到字库问题时：优先推荐先安装字体包（CivVUIScale-CJK / CivV5-Font1x），装好即可正常使用高清字体版；"
+                                               "如果暂时无法安装字体包，再使用「贴图兼容版」作为备用（事件弹窗文字改为预烘焙贴图）。", fill=AMBER)
+            canvas.itemconfig(banner_item, image=banner_amber_img)
+        canvas.itemconfig(lab_reason, text=reason)
         btn_install.config(text="安装 / 更新为高清字体版（首选）")
         pkgs = ctl.get("font_pkgs") or []
         manual = ctl.get("manual_pkg")
@@ -934,16 +1070,19 @@ def gui():
             if manual and auto:
                 extra = "（同目录另有：%s）" % "、".join(p["name"] for p in auto[:3])
             if ready:
-                lab_pkg.config(text=prefix + names + extra + "（当前字库已可用，可直接安装首选的高清字体版；也可重新安装字体包）。")
-                btn_font_pkg.config(text="重新安装字体包", bg="#3a2920", activebackground="#4a3526")
+                canvas.itemconfig(lab_pkg, text=prefix + names + extra + "。当前字库已可用，可直接安装首选的高清字体版，也可重新安装字体包。")
+                btn_font_pkg.config(text="重新安装字体包", bg=BTN_SECONDARY, activebackground=BTN_SECONDARY_H,
+                                    outline="#5a4030", activeoutline=GOLD)
             else:
-                lab_pkg.config(text="推荐先安装字体包：" + prefix + names + extra + "。安装后即可正常使用首选的高清字体版。")
-                btn_font_pkg.config(text="安装字体包并启用高清字体版（推荐）", bg="#3d6b4a", activebackground="#4f8a5f")
+                canvas.itemconfig(lab_pkg, text="推荐先安装字体包：" + prefix + names + extra + "。安装后即可正常使用首选的高清字体版。")
+                btn_font_pkg.config(text="安装字体包并启用高清字体版（推荐）", bg="#3d6b4a", activebackground="#4f8a5f",
+                                    outline="#6fa77f", activeoutline="#9bd0a9")
             btn_font_pkg.config(state="normal")
         else:
             extra_hint = "" if ready else "未安装字体包时仍可安装首选的高清字体版，但事件弹窗可能无法正常显示；也可改用备用的贴图兼容版。"
-            lab_pkg.config(text="未在安装程序同目录发现字体包，可点「选择文件…」或「选择文件夹…」手动指定。支持的字体包来自 CivV2k4kMod 仓库：CivVUIScale-CJK-Setup.exe / CivV5-Font1x-Setup.exe，或对应的 .7z / .zip / 解压文件夹。" + extra_hint)
-            btn_font_pkg.config(state="disabled", bg="#3a2920", activebackground="#3a2920")
+            canvas.itemconfig(lab_pkg, text="未在安装程序同目录发现字体包，可点「选择文件…」或「选择文件夹…」手动指定。支持的字体包来自 CivV2k4kMod 仓库：CivVUIScale-CJK-Setup.exe / CivV5-Font1x-Setup.exe，或对应的 .7z / .zip / 解压文件夹。" + extra_hint)
+            btn_font_pkg.config(state="disabled", bg=BTN_SECONDARY, activebackground=BTN_SECONDARY,
+                                outline="#5a4030", activeoutline=GOLD)
         if before:
             if before == "font":
                 status_var.set("当前已安装：%s · %s（首选高清字体版）" % (APP_VERSION, LABEL[before]))
@@ -951,13 +1090,7 @@ def gui():
                 status_var.set("当前已安装：%s · %s（备用贴图版；建议点击安装切换为首选高清字体版）" % (APP_VERSION, LABEL[before]))
         else:
             status_var.set("当前 MODS 目录中尚未安装。")
-
-    # ---------------- log ----------------
-    log_card = tk.Frame(body, bg=CARD, highlightbackground="#3a2a20", highlightthickness=1)
-    log_card.pack(fill="both", expand=True, pady=(px(8), 0))
-    logbox = tk.Text(log_card, height=9, wrap="word", state="disabled", font=("Microsoft YaHei UI", 9),
-                     bg="#120d0b", fg="#d8cdb8", insertbackground=BEIGE, relief="flat", padx=px(10), pady=px(8))
-    logbox.pack(fill="both", expand=True, padx=1, pady=1)
+        canvas.itemconfig(status_lbl, text=status_var.get())
 
     def ui_log(msg):
         def put():
@@ -1127,24 +1260,11 @@ def gui():
         except Exception as e:
             messagebox.showwarning(TITLE, str(e))
 
-    btn_install = tk.Button(btnrow, text="安装 / 更新", font=("Microsoft YaHei UI", 11, "bold"), fg="#fff6e0",
-                            bg=RED, activebackground=RED_H, activeforeground="#fff6e0", relief="flat",
-                            padx=px(22), pady=px(8), cursor="hand2", command=do_install)
-    btn_install.pack(side="left")
-    btn_backup = tk.Button(btnrow, text="安装贴图兼容版（备用）", font=("Microsoft YaHei UI", 10), fg=BEIGE, bg="#3a2920",
-                           activebackground="#4a3526", activeforeground=BEIGE, relief="flat", padx=px(14), pady=px(8),
-                           cursor="hand2", command=do_install_backup)
-    btn_backup.pack(side="left", padx=(px(10), 0))
-    btn_open = tk.Button(btnrow, text="打开 MODS 目录", font=("Microsoft YaHei UI", 10), fg=BEIGE, bg="#3a2920",
-                         activebackground="#4a3526", activeforeground=BEIGE, relief="flat", padx=px(14), pady=px(8),
-                         cursor="hand2", command=do_open_mods)
-    btn_open.pack(side="left", padx=(px(10), 0))
-    btn_close = tk.Button(btnrow, text="关闭", font=("Microsoft YaHei UI", 10), fg=BEIGE, bg="#2a1f19",
-                          activebackground="#3a2920", activeforeground=BEIGE, relief="flat", padx=px(16), pady=px(8),
-                          cursor="hand2", command=root.destroy)
-    btn_close.pack(side="right")
-    buttons.update({"install": btn_install, "backup": btn_backup, "open": btn_open, "close": btn_close, "font": btn_font_pkg,
-                    "choose_file": btn_choose_file, "choose_dir": btn_choose_dir})
+    # ---------------- wire commands ----------------
+    btn_install.config(command=do_install)
+    btn_backup.config(command=do_install_backup)
+    btn_open.config(command=do_open_mods)
+    btn_close.config(command=root.destroy)
     btn_font_pkg.config(command=do_install_font_pkg)
     btn_choose_file.config(command=do_choose_font_file)
     btn_choose_dir.config(command=do_choose_font_dir)
