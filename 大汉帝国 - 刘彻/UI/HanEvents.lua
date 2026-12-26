@@ -161,10 +161,9 @@ local function ApplyLayout()
 	local dividerTop = sourceTop + 18 + 8
 	local optionA = dividerTop + 12
 	local optionB = optionA + 34 + 12
-	-- 提前达成提示与乙按钮留 14px（原 6px 时视觉上贴着按钮下框，显得偏高）；
-	-- 面板总高保持 494：多出的 8px 从底部留白里让出（34 → 26）。
-	local earlyTop = optionB + 34 + 14
-	local panelH = earlyTop + 18 + 26
+	-- 提前达成提示已移到面板外正下方（见 HanEvents.xml），面板内只到乙按钮；
+	-- 底部留 34px 给 Grid9DetailFive140 的厚框，避免按钮/文字压到底框。
+	local panelH = optionB + 34 + 34
 
 	local function Move(ctrl, y)
 		if ctrl ~= nil then ctrl:SetOffsetVal(0, y) end
@@ -176,7 +175,10 @@ local function ApplyLayout()
 	Move(Controls.Divider, dividerTop)
 	Move(Controls.OptionA, optionA)
 	Move(Controls.OptionB, optionB)
-	Move(Controls.EarlyHint, earlyTop)
+	-- EarlyHint 是 Context 下的独立 Label（Anchor C,C）：面板底 = panelH/2，向下再留 10px。
+	if Controls.EarlyHint ~= nil then
+		Controls.EarlyHint:SetOffsetVal(0, panelH / 2 + 10)
+	end
 	if Controls.Panel ~= nil then
 		Controls.Panel:SetSizeVal(560, panelH)
 	end
