@@ -25,7 +25,7 @@ INSTALLER = ROOT / "installer"
 PY38 = r"C:\Users\excal\AppData\Local\Programs\Python\Python38\python.exe"
 ICON = INSTALLER / "assets" / "han_setup.ico"
 ICON_PNG = INSTALLER / "assets" / "han_setup.png"
-TITLE = "大汉帝国 - 刘彻 V11 一键安装程序"
+TITLE = "大汉帝国 - 刘彻 V11 alpha1 一键安装程序"
 DEFAULT_ICON = INSTALLER / "assets" / "han_setup.ico"
 
 
@@ -44,7 +44,7 @@ def read_variant(zip_path):
                 continue
             name = info.filename
             rel = name.split("/", 1)[1] if "/" in name else name
-            if not rel or rel == "版本说明.txt":
+            if not rel:
                 continue
             out[rel] = z.read(info)
     return out
@@ -104,6 +104,9 @@ def build_exe(py, no_build=False):
             "--add-data", str(PAYLOAD_DIR / "payload_image_overlay.zip") + ";.",
             "--add-data", str(ICON_PNG) + ";.",
             "--add-data", str(ICON) + ";.",
+            "--add-data", str(INSTALLER / "7z" / "7z.exe") + ";7z",
+            "--add-data", str(INSTALLER / "7z" / "7z.dll") + ";7z",
+            "--add-data", str(INSTALLER / "7z" / "License.txt") + ";7z",
             "--hidden-import", "tkinter",
             str(INSTALLER / "han_installer.py"),
         ]
@@ -115,6 +118,9 @@ def build_exe(py, no_build=False):
     if not exe.is_file():
         raise SystemExit("missing built exe: %s" % exe)
     out = PKG / (TITLE + ".exe")
+    old = PKG / "大汉帝国 - 刘彻 V11 一键安装程序.exe"
+    if old.exists() and old != out:
+        old.unlink()
     shutil.copyfile(exe, out)
     print("installer:", out.name, "%.2f MB" % (out.stat().st_size / 1048576.0))
     print("sha256:", hashlib.sha256(out.read_bytes()).hexdigest())

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""大汉帝国 · 刘彻 V11 一键安装程序（自动选择 高清字体版 / 贴图兼容版）.
+"""大汉帝国 · 刘彻 V11 alpha1 一键安装程序（自动选择 高清字体版 / 贴图兼容版）.
 
 图形界面：直接运行。
 命令行（自动化/测试）：
   han_installer.py --cli --detect-only --report out.json
   han_installer.py --cli --install --mods-dir D:\\tmp\\MODS --yes --report out.json
+  han_installer.py --cli --install --auto-font-package --game-dir G --mods-dir M --yes
+  han_installer.py --cli --install-font-package --font-package PATH --game-dir G
 """
 from __future__ import annotations
 
@@ -23,7 +25,9 @@ import zipfile
 from pathlib import Path
 
 APP_NAME = "HanLiucheInstaller"
-TITLE = "大汉帝国 · 刘彻 V11 安装程序"
+APP_VERSION = "V11 alpha1"
+TITLE = "大汉帝国 · 刘彻 V11 alpha1 安装程序"
+EXE_TITLE = "大汉帝国 - 刘彻 V11 alpha1 一键安装程序"
 MOD_FOLDER = "大汉帝国 - 刘彻 (v 11)"
 MOD_DISPLAY = "大汉帝国 - 刘彻"
 LABEL = {"font": "高清字体版", "image": "贴图兼容版"}
@@ -31,6 +35,7 @@ PAYLOAD_COMMON = "payload_common.zip"
 PAYLOAD_VARIANT = {"font": "payload_font_overlay.zip", "image": "payload_image_overlay.zip"}
 LOCAL_DIR = Path(os.environ.get("LOCALAPPDATA") or os.environ.get("TEMP") or ".") / APP_NAME
 LOG_PATH = LOCAL_DIR / "install.log"
+CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 
 
 def resource_path(name):
@@ -60,7 +65,6 @@ def log_line(msg):
 def find_documents_dir():
     try:
         buf = ctypes.create_unicode_buffer(260)
-        # CSIDL_PERSONAL = 5
         if ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, buf) == 0 and buf.value:
             return Path(buf.value)
     except Exception:
@@ -74,6 +78,9 @@ def default_mods_dir():
 
 def find_game_dir():
     """Registry last-known path, then common Steam locations; user can browse."""
+    env_game = os.environ.get("HAN_INSTALLER_GAME_DIR")
+    if env_game:
+        return env_game
     try:
         import winreg
         key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Firaxis\Civilization5")
@@ -98,6 +105,18 @@ def find_game_dir():
     return ""
 
 
+def installer_dir():
+    env = os.environ.get("HAN_INSTALLER_SCAN_DIR")
+    if env:
+        return Path(env)
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path.cwd()
+
+
+# =============================================================================
+# Variant detection (baked CJK font coverage)
+# =============================================================================
 def load_probe():
     with zipfile.ZipFile(resource_path(PAYLOAD_VARIANT["font"])) as z:
         text = z.read("UI/HanEvtProbe.lua").decode("utf-8")
@@ -172,14 +191,359 @@ def installed_variant(mods_dir):
 
 def is_game_running():
     try:
-        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
         out = subprocess.check_output(["tasklist", "/FI", "IMAGENAME eq CivilizationV_DX11.exe"],
-                                      creationflags=flags).decode("mbcs", "ignore")
+                                      stdin=subprocess.DEVNULL,
+                                      creationflags=CREATE_NO_WINDOW).decode("mbcs", "ignore")
         return "CivilizationV_DX11.exe" in out
     except Exception:
         return False
 
 
+# =============================================================================
+# Font package discovery / installation
+# =============================================================================
+def seven_zip_exe():
+    p = resource_path("7z/7z.exe")
+    if p.is_file():
+        return str(p)
+    for cand in (r"C:\Program Files\7-Zip\7z.exe", r"C:\Program Files (x86)\7-Zip\7z.exe"):
+        if os.path.isfile(cand):
+            return cand
+    return None
+
+
+def _setup_family(name):
+    n = os.path.basename(name).lower()
+    if not n.endswith(".exe"):
+        return None
+    if "civ5uiscale-cjk-setup" in n or ("uiscale" in n and "cjk" in n and "setup" in n):
+        return "uiscale"
+    if "civv5-font1x-setup" in n or ("font1x" in n and "setup" in n):
+        return "font1x"
+    return None
+
+
+def _setup_args(setup_exe, game_dir, family):
+    exe = str(setup_exe)
+    if family == "font1x":
+        return [exe, "--cli", "--game", game_dir, "--yes"]
+    return [exe, "--cli", "--game", game_dir, "--scale", "2", "--yes"]
+
+
+def _list_archive(path):
+    p = str(path)
+    if p.lower().endswith(".zip"):
+        with zipfile.ZipFile(p) as z:
+            return z.namelist()
+    exe = seven_zip_exe()
+    if not exe:
+        raise RuntimeError("缺少 7z 解压组件，无法读取 " + os.path.basename(p))
+    out = subprocess.run([exe, "l", "-slt", p], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         timeout=120, creationflags=CREATE_NO_WINDOW).stdout
+    text = out.decode("mbcs", "ignore") if os.name == "nt" else out.decode("utf-8", "ignore")
+    names = []
+    for line in text.splitlines():
+        if line.startswith("Path = "):
+            names.append(line[7:].strip())
+    return names
+
+
+def _classify_names(names):
+    setup = None
+    family = None
+    for n in names:
+        fam = _setup_family(n)
+        if fam:
+            setup = n
+            family = fam
+            break
+    low = "\n".join(n.replace("\\", "/").lower() for n in names)
+    if setup:
+        return {"kind": "setup_in", "setup_rel": setup, "family": family}
+    if "uiscale/fonts/x2/assets/ui/fonts/tw cent mt/twcenmt16.ggxml" in low:
+        return {"kind": "raw_uiscale", "family": "uiscale"}
+    if "assets/ui/fonts/tw cent mt/twcenmt16.ggxml" in low:
+        return {"kind": "raw_fonts", "family": "font1x"}
+    return None
+
+
+def _find_setup_in_dir(root):
+    best = None
+    root = Path(root)
+    for dirpath, dirnames, filenames in os.walk(str(root)):
+        rel_depth = len(Path(dirpath).relative_to(root).parts)
+        if rel_depth > 3:
+            dirnames[:] = []
+            continue
+        dirnames[:] = [d for d in dirnames if not d.startswith(".") and d.lower() not in ("backup", "__pycache__")]
+        for fn in filenames:
+            fam = _setup_family(fn)
+            if fam:
+                p = Path(dirpath) / fn
+                cand = (0 if fam == "uiscale" else 1, len(p.parts), p, fam)
+                if best is None or cand[:2] < best[:2]:
+                    best = cand
+    if best:
+        return str(best[2]), best[3]
+    return None, None
+
+
+def describe_font_package(path):
+    """Return a package dict for a user-supplied exe/archive/folder, or None."""
+    p = Path(path)
+    if not p.exists():
+        return None
+    if p.is_file():
+        fam = _setup_family(p.name)
+        if fam:
+            return {"path": str(p), "kind": "setup_exe", "family": fam, "name": p.name,
+                    "setup_exe": str(p), "desc": "字体安装程序 " + p.name}
+        if p.suffix.lower() in (".7z", ".zip"):
+            try:
+                info = _classify_names(_list_archive(p))
+            except Exception as e:
+                return {"path": str(p), "kind": "archive", "family": "unknown", "name": p.name,
+                        "desc": "%s（读取失败：%s）" % (p.name, e)}
+            if info:
+                return {"path": str(p), "kind": "archive", "family": info.get("family", "uiscale"),
+                        "name": p.name, "desc": "压缩字体包 " + p.name}
+        return None
+    if p.is_dir():
+        setup_exe, fam = _find_setup_in_dir(p)
+        if setup_exe:
+            return {"path": str(p), "kind": "folder", "family": fam, "name": p.name,
+                    "setup_exe": setup_exe, "desc": "文件夹字体包 %s（内含 %s）" % (p.name, Path(setup_exe).name)}
+        # Raw font folders: only when the folder name hints at a font pack; never
+        # pick up an arbitrary game/test directory that happens to contain fonts.
+        low = p.name.lower()
+        hint = any(k in low for k in ("uiscale", "cjk", "font1x", "font", "twcen", "字体", "汉化"))
+        if hint:
+            for candidate, kind, fam in (
+                (p, "raw_fonts", "font1x"),
+                (p / "Assets" / "UI" / "Fonts" / "Tw Cent MT", "raw_fonts", "font1x"),
+                (p, "raw_uiscale", "uiscale"),
+            ):
+                if kind == "raw_fonts" and (candidate / "TwCenMT16.ggxml").is_file():
+                    return {"path": str(candidate), "kind": kind, "family": fam, "name": p.name,
+                            "desc": "字体文件夹 %s（直接包含预烘焙字体）" % p.name}
+                if kind == "raw_uiscale" and (candidate / "UIScale" / "Fonts" / "x2" / "Assets" / "UI" / "Fonts" / "Tw Cent MT" / "TwCenMT16.ggxml").is_file():
+                    return {"path": str(p), "kind": kind, "family": fam, "name": p.name,
+                            "desc": "UIScale 字体文件夹 %s" % p.name}
+    return None
+
+
+def scan_font_packages(scan_dir):
+    base = Path(scan_dir)
+    if not base.is_dir():
+        return []
+    out = []
+    try:
+        entries = sorted(base.iterdir(), key=lambda x: x.name.lower())
+    except Exception:
+        return []
+    for p in entries:
+        try:
+            if p.is_file():
+                fam = _setup_family(p.name)
+                if fam:
+                    out.append({"path": str(p), "kind": "setup_exe", "family": fam, "name": p.name,
+                                "setup_exe": str(p), "desc": "字体安装程序 " + p.name})
+                    continue
+                if p.suffix.lower() in (".7z", ".zip") and "一键安装程序" not in p.name:
+                    info = _classify_names(_list_archive(p))
+                    if info:
+                        out.append({"path": str(p), "kind": "archive", "family": info.get("family", "uiscale"),
+                                    "name": p.name, "desc": "压缩字体包 " + p.name})
+            elif p.is_dir() and not p.name.startswith(".") and p.name.lower() not in ("backup", "__pycache__"):
+                d = describe_font_package(p)
+                if d:
+                    out.append(d)
+        except Exception:
+            continue
+
+    def rank(pkg):
+        kind_rank = {"setup_exe": 0, "folder": 1, "archive": 2, "raw_uiscale": 3, "raw_fonts": 4}.get(pkg.get("kind"), 9)
+        fam_rank = 0 if pkg.get("family") == "uiscale" else 1
+        return (fam_rank, kind_rank, pkg.get("name", "").lower())
+    out.sort(key=rank)
+    return out
+
+
+class _SHELLEXECUTEINFOW(ctypes.Structure):
+    _fields_ = [
+        ("cbSize", ctypes.c_ulong), ("fMask", ctypes.c_ulong), ("hwnd", ctypes.c_void_p),
+        ("lpVerb", ctypes.c_wchar_p), ("lpFile", ctypes.c_wchar_p), ("lpParameters", ctypes.c_wchar_p),
+        ("lpDirectory", ctypes.c_wchar_p), ("nShow", ctypes.c_int), ("hInstApp", ctypes.c_void_p),
+        ("lpIDList", ctypes.c_void_p), ("lpClass", ctypes.c_wchar_p), ("hkeyClass", ctypes.c_void_p),
+        ("dwHotKey", ctypes.c_ulong), ("hIcon", ctypes.c_void_p), ("hProcess", ctypes.c_void_p),
+    ]
+
+
+def _is_admin():
+    try:
+        return bool(ctypes.windll.shell32.IsUserAnAdmin())
+    except Exception:
+        return False
+
+
+def _run_elevated_and_wait(exe_path, args, cwd, log, timeout=900):
+    """Run a font setup EXE elevated (UAC) and wait for it. Returns exit code."""
+    se = _SHELLEXECUTEINFOW()
+    se.cbSize = ctypes.sizeof(_SHELLEXECUTEINFOW)
+    se.fMask = 0x00000040 | 0x00000100  # NOCLOSEPROCESS | NOASYNC
+    se.lpVerb = "runas"
+    se.lpFile = str(exe_path)
+    se.lpParameters = subprocess.list2cmdline(args)
+    se.lpDirectory = str(cwd)
+    se.nShow = 1
+    ok = ctypes.windll.shell32.ShellExecuteExW(ctypes.byref(se))
+    if not ok:
+        err = ctypes.windll.kernel32.GetLastError()
+        raise RuntimeError("以管理员身份启动字体安装包失败（错误 %s），请手动右键以管理员身份运行 %s" % (err, Path(exe_path).name))
+    kernel32 = ctypes.windll.kernel32
+    try:
+        kernel32.WaitForSingleObject(se.hProcess, int(timeout * 1000))
+        code = ctypes.c_ulong(0)
+        kernel32.GetExitCodeProcess(se.hProcess, ctypes.byref(code))
+        return int(code.value)
+    finally:
+        kernel32.CloseHandle(se.hProcess)
+
+
+def run_font_setup_exe(setup_exe, game_dir, family, log=print, allow_elevation=True):
+    setup_exe = Path(setup_exe)
+    if not setup_exe.is_file():
+        raise RuntimeError("字体安装程序不存在：" + str(setup_exe))
+    args = _setup_args(setup_exe, str(game_dir), family)
+    log("运行字体安装包：%s ..." % setup_exe.name)
+    try:
+        r = subprocess.run(args, cwd=str(setup_exe.parent), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           timeout=900, creationflags=CREATE_NO_WINDOW)
+        rc = r.returncode
+        if r.stdout:
+            tail = r.stdout.decode("mbcs", "ignore").strip().splitlines()[-6:]
+            for line in tail:
+                log("  " + line)
+    except Exception as e:
+        rc = -1
+        log("运行字体安装包失败：%s" % e)
+    if rc != 0 and os.name == "nt" and allow_elevation and not _is_admin():
+        log("字体安装包需要管理员权限，正在请求以管理员身份运行（如弹出 UAC 请选择“是”）...")
+        try:
+            rc = _run_elevated_and_wait(setup_exe, args[1:], setup_exe.parent, log)
+        except Exception as e:
+            log(str(e))
+            rc = rc or 1
+    if rc != 0:
+        raise RuntimeError("字体安装包未成功完成（退出码 %s）。可尝试关闭游戏后手动运行 %s。" % (rc, setup_exe.name))
+    log("字体安装包执行完成。")
+
+
+def _backup_and_copy_tree(src, dst, backup_dir, log):
+    src, dst = Path(src), Path(dst)
+    if dst.exists():
+        b = Path(backup_dir)
+        b.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(str(dst), str(b / dst.name), dirs_exist_ok=True)
+    shutil.copytree(str(src), str(dst), dirs_exist_ok=True)
+
+
+def install_raw_fonts(root, game_dir, kind, log):
+    root = Path(root)
+    gd = Path(game_dir)
+    backup = LOCAL_DIR / "font_backup" / time.strftime("%Y%m%d_%H%M%S")
+    if kind == "raw_fonts":
+        src = root
+        if not (src / "TwCenMT16.ggxml").is_file():
+            src = root / "Assets" / "UI" / "Fonts" / "Tw Cent MT"
+        dst = gd / "Assets" / "UI" / "Fonts" / "Tw Cent MT"
+        if src.resolve() == dst.resolve():
+            raise RuntimeError("字体源目录与游戏字体目录是同一个文件夹：" + str(dst))
+        dst.mkdir(parents=True, exist_ok=True)
+        backup.mkdir(parents=True, exist_ok=True)
+        for f in src.iterdir():
+            if f.is_file():
+                target = dst / f.name
+                if target.exists():
+                    shutil.copy2(str(target), str(backup / f.name))
+                shutil.copy2(str(f), str(target))
+        log("已复制预烘焙字体文件到游戏本体目录。")
+    elif kind == "raw_uiscale":
+        if (root / "msimg32.dll").is_file():
+            backup.mkdir(parents=True, exist_ok=True)
+            if (gd / "msimg32.dll").is_file():
+                shutil.copy2(str(gd / "msimg32.dll"), str(backup / "msimg32.dll"))
+            shutil.copy2(str(root / "msimg32.dll"), str(gd / "msimg32.dll"))
+        if (root / "UIScale").is_dir():
+            _backup_and_copy_tree(root / "UIScale", gd / "UIScale", backup, log)
+        log("已复制 UIScale 预烘焙字体文件到游戏目录。")
+    else:
+        raise RuntimeError("不支持的字体文件夹格式")
+
+
+def install_font_package(pkg, game_dir, log=print):
+    """Install a discovered/described font package (setup exe / archive / folder)."""
+    if not game_dir or not (Path(game_dir) / "CivilizationV_DX11.exe").is_file():
+        raise RuntimeError("找不到 Civilization V 游戏目录，无法安装字体包。")
+    if is_game_running():
+        raise RuntimeError("检测到 Civilization V (DX11) 正在运行，请先退出游戏再安装字体包。")
+    log("准备安装字体包：%s" % pkg.get("desc", pkg.get("name")))
+    kind = pkg.get("kind")
+    if kind == "setup_exe":
+        run_font_setup_exe(pkg["setup_exe"], game_dir, pkg.get("family", "uiscale"), log)
+    elif kind == "folder":
+        if pkg.get("setup_exe"):
+            run_font_setup_exe(pkg["setup_exe"], game_dir, pkg.get("family", "uiscale"), log)
+        else:
+            install_raw_fonts(pkg["path"], game_dir, kind, log)
+    elif kind == "archive":
+        src = Path(pkg["path"])
+        work = LOCAL_DIR / "font_pkg" / re.sub(r"[^0-9A-Za-z_.-]+", "_", src.stem)
+        if work.exists():
+            shutil.rmtree(str(work), ignore_errors=True)
+        work.mkdir(parents=True, exist_ok=True)
+        log("正在解压字体包 %s（文件较大，请耐心等待）..." % src.name)
+        if src.suffix.lower() == ".zip":
+            with zipfile.ZipFile(str(src)) as z:
+                z.extractall(str(work))
+        else:
+            exe = seven_zip_exe()
+            if not exe:
+                raise RuntimeError("缺少 7z 解压组件，无法解压 " + src.name)
+            r = subprocess.run([exe, "x", "-y", "-o" + str(work), str(src)], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT, timeout=1800, creationflags=CREATE_NO_WINDOW)
+            if r.returncode != 0:
+                raise RuntimeError("解压字体包失败（退出码 %s）" % r.returncode)
+        log("字体包解压完成。")
+        setup_exe, fam = _find_setup_in_dir(work)
+        if setup_exe:
+            run_font_setup_exe(setup_exe, game_dir, fam, log)
+        else:
+            # raw payload inside archive
+            raw = None
+            for dirpath, dirnames, filenames in os.walk(str(work)):
+                if "TwCenMT16.ggxml" in filenames and Path(dirpath).name.lower() == "tw cent mt":
+                    raw = Path(dirpath)
+                    break
+            if not raw:
+                raise RuntimeError("字体包内未找到字体安装程序或预烘焙字体文件：" + src.name)
+            install_raw_fonts(raw, game_dir, "raw_fonts", log)
+    elif kind in ("raw_fonts", "raw_uiscale"):
+        install_raw_fonts(pkg["path"], game_dir, kind, log)
+    else:
+        raise RuntimeError("无法识别的字体包类型：" + str(kind))
+    # verify fonts now actually cover the popup
+    variant, reason = detect_variant(game_dir)
+    log("字体包安装后检测：" + reason)
+    if variant != "font":
+        raise RuntimeError("字体包已运行，但未检测到完整预烘焙中文字库：" + reason)
+    log("预烘焙中文字库已生效，可以使用高清字体版。")
+    log_line("FONT PACKAGE OK: %s" % pkg.get("name"))
+
+
+# =============================================================================
+# Mod install / uninstall
+# =============================================================================
 def _cleanup_backups():
     bdir = LOCAL_DIR / "backup"
     if not bdir.is_dir():
@@ -202,7 +566,7 @@ def install_variant(variant, mods_dir, log=print):
         shutil.rmtree(tmp)
     tmp.mkdir(parents=True)
     backup = None
-    log("开始安装：%s" % LABEL[variant])
+    log("开始安装：%s · %s" % (APP_VERSION, LABEL[variant]))
     log("目标目录：%s" % target)
     try:
         for zname in (PAYLOAD_COMMON, PAYLOAD_VARIANT[variant]):
@@ -211,6 +575,12 @@ def install_variant(variant, mods_dir, log=print):
                 z.extractall(str(tmp))
         if not (tmp / "UI" / "HanEvents.lua").is_file():
             raise RuntimeError("安装载荷不完整")
+        try:
+            (tmp / "安装信息.txt").write_text(
+                "大汉帝国 - 刘彻 %s\n安装版本：%s\n安装时间：%s\n" % (APP_VERSION, LABEL[variant], time.strftime("%Y-%m-%d %H:%M:%S")),
+                encoding="utf-8")
+        except Exception:
+            pass
         if target.exists():
             LOCAL_DIR.mkdir(parents=True, exist_ok=True)
             backup = LOCAL_DIR / "backup" / time.strftime("backup_%Y%m%d_%H%M%S")
@@ -224,9 +594,9 @@ def install_variant(variant, mods_dir, log=print):
         got = installed_variant(mods)
         if got != variant:
             raise RuntimeError("安装后校验失败：期望 %s，实际 %s" % (variant, got))
-        log("安装完成：" + LABEL[variant])
-        log_line("INSTALL OK variant=%s target=%s" % (variant, target))
-        return {"variant": variant, "label": LABEL[variant], "target": str(target),
+        log("安装完成：%s · %s" % (APP_VERSION, LABEL[variant]))
+        log_line("INSTALL OK version=%s variant=%s target=%s" % (APP_VERSION, variant, target))
+        return {"version": APP_VERSION, "variant": variant, "label": LABEL[variant], "target": str(target),
                 "backup": str(backup) if backup else None}
     except Exception:
         if tmp.exists():
@@ -248,36 +618,75 @@ def uninstall_mod(mods_dir, log=print):
         log("未安装：" + str(target))
 
 
+# =============================================================================
+# CLI
+# =============================================================================
 def cli_mode(a):
     game_dir = a.game_dir or find_game_dir()
     mods_dir = a.mods_dir or str(default_mods_dir())
+    scan_dir = a.scan_dir or str(installer_dir())
+    packages = scan_font_packages(scan_dir)
+    if a.font_package:
+        p = describe_font_package(a.font_package)
+        if p:
+            packages = [p] + packages
     variant, reason = detect_variant(game_dir)
     if a.force:
         variant = a.force
-    report = {"game_dir": game_dir, "mods_dir": mods_dir, "detected_variant": detect_variant(game_dir)[0],
+    report = {"version": APP_VERSION, "game_dir": game_dir, "mods_dir": mods_dir,
+              "scan_dir": scan_dir, "font_packages": [{"name": p["name"], "desc": p["desc"], "family": p.get("family")} for p in packages],
+              "detected_variant": detect_variant(game_dir)[0],
               "variant": variant, "reason": reason, "installed_before": installed_variant(mods_dir)}
     lines = []
+
     def log(msg):
         lines.append(str(msg))
         try:
             print(msg, flush=True)
         except Exception:
             pass
+
+    log("版本：" + APP_VERSION)
     log("游戏目录：" + str(game_dir))
     log("MODS 目录：" + str(mods_dir))
     log("检测结果：" + reason)
     log("当前已安装：" + str(report["installed_before"]))
+    if packages:
+        log("检测到同目录字体包：" + "、".join(p["name"] for p in packages))
     log("将安装：" + LABEL[variant])
     try:
         if a.uninstall:
-            if a.yes or (a.install and a.yes):
+            if a.yes:
                 uninstall_mod(mods_dir, log)
                 report["action"] = "uninstall"
             else:
                 raise RuntimeError("卸载需要 --yes")
+        elif a.install_font_package and not a.install:
+            if not packages:
+                raise RuntimeError("未检测到同目录字体包，也未指定 --font-package")
+            if not a.yes:
+                raise RuntimeError("命令行安装需要 --yes")
+            install_font_package(packages[0], game_dir, log)
+            report["action"] = "install-font-package"
+            report["font_package_installed"] = packages[0]["name"]
+            report["detected_after"] = detect_variant(game_dir)[0]
         elif a.install:
             if not a.yes:
                 raise RuntimeError("命令行安装需要 --yes")
+            if a.install_font_package or a.auto_font_package or a.font_package:
+                if not packages:
+                    raise RuntimeError("未检测到同目录字体包，也未指定 --font-package")
+                install_font_package(packages[0], game_dir, log)
+                report["font_package_installed"] = packages[0]["name"]
+                new_variant, new_reason = detect_variant(game_dir)
+                if not a.force:
+                    variant = new_variant
+                    reason = new_reason
+                report["detected_variant"] = detect_variant(game_dir)[0]
+                report["variant"] = variant
+                report["reason"] = reason
+                log("安装字体包后检测结果：" + reason)
+                log("将安装：" + LABEL[variant])
             report["result"] = install_variant(variant, mods_dir, log)
             report["installed_after"] = installed_variant(mods_dir)
             report["action"] = "install"
@@ -295,17 +704,26 @@ def cli_mode(a):
     return 0 if report.get("ok") else 1
 
 
-# ---------------------------------------------------------------------------------------------
+# =============================================================================
 # GUI
-# ---------------------------------------------------------------------------------------------
+# =============================================================================
+def _dpi_awareness():
+    if os.name != "nt":
+        return
+    try:
+        ctypes.windll.shcore.SetProcessDpiAwareness(2)  # PROCESS_PER_MONITOR_DPI_AWARE
+    except Exception:
+        try:
+            ctypes.windll.user32.SetProcessDPIAware()
+        except Exception:
+            pass
+
+
 def gui():
     import tkinter as tk
     from tkinter import filedialog, messagebox
 
-    try:
-        ctypes.windll.shcore.SetProcessDpiAwareness(1)
-    except Exception:
-        pass
+    _dpi_awareness()
 
     BG = "#17110f"
     CARD = "#241a15"
@@ -321,97 +739,137 @@ def gui():
     root = tk.Tk()
     root.title(TITLE)
     root.configure(bg=BG)
-    root.geometry("820x650")
-    root.minsize(760, 620)
     try:
-        root.tk.call("tk", "scaling", 1.2)
+        dpi = float(root.winfo_fpixels("1i"))
     except Exception:
-        pass
+        dpi = 96.0
+    s = max(1.0, min(2.5, dpi / 96.0))
+    root.tk.call("tk", "scaling", dpi / 72.0)
 
-    emblem_png = asset_path("han_setup.png")
+    def px(v):
+        return max(1, int(round(v * s)))
+
+    sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
+    w = min(px(900), sw - 40)
+    h = min(px(720), sh - 90)
+    root.geometry("%dx%d" % (w, h))
+    root.minsize(min(px(780), sw - 40), min(px(660), sh - 90))
+
     emblem_img = None
     try:
-        emblem_img = tk.PhotoImage(file=str(emblem_png))
-        root.iconphoto(True, emblem_img)
+        from PIL import Image, ImageTk
+        im = Image.open(str(asset_path("han_setup.png"))).convert("RGBA")
+        target_px = px(72)
+        im = im.resize((target_px, target_px), Image.LANCZOS)
+        emblem_img = ImageTk.PhotoImage(im)
     except Exception:
-        pass
+        try:
+            emblem_img = tk.PhotoImage(file=str(asset_path("han_setup.png")))
+        except Exception:
+            emblem_img = None
+    if emblem_img is not None:
+        try:
+            root.iconphoto(True, emblem_img)
+        except Exception:
+            pass
     try:
         root.iconbitmap(default=str(asset_path("han_setup.ico")))
     except Exception:
         pass
 
+    ctl = {"variant": "image", "reason": "", "font_pkgs": []}
+    scan_dir = str(installer_dir())
+    try:
+        ctl["font_pkgs"] = scan_font_packages(scan_dir)
+    except Exception:
+        ctl["font_pkgs"] = []
+
     # ---------------- header ----------------
     header = tk.Frame(root, bg=BG)
-    header.pack(fill="x", padx=24, pady=(18, 8))
+    header.pack(fill="x", padx=px(26), pady=(px(18), px(8)))
     if emblem_img is not None:
-        try:
-            small = emblem_img.subsample(2, 2)
-        except Exception:
-            small = emblem_img
-        lbl_icon = tk.Label(header, image=small, bg=BG, bd=0)
-        lbl_icon.image = small
-        lbl_icon.pack(side="left", padx=(0, 16))
+        lbl_icon = tk.Label(header, image=emblem_img, bg=BG, bd=0)
+        lbl_icon.image = emblem_img
+        lbl_icon.pack(side="left", padx=(0, px(16)))
     htext = tk.Frame(header, bg=BG)
     htext.pack(side="left", fill="x", expand=True)
     tk.Label(htext, text="大汉帝国 · 刘彻", font=("Microsoft YaHei UI", 22, "bold"),
              fg=GOLD, bg=BG, anchor="w").pack(fill="x")
-    tk.Label(htext, text="V11 一键安装程序  ·  高清字体版 / 贴图兼容版 自动选择", font=("Microsoft YaHei UI", 11),
-             fg=BEIGE, bg=BG, anchor="w").pack(fill="x", pady=(4, 0))
-    tk.Label(htext, text="安装到  Documents\\My Games\\Sid Meier's Civilization 5\\MODS", font=("Microsoft YaHei UI", 9),
-             fg=MUTED, bg=BG, anchor="w").pack(fill="x", pady=(4, 0))
+    tk.Label(htext, text="%s  ·  一键安装程序  ·  高清字体版 / 贴图兼容版 自动选择" % APP_VERSION,
+             font=("Microsoft YaHei UI", 11), fg=BEIGE, bg=BG, anchor="w").pack(fill="x", pady=(px(4), 0))
+    tk.Label(htext, text="安装到  Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+             font=("Microsoft YaHei UI", 9), fg=MUTED, bg=BG, anchor="w").pack(fill="x", pady=(px(4), 0))
 
     body = tk.Frame(root, bg=BG)
-    body.pack(fill="both", expand=True, padx=24, pady=(4, 12))
+    body.pack(fill="both", expand=True, padx=px(26), pady=(px(4), px(14)))
 
     # ---------------- paths ----------------
     paths_card = tk.Frame(body, bg=CARD, highlightbackground="#3a2a20", highlightthickness=1)
     paths_card.pack(fill="x")
-    ctl = {}
+    paths_card.columnconfigure(1, weight=1)
 
-    def add_path_row(row, label, initial, browse_title, browse_cmd):
+    def browse_dir(var, title):
+        cur = var.get().strip().strip('"')
+        d = filedialog.askdirectory(title=title, initialdir=cur if Path(cur).is_dir() else None)
+        if d:
+            var.set(os.path.normpath(d))
+
+    def add_path_row(row, label, initial, browse_title):
         tk.Label(paths_card, text=label, font=("Microsoft YaHei UI", 10, "bold"), fg=GOLD, bg=CARD,
-                 width=10, anchor="w").grid(row=row, column=0, sticky="w", padx=(14, 6), pady=6)
+                 width=10, anchor="w").grid(row=row, column=0, sticky="w", padx=(px(14), px(6)), pady=px(7))
         var = tk.StringVar(value=str(initial))
         entry = tk.Entry(paths_card, textvariable=var, font=("Microsoft YaHei UI", 9), bg=CARD2, fg=BEIGE,
                          insertbackground=BEIGE, relief="flat", highlightthickness=1, highlightbackground="#4a3526",
                          highlightcolor=GOLD)
-        entry.grid(row=row, column=1, sticky="ew", padx=6, pady=6, ipady=4)
+        entry.grid(row=row, column=1, sticky="ew", padx=px(6), pady=px(7), ipady=px(5))
         btn = tk.Button(paths_card, text="浏览…", font=("Microsoft YaHei UI", 9), fg=BEIGE, bg="#3a2920",
-                        activebackground="#4a3526", activeforeground=BEIGE, relief="flat", padx=10,
-                        command=lambda: browse_cmd(var, browse_title))
-        btn.grid(row=row, column=2, padx=(6, 12), pady=6)
+                        activebackground="#4a3526", activeforeground=BEIGE, relief="flat", padx=px(12), pady=px(3),
+                        cursor="hand2", command=lambda: browse_dir(var, browse_title))
+        btn.grid(row=row, column=2, padx=(px(6), px(12)), pady=px(7))
         return var
-    paths_card.columnconfigure(1, weight=1)
 
-    def browse_dir(var, title):
-        d = filedialog.askdirectory(title=title, initialdir=var.get() if Path(var.get()).is_dir() else None)
-        if d:
-            var.set(os.path.normpath(d))
-
-    game_var = add_path_row(0, "游戏目录", find_game_dir() or "", "选择包含 CivilizationV_DX11.exe 的游戏目录", browse_dir)
-    mods_var = add_path_row(1, "MODS 目录", default_mods_dir(), "选择 Documents\\My Games\\Sid Meier's Civilization 5\\MODS", browse_dir)
+    game_var = add_path_row(0, "游戏目录", find_game_dir() or "", "选择包含 CivilizationV_DX11.exe 的游戏目录")
+    mods_var = add_path_row(1, "MODS 目录", default_mods_dir(), "选择 Documents\\My Games\\Sid Meier's Civilization 5\\MODS")
 
     # ---------------- detection banner ----------------
     banner = tk.Frame(body, bg=CARD, highlightbackground="#3a2a20", highlightthickness=1)
-    banner.pack(fill="x", pady=(12, 0))
+    banner.pack(fill="x", pady=(px(12), 0))
     lab_badge = tk.Label(banner, text="", font=("Microsoft YaHei UI", 13, "bold"), fg=GOLD,
                          bg=CARD, anchor="w", justify="left")
-    lab_badge.pack(fill="x", padx=14, pady=(12, 2))
+    lab_badge.pack(fill="x", padx=px(14), pady=(px(12), px(2)))
     lab_reason = tk.Label(banner, text="", font=("Microsoft YaHei UI", 9), fg=BEIGE, bg=CARD,
-                          anchor="w", justify="left", wraplength=740)
-    lab_reason.pack(fill="x", padx=14, pady=(0, 6))
+                          anchor="w", justify="left", wraplength=px(800))
+    lab_reason.pack(fill="x", padx=px(14), pady=(0, px(4)))
     lab_prompt = tk.Label(banner, text="", font=("Microsoft YaHei UI", 9), fg=AMBER, bg=CARD,
-                          anchor="w", justify="left", wraplength=740)
-    lab_prompt.pack(fill="x", padx=14, pady=(0, 12))
-    ctl["variant"] = None
+                          anchor="w", justify="left", wraplength=px(800))
+    lab_prompt.pack(fill="x", padx=px(14), pady=(0, px(12)))
 
-    # ---------------- buttons ----------------
-    btnrow = tk.Frame(body, bg=BG)
-    btnrow.pack(fill="x", pady=(14, 8))
+    # ---------------- font package card ----------------
+    pkg_card = tk.Frame(body, bg=CARD, highlightbackground="#3a2a20", highlightthickness=1)
+    pkg_card.pack(fill="x", pady=(px(10), 0))
+    pkg_head = tk.Frame(pkg_card, bg=CARD)
+    pkg_head.pack(fill="x", padx=px(14), pady=(px(10), px(2)))
+    tk.Label(pkg_head, text="同目录字体包", font=("Microsoft YaHei UI", 10, "bold"), fg=GOLD, bg=CARD).pack(side="left")
+    lab_pkg = tk.Label(pkg_card, text="", font=("Microsoft YaHei UI", 9), fg=BEIGE, bg=CARD,
+                       anchor="w", justify="left", wraplength=px(800))
+    lab_pkg.pack(fill="x", padx=px(14), pady=(0, px(8)))
+    btn_font_pkg = tk.Button(pkg_head, text="安装字体包并启用高清字体版", font=("Microsoft YaHei UI", 9, "bold"),
+                             fg="#fff6e0", bg="#3d6b4a", activebackground="#4f8a5f", activeforeground="#fff6e0",
+                             relief="flat", padx=px(10), pady=px(3), cursor="hand2", command=lambda: None)
+    btn_font_pkg.pack(side="right")
+
+    # ---------------- status / buttons ----------------
     status_var = tk.StringVar(value="")
+    status_lbl = tk.Label(body, textvariable=status_var, font=("Microsoft YaHei UI", 9), fg=MUTED, bg=BG, anchor="w")
+    status_lbl.pack(fill="x", pady=(px(10), 0))
+
+    btnrow = tk.Frame(body, bg=BG)
+    btnrow.pack(fill="x", pady=(px(10), px(8)))
+    buttons = {}
 
     def refresh_detection(*_):
-        variant, reason = detect_variant(game_var.get().strip().strip('"'))
+        game = game_var.get().strip().strip('"')
+        variant, reason = detect_variant(game)
         ctl["variant"] = variant
         ctl["reason"] = reason
         before = installed_variant(mods_var.get().strip().strip('"'))
@@ -425,25 +883,30 @@ def gui():
                                fg=AMBER)
         lab_reason.config(text=reason)
         btn_install.config(text="安装 / 更新为" + LABEL[variant])
+        pkgs = ctl.get("font_pkgs") or []
+        if pkgs:
+            names = "、".join(p["name"] for p in pkgs[:4])
+            if variant == "font":
+                lab_pkg.config(text="检测到同目录字体包：%s（当前字库已可用，可直接安装高清字体版；也可重新安装字体包）。" % names)
+                btn_font_pkg.config(text="重新安装字体包", bg="#3a2920", activebackground="#4a3526")
+            else:
+                lab_pkg.config(text="检测到同目录字体包：%s。安装它即可启用高清字体版（高分辨率下更清晰）。" % names)
+                btn_font_pkg.config(text="安装字体包并启用高清字体版", bg="#3d6b4a", activebackground="#4f8a5f")
+            btn_font_pkg.config(state="normal")
+        else:
+            lab_pkg.config(text="未在安装程序同目录发现字体包。把 CivVUIScale-CJK-Setup.exe / CivV5-Font1x-Setup.exe，或对应的 .7z / .zip / 解压文件夹放在本程序旁边，可在这里一键安装。")
+            btn_font_pkg.config(state="disabled", bg="#3a2920", activebackground="#3a2920")
         if before:
-            status_var.set("当前已安装：" + LABEL[before] + ("（已是最新推荐版本）" if before == variant else "（点击安装可切换为" + LABEL[variant] + "）"))
+            status_var.set("当前已安装：%s · %s%s" % (APP_VERSION, LABEL[before],
+                          "（已是最新推荐版本）" if before == variant else "（点击安装可切换为" + LABEL[variant] + "）"))
         else:
             status_var.set("当前 MODS 目录中尚未安装。")
 
-    def browse_game():
-        browse_dir(game_var, "选择包含 CivilizationV_DX11.exe 的游戏目录")
-    def browse_mods():
-        browse_dir(mods_var, "选择 Documents\\My Games\\Sid Meier's Civilization 5\\MODS")
-
-    # override browse buttons for proper initial dir; recreate not needed: commands in entries call generic browse_dir
-    status_lbl = tk.Label(body, textvariable=status_var, font=("Microsoft YaHei UI", 9), fg=MUTED, bg=BG, anchor="w")
-    status_lbl.pack(fill="x")
-
     # ---------------- log ----------------
     log_card = tk.Frame(body, bg=CARD, highlightbackground="#3a2a20", highlightthickness=1)
-    log_card.pack(fill="both", expand=True, pady=(8, 0))
+    log_card.pack(fill="both", expand=True, pady=(px(8), 0))
     logbox = tk.Text(log_card, height=9, wrap="word", state="disabled", font=("Microsoft YaHei UI", 9),
-                     bg="#120d0b", fg="#d8cdb8", insertbackground=BEIGE, relief="flat", padx=10, pady=8)
+                     bg="#120d0b", fg="#d8cdb8", insertbackground=BEIGE, relief="flat", padx=px(10), pady=px(8))
     logbox.pack(fill="both", expand=True, padx=1, pady=1)
 
     def ui_log(msg):
@@ -457,11 +920,13 @@ def gui():
         except Exception:
             pass
 
-    buttons = {}
     def set_busy(busy):
         state = "disabled" if busy else "normal"
         for b in buttons.values():
             b.config(state=state)
+        if not busy:
+            refresh_detection()
+
     def run_task(task):
         def work():
             try:
@@ -474,21 +939,74 @@ def gui():
         set_busy(True)
         threading.Thread(target=work, daemon=True).start()
 
+    def _install_font_then_mod(task_name):
+        """Worker: install detected font package, then optionally the font variant."""
+        game = game_var.get().strip().strip('"')
+        mods = mods_var.get().strip().strip('"')
+        pkgs = ctl.get("font_pkgs") or []
+        if not pkgs:
+            raise RuntimeError("未检测到同目录字体包")
+        ui_log("—— 开始安装字体包：%s ——" % pkgs[0]["name"])
+        install_font_package(pkgs[0], game, ui_log)
+        if task_name == "both":
+            variant, reason = detect_variant(game)
+            ui_log("字体包安装后重新检测：" + reason)
+            if variant != "font":
+                raise RuntimeError("字体包已安装，但未检测到完整预烘焙中文字库：" + reason)
+            res = install_variant(variant, mods, ui_log)
+            def done():
+                messagebox.showinfo(TITLE, "字体包与模组已安装完成：%s · %s\n\n%s\n\n启动 Civilization V，在 MOD 菜单启用「%s」即可。\n旧版本备份：%s"
+                                    % (APP_VERSION, res["label"], res["target"], MOD_DISPLAY, res.get("backup") or "无"))
+            root.after(0, done)
+        else:
+            def done():
+                messagebox.showinfo(TITLE, "字体包安装完成，已检测到预烘焙中文字库。\n现在点击「安装 / 更新为高清字体版」即可安装高清字体版。")
+            root.after(0, done)
+
+    def do_install_font_pkg():
+        game = game_var.get().strip().strip('"')
+        pkgs = ctl.get("font_pkgs") or []
+        if not pkgs:
+            messagebox.showwarning(TITLE, "未检测到同目录字体包。")
+            return
+        if not (Path(game) / "CivilizationV_DX11.exe").is_file():
+            messagebox.showwarning(TITLE, "请先选择正确的游戏目录。")
+            return
+        variant, _ = detect_variant(game)
+        if variant == "font":
+            if not messagebox.askyesno(TITLE, "检测到同目录字体包：%s\n\n当前字库已可用，是否重新安装该字体包？" % pkgs[0]["name"]):
+                return
+            run_task(lambda: _install_font_then_mod("font_only"))
+        else:
+            if not messagebox.askyesno(TITLE, "检测到同目录字体包：%s\n\n将安装该字体包，随后自动安装高清字体版模组。\n安装过程可能需要几分钟，继续吗？" % pkgs[0]["name"]):
+                return
+            run_task(lambda: _install_font_then_mod("both"))
+
     def do_install():
         variant = ctl.get("variant") or "image"
         mods = mods_var.get().strip().strip('"')
+        game = game_var.get().strip().strip('"')
         if not mods:
             messagebox.showwarning(TITLE, "请先选择 MODS 目录。")
             return
-        if not messagebox.askyesno(TITLE, "将 %s 安装到：\n%s\n\n继续吗？" % (LABEL[variant], mods)):
+        pkgs = ctl.get("font_pkgs") or []
+        if variant == "image" and pkgs:
+            ans = messagebox.askyesnocancel(TITLE,
+                "检测到同目录字体包：%s\n\n是否先安装它并启用高清字体版？\n\n是：安装字体包 → 自动安装高清字体版\n否：直接安装贴图兼容版\n取消：不安装"
+                % pkgs[0]["name"])
+            if ans is None:
+                return
+            if ans:
+                run_task(lambda: _install_font_then_mod("both"))
+                return
+        if not messagebox.askyesno(TITLE, "将 %s · %s 安装到：\n%s\n\n继续吗？" % (APP_VERSION, LABEL[variant], mods)):
             return
-        ui_log("—— 开始安装 %s ——" % LABEL[variant])
+        ui_log("—— 开始安装 %s · %s ——" % (APP_VERSION, LABEL[variant]))
         def task():
             res = install_variant(variant, mods, ui_log)
             def done():
-                refresh_detection()
-                messagebox.showinfo(TITLE, "安装完成：%s\n\n%s\n\n启动 Civilization V，在 MOD 菜单启用「%s」即可。\n旧版本备份：%s"
-                                    % (res["label"], res["target"], MOD_DISPLAY, res.get("backup") or "无"))
+                messagebox.showinfo(TITLE, "安装完成：%s · %s\n\n%s\n\n启动 Civilization V，在 MOD 菜单启用「%s」即可。\n旧版本备份：%s"
+                                    % (APP_VERSION, res["label"], res["target"], MOD_DISPLAY, res.get("backup") or "无"))
             root.after(0, done)
         run_task(task)
 
@@ -502,22 +1020,21 @@ def gui():
 
     btn_install = tk.Button(btnrow, text="安装 / 更新", font=("Microsoft YaHei UI", 11, "bold"), fg="#fff6e0",
                             bg=RED, activebackground=RED_H, activeforeground="#fff6e0", relief="flat",
-                            padx=22, pady=8, cursor="hand2", command=do_install)
+                            padx=px(22), pady=px(8), cursor="hand2", command=do_install)
     btn_install.pack(side="left")
     btn_open = tk.Button(btnrow, text="打开 MODS 目录", font=("Microsoft YaHei UI", 10), fg=BEIGE, bg="#3a2920",
-                         activebackground="#4a3526", activeforeground=BEIGE, relief="flat", padx=14, pady=8,
+                         activebackground="#4a3526", activeforeground=BEIGE, relief="flat", padx=px(14), pady=px(8),
                          cursor="hand2", command=do_open_mods)
-    btn_open.pack(side="left", padx=(10, 0))
+    btn_open.pack(side="left", padx=(px(10), 0))
     btn_close = tk.Button(btnrow, text="关闭", font=("Microsoft YaHei UI", 10), fg=BEIGE, bg="#2a1f19",
-                          activebackground="#3a2920", activeforeground=BEIGE, relief="flat", padx=16, pady=8,
+                          activebackground="#3a2920", activeforeground=BEIGE, relief="flat", padx=px(16), pady=px(8),
                           cursor="hand2", command=root.destroy)
     btn_close.pack(side="right")
-    buttons.update({"install": btn_install, "open": btn_open, "close": btn_close})
+    buttons.update({"install": btn_install, "open": btn_open, "close": btn_close, "font": btn_font_pkg})
+    btn_font_pkg.config(command=do_install_font_pkg)
 
-    # make path entries trigger redetection
     for var in (game_var, mods_var):
         var.trace_add("write", lambda *_: refresh_detection())
-    # add quick browse buttons are already per-row; generic browse works for both
     refresh_detection()
     root.mainloop()
 
@@ -533,13 +1050,16 @@ def main():
     ap.add_argument("--mods-dir")
     ap.add_argument("--force", choices=("font", "image"))
     ap.add_argument("--report")
+    ap.add_argument("--scan-dir", help="目录：扫描同目录字体包（默认安装器所在目录）")
+    ap.add_argument("--font-package", help="字体包路径（exe/7z/zip/文件夹）")
+    ap.add_argument("--auto-font-package", action="store_true", help="安装前自动安装同目录检测到的字体包")
+    ap.add_argument("--install-font-package", action="store_true", help="仅安装同目录检测到的字体包")
     a = ap.parse_args()
-    if a.cli or a.detect_only or a.report or a.install or a.uninstall:
+    if a.cli or a.detect_only or a.report or a.install or a.uninstall or a.install_font_package or a.auto_font_package:
         sys.exit(cli_mode(a))
     try:
         gui()
     except Exception as e:
-        messagebox = None
         try:
             import tkinter.messagebox as mb
             mb.showerror(TITLE, "界面启动失败：%s" % e)
