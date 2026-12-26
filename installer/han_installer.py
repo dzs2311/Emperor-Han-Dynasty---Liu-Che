@@ -777,12 +777,13 @@ def gui():
     except Exception:
         pass
 
-    ctl = {"variant": "image", "reason": "", "font_pkgs": []}
+    ctl = {"variant": "image", "reason": "", "font_pkgs": [], "auto_pkgs": [], "manual_pkg": None}
     scan_dir = str(installer_dir())
     try:
-        ctl["font_pkgs"] = scan_font_packages(scan_dir)
+        ctl["auto_pkgs"] = scan_font_packages(scan_dir)
     except Exception:
-        ctl["font_pkgs"] = []
+        ctl["auto_pkgs"] = []
+    ctl["font_pkgs"] = list(ctl["auto_pkgs"])
 
     # ---------------- header ----------------
     header = tk.Frame(root, bg=BG)
@@ -849,10 +850,18 @@ def gui():
     pkg_card.pack(fill="x", pady=(px(10), 0))
     pkg_head = tk.Frame(pkg_card, bg=CARD)
     pkg_head.pack(fill="x", padx=px(14), pady=(px(10), px(2)))
-    tk.Label(pkg_head, text="同目录字体包", font=("Microsoft YaHei UI", 10, "bold"), fg=GOLD, bg=CARD).pack(side="left")
+    tk.Label(pkg_head, text="字体包（自动检测 / 手动选择）", font=("Microsoft YaHei UI", 10, "bold"), fg=GOLD, bg=CARD).pack(side="left")
     lab_pkg = tk.Label(pkg_card, text="", font=("Microsoft YaHei UI", 9), fg=BEIGE, bg=CARD,
                        anchor="w", justify="left", wraplength=px(800))
     lab_pkg.pack(fill="x", padx=px(14), pady=(0, px(8)))
+    btn_choose_file = tk.Button(pkg_head, text="选择文件…", font=("Microsoft YaHei UI", 9), fg=BEIGE, bg="#3a2920",
+                                activebackground="#4a3526", activeforeground=BEIGE, relief="flat",
+                                padx=px(9), pady=px(3), cursor="hand2", command=lambda: None)
+    btn_choose_file.pack(side="left", padx=(px(12), 0))
+    btn_choose_dir = tk.Button(pkg_head, text="选择文件夹…", font=("Microsoft YaHei UI", 9), fg=BEIGE, bg="#3a2920",
+                               activebackground="#4a3526", activeforeground=BEIGE, relief="flat",
+                               padx=px(9), pady=px(3), cursor="hand2", command=lambda: None)
+    btn_choose_dir.pack(side="left", padx=(px(6), 0))
     btn_font_pkg = tk.Button(pkg_head, text="安装字体包并启用高清字体版", font=("Microsoft YaHei UI", 9, "bold"),
                              fg="#fff6e0", bg="#3d6b4a", activebackground="#4f8a5f", activeforeground="#fff6e0",
                              relief="flat", padx=px(10), pady=px(3), cursor="hand2", command=lambda: None)
@@ -884,17 +893,23 @@ def gui():
         lab_reason.config(text=reason)
         btn_install.config(text="安装 / 更新为" + LABEL[variant])
         pkgs = ctl.get("font_pkgs") or []
+        manual = ctl.get("manual_pkg")
+        auto = ctl.get("auto_pkgs") or []
         if pkgs:
             names = "、".join(p["name"] for p in pkgs[:4])
+            prefix = "已手动选择字体包：" if manual else "检测到同目录字体包："
+            extra = ""
+            if manual and auto:
+                extra = "（同目录另有：%s）" % "、".join(p["name"] for p in auto[:3])
             if variant == "font":
-                lab_pkg.config(text="检测到同目录字体包：%s（当前字库已可用，可直接安装高清字体版；也可重新安装字体包）。" % names)
+                lab_pkg.config(text=prefix + names + extra + "（当前字库已可用，可直接安装高清字体版；也可重新安装字体包）。")
                 btn_font_pkg.config(text="重新安装字体包", bg="#3a2920", activebackground="#4a3526")
             else:
-                lab_pkg.config(text="检测到同目录字体包：%s。安装它即可启用高清字体版（高分辨率下更清晰）。" % names)
+                lab_pkg.config(text=prefix + names + extra + "。安装它即可启用高清字体版（高分辨率下更清晰）。")
                 btn_font_pkg.config(text="安装字体包并启用高清字体版", bg="#3d6b4a", activebackground="#4f8a5f")
             btn_font_pkg.config(state="normal")
         else:
-            lab_pkg.config(text="未在安装程序同目录发现字体包。把 CivVUIScale-CJK-Setup.exe / CivV5-Font1x-Setup.exe，或对应的 .7z / .zip / 解压文件夹放在本程序旁边，可在这里一键安装。")
+            lab_pkg.config(text="未在安装程序同目录发现字体包，可点「选择文件…」或「选择文件夹…」手动指定。支持的字体包来自 CivV2k4kMod 仓库：CivVUIScale-CJK-Setup.exe / CivV5-Font1x-Setup.exe，或对应的 .7z / .zip / 解压文件夹。")
             btn_font_pkg.config(state="disabled", bg="#3a2920", activebackground="#3a2920")
         if before:
             status_var.set("当前已安装：%s · %s%s" % (APP_VERSION, LABEL[before],
@@ -974,13 +989,38 @@ def gui():
             return
         variant, _ = detect_variant(game)
         if variant == "font":
-            if not messagebox.askyesno(TITLE, "检测到同目录字体包：%s\n\n当前字库已可用，是否重新安装该字体包？" % pkgs[0]["name"]):
+            if not messagebox.askyesno(TITLE, "字体包：%s\n\n当前字库已可用，是否重新安装该字体包？" % pkgs[0]["name"]):
                 return
             run_task(lambda: _install_font_then_mod("font_only"))
         else:
-            if not messagebox.askyesno(TITLE, "检测到同目录字体包：%s\n\n将安装该字体包，随后自动安装高清字体版模组。\n安装过程可能需要几分钟，继续吗？" % pkgs[0]["name"]):
+            if not messagebox.askyesno(TITLE, "字体包：%s\n\n将安装该字体包，随后自动安装高清字体版模组。\n安装过程可能需要几分钟，继续吗？" % pkgs[0]["name"]):
                 return
             run_task(lambda: _install_font_then_mod("both"))
+
+    def _select_manual_font_package(path):
+        pkg = describe_font_package(path)
+        if not pkg:
+            messagebox.showwarning(TITLE, "无法识别为字体包：\n%s\n\n请选择 CivVUIScale-CJK-Setup.exe / CivV5-Font1x-Setup.exe、对应的 .7z / .zip 压缩包，或包含它们的解压文件夹。" % path)
+            return
+        ctl["manual_pkg"] = pkg
+        pkgs = [pkg]
+        for p in ctl.get("auto_pkgs") or []:
+            if p.get("path") != pkg.get("path"):
+                pkgs.append(p)
+        ctl["font_pkgs"] = pkgs
+        ui_log("已手动选择字体包：" + pkg["desc"])
+        refresh_detection()
+
+    def do_choose_font_file():
+        p = filedialog.askopenfilename(title="选择字体包（CivVUIScale-CJK / Font1x 的 exe、7z 或 zip）",
+                                       filetypes=[("字体包", "*.exe *.7z *.zip"), ("所有文件", "*.*")])
+        if p:
+            _select_manual_font_package(p)
+
+    def do_choose_font_dir():
+        d = filedialog.askdirectory(title="选择解压后的字体包文件夹（如 CivVUIScale-CJK-4K-Share 或 CivV5-Font1x-Share）")
+        if d:
+            _select_manual_font_package(d)
 
     def do_install():
         variant = ctl.get("variant") or "image"
@@ -992,7 +1032,7 @@ def gui():
         pkgs = ctl.get("font_pkgs") or []
         if variant == "image" and pkgs:
             ans = messagebox.askyesnocancel(TITLE,
-                "检测到同目录字体包：%s\n\n是否先安装它并启用高清字体版？\n\n是：安装字体包 → 自动安装高清字体版\n否：直接安装贴图兼容版\n取消：不安装"
+                "字体包：%s\n\n是否先安装它并启用高清字体版？\n\n是：安装字体包 → 自动安装高清字体版\n否：直接安装贴图兼容版\n取消：不安装"
                 % pkgs[0]["name"])
             if ans is None:
                 return
@@ -1030,8 +1070,11 @@ def gui():
                           activebackground="#3a2920", activeforeground=BEIGE, relief="flat", padx=px(16), pady=px(8),
                           cursor="hand2", command=root.destroy)
     btn_close.pack(side="right")
-    buttons.update({"install": btn_install, "open": btn_open, "close": btn_close, "font": btn_font_pkg})
+    buttons.update({"install": btn_install, "open": btn_open, "close": btn_close, "font": btn_font_pkg,
+                    "choose_file": btn_choose_file, "choose_dir": btn_choose_dir})
     btn_font_pkg.config(command=do_install_font_pkg)
+    btn_choose_file.config(command=do_choose_font_file)
+    btn_choose_dir.config(command=do_choose_font_dir)
 
     for var in (game_var, mods_var):
         var.trace_add("write", lambda *_: refresh_detection())
