@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""大汉帝国 · 刘彻 V11 alpha1 一键安装程序（自动选择 高清字体版 / 贴图兼容版）.
+"""大汉帝国 · 刘彻 V11 alpha1 一键安装程序（首选高清字体版；贴图兼容版为备用）.
+
+安装策略：
+  * 首选始终是「高清字体版」，即使本机暂未检测到完整预烘焙中文字库也照常安装；
+  * 若缺少字库，优先推荐安装字体包（CivVUIScale-CJK / CivV5-Font1x）；
+  * 暂时无法安装字体包时，再使用「贴图兼容版」作为备用。
 
 图形界面：直接运行。
 命令行（自动化/测试）：
@@ -150,28 +155,40 @@ def check_font_dir(directory, probe, require_proxy, game_dir):
     return True, "TwCenMT14/16/20 覆盖全部 %d 个字形，Shadow/SoftShadow 样式完整" % len(probe)
 
 
-def detect_variant(game_dir):
-    """Return (variant, reason). Fail-safe: anything uncertain -> image."""
+def detect_font_status(game_dir):
+    """Return (ready, reason): whether a complete baked CJK TwCenMT font is active."""
     if not game_dir or not (Path(game_dir) / "CivilizationV_DX11.exe").is_file():
-        return "image", "未定位到 Civilization V 游戏目录，无法确认预烘焙字库，改用贴图兼容版。"
+        return False, "未定位到 Civilization V 游戏目录，无法确认预烘焙字库。"
     try:
         probe = load_probe()
     except Exception as e:
-        return "image", "字形探针读取失败（%s），改用贴图兼容版。" % e
+        return False, "字形探针读取失败（%s）。" % e
     gd = Path(game_dir)
     reasons = []
     txt_dir = gd / "UIScale" / "Fonts" / "x2" / "Assets" / "UI" / "Fonts" / "Tw Cent MT"
     ok, reason = check_font_dir(txt_dir, probe, True, gd)
     if ok:
-        return "font", ("已检测到完整预烘焙中文字库（UIScale 2x）：%s。将安装高清字体版，高分辨率/UI 缩放下保持原生清晰。" % reason)
+        return True, ("已检测到完整预烘焙中文字库（UIScale 2x）：%s。" % reason)
     reasons.append("UIScale：" + reason)
     phys_dir = gd / "Assets" / "UI" / "Fonts" / "Tw Cent MT"
     ok, reason = check_font_dir(phys_dir, probe, False, gd)
     if ok:
-        return "font", ("已检测到游戏实体目录中的完整预烘焙中文字库：%s。将安装高清字体版。" % reason)
+        return True, ("已检测到游戏实体目录中的完整预烘焙中文字库：%s。" % reason)
     reasons.append("游戏本体：" + reason)
-    return "image", ("未检测到完整预烘焙中文字库（%s）。高清字体版依赖 CivVUIScale-CJK 等预烘焙中文字库，"
-                     "本机将安装贴图兼容版；如果之后安装了中文字库，重新运行本安装器即可切换高清字体版。" % "；".join(reasons))
+    return False, ("未检测到完整预烘焙中文字库（%s）。高清字体版依赖 CivVUIScale-CJK 等预烘焙中文字库；"
+                   "建议先安装字体包，安装后即可正常使用首选的高清字体版。" % "；".join(reasons))
+
+
+def detect_variant(game_dir):
+    """Preferred variant is always 'font' (高清字体版), even without baked fonts.
+
+    Returns (variant, reason).  Font readiness is reported separately by
+    detect_font_status(); 'image' is only used as the explicit backup variant.
+    """
+    ready, reason = detect_font_status(game_dir)
+    if ready:
+        return "font", reason + "首选安装高清字体版，高分辨率/UI 缩放下保持原生清晰。"
+    return "font", reason + "首选仍为高清字体版；若无法安装字体包，再使用贴图兼容版作为备用。"
 
 
 def installed_variant(mods_dir):
@@ -533,9 +550,9 @@ def install_font_package(pkg, game_dir, log=print):
     else:
         raise RuntimeError("无法识别的字体包类型：" + str(kind))
     # verify fonts now actually cover the popup
-    variant, reason = detect_variant(game_dir)
+    ready, reason = detect_font_status(game_dir)
     log("字体包安装后检测：" + reason)
-    if variant != "font":
+    if not ready:
         raise RuntimeError("字体包已运行，但未检测到完整预烘焙中文字库：" + reason)
     log("预烘焙中文字库已生效，可以使用高清字体版。")
     log_line("FONT PACKAGE OK: %s" % pkg.get("name"))
@@ -630,12 +647,14 @@ def cli_mode(a):
         p = describe_font_package(a.font_package)
         if p:
             packages = [p] + packages
-    variant, reason = detect_variant(game_dir)
+    font_ready, reason = detect_font_status(game_dir)
+    variant = "font"  # 首选始终为高清字体版，即使本机暂无预烘焙字库
     if a.force:
         variant = a.force
     report = {"version": APP_VERSION, "game_dir": game_dir, "mods_dir": mods_dir,
               "scan_dir": scan_dir, "font_packages": [{"name": p["name"], "desc": p["desc"], "family": p.get("family")} for p in packages],
-              "detected_variant": detect_variant(game_dir)[0],
+              "preferred_variant": "font", "backup_variant": "image", "font_ready": font_ready,
+              "detected_variant": "font",
               "variant": variant, "reason": reason, "installed_before": installed_variant(mods_dir)}
     lines = []
 
@@ -649,11 +668,16 @@ def cli_mode(a):
     log("版本：" + APP_VERSION)
     log("游戏目录：" + str(game_dir))
     log("MODS 目录：" + str(mods_dir))
-    log("检测结果：" + reason)
+    log("字体检测：" + reason)
+    if font_ready:
+        log("字库状态：完整预烘焙中文字库可用。")
+    else:
+        log("字库状态：未检测到完整预烘焙中文字库；首选仍为高清字体版。"
+            "建议先安装字体包（CivVUIScale-CJK / CivV5-Font1x）；若暂时无法安装，可改用贴图兼容版（备用，--force image）。")
     log("当前已安装：" + str(report["installed_before"]))
     if packages:
         log("检测到同目录字体包：" + "、".join(p["name"] for p in packages))
-    log("将安装：" + LABEL[variant])
+    log("将安装：" + LABEL[variant] + ("（首选）" if variant == "font" else "（备用变体）"))
     try:
         if a.uninstall:
             if a.yes:
@@ -669,7 +693,10 @@ def cli_mode(a):
             install_font_package(packages[0], game_dir, log)
             report["action"] = "install-font-package"
             report["font_package_installed"] = packages[0]["name"]
-            report["detected_after"] = detect_variant(game_dir)[0]
+            after_ready, after_reason = detect_font_status(game_dir)
+            report["font_ready"] = after_ready
+            report["reason"] = after_reason
+            report["detected_after"] = "font"
         elif a.install:
             if not a.yes:
                 raise RuntimeError("命令行安装需要 --yes")
@@ -678,15 +705,19 @@ def cli_mode(a):
                     raise RuntimeError("未检测到同目录字体包，也未指定 --font-package")
                 install_font_package(packages[0], game_dir, log)
                 report["font_package_installed"] = packages[0]["name"]
-                new_variant, new_reason = detect_variant(game_dir)
+                new_ready, new_reason = detect_font_status(game_dir)
+                report["font_ready"] = new_ready
                 if not a.force:
-                    variant = new_variant
-                    reason = new_reason
-                report["detected_variant"] = detect_variant(game_dir)[0]
+                    variant = "font"
+                reason = new_reason
+                report["detected_variant"] = "font"
                 report["variant"] = variant
                 report["reason"] = reason
-                log("安装字体包后检测结果：" + reason)
-                log("将安装：" + LABEL[variant])
+                log("安装字体包后检测：" + reason)
+                log("将安装：" + LABEL[variant] + ("（首选）" if variant == "font" else "（备用变体）"))
+            if variant == "font" and not report.get("font_ready", font_ready):
+                log("提示：未检测到完整预烘焙中文字库，仍按首选安装高清字体版；建议随后安装字体包。"
+                    "若遇到事件弹窗显示问题，可改用贴图兼容版（--force image）。")
             report["result"] = install_variant(variant, mods_dir, log)
             report["installed_after"] = installed_variant(mods_dir)
             report["action"] = "install"
@@ -777,7 +808,7 @@ def gui():
     except Exception:
         pass
 
-    ctl = {"variant": "image", "reason": "", "font_pkgs": [], "auto_pkgs": [], "manual_pkg": None}
+    ctl = {"variant": "font", "font_ready": False, "reason": "", "font_pkgs": [], "auto_pkgs": [], "manual_pkg": None}
     scan_dir = str(installer_dir())
     try:
         ctl["auto_pkgs"] = scan_font_packages(scan_dir)
@@ -796,7 +827,7 @@ def gui():
     htext.pack(side="left", fill="x", expand=True)
     tk.Label(htext, text="大汉帝国 · 刘彻", font=("Microsoft YaHei UI", 22, "bold"),
              fg=GOLD, bg=BG, anchor="w").pack(fill="x")
-    tk.Label(htext, text="%s  ·  一键安装程序  ·  高清字体版 / 贴图兼容版 自动选择" % APP_VERSION,
+    tk.Label(htext, text="%s  ·  一键安装程序  ·  首选高清字体版  ·  贴图兼容版备用" % APP_VERSION,
              font=("Microsoft YaHei UI", 11), fg=BEIGE, bg=BG, anchor="w").pack(fill="x", pady=(px(4), 0))
     tk.Label(htext, text="安装到  Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
              font=("Microsoft YaHei UI", 9), fg=MUTED, bg=BG, anchor="w").pack(fill="x", pady=(px(4), 0))
@@ -878,20 +909,21 @@ def gui():
 
     def refresh_detection(*_):
         game = game_var.get().strip().strip('"')
-        variant, reason = detect_variant(game)
-        ctl["variant"] = variant
+        ready, reason = detect_font_status(game)
+        ctl["font_ready"] = ready
+        ctl["variant"] = "font"  # 首选始终为高清字体版
         ctl["reason"] = reason
         before = installed_variant(mods_var.get().strip().strip('"'))
-        if variant == "font":
-            lab_badge.config(text="将安装：高清字体版  ·  原版 Label + TwCenMT 高清渲染", fg=GREEN)
-            lab_prompt.config(text="已检测到可用的预烘焙中文字库，事件弹窗将使用原生字体渲染，在高分辨率/UI 缩放下保持清晰。", fg=MUTED)
+        if ready:
+            lab_badge.config(text="首选：高清字体版  ·  原版 Label + TwCenMT 高清渲染", fg=GREEN)
+            lab_prompt.config(text="已检测到可用的预烘焙中文字库，可直接安装首选的高清字体版；事件弹窗使用原生字体渲染，在高分辨率/UI 缩放下保持清晰。", fg=MUTED)
         else:
-            lab_badge.config(text="将安装：贴图兼容版  ·  预烘焙文字贴图，免字库", fg=AMBER)
-            lab_prompt.config(text="提示：高清字体版需要电脑上已安装 CivVUIScale-CJK 等预烘焙中文字库。本机未检测到完整字库，"
-                                    "将安装不依赖字库的贴图兼容版；如果稍后安装了中文字库，重新运行本安装器即可切换为高清字体版。",
+            lab_badge.config(text="首选：高清字体版  ·  当前未检测到完整预烘焙中文字库", fg=AMBER)
+            lab_prompt.config(text="遇到字库问题时：优先推荐先安装字体包（CivVUIScale-CJK / CivV5-Font1x），装好即可正常使用高清字体版；"
+                                    "如果暂时无法安装字体包，再使用「贴图兼容版」作为备用（事件弹窗文字改为预烘焙贴图）。",
                                fg=AMBER)
         lab_reason.config(text=reason)
-        btn_install.config(text="安装 / 更新为" + LABEL[variant])
+        btn_install.config(text="安装 / 更新为高清字体版（首选）")
         pkgs = ctl.get("font_pkgs") or []
         manual = ctl.get("manual_pkg")
         auto = ctl.get("auto_pkgs") or []
@@ -901,19 +933,22 @@ def gui():
             extra = ""
             if manual and auto:
                 extra = "（同目录另有：%s）" % "、".join(p["name"] for p in auto[:3])
-            if variant == "font":
-                lab_pkg.config(text=prefix + names + extra + "（当前字库已可用，可直接安装高清字体版；也可重新安装字体包）。")
+            if ready:
+                lab_pkg.config(text=prefix + names + extra + "（当前字库已可用，可直接安装首选的高清字体版；也可重新安装字体包）。")
                 btn_font_pkg.config(text="重新安装字体包", bg="#3a2920", activebackground="#4a3526")
             else:
-                lab_pkg.config(text=prefix + names + extra + "。安装它即可启用高清字体版（高分辨率下更清晰）。")
-                btn_font_pkg.config(text="安装字体包并启用高清字体版", bg="#3d6b4a", activebackground="#4f8a5f")
+                lab_pkg.config(text="推荐先安装字体包：" + prefix + names + extra + "。安装后即可正常使用首选的高清字体版。")
+                btn_font_pkg.config(text="安装字体包并启用高清字体版（推荐）", bg="#3d6b4a", activebackground="#4f8a5f")
             btn_font_pkg.config(state="normal")
         else:
-            lab_pkg.config(text="未在安装程序同目录发现字体包，可点「选择文件…」或「选择文件夹…」手动指定。支持的字体包来自 CivV2k4kMod 仓库：CivVUIScale-CJK-Setup.exe / CivV5-Font1x-Setup.exe，或对应的 .7z / .zip / 解压文件夹。")
+            extra_hint = "" if ready else "未安装字体包时仍可安装首选的高清字体版，但事件弹窗可能无法正常显示；也可改用备用的贴图兼容版。"
+            lab_pkg.config(text="未在安装程序同目录发现字体包，可点「选择文件…」或「选择文件夹…」手动指定。支持的字体包来自 CivV2k4kMod 仓库：CivVUIScale-CJK-Setup.exe / CivV5-Font1x-Setup.exe，或对应的 .7z / .zip / 解压文件夹。" + extra_hint)
             btn_font_pkg.config(state="disabled", bg="#3a2920", activebackground="#3a2920")
         if before:
-            status_var.set("当前已安装：%s · %s%s" % (APP_VERSION, LABEL[before],
-                          "（已是最新推荐版本）" if before == variant else "（点击安装可切换为" + LABEL[variant] + "）"))
+            if before == "font":
+                status_var.set("当前已安装：%s · %s（首选高清字体版）" % (APP_VERSION, LABEL[before]))
+            else:
+                status_var.set("当前已安装：%s · %s（备用贴图版；建议点击安装切换为首选高清字体版）" % (APP_VERSION, LABEL[before]))
         else:
             status_var.set("当前 MODS 目录中尚未安装。")
 
@@ -964,18 +999,18 @@ def gui():
         ui_log("—— 开始安装字体包：%s ——" % pkgs[0]["name"])
         install_font_package(pkgs[0], game, ui_log)
         if task_name == "both":
-            variant, reason = detect_variant(game)
+            ready, reason = detect_font_status(game)
             ui_log("字体包安装后重新检测：" + reason)
-            if variant != "font":
+            if not ready:
                 raise RuntimeError("字体包已安装，但未检测到完整预烘焙中文字库：" + reason)
-            res = install_variant(variant, mods, ui_log)
+            res = install_variant("font", mods, ui_log)
             def done():
                 messagebox.showinfo(TITLE, "字体包与模组已安装完成：%s · %s\n\n%s\n\n启动 Civilization V，在 MOD 菜单启用「%s」即可。\n旧版本备份：%s"
                                     % (APP_VERSION, res["label"], res["target"], MOD_DISPLAY, res.get("backup") or "无"))
             root.after(0, done)
         else:
             def done():
-                messagebox.showinfo(TITLE, "字体包安装完成，已检测到预烘焙中文字库。\n现在点击「安装 / 更新为高清字体版」即可安装高清字体版。")
+                messagebox.showinfo(TITLE, "字体包安装完成，已检测到预烘焙中文字库。\n现在点击「安装 / 更新为高清字体版（首选）」即可安装高清字体版。")
             root.after(0, done)
 
     def do_install_font_pkg():
@@ -987,13 +1022,13 @@ def gui():
         if not (Path(game) / "CivilizationV_DX11.exe").is_file():
             messagebox.showwarning(TITLE, "请先选择正确的游戏目录。")
             return
-        variant, _ = detect_variant(game)
-        if variant == "font":
+        ready, _ = detect_font_status(game)
+        if ready:
             if not messagebox.askyesno(TITLE, "字体包：%s\n\n当前字库已可用，是否重新安装该字体包？" % pkgs[0]["name"]):
                 return
             run_task(lambda: _install_font_then_mod("font_only"))
         else:
-            if not messagebox.askyesno(TITLE, "字体包：%s\n\n将安装该字体包，随后自动安装高清字体版模组。\n安装过程可能需要几分钟，继续吗？" % pkgs[0]["name"]):
+            if not messagebox.askyesno(TITLE, "推荐先安装字体包：%s\n\n将安装该字体包，随后自动安装首选的高清字体版模组。\n安装过程可能需要几分钟，继续吗？" % pkgs[0]["name"]):
                 return
             run_task(lambda: _install_font_then_mod("both"))
 
@@ -1022,25 +1057,8 @@ def gui():
         if d:
             _select_manual_font_package(d)
 
-    def do_install():
-        variant = ctl.get("variant") or "image"
+    def start_install(variant):
         mods = mods_var.get().strip().strip('"')
-        game = game_var.get().strip().strip('"')
-        if not mods:
-            messagebox.showwarning(TITLE, "请先选择 MODS 目录。")
-            return
-        pkgs = ctl.get("font_pkgs") or []
-        if variant == "image" and pkgs:
-            ans = messagebox.askyesnocancel(TITLE,
-                "字体包：%s\n\n是否先安装它并启用高清字体版？\n\n是：安装字体包 → 自动安装高清字体版\n否：直接安装贴图兼容版\n取消：不安装"
-                % pkgs[0]["name"])
-            if ans is None:
-                return
-            if ans:
-                run_task(lambda: _install_font_then_mod("both"))
-                return
-        if not messagebox.askyesno(TITLE, "将 %s · %s 安装到：\n%s\n\n继续吗？" % (APP_VERSION, LABEL[variant], mods)):
-            return
         ui_log("—— 开始安装 %s · %s ——" % (APP_VERSION, LABEL[variant]))
         def task():
             res = install_variant(variant, mods, ui_log)
@@ -1049,6 +1067,57 @@ def gui():
                                     % (APP_VERSION, res["label"], res["target"], MOD_DISPLAY, res.get("backup") or "无"))
             root.after(0, done)
         run_task(task)
+
+    def do_install():
+        """首选高清字体版：即使未检测到字库也安装它；缺字库时先推荐字体包，再推荐贴图版备用。"""
+        mods = mods_var.get().strip().strip('"')
+        if not mods:
+            messagebox.showwarning(TITLE, "请先选择 MODS 目录。")
+            return
+        ready = ctl.get("font_ready")
+        pkgs = ctl.get("font_pkgs") or []
+        if not ready:
+            if pkgs:
+                ans = messagebox.askyesnocancel(TITLE,
+                    "未检测到完整预烘焙中文字库。\n\n首选是高清字体版，但缺少字库时事件弹窗可能无法正常显示。\n\n"
+                    "检测到字体包：%s\n\n"
+                    "是：先安装字体包，再安装高清字体版（推荐）\n"
+                    "否：跳过字体包，仍直接安装高清字体版\n"
+                    "取消：不安装（如只想先正常游玩，可改用「安装贴图兼容版（备用）」）" % pkgs[0]["name"])
+                if ans is None:
+                    return
+                if ans:
+                    run_task(lambda: _install_font_then_mod("both"))
+                    return
+                start_install("font")
+                return
+            ans = messagebox.askyesnocancel(TITLE,
+                "未检测到完整预烘焙中文字库，也没有发现字体包。\n\n"
+                "首选是高清字体版，但缺少字库时事件弹窗可能无法正常显示。\n\n"
+                "是：仍安装高清字体版（首选）\n"
+                "否：安装贴图兼容版（备用）\n"
+                "取消：先不安装（可点「选择文件…」/「选择文件夹…」添加字体包）")
+            if ans is None:
+                return
+            start_install("font" if ans else "image")
+            return
+        if not messagebox.askyesno(TITLE, "将 %s · %s 安装到：\n%s\n\n继续吗？" % (APP_VERSION, LABEL["font"], mods)):
+            return
+        start_install("font")
+
+    def do_install_backup():
+        mods = mods_var.get().strip().strip('"')
+        if not mods:
+            messagebox.showwarning(TITLE, "请先选择 MODS 目录。")
+            return
+        ready = ctl.get("font_ready")
+        tip = ("当前字库已可用，一般无需使用备用版。" if ready else
+               "当前未检测到完整字库；这是备用方案，仍建议优先安装字体包以使用首选的高清字体版。")
+        msg = ("将安装：%s · %s（备用变体）\n\n%s\n\n"
+               "贴图兼容版不依赖预烘焙中文字库，事件弹窗文字使用预烘焙贴图；高分辨率/UI 缩放下清晰度不如高清字体版。\n\n"
+               "安装到：\n%s\n\n继续吗？" % (APP_VERSION, LABEL["image"], tip, mods))
+        if messagebox.askyesno(TITLE, msg):
+            start_install("image")
 
     def do_open_mods():
         p = mods_var.get().strip().strip('"')
@@ -1062,6 +1131,10 @@ def gui():
                             bg=RED, activebackground=RED_H, activeforeground="#fff6e0", relief="flat",
                             padx=px(22), pady=px(8), cursor="hand2", command=do_install)
     btn_install.pack(side="left")
+    btn_backup = tk.Button(btnrow, text="安装贴图兼容版（备用）", font=("Microsoft YaHei UI", 10), fg=BEIGE, bg="#3a2920",
+                           activebackground="#4a3526", activeforeground=BEIGE, relief="flat", padx=px(14), pady=px(8),
+                           cursor="hand2", command=do_install_backup)
+    btn_backup.pack(side="left", padx=(px(10), 0))
     btn_open = tk.Button(btnrow, text="打开 MODS 目录", font=("Microsoft YaHei UI", 10), fg=BEIGE, bg="#3a2920",
                          activebackground="#4a3526", activeforeground=BEIGE, relief="flat", padx=px(14), pady=px(8),
                          cursor="hand2", command=do_open_mods)
@@ -1070,7 +1143,7 @@ def gui():
                           activebackground="#3a2920", activeforeground=BEIGE, relief="flat", padx=px(16), pady=px(8),
                           cursor="hand2", command=root.destroy)
     btn_close.pack(side="right")
-    buttons.update({"install": btn_install, "open": btn_open, "close": btn_close, "font": btn_font_pkg,
+    buttons.update({"install": btn_install, "backup": btn_backup, "open": btn_open, "close": btn_close, "font": btn_font_pkg,
                     "choose_file": btn_choose_file, "choose_dir": btn_choose_dir})
     btn_font_pkg.config(command=do_install_font_pkg)
     btn_choose_file.config(command=do_choose_font_file)
