@@ -161,9 +161,12 @@ local function ApplyLayout()
 	local dividerTop = sourceTop + 18 + 8
 	local optionA = dividerTop + 12
 	local optionB = optionA + 34 + 12
-	-- 提前达成提示已移到面板外正下方（见 HanEvents.xml），面板内只到乙按钮；
-	-- 底部留 34px 给 Grid9DetailFive140 的厚框，避免按钮/文字压到底框。
-	local panelH = optionB + 34 + 34
+	-- 提前达成提示已移到面板外正下方（见 HanEvents.xml），面板内只到乙按钮。
+	-- 底部留白必须给足：Grid9DetailFive140 的底框（70px 切片区）会向面板内侵入，
+	-- 恢复到最初定稿的 58px 底部留白（panelH 494），乙按钮才不会压到底框；
+	-- 不要再按「按钮底 + 34」去压缩面板高度（实测压到 470 后乙按钮直接贴住/盖住底框）。
+	local BOTTOM_PAD = 58
+	local panelH = optionB + 34 + BOTTOM_PAD
 
 	local function Move(ctrl, y)
 		if ctrl ~= nil then ctrl:SetOffsetVal(0, y) end
@@ -175,9 +178,11 @@ local function ApplyLayout()
 	Move(Controls.Divider, dividerTop)
 	Move(Controls.OptionA, optionA)
 	Move(Controls.OptionB, optionB)
-	-- EarlyHint 是 Context 下的独立 Label（Anchor C,C）：面板底 = panelH/2，向下再留 10px。
+	-- EarlyHint 是 Context 下的独立 Label（Anchor C,C，高 20）：
+	-- 面板底边 = 屏幕中心 + panelH/2；提示行顶边 = 中心 + offset - 10。
+	-- 要求「顶边 - 面板底边 = 10px」→ offset = panelH/2 + 20。
 	if Controls.EarlyHint ~= nil then
-		Controls.EarlyHint:SetOffsetVal(0, panelH / 2 + 10)
+		Controls.EarlyHint:SetOffsetVal(0, panelH / 2 + 20)
 	end
 	if Controls.Panel ~= nil then
 		Controls.Panel:SetSizeVal(560, panelH)

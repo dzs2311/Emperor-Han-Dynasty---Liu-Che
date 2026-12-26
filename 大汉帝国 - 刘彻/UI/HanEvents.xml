@@ -11,7 +11,7 @@
        · 分隔线 bar340x2.dds（与旧弹窗同款）
        · 不用 Label:SetColor(Vector4) 之类没有先例的方法；置灰用独立 Label 显隐
 
-     面板固定 560×470（中英文一致，诗句恒两行）。竖直节奏（自上而下）：
+     面板固定 560×494（中英文一致，诗句恒两行）。竖直节奏（自上而下）：
        绿条     0..40
        配图     56..232      440×176
        事件名   240
@@ -20,16 +20,20 @@
        分隔线   344
        甲       356..390
        乙       402..436
-       底部留白 34px（面板下沿是厚框，留少了会贴着乙按钮）
+       底部留白 58px（面板下沿的 Grid9DetailFive140 底框会向内侵入，
+                      实测 34px 时乙按钮贴住/盖住底框；58px 是最初定稿的留白）
 
-     「提前达成」提示：放在面板外、正下方 10px 居中（Anchor="C,C"），默认隐藏。
+     「提前达成」提示：放在面板外、面板底边下方 10px 居中（Anchor="C,C"，高 20）：
+       Label 顶边 = offset - 10；面板底边 = panelH/2
+       → offset = panelH/2 + 20 = 247 + 20 = 267（panelH=494）。
+     不要再把 offset 写成 panelH/2 + 10：那会让文字顶边正好贴住面板底边（0 间距）。
 -->
 <Context>
 
 	<Box Style="BGBlock_ClearTopBar"/>
 
-	<!-- 面板高度由 HanEvents.lua 按诗句行数设置；默认按中文两行（470）布局 -->
-	<Grid ID="Panel" Size="560,470" Anchor="C,C" Offset="0,0" Style="Grid9DetailFive140" ConsumeMouse="1">
+	<!-- 面板高度由 HanEvents.lua 按诗句行数设置；默认按中文两行（494）布局 -->
+	<Grid ID="Panel" Size="560,494" Anchor="C,C" Offset="0,0" Style="Grid9DetailFive140" ConsumeMouse="1">
 
 		<!-- 顶部徽记座 -->
 		<Image Anchor="C,T" AnchorSide="I.O" Size="256,64" Offset="0,-14"
@@ -91,8 +95,8 @@
 
 	</Grid>
 
-	<!-- 提前达成提示：在面板外正下方 10px 居中，默认隐藏；不占面板内空间、不压底框 -->
-	<Label ID="EarlyHint" Anchor="C,C" Offset="0,245" Size="560,20" Hidden="True"
+	<!-- 提前达成提示：在面板外、底边下方 10px 居中，默认隐藏；不占面板内空间、不压底框 -->
+	<Label ID="EarlyHint" Anchor="C,C" Offset="0,267" Size="560,20" Hidden="True"
 	       Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black"/>
 
 </Context>
