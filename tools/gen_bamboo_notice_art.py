@@ -21,8 +21,9 @@ frame 25 = fully unrolled mat (137px).  The same scroll opens and closes.
 Also outputs:
   HanEventNotice_Digit0..9.dds  14x20  baked count digits
 
-Source artwork: tools/han_event_notice_bamboo_scroll.png (ComfyUI Qwen-Image
-2.1 文生图 增强; blank bamboo, no text).
+Source artwork: tools/han_event_notice_bamboo_scroll.png (Seedream 5.5 /
+doubao-seedream-5-5-261028; blank bamboo, no text, same painterly style as
+the paper slip).
 Run: python tools/gen_bamboo_notice_art.py
 """
 from __future__ import annotations
@@ -43,9 +44,9 @@ from gen_han_popup_images import write_dds_rgba  # noqa: E402
 SCROLL_SRC = os.path.join(HERE, "han_event_notice_bamboo_scroll.png")
 FULL_W, FULL_H = 137, 80
 ROLL_W = 24  # left rolled cylinder width inside the 137px texture
-# Free-edge positions aligned with the slat grooves measured on the 137px scroll
-FRAME_WIDTHS = [24, 27, 32, 36, 40, 45, 49, 54, 58, 63, 68, 72, 77, 81, 86,
-                91, 95, 99, 104, 108, 113, 117, 121, 127, 131, 137]
+# Free-edge positions from the rolled cylinder (24px) to the full mat (137px)
+FRAME_WIDTHS = [24, 29, 33, 38, 42, 47, 52, 56, 61, 66, 70, 75, 80, 84, 89,
+                94, 99, 103, 108, 113, 117, 122, 127, 132, 136, 137]
 ATLAS_NAME = "HanEventNotice_BambooFrames.dds"
 
 
@@ -71,7 +72,7 @@ def cutout(ai_path, bbox, target_size):
 
 
 def draw_digit(ch, size=(14, 20)):
-    """Baked cream digit with dark outline (transparent), same style as before."""
+    """Baked dark-ink digit for the parchment paper slip (transparent outside glyph)."""
     w, h = size
     s = 4
     img = Image.new("RGBA", (w * s, h * s), (0, 0, 0, 0))
@@ -84,10 +85,10 @@ def draw_digit(ch, size=(14, 20)):
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
     x = (w * s - tw) // 2 - bbox[0]
     y = (h * s - th) // 2 - bbox[1] - int(s * 0.3)
-    d.text((x + int(s * 0.5), y + int(s * 0.6)), ch, font=font, fill=(24, 8, 6, 255),
-           stroke_width=int(s * 1.1), stroke_fill=(24, 8, 6, 255))
-    d.text((x, y), ch, font=font, fill=(255, 244, 210, 255),
-           stroke_width=int(s * 0.55), stroke_fill=(96, 40, 18, 255))
+    d.text((x + int(s * 0.4), y + int(s * 0.5)), ch, font=font, fill=(30, 14, 6, 150),
+           stroke_width=int(s * 0.9), stroke_fill=(30, 14, 6, 150))
+    d.text((x, y), ch, font=font, fill=(58, 30, 12, 255),
+           stroke_width=int(s * 0.35), stroke_fill=(34, 16, 8, 255))
     return img.resize((w, h), Image.LANCZOS)
 
 
@@ -141,8 +142,8 @@ def preview(scroll, frames):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    # AI full partially-unrolled scroll: bbox 16..988 x 212..781
-    scroll = cutout(SCROLL_SRC, (16, 212, 988, 781), (FULL_W, FULL_H))
+    # Seedream 5.5 partially-unrolled scroll: crop left roll + flat mat, right edge at a slat groove
+    scroll = cutout(SCROLL_SRC, (157, 227, 2024, 1337), (FULL_W, FULL_H))
     atlas, frames = build_atlas(scroll)
     write_dds_rgba(os.path.join(OUT, ATLAS_NAME), np.array(atlas))
     for d in range(10):

@@ -25,9 +25,9 @@ local SETTLE_SEC = 3.0   -- 启动/读档/回合开始后的短暂重查窗口�
 local SETTLE_STEP = 0.2
 local FLASH_SEC = 0.45   -- 玩家点击被拦下的「下一回合」时，竹简短暂闪烁提示（不是常驻呼吸）
 
--- 每帧的“自由端”宽度（与竹片之间的暗缝对齐；帧 0 只有卷起的竹简）
-local FRAME_WIDTHS = {24, 27, 32, 36, 40, 45, 49, 54, 58, 63, 68, 72, 77, 81, 86,
-                      91, 95, 99, 104, 108, 113, 117, 121, 127, 131, 137}
+-- 每帧的“自由端”宽度（从卷起的 24px 到完整 137px，26 帧；与 Seedream 竹简图集一致）
+local FRAME_WIDTHS = {24, 29, 33, 38, 42, 47, 52, 56, 61, 66, 70, 75, 80, 84, 89,
+                      94, 99, 103, 108, 113, 117, 122, 127, 132, 136, 137}
 local FRAME_COUNT = #FRAME_WIDTHS
 
 local g_Dirty = true
@@ -122,9 +122,10 @@ end
 local function ApplyLayout()
 	local idx = FrameIndex()
 	local visW = FRAME_WIDTHS[idx]
-	-- 竹简右侧紧接不透明书签数量牌（宽 44，高 54）；不再有箭头
-	local w = visW + 51
-	local dx = 3 + visW + 10
+	-- 从竹简右缘“长出来”的 AI 做旧纸条（74x26，左端卷起并以红绳系在竹简边缘上）；不再有箭头
+	local w = visW + 70
+	local slipLeft = 3 + visW - 10
+	local center = slipLeft + 44
 
 	Controls.NoticeRoot:SetSizeVal(w, TAB_H)
 	-- C,T 锚点：x 为中心偏移；左缘始终贴住 HUD 右缘（屏幕中心 +243）
@@ -135,13 +136,13 @@ local function ApplyLayout()
 	Controls.Scroll:SetTextureOffsetVal((idx - 1) * FRAME_W, 0)
 	Controls.Scroll:SetAlpha(g_FlashAlpha)
 
-	-- 书签插画固定 44x54，居中托住数量数字（不透明，不再有半透明暗底）
-	Controls.Bookmark:SetOffsetVal(3 + visW + 1, 17)
+	-- 纸条插画固定 74x26，深墨数字写在纸条中央（不透明纸面，不再有半透明暗底）
+	Controls.PaperSlip:SetOffsetVal(slipLeft, 31)
 	if g_Count >= 10 then
-		Controls.CountTens:SetOffsetVal(dx, 34)
-		Controls.CountOnes:SetOffsetVal(dx + 13, 34)
+		Controls.CountTens:SetOffsetVal(center - 14, 34)
+		Controls.CountOnes:SetOffsetVal(center, 34)
 	else
-		Controls.CountOnes:SetOffsetVal(dx + 6, 34)
+		Controls.CountOnes:SetOffsetVal(center - 7, 34)
 	end
 
 	-- 展开到约 90% 后在平铺竹简上淡入当前待处理事件标题（直接显示文字，不做贴图）

@@ -229,15 +229,94 @@ def seven_zip_exe():
     return None
 
 
-def _setup_family(name):
-    n = os.path.basename(name).lower()
-    if not n.endswith(".exe"):
-        return None
+def _setup_family_from_name(name):
+    """Name pattern for archive entry names / fallback when no file content is available."""
+    n = os.path.basename(str(name)).lower()
     if "civ5uiscale-cjk-setup" in n or ("uiscale" in n and "cjk" in n and "setup" in n):
         return "uiscale"
     if "civv5-font1x-setup" in n or ("font1x" in n and "setup" in n):
         return "font1x"
     return None
+
+
+def _read_head_tail(path, size=4 * 1024 * 1024):
+    """Read the first and last `size` bytes (PyInstaller exes keep manifest at both ends)."""
+    try:
+        total = os.path.getsize(path)
+        with open(path, "rb") as f:
+            head = f.read(min(size, total))
+            if total > size:
+                f.seek(max(0, total - size))
+                tail = f.read(size)
+            else:
+                tail = b""
+        return head + tail
+    except Exception:
+        return b""
+
+
+def _is_pe_file(path):
+    try:
+        with open(path, "rb") as f:
+            return f.read(2) == b"MZ"
+    except Exception:
+        return False
+
+
+def _is_zip_archive(path):
+    try:
+        with open(path, "rb") as f:
+            return f.read(4) in (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")
+    except Exception:
+        return False
+
+
+def _is_7z_archive(path):
+    try:
+        with open(path, "rb") as f:
+            return f.read(6) == b"7z\xbc\xaf\x27\x1c"
+    except Exception:
+        return False
+
+
+def _is_own_installer(path):
+    try:
+        p = Path(path)
+        name = p.name
+        if "一键安装程序" in name or p.stem.lower() in ("hanliuche_setup", APP_NAME.lower()):
+            return True
+        if p.is_file() and _is_pe_file(p):
+            blob = _read_head_tail(p, 1024 * 1024)
+            if b"HanLiucheInstaller" in blob or b"HanLiuche_Setup" in blob:
+                return True
+    except Exception:
+        pass
+    return False
+
+
+def _setup_family(path_or_name):
+    """Identify a CivV2k4kMod font setup exe by embedded manifest/content.
+
+    Not by suffix or filename: real CivVUIScale-CJK-Setup.exe / CivV5-Font1x-Setup.exe
+    embed their assemblyIdentity names; renamed copies are still recognised, while a
+    dummy/renamed unrelated .exe is not.  For archive entry names (which do not exist
+    as files yet) fall back to the name pattern.
+    """
+    p = Path(str(path_or_name))
+    try:
+        is_file = p.is_file()
+    except OSError:
+        is_file = False
+    if is_file:
+        if _is_own_installer(p) or not _is_pe_file(p):
+            return None
+        blob = _read_head_tail(p).lower()
+        if b"civvuiscale-cjk-setup" in blob or (b"civvuiscale" in blob and b"cjk" in blob and b"setup" in blob):
+            return "uiscale"
+        if b"civv5-font1x-setup" in blob or b"font1x_app" in blob:
+            return "font1x"
+        return None
+    return _setup_family_from_name(path_or_name)
 
 
 def _setup_args(setup_exe, game_dir, family):
@@ -249,7 +328,7 @@ def _setup_args(setup_exe, game_dir, family):
 
 def _list_archive(path):
     p = str(path)
-    if p.lower().endswith(".zip"):
+    if _is_zip_archive(p):
         with zipfile.ZipFile(p) as z:
             return z.namelist()
     exe = seven_zip_exe()
@@ -269,7 +348,7 @@ def _classify_names(names):
     setup = None
     family = None
     for n in names:
-        fam = _setup_family(n)
+        fam = _setup_family_from_name(n)
         if fam:
             setup = n
             family = fam
@@ -294,7 +373,7 @@ def _find_setup_in_dir(root):
             continue
         dirnames[:] = [d for d in dirnames if not d.startswith(".") and d.lower() not in ("backup", "__pycache__")]
         for fn in filenames:
-            fam = _setup_family(fn)
+            fam = _setup_family(Path(dirpath) / fn)
             if fam:
                 p = Path(dirpath) / fn
                 cand = (0 if fam == "uiscale" else 1, len(p.parts), p, fam)
@@ -311,11 +390,15 @@ def describe_font_package(path):
     if not p.exists():
         return None
     if p.is_file():
-        fam = _setup_family(p.name)
-        if fam:
-            return {"path": str(p), "kind": "setup_exe", "family": fam, "name": p.name,
-                    "setup_exe": str(p), "desc": "字体安装程序 " + p.name}
-        if p.suffix.lower() in (".7z", ".zip"):
+        if _is_own_installer(p):
+            return None
+        if _is_pe_file(p):
+            fam = _setup_family(p)
+            if fam:
+                return {"path": str(p), "kind": "setup_exe", "family": fam, "name": p.name,
+                        "setup_exe": str(p), "desc": "字体安装程序 " + p.name}
+            return None
+        if _is_zip_archive(p) or _is_7z_archive(p):
             try:
                 info = _classify_names(_list_archive(p))
             except Exception as e:
@@ -361,12 +444,15 @@ def scan_font_packages(scan_dir):
     for p in entries:
         try:
             if p.is_file():
-                fam = _setup_family(p.name)
-                if fam:
-                    out.append({"path": str(p), "kind": "setup_exe", "family": fam, "name": p.name,
-                                "setup_exe": str(p), "desc": "字体安装程序 " + p.name})
+                if _is_own_installer(p):
                     continue
-                if p.suffix.lower() in (".7z", ".zip") and "一键安装程序" not in p.name:
+                if _is_pe_file(p):
+                    fam = _setup_family(p)
+                    if fam:
+                        out.append({"path": str(p), "kind": "setup_exe", "family": fam, "name": p.name,
+                                    "setup_exe": str(p), "desc": "字体安装程序 " + p.name})
+                    continue
+                if _is_zip_archive(p) or _is_7z_archive(p):
                     info = _classify_names(_list_archive(p))
                     if info:
                         out.append({"path": str(p), "kind": "archive", "family": info.get("family", "uiscale"),
