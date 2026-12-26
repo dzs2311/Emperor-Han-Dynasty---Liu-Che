@@ -23,6 +23,7 @@ local COLLAPSE_SEC = 0.65
 local ARROW_START = 0.86 -- 展开到 86% 后箭头开始淡入
 local SETTLE_SEC = 3.0   -- 启动/读档/回合开始后的短暂重查窗口，捕获延迟恢复的事件队列
 local SETTLE_STEP = 0.2
+local FLASH_SEC = 0.45   -- 玩家点击被拦下的「下一回合」时，竹简短暂闪烁提示（不是常驻呼吸）
 
 -- 每帧的“自由端”宽度（与竹片之间的暗缝对齐；帧 0 只有卷起的竹简）
 local FRAME_WIDTHS = {24, 27, 32, 36, 40, 45, 49, 54, 58, 63, 68, 72, 77, 81, 86,
@@ -42,6 +43,24 @@ local g_LastClock = 0
 local g_SettleUntil = 0
 local g_SettleNext = 0
 local g_LastLog = nil
+local g_TurnHeld = false
+local g_FlashUntil = 0
+
+-- 待处理事件存在时，用引擎的回合信号量阻止自动结束回合；释放时严格配对。
+-- 手动点击右下角「下一回合」由透明遮罩 TurnBlock 拦截（见 XML）。
+local function HoldTurn(shouldHold)
+	if shouldHold then
+		if not g_TurnHeld and UI.incTurnTimerSemaphore then
+			UI.incTurnTimerSemaphore()
+			g_TurnHeld = true
+		end
+	else
+		if g_TurnHeld and UI.decTurnTimerSemaphore then
+			UI.decTurnTimerSemaphore()
+		end
+		g_TurnHeld = false
+	end
+end
 
 local function Ease(t)
 	if t < 0 then t = 0 elseif t > 1 then t = 1 end
@@ -121,6 +140,12 @@ local function Refresh()
 	if okCity then inCity = cityUp and true or false end
 
 	local n = ActiveQueueCount()
+	local turnActive = true
+	if p then
+		pcall(function() turnActive = p:IsTurnActive() and true or false end)
+	end
+	-- 待选事件未处理完：占住回合信号量（阻止自动结束回合）；无事件时释放
+	HoldTurn((isHan and turnActive and n > 0) and true or false)
 	local show = (isHan and not inCity and not g_TierOpen and not g_PopupOpen and n > 0) and true or false
 	local key = (show and "1" or "0") .. ":" .. tostring(n)
 	if key ~= g_LastLog then
@@ -133,7 +158,10 @@ local function Refresh()
 		g_Hover = false
 		g_Progress = 0
 		g_Target = 0
+		g_FlashUntil = 0
 		Controls.NoticeRoot:SetHide(true)
+		Controls.TurnBlock:SetHide(true)
+		Controls.Scroll:SetAlpha(1)
 		return
 	end
 	if n > 99 then n = 99 end
@@ -148,6 +176,9 @@ local function Refresh()
 		Controls.CountTens:SetHide(true)
 	end
 	Controls.NoticeRoot:SetHide(false)
+	-- 透明遮罩只盖住右下角「下一回合」按钮（Anchor R,B Offset 16,200 Size 320,36），
+	-- 待选事件存在且轮到玩家操作时显示，点击被拦下并让竹简闪一下。
+	Controls.TurnBlock:SetHide(not turnActive)
 	g_Target = g_Hover and 1 or 0
 	ApplyLayout()
 	if g_Progress ~= g_Target then
@@ -197,6 +228,14 @@ OnUpdate = function()
 		ApplyLayout()
 	end
 
+	if now < g_FlashUntil then
+		local phase = (g_FlashUntil - now) / FLASH_SEC
+		Controls.Scroll:SetAlpha(0.55 + 0.45 * math.abs(math.cos(phase * math.pi * 2)))
+	elseif g_FlashUntil > 0 then
+		g_FlashUntil = 0
+		Controls.Scroll:SetAlpha(1)
+	end
+
 	if now < g_SettleUntil then
 		if now >= g_SettleNext then
 			g_SettleNext = now + SETTLE_STEP
@@ -210,9 +249,16 @@ OnUpdate = function()
 		g_Dirty = false
 		Refresh()
 	end
-	if g_Progress == g_Target and not g_Dirty and now >= g_SettleUntil then
+	if g_Progress == g_Target and not g_Dirty and now >= g_SettleUntil and now >= g_FlashUntil then
 		StopUpdate()
 	end
+end
+
+local function OnTurnBlockClick()
+	if not g_Visible then return end
+	print(string.format("[Han] EventNotice: next-turn click blocked (pending=%d)", g_Count))
+	g_FlashUntil = os.clock() + FLASH_SEC
+	EnsureUpdate()
 end
 
 local function OnNoticeClick()
@@ -229,6 +275,9 @@ end
 Controls.NoticeButton:RegisterCallback(Mouse.eLClick, OnNoticeClick)
 Controls.NoticeButton:RegisterCallback(Mouse.eMouseEnter, function() SetHover(true) end)
 Controls.NoticeButton:RegisterCallback(Mouse.eMouseExit, function() SetHover(false) end)
+Controls.TurnBlock:RegisterCallback(Mouse.eLClick, OnTurnBlockClick)
+Controls.TurnBlock:RegisterCallback(Mouse.eMouseEnter, function() SetHover(true) end)
+Controls.TurnBlock:RegisterCallback(Mouse.eMouseExit, function() SetHover(false) end)
 
 -- 事件/队列/界面状态变化时只标脏；动画/刷新只在需要时开启 Update，静止后立即关闭。
 LuaEvents.HanEvents_NoticeRefresh.Add(MarkDirty)
@@ -257,7 +306,10 @@ Events.SerialEventEnterCityScreen.Add(function()
 	g_Visible = false
 	g_Progress = 0
 	g_Target = 0
+	g_FlashUntil = 0
 	Controls.NoticeRoot:SetHide(true)
+	Controls.TurnBlock:SetHide(true)
+	Controls.Scroll:SetAlpha(1)
 	MarkDirty()
 end)
 Events.SerialEventExitCityScreen.Add(MarkDirty)

@@ -12,7 +12,8 @@ temporarily overlays the image variant to build its package, then restores the
 default source in a finally block.
 
 Usage:
-  python tools/build_variants.py            # build both, deploy font variant locally
+  python tools/build_variants.py --quick    # 只构建并部署默认高清字体版（不打包、不重建安装器）
+  python tools/build_variants.py            # build both packages, deploy font variant locally
   python tools/build_variants.py --deploy image
 """
 from __future__ import annotations
@@ -76,6 +77,8 @@ def args():
     ap.add_argument("--game-dir", default=DEFAULT_GAME)
     ap.add_argument("--user-dir", default=DEFAULT_USER)
     ap.add_argument("--deploy", choices=("font", "image", "none"), default="font")
+    ap.add_argument("--quick", action="store_true",
+                    help="只构建并部署默认高清字体版：跳过贴图变体、zip/civ5mod 打包和安装器重建")
     return ap.parse_args()
 
 
@@ -161,6 +164,7 @@ def validate_build(variant):
     assert (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_BambooFrames.dds").is_file()
     notice_lua = (BUILD / "UI" / "HanEventNotice.lua").read_text(encoding="utf-8", errors="ignore")
     assert "SetTextureOffsetVal" in notice_lua and "Scroll:SetSizeVal" not in notice_lua
+    assert "incTurnTimerSemaphore" in notice_lua and "TurnBlock" in notice_lua
     if variant == "image":
         assert not probe, "image variant must not carry probe"
         assert len(imgs) == 957, len(imgs)
@@ -200,6 +204,15 @@ def main():
         assert saved_probe is not None, "default source must contain UI/HanEvtProbe.lua"
         run_build(a, "font.log")
         validate_build("font")
+        if a.quick:
+            # 快速迭代：只部署默认高清字体版，不生成 zip / civ5mod，也不重建安装器。
+            canonical = PACKAGES / (MOD_NAME + " (v 11).civ5mod")
+            if canonical.exists():
+                canonical.unlink()
+            if a.deploy == "font":
+                deploy(BUILD, a)
+            print("QUICK: built + deployed default high-res font variant only (packages/installer untouched)")
+            return
         font_zip = make_zip("font")
         font_pkg = package_variant("font", MOD_NAME + " (v 11) 高清字体版.civ5mod")
         if a.deploy == "font":

@@ -13,4 +13,8 @@
 		<Image ID="Arrow" Anchor="L,T" Offset="162,32" Size="16,24" Hidden="True"/>
 		<Button ID="NoticeButton" Anchor="L,T" Offset="0,0" Size="63,88" Texture="Han_Blank.dds" ConsumeMouse="1"/>
 	</Container>
+	<!-- 待选事件期间覆盖右下角「下一回合」按钮（ActionInfoPanel EndTurnButton: R,B 16,200 320x36）的透明热区。
+	     只拦截鼠标点击；自动结束回合由 Lua 侧 UI.incTurnTimerSemaphore 占位阻止；强制绕过暂留给后续 MPDLL 更新。 -->
+	<Button ID="TurnBlock" Anchor="R,B" Offset="16,200" Size="320,36"
+	        Texture="Han_Blank.dds" ConsumeMouse="1" Hidden="True"/>
 </Context>
