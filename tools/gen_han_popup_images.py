@@ -148,18 +148,22 @@ def split_poem(s):
 
 def main():
     a = args()
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     sys.path.insert(0, a.cjk_tools)
     import cjkfont as cjk
     mod = a.mod_root
-    out_dir = os.path.join(mod, "UI", "Art", "Events")
+    # The 957 baked text textures belong to the backup image variant only;
+    # build_variants.py overlays this folder into the mod when building it.
+    out_dir = os.path.join(repo, "variants", "events_image", "UI", "Art", "Events")
+    os.makedirs(out_dir, exist_ok=True)
     # Same native 1x rounded glyphs as upstream cjkfont_x1: 16 px for body/options,
     # 21 px for the top green-bar poem name.
     a16 = load_atlas(cjk, a.glyph_dir, "TwCenMT16")
     a20 = load_atlas(cjk, a.glyph_dir, "TwCenMT20")
     text_dir = os.path.join(mod, "XML", "Text")
 
-    # Font-gate probe for variants/events_font: non-ASCII codepoints that the
-    # original Label popup can display (zh_CN + zh_Hant_HK + Lua punctuation).
+    # Glyph-coverage probe used by the installer's font-pack detection (and by
+    # tests): non-ASCII codepoints the original Label popup can display.
     all_probe = set()
     for loc in ("zh_CN", "zh_Hant_HK"):
         ld = load_locale(os.path.join(text_dir, "Han_Events_Text_%s.xml" % loc))

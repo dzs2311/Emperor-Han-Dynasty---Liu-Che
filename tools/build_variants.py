@@ -116,7 +116,7 @@ def overlay_image_project(proj_text):
     # remove the font variant's probe entry
     s = re.sub(r'[ \t]*<Content Include="UI\\HanEvtProbe\.lua">.*?</Content>\r?\n', '', proj_text, flags=re.S)
     # add all text textures for the image variant
-    images = sorted((UI / "Art" / "Events").glob("HanEvtT_*.dds"))
+    images = sorted((IMAGE_OVERLAY / "Art" / "Events").glob("HanEvtT_*.dds"))
     blocks = []
     for p in images:
         rel = "UI\\Art\\Events\\" + p.name
@@ -167,7 +167,7 @@ def validate_build(variant):
         assert not imgs, "font variant must not carry text images"
         assert probe, "font variant probe missing"
         assert "Label" in xml and "TwCenMT16" in xml
-        assert "font-gate" in lua and "BLOCKED" in lua
+        assert "g_FontGate" not in lua and "EventPopup font-gate" not in lua
     print("validated", variant, "images", len(imgs), "probe", probe, "notice", notice, "notice art", len(notice_art))
 
 
@@ -205,6 +205,11 @@ def main():
         # ---- backup: image variant overlay ----
         for name in ("HanEvents.lua", "HanEvents.xml"):
             shutil.copyfile(IMAGE_OVERLAY / name, UI / name)
+        img_src = IMAGE_OVERLAY / "Art" / "Events"
+        img_dst = UI / "Art" / "Events"
+        img_dst.mkdir(parents=True, exist_ok=True)
+        for p in sorted(img_src.glob("HanEvtT_*.dds")):
+            shutil.copyfile(p, img_dst / p.name)
         if probe_dst.exists():
             probe_dst.unlink()
         proj_text = saved[PROJ].decode("utf-8-sig")
@@ -232,6 +237,12 @@ def main():
                 probe_dst.unlink()
         else:
             probe_dst.write_bytes(saved_probe)
+        # remove the temporarily overlaid image-variant textures from default source
+        for p in (UI / "Art" / "Events").glob("HanEvtT_*.dds"):
+            try:
+                p.unlink()
+            except OSError:
+                pass
 
 
 if __name__ == "__main__":

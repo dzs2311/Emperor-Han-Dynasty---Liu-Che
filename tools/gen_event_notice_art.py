@@ -145,6 +145,46 @@ def draw_glow(size):
     return Image.fromarray(arr.astype(np.uint8), "RGBA").resize((size, size), Image.LANCZOS)
 
 
+def ai_icon_and_glow(ai_path):
+    """Cut the AI-painted medallion out of its black backdrop.
+
+    Returns (icon_64, icon_hot_64, glow_84).  The source artwork is
+    tools/han_event_notice_ai.png (generated with ComfyUI Qwen-Image 2.1 改图,
+    blank scroll + seal, no readable text).
+    """
+    src = Image.open(ai_path).convert("RGB")
+    a = np.array(src, dtype=np.float32)
+    lum = a.max(axis=2)
+    # medallion centre / outer radius measured on the AI artwork
+    cx, cy, radius = 508.0, 477.0, 394.0
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(np.float32)
+    dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+    mask = np.clip((radius - dist) / 2.5 + 0.5, 0.0, 1.0)
+    # crop square around the medallion
+    half = 420
+    x0, y0 = int(cx - half), int(cy - half)
+    rgba = np.zeros((2 * half, 2 * half, 4), np.float32)
+    rgba[..., :3] = a[y0:y0 + 2 * half, x0:x0 + 2 * half]
+    rgba[..., 3] = mask[y0:y0 + 2 * half, x0:x0 + 2 * half] * 255.0
+    icon = Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), "RGBA").resize((64, 64), Image.LANCZOS)
+    # hover: slightly brighter, warmer
+    hot_arr = np.clip(rgba[..., :3] * 1.12 + np.array([10, 6, 0], np.float32), 0, 255)
+    hot_rgba = rgba.copy()
+    hot_rgba[..., :3] = hot_arr
+    hot = Image.fromarray(np.clip(hot_rgba, 0, 255).astype(np.uint8), "RGBA").resize((64, 64), Image.LANCZOS)
+    # glow layer: keep the AI halo outside the medallion; transparent black backdrop
+    half_g = 460
+    xg, yg = int(cx - half_g), int(cy - half_g)
+    g_rgb = a[yg:yg + 2 * half_g, xg:xg + 2 * half_g]
+    g_lum = g_rgb.max(axis=2)
+    g_alpha = np.clip((g_lum - 5.0) / 95.0, 0.0, 1.0) ** 1.25
+    g_rgba = np.zeros((2 * half_g, 2 * half_g, 4), np.float32)
+    g_rgba[..., :3] = g_rgb
+    g_rgba[..., 3] = g_alpha * 255.0
+    glow = Image.fromarray(np.clip(g_rgba, 0, 255).astype(np.uint8), "RGBA").resize((84, 84), Image.LANCZOS)
+    return icon, hot, glow
+
+
 def draw_badge(size):
     s = size * SS
     img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
@@ -220,9 +260,18 @@ def preview(images):
 def main():
     os.makedirs(OUT, exist_ok=True)
     images = {}
-    images["HanEventNotice_Icon"] = draw_icon(64, hot=False)
-    images["HanEventNotice_IconHot"] = draw_icon(64, hot=True)
-    images["HanEventNotice_Glow"] = draw_glow(84)
+    ai_path = os.path.join(HERE, "han_event_notice_ai.png")
+    if os.path.isfile(ai_path):
+        icon, hot, glow = ai_icon_and_glow(ai_path)
+        images["HanEventNotice_Icon"] = icon
+        images["HanEventNotice_IconHot"] = hot
+        images["HanEventNotice_Glow"] = glow
+        print("icon source: AI artwork", ai_path)
+    else:
+        images["HanEventNotice_Icon"] = draw_icon(64, hot=False)
+        images["HanEventNotice_IconHot"] = draw_icon(64, hot=True)
+        images["HanEventNotice_Glow"] = draw_glow(84)
+        print("icon source: procedural fallback")
     images["HanEventNotice_Badge"] = draw_badge(30)
     for d in range(10):
         images["HanEventNotice_Digit%d" % d] = draw_digit(str(d))
