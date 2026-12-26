@@ -55,8 +55,8 @@ docs/
 
 | 依赖 | id | 版本 |
 |---|---|---|
-| `(1) CIV5MPDLL` | `a2969a0a-e4da-41cc-9e0b-19b29aa971d8` | ≥ 46 |
-| `(2) Super Power v11` | `f9b9c8aa-b6d1-4188-9239-c1de2207ab7c` | 10 ~ 999 |
+| `(1) CIV5MPDLL` | `a2969a0a-e4da-41cc-9e0b-19b29aa971d8` | ≥ 72（2026-12-26 最新正式版） |
+| `(2) Super Power - Pillars of Sovereignty` | `f9b9c8aa-b6d1-4188-9239-c1de2207ab7c` | ≥ 11（当前正式版 v11.1，其 modinfo version 仍为 11） |
 
 MPDLL 源码：`D:\Civ5Projects\SP\MPDLL`（`CvGameCoreDLL.vs2022.sln`）。
 

@@ -25,12 +25,12 @@
         <Type>Mod</Type>
         <Name>(1) CIV5MPDLL</Name>
         <Id>a2969a0a-e4da-41cc-9e0b-19b29aa971d8</Id>
-        <MinVersion>69</MinVersion>
+        <MinVersion>72</MinVersion>
         <MaxVersion>999</MaxVersion>
       </Association>
       <Association>
         <Type>Mod</Type>
-        <Name>(2) Super Power - Rise of Hegemony</Name>
+        <Name>(2) Super Power - Pillars of Sovereignty</Name>
         <Id>f9b9c8aa-b6d1-4188-9239-c1de2207ab7c</Id>
         <MinVersion>11</MinVersion>
         <MaxVersion>999</MaxVersion>
@@ -45,12 +45,12 @@
         <Type>Mod</Type>
         <Name>(1) CIV5MPDLL</Name>
         <Id>a2969a0a-e4da-41cc-9e0b-19b29aa971d8</Id>
-        <MinVersion>69</MinVersion>
+        <MinVersion>72</MinVersion>
         <MaxVersion>999</MaxVersion>
       </Association>
       <Association>
         <Type>Mod</Type>
-        <Name>(2) Super Power - Rise of Hegemony</Name>
+        <Name>(2) Super Power - Pillars of Sovereignty</Name>
         <Id>f9b9c8aa-b6d1-4188-9239-c1de2207ab7c</Id>
         <MinVersion>11</MinVersion>
         <MaxVersion>999</MaxVersion>
