@@ -25,7 +25,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -74,6 +74,27 @@ def make_arrow(size=(16, 24)):
     return img.resize((w, h), Image.LANCZOS)
 
 
+def draw_digit(ch, size=(14, 20)):
+    """Baked cream digit with dark outline (transparent), same style as before."""
+    w, h = size
+    s = 4
+    img = Image.new("RGBA", (w * s, h * s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    font_path = r"C:\Windows\Fonts\方正兰亭圆_GBK_准.ttf"
+    if not os.path.isfile(font_path):
+        font_path = r"C:\Windows\Fonts\TCM_____.TTF"
+    font = ImageFont.truetype(font_path, int(h * s * 0.95))
+    bbox = d.textbbox((0, 0), ch, font=font, stroke_width=int(s * 0.6))
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    x = (w * s - tw) // 2 - bbox[0]
+    y = (h * s - th) // 2 - bbox[1] - int(s * 0.3)
+    d.text((x + int(s * 0.5), y + int(s * 0.6)), ch, font=font, fill=(24, 8, 6, 255),
+           stroke_width=int(s * 1.1), stroke_fill=(24, 8, 6, 255))
+    d.text((x, y), ch, font=font, fill=(255, 244, 210, 255),
+           stroke_width=int(s * 0.55), stroke_fill=(96, 40, 18, 255))
+    return img.resize((w, h), Image.LANCZOS)
+
+
 def preview(scroll, arrow):
     W, H = 660, 390
     bg = Image.new("RGBA", (W, H), (14, 18, 17, 255))
@@ -115,7 +136,9 @@ def main():
     arrow = make_arrow((16, 24))
     write_dds_rgba(os.path.join(OUT, "HanEventNotice_BambooScroll.dds"), np.array(scroll))
     write_dds_rgba(os.path.join(OUT, "HanEventNotice_Arrow.dds"), np.array(arrow))
-    print("wrote HanEventNotice_BambooScroll %dx%d (roll region 0..%d), Arrow 16x24" % (FULL_SIZE[0], FULL_SIZE[1], ROLL_W))
+    for d in range(10):
+        write_dds_rgba(os.path.join(OUT, "HanEventNotice_Digit%d.dds" % d), np.array(draw_digit(str(d))))
+    print("wrote HanEventNotice_BambooScroll %dx%d (roll region 0..%d), Arrow 16x24, Digits 0..9 14x20" % (FULL_SIZE[0], FULL_SIZE[1], ROLL_W))
     preview(scroll, arrow)
 
 

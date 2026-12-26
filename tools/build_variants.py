@@ -59,11 +59,9 @@ README = {
         "  必须已安装覆盖完整的预烘焙中文 TwCenMT 字库，例如：\n"
         "    - CivVUIScale-CJK-Setup（UIScale/Fonts/x2 + msimg32.dll 代理），或\n"
         "    - 在游戏 Assets/UI/Fonts/Tw Cent MT 下实际替换为含中文字形的 TwCenMT14/16/20。\n\n"
-        "【安全门】\n"
-        "  启动时检查 TwCenMT14/16/20 的字形覆盖与 Shadow/SoftShadow 样式（以及 UIScale 代理是否生效）。\n"
-        "  未通过时不会渲染事件弹窗正文，只写入日志：\n"
-        "    [Han] EventPopup font-gate: BLOCKED (...)\n"
-        "  不会回退到会闪退的 GDI 动态字形。\n\n"
+        "【说明】\n"
+        "  本包不含运行时字体门禁，也不回退到 GDI 动态字形；一键安装程序会在安装前自动检测字库覆盖，\n"
+        "  未检测到完整预烘焙字库时会改为安装「贴图兼容版」。\n\n"
         "本包不包含任何 HanEvtT_*.dds 兜底贴图；没有预烘焙字库的玩家请安装「贴图兼容版」。\n"
         "两个版本互斥，只安装其中一个即可。\n"
     ),
@@ -157,7 +155,7 @@ def validate_build(variant):
     notice = (BUILD / "UI" / "HanEventNotice.xml").exists() and (BUILD / "UI" / "HanEventNotice.lua").exists()
     notice_art = list((BUILD / "UI" / "Art" / "Notice").glob("*.dds")) if (BUILD / "UI" / "Art" / "Notice").exists() else []
     assert notice, "HUD event notice missing in build"
-    assert len(notice_art) == 14, len(notice_art)
+    assert len(notice_art) == 12, len(notice_art)
     if variant == "image":
         assert not probe, "image variant must not carry probe"
         assert len(imgs) == 957, len(imgs)
