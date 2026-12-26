@@ -165,6 +165,10 @@ def validate_build(variant):
     notice_lua = (BUILD / "UI" / "HanEventNotice.lua").read_text(encoding="utf-8", errors="ignore")
     assert "SetTextureOffsetVal" in notice_lua and "Scroll:SetSizeVal" not in notice_lua
     assert "incTurnTimerSemaphore" in notice_lua and "TurnBlock" in notice_lua
+    assert "TitleBox" in notice_lua and "SetText" in notice_lua and "EventTitle" in notice_lua
+    notice_xml = (BUILD / "UI" / "HanEventNotice.xml").read_text(encoding="utf-8", errors="ignore")
+    assert "Grid9FrameBlack" not in notice_xml and "CountBacking" in notice_xml
+    assert 'ID="Title"' in notice_xml and 'ID="TitleEN"' in notice_xml
     if variant == "image":
         assert not probe, "image variant must not carry probe"
         assert len(imgs) == 957, len(imgs)

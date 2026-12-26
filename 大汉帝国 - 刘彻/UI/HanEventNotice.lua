@@ -1,13 +1,13 @@
 --==========================================================================================================================
--- 大汉编年 · HUD 事件待处理提示（纯图片 · 单卷竹简展开/卷回）
+-- 大汉编年 · HUD 事件待处理提示（竹简展开/卷回 + 事件标题）
 --
 --   收起：显示竹简帧 0（卷起的竹简，24px 可见内容）+ 数量；
---   悬停：切换预烘焙帧序列 0 -> 25，竹简向右缓缓展开，露出整卷竹简 + 箭头；
+--   悬停：切换预烘焙帧序列 0 -> 25，竹简向右缓缓展开，露出整卷竹简 + 当前待选事件标题 + 箭头；
 --   移出：帧序列 25 -> 0 倒放，竹简向左缓缓卷回。
 --   说明：Civ5 的 Image 在 Lua 里改 Size 会缩放纹理而不是裁剪，所以这里用固定
 --   137x80 的 Image + 横向帧图集（每帧一格 137x80），只改 TextureOffsetVal，
 --   始终 1:1 原尺寸显示，绝不拉伸图标。
---   不显示任何文字/事件名；不自动弹窗、不自动连弹；静止时不运行 Update。
+--   标题直接用 Label 显示文字（不生成标题贴图）；不自动弹窗、不自动连弹；静止时不运行 Update。
 --   数据源：HanEventsData.GetQueue()（C++ CvModEvents 队列）。
 --==========================================================================================================================
 include("HanCivGate")
@@ -21,6 +21,7 @@ local HUD_TOP = 34
 local EXPAND_SEC = 0.80
 local COLLAPSE_SEC = 0.65
 local ARROW_START = 0.86 -- 展开到 86% 后箭头开始淡入
+local TITLE_START = 0.90 -- 展开到 90% 后标题开始淡入
 local SETTLE_SEC = 3.0   -- 启动/读档/回合开始后的短暂重查窗口，捕获延迟恢复的事件队列
 local SETTLE_STEP = 0.2
 local FLASH_SEC = 0.45   -- 玩家点击被拦下的「下一回合」时，竹简短暂闪烁提示（不是常驻呼吸）
@@ -45,6 +46,11 @@ local g_SettleNext = 0
 local g_LastLog = nil
 local g_TurnHeld = false
 local g_FlashUntil = 0
+local g_FlashAlpha = 1
+local g_TitleText = ""
+local g_TitleUseEN = false
+local g_TitleAlpha = 0
+local g_TitleActive = nil
 
 -- 待处理事件存在时，用引擎的回合信号量阻止自动结束回合；释放时严格配对。
 -- 手动点击右下角「下一回合」由透明遮罩 TurnBlock 拦截（见 XML）。
@@ -67,16 +73,45 @@ local function Ease(t)
 	return t * t * (3 - 2 * t)
 end
 
-local function ActiveQueueCount()
+local function ActiveQueue()
 	local q = HanEventsData.GetQueue()
 	local n = 0
-	if type(q) ~= "table" then return 0 end
+	local first = nil
+	if type(q) ~= "table" then return 0, nil end
 	for _, id in ipairs(q) do
 		if HanEventsData.Get(id) and not HanEventsData.IsDone(id) then
 			n = n + 1
+			if not first then first = id end
 		end
 	end
-	return n
+	return n, first
+end
+
+local function CurrentEventLocale()
+	local loc = "en_US"
+	local ok, text = pcall(function()
+		return Locale.ConvertTextKey("TXT_KEY_HAN_EVT_JY2_TITLE")
+	end)
+	if ok and type(text) == "string" then
+		if text:find("東方朔", 1, true) then
+			loc = "zh_Hant_HK"
+		elseif text:find("东方朔", 1, true) then
+			loc = "zh_CN"
+		end
+	end
+	return loc
+end
+
+local function EventTitle(id)
+	if not id then return "" end
+	local ok, text = pcall(function()
+		return Locale.ConvertTextKey("TXT_KEY_HAN_EVT_" .. tostring(id) .. "_TITLE")
+	end)
+	if ok and type(text) == "string" then
+		text = text:gsub("%[ICON_[%w_]+%]", "")
+		return text
+	end
+	return ""
 end
 
 local function FrameIndex()
@@ -97,12 +132,15 @@ local function ApplyLayout()
 	Controls.NoticeRoot:SetSizeVal(w, TAB_H)
 	-- C,T 锚点：x 为中心偏移；左缘始终贴住 HUD 右缘（屏幕中心 +243）
 	Controls.NoticeRoot:SetOffsetVal(HUD_RIGHT + w / 2, HUD_TOP)
-	Controls.Frame:SetSizeVal(w, TAB_H)
 	Controls.NoticeButton:SetSizeVal(w, TAB_H)
 
 	-- 关键：Image 尺寸固定 137x80（与图集单帧 1:1），只切换图集偏移，不缩放纹理
 	Controls.Scroll:SetTextureOffsetVal((idx - 1) * FRAME_W, 0)
+	Controls.Scroll:SetAlpha(g_FlashAlpha)
 
+	-- 只有数量/箭头下方保留一小块半透明暗底（不再有整块黑色面板）
+	Controls.CountBacking:SetOffsetVal(dx - 4, 30)
+	Controls.CountBacking:SetSizeVal(4 + digitsW + 6 + arrowArea, 28)
 	if g_Count >= 10 then
 		Controls.CountTens:SetOffsetVal(dx, 34)
 		Controls.CountOnes:SetOffsetVal(dx + 13, 34)
@@ -115,6 +153,25 @@ local function ApplyLayout()
 		Controls.Arrow:SetAlpha(arrowA)
 	else
 		Controls.Arrow:SetHide(true)
+	end
+
+	-- 展开到约 90% 后在平铺竹简上淡入当前待处理事件标题（直接显示文字，不做贴图）
+	local titleA = 0
+	if g_TitleText ~= "" then
+		titleA = math.max(0, math.min(1, (g_Progress - TITLE_START) / (1 - TITLE_START)))
+	end
+	g_TitleAlpha = titleA
+	if titleA > 0.01 then
+		Controls.TitleBox:SetHide(false)
+		local active = g_TitleUseEN and Controls.TitleEN or Controls.Title
+		local other = g_TitleUseEN and Controls.Title or Controls.TitleEN
+		other:SetHide(true)
+		active:SetHide(false)
+		active:SetAlpha(titleA * g_FlashAlpha)
+		g_TitleActive = active
+	else
+		Controls.TitleBox:SetHide(true)
+		g_TitleActive = nil
 	end
 end
 
@@ -139,7 +196,7 @@ local function Refresh()
 	local okCity, cityUp = pcall(function() return UI.IsCityScreenUp() end)
 	if okCity then inCity = cityUp and true or false end
 
-	local n = ActiveQueueCount()
+	local n, firstId = ActiveQueue()
 	local turnActive = true
 	if p then
 		pcall(function() turnActive = p:IsTurnActive() and true or false end)
@@ -159,8 +216,12 @@ local function Refresh()
 		g_Progress = 0
 		g_Target = 0
 		g_FlashUntil = 0
+		g_FlashAlpha = 1
+		g_TitleAlpha = 0
+		g_TitleActive = nil
 		Controls.NoticeRoot:SetHide(true)
 		Controls.TurnBlock:SetHide(true)
+		Controls.TitleBox:SetHide(true)
 		Controls.Scroll:SetAlpha(1)
 		return
 	end
@@ -174,6 +235,18 @@ local function Refresh()
 		Controls.CountTens:SetHide(false)
 	else
 		Controls.CountTens:SetHide(true)
+	end
+
+	-- 当前待选第一条事件的标题（纯文字 Label；无标题时只显示竹简与数量）
+	local loc = CurrentEventLocale()
+	g_TitleUseEN = (loc == "en_US")
+	g_TitleText = EventTitle(firstId)
+	if g_TitleText ~= "" then
+		if g_TitleUseEN then
+			Controls.TitleEN:SetText(g_TitleText)
+		else
+			Controls.Title:SetText(g_TitleText)
+		end
 	end
 	Controls.NoticeRoot:SetHide(false)
 	-- 透明遮罩只盖住右下角「下一回合」按钮（Anchor R,B Offset 16,200 Size 320,36），
@@ -230,10 +303,18 @@ OnUpdate = function()
 
 	if now < g_FlashUntil then
 		local phase = (g_FlashUntil - now) / FLASH_SEC
-		Controls.Scroll:SetAlpha(0.55 + 0.45 * math.abs(math.cos(phase * math.pi * 2)))
+		g_FlashAlpha = 0.55 + 0.45 * math.abs(math.cos(phase * math.pi * 2))
+		Controls.Scroll:SetAlpha(g_FlashAlpha)
+		if g_TitleActive and g_TitleAlpha > 0.01 then
+			g_TitleActive:SetAlpha(g_TitleAlpha * g_FlashAlpha)
+		end
 	elseif g_FlashUntil > 0 then
 		g_FlashUntil = 0
+		g_FlashAlpha = 1
 		Controls.Scroll:SetAlpha(1)
+		if g_TitleActive and g_TitleAlpha > 0.01 then
+			g_TitleActive:SetAlpha(g_TitleAlpha)
+		end
 	end
 
 	if now < g_SettleUntil then
@@ -307,8 +388,12 @@ Events.SerialEventEnterCityScreen.Add(function()
 	g_Progress = 0
 	g_Target = 0
 	g_FlashUntil = 0
+	g_FlashAlpha = 1
+	g_TitleAlpha = 0
+	g_TitleActive = nil
 	Controls.NoticeRoot:SetHide(true)
 	Controls.TurnBlock:SetHide(true)
+	Controls.TitleBox:SetHide(true)
 	Controls.Scroll:SetAlpha(1)
 	MarkDirty()
 end)
