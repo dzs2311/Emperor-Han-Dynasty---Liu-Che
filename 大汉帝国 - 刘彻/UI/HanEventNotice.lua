@@ -20,7 +20,6 @@ local HUD_RIGHT = 243    -- HanChronicleHUD 右缘相对屏幕中心的偏移（
 local HUD_TOP = 34
 local EXPAND_SEC = 0.80
 local COLLAPSE_SEC = 0.65
-local ARROW_START = 0.86 -- 展开到 86% 后箭头开始淡入
 local TITLE_START = 0.90 -- 展开到 90% 后标题开始淡入
 local SETTLE_SEC = 3.0   -- 启动/读档/回合开始后的短暂重查窗口，捕获延迟恢复的事件队列
 local SETTLE_STEP = 0.2
@@ -123,11 +122,9 @@ end
 local function ApplyLayout()
 	local idx = FrameIndex()
 	local visW = FRAME_WIDTHS[idx]
-	local arrowA = math.max(0, math.min(1, (g_Progress - ARROW_START) / (1 - ARROW_START)))
-	local digitsW = 26
-	local arrowArea = math.floor(20 * arrowA + 0.5)
-	local w = 3 + visW + 4 + digitsW + 6 + arrowArea
-	local dx = 3 + visW + 4
+	-- 竹简右侧紧接不透明书签数量牌（宽 44，高 54）；不再有箭头
+	local w = visW + 51
+	local dx = 3 + visW + 10
 
 	Controls.NoticeRoot:SetSizeVal(w, TAB_H)
 	-- C,T 锚点：x 为中心偏移；左缘始终贴住 HUD 右缘（屏幕中心 +243）
@@ -138,21 +135,13 @@ local function ApplyLayout()
 	Controls.Scroll:SetTextureOffsetVal((idx - 1) * FRAME_W, 0)
 	Controls.Scroll:SetAlpha(g_FlashAlpha)
 
-	-- 只有数量/箭头下方保留一小块半透明暗底（不再有整块黑色面板）
-	Controls.CountBacking:SetOffsetVal(dx - 4, 30)
-	Controls.CountBacking:SetSizeVal(4 + digitsW + 6 + arrowArea, 28)
+	-- 书签插画固定 44x54，居中托住数量数字（不透明，不再有半透明暗底）
+	Controls.Bookmark:SetOffsetVal(3 + visW + 1, 17)
 	if g_Count >= 10 then
 		Controls.CountTens:SetOffsetVal(dx, 34)
 		Controls.CountOnes:SetOffsetVal(dx + 13, 34)
 	else
 		Controls.CountOnes:SetOffsetVal(dx + 6, 34)
-	end
-	Controls.Arrow:SetOffsetVal(dx + digitsW + 4, 32)
-	if arrowA > 0.01 then
-		Controls.Arrow:SetHide(false)
-		Controls.Arrow:SetAlpha(arrowA)
-	else
-		Controls.Arrow:SetHide(true)
 	end
 
 	-- 展开到约 90% 后在平铺竹简上淡入当前待处理事件标题（直接显示文字，不做贴图）

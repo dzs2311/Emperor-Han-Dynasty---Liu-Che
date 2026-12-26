@@ -174,12 +174,15 @@ def validate_build(variant):
     assert notice, "HUD event notice missing in build"
     assert len(notice_art) == 12, len(notice_art)
     assert (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_BambooFrames.dds").is_file()
+    assert (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_Bookmark.dds").is_file()
+    assert not (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_Arrow.dds").exists()
     notice_lua = (BUILD / "UI" / "HanEventNotice.lua").read_text(encoding="utf-8", errors="ignore")
     assert "SetTextureOffsetVal" in notice_lua and "Scroll:SetSizeVal" not in notice_lua
     assert "incTurnTimerSemaphore" in notice_lua and "TurnBlock" in notice_lua
     assert "TitleBox" in notice_lua and "SetText" in notice_lua and "EventTitle" in notice_lua
     notice_xml = (BUILD / "UI" / "HanEventNotice.xml").read_text(encoding="utf-8", errors="ignore")
-    assert "Grid9FrameBlack" not in notice_xml and "CountBacking" in notice_xml
+    assert "Grid9FrameBlack" not in notice_xml and 'ID="Bookmark"' in notice_xml
+    assert "CountBacking" not in notice_xml and "Arrow" not in notice_xml
     assert 'ID="Title"' in notice_xml and 'ID="TitleEN"' in notice_xml
     if variant == "image":
         assert not probe, "image variant must not carry probe"

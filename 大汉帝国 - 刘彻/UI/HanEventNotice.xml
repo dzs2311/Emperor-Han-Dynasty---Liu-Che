@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 大汉编年 · HUD 事件待处理提示
-     贴在 HanChronicleHUD 右缘、同高 88；收起显示帧 0（卷起的竹简）+ 数量；
+     贴在 HanChronicleHUD 右缘、同高 88；收起显示帧 0（卷起的竹简）+ 书签数量牌；
      鼠标悬停时逐帧切换 BambooFrames 图集偏移，竹简向右展开并显示当前待选事件标题，移出倒放卷回。
      Scroll 固定 137x80 与图集单帧 1:1，只改 TextureOffsetVal，不改 Size（避免缩放拉伸）。
-     不设黑色底板：竹简直接浮在地图上，只有数量/箭头下有半透明暗底 CountBacking。
+     不设黑色底板：竹简直接浮在地图上；数量显示在一张不透明的 AI 书签插画（Bookmark.dds）上，无箭头。
      标题直接使用 Label（默认高清字体版走 TwCenMT 预烘焙字库，不生成标题贴图）。 -->
 <Context>
-	<Container ID="NoticeRoot" Anchor="C,T" Offset="0,34" Size="63,88" Hidden="True">
+	<Container ID="NoticeRoot" Anchor="C,T" Offset="0,34" Size="75,88" Hidden="True">
 		<Image ID="Scroll" Anchor="L,T" Offset="3,4" Size="137,80" Texture="HanEventNotice_BambooFrames.dds" TextureOffset="0,0"/>
 		<!-- 竹简平铺区域（Scroll 纹理 x25..136 / y15..69）上居中显示事件标题 -->
 		<Container ID="TitleBox" Anchor="L,T" Offset="30,19" Size="108,54" Hidden="True">
@@ -15,12 +15,11 @@
 			<Label ID="TitleEN" Anchor="C,C" Offset="0,0" WrapWidth="108" LeadingOffset="-3"
 			       Font="TwCenMT14" FontStyle="Shadow" Color0="48.24.8.255" Color1="0.0.0.140" Color2="48.24.8.255" Hidden="True"/>
 		</Container>
-		<!-- 数量/箭头下的半透明暗底（不再有整块黑色面板） -->
-		<Box ID="CountBacking" Anchor="L,T" Offset="27,30" Size="36,28" Color="18,13,10,150"/>
-		<Image ID="CountTens" Anchor="L,T" Offset="31,34" Size="14,20" Hidden="True"/>
-		<Image ID="CountOnes" Anchor="L,T" Offset="31,34" Size="14,20"/>
-		<Image ID="Arrow" Anchor="L,T" Offset="162,32" Size="16,24" Hidden="True"/>
-		<Button ID="NoticeButton" Anchor="L,T" Offset="0,0" Size="63,88" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+		<!-- 不透明 AI 书签插画（深红漆底 + 金边祥云 + 流苏），数量数字叠在书签中央 -->
+		<Image ID="Bookmark" Anchor="L,T" Offset="28,17" Size="44,54" Texture="HanEventNotice_Bookmark.dds"/>
+		<Image ID="CountTens" Anchor="L,T" Offset="37,34" Size="14,20" Hidden="True"/>
+		<Image ID="CountOnes" Anchor="L,T" Offset="43,34" Size="14,20"/>
+		<Button ID="NoticeButton" Anchor="L,T" Offset="0,0" Size="75,88" Texture="Han_Blank.dds" ConsumeMouse="1"/>
 	</Container>
 	<!-- 待选事件期间覆盖右下角「下一回合」按钮（ActionInfoPanel EndTurnButton: R,B 16,200 320x36）的透明热区。
 	     只拦截鼠标点击；自动结束回合由 Lua 侧 UI.incTurnTimerSemaphore 占位阻止；强制绕过暂留给后续 MPDLL 更新。 -->
