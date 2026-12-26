@@ -80,6 +80,31 @@ PSD 图层蒙版（硬边）边缘的半透明像素里存在**垃圾颜色**（
 **不要用 DXT5**：块压缩的 alpha 只有 8 级插值，硬边会出锯齿；无 mip 时游戏缩放也会出锯齿。
 体积参考：6 档合计约 31 MB（`promoHan_256.dds` 本身 10.7 MB）。
 
+### 7. 现行定稿：256 档基础圆盘 = 176 px（从干净源重切）
+
+2026-12-26 起，现行 `Art/Icons/Han_IconAtlas{256,128,080,064,045,032}.dds` 由 **[rebuild_icon_atlas_176.py](./scripts/rebuild_icon_atlas_176.py)** 从干净源重切产出：
+
+- **源**
+  - `idx 0–19`：commit `e090cf8`（三馆重建之前）的 `Han_IconAtlas256.dds`。它外沿的直通色与内部一致（干净），画面与现行一致。脚本从 git 历史读取，不依赖工作区旧文件。
+  - `idx 20–22`（秘府三馆）：高分辨率母图整图缩到 176×176 居中，再用 16×16 超采样的解析圆（R=88）生成干净 alpha 并预乘。
+    - 洛阳武库：`assets/05_出图记录/seedream/20261206_201654_gen.png`（1600²）
+    - 麒麟阁：`assets/05_出图记录/seedream/icon_qilin.png`（1024²）
+    - 尚方：`assets/05_出图记录/seedream/icon_shangfang.png`（1024²）
+- **256 档**：基础圆盘（alpha=0.5 外沿拟合直径）**176 px**，圆心在格子正中；实测 175.98～176.03。
+- **其余档位**由新 256 母版下采样（预乘 RGB LANCZOS、alpha BOX、clamp RGB≤alpha），圆盘按 `s/256` 等比例：128→88、80→55、64→44、45→30.94、32→22 px。
+- **乌孙弓骑兵（idx 7，马头/长矛）**、**玄女战机（idx 13，机翼）**、冠军骠骑（idx 3）和承影机甲（idx 12）的画面有部分伸出圆盘之外，继承自原图；拟合/裁切时伸出部分不计入圆盘直径，这些格子的整体 alpha bbox 会大于 176，属正常。idx 20–22 无伸出。
+- [normalize_disc_176.py](./scripts/normalize_disc_176.py) 保留作圆盘测量/归一化工具（`--dry-run` 只测量；`--out` 可写临时目录），但**在已被压暗的成品上只修 RGB 不足以恢复高倍观感，最终以 `rebuild_icon_atlas_176.py` 为准**。
+
+> 说明：PSD 版排版（`assets/01_图标/图集/02_atlas/atlas_layout/Han_Atlas_Layout_4096.psd`）只覆盖到 idx 19，且尺寸是 1.8% 放大之前的旧值；**不要直接用 `gen_icon_atlas.py` 覆盖现行 DDS**，否则会退回旧尺寸并丢掉 idx 20–22（秘府三馆）。
+
+### 8. 外沿发黑：原因与最终修复（2026-12-26）
+
+- **现象**：圆盘最外 1～3 px 发黑、高倍放大参差有暗点，浅色底上最明显（深色底上不明显）。
+- **原因**：半透明边缘的 RGB 被压暗/重复预乘，直通色（RGB÷alpha）在边缘趋近 0。历史追溯：`e090cf8`（12-01）边缘直通亮度还与内部一致；`ae6a6ca`（12-07，三馆）之后边缘直通亮度掉到 0；`b58cf5c`（12-15 放大 1.8%）和 12-26 的归一化把暗边一起等比放大/重采样，所以更明显。
+- **为什么只修半透明像素不够**：暗边有一部分已经落在 alpha=255 的不透明像素上（如 idx 4 顶部弧线）；`normalize_disc_176.py` 的 `repair_edge_rgb()` 只重着色半透明像素，且 LANCZOS 重采样会在低 alpha 处再次拉低直通色，所以高倍下仍能看到参差发暗。
+- **最终修复：从干净源重切**。`idx 0–19` 回到未污染的 `e090cf8` 图集再放大到 176；`idx 20–22` 用母图 + 解析圆重新裁切。实测 idx 4 沿边缘法线的直通亮度在 alpha 254→7 全程保持约 185～192（旧成品降到约 109～128）；普通图标外沿/内部亮度比 0.8～1.16；镜框类（idx 15/18/19）保留原有的深色/黑色描边。
+- 可迁移给其他模组的完整经验（原理、流程、验收清单）：[docs/ICON_ATLAS_REBUILD_GUIDE.md](../../../docs/ICON_ATLAS_REBUILD_GUIDE.md)。
+
 ## 步骤
 
 1. 运行 [生成脚本](./scripts/gen_icon_atlas.py)：
@@ -115,7 +140,8 @@ PSD 图层蒙版（硬边）边缘的半透明像素里存在**垃圾颜色**（
 
 ## 相关文件
 
-- PSD：`assets/图标/Han_Atlas_Layout_4096.psd`（另有 PS 导出的 `Han_Atlas_Layout_4096.dds`，仅作参照）
+- PSD：`assets/01_图标/图集/02_atlas/atlas_layout/Han_Atlas_Layout_4096.psd`（旧排版，另有 PS 导出的 `Han_Atlas_Layout_4096.dds`，仅作参照）
 - 产物：`大汉帝国 - 刘彻/Art/Icons/Han_IconAtlas{256,128,080,064,045,032}.dds`
+- 圆盘归一化：`.github/skills/civ5-icon-atlas/scripts/normalize_disc_176.py`（现行 176 px 定稿由它产出）
 - 图集声明：`大汉帝国 - 刘彻/SQL/Han_IconAtlases.sql`
 - 参考格式：`大汉帝国 - 刘彻/Art/Icons/promoHan_256.dds`
