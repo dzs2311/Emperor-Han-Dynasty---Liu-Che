@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 大汉编年 · HUD 事件待处理提示
-     贴在 HanChronicleHUD 右缘、同高 88；收起显示帧 0（卷起的竹简）+ 红绳纸签数量牌；
-     鼠标悬停时逐帧切换 BambooFrames 图集偏移，竹简向右展开并显示当前待选事件标题，移出倒放卷回。
-     Scroll 固定 137x80 与图集单帧 1:1，只改 TextureOffsetVal，不改 Size（避免缩放拉伸）。
-     不设黑色底板：竹简直接浮在地图上；数量显示在一张从竹简右缘伸出的 AI 纸条（PaperSlip.dds）上，无箭头。
-     标题直接使用 Label（默认高清字体版走 TwCenMT 预烘焙字库，不生成标题贴图）。 -->
+<!-- 大汉编年 · HUD 事件待处理提示（一体竹简+书签）
+     贴在 HanChronicleHUD 右缘、同高 88；收起显示帧 0（卷起的左端）；
+     鼠标悬停时逐帧切换 BambooFrames 图集偏移，竹简向右展开、夹在竹片里的书签一起露出，
+     移出倒放卷回。Scroll 尺寸由 Lua 按主题（月白 247x80 / 青竹 224x80）设为与图集单帧 1:1，
+     只改 TextureOffsetVal，不拉伸。无整块黑底、无箭头、无独立纸签图片。
+     数量为深墨数字，叠在图中书签的纸面上；标题直接用 Label（A/B/C 方案，右键竹简本地切换）。 -->
 <Context>
-	<Container ID="NoticeRoot" Anchor="C,T" Offset="0,34" Size="94,88" Hidden="True">
-		<Image ID="Scroll" Anchor="L,T" Offset="3,4" Size="137,80" Texture="HanEventNotice_BambooFrames.dds" TextureOffset="0,0"/>
+	<Container ID="NoticeRoot" Anchor="C,T" Offset="0,34" Size="45,88" Hidden="True">
+		<Image ID="Scroll" Anchor="L,T" Offset="0,4" Size="247,80" Texture="HanEventNotice_BambooFrames.dds" TextureOffset="0,0"/>
 		<!-- 本地测试用标题方案 A/B/C（右键竹简切换，默认 A）：
 		     A = 淡墨小字 + 小朱印；B = 题签纸带 + 墨字；C = 烫金浮雕字 -->
-		<Image ID="TitleBand" Anchor="L,T" Offset="43,34" Size="86,22" Texture="HanEventNotice_TitleBand.dds" Hidden="True"/>
-		<Container ID="TitleBox" Anchor="L,T" Offset="32,18" Size="108,54" Hidden="True">
+		<Image ID="TitleBand" Anchor="L,T" Offset="74,30" Size="86,22" Texture="HanEventNotice_TitleBand.dds" Hidden="True"/>
+		<Container ID="TitleBox" Anchor="L,T" Offset="63,13" Size="108,54" Hidden="True">
 			<Label ID="TitleA" Anchor="C,C" Offset="-6,-3" WrapWidth="100" LeadingOffset="-2"
 			       Font="TwCenMT16" FontStyle="SoftShadow" Color0="58.36.20.235" Color1="28.14.6.130" Color2="58.36.20.235"/>
 			<Label ID="TitleB" Anchor="C,C" Offset="0,0" WrapWidth="82" LeadingOffset="-2"
@@ -23,12 +23,11 @@
 			<Label ID="TitleENC" Anchor="C,C" Offset="0,0" WrapWidth="108" LeadingOffset="-3"
 			       Font="TwCenMT14" FontStyle="Shadow" Color0="255.232.170.255" Color1="52.26.8.190" Color2="255.232.170.255" Hidden="True"/>
 		</Container>
-		<Image ID="Seal" Anchor="L,T" Offset="122,37" Size="18,18" Texture="HanEventNotice_Seal.dds" Hidden="True"/>
-		<!-- 从竹简右缘伸出的 AI 做旧纸条（红绳系在竹简边缘），深墨数字叠在纸条上 -->
-		<Image ID="PaperSlip" Anchor="L,T" Offset="17,31" Size="74,26" Texture="HanEventNotice_PaperSlip.dds"/>
-		<Image ID="CountTens" Anchor="L,T" Offset="47,34" Size="14,20" Hidden="True"/>
-		<Image ID="CountOnes" Anchor="L,T" Offset="54,34" Size="14,20"/>
-		<Button ID="NoticeButton" Anchor="L,T" Offset="0,0" Size="94,88" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+		<Image ID="Seal" Anchor="L,T" Offset="153,32" Size="18,18" Texture="HanEventNotice_Seal.dds" Hidden="True"/>
+		<!-- 深墨数字叠在图中书签的纸面中央（11x15）；纸签已由 AI 一体画在竹简右侧竹片间 -->
+		<Image ID="CountTens" Anchor="L,T" Offset="217,33" Size="11,15" Hidden="True"/>
+		<Image ID="CountOnes" Anchor="L,T" Offset="228,33" Size="11,15"/>
+		<Button ID="NoticeButton" Anchor="L,T" Offset="0,0" Size="45,88" Texture="Han_Blank.dds" ConsumeMouse="1"/>
 	</Container>
 	<!-- 待选事件期间覆盖右下角「下一回合」按钮（ActionInfoPanel EndTurnButton: R,B 16,200 320x36）的透明热区。
 	     只拦截鼠标点击；自动结束回合由 Lua 侧 UI.incTurnTimerSemaphore 占位阻止；强制绕过暂留给后续 MPDLL 更新。 -->

@@ -1,29 +1,22 @@
 #!/usr/bin/env python3
-"""Generate the bamboo-scroll HUD event notice sprite frames (pure image).
+"""Generate integrated bamboo-scroll + tucked-paper-bookmark HUD notice assets.
 
-ONE AI-painted bamboo scroll, partially unrolled: the left end is still a
-rolled cylinder, the right side is already flat.  Civ5's Image control samples
-a fixed source region (XML Size) and stretches it when Lua calls SetSizeVal,
-so resizing a 24px-wide source region stretches the roll instead of revealing
-more of the scroll.  The reliable way is a pre-baked horizontal sprite atlas:
+Two Seedream 5.5 (doubao-seedream-5-5-261028) one-piece artworks:
+  * moon-white bamboo + small cream bookmark  -> default high-res font variant
+  * celadon-green bamboo + small cream bookmark -> backup (texture) variant
 
-  HanEventNotice_BambooFrames.dds
-      26 frames side by side, each cell 137x80.
-      Frame i shows the first FRAME_WIDTHS[i] pixels of the same scroll,
-      padded with transparent pixels to 137x80.
-      Frame widths are aligned to the dark grooves between bamboo slats so
-      the free right edge of the unrolling mat lands cleanly between slats.
+For each theme this script writes:
+  * HanEventNotice_BambooFrames.dds : 16 frames side by side, each cell W x 80.
+      Frame i shows the left frameWidths[i] pixels of the SAME integrated
+      image (padded transparent to W x 80), so the scroll unrolls from the
+      rolled left cylinder to the full mat + tucked bookmark with no seam.
+      (16 frames keeps atlas width 247*16=3952 < 4096 for old GPUs.)
+  * HanEventNoticeTheme.lua : geometry for title and bookmark digit overlay.
+  * HanEventNotice_Digit0..9.dds : 11x15 dark-ink digits (once, shared).
 
-In the UI the Image control stays 137x80 (native 1:1) and Lua only changes
-TextureOffsetVal(frame * 137, 0).  Frame 0 = rolled cylinder (24px);
-frame 25 = fully unrolled mat (137px).  The same scroll opens and closes.
+The number digits are overlaid on the bookmark that is already painted in
+the integrated image; the title remains a direct Label (styles A/B/C).
 
-Also outputs:
-  HanEventNotice_Digit0..9.dds  14x20  baked count digits
-
-Source artwork: tools/han_event_notice_bamboo_scroll.png (Seedream 5.5 /
-doubao-seedream-5-5-261028; blank bamboo, no text, same painterly style as
-the paper slip).
 Run: python tools/gen_bamboo_notice_art.py
 """
 from __future__ import annotations
@@ -38,41 +31,93 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 MOD = os.path.join(ROOT, "大汉帝国 - 刘彻")
 OUT = os.path.join(MOD, "UI", "Art", "Notice")
+VAR_UI = os.path.join(ROOT, "variants", "events_image", "UI")
+VAR_NOTICE = os.path.join(VAR_UI, "Art", "Notice")
 sys.path.insert(0, HERE)
 from gen_han_popup_images import write_dds_rgba  # noqa: E402
 
-SCROLL_SRC = os.path.join(HERE, "han_event_notice_bamboo_scroll.png")
-FULL_W, FULL_H = 137, 80
-ROLL_W = 24  # left rolled cylinder width inside the 137px texture
-# Free-edge positions from the rolled cylinder (24px) to the full mat (137px)
-FRAME_WIDTHS = [24, 29, 33, 38, 42, 47, 52, 56, 61, 66, 70, 75, 80, 84, 89,
-                94, 99, 103, 108, 113, 117, 122, 127, 132, 136, 137]
-ATLAS_NAME = "HanEventNotice_BambooFrames.dds"
+FULL_H = 80
+FRAME_COUNT = 16
+DIGIT_SIZE = (11, 15)
+
+THEMES = {
+    "moonwhite": {
+        "src": os.path.join(HERE, "han_event_notice_moonwhite.png"),
+        "box": (243, 237, 2897, 1096),
+        "roll_w": 27,
+        "title_cx": 117, "title_cy": 40,
+        "bookmark_cx": 228, "bookmark_cy": 40,
+        "bookmark_reveal": 0.88,
+        "atlas": os.path.join(OUT, "HanEventNotice_BambooFrames.dds"),
+        "theme_lua": os.path.join(MOD, "UI", "HanEventNoticeTheme.lua"),
+    },
+    "green": {
+        "src": os.path.join(HERE, "han_event_notice_green.png"),
+        "box": (157, 149, 3009, 1167),
+        "roll_w": 25,
+        "title_cx": 107, "title_cy": 40,
+        "bookmark_cx": 206, "bookmark_cy": 39,
+        "bookmark_reveal": 0.88,
+        "atlas": os.path.join(VAR_NOTICE, "HanEventNotice_BambooFrames.dds"),
+        "theme_lua": os.path.join(VAR_UI, "HanEventNoticeTheme.lua"),
+    },
+}
 
 
-def read_rgba(path):
-    raw = open(path, "rb").read()
-    h = int.from_bytes(raw[12:16], "little")
-    w = int.from_bytes(raw[16:20], "little")
-    arr = np.frombuffer(raw, np.uint8, offset=128).reshape(h, w, 4)
-    return Image.fromarray(arr[..., [2, 1, 0, 3]], "RGBA")
-
-
-def cutout(ai_path, bbox, target_size):
-    im = Image.open(ai_path).convert("RGB")
-    x0, y0, x1, y1 = bbox
-    crop = im.crop((x0, y0, x1, y1))
-    a = np.array(crop, dtype=np.float32)
+def load_theme_rgba(cfg):
+    im = Image.open(cfg["src"]).convert("RGB").crop(cfg["box"])
+    h = FULL_H
+    w = int(round(im.width * h / im.height))
+    im = im.resize((w, h), Image.LANCZOS)
+    a = np.array(im, dtype=np.float32)
     lum = a.max(axis=2)
-    alpha = np.clip((lum - 8.0) / 38.0, 0.0, 1.0)
+    alpha = np.clip((lum - 12.0) / 35.0, 0.0, 1.0)
     rgba = np.dstack([a, alpha * 255.0])
-    src = Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), "RGBA")
-    tw, th = target_size
-    return src.resize((tw, th), Image.LANCZOS)
+    return Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), "RGBA")
 
 
-def draw_digit(ch, size=(14, 20)):
-    """Baked dark-ink digit for the parchment paper slip (transparent outside glyph)."""
+def frame_widths(W, roll):
+    vals = [int(round(roll + (W - roll) * i / (FRAME_COUNT - 1))) for i in range(FRAME_COUNT)]
+    vals[0] = roll
+    vals[-1] = W
+    # strictly increasing
+    for i in range(1, len(vals)):
+        if vals[i] <= vals[i - 1]:
+            vals[i] = vals[i - 1] + 1
+    return vals
+
+
+def build_atlas(img, widths):
+    W, H = img.size
+    atlas = Image.new("RGBA", (W * len(widths), H), (0, 0, 0, 0))
+    for i, w in enumerate(widths):
+        atlas.paste(img.crop((0, 0, w, H)), (i * W, 0))
+    return atlas
+
+
+def write_theme_lua(cfg, name, W, widths):
+    lines = [
+        "-- AUTO-GENERATED by tools/gen_bamboo_notice_art.py; do not edit.",
+        "HanEventNoticeTheme = {",
+        '    name = "%s",' % name,
+        "    frameW = %d," % W,
+        "    frameH = %d," % FULL_H,
+        "    frameWidths = {%s}," % ", ".join(str(v) for v in widths),
+        "    titleCx = %d," % cfg["title_cx"],
+        "    titleCy = %d," % cfg["title_cy"],
+        "    bookmarkCx = %d," % cfg["bookmark_cx"],
+        "    bookmarkCy = %d," % cfg["bookmark_cy"],
+        "    bookmarkReveal = %.2f," % cfg["bookmark_reveal"],
+        "}",
+        "",
+    ]
+    os.makedirs(os.path.dirname(cfg["theme_lua"]), exist_ok=True)
+    with open(cfg["theme_lua"], "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines))
+
+
+def draw_digit(ch, size=DIGIT_SIZE):
+    """Baked dark-ink digit for the cream bookmark paper (transparent outside glyph)."""
     w, h = size
     s = 4
     img = Image.new("RGBA", (w * s, h * s), (0, 0, 0, 0))
@@ -92,66 +137,62 @@ def draw_digit(ch, size=(14, 20)):
     return img.resize((w, h), Image.LANCZOS)
 
 
-def frame_image(scroll, width):
-    """One atlas cell: the same scroll revealed up to width, padded transparent."""
-    cell = Image.new("RGBA", (FULL_W, FULL_H), (0, 0, 0, 0))
-    cell.paste(scroll.crop((0, 0, width, FULL_H)), (0, 0))
-    return cell
+def read_rgba(path):
+    raw = open(path, "rb").read()
+    h = int.from_bytes(raw[12:16], "little")
+    w = int.from_bytes(raw[16:20], "little")
+    arr = np.frombuffer(raw, np.uint8, offset=128).reshape(h, w, 4)
+    return Image.fromarray(arr[..., [2, 1, 0, 3]], "RGBA")
 
 
-def build_atlas(scroll):
-    frames = [frame_image(scroll, w) for w in FRAME_WIDTHS]
-    atlas = Image.new("RGBA", (FULL_W * len(frames), FULL_H), (0, 0, 0, 0))
-    for i, cell in enumerate(frames):
-        atlas.paste(cell, (i * FULL_W, 0))
-    return atlas, frames
-
-
-def preview(scroll, frames):
-    W, H = 660, 390
-    bg = Image.new("RGBA", (W, H), (14, 18, 17, 255))
-    d = ImageDraw.Draw(bg)
-
-    def digits(x, y, text):
-        for i, ch in enumerate(text):
-            bg.alpha_composite(read_rgba(os.path.join(OUT, "HanEventNotice_Digit%s.dds" % ch)), (x + i * 13, y))
-
-    def frame(y, label, idx):
-        vis_w = FRAME_WIDTHS[idx]
-        d.rounded_rectangle((40, y, 330, y + 88), radius=6, fill=(24, 22, 19, 255), outline=(150, 122, 72, 255), width=1)
-        d.text((52, y + 34), "HAN CHRONICLE HUD (mock)", fill=(180, 160, 120, 255))
-        d.text((40, y - 15), label, fill=(150, 150, 140, 255))
-        tab_w = vis_w + 51
-        x = 330
-        d.rounded_rectangle((x, y, x + tab_w - 1, y + 87), radius=6, fill=(22, 19, 16, 255), outline=(196, 158, 82, 255), width=2)
-        d.rounded_rectangle((x + 3, y + 3, x + tab_w - 4, y + 84), radius=4, outline=(78, 58, 34, 255), width=1)
-        # exactly what the game shows: atlas cell idx at native 137x80, offset 3,4
-        bg.alpha_composite(frames[idx], (x + 3, y + 4))
-        dx = x + 3 + vis_w + 10
-        digits(dx + 6, y + 34, "2")
-
-    frame(34, "frame 0 (24px): collapsed rolled scroll + count", 0)
-    frame(150, "frame 10 (68px): free edge advances to a slat groove", 10)
-    frame(266, "frame 25 (137px): fully unrolled, count", len(FRAME_WIDTHS) - 1)
-
-    out = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "Archive", "闪退", "_diag", "bamboo_notice_preview.png")
+def preview(name, atlas_path, img, cfg, W):
+    raw = open(atlas_path, "rb").read()
+    h = int.from_bytes(raw[12:16], "little")
+    aw = int.from_bytes(raw[16:20], "little")
+    arr = np.frombuffer(raw, np.uint8, offset=128).reshape(h, aw, 4)
+    frame = Image.fromarray(arr[:, (FRAME_COUNT - 1) * W:(FRAME_COUNT - 1) * W + W, [2, 1, 0, 3]], "RGBA")
+    sheet = Image.new("RGBA", (W + 20, 100), (20, 24, 22, 255))
+    sheet.alpha_composite(frame, (10, 10))
+    # digits 12 on bookmark
+    cx, cy = cfg["bookmark_cx"], cfg["bookmark_cy"]
+    for i, ch in enumerate("12"):
+        d = read_rgba(os.path.join(OUT, "HanEventNotice_Digit%s.dds" % ch))
+        sheet.alpha_composite(d, (10 + cx - 11 + i * 11, 10 + cy - 7))
+    # title style A preview (ink + seal)
+    try:
+        sys.path.insert(0, r"D:\Civ5Projects\CivV2k4kMod\tools")
+        import cjkfont as cjk
+        from gen_han_popup_images import load_atlas, render_text
+        a16 = load_atlas(cjk, r"D:\Civ5Projects\CivV2k4kMod\release\cjkfont_x1\Assets\UI\Fonts\Tw Cent MT", "TwCenMT16")
+        arrt = render_text(a16, "汗血马入汉", 100, 22, 1, (58, 36, 20), 255, 130)
+        tcx, tcy = cfg["title_cx"] - 6, cfg["title_cy"] - 3
+        sheet.alpha_composite(Image.fromarray(arrt, "RGBA"), (10 + tcx - 50, 10 + tcy - 11))
+        seal = read_rgba(os.path.join(OUT, "HanEventNotice_Seal.dds"))
+        sheet.alpha_composite(seal, (10 + cfg["title_cx"] + 36, 10 + cfg["title_cy"] - 8))
+    except Exception as e:
+        print("preview title skipped:", e)
+    out = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "Archive", "闪退", "_diag", "bamboo_%s_preview.png" % name)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    bg.convert("RGB").save(out)
+    sheet.convert("RGB").resize((sheet.width * 3, sheet.height * 3), Image.LANCZOS).save(out)
     print("preview:", out)
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    # Seedream 5.5 partially-unrolled scroll: crop left roll + flat mat, right edge at a slat groove
-    scroll = cutout(SCROLL_SRC, (157, 227, 2024, 1337), (FULL_W, FULL_H))
-    atlas, frames = build_atlas(scroll)
-    write_dds_rgba(os.path.join(OUT, ATLAS_NAME), np.array(atlas))
+    os.makedirs(VAR_NOTICE, exist_ok=True)
     for d in range(10):
         write_dds_rgba(os.path.join(OUT, "HanEventNotice_Digit%d.dds" % d), np.array(draw_digit(str(d))))
-    print("wrote %s %dx%d (%d frames x %dx%d), Digits 0..9 14x20"
-          % (ATLAS_NAME, atlas.width, atlas.height, len(frames), FULL_W, FULL_H))
-    print("frame widths:", FRAME_WIDTHS)
-    preview(scroll, frames)
+    print("wrote digits 0..9", DIGIT_SIZE)
+    for name, cfg in THEMES.items():
+        img = load_theme_rgba(cfg)
+        W, H = img.size
+        widths = frame_widths(W, cfg["roll_w"])
+        atlas = build_atlas(img, widths)
+        os.makedirs(os.path.dirname(cfg["atlas"]), exist_ok=True)
+        write_dds_rgba(cfg["atlas"], np.array(atlas))
+        write_theme_lua(cfg, name, W, widths)
+        print("%s: %dx%d, %d frames, atlas %dx%d, widths=%s" % (name, W, H, len(widths), atlas.width, atlas.height, widths))
+        preview(name, cfg["atlas"], img, cfg, W)
 
 
 if __name__ == "__main__":

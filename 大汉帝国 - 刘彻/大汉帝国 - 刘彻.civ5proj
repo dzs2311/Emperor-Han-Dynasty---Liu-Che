@@ -1897,7 +1897,7 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
-    <Content Include="UI\Art\Notice\HanEventNotice_PaperSlip.dds">
+    <Content Include="UI\HanEventNoticeTheme.lua">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>

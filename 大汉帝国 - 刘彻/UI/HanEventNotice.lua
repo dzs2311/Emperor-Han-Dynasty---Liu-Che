@@ -1,20 +1,22 @@
 --==========================================================================================================================
--- 大汉编年 · HUD 事件待处理提示（竹简展开/卷回 + 事件标题）
+-- 大汉编年 · HUD 事件待处理提示（一体竹简+书签展开/卷回 + 事件标题）
 --
---   收起：显示竹简帧 0（卷起的竹简，24px 可见内容）+ 数量；
---   悬停：切换预烘焙帧序列 0 -> 25，竹简向右缓缓展开，露出整卷竹简 + 当前待选事件标题 + 箭头；
---   移出：帧序列 25 -> 0 倒放，竹简向左缓缓卷回。
---   说明：Civ5 的 Image 在 Lua 里改 Size 会缩放纹理而不是裁剪，所以这里用固定
---   137x80 的 Image + 横向帧图集（每帧一格 137x80），只改 TextureOffsetVal，
---   始终 1:1 原尺寸显示，绝不拉伸图标。
---   标题直接用 Label 显示文字（不生成标题贴图）；不自动弹窗、不自动连弹；静止时不运行 Update。
+--   竹简与夹在竹片里的书签是 Seedream 5.5 一体绘制的同一张图：
+--     默认高清字体版 = 月白色竹简（UI/HanEventNoticeTheme.lua: name=moonwhite）
+--     备用贴图兼容版 = 青竹色竹简（变体 UI/HanEventNoticeTheme.lua: name=green）
+--   收起：帧 0 只显示卷起的左端；悬停：逐帧切换图集偏移向右展开，书签随竹片一起露出；
+--   移出：倒放卷回。图集单帧 W x 80（W 由主题给出），只改 TextureOffsetVal，不拉伸。
+--   数字为深墨色 11x15 烘焙字，叠在图中书签的纸面上；标题直接用 Label 文字（A/B/C 方案）。
+--   不自动弹窗、不自动连弹；静止时不运行 Update。
 --   数据源：HanEventsData.GetQueue()（C++ CvModEvents 队列）。
 --==========================================================================================================================
 include("HanCivGate")
 include("HanEventsData")
+include("HanEventNoticeTheme")
 
-local FRAME_W = 137
-local FRAME_H = 80
+local THEME = HanEventNoticeTheme
+local FRAME_W = THEME.frameW
+local FRAME_H = THEME.frameH
 local TAB_H = 88
 local HUD_RIGHT = 243    -- HanChronicleHUD 右缘相对屏幕中心的偏移（HUD 宽 486）
 local HUD_TOP = 34
@@ -25,10 +27,11 @@ local SETTLE_SEC = 3.0   -- 启动/读档/回合开始后的短暂重查窗口�
 local SETTLE_STEP = 0.2
 local FLASH_SEC = 0.45   -- 玩家点击被拦下的「下一回合」时，竹简短暂闪烁提示（不是常驻呼吸）
 
--- 每帧的“自由端”宽度（从卷起的 24px 到完整 137px，26 帧；与 Seedream 竹简图集一致）
-local FRAME_WIDTHS = {24, 29, 33, 38, 42, 47, 52, 56, 61, 66, 70, 75, 80, 84, 89,
-                      94, 99, 103, 108, 113, 117, 122, 127, 132, 136, 137}
+-- 每帧的“自由端”宽度（由主题给出，从卷起的左端到整卷宽度）
+local FRAME_WIDTHS = THEME.frameWidths
 local FRAME_COUNT = #FRAME_WIDTHS
+local BOOKMARK_REVEAL_W = THEME.bookmarkCx + 11
+local BOOKMARK_EXT = 18   -- 书签从竹简右缘露出的宽度（数字只叠在这块纸面上）
 
 local g_Dirty = true
 local g_Visible = false
@@ -51,6 +54,7 @@ local g_TitleUseEN = false
 local g_TitleAlpha = 0
 local g_TitleActive = nil
 local g_TitleExtra = {}
+local g_DigitsAlpha = 0
 local STYLE_ORDER = {"A", "B", "C"}
 local g_Style = "A"   -- 本地测试：右键竹简循环 A/B/C
 
@@ -147,28 +151,39 @@ end
 local function ApplyLayout()
 	local idx = FrameIndex()
 	local visW = FRAME_WIDTHS[idx]
-	-- 从竹简右缘“长出来”的 AI 做旧纸条（74x26，左端卷起并以红绳系在竹简边缘上）；不再有箭头
-	local w = visW + 70
-	local slipLeft = 3 + visW - 10
-	local center = slipLeft + 44
+	-- 一体图：竹简 + 夹在右侧竹片里的书签；可见宽度 = 当前帧自由端 + 书签露出的 18px
+	local w = visW + BOOKMARK_EXT
 
 	Controls.NoticeRoot:SetSizeVal(w, TAB_H)
 	-- C,T 锚点：x 为中心偏移；左缘始终贴住 HUD 右缘（屏幕中心 +243）
 	Controls.NoticeRoot:SetOffsetVal(HUD_RIGHT + w / 2, HUD_TOP)
 	Controls.NoticeButton:SetSizeVal(w, TAB_H)
 
-	-- 关键：Image 尺寸固定 137x80（与图集单帧 1:1），只切换图集偏移，不缩放纹理
+	-- 关键：Image 尺寸固定 Wx80（与图集单帧 1:1），只切换图集偏移，不缩放纹理
 	Controls.Scroll:SetTextureOffsetVal((idx - 1) * FRAME_W, 0)
 	Controls.Scroll:SetAlpha(g_FlashAlpha)
 
-	-- 纸条插画固定 74x26，深墨数字写在纸条中央（不透明纸面，不再有半透明暗底）
-	Controls.PaperSlip:SetOffsetVal(slipLeft, 31)
-	if g_Count >= 10 then
-		Controls.CountTens:SetOffsetVal(center - 14, 34)
-		Controls.CountOnes:SetOffsetVal(center, 34)
+	-- 深墨数字叠在图中书签的纸面中央；书签尚未完全露出时不显示数字
+	local digitsA = math.max(0, math.min(1, (visW - (BOOKMARK_REVEAL_W - 4)) / 6))
+	g_DigitsAlpha = digitsA
+	if digitsA > 0.01 then
+		Controls.CountTens:SetAlpha(digitsA * g_FlashAlpha)
+		Controls.CountOnes:SetAlpha(digitsA * g_FlashAlpha)
 	else
-		Controls.CountOnes:SetOffsetVal(center - 7, 34)
+		Controls.CountTens:SetAlpha(0)
+		Controls.CountOnes:SetAlpha(0)
 	end
+	if g_Count >= 10 then
+		Controls.CountTens:SetOffsetVal(THEME.bookmarkCx - 11, THEME.bookmarkCy - 7)
+		Controls.CountOnes:SetOffsetVal(THEME.bookmarkCx, THEME.bookmarkCy - 7)
+	else
+		Controls.CountOnes:SetOffsetVal(THEME.bookmarkCx - 5, THEME.bookmarkCy - 7)
+	end
+
+	-- 标题盒、题签纸带、小朱印按主题的竹面中心定位
+	Controls.TitleBox:SetOffsetVal(THEME.titleCx - 54, THEME.titleCy - 27)
+	Controls.TitleBand:SetOffsetVal(THEME.titleCx - 43, THEME.titleCy - 10)
+	Controls.Seal:SetOffsetVal(THEME.titleCx + 36, THEME.titleCy - 8)
 
 	-- 展开到约 90% 后在平铺竹简上淡入当前待处理事件标题（直接显示文字，不做贴图）
 	local titleA = 0
@@ -251,12 +266,15 @@ local function Refresh()
 		g_TitleAlpha = 0
 		g_TitleActive = nil
 		g_TitleExtra = {}
+		g_DigitsAlpha = 0
 		Controls.NoticeRoot:SetHide(true)
 		Controls.TurnBlock:SetHide(true)
 		Controls.TitleBox:SetHide(true)
 		Controls.TitleBand:SetHide(true)
 		Controls.Seal:SetHide(true)
 		Controls.Scroll:SetAlpha(1)
+		Controls.CountTens:SetAlpha(0)
+		Controls.CountOnes:SetAlpha(0)
 		return
 	end
 	if n > 99 then n = 99 end
@@ -339,6 +357,8 @@ OnUpdate = function()
 		local phase = (g_FlashUntil - now) / FLASH_SEC
 		g_FlashAlpha = 0.55 + 0.45 * math.abs(math.cos(phase * math.pi * 2))
 		Controls.Scroll:SetAlpha(g_FlashAlpha)
+		Controls.CountTens:SetAlpha(g_DigitsAlpha * g_FlashAlpha)
+		Controls.CountOnes:SetAlpha(g_DigitsAlpha * g_FlashAlpha)
 		if g_TitleActive and g_TitleAlpha > 0.01 then
 			g_TitleActive:SetAlpha(g_TitleAlpha * g_FlashAlpha)
 		end
@@ -347,6 +367,8 @@ OnUpdate = function()
 		g_FlashUntil = 0
 		g_FlashAlpha = 1
 		Controls.Scroll:SetAlpha(1)
+		Controls.CountTens:SetAlpha(g_DigitsAlpha)
+		Controls.CountOnes:SetAlpha(g_DigitsAlpha)
 		if g_TitleActive and g_TitleAlpha > 0.01 then
 			g_TitleActive:SetAlpha(g_TitleAlpha)
 		end
@@ -442,20 +464,26 @@ Events.SerialEventEnterCityScreen.Add(function()
 	g_TitleAlpha = 0
 	g_TitleActive = nil
 	g_TitleExtra = {}
+	g_DigitsAlpha = 0
 	Controls.NoticeRoot:SetHide(true)
 	Controls.TurnBlock:SetHide(true)
 	Controls.TitleBox:SetHide(true)
 	Controls.TitleBand:SetHide(true)
 	Controls.Seal:SetHide(true)
 	Controls.Scroll:SetAlpha(1)
+	Controls.CountTens:SetAlpha(0)
+	Controls.CountOnes:SetAlpha(0)
 	MarkDirty()
 end)
 Events.SerialEventExitCityScreen.Add(MarkDirty)
 
 ContextPtr:SetHide(false)
+-- 图集单帧宽由主题给出（月白 247 / 青竹 224）：一次性把 Image 尺寸设为 1:1 原尺寸
+Controls.Scroll:SetSizeVal(FRAME_W, FRAME_H)
 Refresh()
 -- 脚本加载时存档队列可能尚未恢复：开启启动重查窗口（3 秒后自动结束）
 g_SettleUntil = os.clock() + SETTLE_SEC
 g_SettleNext = 0
 EnsureUpdate()
-print("[Han] EventNotice loaded (title style " .. g_Style .. "; right-click bamboo to cycle A/B/C)")
+print("[Han] EventNotice loaded: theme=" .. tostring(THEME.name) .. " frame=" .. tostring(FRAME_W) .. "x" .. tostring(FRAME_H)
+	.. " (title style " .. g_Style .. "; right-click bamboo to cycle A/B/C)")
