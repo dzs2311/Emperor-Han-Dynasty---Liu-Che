@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Build the single Han Liuche V11 installer from the two variant zips.
+"""Build the folder-form (PyInstaller onedir) Han Liuche V11 GUI installer.
 
 Steps:
   1. Deduplicate the two share zips into one common payload + two small overlays.
-  2. Bundle payload zips, icon and app into one windowed PyInstaller EXE (Python 3.8).
-  3. Copy the EXE to Packages/大汉帝国 - 刘彻 V11 一键安装程序.exe
+  2. Bundle payload zips, icon and app into a windowed PyInstaller onedir
+     folder (EXE + _internal, current Python / PyInstaller 6).  onedir is used instead of onefile
+     because the onefile bootloader self-extracts to %TEMP% and is routinely
+     flagged by Kaspersky as HEUR:Trojan.Win32.Generic.
+  3. Copy the folder to Packages/<TITLE>/ and also pack it as a zip.
 """
 from __future__ import annotations
 
@@ -22,7 +25,7 @@ PKG = ROOT / "Packages"
 PAYLOAD_DIR = ROOT / ".tmp" / "han_installer_payload"
 BUILD_DIR = ROOT / ".tmp" / "han_installer_pyinstaller"
 INSTALLER = ROOT / "installer"
-PY38 = r"C:\Users\excal\AppData\Local\Programs\Python\Python38\python.exe"
+DEFAULT_PYTHON = sys.executable
 ICON = INSTALLER / "assets" / "han_setup.ico"
 ICON_PNG = INSTALLER / "assets" / "han_setup.png"
 TITLE = "大汉帝国 - 刘彻 V11 alpha2 一键安装程序"
@@ -83,16 +86,20 @@ def build_payloads():
         print(" ", p.name, "%.2f MB" % (p.stat().st_size / 1048576.0))
 
 
+def directory_size(path):
+    return sum(p.stat().st_size for p in Path(path).rglob("*") if p.is_file())
+
+
 def build_exe(py, no_build=False):
     if no_build:
-        exe = BUILD_DIR / "dist" / "HanLiuche_Setup.exe"
+        build_out = BUILD_DIR / "dist" / "HanLiuche_Setup"
     else:
         if BUILD_DIR.exists():
             shutil.rmtree(BUILD_DIR)
         for sub in ("work", "dist", "spec"):
             (BUILD_DIR / sub).mkdir(parents=True, exist_ok=True)
         cmd = [
-            str(py), "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile", "--windowed",
+            str(py), "-m", "PyInstaller", "--noconfirm", "--clean", "--onedir", "--windowed",
             "--name", "HanLiuche_Setup",
             "--icon", str(ICON),
             "--distpath", str(BUILD_DIR / "dist"),
@@ -110,27 +117,52 @@ def build_exe(py, no_build=False):
             "--hidden-import", "tkinter",
             str(INSTALLER / "han_installer.py"),
         ]
-        print("Running PyInstaller ...")
+        print("Running PyInstaller (onedir) ...")
         rc = subprocess.call(cmd)
         if rc != 0:
             raise SystemExit("PyInstaller failed: %s" % rc)
-        exe = BUILD_DIR / "dist" / "HanLiuche_Setup.exe"
-    if not exe.is_file():
-        raise SystemExit("missing built exe: %s" % exe)
-    out = PKG / (TITLE + ".exe")
-    for old_name in ("大汉帝国 - 刘彻 V11 一键安装程序.exe", "大汉帝国 - 刘彻 V11 alpha1 一键安装程序.exe"):
+        build_out = BUILD_DIR / "dist" / "HanLiuche_Setup"
+    built_exe = build_out / "HanLiuche_Setup.exe"
+    built_internal = build_out / "_internal"
+    if not built_exe.is_file() or not built_internal.is_dir():
+        raise SystemExit("missing onedir build: %s" % build_out)
+
+    # Remove the old single-file installers; the folder form is the only EXE release now.
+    for old_name in ("大汉帝国 - 刘彻 V11 一键安装程序.exe",
+                     "大汉帝国 - 刘彻 V11 alpha1 一键安装程序.exe",
+                     TITLE + ".exe"):
         old = PKG / old_name
-        if old.exists() and old != out:
+        if old.exists():
             old.unlink()
-    shutil.copyfile(exe, out)
-    print("installer:", out.name, "%.2f MB" % (out.stat().st_size / 1048576.0))
-    print("sha256:", hashlib.sha256(out.read_bytes()).hexdigest())
-    return out
+
+    out_dir = PKG / TITLE
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    shutil.copytree(build_out, out_dir)
+    out_exe = out_dir / (TITLE + ".exe")
+    # The bootloader locates _internal relative to the EXE, so renaming the EXE is safe.
+    os.replace(out_dir / "HanLiuche_Setup.exe", out_exe)
+
+    zip_path = PKG / (TITLE + "（onedir）.zip")
+    if zip_path.exists():
+        zip_path.unlink()
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for p in sorted(out_dir.rglob("*")):
+            if p.is_file():
+                z.write(p, TITLE + "/" + p.relative_to(out_dir).as_posix())
+
+    size_mb = directory_size(out_dir) / 1048576.0
+    print("installer folder:", out_dir.name, "%.2f MB" % size_mb, "(%d files)" % sum(1 for p in out_dir.rglob("*") if p.is_file()))
+    print("installer exe   :", out_exe.name, "%.2f MB" % (out_exe.stat().st_size / 1048576.0))
+    print("exe sha256      :", hashlib.sha256(out_exe.read_bytes()).hexdigest())
+    print("zip             :", zip_path.name, "%.2f MB" % (zip_path.stat().st_size / 1048576.0))
+    print("zip sha256      :", hashlib.sha256(zip_path.read_bytes()).hexdigest())
+    return out_dir
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--pyinstaller-python", default=PY38)
+    ap.add_argument("--pyinstaller-python", default=DEFAULT_PYTHON)
     ap.add_argument("--skip-payload", action="store_true")
     ap.add_argument("--reuse-exe", action="store_true")
     a = ap.parse_args()
