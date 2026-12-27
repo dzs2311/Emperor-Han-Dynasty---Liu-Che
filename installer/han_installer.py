@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""大汉帝国 · 刘彻 V11 alpha1 一键安装程序（首选高清字体版；贴图兼容版为备用）.
+"""大汉帝国 · 刘彻 V11 alpha2 一键安装程序（首选高清字体版；贴图兼容版为备用）.
 
 安装策略：
   * 首选始终是「高清字体版」，即使本机暂未检测到完整预烘焙中文字库也照常安装；
@@ -30,9 +30,9 @@ import zipfile
 from pathlib import Path
 
 APP_NAME = "HanLiucheInstaller"
-APP_VERSION = "V11 alpha1"
-TITLE = "大汉帝国 · 刘彻 V11 alpha1 安装程序"
-EXE_TITLE = "大汉帝国 - 刘彻 V11 alpha1 一键安装程序"
+APP_VERSION = "V11 alpha2"
+TITLE = "大汉帝国 · 刘彻 V11 alpha2 安装程序"
+EXE_TITLE = "大汉帝国 - 刘彻 V11 alpha2 一键安装程序"
 MOD_FOLDER = "大汉帝国 - 刘彻 (v 11)"
 MOD_DISPLAY = "大汉帝国 - 刘彻"
 LABEL = {"font": "高清字体版", "image": "贴图兼容版"}

@@ -25,14 +25,14 @@ INSTALLER = ROOT / "installer"
 PY38 = r"C:\Users\excal\AppData\Local\Programs\Python\Python38\python.exe"
 ICON = INSTALLER / "assets" / "han_setup.ico"
 ICON_PNG = INSTALLER / "assets" / "han_setup.png"
-TITLE = "大汉帝国 - 刘彻 V11 alpha1 一键安装程序"
+TITLE = "大汉帝国 - 刘彻 V11 alpha2 一键安装程序"
 DEFAULT_ICON = INSTALLER / "assets" / "han_setup.ico"
 
 
 def variant_zips():
     return {
-        "font": PKG / "大汉帝国 - 刘彻 (v 11-alpha1) 高清字体版.zip",
-        "image": PKG / "大汉帝国 - 刘彻 (v 11-alpha1) 贴图兼容版.zip",
+        "font": PKG / "大汉帝国 - 刘彻 (v 11-alpha2) 高清字体版.zip",
+        "image": PKG / "大汉帝国 - 刘彻 (v 11-alpha2) 贴图兼容版.zip",
     }
 
 
@@ -118,9 +118,10 @@ def build_exe(py, no_build=False):
     if not exe.is_file():
         raise SystemExit("missing built exe: %s" % exe)
     out = PKG / (TITLE + ".exe")
-    old = PKG / "大汉帝国 - 刘彻 V11 一键安装程序.exe"
-    if old.exists() and old != out:
-        old.unlink()
+    for old_name in ("大汉帝国 - 刘彻 V11 一键安装程序.exe", "大汉帝国 - 刘彻 V11 alpha1 一键安装程序.exe"):
+        old = PKG / old_name
+        if old.exists() and old != out:
+            old.unlink()
     shutil.copyfile(exe, out)
     print("installer:", out.name, "%.2f MB" % (out.stat().st_size / 1048576.0))
     print("sha256:", hashlib.sha256(out.read_bytes()).hexdigest())

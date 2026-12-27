@@ -42,7 +42,7 @@ DEFAULT_USER = r"E:\Documents\My Games\Sid Meier's Civilization 5"
 LABEL = {"image": "贴图兼容版", "font": "高清字体版"}
 README = {
     "image": (
-        "大汉帝国 - 刘彻 V11 alpha1 · 事件弹窗贴图兼容版（备用变体）\n"
+        "大汉帝国 - 刘彻 V11 alpha2 · 事件弹窗贴图兼容版（备用变体）\n"
         "============================================================\n\n"
         "安装器首选「高清字体版」；本包仅在未安装中文字库、或暂时无法安装字体包时作为备用。\n\n"
         "本包事件弹窗的文字（诗名/标题/诗句/出处/选项/提前达成提示）使用预烘焙的透明 DDS 贴图，\n"
@@ -54,7 +54,7 @@ README = {
         "与「高清字体版」互斥，只安装其中一个即可。\n"
     ),
     "font": (
-        "大汉帝国 - 刘彻 V11 alpha1 · 事件弹窗高清字体版（默认）\n"
+        "大汉帝国 - 刘彻 V11 alpha2 · 事件弹窗高清字体版（默认）\n"
         "========================================================\n\n"
         "本包事件弹窗使用原版 Label + TwCenMT14/16/20 渲染，高分辨率/UI 缩放由预烘焙 2x 中文字库提供清晰字形。\n\n"
         "【强制前置条件】\n"
@@ -96,7 +96,7 @@ def run_build(a, log_name):
 
 def make_zip(variant):
     build = BUILD
-    root_name = "大汉帝国 - 刘彻 (v 11-alpha1) " + LABEL[variant]
+    root_name = "大汉帝国 - 刘彻 (v 11-alpha2) " + LABEL[variant]
     out = PACKAGES / (root_name + ".zip")
     tmp = out.with_suffix(".zip.tmp")
     if tmp.exists():
@@ -268,9 +268,11 @@ def main():
         if a.deploy == "image":
             deploy(BUILD, a)
 
-        old_zip = PACKAGES / (MOD_NAME + " (v 11-alpha1).zip")
-        if old_zip.exists():
-            old_zip.unlink()
+        for old_name in (MOD_NAME + " (v 11-alpha1).zip", MOD_NAME + " (v 11-alpha1).civ5mod",
+                         MOD_NAME + " (v 11-alpha1) 高清字体版.zip", MOD_NAME + " (v 11-alpha1) 贴图兼容版.zip"):
+            old_zip = PACKAGES / old_name
+            if old_zip.exists():
+                old_zip.unlink()
         print("DONE")
         print(" font :", font_pkg.name, "|", font_zip.name)
         print(" image:", image_pkg.name, "|", image_zip.name)
