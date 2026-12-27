@@ -50,6 +50,9 @@ local g_TitleText = ""
 local g_TitleUseEN = false
 local g_TitleAlpha = 0
 local g_TitleActive = nil
+local g_TitleExtra = {}
+local STYLE_ORDER = {"A", "B", "C"}
+local g_Style = "A"   -- 本地测试：右键竹简循环 A/B/C
 
 -- 待处理事件存在时，用引擎的回合信号量阻止自动结束回合；释放时严格配对。
 -- 手动点击右下角「下一回合」由透明遮罩 TurnBlock 拦截（见 XML）。
@@ -119,6 +122,28 @@ local function FrameIndex()
 	return idx
 end
 
+local function SelectTitle()
+	local active, useBand, useSeal = Controls.TitleA, false, false
+	if g_TitleUseEN then
+		active = (g_Style == "C") and Controls.TitleENC or Controls.TitleENA
+	else
+		if g_Style == "B" then
+			active, useBand = Controls.TitleB, true
+		elseif g_Style == "C" then
+			active = Controls.TitleC
+		else
+			active, useSeal = Controls.TitleA, true
+		end
+	end
+	return active, useBand, useSeal
+end
+
+local function SetTitleExtrasAlpha(a)
+	for _, c in ipairs(g_TitleExtra) do
+		c:SetAlpha(a)
+	end
+end
+
 local function ApplyLayout()
 	local idx = FrameIndex()
 	local visW = FRAME_WIDTHS[idx]
@@ -151,17 +176,33 @@ local function ApplyLayout()
 		titleA = math.max(0, math.min(1, (g_Progress - TITLE_START) / (1 - TITLE_START)))
 	end
 	g_TitleAlpha = titleA
+	local active, useBand, useSeal = SelectTitle()
+	local allTitles = {Controls.TitleA, Controls.TitleB, Controls.TitleC, Controls.TitleENA, Controls.TitleENC}
 	if titleA > 0.01 then
 		Controls.TitleBox:SetHide(false)
-		local active = g_TitleUseEN and Controls.TitleEN or Controls.Title
-		local other = g_TitleUseEN and Controls.Title or Controls.TitleEN
-		other:SetHide(true)
+		for _, lbl in ipairs(allTitles) do
+			lbl:SetHide(lbl ~= active)
+		end
 		active:SetHide(false)
 		active:SetAlpha(titleA * g_FlashAlpha)
+		Controls.TitleBand:SetHide(not useBand)
+		Controls.Seal:SetHide(not useSeal)
+		g_TitleExtra = {}
+		if useBand then
+			Controls.TitleBand:SetAlpha(titleA * g_FlashAlpha)
+			g_TitleExtra[#g_TitleExtra + 1] = Controls.TitleBand
+		end
+		if useSeal then
+			Controls.Seal:SetAlpha(titleA * g_FlashAlpha)
+			g_TitleExtra[#g_TitleExtra + 1] = Controls.Seal
+		end
 		g_TitleActive = active
 	else
 		Controls.TitleBox:SetHide(true)
+		Controls.TitleBand:SetHide(true)
+		Controls.Seal:SetHide(true)
 		g_TitleActive = nil
+		g_TitleExtra = {}
 	end
 end
 
@@ -209,9 +250,12 @@ local function Refresh()
 		g_FlashAlpha = 1
 		g_TitleAlpha = 0
 		g_TitleActive = nil
+		g_TitleExtra = {}
 		Controls.NoticeRoot:SetHide(true)
 		Controls.TurnBlock:SetHide(true)
 		Controls.TitleBox:SetHide(true)
+		Controls.TitleBand:SetHide(true)
+		Controls.Seal:SetHide(true)
 		Controls.Scroll:SetAlpha(1)
 		return
 	end
@@ -232,11 +276,11 @@ local function Refresh()
 	g_TitleUseEN = (loc == "en_US")
 	g_TitleText = EventTitle(firstId)
 	if g_TitleText ~= "" then
-		if g_TitleUseEN then
-			Controls.TitleEN:SetText(g_TitleText)
-		else
-			Controls.Title:SetText(g_TitleText)
-		end
+		Controls.TitleA:SetText(g_TitleText)
+		Controls.TitleB:SetText(g_TitleText)
+		Controls.TitleC:SetText(g_TitleText)
+		Controls.TitleENA:SetText(g_TitleText)
+		Controls.TitleENC:SetText(g_TitleText)
 	end
 	Controls.NoticeRoot:SetHide(false)
 	-- 透明遮罩只盖住右下角「下一回合」按钮（Anchor R,B Offset 16,200 Size 320,36），
@@ -298,6 +342,7 @@ OnUpdate = function()
 		if g_TitleActive and g_TitleAlpha > 0.01 then
 			g_TitleActive:SetAlpha(g_TitleAlpha * g_FlashAlpha)
 		end
+		SetTitleExtrasAlpha(g_TitleAlpha * g_FlashAlpha)
 	elseif g_FlashUntil > 0 then
 		g_FlashUntil = 0
 		g_FlashAlpha = 1
@@ -305,6 +350,7 @@ OnUpdate = function()
 		if g_TitleActive and g_TitleAlpha > 0.01 then
 			g_TitleActive:SetAlpha(g_TitleAlpha)
 		end
+		SetTitleExtrasAlpha(g_TitleAlpha)
 	end
 
 	if now < g_SettleUntil then
@@ -343,9 +389,23 @@ local function OnNoticeClick()
 	end
 end
 
+-- 本地测试：右键竹简循环标题方案 A -> B -> C；最终版本选定后可移除
+local function CycleStyle()
+	local idx = 1
+	for i, s in ipairs(STYLE_ORDER) do
+		if s == g_Style then idx = i end
+	end
+	g_Style = STYLE_ORDER[(idx % #STYLE_ORDER) + 1]
+	print("[Han] EventNotice title style -> " .. g_Style .. " (right-click bamboo to cycle A/B/C)")
+	if g_Visible then
+		ApplyLayout()
+	end
+end
+
 Controls.NoticeButton:RegisterCallback(Mouse.eLClick, OnNoticeClick)
 Controls.NoticeButton:RegisterCallback(Mouse.eMouseEnter, function() SetHover(true) end)
 Controls.NoticeButton:RegisterCallback(Mouse.eMouseExit, function() SetHover(false) end)
+Controls.NoticeButton:RegisterCallback(Mouse.eRClick, CycleStyle)
 Controls.TurnBlock:RegisterCallback(Mouse.eLClick, OnTurnBlockClick)
 Controls.TurnBlock:RegisterCallback(Mouse.eMouseEnter, function() SetHover(true) end)
 Controls.TurnBlock:RegisterCallback(Mouse.eMouseExit, function() SetHover(false) end)
@@ -381,9 +441,12 @@ Events.SerialEventEnterCityScreen.Add(function()
 	g_FlashAlpha = 1
 	g_TitleAlpha = 0
 	g_TitleActive = nil
+	g_TitleExtra = {}
 	Controls.NoticeRoot:SetHide(true)
 	Controls.TurnBlock:SetHide(true)
 	Controls.TitleBox:SetHide(true)
+	Controls.TitleBand:SetHide(true)
+	Controls.Seal:SetHide(true)
 	Controls.Scroll:SetAlpha(1)
 	MarkDirty()
 end)
@@ -395,4 +458,4 @@ Refresh()
 g_SettleUntil = os.clock() + SETTLE_SEC
 g_SettleNext = 0
 EnsureUpdate()
-print("[Han] EventNotice loaded")
+print("[Han] EventNotice loaded (title style " .. g_Style .. "; right-click bamboo to cycle A/B/C)")

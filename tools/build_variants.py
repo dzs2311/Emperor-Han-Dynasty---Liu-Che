@@ -160,18 +160,22 @@ def validate_build(variant):
     notice = (BUILD / "UI" / "HanEventNotice.xml").exists() and (BUILD / "UI" / "HanEventNotice.lua").exists()
     notice_art = list((BUILD / "UI" / "Art" / "Notice").glob("*.dds")) if (BUILD / "UI" / "Art" / "Notice").exists() else []
     assert notice, "HUD event notice missing in build"
-    assert len(notice_art) == 12, len(notice_art)
+    assert len(notice_art) == 14, len(notice_art)
     assert (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_BambooFrames.dds").is_file()
     assert (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_PaperSlip.dds").is_file()
+    assert (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_TitleBand.dds").is_file()
+    assert (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_Seal.dds").is_file()
     assert not (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_Arrow.dds").exists()
     notice_lua = (BUILD / "UI" / "HanEventNotice.lua").read_text(encoding="utf-8", errors="ignore")
     assert "SetTextureOffsetVal" in notice_lua and "Scroll:SetSizeVal" not in notice_lua
     assert "incTurnTimerSemaphore" in notice_lua and "TurnBlock" in notice_lua
     assert "TitleBox" in notice_lua and "SetText" in notice_lua and "EventTitle" in notice_lua
+    assert "CycleStyle" in notice_lua and "TitleA" in notice_lua and "TitleB" in notice_lua and "TitleC" in notice_lua
     notice_xml = (BUILD / "UI" / "HanEventNotice.xml").read_text(encoding="utf-8", errors="ignore")
     assert "Grid9FrameBlack" not in notice_xml and 'ID="PaperSlip"' in notice_xml
     assert "CountBacking" not in notice_xml and "Arrow" not in notice_xml
-    assert 'ID="Title"' in notice_xml and 'ID="TitleEN"' in notice_xml
+    assert 'ID="TitleA"' in notice_xml and 'ID="TitleB"' in notice_xml and 'ID="TitleC"' in notice_xml
+    assert 'ID="TitleBand"' in notice_xml and 'ID="Seal"' in notice_xml
     assert not (BUILD / "Assets").exists(), "no baked font files may be bundled in either variant"
     if variant == "image":
         assert not probe, "image variant must not carry probe"

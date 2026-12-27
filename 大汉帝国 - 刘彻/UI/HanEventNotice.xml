@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 大汉编年 · HUD 事件待处理提示
-     贴在 HanChronicleHUD 右缘、同高 88；收起显示帧 0（卷起的竹简）+ 书签数量牌；
+     贴在 HanChronicleHUD 右缘、同高 88；收起显示帧 0（卷起的竹简）+ 红绳纸签数量牌；
      鼠标悬停时逐帧切换 BambooFrames 图集偏移，竹简向右展开并显示当前待选事件标题，移出倒放卷回。
      Scroll 固定 137x80 与图集单帧 1:1，只改 TextureOffsetVal，不改 Size（避免缩放拉伸）。
      不设黑色底板：竹简直接浮在地图上；数量显示在一张从竹简右缘伸出的 AI 纸条（PaperSlip.dds）上，无箭头。
@@ -8,13 +8,22 @@
 <Context>
 	<Container ID="NoticeRoot" Anchor="C,T" Offset="0,34" Size="94,88" Hidden="True">
 		<Image ID="Scroll" Anchor="L,T" Offset="3,4" Size="137,80" Texture="HanEventNotice_BambooFrames.dds" TextureOffset="0,0"/>
-		<!-- 竹简平铺区域（Scroll 纹理 x25..136 / y15..69）上居中显示事件标题 -->
+		<!-- 本地测试用标题方案 A/B/C（右键竹简切换，默认 A）：
+		     A = 淡墨小字 + 小朱印；B = 题签纸带 + 墨字；C = 烫金浮雕字 -->
+		<Image ID="TitleBand" Anchor="L,T" Offset="43,34" Size="86,22" Texture="HanEventNotice_TitleBand.dds" Hidden="True"/>
 		<Container ID="TitleBox" Anchor="L,T" Offset="32,18" Size="108,54" Hidden="True">
-			<Label ID="Title" Anchor="C,C" Offset="0,0" WrapWidth="108" LeadingOffset="-2"
-			       Font="TwCenMT20" FontStyle="Shadow" Color0="128.20.12.255" Color1="28.10.6.150" Color2="128.20.12.255"/>
-			<Label ID="TitleEN" Anchor="C,C" Offset="0,0" WrapWidth="108" LeadingOffset="-3"
-			       Font="TwCenMT14" FontStyle="Shadow" Color0="128.20.12.255" Color1="28.10.6.150" Color2="128.20.12.255" Hidden="True"/>
+			<Label ID="TitleA" Anchor="C,C" Offset="-6,-3" WrapWidth="100" LeadingOffset="-2"
+			       Font="TwCenMT16" FontStyle="SoftShadow" Color0="58.36.20.235" Color1="28.14.6.130" Color2="58.36.20.235"/>
+			<Label ID="TitleB" Anchor="C,C" Offset="0,0" WrapWidth="82" LeadingOffset="-2"
+			       Font="TwCenMT16" FontStyle="Shadow" Color0="48.28.12.255" Color1="28.14.6.110" Color2="48.28.12.255" Hidden="True"/>
+			<Label ID="TitleC" Anchor="C,C" Offset="0,0" WrapWidth="108" LeadingOffset="-2"
+			       Font="TwCenMT20" FontStyle="Shadow" Color0="255.232.170.255" Color1="52.26.8.190" Color2="255.232.170.255" Hidden="True"/>
+			<Label ID="TitleENA" Anchor="C,C" Offset="-6,-3" WrapWidth="100" LeadingOffset="-3"
+			       Font="TwCenMT14" FontStyle="SoftShadow" Color0="58.36.20.235" Color1="28.14.6.130" Color2="58.36.20.235" Hidden="True"/>
+			<Label ID="TitleENC" Anchor="C,C" Offset="0,0" WrapWidth="108" LeadingOffset="-3"
+			       Font="TwCenMT14" FontStyle="Shadow" Color0="255.232.170.255" Color1="52.26.8.190" Color2="255.232.170.255" Hidden="True"/>
 		</Container>
+		<Image ID="Seal" Anchor="L,T" Offset="122,37" Size="18,18" Texture="HanEventNotice_Seal.dds" Hidden="True"/>
 		<!-- 从竹简右缘伸出的 AI 做旧纸条（红绳系在竹简边缘），深墨数字叠在纸条上 -->
 		<Image ID="PaperSlip" Anchor="L,T" Offset="17,31" Size="74,26" Texture="HanEventNotice_PaperSlip.dds"/>
 		<Image ID="CountTens" Anchor="L,T" Offset="47,34" Size="14,20" Hidden="True"/>
