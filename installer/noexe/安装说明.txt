@@ -1,0 +1,22 @@
+大汉帝国 · 刘彻 V11 alpha2 免EXE安装包
+
+使用方法：
+1. 把整个压缩包解压到一个普通文件夹（不要在压缩包预览里直接双击）。
+2. 如果文明五正在运行，请先退出游戏。
+3. 双击「一键安装.cmd」，按提示选择版本：
+   [1] 高清字体版（默认；需要已安装预烘焙中文字库）
+   [2] 贴图兼容版（备用；不依赖字库）
+4. 看到「安装完成」后启动文明五，在「模组」菜单中启用「大汉帝国 - 刘彻」。
+
+说明：
+* 本安装包不含任何 .exe，也不调用 7z.exe；只使用 Windows 自带的 PowerShell 和 .NET 解压。
+* 不需要管理员权限，不会写注册表。
+* 会自动定位「文档\My Games\Sid Meier's Civilization 5\MODS」，并把旧版本备份到
+  %LOCALAPPDATA%\HanLiucheInstaller\backup。
+
+如果系统禁止运行 PowerShell，可手动安装：
+1. 新建文件夹：
+   （文档）\My Games\Sid Meier's Civilization 5\MODS\大汉帝国 - 刘彻 (v 11)
+2. 把 payload_common.zip 解压到该文件夹。
+3. 再按需要把 payload_font_overlay.zip（高清字体版）或
+   payload_image_overlay.zip（贴图兼容版）解压到同一文件夹并覆盖。
