@@ -182,8 +182,8 @@ local function ApplyLayout()
 
 	-- 标题盒、题签纸带、小朱印按主题的竹面中心定位
 	Controls.TitleBox:SetOffsetVal(THEME.titleCx - 54, THEME.titleCy - 27)
-	Controls.TitleBand:SetOffsetVal(THEME.titleCx - 43, THEME.titleCy - 10)
-	Controls.Seal:SetOffsetVal(THEME.titleCx + 36, THEME.titleCy - 8)
+	Controls.TitleBand:SetOffsetVal(THEME.titleCx - 71, THEME.titleCy - 17)
+	Controls.Seal:SetOffsetVal(THEME.titleCx + 56, THEME.titleCy - 9)
 
 	-- 展开到约 90% 后在平铺竹简上淡入当前待处理事件标题（直接显示文字，不做贴图）
 	local titleA = 0

@@ -10,20 +10,20 @@
 		<Image ID="Scroll" Anchor="L,T" Offset="0,4" Size="247,80" Texture="HanEventNotice_BambooFrames.dds" TextureOffset="0,0"/>
 		<!-- 本地测试用标题方案 A/B/C（右键竹简切换，默认 A）：
 		     A = 淡墨小字 + 小朱印；B = 题签纸带 + 墨字；C = 烫金浮雕字 -->
-		<Image ID="TitleBand" Anchor="L,T" Offset="74,30" Size="86,22" Texture="HanEventNotice_TitleBand.dds" Hidden="True"/>
+		<Image ID="TitleBand" Anchor="L,T" Offset="46,23" Size="142,34" Texture="HanEventNotice_TitleBand.dds" Hidden="True"/>
 		<Container ID="TitleBox" Anchor="L,T" Offset="63,13" Size="108,54" Hidden="True">
-			<Label ID="TitleA" Anchor="C,C" Offset="-6,-3" WrapWidth="100" LeadingOffset="-2"
-			       Font="TwCenMT16" FontStyle="SoftShadow" Color0="58.36.20.235" Color1="28.14.6.130" Color2="58.36.20.235"/>
-			<Label ID="TitleB" Anchor="C,C" Offset="0,0" WrapWidth="82" LeadingOffset="-2"
-			       Font="TwCenMT16" FontStyle="Shadow" Color0="48.28.12.255" Color1="28.14.6.110" Color2="48.28.12.255" Hidden="True"/>
-			<Label ID="TitleC" Anchor="C,C" Offset="0,0" WrapWidth="108" LeadingOffset="-2"
-			       Font="TwCenMT20" FontStyle="Shadow" Color0="255.232.170.255" Color1="52.26.8.190" Color2="255.232.170.255" Hidden="True"/>
-			<Label ID="TitleENA" Anchor="C,C" Offset="-6,-3" WrapWidth="100" LeadingOffset="-3"
-			       Font="TwCenMT14" FontStyle="SoftShadow" Color0="58.36.20.235" Color1="28.14.6.130" Color2="58.36.20.235" Hidden="True"/>
-			<Label ID="TitleENC" Anchor="C,C" Offset="0,0" WrapWidth="108" LeadingOffset="-3"
-			       Font="TwCenMT14" FontStyle="Shadow" Color0="255.232.170.255" Color1="52.26.8.190" Color2="255.232.170.255" Hidden="True"/>
+			<Label ID="TitleA" Anchor="C,C" Offset="0,0" WrapWidth="140" LeadingOffset="-3"
+			       Font="TwCenMT24" FontStyle="SoftShadow" Color0="58.36.20.245" Color1="28.14.6.140" Color2="58.36.20.245"/>
+			<Label ID="TitleB" Anchor="C,C" Offset="0,0" WrapWidth="132" LeadingOffset="-3"
+			       Font="TwCenMT24" FontStyle="Shadow" Color0="48.28.12.255" Color1="28.14.6.120" Color2="48.28.12.255" Hidden="True"/>
+			<Label ID="TitleC" Anchor="C,C" Offset="0,0" WrapWidth="140" LeadingOffset="-3"
+			       Font="TwCenMT24" FontStyle="Shadow" Color0="255.232.170.255" Color1="52.26.8.200" Color2="255.232.170.255" Hidden="True"/>
+			<Label ID="TitleENA" Anchor="C,C" Offset="0,0" WrapWidth="130" LeadingOffset="-3"
+			       Font="TwCenMT16" FontStyle="SoftShadow" Color0="58.36.20.245" Color1="28.14.6.140" Color2="58.36.20.245" Hidden="True"/>
+			<Label ID="TitleENC" Anchor="C,C" Offset="0,0" WrapWidth="130" LeadingOffset="-3"
+			       Font="TwCenMT16" FontStyle="Shadow" Color0="255.232.170.255" Color1="52.26.8.200" Color2="255.232.170.255" Hidden="True"/>
 		</Container>
-		<Image ID="Seal" Anchor="L,T" Offset="153,32" Size="18,18" Texture="HanEventNotice_Seal.dds" Hidden="True"/>
+		<Image ID="Seal" Anchor="L,T" Offset="173,31" Size="18,18" Texture="HanEventNotice_Seal.dds" Hidden="True"/>
 		<!-- 深墨数字叠在图中书签的纸面中央（11x15）；纸签已由 AI 一体画在竹简右侧竹片间 -->
 		<Image ID="CountTens" Anchor="L,T" Offset="217,33" Size="11,15" Hidden="True"/>
 		<Image ID="CountOnes" Anchor="L,T" Offset="228,33" Size="11,15"/>

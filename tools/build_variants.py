@@ -185,8 +185,8 @@ def validate_build(variant):
         assert "<Label" not in xml, "image variant still has Label"
         assert "HanEvtT_" in lua and "SetTexture" in lua
         theme = (BUILD / "UI" / "HanEventNoticeTheme.lua").read_text(encoding="utf-8", errors="ignore")
-        assert 'name = "green"' in theme, "backup variant must use the green bamboo theme"
-        expected_w = 224
+        assert 'name = "moonwhite"' in theme, "backup variant HUD notice must match the default (moon-white)"
+        expected_w = 247
     else:
         assert not imgs, "font variant must not carry text images"
         assert probe, "font variant probe missing"
@@ -252,10 +252,6 @@ def main():
         img_dst.mkdir(parents=True, exist_ok=True)
         for p in sorted(img_src.glob("HanEvtT_*.dds")):
             shutil.copyfile(p, img_dst / p.name)
-        # backup variant uses the green bamboo + integrated bookmark theme
-        shutil.copyfile(IMAGE_OVERLAY / "HanEventNoticeTheme.lua", theme_dst)
-        atlas_src = IMAGE_OVERLAY / "Art" / "Notice" / "HanEventNotice_BambooFrames.dds"
-        shutil.copyfile(atlas_src, atlas_dst)
         if probe_dst.exists():
             probe_dst.unlink()
         proj_text = saved[PROJ].decode("utf-8-sig")
