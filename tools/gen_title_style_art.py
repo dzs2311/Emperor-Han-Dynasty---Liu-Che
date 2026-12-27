@@ -65,6 +65,8 @@ def main():
     h = int.from_bytes(raw[12:16], "little")
     atlas = np.frombuffer(raw, np.uint8, offset=128).reshape(h, w, 4)
     frame = Image.fromarray(atlas[:, 25 * 137:26 * 137, [2, 1, 0, 3]], "RGBA")
+    slip = read_rgba(os.path.join(OUT, "HanEventNotice_PaperSlip.dds"))
+    digit1 = read_rgba(os.path.join(OUT, "HanEventNotice_Digit1.dds"))
     a16 = load_atlas(cjk, GLYPH_DIR, "TwCenMT16")
     a20 = load_atlas(cjk, GLYPH_DIR, "TwCenMT20")
 
@@ -72,7 +74,7 @@ def main():
         arr = render_text(atlas, text, cw, ch, top, color, 255, shadow)
         return Image.fromarray(arr, "RGBA")
 
-    W, H = 660, 330
+    W, H = 280, 330
     sheet = Image.new("RGBA", (W, H), (18, 22, 20, 255))
     d = ImageDraw.Draw(sheet)
     try:
@@ -88,6 +90,9 @@ def main():
         x0, y0 = 34, 22 + row * 104
         d.text((12, y0 - 18), label, font=lf, fill=(220, 205, 170, 255))
         sheet.alpha_composite(frame, (x0 + 3, y0 + 4))
+        # 右侧红绳纸签 + 数字 1（与实机布局一致：NoticeRoot 130,31 / 数字 167,34）
+        sheet.alpha_composite(slip, (x0 + 130, y0 + 31))
+        sheet.alpha_composite(digit1, (x0 + 167, y0 + 34))
         if key == "A":
             timg = text_img(a16, "汗血马入汉", 100, 22, 1, (58, 36, 20), 130)
             sheet.alpha_composite(timg, (x0 + 30, y0 + 31))
