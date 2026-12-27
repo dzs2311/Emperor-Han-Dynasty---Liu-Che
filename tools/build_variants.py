@@ -160,24 +160,25 @@ def validate_build(variant):
     notice = (BUILD / "UI" / "HanEventNotice.xml").exists() and (BUILD / "UI" / "HanEventNotice.lua").exists()
     notice_art = list((BUILD / "UI" / "Art" / "Notice").glob("*.dds")) if (BUILD / "UI" / "Art" / "Notice").exists() else []
     assert notice, "HUD event notice missing in build"
-    assert len(notice_art) == 13, len(notice_art)
+    assert len(notice_art) == 2, [p.name for p in notice_art]
     assert (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_BambooFrames.dds").is_file()
-    assert not (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_PaperSlip.dds").exists()
-    assert (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_TitleBand.dds").is_file()
     assert (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_Seal.dds").is_file()
-    assert not (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_Arrow.dds").exists()
+    for gone in ("HanEventNotice_PaperSlip.dds", "HanEventNotice_TitleBand.dds", "HanEventNotice_Arrow.dds", "HanEventNotice_Digit0.dds"):
+        assert not (BUILD / "UI" / "Art" / "Notice" / gone).exists(), gone
     notice_lua = (BUILD / "UI" / "HanEventNotice.lua").read_text(encoding="utf-8", errors="ignore")
     assert "SetTextureOffsetVal" in notice_lua and "Controls.Scroll:SetSizeVal(FRAME_W, FRAME_H)" in notice_lua
     assert "Controls.Scroll:SetSizeVal(visW" not in notice_lua
     assert "incTurnTimerSemaphore" in notice_lua and "TurnBlock" in notice_lua
     assert "TitleBox" in notice_lua and "SetText" in notice_lua and "EventTitle" in notice_lua
-    assert "CycleStyle" in notice_lua and "TitleA" in notice_lua and "TitleB" in notice_lua and "TitleC" in notice_lua
+    assert "CycleStyle" not in notice_lua and "TitleBand" not in notice_lua and "HanEventNotice_Digit" not in notice_lua
+    assert "CountText:SetText" in notice_lua and "MeasureTitleWidth" in notice_lua and "Seal:SetOffsetVal" in notice_lua
     notice_xml = (BUILD / "UI" / "HanEventNotice.xml").read_text(encoding="utf-8", errors="ignore")
     assert "Grid9FrameBlack" not in notice_xml and 'ID="PaperSlip"' not in notice_xml
     assert "CountBacking" not in notice_xml and "Arrow" not in notice_xml
-    assert 'ID="CountTens"' in notice_xml and 'ID="CountOnes"' in notice_xml
-    assert 'ID="TitleA"' in notice_xml and 'ID="TitleB"' in notice_xml and 'ID="TitleC"' in notice_xml
-    assert 'ID="TitleBand"' in notice_xml and 'ID="Seal"' in notice_xml
+    assert 'ID="CountTens"' not in notice_xml and 'ID="CountOnes"' not in notice_xml
+    assert 'ID="TitleA"' in notice_xml and 'ID="TitleEN"' in notice_xml
+    assert 'ID="TitleB"' not in notice_xml and 'ID="TitleC"' not in notice_xml and 'ID="TitleBand"' not in notice_xml
+    assert 'ID="Seal"' in notice_xml and 'ID="CountText"' in notice_xml and 'Size="24,24"' in notice_xml
     assert not (BUILD / "Assets").exists(), "no baked font files may be bundled in either variant"
     if variant == "image":
         assert not probe, "image variant must not carry probe"
@@ -186,6 +187,7 @@ def validate_build(variant):
         assert "HanEvtT_" in lua and "SetTexture" in lua
         theme = (BUILD / "UI" / "HanEventNoticeTheme.lua").read_text(encoding="utf-8", errors="ignore")
         assert 'name = "moonwhite"' in theme, "backup variant HUD notice must match the default (moon-white)"
+        assert "contentWidths" in theme and "digitCxs" in theme and "titleCx = 127.0" in theme
         expected_w = 247
     else:
         assert not imgs, "font variant must not carry text images"
@@ -194,6 +196,7 @@ def validate_build(variant):
         assert "g_FontGate" not in lua and "EventPopup font-gate" not in lua
         theme = (BUILD / "UI" / "HanEventNoticeTheme.lua").read_text(encoding="utf-8", errors="ignore")
         assert 'name = "moonwhite"' in theme, "default variant must use the moon-white bamboo theme"
+        assert "contentWidths" in theme and "digitCxs" in theme and "titleCx = 127.0" in theme
         expected_w = 247
     import struct
     raw_dds = (BUILD / "UI" / "Art" / "Notice" / "HanEventNotice_BambooFrames.dds").read_bytes()[:20]

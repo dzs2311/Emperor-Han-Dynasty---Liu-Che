@@ -1,12 +1,15 @@
 --==========================================================================================================================
--- 大汉编年 · HUD 事件待处理提示（一体竹简+书签展开/卷回 + 事件标题）
+-- 大汉编年 · HUD 事件待处理提示（一体竹简+书签 · 方案 A）
 --
 --   竹简与夹在竹片里的书签是 Seedream 5.5 一体绘制的同一张图：
---     默认高清字体版 = 月白色竹简（UI/HanEventNoticeTheme.lua: name=moonwhite）
---     备用贴图兼容版 = 青竹色竹简（变体 UI/HanEventNoticeTheme.lua: name=green）
---   收起：帧 0 只显示卷起的左端；悬停：逐帧切换图集偏移向右展开，书签随竹片一起露出；
---   移出：倒放卷回。图集单帧 W x 80（W 由主题给出），只改 TextureOffsetVal，不拉伸。
---   数字为深墨色 11x15 烘焙字，叠在图中书签的纸面上；标题直接用 Label 文字（A/B/C 方案）。
+--     默认高清字体版与备用贴图兼容版均使用「月白」主题（UI/HanEventNoticeTheme.lua）
+--     青竹主题保留在 variants/ 作为可选备份
+--   图集 16 帧（每帧 W x 80，W 由主题给出）；每一帧都带书签：
+--     收起：帧 0，卷起的竹简在最上层，书签从卷轴右侧露出，数量显示在书签上；
+--     悬停：逐帧向右展开，书签随竹简右缘一起右移；移出：倒放卷回。
+--   只改 TextureOffsetVal，不拉伸。标题与数量都直接用 Label 文字（无标题/数字贴图）。
+--   标题 TwCenMT24 淡墨大字居中于竹面；朱印 24x24 放在标题左侧，位置按标题实测宽度计算。
+--   数量 TwCenMT16 深墨色，居中于当前帧的书签纸面。
 --   不自动弹窗、不自动连弹；静止时不运行 Update。
 --   数据源：HanEventsData.GetQueue()（C++ CvModEvents 队列）。
 --==========================================================================================================================
@@ -17,21 +20,26 @@ include("HanEventNoticeTheme")
 local THEME = HanEventNoticeTheme
 local FRAME_W = THEME.frameW
 local FRAME_H = THEME.frameH
+local CONTENT_W = THEME.contentWidths
+local DIGIT_CX = THEME.digitCxs
+local DIGIT_CY = THEME.digitCy
+local TITLE_CX = THEME.titleCx
+local TITLE_CY = THEME.titleCy
+local SEAL_PX = THEME.sealPx
+local GAP = THEME.gap
+local FRAME_COUNT = #CONTENT_W
+local SCROLL_TOP = 4       -- Scroll 在 NoticeRoot 内的 y 偏移（与 XML 一致）
 local TAB_H = 88
-local HUD_RIGHT = 243    -- HanChronicleHUD 右缘相对屏幕中心的偏移（HUD 宽 486）
+local HUD_RIGHT = 243      -- HanChronicleHUD 右缘相对屏幕中心的偏移（HUD 宽 486）
 local HUD_TOP = 34
+local TITLE_BOX_W, TITLE_BOX_H = 150, 54
+local COUNT_BOX_W, COUNT_BOX_H = 60, 20
 local EXPAND_SEC = 0.80
 local COLLAPSE_SEC = 0.65
-local TITLE_START = 0.90 -- 展开到 90% 后标题开始淡入
-local SETTLE_SEC = 3.0   -- 启动/读档/回合开始后的短暂重查窗口，捕获延迟恢复的事件队列
+local TITLE_START = 0.90   -- 展开到 90% 后标题与朱印开始淡入
+local SETTLE_SEC = 3.0     -- 启动/读档/回合开始后的短暂重查窗口，捕获延迟恢复的事件队列
 local SETTLE_STEP = 0.2
-local FLASH_SEC = 0.45   -- 玩家点击被拦下的「下一回合」时，竹简短暂闪烁提示（不是常驻呼吸）
-
--- 每帧的“自由端”宽度（由主题给出，从卷起的左端到整卷宽度）
-local FRAME_WIDTHS = THEME.frameWidths
-local FRAME_COUNT = #FRAME_WIDTHS
-local BOOKMARK_REVEAL_W = THEME.bookmarkCx + 11
-local BOOKMARK_EXT = 18   -- 书签从竹简右缘露出的宽度（数字只叠在这块纸面上）
+local FLASH_SEC = 0.45     -- 玩家点击被拦下的「下一回合」时，竹简短暂闪烁提示（不是常驻呼吸）
 
 local g_Dirty = true
 local g_Visible = false
@@ -54,9 +62,6 @@ local g_TitleUseEN = false
 local g_TitleAlpha = 0
 local g_TitleActive = nil
 local g_TitleExtra = {}
-local g_DigitsAlpha = 0
-local STYLE_ORDER = {"A", "B", "C"}
-local g_Style = "A"   -- 本地测试：右键竹简循环 A/B/C
 
 -- 待处理事件存在时，用引擎的回合信号量阻止自动结束回合；释放时严格配对。
 -- 手动点击右下角「下一回合」由透明遮罩 TurnBlock 拦截（见 XML）。
@@ -126,20 +131,22 @@ local function FrameIndex()
 	return idx
 end
 
-local function SelectTitle()
-	local active, useBand, useSeal = Controls.TitleA, false, false
-	if g_TitleUseEN then
-		active = (g_Style == "C") and Controls.TitleENC or Controls.TitleENA
-	else
-		if g_Style == "B" then
-			active, useBand = Controls.TitleB, true
-		elseif g_Style == "C" then
-			active = Controls.TitleC
-		else
-			active, useSeal = Controls.TitleA, true
-		end
-	end
-	return active, useBand, useSeal
+-- 标题实际渲染宽度（用于把朱印放到标题左侧，避免不同字体度量下重叠）
+local function MeasureTitleWidth(lbl, fallback)
+	local w = nil
+	pcall(function()
+		lbl:CalculateSize()
+		w = lbl:GetSizeX()
+	end)
+	if not w or w <= 0 then w = fallback end
+	if w > THEME.frameW - 60 then w = THEME.frameW - 60 end
+	return w
+end
+
+local function ZhCharCount(text)
+	local n = 0
+	for _ in text:gmatch("[^\128-\191]") do n = n + 1 end
+	return n
 end
 
 local function SetTitleExtrasAlpha(a)
@@ -150,9 +157,7 @@ end
 
 local function ApplyLayout()
 	local idx = FrameIndex()
-	local visW = FRAME_WIDTHS[idx]
-	-- 一体图：竹简 + 夹在右侧竹片里的书签；可见宽度 = 当前帧自由端 + 书签露出的 18px
-	local w = visW + BOOKMARK_EXT
+	local w = CONTENT_W[idx]
 
 	Controls.NoticeRoot:SetSizeVal(w, TAB_H)
 	-- C,T 锚点：x 为中心偏移；左缘始终贴住 HUD 右缘（屏幕中心 +243）
@@ -163,58 +168,36 @@ local function ApplyLayout()
 	Controls.Scroll:SetTextureOffsetVal((idx - 1) * FRAME_W, 0)
 	Controls.Scroll:SetAlpha(g_FlashAlpha)
 
-	-- 深墨数字叠在图中书签的纸面中央；书签尚未完全露出时不显示数字
-	local digitsA = math.max(0, math.min(1, (visW - (BOOKMARK_REVEAL_W - 4)) / 6))
-	g_DigitsAlpha = digitsA
-	if digitsA > 0.01 then
-		Controls.CountTens:SetAlpha(digitsA * g_FlashAlpha)
-		Controls.CountOnes:SetAlpha(digitsA * g_FlashAlpha)
-	else
-		Controls.CountTens:SetAlpha(0)
-		Controls.CountOnes:SetAlpha(0)
-	end
-	if g_Count >= 10 then
-		Controls.CountTens:SetOffsetVal(THEME.bookmarkCx - 11, THEME.bookmarkCy - 7)
-		Controls.CountOnes:SetOffsetVal(THEME.bookmarkCx, THEME.bookmarkCy - 7)
-	else
-		Controls.CountOnes:SetOffsetVal(THEME.bookmarkCx - 5, THEME.bookmarkCy - 7)
-	end
+	-- 数量：直接 Label 文字，CountBox 中心对齐到当前帧的书签纸面中心
+	local dcx = DIGIT_CX[idx]
+	Controls.CountBox:SetOffsetVal(dcx - COUNT_BOX_W / 2, SCROLL_TOP + DIGIT_CY - COUNT_BOX_H / 2)
+	Controls.CountText:SetAlpha(g_FlashAlpha)
 
-	-- 标题盒、题签纸带、小朱印按主题的竹面中心定位
-	Controls.TitleBox:SetOffsetVal(THEME.titleCx - 54, THEME.titleCy - 27)
-	Controls.TitleBand:SetOffsetVal(THEME.titleCx - 71, THEME.titleCy - 17)
-	Controls.Seal:SetOffsetVal(THEME.titleCx + 56, THEME.titleCy - 9)
-
-	-- 展开到约 90% 后在平铺竹简上淡入当前待处理事件标题（直接显示文字，不做贴图）
+	-- 标题（方案 A）：文字始终居中于竹面中心；朱印放在标题左侧，间距 GAP
 	local titleA = 0
 	if g_TitleText ~= "" then
 		titleA = math.max(0, math.min(1, (g_Progress - TITLE_START) / (1 - TITLE_START)))
 	end
 	g_TitleAlpha = titleA
-	local active, useBand, useSeal = SelectTitle()
-	local allTitles = {Controls.TitleA, Controls.TitleB, Controls.TitleC, Controls.TitleENA, Controls.TitleENC}
+	Controls.TitleBox:SetOffsetVal(TITLE_CX - TITLE_BOX_W / 2, SCROLL_TOP + TITLE_CY - TITLE_BOX_H / 2)
+	local active = g_TitleUseEN and Controls.TitleEN or Controls.TitleA
+	local other = g_TitleUseEN and Controls.TitleA or Controls.TitleEN
 	if titleA > 0.01 then
 		Controls.TitleBox:SetHide(false)
-		for _, lbl in ipairs(allTitles) do
-			lbl:SetHide(lbl ~= active)
-		end
+		other:SetHide(true)
 		active:SetHide(false)
 		active:SetAlpha(titleA * g_FlashAlpha)
-		Controls.TitleBand:SetHide(not useBand)
-		Controls.Seal:SetHide(not useSeal)
-		g_TitleExtra = {}
-		if useBand then
-			Controls.TitleBand:SetAlpha(titleA * g_FlashAlpha)
-			g_TitleExtra[#g_TitleExtra + 1] = Controls.TitleBand
-		end
-		if useSeal then
-			Controls.Seal:SetAlpha(titleA * g_FlashAlpha)
-			g_TitleExtra[#g_TitleExtra + 1] = Controls.Seal
-		end
+		local fallback = g_TitleUseEN and 100 or (ZhCharCount(g_TitleText) * 21)
+		local tw = MeasureTitleWidth(active, fallback)
+		local sealX = TITLE_CX - tw / 2 - GAP - SEAL_PX
+		if sealX < 4 then sealX = 4 end
+		Controls.Seal:SetOffsetVal(sealX, SCROLL_TOP + TITLE_CY - SEAL_PX / 2)
+		Controls.Seal:SetHide(false)
+		Controls.Seal:SetAlpha(titleA * g_FlashAlpha)
 		g_TitleActive = active
+		g_TitleExtra = {Controls.Seal}
 	else
 		Controls.TitleBox:SetHide(true)
-		Controls.TitleBand:SetHide(true)
 		Controls.Seal:SetHide(true)
 		g_TitleActive = nil
 		g_TitleExtra = {}
@@ -266,43 +249,31 @@ local function Refresh()
 		g_TitleAlpha = 0
 		g_TitleActive = nil
 		g_TitleExtra = {}
-		g_DigitsAlpha = 0
 		Controls.NoticeRoot:SetHide(true)
 		Controls.TurnBlock:SetHide(true)
 		Controls.TitleBox:SetHide(true)
-		Controls.TitleBand:SetHide(true)
 		Controls.Seal:SetHide(true)
 		Controls.Scroll:SetAlpha(1)
-		Controls.CountTens:SetAlpha(0)
-		Controls.CountOnes:SetAlpha(0)
+		Controls.CountText:SetAlpha(1)
 		return
 	end
 	if n > 99 then n = 99 end
 	g_Visible = true
 	g_Count = n
 
-	Controls.CountOnes:SetTexture(string.format("HanEventNotice_Digit%d.dds", n % 10))
-	if n >= 10 then
-		Controls.CountTens:SetTexture(string.format("HanEventNotice_Digit%d.dds", math.floor(n / 10) % 10))
-		Controls.CountTens:SetHide(false)
-	else
-		Controls.CountTens:SetHide(true)
-	end
+	-- 数量：直接文字（不再使用数字贴图）
+	Controls.CountText:SetText(tostring(n))
 
-	-- 当前待选第一条事件的标题（纯文字 Label；无标题时只显示竹简与数量）
+	-- 当前待选第一条事件的标题（纯文字 Label）
 	local loc = CurrentEventLocale()
 	g_TitleUseEN = (loc == "en_US")
 	g_TitleText = EventTitle(firstId)
 	if g_TitleText ~= "" then
 		Controls.TitleA:SetText(g_TitleText)
-		Controls.TitleB:SetText(g_TitleText)
-		Controls.TitleC:SetText(g_TitleText)
-		Controls.TitleENA:SetText(g_TitleText)
-		Controls.TitleENC:SetText(g_TitleText)
+		Controls.TitleEN:SetText(g_TitleText)
 	end
 	Controls.NoticeRoot:SetHide(false)
-	-- 透明遮罩只盖住右下角「下一回合」按钮（Anchor R,B Offset 16,200 Size 320,36），
-	-- 待选事件存在且轮到玩家操作时显示，点击被拦下并让竹简闪一下。
+	-- 透明遮罩只盖住右下角「下一回合」按钮，待选事件存在且轮到玩家操作时显示
 	Controls.TurnBlock:SetHide(not turnActive)
 	g_Target = g_Hover and 1 or 0
 	ApplyLayout()
@@ -357,8 +328,7 @@ OnUpdate = function()
 		local phase = (g_FlashUntil - now) / FLASH_SEC
 		g_FlashAlpha = 0.55 + 0.45 * math.abs(math.cos(phase * math.pi * 2))
 		Controls.Scroll:SetAlpha(g_FlashAlpha)
-		Controls.CountTens:SetAlpha(g_DigitsAlpha * g_FlashAlpha)
-		Controls.CountOnes:SetAlpha(g_DigitsAlpha * g_FlashAlpha)
+		Controls.CountText:SetAlpha(g_FlashAlpha)
 		if g_TitleActive and g_TitleAlpha > 0.01 then
 			g_TitleActive:SetAlpha(g_TitleAlpha * g_FlashAlpha)
 		end
@@ -367,8 +337,7 @@ OnUpdate = function()
 		g_FlashUntil = 0
 		g_FlashAlpha = 1
 		Controls.Scroll:SetAlpha(1)
-		Controls.CountTens:SetAlpha(g_DigitsAlpha)
-		Controls.CountOnes:SetAlpha(g_DigitsAlpha)
+		Controls.CountText:SetAlpha(1)
 		if g_TitleActive and g_TitleAlpha > 0.01 then
 			g_TitleActive:SetAlpha(g_TitleAlpha)
 		end
@@ -411,23 +380,9 @@ local function OnNoticeClick()
 	end
 end
 
--- 本地测试：右键竹简循环标题方案 A -> B -> C；最终版本选定后可移除
-local function CycleStyle()
-	local idx = 1
-	for i, s in ipairs(STYLE_ORDER) do
-		if s == g_Style then idx = i end
-	end
-	g_Style = STYLE_ORDER[(idx % #STYLE_ORDER) + 1]
-	print("[Han] EventNotice title style -> " .. g_Style .. " (right-click bamboo to cycle A/B/C)")
-	if g_Visible then
-		ApplyLayout()
-	end
-end
-
 Controls.NoticeButton:RegisterCallback(Mouse.eLClick, OnNoticeClick)
 Controls.NoticeButton:RegisterCallback(Mouse.eMouseEnter, function() SetHover(true) end)
 Controls.NoticeButton:RegisterCallback(Mouse.eMouseExit, function() SetHover(false) end)
-Controls.NoticeButton:RegisterCallback(Mouse.eRClick, CycleStyle)
 Controls.TurnBlock:RegisterCallback(Mouse.eLClick, OnTurnBlockClick)
 Controls.TurnBlock:RegisterCallback(Mouse.eMouseEnter, function() SetHover(true) end)
 Controls.TurnBlock:RegisterCallback(Mouse.eMouseExit, function() SetHover(false) end)
@@ -464,21 +419,18 @@ Events.SerialEventEnterCityScreen.Add(function()
 	g_TitleAlpha = 0
 	g_TitleActive = nil
 	g_TitleExtra = {}
-	g_DigitsAlpha = 0
 	Controls.NoticeRoot:SetHide(true)
 	Controls.TurnBlock:SetHide(true)
 	Controls.TitleBox:SetHide(true)
-	Controls.TitleBand:SetHide(true)
 	Controls.Seal:SetHide(true)
 	Controls.Scroll:SetAlpha(1)
-	Controls.CountTens:SetAlpha(0)
-	Controls.CountOnes:SetAlpha(0)
+	Controls.CountText:SetAlpha(1)
 	MarkDirty()
 end)
 Events.SerialEventExitCityScreen.Add(MarkDirty)
 
 ContextPtr:SetHide(false)
--- 图集单帧宽由主题给出（月白 247 / 青竹 224）：一次性把 Image 尺寸设为 1:1 原尺寸
+-- 图集单帧宽由主题给出（月白 247）：一次性把 Image 尺寸设为 1:1 原尺寸
 Controls.Scroll:SetSizeVal(FRAME_W, FRAME_H)
 Refresh()
 -- 脚本加载时存档队列可能尚未恢复：开启启动重查窗口（3 秒后自动结束）
@@ -486,4 +438,4 @@ g_SettleUntil = os.clock() + SETTLE_SEC
 g_SettleNext = 0
 EnsureUpdate()
 print("[Han] EventNotice loaded: theme=" .. tostring(THEME.name) .. " frame=" .. tostring(FRAME_W) .. "x" .. tostring(FRAME_H)
-	.. " (title style " .. g_Style .. "; right-click bamboo to cycle A/B/C)")
+	.. " (title style A: ink text + 24px seal on the left; count is Label text)")

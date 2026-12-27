@@ -1,33 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 大汉编年 · HUD 事件待处理提示（一体竹简+书签）
-     贴在 HanChronicleHUD 右缘、同高 88；收起显示帧 0（卷起的左端）；
-     鼠标悬停时逐帧切换 BambooFrames 图集偏移，竹简向右展开、夹在竹片里的书签一起露出，
-     移出倒放卷回。Scroll 尺寸由 Lua 按主题（月白 247x80 / 青竹 224x80）设为与图集单帧 1:1，
-     只改 TextureOffsetVal，不拉伸。无整块黑底、无箭头、无独立纸签图片。
-     数量为深墨数字，叠在图中书签的纸面上；标题直接用 Label（A/B/C 方案，右键竹简本地切换）。 -->
+<!-- 大汉编年 · HUD 事件待处理提示（一体竹简+书签 · 方案 A）
+     贴在 HanChronicleHUD 右缘、同高 88；收起时卷轴在最上层、书签从卷轴右侧露出并显示数量；
+     鼠标悬停时逐帧切换 BambooFrames 图集偏移，竹简向右展开、书签随竹简右缘右移，移出倒放卷回。
+     Scroll 尺寸由 Lua 按主题（月白 247x80）设为与图集单帧 1:1，只改 TextureOffsetVal，不拉伸。
+     标题：TwCenMT24 淡墨大字，直接用 Label 文字显示（不做标题贴图）；小朱印 24x24 放在标题左侧，
+           位置由 Lua 按标题实际渲染宽度计算，标题文字始终居中于竹面。
+     数量：直接用 Label 文字（TwCenMT16 深墨色），居中叠在图中书签的纸面上，不再使用数字贴图。 -->
 <Context>
-	<Container ID="NoticeRoot" Anchor="C,T" Offset="0,34" Size="45,88" Hidden="True">
+	<Container ID="NoticeRoot" Anchor="C,T" Offset="0,34" Size="71,88" Hidden="True">
 		<Image ID="Scroll" Anchor="L,T" Offset="0,4" Size="247,80" Texture="HanEventNotice_BambooFrames.dds" TextureOffset="0,0"/>
-		<!-- 本地测试用标题方案 A/B/C（右键竹简切换，默认 A）：
-		     A = 淡墨小字 + 小朱印；B = 题签纸带 + 墨字；C = 烫金浮雕字 -->
-		<Image ID="TitleBand" Anchor="L,T" Offset="46,23" Size="142,34" Texture="HanEventNotice_TitleBand.dds" Hidden="True"/>
-		<Container ID="TitleBox" Anchor="L,T" Offset="63,13" Size="108,54" Hidden="True">
+		<!-- 标题文字：始终居中于竹面中心（TitleBox 由 Lua 定位到竹面中心） -->
+		<Container ID="TitleBox" Anchor="L,T" Offset="52,17.5" Size="150,54" Hidden="True">
 			<Label ID="TitleA" Anchor="C,C" Offset="0,0" WrapWidth="140" LeadingOffset="-3"
 			       Font="TwCenMT24" FontStyle="SoftShadow" Color0="58.36.20.245" Color1="28.14.6.140" Color2="58.36.20.245"/>
-			<Label ID="TitleB" Anchor="C,C" Offset="0,0" WrapWidth="132" LeadingOffset="-3"
-			       Font="TwCenMT24" FontStyle="Shadow" Color0="48.28.12.255" Color1="28.14.6.120" Color2="48.28.12.255" Hidden="True"/>
-			<Label ID="TitleC" Anchor="C,C" Offset="0,0" WrapWidth="140" LeadingOffset="-3"
-			       Font="TwCenMT24" FontStyle="Shadow" Color0="255.232.170.255" Color1="52.26.8.200" Color2="255.232.170.255" Hidden="True"/>
-			<Label ID="TitleENA" Anchor="C,C" Offset="0,0" WrapWidth="130" LeadingOffset="-3"
+			<Label ID="TitleEN" Anchor="C,C" Offset="0,0" WrapWidth="130" LeadingOffset="-3"
 			       Font="TwCenMT16" FontStyle="SoftShadow" Color0="58.36.20.245" Color1="28.14.6.140" Color2="58.36.20.245" Hidden="True"/>
-			<Label ID="TitleENC" Anchor="C,C" Offset="0,0" WrapWidth="130" LeadingOffset="-3"
-			       Font="TwCenMT16" FontStyle="Shadow" Color0="255.232.170.255" Color1="52.26.8.200" Color2="255.232.170.255" Hidden="True"/>
 		</Container>
-		<Image ID="Seal" Anchor="L,T" Offset="173,31" Size="18,18" Texture="HanEventNotice_Seal.dds" Hidden="True"/>
-		<!-- 深墨数字叠在图中书签的纸面中央（11x15）；纸签已由 AI 一体画在竹简右侧竹片间 -->
-		<Image ID="CountTens" Anchor="L,T" Offset="217,33" Size="11,15" Hidden="True"/>
-		<Image ID="CountOnes" Anchor="L,T" Offset="228,33" Size="11,15"/>
-		<Button ID="NoticeButton" Anchor="L,T" Offset="0,0" Size="45,88" Texture="Han_Blank.dds" ConsumeMouse="1"/>
+		<!-- 小朱印 24x24（与 TwCenMT24 字号等高），放在标题左侧，由 Lua 按标题实测宽度定位 -->
+		<Image ID="Seal" Anchor="L,T" Offset="46.5,32.5" Size="24,24" Texture="HanEventNotice_Seal.dds" Hidden="True"/>
+		<!-- 数量：直接 Label 文字，CountBox 的中心对齐到书签纸面中心（由 Lua 按帧定位） -->
+		<Container ID="CountBox" Anchor="L,T" Offset="20.5,33.5" Size="60,20">
+			<Label ID="CountText" Anchor="C,C" Offset="0,0" Font="TwCenMT16" FontStyle="Shadow"
+			       Color0="42.23.9.255" Color1="20.10.4.120" Color2="42.23.9.255" String="1"/>
+		</Container>
+		<Button ID="NoticeButton" Anchor="L,T" Offset="0,0" Size="71,88" Texture="Han_Blank.dds" ConsumeMouse="1"/>
 	</Container>
 	<!-- 待选事件期间覆盖右下角「下一回合」按钮（ActionInfoPanel EndTurnButton: R,B 16,200 320x36）的透明热区。
 	     只拦截鼠标点击；自动结束回合由 Lua 侧 UI.incTurnTimerSemaphore 占位阻止；强制绕过暂留给后续 MPDLL 更新。 -->
