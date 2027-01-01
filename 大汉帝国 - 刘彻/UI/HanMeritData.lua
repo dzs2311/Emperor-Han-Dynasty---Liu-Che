@@ -11,6 +11,17 @@
 
 HanMeritData = {}
 
+-- Lua unit wrappers contain native pointers. Resolve IDs again at each callback.
+function HanMeritData.LiveUnit(playerID, unitID)
+	if not playerID or playerID < 0 or playerID ~= Game.GetActivePlayer()
+		or not unitID or unitID < 0 then return nil end
+	local p = Players[playerID]
+	if not p or not p:IsAlive() or not p:IsHuman() then return nil end
+	local u = p:GetUnitByID(unitID)
+	if not u or u:IsDead() or u:IsDelayedDeath() or not u:IsCombatUnit() then return nil end
+	return u
+end
+
 --============================================================================================================
 -- 一、常量
 --============================================================================================================

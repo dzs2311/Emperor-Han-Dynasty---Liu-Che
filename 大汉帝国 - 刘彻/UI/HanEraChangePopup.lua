@@ -65,13 +65,15 @@ local function Show(tierIndex)
 	Controls.PolicyLabel:SetText(T("TXT_KEY_HAN_CHRON_ERA_CHANGE_POLICY",
 		T(tier.policyKey or ""), T(tier.policyHelpKey or "")))
 
+	-- Consecutive tier changes update the visible content without a second timer hold.
+	if g_Shown then return end
+	g_Shown = true
 	ContextPtr:SetHide(false)
 	UIManager:QueuePopup(ContextPtr, PopupPriority.InGameUtmost)
 	if UI.incTurnTimerSemaphore then
 		UI.incTurnTimerSemaphore()
 		g_TimerHeld = true
 	end
-	g_Shown = true
 	print("[Han] EraChangePopup shown: " .. tostring(tierIndex))
 end
 

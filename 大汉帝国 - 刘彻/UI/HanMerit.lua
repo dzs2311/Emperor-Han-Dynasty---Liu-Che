@@ -20,7 +20,8 @@ local WuName  = HanMeritData.WuName
 local LADDER_MIL = HanMeritData.LADDER_MIL
 local LADDER_WU  = HanMeritData.LADDER_WU
 
-local g_Unit = nil
+local g_UnitID = -1
+local LiveUnit = HanMeritData.LiveUnit
 local g_PlayerID = -1
 local g_ConfirmQueued = false
 local g_Pending = nil
@@ -71,7 +72,7 @@ local function CloseConfirm()
 end
 
 function RefreshAll()
-	if not g_Unit then return end
+	if not LiveUnit(g_PlayerID, g_UnitID) then return end
 	LuaEvents.HanMerit_Refresh()
 end
 
@@ -99,7 +100,7 @@ local function OnRankChanged(iPlayer, iUnit, iLadderID, iOldRank, iNewRank, iPro
 	if iPlayer ~= Game.GetActivePlayer() then return end
 	local p = Players[iPlayer]
 	if not p or not p:IsHuman() or not HanCiv.IsHan(p) then return end
-	local u = p:GetUnitByID(iUnit)
+	local u = LiveUnit(iPlayer, iUnit)
 	if not u then return end
 
 	local ladderType = u:GetPromotionRankLadderType(iLadderID)
@@ -123,7 +124,7 @@ local function OnRankChanged(iPlayer, iUnit, iLadderID, iOldRank, iNewRank, iPro
 		end
 	end
 
-	if g_Unit and g_Unit:GetID() == u:GetID() then
+	if g_PlayerID == iPlayer and g_UnitID == iUnit then
 		RefreshAll()
 	end
 end
@@ -132,10 +133,9 @@ end
 -- 购爵 / 折算
 --==========================================================================================================================
 function BuyLevel(lv)
-	if not g_Unit then return end
-	local p = Players[g_PlayerID]
-	local u = g_Unit
-	if not p or not u then return end
+	local playerID, unitID = g_PlayerID, g_UnitID
+	local u = LiveUnit(playerID, unitID)
+	if not u then return end
 	if not u:CanBuyPromotionRank(LADDER_WU, lv) then return end
 	local cost = u:GetPromotionRankPurchaseCost(LADDER_WU, lv)
 	if not cost or cost <= 0 then return end
@@ -144,22 +144,30 @@ function BuyLevel(lv)
 		string.format(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_BUY_BODY"),
 			cost, WuName(lv)),
 		function()
-			u:BuyPromotionRank(LADDER_WU, lv)
 			CloseConfirm()
+			if playerID ~= g_PlayerID or unitID ~= g_UnitID then return end
+			local current = LiveUnit(playerID, unitID)
+			if not current or not current:CanBuyPromotionRank(LADDER_WU, lv) then return end
+			if current:GetPromotionRankPurchaseCost(LADDER_WU, lv) ~= cost then return end
+			current:BuyPromotionRank(LADDER_WU, lv)
 			RefreshAll()
 		end)
 end
 
 local function Convert()
-	if not g_Unit then return end
-	local u = g_Unit
+	local playerID, unitID = g_PlayerID, g_UnitID
+	local u = LiveUnit(playerID, unitID)
+	if not u then return end
 	if not u:CanConvertPromotionRank(LADDER_WU, LADDER_MIL) then return end
 	ShowConfirm(
 		Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_CONV"),
 		Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CONFIRM_CONV_BODY"),
 		function()
-			u:ConvertPromotionRank(LADDER_WU, LADDER_MIL)
 			CloseConfirm()
+			if playerID ~= g_PlayerID or unitID ~= g_UnitID then return end
+			local current = LiveUnit(playerID, unitID)
+			if not current or not current:CanConvertPromotionRank(LADDER_WU, LADDER_MIL) then return end
+			current:ConvertPromotionRank(LADDER_WU, LADDER_MIL)
 			RefreshAll()
 		end)
 end
@@ -169,23 +177,23 @@ end
 --==========================================================================================================================
 local function OnSelectionChanged(playerID, unitID, x, y, z, isSelected)
 	if playerID ~= Game.GetActivePlayer() or not isSelected then
-		g_Unit = nil
+		g_UnitID = -1
 		HideAll()
 		return
 	end
 	local p = Players[playerID]
 	if not p or not p:IsHuman() or not HanCiv.IsHan(p) then
-		g_Unit = nil
+		g_UnitID = -1
 		HideAll()
 		return
 	end
-	local u = p and p:GetUnitByID(unitID)
-	if not u or u:IsDead() or not u:IsCombatUnit() then
-		g_Unit = nil
+	local u = LiveUnit(Game.GetActivePlayer(), unitID)
+	if not u then
+		g_UnitID = -1
 		HideAll()
 		return
 	end
-	g_Unit = u
+	g_UnitID = unitID
 	g_PlayerID = playerID
 	local d = GetD(u)
 	LuaEvents.HanMerit_Refresh()
@@ -203,10 +211,9 @@ Controls.ConfirmNo:RegisterCallback(Mouse.eLClick, CloseConfirm)
 
 LuaEvents.HanMerit_CardAction.Add(function(unitID)
 	if not ActiveHanCiv() then return end
-	local p = Players[Game.GetActivePlayer()]
-	local u = p and p:GetUnitByID(unitID)
-	if not u or not u:IsCombatUnit() then return end
-	g_Unit = u
+	local u = LiveUnit(Game.GetActivePlayer(), unitID)
+	if not u then return end
+	g_UnitID = unitID
 	g_PlayerID = Game.GetActivePlayer()
 	local d = GetD(u)
 	LuaEvents.HanMerit_Refresh()
@@ -219,14 +226,21 @@ end)
 
 LuaEvents.HanMerit_Buy.Add(function(unitID, lv)
 	if not ActiveHanCiv() then return end
-	local p = Players[Game.GetActivePlayer()]
-	local u = p and p:GetUnitByID(unitID)
-	if not u or not u:IsCombatUnit() then return end
-	g_Unit = u
+	local u = LiveUnit(Game.GetActivePlayer(), unitID)
+	if not u then return end
+	g_UnitID = unitID
 	g_PlayerID = Game.GetActivePlayer()
 	BuyLevel(lv)
 end)
 
+local function ClearTarget()
+	g_PlayerID, g_UnitID = -1, -1
+	if g_ConfirmQueued then CloseConfirm() end
+end
+Events.GameplaySetActivePlayer.Add(ClearTarget)
+Events.SerialEventUnitDestroyed.Add(function(playerID, unitID)
+	if playerID == g_PlayerID and unitID == g_UnitID then ClearTarget() end
+end)
 Events.UnitSelectionChanged.Add(OnSelectionChanged)
 if GameEvents and GameEvents.PromotionRankChanged then
 	GameEvents.PromotionRankChanged.Add(OnRankChanged)

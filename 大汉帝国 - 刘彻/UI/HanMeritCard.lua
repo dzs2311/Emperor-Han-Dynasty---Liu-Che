@@ -37,7 +37,11 @@ local ATLAS=HanMeritData.ATLAS   -- 显示用主图集；fill 版只作进度填
 local MIL_CUM=HanMeritData.MIL_CUM
 local WU_PRICE=HanMeritData.WU_PRICE
 local SMALL=OptionsManager.GetSmallUIAssets() and not UI.IsTouchScreenEnabled()
-local g_Unit=nil; local g_UnitID=-1; local g_Open=false
+local g_PlayerID, g_UnitID = -1, -1
+local g_Open=false
+local function CurrentUnit()
+	return HanMeritData.LiveUnit(g_PlayerID, g_UnitID)
+end
 
 local GetD=HanMeritData.Get
 local MilName=HanMeritData.MilName
@@ -479,7 +483,7 @@ local function CardToastTick()
 	end
 end
 LuaEvents.HanMerit_LevelUp.Add(function(unitID,kind,level)
-	if not g_Open or not g_Unit or g_Unit:GetID()~=unitID then return end
+	if not g_Open or g_UnitID~=unitID or not CurrentUnit() then return end
 	local nm = (kind=="MIL") and MilName(level) or WuName(level)
 	Controls.CardLevelUpText:SetText(T((kind=="MIL")
 		and "TXT_KEY_HAN_MERIT_TOAST_MIL" or "TXT_KEY_HAN_MERIT_TOAST_WU", nm))
@@ -496,14 +500,15 @@ local function Close()
 	if UI.decTurnTimerSemaphore then UI.decTurnTimerSemaphore() end
 	Controls.Card:SetHide(true); Controls.BGBlock:SetHide(true); ContextPtr:SetHide(true)
 	Controls.CardLevelUpText:SetHide(true); Controls.CardLevelUpGlow:SetHide(true)
-	g_Unit=nil; g_UnitID=-1
+	g_PlayerID, g_UnitID = -1, -1
+	if ClearPickHighlight then ClearPickHighlight() end
 end
 local function Open(unitID)
 	local p=Players[Game.GetActivePlayer()]
-	local u=p and p:GetUnitByID(unitID)
+	local u=HanMeritData.LiveUnit(Game.GetActivePlayer(), unitID)
 	if not u or not u:IsCombatUnit() then return end
 	if not p or not p:IsHuman() or not HanCiv.IsHan(p) then return end
-	g_Unit=u; g_UnitID=unitID
+	g_PlayerID, g_UnitID = Game.GetActivePlayer(), unitID
 	Render(u)
 	if not g_Open then
 		g_Open=true
@@ -522,15 +527,16 @@ Controls.CardClose:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_CLO
 Controls.CardClose:RegisterCallback(Mouse.eLClick,Close)
 Controls.CardDetails:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_HAN_MERIT_EXPAND"))
 Controls.CardDetails:RegisterCallback(Mouse.eLClick,function()
-	if g_UnitID<0 then return end
+	if not CurrentUnit() then Close(); return end
 	HouToggle(true)
 end)
 Controls.CardDetailsClose:RegisterCallback(Mouse.eLClick,function()
 	HouToggle(false)
 end)
 Controls.ActionBtn:RegisterCallback(Mouse.eLClick,function()
-	if not g_Unit then return end
-	local d=GetD(g_Unit)
+	local u = CurrentUnit()
+	if not u then Close(); return end
+	local d=GetD(u)
 	if d.MIL>0 then return end
 	-- 只负责「购爵」；折算改由 ActionBtn2 处理
 	if d.WU < HanMeritData.WU_MAX then
@@ -542,8 +548,9 @@ end)
 --   CardAction 的既有语义就是「WU==7 且未折算 → 折算」，这里直接复用。
 if Controls.ActionBtn2 then
 	Controls.ActionBtn2:RegisterCallback(Mouse.eLClick,function()
-		if not g_Unit then return end
-		local d=GetD(g_Unit)
+		local u = CurrentUnit()
+		if not u then Close(); return end
+		local d=GetD(u)
 		if d.MIL>0 then return end
 		if d.CAN_CONV == 1 then
 			LuaEvents.HanMerit_CardAction(g_UnitID)
@@ -554,7 +561,16 @@ LuaEvents.HanMerit_Open.Add(Open)
 Events.ActivePlayerTurnStart.Add(function()
 	if g_Open and HanCiv.ActiveIsHan() then HanHou.Validate() end
 end)
-LuaEvents.HanMerit_Refresh.Add(function() if g_Open and g_Unit then Render(g_Unit) end end)
+Events.GameplaySetActivePlayer.Add(Close)
+Events.SerialEventUnitDestroyed.Add(function(playerID, unitID)
+	if playerID == g_PlayerID and unitID == g_UnitID then Close() end
+end)
+LuaEvents.HanMerit_Refresh.Add(function()
+	if not g_Open then return end
+	local u = CurrentUnit()
+	if not u then Close(); return end
+	Render(u)
+end)
 Events.UnitSelectionChanged.Add(function(playerID,unitID,x,y,z,isSelected)
 	if g_Open and (not isSelected or unitID~=g_UnitID) then Close() end
 end)
@@ -617,7 +633,7 @@ end
 
 LuaEvents.HanHou_OpenRoster.Add(function(unitID)
 	Open(unitID)
-	if g_Open and g_Unit then HouToggle(true) end
+	if g_Open and CurrentUnit() then HouToggle(true) end
 end)
 
 function HouToggle(show)
@@ -723,7 +739,7 @@ local function RenderRoster()
 				stCtl:SetHide(true)
 				yCtl:SetText("")
 				-- 空位标签：专属 / 可册封 / 条件不足；不可封时整行变淡
-				local ok, why = HanHou.CanEnfeoff(g_Unit, i)
+				local ok, why = HanHou.CanEnfeoff(CurrentUnit(), i)
 				tagCtl:SetHide(false)
 				if ok then
 					tagCtl:SetText(Locale.ConvertTextKey("TXT_KEY_HAN_HOU_CAN"))
@@ -758,7 +774,7 @@ local function RenderRoster()
 	for i = 1, HanHou.GetMax() do
 		local r = slots[i]
 		if not r then
-			local ok = HanHou.CanEnfeoff(g_Unit, i)
+			local ok = HanHou.CanEnfeoff(CurrentUnit(), i)
 			if ok then canCnt = canCnt + 1 end
 		elseif (r.state or "NORMAL") == "LOST" then
 			lostCnt = lostCnt + 1
@@ -984,7 +1000,7 @@ local function RenderPick()
 	end
 
 	-- 条件
-	local canOk, why = HanHou.CanEnfeoff(g_Unit, g_HouSlot)
+	local canOk, why = HanHou.CanEnfeoff(CurrentUnit(), g_HouSlot)
 	local rankOK = canOk or (why ~= "LOWRANK" and why ~= "NOTJINJUN")
 	local fullOK = HanHou.UsedCount() < HanHou.GetMax()
 	Controls.HouPickCond:SetText(
@@ -1267,14 +1283,14 @@ end
 			return
 		end
 		-- 空位：条件不足就不让进择地界面
-		local ok, why = HanHou.CanEnfeoff(g_Unit, i)
+		local ok, why = HanHou.CanEnfeoff(CurrentUnit(), i)
 		if not ok then
 			print("[Han] pick denied slot="..i.." reason="..tostring(why))
 			return
 		end
 		g_PickSel=0
 		-- 禁军位：按单位已选的晋升同步封号默认值（长平烈烈→长平侯 / 骠骑冠军→冠军侯）
-		if #HanHou.SlotTitles(i) > 0 then SyncJinjunIdx(g_Unit) end
+		if #HanHou.SlotTitles(i) > 0 then SyncJinjunIdx(CurrentUnit()) end
 		SetMode("pick")
 	end)
 end
@@ -1303,7 +1319,7 @@ Controls.HouPickConfirm:RegisterCallback(Mouse.eLClick,function()
 		local t = titleList[g_JinjunIdx] or titleList[1]
 		it.titleCountyKey = t and t.countyKey or nil
 	end
-	local ok, why = HanHou.Enfeoff(g_Unit, g_HouSlot, it)
+	local ok, why = HanHou.Enfeoff(CurrentUnit(), g_HouSlot, it)
 	if ok then
 		g_PickSel = 0
 		SetMode("roster")
